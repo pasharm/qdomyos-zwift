@@ -114,6 +114,13 @@ const NACHBAU_B_LOOK := {"self_shadow": 0.3}
 ## on a leaning trunk, Baum A, two crowns - rare, about one tree in twenty - on a twisted trunk, broad, a dome on a straight
 ## trunk).
 const NACHBAU_SEEDS := [28, 21, 7, 46, 49, 16]
+## The button "Labor" (on the tablet there are no arguments): its views in turn with their names. The view chosen and the
+## quality are kept as meta data of the engine, so they survive building the scene anew.
+const LAB_VIEWS := ["", "wald", "baum"]
+const LAB_NAMES := {"": "aus", "wald": "Wäldchen", "baum": "Baum A", "baum-0107": "Baum A (01:07)", "baum-weit": "Baum A weit",
+	"vielfalt": "Vielfalt", "ferne": "Ferne"}
+const LAB_META := "kvest_labor"
+const QUALITY_META := "kvest_qualitaet"
 ## The reconstruction lab: seed of Baum A and where its crown leans (x, z: to the left and a little away from the camera,
 ## as in the still; leaning towards the camera the crown hangs above the picture), and the trees in the haze behind it
 ## ([x, z, turn, seed]).
@@ -177,6 +184,8 @@ var _laub := {}
 var _arten := {}
 ## NACHBAU_TOON with the values given by --look
 var _toon := {}
+## what the lab shows, for the overlay (trees and triangles)
+var _lab_info := ""
 var _look_args := {}
 
 
@@ -202,6 +211,7 @@ func _ready() -> void:
 	hud.quality_pressed.connect(_on_quality)
 	hud.light_pressed.connect(_on_light)
 	hud.land_pressed.connect(_on_land)
+	hud.lab_pressed.connect(_on_lab)
 	hud.demo_step.connect(func(d): demo_kmh = clampf(demo_kmh + d, 4.0, 60.0))
 	hud.look_changed.connect(_on_look_changed)
 	hud.look_compare.connect(_on_look_compare)
@@ -219,6 +229,8 @@ func _ready() -> void:
 		return
 	if _nachbau != "":
 		_make_nachbau()
+		hud.show_loading(false)
+		_update_hud()
 		return
 	_shift_to(rider.u)
 	rider.place(cam, world.origin_u, 0.0, true)
@@ -335,7 +347,8 @@ func _make_nachbau() -> void:
 	else:
 		high = _nachbau_mesh(NACHBAU_SEED, false)
 		var low := _nachbau_mesh(NACHBAU_SEED, true)
-		print("Baum A: ", high.surface_get_array_index_len(0) / 3, " Dreiecke, fern ", low.surface_get_array_index_len(0) / 3)
+		print("Baum A: ", _tris(high), " Dreiecke, fern ", _tris(low))
+		_lab_info = "Baum A: %d Dreiecke, fern %d" % [_tris(high), _tris(low)]
 	# the camera of the still at 01:13; "baum-0107" that of 01:07, "baum-weit" steps back to show the whole of Baum A,
 	# "wald" looks into the grove, "vielfalt" shows trees of other seeds side by side, "ferne" trees like Baum A and oaks
 	# at 30, 60 and 100 m
@@ -360,6 +373,7 @@ func _make_nachbau() -> void:
 		eye = Vector3(0.0, 1.7, 12.0)
 		ahead = Vector3(0.0, -0.06, -1.0)
 		_nachbau_grove(high)
+		_lab_info = "30 Bäume wie Baum A, je %d Dreiecke" % _tris(high)
 	elif _nachbau == "vielfalt":
 		eye = Vector3(0.0, 3.0, 38.0)
 		ahead = Vector3(0.0, 6.0, -30.0) - eye
@@ -397,6 +411,14 @@ func _make_nachbau() -> void:
 	mats["nature"].set_shader_parameter("eye", eye)
 	mat.set_shader_parameter("eye", eye)
 	_capture_at = [0.0]
+
+
+## The triangles of a mesh, all surfaces together.
+func _tris(mesh: Mesh) -> int:
+	var n := 0
+	for i in mesh.get_surface_count():
+		n += mesh.surface_get_array_index_len(i) / 3
+	return n
 
 
 ## A tree of the lab after Weg B (Kit.hero_b, data/baumarten.json).
@@ -597,6 +619,11 @@ func _read_args() -> void:
 					if kv.size() == 2:
 						_look_args[kv[0]] = float(kv[1])
 	_movie = Engine.get_write_movie_path() != ""
+	# the choice of the button "Labor" and the quality survive building the scene anew
+	if _nachbau == "" and Engine.has_meta(LAB_META):
+		_nachbau = Engine.get_meta(LAB_META)
+	if not args.has("--quality") and Engine.has_meta(QUALITY_META):
+		quality = Engine.get_meta(QUALITY_META)
 	if _nachbau != "" and not args.has("--light"):
 		light = "nachbau"
 	if _capture_dir != "" and _capture_at.is_empty():
@@ -795,13 +822,15 @@ func _apply_level(l: int) -> void:
 	mats["terrain"].set_shader_parameter("grass_fade_end", p["fade"] * 1.1)
 	mats["pebble"].set_shader_parameter("reach_scale", p["gravel_range"] / World.GRAVEL_FAR)
 	if pollen != null:
-		pollen.emitting = p["pollen"]
-		pollen.visible = p["pollen"]
+		pollen.emitting = p["pollen"] and _nachbau == ""
+		pollen.visible = p["pollen"] and _nachbau == ""
 	_slow_windows = 0
 
 
 ## The button "Landschaft": first the landscapes take turns (Wechsel), then each one on its own. The land is built anew.
 func _on_land() -> void:
+	if _nachbau != "":
+		return
 	land += 1
 	if land >= Land.KINDS:
 		land = -1
@@ -811,6 +840,14 @@ func _on_land() -> void:
 	hud.show_loading(true)
 
 
+## The button "Labor": the ride, the grove of 30 trees like Baum A, or Baum A with the trees behind it, in turn; on the
+## tablet it is how the frames per second of the lab are measured (docs/tests.md). The scene is built anew.
+func _on_lab() -> void:
+	Engine.set_meta(LAB_META, LAB_VIEWS[(LAB_VIEWS.find(_nachbau) + 1) % LAB_VIEWS.size()])
+	Engine.set_meta(QUALITY_META, quality)
+	get_tree().reload_current_scene()
+
+
 func _on_quality() -> void:
 	var order := ["auto", "hoch", "mittel", "niedrig"]
 	quality = order[(order.find(quality) + 1) % order.size()]
@@ -818,6 +855,8 @@ func _on_quality() -> void:
 
 
 func _on_light() -> void:
+	if _nachbau != "":
+		return
 	light = "abend" if light == "tag" else "tag"
 	_apply_light()
 
@@ -959,6 +998,13 @@ func _process(dt: float) -> void:
 		_capture_tick()
 		return
 	if _nachbau != "":
+		# the lab stands still; it only measures the frames per second, for the overlay
+		_since_ready += dt
+		_measure(dt)
+		_hud_time -= dt
+		if _hud_time <= 0.0:
+			_hud_time = 0.25
+			_update_hud()
 		return
 	if _loading:
 		world.update(rider.u, Land.path_x(rider.u), 60)
@@ -1011,7 +1057,10 @@ func _update_hud() -> void:
 	var sub := ""
 	var demo := ""
 	var km: String = Land.NAMES[Land.kind_at(rider.u)] + " · " + _num(rider.ridden / 1000.0) + " km gefahren"
-	if link.has_data():
+	if _nachbau != "":
+		status = "Labor: " + LAB_NAMES.get(_nachbau, _nachbau)
+		sub = _lab_info
+	elif link.has_data():
 		status = "%s · %s km/h" % [link.app, _num(rider.speed * 3.6)]
 		sub = km
 	elif link.connected():
@@ -1023,10 +1072,11 @@ func _update_hud() -> void:
 		demo = "Demo %d km/h" % int(round(demo_kmh))
 	var lname: String = LEVELS[level]["name"]
 	var q: String = "Qualität: " + ("Auto (%s)" % lname if quality == "auto" else lname)
-	var l: String = "Licht: " + ("Abendsonne" if light == "abend" else "Sommertag")
+	var l: String = "Licht: " + {"abend": "Abendsonne", "nachbau": "Labor"}.get(light, "Sommertag")
 	var ln: String = "Landschaft: " + ("Wechsel" if land < 0 else Land.NAMES[land])
 	var fps := ("%d Bilder/s\n" % int(round(_fps)) if _fps > 0.0 else "") + _gfx
 	hud.set_texts(status, sub, q, l, ln, fps, demo)
+	hud.set_lab("Labor: " + LAB_NAMES.get(_nachbau, _nachbau))
 
 
 func _capture_tick() -> void:

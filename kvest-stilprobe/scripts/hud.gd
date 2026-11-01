@@ -6,6 +6,8 @@ extends CanvasLayer
 signal quality_pressed
 signal light_pressed
 signal land_pressed
+## the reconstruction lab on the tablet: the ride, the grove or Baum A
+signal lab_pressed
 signal demo_step(delta: float)
 ## the light panel: one value of the light mood changed, compare with the mood before the round on light and colour,
 ## back to the stored mood, switch the tone mapper, copy the values
@@ -41,6 +43,7 @@ var _sub: Label
 var _quality: Button
 var _light: Button
 var _land: Button
+var _lab: Button
 var _fps: Label
 var _controls: Control
 var _demo: Control
@@ -98,6 +101,9 @@ func _ready() -> void:
 	_look_button = _button("Licht-Regler")
 	_look_button.pressed.connect(func(): _look_panel.visible = not _look_panel.visible)
 	right.add_child(_look_button)
+	_lab = _button("Labor")
+	_lab.pressed.connect(func(): lab_pressed.emit())
+	right.add_child(_lab)
 	_fps = _label("", 14, Color(0.9, 0.92, 0.94))
 	_fps.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	right.add_child(_fps)
@@ -273,6 +279,11 @@ func set_texts(status: String, sub: String, quality: String, light: String, land
 	_demo_label.text = demo
 	if demo == "":
 		_demo.visible = false
+
+
+## The text on the button "Labor".
+func set_lab(text: String) -> void:
+	_lab.text = text
 
 
 func _process(delta: float) -> void:
