@@ -6,7 +6,7 @@ extends Node3D
 ##   --capture <folder> --at 0,400,900 [--light abend] [--quality hoch]   saves screenshots
 ##   --land laub|heide|fluss|hoch                                          only this landscape (default: they take turns)
 ##   --demo <km/h> --start <metres>                                        for recordings with --write-movie
-##   --nachbau baum|baum-0107|baum-weit|wald|vielfalt|ferne [--weg b|b-eiche|c|lagen|d|eiche|eiche-toon] [--jahreszeit fruehling|sommer|herbst]      the reconstruction lab (docs/nachbau-baum.md)
+##   --nachbau baum|baum-0107|baum-weit|wald|vielfalt|ferne [--weg b|b-eiche|eiche|eiche-toon] [--jahreszeit fruehling|sommer|herbst]      the reconstruction lab (docs/nachbau-baum.md)
 ##   --look crown=1.8,leaf_glow=0.8                                        single values of the light mood (numbers only)
 
 const SHIFT := 1024.0
@@ -96,30 +96,24 @@ const LOOKS := {
 ## lab shift them by their seed (_laub_tint). a: the phase of the wind.
 const NACHBAU_TINT := Color(1.0, 1.0, 1.0, 0.3)
 ## The light on the leaves of Baum A (shaders/nature_toon.gdshader): where the steps of the sun lie (edge and edge_mid,
-## N·L), how much of its own colour the leaf picture keeps (sat), and from where in its tuft a card gets the light from
-## above (top_from), how soft the steps are (soft, in N·L), and the normals of the cards (Kit.hero_tiers): each from its
-## tuft of about tuft_cards cards as a ball, crown_n of it from the whole crown; how much the leaves' own shadows take from
-## the light on top of a tuft (top_shadow); from where to where a crown turns into the distance (far_from, far_to: no more
+## N·L), how much of its own colour the leaf picture keeps (sat), from where in its mass a card gets the light from
+## above (top_from), how soft the steps are (soft, in N·L), how much the leaves' own shadows take from the light on top of
+## a mass (top_shadow); from where to where a crown turns into the distance (far_from, far_to: no more
 ## shadows of its own, the normal of the whole crown, one even shade far_shade); from how much of its face the camera
 ## sees a card of Weg B begins to thin out and from where it is whole (kante_von, kante_bis). The colours of the three steps come from
 ## data/laubfarben.json, by kind and season.
-const NACHBAU_TOON := {"edge": 0.1, "edge_mid": -0.35, "sat": 0.65, "top_from": 0.45, "soft": 0.1, "crown_n": 0.3,
-	"tuft_cards": 20, "top_shadow": 0.33, "far_from": 30.0, "far_to": 40.0, "far_shade": 0.8,
+const NACHBAU_TOON := {"edge": 0.1, "edge_mid": -0.35, "sat": 0.65, "top_from": 0.45, "soft": 0.1, "top_shadow": 0.33, "far_from": 30.0, "far_to": 40.0, "far_shade": 0.8,
 	"kante_von": 0.2, "kante_bis": 0.6}
 ## The haze of the lab: none up to begin metres (so Baum A stays clear, 18 m away), growing to density at end metres,
 ## so the trees behind stand light in the haze as in the still (depth fog instead of the exponential fog of the ride).
 const NACHBAU_FOG := {"begin": 22.0, "end": 110.0, "density": 0.7}
-## Weg C in the lab: the light mood with real shadows from leaf to leaf (Wilderless), on top of "nachbau".
-const NACHBAU_C_LOOK := {"self_shadow": 1.0}
 ## Weg B in the lab: the leaves shade themselves only a little near by (the oak of "Toon Fantasy Nature" has no shadow of
 ## its own in its leaves), on top of "nachbau".
 const NACHBAU_B_LOOK := {"self_shadow": 0.3}
-## Seeds for the view "vielfalt" with Weg B: six trees side by side, each form of crown once (round on two trunks, leaning
+## Seeds for the view "vielfalt": six trees side by side, each form of crown once (round on two trunks, leaning
 ## on a leaning trunk, Baum A, two crowns - rare, about one tree in twenty - on a twisted trunk, broad, a dome on a straight
 ## trunk).
-const NACHBAU_B_SEEDS := [28, 21, 7, 46, 49, 16]
-## Seeds for the view "vielfalt": trees like Baum A side by side, each of its own shape.
-const NACHBAU_SEEDS := [7, 21, 33, 48, 52]
+const NACHBAU_SEEDS := [28, 21, 7, 46, 49, 16]
 ## The reconstruction lab: seed of Baum A and where its crown leans (x, z: to the left and a little away from the camera,
 ## as in the still; leaning towards the camera the crown hangs above the picture), and the trees in the haze behind it
 ## ([x, z, turn, seed]).
@@ -171,10 +165,9 @@ var _movie := false
 var _gallery := ""
 var _nachbau := ""
 ## the way Baum A is built in the lab: "b" (Weg B, Kit.hero_b with data/baumarten.json), "b-eiche" (the same with the
-## leaf picture of the oak, a test only, NACHBAU_EICHE), "c" (Weg C, Kit.hero_c), "lagen" (the parked way, Kit.hero_tiers),
-## "d" (the crown of "lagen" with pinnate leaves, textures/leaves_d.png) or "eiche" / "eiche-toon" (a finished tree for
-## comparison, NACHBAU_EICHE)
-var _weg := "c"
+## leaf picture of the oak, a test only, NACHBAU_EICHE) or "eiche" / "eiche-toon" (a finished tree for comparison,
+## NACHBAU_EICHE)
+var _weg := "b"
 var _no_hud := false
 ## the season of the leaves in the lab (data/laubfarben.json): fruehling, sommer or herbst
 var _jahreszeit := "sommer"
@@ -279,8 +272,9 @@ func _make_gallery() -> void:
 
 ## The reconstruction lab (previews on a computer): --nachbau baum
 ## Baum A from the Meadowfell trailer with the camera and the light of the still at 01:13 (design/welt/nachbau): the big
-## broadleaf tree on the left, behind it more of its kind in the haze. No grass and no rocks yet (docs/nachbau-baum.md).
-## Its leaves come from an atlas of their own (textures/leaves_a.png) in a copy of the material of the trees.
+## broadleaf tree on the left, behind it more of its kind in the haze, over grass (docs/nachbau-baum.md). Built after
+## Weg B (Kit.hero_b), its leaves from an atlas of their own (textures/leaves_b.png) in a material of their own
+## (shaders/nature_toon.gdshader).
 func _make_nachbau() -> void:
 	pollen.visible = false
 	var ground := MeshInstance3D.new()
@@ -294,26 +288,22 @@ func _make_nachbau() -> void:
 	add_child(ground)
 	_nachbau_grass()
 	var mat := _shader_mat("res://shaders/nature_toon.gdshader")
-	# the values of NACHBAU_TOON can be tried with --look (e.g. --look crown_n=0.5,soft=0.05)
+	# the values of NACHBAU_TOON can be tried with --look (e.g. --look sat=0.5,soft=0.05)
 	_toon = NACHBAU_TOON.duplicate()
 	for k in _look_args:
 		if _toon.has(k):
 			_toon[k] = _look_args[k]
-	var atlas: String = {"c": "leaves_c", "lagen": "leaves_a", "b": "leaves_b", "b-eiche": "leaves_b"}.get(_weg, "leaves_d")
-	mat.set_shader_parameter("leaf_tex", load("res://textures/%s.png" % atlas))
-	mat.set_shader_parameter("leaf_normal", load("res://textures/%s_n.png" % atlas))
+	mat.set_shader_parameter("leaf_tex", load("res://textures/leaves_b.png"))
+	mat.set_shader_parameter("leaf_normal", load("res://textures/leaves_b_n.png"))
 	if _weg == "b-eiche":
 		# the diagnosis: the crown of Weg B with the leaf picture of the oak (bought; assets_gekauft only, never in the fork)
 		mat.set_shader_parameter("leaf_tex", load(NACHBAU_EICHE + "test_atlas_eiche.png"))
-	if _weg == "c" or _weg.begins_with("b"):
-		# fixed cards with real shadows from leaf to leaf: the leaves move away from the sun only as on the other trees
-		mat.set_shader_parameter("leaf_push", 0.35)
-		# fixed cards seen from their edge show as streaks: they thin out
-		mat.set_shader_parameter("edge_fade", 1.0)
-		if _weg.begins_with("b"):
-			# Weg B: the cards seen almost from their edge show as streaks at the rim of the crown; they thin out sooner
-			mat.set_shader_parameter("edge_fade_from", _toon["kante_von"])
-			mat.set_shader_parameter("edge_fade_to", _toon["kante_bis"])
+	# fixed cards with real shadows from leaf to leaf: the leaves move away from the sun only as on the other trees
+	mat.set_shader_parameter("leaf_push", 0.35)
+	# cards seen almost from their edge show as streaks at the rim of the crown: they thin out
+	mat.set_shader_parameter("edge_fade", 1.0)
+	mat.set_shader_parameter("edge_fade_from", _toon["kante_von"])
+	mat.set_shader_parameter("edge_fade_to", _toon["kante_bis"])
 	# the three steps of the light in the colours of the season: yellow green on top, a full green in the middle, a deep
 	# green in the shade (data/laubfarben.json)
 	_laub = JSON.parse_string(FileAccess.get_file_as_string("res://data/laubfarben.json"))["baum_a"]
@@ -345,7 +335,7 @@ func _make_nachbau() -> void:
 	else:
 		high = _nachbau_mesh(NACHBAU_SEED, false)
 		var low := _nachbau_mesh(NACHBAU_SEED, true)
-		print("Baum A: ", high.surface_get_array_len(0) / 4 * 2, " Dreiecke, fern ", low.surface_get_array_len(0) / 4 * 2)
+		print("Baum A: ", high.surface_get_array_index_len(0) / 3, " Dreiecke, fern ", low.surface_get_array_index_len(0) / 3)
 	# the camera of the still at 01:13; "baum-0107" that of 01:07, "baum-weit" steps back to show the whole of Baum A,
 	# "wald" looks into the grove, "vielfalt" shows trees of other seeds side by side, "ferne" trees like Baum A and oaks
 	# at 30, 60 and 100 m
@@ -373,13 +363,11 @@ func _make_nachbau() -> void:
 	elif _nachbau == "vielfalt":
 		eye = Vector3(0.0, 3.0, 38.0)
 		ahead = Vector3(0.0, 6.0, -30.0) - eye
-		var seeds: Array = NACHBAU_B_SEEDS if _weg.begins_with("b") else NACHBAU_SEEDS
-		var gap := 23.0
-		if seeds.size() > 5:
-			# six trees: a little nearer together and the camera nearer, so they stand clear of the haze
-			gap = 24.0
-			eye = Vector3(0.0, 4.0, 30.0)
-			ahead = Vector3(0.0, 5.0, -30.0) - eye
+		# six trees, the camera near enough that they stand clear of the haze
+		eye = Vector3(0.0, 4.0, 30.0)
+		ahead = Vector3(0.0, 5.0, -30.0) - eye
+		var seeds: Array = NACHBAU_SEEDS
+		var gap := 24.0
 		for i in seeds.size():
 			var mesh: Mesh = high if q else _nachbau_mesh(seeds[i], false)
 			_nachbau_tree(mesh, Vector3((i - (seeds.size() - 1) * 0.5) * gap, 0.0, -30.0), i * 1.3 if q else 0.0, _laub_tint(seeds[i]))
@@ -390,9 +378,7 @@ func _make_nachbau() -> void:
 			_nachbau_tree(high, Vector3(t[0], 0.0, t[1]), t[2], tint)
 	else:
 		# turn Baum A so its crown leans as in the still: a direction at angle a in the tree lies at a - turn in the world
-		var b_or_c := _weg == "c" or _weg.begins_with("b")
-		var lean := Kit.hero_lean(NACHBAU_SEED) if b_or_c else Kit.tiers_lean("res://data/nachbau/baum_%d.json" % NACHBAU_SEED)
-		var turn := lean - atan2(NACHBAU_LEAN.y, NACHBAU_LEAN.x)
+		var turn := Kit.hero_lean(NACHBAU_SEED) - atan2(NACHBAU_LEAN.y, NACHBAU_LEAN.x)
 		_nachbau_tree(high, Vector3(-9.0, 0.0, -15.5), turn, tint)
 		for i in NACHBAU_BACK.size():
 			var t: Array = NACHBAU_BACK[i]
@@ -413,22 +399,14 @@ func _make_nachbau() -> void:
 	_capture_at = [0.0]
 
 
-## A tree of the lab: Weg C (Kit.hero_c) or the parked way with its crown from Blender (data/nachbau/baum_<seed>.json,
-## tools/nachbau_krone_blender.py).
+## A tree of the lab after Weg B (Kit.hero_b, data/baumarten.json).
 func _nachbau_mesh(seed_value: int, low: bool) -> ArrayMesh:
-	var mesh: ArrayMesh
-	if _weg == "c":
-		mesh = Kit.hero_c(seed_value, low, mats["nature_a"])
-	elif _weg.begins_with("b"):
-		if _arten.is_empty():
-			_arten = JSON.parse_string(FileAccess.get_file_as_string("res://data/baumarten.json"))
-		# Baum A itself is the dome of the target picture on a gnarled, twisted trunk; the other trees take their forms
-		# from the seed
-		var a := seed_value == NACHBAU_SEED
-		mesh = Kit.hero_b(seed_value, low, mats["nature_a"], _arten["baum_a"], "kuppel" if a else "", "gedreht" if a else "")
-	else:
-		mesh = Kit.hero_tiers("res://data/nachbau/baum_%d.json" % seed_value, low, mats["nature_a"], _toon["crown_n"],
-			int(_toon["tuft_cards"]))
+	if _arten.is_empty():
+		_arten = JSON.parse_string(FileAccess.get_file_as_string("res://data/baumarten.json"))
+	# Baum A itself is the dome of the target picture on a gnarled, twisted trunk; the other trees take their forms from
+	# the seed
+	var a := seed_value == NACHBAU_SEED
+	var mesh := Kit.hero_b(seed_value, low, mats["nature_a"], _arten["baum_a"], "kuppel" if a else "", "gedreht" if a else "")
 	if not low:
 		# the budget for the tablet: at most 3000 triangles for a tree near by
 		print("Krone %d: %d Dreiecke" % [seed_value, mesh.surface_get_array_index_len(0) / 3])
@@ -462,7 +440,6 @@ func _eiche_mesh(toon: bool) -> ArrayMesh:
 			t.set_shader_parameter("leaf_normal", null)
 			t.set_shader_parameter("alpha_cut", 0.85)
 			t.set_shader_parameter("wind_strength", 0.0)
-			t.set_shader_parameter("face_camera", false)
 			t.set_shader_parameter("toon_top", 2.0)
 			mesh.surface_set_material(i, t)
 		print("Eiche, %s: %d Dreiecke" % ["Laub" if leaves else "Rinde", mesh.surface_get_array_index_len(i) / 3])
@@ -605,9 +582,9 @@ func _read_args() -> void:
 					push_warning("Das Blattbild der Eiche fehlt (%s), das Labor zeigt Weg B." % NACHBAU_EICHE)
 					_weg = "b"
 				if _weg.begins_with("eiche") and not ResourceLoader.exists(NACHBAU_EICHE + "TFF_Oak_Tree_01A.fbx"):
-					# bought, not in the repository: without it the lab shows Weg (d)
-					push_warning("Die Eiche fehlt (%s), das Labor zeigt Weg (d)." % NACHBAU_EICHE)
-					_weg = "d"
+					# bought, not in the repository: without it the lab shows Weg B
+					push_warning("Die Eiche fehlt (%s), das Labor zeigt Weg B." % NACHBAU_EICHE)
+					_weg = "b"
 			"--land":
 				land = LAND_ARGS.find(val)
 			"--jahreszeit":
@@ -718,9 +695,7 @@ func _apply_light() -> void:
 	var key := light + "_vorher" if look_vorher and LOOKS.has(light + "_vorher") else light
 	look = LOOKS[key].duplicate()
 	look["warmth"] = 1.0
-	if _nachbau != "" and _weg == "c":
-		look.merge(NACHBAU_C_LOOK, true)
-	if _nachbau != "" and _weg.begins_with("b"):
+	if _nachbau != "":
 		look.merge(NACHBAU_B_LOOK, true)
 	look.merge(_look_args, true)
 	_apply_look()

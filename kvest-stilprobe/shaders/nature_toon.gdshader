@@ -1,9 +1,9 @@
 // Baum A of the reconstruction lab (docs/nachbau-baum.md): bark and leaf cards in one material, like nature.gdshader,
-// but the leaves have a light of their own (light() below): a hard step between light and shadow, warm yellow green
-// on the sunlit side, deep dark olive in the shade, darker towards the inside of the crown, and light from behind at
-// the rim. The leaf picture is neutral (tiny leaves in a few greens, no light painted in, tools/nachbau_laub_blender.py);
-// the normals come from the tiers of the crown (tools/nachbau_krone_blender.py, Kit.hero_tiers), so the crown is lit
-// like its tiers and not like single cards. The cards turn to the camera and stay upright (CUSTOM0, see Kit.Builder).
+// but the leaves have a light of their own (light() below): three soft steps between light and shadow in the colours of
+// the season (data/laubfarben.json), darker towards the inside of the crown, and light from behind at the rim. The leaf
+// picture has no light painted in (tools/nachbau_blatt_b.py); the normals come from the masses of leaves and the crown
+// (Kit.hero_b), so the crown is lit like its masses and not like single cards. The cards stand fixed in space; in the
+// distance they take the normal of the whole crown (CUSTOM0.w and UV2.y, see Kit.Builder.crown_normal).
 // COLOR.a = 1: leaf card (COLOR.r = shade inside the crown, COLOR.g = how high in its tuft it sits, 0 at the bottom,
 // COLOR.b = 0 on the underside of the crown, where no light comes from above).
 // COLOR.a = 0: bark in the vertex colour.
@@ -59,7 +59,6 @@ uniform float toon_ambient = 0.9;
 // how much of the colour of the leaf picture stays (1: all of it): the greens of the picture are strong, and the leaves
 // of the still are a greyer olive in the shade and an ochre yellow in the light
 uniform float toon_sat = 0.6;
-uniform bool face_camera = true;
 // how far leaf cards thin out that the camera sees almost from their edge (0: not at all), as in nature.gdshader: fixed
 // cards (Weg C) seen like that show as streaks. Only for the camera, not for the shadows.
 uniform float edge_fade = 0.0;
@@ -95,9 +94,6 @@ varying float v_dist;
 
 void vertex() {
 	vec3 centre = VERTEX;
-	if (face_camera && CUSTOM0.z > 0.5) {
-		VERTEX += normalize(INV_VIEW_MATRIX[0].xyz) * CUSTOM0.x + normalize(INV_VIEW_MATRIX[1].xyz) * CUSTOM0.y;
-	}
 	vec3 root = MODEL_MATRIX[3].xyz;
 	float w = UV2.x * wind_strength;
 	float ph = INSTANCE_CUSTOM.a * 6.2831;
