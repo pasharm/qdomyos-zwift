@@ -33,6 +33,13 @@ uniform float leaf_glow = 0.32;
 // how far the light wraps around a crown (ROUGHNESS with diffuse_lambert_wrap): high is soft and flat, low gives a
 // crown a sunlit side and a shaded side (the light mood)
 uniform float leaf_wrap = 0.85;
+// how far leaf cards thin out that the camera sees almost from their edge (0: not at all): seen like that, a card
+// smears its leaves into streaks. Only for the camera, not for the shadows.
+uniform float edge_fade = 0.0;
+// leaf cards that turn to the camera (Baum A of the reconstruction lab, Kit.hero): their corners sit in the middle of the
+// card, CUSTOM0.xy say how far right and up each corner lies (CUSTOM0.z = 1 marks them). They stay upright, so the light
+// painted into them stays on top; in the sun's shadow pass they turn to the sun.
+uniform bool face_camera = false;
 // the mip level of the leaves in the sun's shadow pass, about that of the coarse shadow map
 const float SHADOW_LOD = 5.0;
 // +1: these models come in, -1: they go, 0: they stay; lod_mix: how far the change has come (0 .. 1)
@@ -45,6 +52,9 @@ varying vec3 v_n;
 varying float v_haze;
 
 void vertex() {
+	if (face_camera && CUSTOM0.z > 0.5) {
+		VERTEX += normalize(INV_VIEW_MATRIX[0].xyz) * CUSTOM0.x + normalize(INV_VIEW_MATRIX[1].xyz) * CUSTOM0.y;
+	}
 	vec3 root = MODEL_MATRIX[3].xyz;
 	float w = UV2.x * wind_strength;
 	float ph = INSTANCE_CUSTOM.a * 6.2831;
@@ -90,6 +100,14 @@ void fragment() {
 		// through the crowns than the coarse one further away, and their shadows on the ground changed at a line
 		if (PROJECTION_MATRIX[3][3] > 0.5) {
 			a = textureLod(leaf_tex, UV, SHADOW_LOD).a * (1.0 + SHADOW_LOD * 0.25);
+		} else if (edge_fade > 0.0) {
+			// the plane of the card from the change of the position from pixel to pixel; built with care, as the normals
+			// above (with half precision the cross product can vanish: then the card stays as it is)
+			vec3 face = cross(dFdx(VERTEX), dFdy(VERTEX));
+			float face_len = length(face);
+			float eye_len = length(VERTEX);
+			float facing = face_len > 1e-12 && eye_len > 1e-4 ? abs(dot(face / face_len, VERTEX / eye_len)) : 1.0;
+			a *= mix(1.0, smoothstep(0.08, 0.45, facing), edge_fade);
 		}
 		if (a < alpha_cut) {
 			discard;
