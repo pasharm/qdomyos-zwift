@@ -727,9 +727,21 @@ import QtQuick 2.12 as Quick212
             }
         }
 
-        // QtQuick 2.7 of this file has no pointer handlers
-        Quick212.TapHandler {
-            onTapped: settingsPane.dropTextFocus()
+        // A tap on empty space of the page (between the sections, beside a description, below the
+        // last search result) drops the focus too, as in other apps: nothing there ever takes it.
+        // An item of the Flickable behind its content, as big as the page - not a handler declared
+        // here: the Flickable gives such a handler to its content item (addPointerHandler,
+        // qquickflickable.cpp), which is only as tall as the content, and a tap below a short list
+        // of results would miss it. The content is above this item, so a tap on a switch, a field
+        // or a section goes to that control as before; the grab of the handler is passive and the
+        // Flickable filters the touches of its children, so a drag still scrolls the page.
+        Item {
+            parent: settingsPane.contentItem
+            anchors.fill: parent
+            z: -1
+            Handlers.TapHandler {
+                onTapped: settingsPane.dropTextFocus()
+            }
         }
 
         function showSettingsSearch() {
