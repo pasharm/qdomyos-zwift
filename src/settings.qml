@@ -10981,33 +10981,21 @@ import QtQuick 2.12 as Quick212
                         Layout.fillWidth: true
                         color: window.ui.modern ? window.ui.textMuted : Material.color(Material.Lime)
                     }
-                    UiSettingsRow {
-                        Label {
-                            Layout.columnSpan: parent.stackedRow ? parent.columns : 1
-                            text: qsTr("Virtual Gearing Profile")
-                            wrapMode: window.ui.modern ? Text.WordWrap : window.labelWrap
-                            Layout.fillWidth: true
-                        }
-                        UiComboBox {
-                            Accessible.name: qsTr("Virtual Gearing Profile") + ": " + displayText
-                            model: [qsTr("Mixed Terrain (1×24)"), qsTr("Flat"),
-                                    qsTr("All-Arounder"), qsTr("Climbing")]
-                            currentIndex: settings.rouvy_virtual_gearing_profile
-                            Layout.fillHeight: false
-                            Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
-                            onActivated: settings.rouvy_virtual_gearing_profile = currentIndex
-                        }
+                    Label {
+                        text: qsTr("Virtual Gearing Profile")
+                        Layout.fillWidth: true
+                    }
+                    UiComboBox {
+                        Accessible.name: qsTr("Virtual Gearing Profile") + ": " + displayText
+                        Layout.fillWidth: true
+                        model: [qsTr("Mixed Terrain (1×24)"), qsTr("Flat"),
+                                qsTr("All-Arounder"), qsTr("Climbing")]
+                        currentIndex: settings.rouvy_virtual_gearing_profile
+                        onActivated: settings.rouvy_virtual_gearing_profile = currentIndex
                     }
                     Label {
                         text: qsTr("Select the same sequential gearing profile as in Rouvy.")
-                        font.bold: !window.ui.modern
-                        font.italic: !window.ui.modern
-                        font.pixelSize: window.fontHint
-                        bottomPadding: window.hintGap
-                        textFormat: Text.PlainText
                         wrapMode: Text.WordWrap
-                        verticalAlignment: Text.AlignVCenter
-                        Layout.alignment: Qt.AlignLeft | Qt.AlignTop
                         Layout.fillWidth: true
                         color: window.ui.modern ? window.ui.textMuted : Material.color(Material.Lime)
                     }
