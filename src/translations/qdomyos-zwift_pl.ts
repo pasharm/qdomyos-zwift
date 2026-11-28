@@ -403,14 +403,6 @@ Czy chcesz włączyć wymagane usługi?</translation>
         <translation>Ta aplikacja powinna automatycznie połączyć się z rowerem, bieżnią lub ergometrem wioślarskim. &lt;b&gt;Jeśli tak się nie stanie, sprawdź&lt;/b&gt;:&lt;br&gt;1) aplikacja Echelon/Domyos MUSI być zamknięta podczas działania qdomyos-zwift;&lt;br&gt;2) Bluetooth i uprawnienia do Bluetooth MUSZĄ być włączone&lt;br&gt;3) urządzenie – rower, bieżnia lub ergometr wioślarski – musi być włączone PRZED uruchomieniem tej aplikacji&lt;br&gt;4) spróbuj ponownie uruchomić urządzenie&lt;br&gt;&lt;br&gt;Jeśli rower lub bieżnia rozłącza się co 30 sekund, spróbuj wyłączyć ustawienie „urządzenie wirtualne” na lewym pasku.&lt;br&gt;&lt;br&gt;W razie problemów napisz do mnie na adres roberto.viola83@gmail.com.&lt;br&gt;&lt;br&gt;&lt;b&gt;Miłej jazdy!&lt;/b&gt;&lt;br/ &gt;&lt;i&gt;QZ wyraźnie wyłącza odpowiedzialność za&lt;br&gt;szkody uboczne lub następcze i nie ponosi&lt;br&gt;odpowiedzialności za żadne straty&lt;br&gt;ani szkody poniesione przez jakąkolwiek osobę w wyniku&lt;br&gt;używania lub niewłaściwego używania aplikacji.&lt;/i&gt;&lt;br&gt;&lt;br&gt;Roberto Viola</translation>
     </message>
     <message>
-        <source>Equipment not found</source>
-        <translation>Nie znaleziono sprzętu</translation>
-    </message>
-    <message>
-        <source>Turn on your bike, treadmill or rower, then tap the Bluetooth icon at the top to search again.</source>
-        <translation>Włącz rower, bieżnię lub ergometr wioślarski, a potem dotknij ikony Bluetooth u góry, aby wyszukać ponownie.</translation>
-    </message>
-    <message>
         <source>Looking for your equipment…</source>
         <translation>Szukanie sprzętu…</translation>
     </message>
@@ -421,6 +413,14 @@ Czy chcesz włączyć wymagane usługi?</translation>
     <message>
         <source>Not connecting?</source>
         <translation>Brak połączenia?</translation>
+    </message>
+    <message>
+        <source>Equipment not found</source>
+        <translation>Nie znaleziono sprzętu</translation>
+    </message>
+    <message>
+        <source>Turn on your bike, treadmill or rower, then tap the Bluetooth icon at the top to search again.</source>
+        <translation>Włącz rower, bieżnię lub ergometr wioślarski, a potem dotknij ikony Bluetooth u góry, aby wyszukać ponownie.</translation>
     </message>
 </context>
 <context>
@@ -1183,6 +1183,10 @@ Zaktualizować ustawienia QZ?</translation>
     <message>
         <source>YPOO M5 initialization failed; reconnect required</source>
         <translation>Inicjalizacja YPOO M5 nie powiodła się; wymagane ponowne połączenie</translation>
+    </message>
+    <message>
+        <source>Coach S connected!</source>
+        <translation>Coach S połączony!</translation>
     </message>
 </context>
 <context>
@@ -2429,6 +2433,26 @@ Zaktualizować ustawienia QZ?</translation>
         <translation>1 mila</translation>
     </message>
     <message>
+        <source>Full screen</source>
+        <translation>Pełny ekran</translation>
+    </message>
+    <message>
+        <source>Exit full screen</source>
+        <translation>Zamknij pełny ekran</translation>
+    </message>
+    <message>
+        <source>Swipe left or right to switch charts</source>
+        <translation>Przesuń w lewo lub w prawo, aby przełączać wykresy</translation>
+    </message>
+    <message>
+        <source>A workout named {name} already exists. Replace it?</source>
+        <translation>Trening o nazwie {name} już istnieje. Zastąpić go?</translation>
+    </message>
+    <message>
+        <source>Replace</source>
+        <translation>Zastąp</translation>
+    </message>
+    <message>
         <source>AVG</source>
         <translation>ŚR.</translation>
     </message>
@@ -2573,26 +2597,6 @@ Zaktualizować ustawienia QZ?</translation>
     <message>
         <source>min/mi</source>
         <translation>min/mi</translation>
-    </message>
-    <message>
-        <source>Full screen</source>
-        <translation>Pełny ekran</translation>
-    </message>
-    <message>
-        <source>Exit full screen</source>
-        <translation>Zamknij pełny ekran</translation>
-    </message>
-    <message>
-        <source>Swipe left or right to switch charts</source>
-        <translation>Przesuń w lewo lub w prawo, aby przełączać wykresy</translation>
-    </message>
-    <message>
-        <source>A workout named {name} already exists. Replace it?</source>
-        <translation>Trening o nazwie {name} już istnieje. Zastąpić go?</translation>
-    </message>
-    <message>
-        <source>Replace</source>
-        <translation>Zastąp</translation>
     </message>
     <message>
         <source>lvl</source>
@@ -5382,8 +5386,36 @@ Zezwolić QZ na zmianę tej wartości?
         <translation>Resetuj</translation>
     </message>
     <message>
+        <source>Reset section?</source>
+        <translation>Zresetować sekcję?</translation>
+    </message>
+    <message>
+        <source>%1 settings in “%2” go back to their default values.</source>
+        <translation>Ustawienia w sekcji „%2” (%1) wrócą do wartości domyślnych.</translation>
+    </message>
+    <message>
+        <source>%1 settings reset</source>
+        <translation>Zresetowano ustawienia: %1</translation>
+    </message>
+    <message>
+        <source>Add Up Quick Resistance Taps</source>
+        <translation>Sumuj szybkie dotknięcia oporu</translation>
+    </message>
+    <message>
+        <source>Bikes that report their resistance back take about a second to confirm a new level, so several quick taps on the resistance +/- buttons change it by only one. Enable this setting to add the taps up: 3 quick taps change the resistance by 3. Default is off.</source>
+        <translation>Rowery, które odsyłają bieżący opór, potwierdzają nowy poziom po około sekundzie, więc kilka szybkich dotknięć przycisków oporu +/- zmienia go tylko o jeden. Włącz to ustawienie, aby dotknięcia się sumowały: 3 szybkie dotknięcia zmienią opór o 3. Domyślnie: wyłączone.</translation>
+    </message>
+    <message>
+        <source>QZ opens FS- devices as treadmills unless &quot;Fit Plus Bike&quot; is on. When an FS- device also reports bike data, QZ asks whether it is a bike; answering No turns this question off. Not shown in the settings page.</source>
+        <translation>QZ otwiera urządzenia FS- jako bieżnie, chyba że włączono „Rower Fit Plus”. Gdy urządzenie FS- przesyła też dane roweru, QZ pyta, czy to rower; odpowiedź „Nie” wyłącza to pytanie. Nie jest wyświetlane na stronie ustawień.</translation>
+    </message>
+    <message>
         <source>Settings in “%2” that go back to their default values: %1</source>
         <translation>Ustawienia w sekcji „%2” (%1) wrócą do wartości domyślnych.</translation>
+    </message>
+    <message>
+        <source>Reset section</source>
+        <translation>Resetuj sekcję</translation>
     </message>
     <message>
         <source>Choose Auto to follow your device language, or pick a specific language for QZ.</source>
@@ -8266,131 +8298,6 @@ Domyślnie: A = -0.96, B = 1.33</translation>
         <translation>Usuwa z urządzenia wszystkie dzienniki QZ, pliki QZ .fit oraz obrazy QZ (zapisywane przez QZ dla każdej sesji), zachowując zapisane profile i ustawienia.</translation>
     </message>
     <message>
-        <source>Modern interface</source>
-        <translation>Nowoczesny interfejs</translation>
-    </message>
-    <message>
-        <source>New look of the main screen, the side menu, the settings and the wizard. Turn it off to get the classic look back.</source>
-        <translation>Nowy wygląd ekranu głównego, menu bocznego, ustawień i kreatora. Wyłącz, aby przywrócić klasyczny wygląd.</translation>
-    </message>
-    <message>
-        <source>Snap tiles to rows</source>
-        <translation>Przyciąganie kafelków do rzędów</translation>
-    </message>
-    <message>
-        <source>When the tiles on the main screen stop scrolling, they settle on a whole row or on the end of the list, so no tile is cut in half.</source>
-        <translation>Gdy kafelki na ekranie głównym przestają się przewijać, zatrzymują się na pełnym rzędzie lub na końcu listy, więc żaden kafelek nie jest ucięty w połowie.</translation>
-    </message>
-    <message>
-        <source>Buttons follow the workout state</source>
-        <translation>Przyciski według stanu treningu</translation>
-    </message>
-    <message>
-        <source>Modern interface: one wide Start or Pause button, while paused Resume and Stop. In any look the paused button says Resume. Off: Start/Pause and Stop side by side, and the paused button says Start.</source>
-        <translation>Nowoczesny interfejs: jeden szeroki przycisk Start lub Pauza, podczas pauzy Wznów i Stop. W każdym wyglądzie przycisk podczas pauzy to Wznów. Wyłączone: Start/Pauza i Stop obok siebie, a przycisk podczas pauzy to Start.</translation>
-    </message>
-    <message>
-        <source>Theme</source>
-        <translation>Motyw</translation>
-    </message>
-    <message>
-        <source>Graphite</source>
-        <translation>Grafitowy</translation>
-    </message>
-    <message>
-        <source>Midnight blue</source>
-        <translation>Granatowy</translation>
-    </message>
-    <message>
-        <source>Accent color</source>
-        <translation>Kolor akcentu</translation>
-    </message>
-    <message>
-        <source>Text size</source>
-        <translation type="vanished">Rozmiar tekstu</translation>
-    </message>
-    <message>
-        <source>Size of the text of the modern interface, in percent, from 80 to 170. The default is 100.</source>
-        <translation type="vanished">Rozmiar tekstu nowoczesnego interfejsu w procentach, od 80 do 170. Domyślnie: 100.</translation>
-    </message>
-    <message>
-        <source>Appearance</source>
-        <translation>Wygląd</translation>
-    </message>
-    <message>
-        <source>As on the phone</source>
-        <translation>Jak w telefonie</translation>
-    </message>
-    <message>
-        <source>Dark</source>
-        <translation>Ciemny</translation>
-    </message>
-    <message>
-        <source>Light</source>
-        <extracomment>Colour theme: the light one (not &quot;easy&quot; as in the effort scale)</extracomment>
-        <translation>Jasny</translation>
-    </message>
-    <message>
-        <source>Black / white</source>
-        <translation>Czarny / biały</translation>
-    </message>
-    <message>
-        <source>Wallpaper color</source>
-        <translation>Kolor tapety</translation>
-    </message>
-    <message>
-        <source>Violet</source>
-        <translation>Fioletowy</translation>
-    </message>
-    <message>
-        <source>Blue</source>
-        <translation>Niebieski</translation>
-    </message>
-    <message>
-        <source>Teal</source>
-        <translation>Morski</translation>
-    </message>
-    <message>
-        <source>Green</source>
-        <translation>Zielony</translation>
-    </message>
-    <message>
-        <source>Orange</source>
-        <translation>Pomarańczowy</translation>
-    </message>
-    <message>
-        <source>Pink</source>
-        <translation>Różowy</translation>
-    </message>
-    <message>
-        <source>Reset section</source>
-        <translation>Resetuj sekcję</translation>
-    </message>
-    <message>
-        <source>Reset section?</source>
-        <translation>Zresetować sekcję?</translation>
-    </message>
-    <message>
-        <source>%1 settings in “%2” go back to their default values.</source>
-        <translation>Ustawienia w sekcji „%2” (%1) wrócą do wartości domyślnych.</translation>
-    </message>
-    <message>
-        <source>%1 settings reset</source>
-        <translation>Zresetowano ustawienia: %1</translation>
-    </message>
-    <message>
-        <source>Add Up Quick Resistance Taps</source>
-        <translation>Sumuj szybkie dotknięcia oporu</translation>
-    </message>
-    <message>
-        <source>Bikes that report their resistance back take about a second to confirm a new level, so several quick taps on the resistance +/- buttons change it by only one. Enable this setting to add the taps up: 3 quick taps change the resistance by 3. Default is off.</source>
-        <translation>Rowery, które odsyłają bieżący opór, potwierdzają nowy poziom po około sekundzie, więc kilka szybkich dotknięć przycisków oporu +/- zmienia go tylko o jeden. Włącz to ustawienie, aby dotknięcia się sumowały: 3 szybkie dotknięcia zmienią opór o 3. Domyślnie: wyłączone.</translation>
-    </message>
-    <message>
-        <source>QZ opens FS- devices as treadmills unless &quot;Fit Plus Bike&quot; is on. When an FS- device also reports bike data, QZ asks whether it is a bike; answering No turns this question off. Not shown in the settings page.</source>
-        <translation>QZ otwiera urządzenia FS- jako bieżnie, chyba że włączono „Rower Fit Plus”. Gdy urządzenie FS- przesyła też dane roweru, QZ pyta, czy to rower; odpowiedź „Nie” wyłącza to pytanie. Nie jest wyświetlane na stronie ustawień.</translation>
-    </message>
-    <message>
         <source>Hidden on its page right now: change it here</source>
         <translation type="vanished">Obecnie ukryte na swojej stronie: zmień tutaj</translation>
     </message>
@@ -8899,6 +8806,103 @@ Domyślnie: A = -0.96, B = 1.33</translation>
         <translation>Eksperymentalne: QZ stopniowo koryguje ustawianą przez siebie prędkość bieżni na podstawie danych z Runn/Stryd, jeśli sterownik bieżni przekazuje niezależne pomiary prędkości. Wymaga opcji „Używaj prędkości z czujnika mocy”. Domyślnie: wyłączone.</translation>
     </message>
     <message>
+        <source>Modern interface</source>
+        <translation>Nowoczesny interfejs</translation>
+    </message>
+    <message>
+        <source>New look of the main screen, the side menu, the settings and the wizard. Turn it off to get the classic look back.</source>
+        <translation>Nowy wygląd ekranu głównego, menu bocznego, ustawień i kreatora. Wyłącz, aby przywrócić klasyczny wygląd.</translation>
+    </message>
+    <message>
+        <source>Snap tiles to rows</source>
+        <translation>Przyciąganie kafelków do rzędów</translation>
+    </message>
+    <message>
+        <source>When the tiles on the main screen stop scrolling, they settle on a whole row or on the end of the list, so no tile is cut in half.</source>
+        <translation>Gdy kafelki na ekranie głównym przestają się przewijać, zatrzymują się na pełnym rzędzie lub na końcu listy, więc żaden kafelek nie jest ucięty w połowie.</translation>
+    </message>
+    <message>
+        <source>Buttons follow the workout state</source>
+        <translation>Przyciski według stanu treningu</translation>
+    </message>
+    <message>
+        <source>Modern interface: one wide Start or Pause button, while paused Resume and Stop. In any look the paused button says Resume. Off: Start/Pause and Stop side by side, and the paused button says Start.</source>
+        <translation>Nowoczesny interfejs: jeden szeroki przycisk Start lub Pauza, podczas pauzy Wznów i Stop. W każdym wyglądzie przycisk podczas pauzy to Wznów. Wyłączone: Start/Pauza i Stop obok siebie, a przycisk podczas pauzy to Start.</translation>
+    </message>
+    <message>
+        <source>Appearance</source>
+        <translation>Wygląd</translation>
+    </message>
+    <message>
+        <source>As on the phone</source>
+        <translation>Jak w telefonie</translation>
+    </message>
+    <message>
+        <source>Dark</source>
+        <translation>Ciemny</translation>
+    </message>
+    <message>
+        <source>Light</source>
+        <extracomment>Colour theme: the light one (not &quot;easy&quot; as in the effort scale)</extracomment>
+        <translation>Jasny</translation>
+    </message>
+    <message>
+        <source>Theme</source>
+        <translation>Motyw</translation>
+    </message>
+    <message>
+        <source>Graphite</source>
+        <translation>Grafitowy</translation>
+    </message>
+    <message>
+        <source>Black / white</source>
+        <translation>Czarny / biały</translation>
+    </message>
+    <message>
+        <source>Wallpaper color</source>
+        <translation>Kolor tapety</translation>
+    </message>
+    <message>
+        <source>Midnight blue</source>
+        <translation>Granatowy</translation>
+    </message>
+    <message>
+        <source>Accent color</source>
+        <translation>Kolor akcentu</translation>
+    </message>
+    <message>
+        <source>Text size</source>
+        <translation type="vanished">Rozmiar tekstu</translation>
+    </message>
+    <message>
+        <source>Size of the text of the modern interface, in percent, from 80 to 170. The default is 100.</source>
+        <translation type="vanished">Rozmiar tekstu nowoczesnego interfejsu w procentach, od 80 do 170. Domyślnie: 100.</translation>
+    </message>
+    <message>
+        <source>Violet</source>
+        <translation>Fioletowy</translation>
+    </message>
+    <message>
+        <source>Blue</source>
+        <translation>Niebieski</translation>
+    </message>
+    <message>
+        <source>Teal</source>
+        <translation>Morski</translation>
+    </message>
+    <message>
+        <source>Green</source>
+        <translation>Zielony</translation>
+    </message>
+    <message>
+        <source>Orange</source>
+        <translation>Pomarańczowy</translation>
+    </message>
+    <message>
+        <source>Pink</source>
+        <translation>Różowy</translation>
+    </message>
+    <message>
         <source>Tile size:</source>
         <translation>Rozmiar kafelków:</translation>
     </message>
@@ -9029,6 +9033,14 @@ Domyślnie: A = -0.96, B = 1.33</translation>
     <message>
         <source>Use Console Gears</source>
         <translation>Używaj biegów konsoli</translation>
+    </message>
+    <message>
+        <source>Treadmill Calories from Walking/Running Model</source>
+        <translation>Kalorie bieżni z modelu chodu/biegu</translation>
+    </message>
+    <message>
+        <source>Treadmills whose console does not report calories. Calories come from belt speed, incline and your weight, height, age and sex, using a walking model below your walk-to-run speed (set by your height) and a running model above it. Turn off to use the power-based value instead. A console that reports calories, an external power sensor (Stryd etc.), and Calculate Calories from Heart Rate when it is on, still take priority.</source>
+        <translation>Dla bieżni, których konsola nie podaje kalorii. Kalorie są liczone z prędkości taśmy, nachylenia oraz twojej wagi, wzrostu, wieku i płci: poniżej prędkości przejścia z chodu w bieg (zależnej od wzrostu) według modelu chodu, powyżej według modelu biegu. Wyłącz, aby zamiast tego używać wartości opartej na mocy. Kalorie z konsoli, zewnętrzny czujnik mocy (Stryd itp.) oraz Obliczaj kalorie na podstawie tętna (gdy włączone) nadal mają pierwszeństwo.</translation>
     </message>
 </context>
 <context>

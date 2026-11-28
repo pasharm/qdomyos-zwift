@@ -399,14 +399,6 @@ Szeretné bekapcsolni a szükséges szolgáltatásokat?</translation>
         <translation>Az alkalmazásnak automatikusan csatlakoznia kell a kerékpárhoz, futópadhoz vagy evezőgéphez. &lt;b&gt;Ha ez nem történik meg, ellenőrizze a következőket&lt;/b&gt;:&lt;br&gt;1) az Echelon/Domyos alkalmazás legyen BEZÁRVA, amíg a qdomyos-zwift fut;&lt;br&gt;2) a Bluetooth és a Bluetooth-engedélyek legyenek BEKAPCSOLVA&lt;br&gt;3) a kerékpárt, futópadot vagy evezőgépet az alkalmazás indítása ELŐTT kapcsolja be&lt;br&gt;4) próbálja meg újraindítani az eszközét&lt;br&gt;&lt;br&gt;Ha a kerékpár vagy a futópad 30 másodpercenként leválik, próbálja meg kikapcsolni a bal oldali sávban a „virtuális eszköz” beállítást.&lt;br&gt;&lt;br&gt;Probléma esetén nyugodtan írjon nekem: roberto.viola83@gmail.com.&lt;br&gt;&lt;br&gt;&lt;b&gt;Jó edzést!&lt;/b&gt;&lt;br/ &gt;&lt;i&gt;A QZ kifejezetten kizár minden felelősséget&lt;br&gt;a véletlen vagy következményes károkért, és nem vállal&lt;br&gt;felelősséget semmilyen veszteségért&lt;br&gt;vagy kárért, amely bárkit&lt;br&gt;az alkalmazás használata vagy helytelen használata miatt ér.&lt;/i&gt;&lt;br&gt;&lt;br&gt;Roberto Viola</translation>
     </message>
     <message>
-        <source>Equipment not found</source>
-        <translation>Az edzőgép nem található</translation>
-    </message>
-    <message>
-        <source>Turn on your bike, treadmill or rower, then tap the Bluetooth icon at the top to search again.</source>
-        <translation>Kapcsolja be a kerékpárt, a futópadot vagy az evezőgépet, majd az újbóli kereséshez koppintson a felül található Bluetooth-ikonra.</translation>
-    </message>
-    <message>
         <source>Looking for your equipment…</source>
         <translation>Edzőgép keresése…</translation>
     </message>
@@ -417,6 +409,14 @@ Szeretné bekapcsolni a szükséges szolgáltatásokat?</translation>
     <message>
         <source>Not connecting?</source>
         <translation>Nem sikerül csatlakozni?</translation>
+    </message>
+    <message>
+        <source>Equipment not found</source>
+        <translation>Az edzőgép nem található</translation>
+    </message>
+    <message>
+        <source>Turn on your bike, treadmill or rower, then tap the Bluetooth icon at the top to search again.</source>
+        <translation>Kapcsolja be a kerékpárt, a futópadot vagy az evezőgépet, majd az újbóli kereséshez koppintson a felül található Bluetooth-ikonra.</translation>
     </message>
 </context>
 <context>
@@ -1179,6 +1179,10 @@ Szeretné frissíteni a QZ beállításait?</translation>
     <message>
         <source>%1 (HR sensor) not found. Make sure it is on and broadcasting heart rate.</source>
         <translation>%1 (pulzusérzékelő) nem található. Ellenőrizd, hogy be van-e kapcsolva és sugározza-e a pulzusadatokat.</translation>
+    </message>
+    <message>
+        <source>Coach S connected!</source>
+        <translation>Coach S csatlakoztatva!</translation>
     </message>
 </context>
 <context>
@@ -2425,6 +2429,26 @@ Szeretné frissíteni a QZ beállításait?</translation>
         <translation>1 mérföld</translation>
     </message>
     <message>
+        <source>Full screen</source>
+        <translation>Teljes képernyő</translation>
+    </message>
+    <message>
+        <source>Exit full screen</source>
+        <translation>Kilépés a teljes képernyőből</translation>
+    </message>
+    <message>
+        <source>Swipe left or right to switch charts</source>
+        <translation>A diagramok közötti váltáshoz pöccintsen balra vagy jobbra</translation>
+    </message>
+    <message>
+        <source>A workout named {name} already exists. Replace it?</source>
+        <translation>Már van ilyen nevű edzés: {name}. Szeretné lecserélni?</translation>
+    </message>
+    <message>
+        <source>Replace</source>
+        <translation>Csere</translation>
+    </message>
+    <message>
         <source>AVG</source>
         <translation>ÁTL</translation>
     </message>
@@ -2569,26 +2593,6 @@ Szeretné frissíteni a QZ beállításait?</translation>
     <message>
         <source>min/mi</source>
         <translation>min/mi</translation>
-    </message>
-    <message>
-        <source>Full screen</source>
-        <translation>Teljes képernyő</translation>
-    </message>
-    <message>
-        <source>Exit full screen</source>
-        <translation>Kilépés a teljes képernyőből</translation>
-    </message>
-    <message>
-        <source>Swipe left or right to switch charts</source>
-        <translation>A diagramok közötti váltáshoz pöccintsen balra vagy jobbra</translation>
-    </message>
-    <message>
-        <source>A workout named {name} already exists. Replace it?</source>
-        <translation>Már van ilyen nevű edzés: {name}. Szeretné lecserélni?</translation>
-    </message>
-    <message>
-        <source>Replace</source>
-        <translation>Csere</translation>
     </message>
     <message>
         <source>lvl</source>
@@ -5381,8 +5385,36 @@ Engedélyezi, hogy a QZ módosítsa ezt az értéket?
         <translation>Visszaállítás</translation>
     </message>
     <message>
+        <source>Reset section?</source>
+        <translation>Visszaállítja a szakaszt?</translation>
+    </message>
+    <message>
+        <source>%1 settings in “%2” go back to their default values.</source>
+        <translation>%1 beállítás visszaáll az alapértelmezett értékére itt: „%2”.</translation>
+    </message>
+    <message>
+        <source>%1 settings reset</source>
+        <translation>%1 beállítás visszaállítva</translation>
+    </message>
+    <message>
+        <source>Add Up Quick Resistance Taps</source>
+        <translation>Gyors koppintások összeadása az ellenállásnál</translation>
+    </message>
+    <message>
+        <source>Bikes that report their resistance back take about a second to confirm a new level, so several quick taps on the resistance +/- buttons change it by only one. Enable this setting to add the taps up: 3 quick taps change the resistance by 3. Default is off.</source>
+        <translation>Azoknak a kerékpároknak, amelyek visszajelzik az ellenállást, körülbelül egy másodpercre van szükségük az új szint megerősítéséhez, ezért az ellenállás +/- gombjainak több gyors megnyomása csak egy szinttel változtatja meg az értéket. Kapcsolja be ezt a beállítást, ha össze szeretné adni a koppintásokat: 3 gyors koppintás 3-mal változtatja meg az ellenállást. Alapértelmezett: ki.</translation>
+    </message>
+    <message>
+        <source>QZ opens FS- devices as treadmills unless &quot;Fit Plus Bike&quot; is on. When an FS- device also reports bike data, QZ asks whether it is a bike; answering No turns this question off. Not shown in the settings page.</source>
+        <translation>A QZ futópadként nyitja meg az FS- kezdetű eszközöket, hacsak nincs bekapcsolva a „Fit Plus kerékpár”. Ha egy FS- eszköz kerékpáradatokat is küld, a QZ megkérdezi, hogy kerékpárról van-e szó; a Nem válasz kikapcsolja ezt a kérdést. A beállítások oldalán nem jelenik meg.</translation>
+    </message>
+    <message>
         <source>Settings in “%2” that go back to their default values: %1</source>
         <translation>%1 beállítás visszaáll az alapértelmezett értékére itt: „%2”.</translation>
+    </message>
+    <message>
+        <source>Reset section</source>
+        <translation>Szakasz visszaállítása</translation>
     </message>
     <message>
         <source>Choose Auto to follow your device language, or pick a specific language for QZ.</source>
@@ -8249,135 +8281,6 @@ Alapértelmezett: A = -0.96, B = 1.33</translation>
         <translation>Törli az eszközről az összes QZ-naplót, QZ .fit-fájlt és QZ-képet (ezeket a fájlokat a QZ minden edzésnél elmenti), a mentett profilok és beállítások viszont megmaradnak.</translation>
     </message>
     <message>
-        <source>Modern interface</source>
-        <translation>Modern felület</translation>
-    </message>
-    <message>
-        <source>New look of the main screen, the side menu, the settings and the wizard. Turn it off to get the classic look back.</source>
-        <translation>A főképernyő, az oldalsó menü, a beállítások és a varázsló új megjelenése. Kapcsolja ki, ha vissza szeretné kapni a klasszikus megjelenést.</translation>
-    </message>
-    <message>
-        <source>Snap tiles to rows</source>
-        <translation>Csempék igazítása a sorokhoz</translation>
-    </message>
-    <message>
-        <source>When the tiles on the main screen stop scrolling, they settle on a whole row or on the end of the list, so no tile is cut in half.</source>
-        <translation>Amikor a főképernyő csempéi görgetés után megállnak, egy teljes sorra vagy a lista végére igazodnak, így egyik csempe sem vágódik ketté.</translation>
-    </message>
-    <message>
-        <source>Buttons follow the workout state</source>
-        <translation>A gombok követik az edzés állapotát</translation>
-    </message>
-    <message>
-        <source>Modern interface: one wide Start or Pause button, while paused Resume and Stop. In any look the paused button says Resume. Off: Start/Pause and Stop side by side, and the paused button says Start.</source>
-        <translation>Modern felület: egy széles Indítás vagy Szünet gomb, szünetben Folytatás és Stop. Szünetben minden megjelenésnél Folytatás olvasható a gombon. Ki: az Indítás/Szünet és a Stop egymás mellett van, és szünetben Indítás olvasható a gombon.</translation>
-    </message>
-    <message>
-        <source>Theme</source>
-        <translation>Téma</translation>
-    </message>
-    <message>
-        <source>Graphite</source>
-        <translation>Grafit</translation>
-    </message>
-    <message>
-        <source>Black (OLED)</source>
-        <translation type="vanished"></translation>
-    </message>
-    <message>
-        <source>Midnight blue</source>
-        <translation>Éjkék</translation>
-    </message>
-    <message>
-        <source>Accent color</source>
-        <translation>Kiemelőszín</translation>
-    </message>
-    <message>
-        <source>Text size</source>
-        <translation type="vanished"></translation>
-    </message>
-    <message>
-        <source>Size of the text of the modern interface, in percent, from 80 to 170. The default is 100.</source>
-        <translation type="vanished"></translation>
-    </message>
-    <message>
-        <source>Appearance</source>
-        <translation>Megjelenés</translation>
-    </message>
-    <message>
-        <source>As on the phone</source>
-        <translation>Mint a telefonon</translation>
-    </message>
-    <message>
-        <source>Dark</source>
-        <translation>Sötét</translation>
-    </message>
-    <message>
-        <source>Light</source>
-        <extracomment>Colour theme: the light one (not &quot;easy&quot; as in the effort scale)</extracomment>
-        <translation>Világos</translation>
-    </message>
-    <message>
-        <source>Black / white</source>
-        <translation>Fekete / fehér</translation>
-    </message>
-    <message>
-        <source>Wallpaper color</source>
-        <translation>Háttérkép színe</translation>
-    </message>
-    <message>
-        <source>Violet</source>
-        <translation>Ibolya</translation>
-    </message>
-    <message>
-        <source>Blue</source>
-        <translation>Kék</translation>
-    </message>
-    <message>
-        <source>Teal</source>
-        <translation>Kékeszöld</translation>
-    </message>
-    <message>
-        <source>Green</source>
-        <translation>Zöld</translation>
-    </message>
-    <message>
-        <source>Orange</source>
-        <translation>Narancs</translation>
-    </message>
-    <message>
-        <source>Pink</source>
-        <translation>Rózsaszín</translation>
-    </message>
-    <message>
-        <source>Reset section</source>
-        <translation>Szakasz visszaállítása</translation>
-    </message>
-    <message>
-        <source>Reset section?</source>
-        <translation>Visszaállítja a szakaszt?</translation>
-    </message>
-    <message>
-        <source>%1 settings in “%2” go back to their default values.</source>
-        <translation>%1 beállítás visszaáll az alapértelmezett értékére itt: „%2”.</translation>
-    </message>
-    <message>
-        <source>%1 settings reset</source>
-        <translation>%1 beállítás visszaállítva</translation>
-    </message>
-    <message>
-        <source>Add Up Quick Resistance Taps</source>
-        <translation>Gyors koppintások összeadása az ellenállásnál</translation>
-    </message>
-    <message>
-        <source>Bikes that report their resistance back take about a second to confirm a new level, so several quick taps on the resistance +/- buttons change it by only one. Enable this setting to add the taps up: 3 quick taps change the resistance by 3. Default is off.</source>
-        <translation>Azoknak a kerékpároknak, amelyek visszajelzik az ellenállást, körülbelül egy másodpercre van szükségük az új szint megerősítéséhez, ezért az ellenállás +/- gombjainak több gyors megnyomása csak egy szinttel változtatja meg az értéket. Kapcsolja be ezt a beállítást, ha össze szeretné adni a koppintásokat: 3 gyors koppintás 3-mal változtatja meg az ellenállást. Alapértelmezett: ki.</translation>
-    </message>
-    <message>
-        <source>QZ opens FS- devices as treadmills unless &quot;Fit Plus Bike&quot; is on. When an FS- device also reports bike data, QZ asks whether it is a bike; answering No turns this question off. Not shown in the settings page.</source>
-        <translation>A QZ futópadként nyitja meg az FS- kezdetű eszközöket, hacsak nincs bekapcsolva a „Fit Plus kerékpár”. Ha egy FS- eszköz kerékpáradatokat is küld, a QZ megkérdezi, hogy kerékpárról van-e szó; a Nem válasz kikapcsolja ezt a kérdést. A beállítások oldalán nem jelenik meg.</translation>
-    </message>
-    <message>
         <source>Hidden on its page right now: change it here</source>
         <translation type="vanished">Jelenleg rejtve van a saját oldalán: itt módosítható.</translation>
     </message>
@@ -8886,6 +8789,107 @@ Alapértelmezett: A = -0.96, B = 1.33</translation>
         <translation>Kísérleti: fokozatosan korrigálja a QZ által vezérelt futópad sebességét a Runn/Stryd visszajelzése alapján, ha az illesztőprogram független mérést ad a gép sebességéről. Szükséges hozzá a „Sebesség a teljesítményérzékelőtől” beállítás. Alapértelmezett: ki.</translation>
     </message>
     <message>
+        <source>Modern interface</source>
+        <translation>Modern felület</translation>
+    </message>
+    <message>
+        <source>New look of the main screen, the side menu, the settings and the wizard. Turn it off to get the classic look back.</source>
+        <translation>A főképernyő, az oldalsó menü, a beállítások és a varázsló új megjelenése. Kapcsolja ki, ha vissza szeretné kapni a klasszikus megjelenést.</translation>
+    </message>
+    <message>
+        <source>Snap tiles to rows</source>
+        <translation>Csempék igazítása a sorokhoz</translation>
+    </message>
+    <message>
+        <source>When the tiles on the main screen stop scrolling, they settle on a whole row or on the end of the list, so no tile is cut in half.</source>
+        <translation>Amikor a főképernyő csempéi görgetés után megállnak, egy teljes sorra vagy a lista végére igazodnak, így egyik csempe sem vágódik ketté.</translation>
+    </message>
+    <message>
+        <source>Buttons follow the workout state</source>
+        <translation>A gombok követik az edzés állapotát</translation>
+    </message>
+    <message>
+        <source>Modern interface: one wide Start or Pause button, while paused Resume and Stop. In any look the paused button says Resume. Off: Start/Pause and Stop side by side, and the paused button says Start.</source>
+        <translation>Modern felület: egy széles Indítás vagy Szünet gomb, szünetben Folytatás és Stop. Szünetben minden megjelenésnél Folytatás olvasható a gombon. Ki: az Indítás/Szünet és a Stop egymás mellett van, és szünetben Indítás olvasható a gombon.</translation>
+    </message>
+    <message>
+        <source>Appearance</source>
+        <translation>Megjelenés</translation>
+    </message>
+    <message>
+        <source>As on the phone</source>
+        <translation>Mint a telefonon</translation>
+    </message>
+    <message>
+        <source>Dark</source>
+        <translation>Sötét</translation>
+    </message>
+    <message>
+        <source>Light</source>
+        <extracomment>Colour theme: the light one (not &quot;easy&quot; as in the effort scale)</extracomment>
+        <translation>Világos</translation>
+    </message>
+    <message>
+        <source>Theme</source>
+        <translation>Téma</translation>
+    </message>
+    <message>
+        <source>Graphite</source>
+        <translation>Grafit</translation>
+    </message>
+    <message>
+        <source>Black (OLED)</source>
+        <translation type="vanished"></translation>
+    </message>
+    <message>
+        <source>Black / white</source>
+        <translation>Fekete / fehér</translation>
+    </message>
+    <message>
+        <source>Wallpaper color</source>
+        <translation>Háttérkép színe</translation>
+    </message>
+    <message>
+        <source>Midnight blue</source>
+        <translation>Éjkék</translation>
+    </message>
+    <message>
+        <source>Accent color</source>
+        <translation>Kiemelőszín</translation>
+    </message>
+    <message>
+        <source>Text size</source>
+        <translation type="vanished"></translation>
+    </message>
+    <message>
+        <source>Size of the text of the modern interface, in percent, from 80 to 170. The default is 100.</source>
+        <translation type="vanished"></translation>
+    </message>
+    <message>
+        <source>Violet</source>
+        <translation>Ibolya</translation>
+    </message>
+    <message>
+        <source>Blue</source>
+        <translation>Kék</translation>
+    </message>
+    <message>
+        <source>Teal</source>
+        <translation>Kékeszöld</translation>
+    </message>
+    <message>
+        <source>Green</source>
+        <translation>Zöld</translation>
+    </message>
+    <message>
+        <source>Orange</source>
+        <translation>Narancs</translation>
+    </message>
+    <message>
+        <source>Pink</source>
+        <translation>Rózsaszín</translation>
+    </message>
+    <message>
         <source>Tile size:</source>
         <translation>Csempeméret:</translation>
     </message>
@@ -9040,6 +9044,14 @@ Alapértelmezett: A = -0.96, B = 1.33</translation>
     <message>
         <source>Use Console Gears</source>
         <translation>Konzol fokozatainak használata</translation>
+    </message>
+    <message>
+        <source>Treadmill Calories from Walking/Running Model</source>
+        <translation>Futópad-kalória séta/futás modellből</translation>
+    </message>
+    <message>
+        <source>Treadmills whose console does not report calories. Calories come from belt speed, incline and your weight, height, age and sex, using a walking model below your walk-to-run speed (set by your height) and a running model above it. Turn off to use the power-based value instead. A console that reports calories, an external power sensor (Stryd etc.), and Calculate Calories from Heart Rate when it is on, still take priority.</source>
+        <translation>Olyan futópadokhoz, amelyek konzolja nem küld kalóriát. A kalória a szalag sebességéből, az emelkedésből, valamint a testsúlyodból, magasságodból, életkorodból és nemedből számolódik: a séta–futás váltási sebességed (a magasságod alapján) alatt sétamodellel, felette futómodellel. Kapcsold ki, ha inkább a teljesítmény alapú értéket használnád. A konzol kalóriája, egy külső teljesítménymérő (Stryd stb.) és a Kalória számítása pulzusból (ha be van kapcsolva) továbbra is elsőbbséget élvez.</translation>
     </message>
 </context>
 <context>

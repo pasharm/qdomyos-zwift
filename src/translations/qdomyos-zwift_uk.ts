@@ -403,14 +403,6 @@ Would you like to enable the required services?</source>
         <translation>Застосунок має сам під’єднатися до вашого велотренажера, бігової доріжки чи гребного тренажера. &lt;b&gt;Якщо цього не сталося, перевірте&lt;/b&gt;:&lt;br&gt;1) застосунок Echelon/Domyos ОБОВ’ЯЗКОВО має бути закритий, поки працює qdomyos-zwift;&lt;br&gt;2) Bluetooth і дозволи для Bluetooth ОБОВ’ЯЗКОВО мають бути ввімкнені&lt;br&gt;3) тренажер слід увімкнути ДО запуску цього застосунку&lt;br&gt;4) спробуйте перезавантажити свій пристрій&lt;br&gt;&lt;br&gt;Якщо велотренажер або доріжка від’єднується кожні 30 секунд, спробуйте вимкнути налаштування «Увімкнути віртуальний пристрій» на лівій панелі.&lt;br&gt;&lt;br&gt;Якщо виникнуть проблеми, сміливо пишіть мені на roberto.viola83@gmail.com.&lt;br&gt;&lt;br&gt;&lt;b&gt;Гарного тренування!&lt;/b&gt;&lt;br/ &gt;&lt;i&gt;QZ прямо відмовляється від відповідальності за&lt;br&gt;випадкові чи непрямі збитки й не несе&lt;br&gt;жодної відповідальності за будь-які втрати&lt;br&gt;чи шкоду, завдані будь-кому внаслідок&lt;br&gt;використання або неправильного використання застосунку.&lt;/i&gt;&lt;br&gt;&lt;br&gt;Roberto Viola</translation>
     </message>
     <message>
-        <source>Equipment not found</source>
-        <translation>Тренажер не знайдено</translation>
-    </message>
-    <message>
-        <source>Turn on your bike, treadmill or rower, then tap the Bluetooth icon at the top to search again.</source>
-        <translation>Увімкніть велотренажер, бігову доріжку або гребний тренажер і натисніть значок Bluetooth угорі, щоб шукати знову.</translation>
-    </message>
-    <message>
         <source>Looking for your equipment…</source>
         <translation>Шукаємо ваш тренажер…</translation>
     </message>
@@ -421,6 +413,14 @@ Would you like to enable the required services?</source>
     <message>
         <source>Not connecting?</source>
         <translation>Не підключається?</translation>
+    </message>
+    <message>
+        <source>Equipment not found</source>
+        <translation>Тренажер не знайдено</translation>
+    </message>
+    <message>
+        <source>Turn on your bike, treadmill or rower, then tap the Bluetooth icon at the top to search again.</source>
+        <translation>Увімкніть велотренажер, бігову доріжку або гребний тренажер і натисніть значок Bluetooth угорі, щоб шукати знову.</translation>
     </message>
 </context>
 <context>
@@ -1183,6 +1183,10 @@ Do you want to update QZ settings?</source>
     <message>
         <source>No heart rate sensor found nearby. Make sure it is on and broadcasting heart rate.</source>
         <translation>Пульсометр поруч не знайдено. Перевірте, що він увімкнений і транслює пульс.</translation>
+    </message>
+    <message>
+        <source>Coach S connected!</source>
+        <translation>Coach S підключено!</translation>
     </message>
 </context>
 <context>
@@ -2381,26 +2385,6 @@ Do you want to update QZ settings?</source>
         <translation>хв/милю</translation>
     </message>
     <message>
-        <source>Full screen</source>
-        <translation>На весь екран</translation>
-    </message>
-    <message>
-        <source>Exit full screen</source>
-        <translation>Згорнути</translation>
-    </message>
-    <message>
-        <source>Swipe left or right to switch charts</source>
-        <translation>Гортайте вліво або вправо, щоб перемикати графіки</translation>
-    </message>
-    <message>
-        <source>A workout named {name} already exists. Replace it?</source>
-        <translation>Тренування з назвою {name} вже є. Замінити його?</translation>
-    </message>
-    <message>
-        <source>Replace</source>
-        <translation>Замінити</translation>
-    </message>
-    <message>
         <source>lvl</source>
         <translation>рів.</translation>
     </message>
@@ -2427,6 +2411,26 @@ Do you want to update QZ settings?</source>
     <message>
         <source>1 Mile</source>
         <translation>1 миля</translation>
+    </message>
+    <message>
+        <source>Full screen</source>
+        <translation>На весь екран</translation>
+    </message>
+    <message>
+        <source>Exit full screen</source>
+        <translation>Згорнути</translation>
+    </message>
+    <message>
+        <source>Swipe left or right to switch charts</source>
+        <translation>Гортайте вліво або вправо, щоб перемикати графіки</translation>
+    </message>
+    <message>
+        <source>A workout named {name} already exists. Replace it?</source>
+        <translation>Тренування з назвою {name} вже є. Замінити його?</translation>
+    </message>
+    <message>
+        <source>Replace</source>
+        <translation>Замінити</translation>
     </message>
     <message>
         <source>Peloton Workout in progress!</source>
@@ -5317,8 +5321,36 @@ No: QZ turns on Without Wheel Diameter Protocol (Settings &gt; Bike Options &gt;
         <translation>Скинути</translation>
     </message>
     <message>
+        <source>Reset section?</source>
+        <translation>Скинути розділ?</translation>
+    </message>
+    <message>
+        <source>%1 settings in “%2” go back to their default values.</source>
+        <translation>Налаштування розділу «%2» (%1) повернуться до типових значень.</translation>
+    </message>
+    <message>
+        <source>%1 settings reset</source>
+        <translation>Скинуто налаштувань: %1</translation>
+    </message>
+    <message>
+        <source>Add Up Quick Resistance Taps</source>
+        <translation>Підсумовувати швидкі натискання опору</translation>
+    </message>
+    <message>
+        <source>Bikes that report their resistance back take about a second to confirm a new level, so several quick taps on the resistance +/- buttons change it by only one. Enable this setting to add the taps up: 3 quick taps change the resistance by 3. Default is off.</source>
+        <translation>Велотренажери, які повідомляють поточний опір, підтверджують новий рівень приблизно за секунду, тому кілька швидких натискань на кнопки опору +/- змінюють його лише на одиницю. Увімкніть це налаштування, щоб натискання підсумовувалися: 3 швидкі натискання змінять опір на 3. Типово вимкнено.</translation>
+    </message>
+    <message>
+        <source>QZ opens FS- devices as treadmills unless &quot;Fit Plus Bike&quot; is on. When an FS- device also reports bike data, QZ asks whether it is a bike; answering No turns this question off. Not shown in the settings page.</source>
+        <translation>QZ відкриває пристрої FS- як бігові доріжки, якщо не ввімкнено «Fit Plus Bike». Коли пристрій FS- передає й дані велотренажера, QZ питає, чи це велотренажер; відповідь «Ні» вимикає це питання. На сторінці налаштувань не показується.</translation>
+    </message>
+    <message>
         <source>Settings in “%2” that go back to their default values: %1</source>
         <translation>Налаштування розділу «%2» (%1) повернуться до типових значень.</translation>
+    </message>
+    <message>
+        <source>Reset section</source>
+        <translation>Скинути розділ</translation>
     </message>
     <message>
         <source>Choose Auto to follow your device language, or pick a specific language for QZ.</source>
@@ -7361,6 +7393,107 @@ Please enter it below:</source>
         <translation>Номер цього графіка в історії тренувань. Порядок змінюють кнопками вгору та вниз у розділі «Загальні параметри інтерфейсу».</translation>
     </message>
     <message>
+        <source>Modern interface</source>
+        <translation>Новий інтерфейс</translation>
+    </message>
+    <message>
+        <source>New look of the main screen, the side menu, the settings and the wizard. Turn it off to get the classic look back.</source>
+        <translation>Новий вигляд головного екрана, бічного меню, налаштувань і майстра. Вимкніть, щоб повернути класичний вигляд.</translation>
+    </message>
+    <message>
+        <source>Snap tiles to rows</source>
+        <translation>Прилипання плиток до рядів</translation>
+    </message>
+    <message>
+        <source>When the tiles on the main screen stop scrolling, they settle on a whole row or on the end of the list, so no tile is cut in half.</source>
+        <translation>Коли плитки на головному екрані перестають прокручуватися, вони стають рівно по ряду або по кінцю списку, і жодна плитка не обрізана.</translation>
+    </message>
+    <message>
+        <source>Buttons follow the workout state</source>
+        <translation>Кнопки за станом тренування</translation>
+    </message>
+    <message>
+        <source>Modern interface: one wide Start or Pause button, while paused Resume and Stop. In any look the paused button says Resume. Off: Start/Pause and Stop side by side, and the paused button says Start.</source>
+        <translation>Новий інтерфейс: одна широка кнопка «Старт» або «Пауза», на паузі – «Продовжити» і «Стоп». У будь-якому вигляді на паузі кнопка називається «Продовжити» або, якщо не вміщується, «Далі». Вимкнено: «Старт/Пауза» і «Стоп» поруч, на паузі кнопка називається «Старт».</translation>
+    </message>
+    <message>
+        <source>Appearance</source>
+        <translation>Оформлення</translation>
+    </message>
+    <message>
+        <source>As on the phone</source>
+        <translation>Як у системі</translation>
+    </message>
+    <message>
+        <source>Dark</source>
+        <translation>Темне</translation>
+    </message>
+    <message>
+        <source>Light</source>
+        <extracomment>Colour theme: the light one (not &quot;easy&quot; as in the effort scale)</extracomment>
+        <translation>Світле</translation>
+    </message>
+    <message>
+        <source>Theme</source>
+        <translation>Тема</translation>
+    </message>
+    <message>
+        <source>Graphite</source>
+        <translation>Графіт</translation>
+    </message>
+    <message>
+        <source>Black (OLED)</source>
+        <translation type="vanished">Чорна (OLED)</translation>
+    </message>
+    <message>
+        <source>Black / white</source>
+        <translation>Чорна / біла</translation>
+    </message>
+    <message>
+        <source>Wallpaper color</source>
+        <translation>Колір шпалер</translation>
+    </message>
+    <message>
+        <source>Midnight blue</source>
+        <translation>Темно-синя</translation>
+    </message>
+    <message>
+        <source>Accent color</source>
+        <translation>Акцентний колір</translation>
+    </message>
+    <message>
+        <source>Text size</source>
+        <translation type="vanished">Розмір тексту</translation>
+    </message>
+    <message>
+        <source>Size of the text of the modern interface, in percent, from 80 to 170. The default is 100.</source>
+        <translation type="vanished">Розмір тексту нового інтерфейсу у відсотках, від 80 до 170. Типово – 100.</translation>
+    </message>
+    <message>
+        <source>Violet</source>
+        <translation>Фіолетовий</translation>
+    </message>
+    <message>
+        <source>Blue</source>
+        <translation>Синій</translation>
+    </message>
+    <message>
+        <source>Teal</source>
+        <translation>Бірюзовий</translation>
+    </message>
+    <message>
+        <source>Green</source>
+        <translation>Зелений</translation>
+    </message>
+    <message>
+        <source>Orange</source>
+        <translation>Помаранчевий</translation>
+    </message>
+    <message>
+        <source>Pink</source>
+        <translation>Рожевий</translation>
+    </message>
+    <message>
         <source>Tile size:</source>
         <translation>Розмір плиток:</translation>
     </message>
@@ -8757,135 +8890,6 @@ Default: A = -0.96, B = 1.33</source>
         <translation>Видаляє з пристрою всі журнали QZ, файли .fit і зображення QZ (QZ зберігає їх для кожного тренування), не зачіпаючи збережених профілів і налаштувань.</translation>
     </message>
     <message>
-        <source>Modern interface</source>
-        <translation>Новий інтерфейс</translation>
-    </message>
-    <message>
-        <source>New look of the main screen, the side menu, the settings and the wizard. Turn it off to get the classic look back.</source>
-        <translation>Новий вигляд головного екрана, бічного меню, налаштувань і майстра. Вимкніть, щоб повернути класичний вигляд.</translation>
-    </message>
-    <message>
-        <source>Snap tiles to rows</source>
-        <translation>Прилипання плиток до рядів</translation>
-    </message>
-    <message>
-        <source>When the tiles on the main screen stop scrolling, they settle on a whole row or on the end of the list, so no tile is cut in half.</source>
-        <translation>Коли плитки на головному екрані перестають прокручуватися, вони стають рівно по ряду або по кінцю списку, і жодна плитка не обрізана.</translation>
-    </message>
-    <message>
-        <source>Buttons follow the workout state</source>
-        <translation>Кнопки за станом тренування</translation>
-    </message>
-    <message>
-        <source>Modern interface: one wide Start or Pause button, while paused Resume and Stop. In any look the paused button says Resume. Off: Start/Pause and Stop side by side, and the paused button says Start.</source>
-        <translation>Новий інтерфейс: одна широка кнопка «Старт» або «Пауза», на паузі – «Продовжити» і «Стоп». У будь-якому вигляді на паузі кнопка називається «Продовжити» або, якщо не вміщується, «Далі». Вимкнено: «Старт/Пауза» і «Стоп» поруч, на паузі кнопка називається «Старт».</translation>
-    </message>
-    <message>
-        <source>Theme</source>
-        <translation>Тема</translation>
-    </message>
-    <message>
-        <source>Graphite</source>
-        <translation>Графіт</translation>
-    </message>
-    <message>
-        <source>Black (OLED)</source>
-        <translation type="vanished">Чорна (OLED)</translation>
-    </message>
-    <message>
-        <source>Midnight blue</source>
-        <translation>Темно-синя</translation>
-    </message>
-    <message>
-        <source>Accent color</source>
-        <translation>Акцентний колір</translation>
-    </message>
-    <message>
-        <source>Text size</source>
-        <translation type="vanished">Розмір тексту</translation>
-    </message>
-    <message>
-        <source>Size of the text of the modern interface, in percent, from 80 to 170. The default is 100.</source>
-        <translation type="vanished">Розмір тексту нового інтерфейсу у відсотках, від 80 до 170. Типово – 100.</translation>
-    </message>
-    <message>
-        <source>Appearance</source>
-        <translation>Оформлення</translation>
-    </message>
-    <message>
-        <source>As on the phone</source>
-        <translation>Як у системі</translation>
-    </message>
-    <message>
-        <source>Dark</source>
-        <translation>Темне</translation>
-    </message>
-    <message>
-        <source>Light</source>
-        <extracomment>Colour theme: the light one (not &quot;easy&quot; as in the effort scale)</extracomment>
-        <translation>Світле</translation>
-    </message>
-    <message>
-        <source>Black / white</source>
-        <translation>Чорна / біла</translation>
-    </message>
-    <message>
-        <source>Wallpaper color</source>
-        <translation>Колір шпалер</translation>
-    </message>
-    <message>
-        <source>Violet</source>
-        <translation>Фіолетовий</translation>
-    </message>
-    <message>
-        <source>Blue</source>
-        <translation>Синій</translation>
-    </message>
-    <message>
-        <source>Teal</source>
-        <translation>Бірюзовий</translation>
-    </message>
-    <message>
-        <source>Green</source>
-        <translation>Зелений</translation>
-    </message>
-    <message>
-        <source>Orange</source>
-        <translation>Помаранчевий</translation>
-    </message>
-    <message>
-        <source>Pink</source>
-        <translation>Рожевий</translation>
-    </message>
-    <message>
-        <source>Reset section</source>
-        <translation>Скинути розділ</translation>
-    </message>
-    <message>
-        <source>Reset section?</source>
-        <translation>Скинути розділ?</translation>
-    </message>
-    <message>
-        <source>%1 settings in “%2” go back to their default values.</source>
-        <translation>Налаштування розділу «%2» (%1) повернуться до типових значень.</translation>
-    </message>
-    <message>
-        <source>%1 settings reset</source>
-        <translation>Скинуто налаштувань: %1</translation>
-    </message>
-    <message>
-        <source>Add Up Quick Resistance Taps</source>
-        <translation>Підсумовувати швидкі натискання опору</translation>
-    </message>
-    <message>
-        <source>Bikes that report their resistance back take about a second to confirm a new level, so several quick taps on the resistance +/- buttons change it by only one. Enable this setting to add the taps up: 3 quick taps change the resistance by 3. Default is off.</source>
-        <translation>Велотренажери, які повідомляють поточний опір, підтверджують новий рівень приблизно за секунду, тому кілька швидких натискань на кнопки опору +/- змінюють його лише на одиницю. Увімкніть це налаштування, щоб натискання підсумовувалися: 3 швидкі натискання змінять опір на 3. Типово вимкнено.</translation>
-    </message>
-    <message>
-        <source>QZ opens FS- devices as treadmills unless &quot;Fit Plus Bike&quot; is on. When an FS- device also reports bike data, QZ asks whether it is a bike; answering No turns this question off. Not shown in the settings page.</source>
-        <translation>QZ відкриває пристрої FS- як бігові доріжки, якщо не ввімкнено «Fit Plus Bike». Коли пристрій FS- передає й дані велотренажера, QZ питає, чи це велотренажер; відповідь «Ні» вимикає це питання. На сторінці налаштувань не показується.</translation>
-    </message>
-    <message>
         <source>Hidden on its page right now: change it here</source>
         <translation type="vanished">Зараз приховане на своїй сторінці – змінюйте його тут</translation>
     </message>
@@ -9044,6 +9048,14 @@ Default: A = -0.96, B = 1.33</source>
     <message>
         <source>Use Console Gears</source>
         <translation>Використовувати передачі консолі</translation>
+    </message>
+    <message>
+        <source>Treadmill Calories from Walking/Running Model</source>
+        <translation>Калорії бігової доріжки за моделлю ходьби/бігу</translation>
+    </message>
+    <message>
+        <source>Treadmills whose console does not report calories. Calories come from belt speed, incline and your weight, height, age and sex, using a walking model below your walk-to-run speed (set by your height) and a running model above it. Turn off to use the power-based value instead. A console that reports calories, an external power sensor (Stryd etc.), and Calculate Calories from Heart Rate when it is on, still take priority.</source>
+        <translation>Для бігових доріжок, консоль яких не передає калорії. Калорії розраховуються за швидкістю полотна, нахилом, а також вашою вагою, зростом, віком і статтю: нижче вашої швидкості переходу від ходьби до бігу (залежить від зросту) — за моделлю ходьби, вище — за моделлю бігу. Вимкніть, щоб натомість використовувати значення на основі потужності. Калорії консолі, зовнішній датчик потужності (Stryd тощо) та «Розрахунок калорій за пульсом» (якщо увімкнено) і надалі мають пріоритет.</translation>
     </message>
 </context>
 <context>

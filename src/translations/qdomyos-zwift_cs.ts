@@ -403,14 +403,6 @@ Chcete zapnout požadované služby?</translation>
         <translation>Aplikace by se měla automaticky připojit k vašemu kolu, běžeckému pásu nebo veslovacímu trenažéru. &lt;b&gt;Pokud se to nestane, zkontrolujte&lt;/b&gt;:&lt;br&gt;1) aplikace Echelon/Domyos MUSÍ být zavřená, dokud běží qdomyos-zwift;&lt;br&gt;2) Bluetooth i oprávnění pro Bluetooth MUSÍ být zapnuté&lt;br&gt;3) trenažér by měl být zapnutý PŘED spuštěním této aplikace&lt;br&gt;4) zkuste restartovat své zařízení&lt;br&gt;&lt;br&gt;Pokud se kolo nebo běžecký pás odpojuje každých 30 sekund, zkuste vypnout nastavení „Zapnout virtuální zařízení“ v levém panelu.&lt;br&gt;&lt;br&gt;V případě problémů mi neváhejte napsat na roberto.viola83@gmail.com.&lt;br&gt;&lt;br&gt;&lt;b&gt;Příjemný trénink!&lt;/b&gt;&lt;br/ &gt;&lt;i&gt;QZ výslovně odmítá odpovědnost za&lt;br&gt;nahodilé nebo následné škody a nenese&lt;br&gt;žádnou odpovědnost za jakoukoli ztrátu&lt;br&gt;nebo škodu, kterou kdokoli utrpí v důsledku&lt;br&gt;používání nebo nesprávného používání aplikace.&lt;/i&gt;&lt;br&gt;&lt;br&gt;Roberto Viola</translation>
     </message>
     <message>
-        <source>Equipment not found</source>
-        <translation>Trenažér nenalezen</translation>
-    </message>
-    <message>
-        <source>Turn on your bike, treadmill or rower, then tap the Bluetooth icon at the top to search again.</source>
-        <translation>Zapněte kolo, běžecký pás nebo veslovací trenažér a klepnutím na ikonu Bluetooth nahoře hledejte znovu.</translation>
-    </message>
-    <message>
         <source>Looking for your equipment…</source>
         <translation>Hledání trenažéru…</translation>
     </message>
@@ -421,6 +413,14 @@ Chcete zapnout požadované služby?</translation>
     <message>
         <source>Not connecting?</source>
         <translation>Nedaří se připojit?</translation>
+    </message>
+    <message>
+        <source>Equipment not found</source>
+        <translation>Trenažér nenalezen</translation>
+    </message>
+    <message>
+        <source>Turn on your bike, treadmill or rower, then tap the Bluetooth icon at the top to search again.</source>
+        <translation>Zapněte kolo, běžecký pás nebo veslovací trenažér a klepnutím na ikonu Bluetooth nahoře hledejte znovu.</translation>
     </message>
 </context>
 <context>
@@ -1183,6 +1183,10 @@ Aktualizovat nastavení QZ?</translation>
     <message>
         <source>YPOO M5 initialization failed; reconnect required</source>
         <translation>Inicializace YPOO M5 se nezdařila; je nutné se znovu připojit</translation>
+    </message>
+    <message>
+        <source>Coach S connected!</source>
+        <translation>Coach S připojen!</translation>
     </message>
 </context>
 <context>
@@ -2429,6 +2433,26 @@ Aktualizovat nastavení QZ?</translation>
         <translation>1 míle</translation>
     </message>
     <message>
+        <source>Full screen</source>
+        <translation>Celá obrazovka</translation>
+    </message>
+    <message>
+        <source>Exit full screen</source>
+        <translation>Ukončit celou obrazovku</translation>
+    </message>
+    <message>
+        <source>Swipe left or right to switch charts</source>
+        <translation>Grafy přepnete přejetím doleva nebo doprava</translation>
+    </message>
+    <message>
+        <source>A workout named {name} already exists. Replace it?</source>
+        <translation>Trénink s názvem {name} už existuje. Nahradit ho?</translation>
+    </message>
+    <message>
+        <source>Replace</source>
+        <translation>Nahradit</translation>
+    </message>
+    <message>
         <source>AVG</source>
         <translation>PRŮM.</translation>
     </message>
@@ -2573,26 +2597,6 @@ Aktualizovat nastavení QZ?</translation>
     <message>
         <source>min/mi</source>
         <translation>min/mi</translation>
-    </message>
-    <message>
-        <source>Full screen</source>
-        <translation>Celá obrazovka</translation>
-    </message>
-    <message>
-        <source>Exit full screen</source>
-        <translation>Ukončit celou obrazovku</translation>
-    </message>
-    <message>
-        <source>Swipe left or right to switch charts</source>
-        <translation>Grafy přepnete přejetím doleva nebo doprava</translation>
-    </message>
-    <message>
-        <source>A workout named {name} already exists. Replace it?</source>
-        <translation>Trénink s názvem {name} už existuje. Nahradit ho?</translation>
-    </message>
-    <message>
-        <source>Replace</source>
-        <translation>Nahradit</translation>
     </message>
     <message>
         <source>lvl</source>
@@ -5385,8 +5389,36 @@ Povolit QZ tuto hodnotu měnit?
         <translation>Obnovit</translation>
     </message>
     <message>
+        <source>Reset section?</source>
+        <translation>Obnovit sekci?</translation>
+    </message>
+    <message>
+        <source>%1 settings in “%2” go back to their default values.</source>
+        <translation>Nastavení v sekci „%2“ (%1) se vrátí na výchozí hodnoty.</translation>
+    </message>
+    <message>
+        <source>%1 settings reset</source>
+        <translation>Obnovená nastavení: %1</translation>
+    </message>
+    <message>
+        <source>Add Up Quick Resistance Taps</source>
+        <translation>Sčítat rychlá klepnutí na odpor</translation>
+    </message>
+    <message>
+        <source>Bikes that report their resistance back take about a second to confirm a new level, so several quick taps on the resistance +/- buttons change it by only one. Enable this setting to add the taps up: 3 quick taps change the resistance by 3. Default is off.</source>
+        <translation>Kola, která hlásí zpět svůj odpor, potvrzují novou úroveň asi za sekundu, takže několik rychlých klepnutí na tlačítka odporu +/- ho změní jen o jednu. Zapnutím tohoto nastavení se klepnutí sčítají: 3 rychlá klepnutí změní odpor o 3. Výchozí: vypnuto.</translation>
+    </message>
+    <message>
+        <source>QZ opens FS- devices as treadmills unless &quot;Fit Plus Bike&quot; is on. When an FS- device also reports bike data, QZ asks whether it is a bike; answering No turns this question off. Not shown in the settings page.</source>
+        <translation>QZ otevírá zařízení FS- jako běžecké pásy, pokud není zapnuto „Kolo Fit Plus“. Když zařízení FS- posílá i data kola, QZ se zeptá, zda jde o kolo; odpověď Ne tuto otázku vypne. Na stránce nastavení se nezobrazuje.</translation>
+    </message>
+    <message>
         <source>Settings in “%2” that go back to their default values: %1</source>
         <translation>Nastavení v sekci „%2“ (%1) se vrátí na výchozí hodnoty.</translation>
+    </message>
+    <message>
+        <source>Reset section</source>
+        <translation>Obnovit sekci</translation>
     </message>
     <message>
         <source>Choose Auto to follow your device language, or pick a specific language for QZ.</source>
@@ -8269,131 +8301,6 @@ Výchozí: A = -0.96, B = 1.33</translation>
         <translation>Odstraní ze zařízení všechny protokoly QZ, soubory .fit a obrázky QZ (QZ je ukládá u každého tréninku). Uložené profily a nastavení zůstanou zachovány.</translation>
     </message>
     <message>
-        <source>Modern interface</source>
-        <translation>Moderní rozhraní</translation>
-    </message>
-    <message>
-        <source>New look of the main screen, the side menu, the settings and the wizard. Turn it off to get the classic look back.</source>
-        <translation>Nový vzhled hlavní obrazovky, postranní nabídky, nastavení a průvodce. Vypnutím se vrátí klasický vzhled.</translation>
-    </message>
-    <message>
-        <source>Snap tiles to rows</source>
-        <translation>Přichytávat dlaždice k řádkům</translation>
-    </message>
-    <message>
-        <source>When the tiles on the main screen stop scrolling, they settle on a whole row or on the end of the list, so no tile is cut in half.</source>
-        <translation>Když se dlaždice na hlavní obrazovce přestanou posouvat, zastaví se na celém řádku nebo na konci seznamu, takže žádná dlaždice není useknutá napůl.</translation>
-    </message>
-    <message>
-        <source>Buttons follow the workout state</source>
-        <translation>Tlačítka podle stavu tréninku</translation>
-    </message>
-    <message>
-        <source>Modern interface: one wide Start or Pause button, while paused Resume and Stop. In any look the paused button says Resume. Off: Start/Pause and Stop side by side, and the paused button says Start.</source>
-        <translation>Moderní rozhraní: jedno široké tlačítko Start nebo Pauza, při pauze Pokračovat a Stop. V každém vzhledu je na tlačítku při pauze Pokračovat. Vypnuto: Start/Pauza a Stop vedle sebe, na tlačítku je při pauze Start.</translation>
-    </message>
-    <message>
-        <source>Theme</source>
-        <translation>Motiv</translation>
-    </message>
-    <message>
-        <source>Graphite</source>
-        <translation>Grafit</translation>
-    </message>
-    <message>
-        <source>Midnight blue</source>
-        <translation>Půlnoční modř</translation>
-    </message>
-    <message>
-        <source>Accent color</source>
-        <translation>Barva zvýraznění</translation>
-    </message>
-    <message>
-        <source>Text size</source>
-        <translation type="vanished">Velikost textu</translation>
-    </message>
-    <message>
-        <source>Size of the text of the modern interface, in percent, from 80 to 170. The default is 100.</source>
-        <translation type="vanished">Velikost textu moderního rozhraní v procentech, od 80 do 170. Výchozí: 100.</translation>
-    </message>
-    <message>
-        <source>Appearance</source>
-        <translation>Vzhled</translation>
-    </message>
-    <message>
-        <source>As on the phone</source>
-        <translation>Podle telefonu</translation>
-    </message>
-    <message>
-        <source>Dark</source>
-        <translation>Tmavý</translation>
-    </message>
-    <message>
-        <source>Light</source>
-        <extracomment>Colour theme: the light one (not &quot;easy&quot; as in the effort scale)</extracomment>
-        <translation>Světlý</translation>
-    </message>
-    <message>
-        <source>Black / white</source>
-        <translation>Černá / bílá</translation>
-    </message>
-    <message>
-        <source>Wallpaper color</source>
-        <translation>Barva tapety</translation>
-    </message>
-    <message>
-        <source>Violet</source>
-        <translation>Fialová</translation>
-    </message>
-    <message>
-        <source>Blue</source>
-        <translation>Modrá</translation>
-    </message>
-    <message>
-        <source>Teal</source>
-        <translation>Modrozelená</translation>
-    </message>
-    <message>
-        <source>Green</source>
-        <translation>Zelená</translation>
-    </message>
-    <message>
-        <source>Orange</source>
-        <translation>Oranžová</translation>
-    </message>
-    <message>
-        <source>Pink</source>
-        <translation>Růžová</translation>
-    </message>
-    <message>
-        <source>Reset section</source>
-        <translation>Obnovit sekci</translation>
-    </message>
-    <message>
-        <source>Reset section?</source>
-        <translation>Obnovit sekci?</translation>
-    </message>
-    <message>
-        <source>%1 settings in “%2” go back to their default values.</source>
-        <translation>Nastavení v sekci „%2“ (%1) se vrátí na výchozí hodnoty.</translation>
-    </message>
-    <message>
-        <source>%1 settings reset</source>
-        <translation>Obnovená nastavení: %1</translation>
-    </message>
-    <message>
-        <source>Add Up Quick Resistance Taps</source>
-        <translation>Sčítat rychlá klepnutí na odpor</translation>
-    </message>
-    <message>
-        <source>Bikes that report their resistance back take about a second to confirm a new level, so several quick taps on the resistance +/- buttons change it by only one. Enable this setting to add the taps up: 3 quick taps change the resistance by 3. Default is off.</source>
-        <translation>Kola, která hlásí zpět svůj odpor, potvrzují novou úroveň asi za sekundu, takže několik rychlých klepnutí na tlačítka odporu +/- ho změní jen o jednu. Zapnutím tohoto nastavení se klepnutí sčítají: 3 rychlá klepnutí změní odpor o 3. Výchozí: vypnuto.</translation>
-    </message>
-    <message>
-        <source>QZ opens FS- devices as treadmills unless &quot;Fit Plus Bike&quot; is on. When an FS- device also reports bike data, QZ asks whether it is a bike; answering No turns this question off. Not shown in the settings page.</source>
-        <translation>QZ otevírá zařízení FS- jako běžecké pásy, pokud není zapnuto „Kolo Fit Plus“. Když zařízení FS- posílá i data kola, QZ se zeptá, zda jde o kolo; odpověď Ne tuto otázku vypne. Na stránce nastavení se nezobrazuje.</translation>
-    </message>
-    <message>
         <source>Hidden on its page right now: change it here</source>
         <translation type="vanished">Na své stránce je teď skryto: změňte to zde</translation>
     </message>
@@ -8902,6 +8809,103 @@ Výchozí: A = -0.96, B = 1.33</translation>
         <translation>Experimentální: QZ postupně upravuje rychlost běžeckého pásu, kterou řídí, podle údajů z Runn/Stryd, pokud ovladač pásu poskytuje vlastní měření rychlosti. Vyžaduje nastavení „Rychlost ze snímače výkonu“. Výchozí: vypnuto.</translation>
     </message>
     <message>
+        <source>Modern interface</source>
+        <translation>Moderní rozhraní</translation>
+    </message>
+    <message>
+        <source>New look of the main screen, the side menu, the settings and the wizard. Turn it off to get the classic look back.</source>
+        <translation>Nový vzhled hlavní obrazovky, postranní nabídky, nastavení a průvodce. Vypnutím se vrátí klasický vzhled.</translation>
+    </message>
+    <message>
+        <source>Snap tiles to rows</source>
+        <translation>Přichytávat dlaždice k řádkům</translation>
+    </message>
+    <message>
+        <source>When the tiles on the main screen stop scrolling, they settle on a whole row or on the end of the list, so no tile is cut in half.</source>
+        <translation>Když se dlaždice na hlavní obrazovce přestanou posouvat, zastaví se na celém řádku nebo na konci seznamu, takže žádná dlaždice není useknutá napůl.</translation>
+    </message>
+    <message>
+        <source>Buttons follow the workout state</source>
+        <translation>Tlačítka podle stavu tréninku</translation>
+    </message>
+    <message>
+        <source>Modern interface: one wide Start or Pause button, while paused Resume and Stop. In any look the paused button says Resume. Off: Start/Pause and Stop side by side, and the paused button says Start.</source>
+        <translation>Moderní rozhraní: jedno široké tlačítko Start nebo Pauza, při pauze Pokračovat a Stop. V každém vzhledu je na tlačítku při pauze Pokračovat. Vypnuto: Start/Pauza a Stop vedle sebe, na tlačítku je při pauze Start.</translation>
+    </message>
+    <message>
+        <source>Appearance</source>
+        <translation>Vzhled</translation>
+    </message>
+    <message>
+        <source>As on the phone</source>
+        <translation>Podle telefonu</translation>
+    </message>
+    <message>
+        <source>Dark</source>
+        <translation>Tmavý</translation>
+    </message>
+    <message>
+        <source>Light</source>
+        <extracomment>Colour theme: the light one (not &quot;easy&quot; as in the effort scale)</extracomment>
+        <translation>Světlý</translation>
+    </message>
+    <message>
+        <source>Theme</source>
+        <translation>Motiv</translation>
+    </message>
+    <message>
+        <source>Graphite</source>
+        <translation>Grafit</translation>
+    </message>
+    <message>
+        <source>Black / white</source>
+        <translation>Černá / bílá</translation>
+    </message>
+    <message>
+        <source>Wallpaper color</source>
+        <translation>Barva tapety</translation>
+    </message>
+    <message>
+        <source>Midnight blue</source>
+        <translation>Půlnoční modř</translation>
+    </message>
+    <message>
+        <source>Accent color</source>
+        <translation>Barva zvýraznění</translation>
+    </message>
+    <message>
+        <source>Text size</source>
+        <translation type="vanished">Velikost textu</translation>
+    </message>
+    <message>
+        <source>Size of the text of the modern interface, in percent, from 80 to 170. The default is 100.</source>
+        <translation type="vanished">Velikost textu moderního rozhraní v procentech, od 80 do 170. Výchozí: 100.</translation>
+    </message>
+    <message>
+        <source>Violet</source>
+        <translation>Fialová</translation>
+    </message>
+    <message>
+        <source>Blue</source>
+        <translation>Modrá</translation>
+    </message>
+    <message>
+        <source>Teal</source>
+        <translation>Modrozelená</translation>
+    </message>
+    <message>
+        <source>Green</source>
+        <translation>Zelená</translation>
+    </message>
+    <message>
+        <source>Orange</source>
+        <translation>Oranžová</translation>
+    </message>
+    <message>
+        <source>Pink</source>
+        <translation>Růžová</translation>
+    </message>
+    <message>
         <source>Tile size:</source>
         <translation>Velikost dlaždic:</translation>
     </message>
@@ -9032,6 +9036,14 @@ Výchozí: A = -0.96, B = 1.33</translation>
     <message>
         <source>Use Console Gears</source>
         <translation>Použít převody z konzole</translation>
+    </message>
+    <message>
+        <source>Treadmill Calories from Walking/Running Model</source>
+        <translation>Kalorie běžeckého pásu z modelu chůze/běhu</translation>
+    </message>
+    <message>
+        <source>Treadmills whose console does not report calories. Calories come from belt speed, incline and your weight, height, age and sex, using a walking model below your walk-to-run speed (set by your height) and a running model above it. Turn off to use the power-based value instead. A console that reports calories, an external power sensor (Stryd etc.), and Calculate Calories from Heart Rate when it is on, still take priority.</source>
+        <translation>Pro běžecké pásy, jejichž konzole neposílá kalorie. Kalorie se počítají z rychlosti pásu, sklonu a z vaší hmotnosti, výšky, věku a pohlaví: pod rychlostí přechodu z chůze do běhu (určenou vaší výškou) model chůze, nad ní model běhu. Vypnutím se použije hodnota podle výkonu. Kalorie z konzole, externí snímač výkonu (Stryd apod.) a Počítat kalorie z tepu (když je zapnuto) mají stále přednost.</translation>
     </message>
 </context>
 <context>

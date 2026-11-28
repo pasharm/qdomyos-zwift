@@ -403,14 +403,6 @@ Would you like to enable the required services?</source>
         <translation>此应用应自动连接到您的自行车/跑步机/划船机。&lt;b&gt;如果没有连接，请检查&lt;/b&gt;：&lt;br&gt;1) 运行 qdomyos-zwift 时，必须关闭您的 Echelon/Domyos App；&lt;br&gt;2) 必须同时开启蓝牙和蓝牙权限&lt;br&gt;3) 应在启动此应用之前打开您的自行车/跑步机/划船机&lt;br&gt;4) 尝试重启您的设备&lt;br&gt;&lt;br&gt;如果您的自行车/跑步机每隔 30 秒断开一次连接，请尝试在左侧栏中禁用“虚拟设备”设置。&lt;br&gt;&lt;br&gt;如遇问题，欢迎通过 roberto.viola83@gmail.com 联系我。&lt;br&gt;&lt;br&gt;&lt;b&gt;祝您骑行愉快！&lt;/b&gt;&lt;br/ &gt;&lt;i&gt;QZ 明确声明不对&lt;br&gt;附带或间接损害承担责任，&lt;br&gt;也不对任何人因使用或误用本应用&lt;br&gt;而遭受的任何损失&lt;br&gt;或损害承担任何责任。&lt;/i&gt;&lt;br&gt;&lt;br&gt;Roberto Viola</translation>
     </message>
     <message>
-        <source>Equipment not found</source>
-        <translation>未找到设备</translation>
-    </message>
-    <message>
-        <source>Turn on your bike, treadmill or rower, then tap the Bluetooth icon at the top to search again.</source>
-        <translation>请打开您的单车、跑步机或划船机，然后点击顶部的蓝牙图标重新搜索。</translation>
-    </message>
-    <message>
         <source>Looking for your equipment…</source>
         <translation>正在查找您的设备…</translation>
     </message>
@@ -421,6 +413,14 @@ Would you like to enable the required services?</source>
     <message>
         <source>Not connecting?</source>
         <translation>无法连接？</translation>
+    </message>
+    <message>
+        <source>Equipment not found</source>
+        <translation>未找到设备</translation>
+    </message>
+    <message>
+        <source>Turn on your bike, treadmill or rower, then tap the Bluetooth icon at the top to search again.</source>
+        <translation>请打开您的单车、跑步机或划船机，然后点击顶部的蓝牙图标重新搜索。</translation>
     </message>
 </context>
 <context>
@@ -1183,6 +1183,10 @@ Do you want to update QZ settings?</source>
     <message>
         <source>YPOO M5 initialization failed; reconnect required</source>
         <translation>YPOO M5 初始化失败，需要重新连接</translation>
+    </message>
+    <message>
+        <source>Coach S connected!</source>
+        <translation>Coach S 已连接！</translation>
     </message>
 </context>
 <context>
@@ -2381,30 +2385,6 @@ Do you want to update QZ settings?</source>
         <translation>分钟/英里</translation>
     </message>
     <message>
-        <source>Full screen</source>
-        <translation>全屏</translation>
-    </message>
-    <message>
-        <source>Exit full screen</source>
-        <translation>退出全屏</translation>
-    </message>
-    <message>
-        <source>Swipe left or right to switch charts</source>
-        <translation>左右滑动切换图表</translation>
-    </message>
-    <message>
-        <source>A workout named {name} already exists. Replace it?</source>
-        <translation>已存在名为 {name} 的训练。要替换吗?</translation>
-    </message>
-    <message>
-        <source>Replace</source>
-        <translation>替换</translation>
-    </message>
-    <message>
-        <source>{value} s</source>
-        <translation>{value} 秒</translation>
-    </message>
-    <message>
         <source>lvl</source>
         <translation>级</translation>
     </message>
@@ -2431,6 +2411,30 @@ Do you want to update QZ settings?</source>
     <message>
         <source>1 Mile</source>
         <translation>1 英里</translation>
+    </message>
+    <message>
+        <source>Full screen</source>
+        <translation>全屏</translation>
+    </message>
+    <message>
+        <source>Exit full screen</source>
+        <translation>退出全屏</translation>
+    </message>
+    <message>
+        <source>Swipe left or right to switch charts</source>
+        <translation>左右滑动切换图表</translation>
+    </message>
+    <message>
+        <source>A workout named {name} already exists. Replace it?</source>
+        <translation>已存在名为 {name} 的训练。要替换吗?</translation>
+    </message>
+    <message>
+        <source>Replace</source>
+        <translation>替换</translation>
+    </message>
+    <message>
+        <source>{value} s</source>
+        <translation>{value} 秒</translation>
     </message>
     <message>
         <source>Peloton Workout in progress!</source>
@@ -4125,10 +4129,6 @@ This may take a few moments on first startup.</source>
         <translation>无法打开训练历史数据库。</translation>
     </message>
     <message>
-        <source>Bluetooth is off</source>
-        <translation>蓝牙已关闭</translation>
-    </message>
-    <message>
         <source>Searching for the device...</source>
         <translation>正在搜索设备...</translation>
     </message>
@@ -4424,6 +4424,10 @@ This may take a few moments on first startup.</source>
     <message>
         <source>Unable to open an email application</source>
         <translation>无法打开电子邮件应用</translation>
+    </message>
+    <message>
+        <source>Bluetooth is off</source>
+        <translation>蓝牙已关闭</translation>
     </message>
 </context>
 <context>
@@ -5158,8 +5162,36 @@ No: QZ turns on Without Wheel Diameter Protocol (Settings &gt; Bike Options &gt;
         <translation>cm</translation>
     </message>
     <message>
+        <source>Reset section?</source>
+        <translation>重置此部分？</translation>
+    </message>
+    <message>
+        <source>%1 settings in “%2” go back to their default values.</source>
+        <translation>“%2”中的 %1 项设置将恢复为默认值。</translation>
+    </message>
+    <message>
+        <source>%1 settings reset</source>
+        <translation>已重置 %1 项设置</translation>
+    </message>
+    <message>
+        <source>Add Up Quick Resistance Taps</source>
+        <translation>累加快速阻力点击</translation>
+    </message>
+    <message>
+        <source>Bikes that report their resistance back take about a second to confirm a new level, so several quick taps on the resistance +/- buttons change it by only one. Enable this setting to add the taps up: 3 quick taps change the resistance by 3. Default is off.</source>
+        <translation>会回报阻力的单车大约需要一秒来确认新级别，因此快速多次点击阻力 +/- 按钮只会改变一级。启用此设置可累加点击：快速点击 3 次将阻力改变 3 级。默认关闭。</translation>
+    </message>
+    <message>
+        <source>QZ opens FS- devices as treadmills unless &quot;Fit Plus Bike&quot; is on. When an FS- device also reports bike data, QZ asks whether it is a bike; answering No turns this question off. Not shown in the settings page.</source>
+        <translation>除非开启“Fit Plus Bike”，否则 QZ 会将 FS- 设备作为跑步机打开。当 FS- 设备也报告单车数据时，QZ 会询问它是否为单车；回答“否”将关闭此询问。不在设置页面中显示。</translation>
+    </message>
+    <message>
         <source>Settings in “%2” that go back to their default values: %1</source>
         <translation>“%2”中的 %1 项设置将恢复为默认值。</translation>
+    </message>
+    <message>
+        <source>Reset section</source>
+        <translation>重置此部分</translation>
     </message>
     <message>
         <source>Enter your height for more accurate BMR and active calories calculation. Use centimeters for metric or feet&apos;inches&quot; format (e.g., 5&apos;10&quot;) for imperial units.</source>
@@ -6501,6 +6533,107 @@ No: QZ turns on Without Wheel Diameter Protocol (Settings &gt; Bike Options &gt;
     <message>
         <source>Open</source>
         <translation type="vanished">打开</translation>
+    </message>
+    <message>
+        <source>Modern interface</source>
+        <translation>现代界面</translation>
+    </message>
+    <message>
+        <source>New look of the main screen, the side menu, the settings and the wizard. Turn it off to get the classic look back.</source>
+        <translation>主屏幕、侧边菜单、设置和向导的新外观。关闭后恢复经典外观。</translation>
+    </message>
+    <message>
+        <source>Snap tiles to rows</source>
+        <translation>瓦片按行对齐</translation>
+    </message>
+    <message>
+        <source>When the tiles on the main screen stop scrolling, they settle on a whole row or on the end of the list, so no tile is cut in half.</source>
+        <translation>主屏幕上的瓦片停止滚动时，会对齐到整行或列表末尾，不会有瓦片被截断一半。</translation>
+    </message>
+    <message>
+        <source>Buttons follow the workout state</source>
+        <translation>按训练状态显示按钮</translation>
+    </message>
+    <message>
+        <source>Modern interface: one wide Start or Pause button, while paused Resume and Stop. In any look the paused button says Resume. Off: Start/Pause and Stop side by side, and the paused button says Start.</source>
+        <translation>现代界面：一个宽按钮显示开始或暂停，暂停时显示继续和停止。任何外观下，暂停时按钮都显示继续。关闭：开始/暂停和停止并排显示，暂停时按钮显示开始。</translation>
+    </message>
+    <message>
+        <source>Appearance</source>
+        <translation>外观</translation>
+    </message>
+    <message>
+        <source>As on the phone</source>
+        <translation>跟随系统</translation>
+    </message>
+    <message>
+        <source>Dark</source>
+        <translation>深色</translation>
+    </message>
+    <message>
+        <source>Light</source>
+        <extracomment>Colour theme: the light one (not &quot;easy&quot; as in the effort scale)</extracomment>
+        <translation>浅色</translation>
+    </message>
+    <message>
+        <source>Theme</source>
+        <translation>主题</translation>
+    </message>
+    <message>
+        <source>Graphite</source>
+        <translation>石墨</translation>
+    </message>
+    <message>
+        <source>Black (OLED)</source>
+        <translation type="vanished">黑色 (OLED)</translation>
+    </message>
+    <message>
+        <source>Black / white</source>
+        <translation>黑 / 白</translation>
+    </message>
+    <message>
+        <source>Wallpaper color</source>
+        <translation>壁纸颜色</translation>
+    </message>
+    <message>
+        <source>Midnight blue</source>
+        <translation>午夜蓝</translation>
+    </message>
+    <message>
+        <source>Accent color</source>
+        <translation>强调色</translation>
+    </message>
+    <message>
+        <source>Text size</source>
+        <translation type="vanished">文字大小</translation>
+    </message>
+    <message>
+        <source>Size of the text of the modern interface, in percent, from 80 to 170. The default is 100.</source>
+        <translation type="vanished">现代界面的文字大小（百分比，80～170）。默认值为 100。</translation>
+    </message>
+    <message>
+        <source>Violet</source>
+        <translation>紫色</translation>
+    </message>
+    <message>
+        <source>Blue</source>
+        <translation>蓝色</translation>
+    </message>
+    <message>
+        <source>Teal</source>
+        <translation>青色</translation>
+    </message>
+    <message>
+        <source>Green</source>
+        <translation>绿色</translation>
+    </message>
+    <message>
+        <source>Orange</source>
+        <translation>橙色</translation>
+    </message>
+    <message>
+        <source>Pink</source>
+        <translation>粉色</translation>
     </message>
     <message>
         <source>Tile size:</source>
@@ -7962,130 +8095,6 @@ IMPORTANT NOTES:
         <translation>KM</translation>
     </message>
     <message>
-        <source>Modern interface</source>
-        <translation>现代界面</translation>
-    </message>
-    <message>
-        <source>New look of the main screen, the side menu, the settings and the wizard. Turn it off to get the classic look back.</source>
-        <translation>主屏幕、侧边菜单、设置和向导的新外观。关闭后恢复经典外观。</translation>
-    </message>
-    <message>
-        <source>Snap tiles to rows</source>
-        <translation>瓦片按行对齐</translation>
-    </message>
-    <message>
-        <source>When the tiles on the main screen stop scrolling, they settle on a whole row or on the end of the list, so no tile is cut in half.</source>
-        <translation>主屏幕上的瓦片停止滚动时，会对齐到整行或列表末尾，不会有瓦片被截断一半。</translation>
-    </message>
-    <message>
-        <source>Buttons follow the workout state</source>
-        <translation>按训练状态显示按钮</translation>
-    </message>
-    <message>
-        <source>Modern interface: one wide Start or Pause button, while paused Resume and Stop. In any look the paused button says Resume. Off: Start/Pause and Stop side by side, and the paused button says Start.</source>
-        <translation>现代界面：一个宽按钮显示开始或暂停，暂停时显示继续和停止。任何外观下，暂停时按钮都显示继续。关闭：开始/暂停和停止并排显示，暂停时按钮显示开始。</translation>
-    </message>
-    <message>
-        <source>Theme</source>
-        <translation>主题</translation>
-    </message>
-    <message>
-        <source>Graphite</source>
-        <translation>石墨</translation>
-    </message>
-    <message>
-        <source>Black (OLED)</source>
-        <translation type="vanished">黑色 (OLED)</translation>
-    </message>
-    <message>
-        <source>Midnight blue</source>
-        <translation>午夜蓝</translation>
-    </message>
-    <message>
-        <source>Accent color</source>
-        <translation>强调色</translation>
-    </message>
-    <message>
-        <source>Text size</source>
-        <translation type="vanished">文字大小</translation>
-    </message>
-    <message>
-        <source>Size of the text of the modern interface, in percent, from 80 to 170. The default is 100.</source>
-        <translation type="vanished">现代界面的文字大小（百分比，80～170）。默认值为 100。</translation>
-    </message>
-    <message>
-        <source>Appearance</source>
-        <translation>外观</translation>
-    </message>
-    <message>
-        <source>As on the phone</source>
-        <translation>跟随系统</translation>
-    </message>
-    <message>
-        <source>Dark</source>
-        <translation>深色</translation>
-    </message>
-    <message>
-        <source>Black / white</source>
-        <translation>黑 / 白</translation>
-    </message>
-    <message>
-        <source>Wallpaper color</source>
-        <translation>壁纸颜色</translation>
-    </message>
-    <message>
-        <source>Violet</source>
-        <translation>紫色</translation>
-    </message>
-    <message>
-        <source>Blue</source>
-        <translation>蓝色</translation>
-    </message>
-    <message>
-        <source>Teal</source>
-        <translation>青色</translation>
-    </message>
-    <message>
-        <source>Green</source>
-        <translation>绿色</translation>
-    </message>
-    <message>
-        <source>Orange</source>
-        <translation>橙色</translation>
-    </message>
-    <message>
-        <source>Pink</source>
-        <translation>粉色</translation>
-    </message>
-    <message>
-        <source>Reset section</source>
-        <translation>重置此部分</translation>
-    </message>
-    <message>
-        <source>Reset section?</source>
-        <translation>重置此部分？</translation>
-    </message>
-    <message>
-        <source>%1 settings in “%2” go back to their default values.</source>
-        <translation>“%2”中的 %1 项设置将恢复为默认值。</translation>
-    </message>
-    <message>
-        <source>%1 settings reset</source>
-        <translation>已重置 %1 项设置</translation>
-    </message>
-    <message>
-        <source>Add Up Quick Resistance Taps</source>
-        <translation>累加快速阻力点击</translation>
-    </message>
-    <message>
-        <source>Bikes that report their resistance back take about a second to confirm a new level, so several quick taps on the resistance +/- buttons change it by only one. Enable this setting to add the taps up: 3 quick taps change the resistance by 3. Default is off.</source>
-        <translation>会回报阻力的单车大约需要一秒来确认新级别，因此快速多次点击阻力 +/- 按钮只会改变一级。启用此设置可累加点击：快速点击 3 次将阻力改变 3 级。默认关闭。</translation>
-    </message>
-    <message>
-        <source>QZ opens FS- devices as treadmills unless &quot;Fit Plus Bike&quot; is on. When an FS- device also reports bike data, QZ asks whether it is a bike; answering No turns this question off. Not shown in the settings page.</source>
-        <translation>除非开启“Fit Plus Bike”，否则 QZ 会将 FS- 设备作为跑步机打开。当 FS- 设备也报告单车数据时，QZ 会询问它是否为单车；回答“否”将关闭此询问。不在设置页面中显示。</translation>
-    </message>
-    <message>
         <source>Inclination Delay:</source>
         <translation>坡度延迟：</translation>
     </message>
@@ -8544,11 +8553,6 @@ Default: A = -0.96, B = 1.33</source>
     <message>
         <source>Experimental Features</source>
         <translation>实验性功能</translation>
-    </message>
-    <message>
-        <source>Light</source>
-        <extracomment>Colour theme: the light one (not &quot;easy&quot; as in the effort scale)</extracomment>
-        <translation>浅色</translation>
     </message>
     <message>
         <source>Gym Mode</source>
@@ -9097,6 +9101,14 @@ Default: A = -0.96, B = 1.33</source>
     <message>
         <source>Use Console Gears</source>
         <translation>使用控制台档位</translation>
+    </message>
+    <message>
+        <source>Treadmill Calories from Walking/Running Model</source>
+        <translation>跑步机卡路里：步行/跑步模型</translation>
+    </message>
+    <message>
+        <source>Treadmills whose console does not report calories. Calories come from belt speed, incline and your weight, height, age and sex, using a walking model below your walk-to-run speed (set by your height) and a running model above it. Turn off to use the power-based value instead. A console that reports calories, an external power sensor (Stryd etc.), and Calculate Calories from Heart Rate when it is on, still take priority.</source>
+        <translation>适用于控制台不报告卡路里的跑步机。卡路里根据跑带速度、坡度以及您的体重、身高、年龄和性别计算：低于由身高决定的步行转跑步速度时使用步行模型，高于时使用跑步模型。关闭后改用基于功率的数值。控制台报告的卡路里、外部功率传感器（Stryd 等）以及开启时的“根据心率计算卡路里”仍然优先。</translation>
     </message>
 </context>
 <context>
