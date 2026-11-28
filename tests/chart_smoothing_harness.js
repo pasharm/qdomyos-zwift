@@ -47,6 +47,10 @@ function jquery(selector) {
         show() { return chain; },
         css() { return chain; },
         toggle() { return chain; }, // the heart zones, power curve and pace boxes of the modern UI
+        // the resistance cards hidden for a treadmill (19c389bac)
+        parent() { return chain; },
+        each(fn) { fn.call(element, 0, element); return chain; },
+        nextUntil() { return chain; },
         on() { return chain; },
         ready() { return chain; },
     };
