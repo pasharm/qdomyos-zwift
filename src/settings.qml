@@ -3,6 +3,7 @@ import QtQuick 2.7
 import QtQuick 2.12 as Handlers
 import QtQml 2.15
 import QtQuick.Layouts 1.3
+import QtQuick.Window 2.15
 import QtQuick.Controls 2.15
 import QtQuick.Controls.Material 2.0
 import Qt.labs.settings 1.0
@@ -19,10 +20,9 @@ import QtQuick 2.12 as Quick212
         // The page height from the column itself: ScrollView takes it from its only child on its
         // own, but on a phone it stopped following after a turn of the screen - the column grew
         // to 7254 while the page stayed 1310, a section opened after it could not be scrolled
-        // Modern look: a little air after the last section, so it does not touch the screen edge
         // Not below heldContentHeight while the page made again after a reset goes back to where
         // the old one was scrolled to (showChangedAfterReset)
-        contentHeight: Math.max(column1.implicitHeight + (window.ui.modern ? 12 : 0), heldContentHeight)
+        contentHeight: Math.max(column1.implicitHeight, heldContentHeight)
         property real heldContentHeight: 0
         focus: true
         anchors.fill: parent
@@ -93,16 +93,24 @@ import QtQuick 2.12 as Quick212
         property var pendingReveal: null
         // The search (text and "Changed") a result was opened from: back returns to it
         property var searchReturn: null
-        // Modern look: the search bar has scrolled off the top - the toolbar shows its search
-        // button then, which brings the bar back (main.qml)
+        // Modern look: the search bar stays on top of the page; once it has scrolled off the top
+        // the toolbar shows its search button, which brings the bar back (main.qml). The bottom of
+        // the drawn box of the field, not of the row or of the field item: both end with an empty
+        // bottom inset, and a short list of results stops scrolling with only that inset in view.
+        // contentY is taken no further than the end of the content: a short page pulled up past
+        // its end goes back by itself and must not flash the button
         readonly property bool searchBarScrolledAway: window.ui.modern && contentItem !== null &&
-            contentItem.contentY > settingsSearchBar.y + settingsSearchBar.height
+            Math.min(contentItem.contentY,
+                     contentItem.originY + contentItem.contentHeight + contentItem.bottomMargin - contentItem.height) >
+                settingsSearchBar.y + settingsSearchTextField.y +
+                settingsSearchTextField.height - settingsSearchTextField.bottomInset
         // A result tapped before the index was built: opened once the index arrives
         property var pendingJump: null
         // The glow of the last jump: gone at once when back returns to the results
         property var activeGlow: null
         // Set while back puts the old query into the field: its onDisplayTextChanged must not search
         property bool restoringSearch: false
+        // Modern look, "Changed": the section whose Reset section is being confirmed
         property string resetSectionName: ""
 
         function loadSettingsIndex() {
@@ -163,14 +171,28 @@ import QtQuick 2.12 as Quick212
             return file.slice(-4) === ".qml" ? file.slice(0, -4) : file
         }
 
-        // "Page › Section › Subsection" of a setting; the catalog's nearest group until the
-        // index is ready or when the setting is not on these pages. A section shown as a card (a
-        // tile on the Tiles page: its switch, colour, % and presets) belongs to the section above
-        // it: one block of tiles in "Changed", not a block of one card per tile; the card says
-        // which tile (modernTitle) (T-612). A switch in the header of a plain section (Enable
-        // Virtual Device) stays in that section, with the settings it turns on
+        // Modern look, the path of a result: "Page › Section › Subsection" of the setting; the
+        // catalog's nearest group until the index is ready or when the setting is not on these
+        // pages. A section shown as a card (a tile on the Tiles page: its switch, colour, % and
+        // presets) belongs to the section above it: one block of tiles in "Changed", not a block
+        // of one card per tile; the card says which tile (modernTitle). A switch in the header of
+        // a plain section (Enable Virtual Device) stays in that section, with the settings it
+        // turns on
         function sectionOf(entry) {
             var where = settingsIndex ? settingsIndex[entry.key] : null
+            // A setting made of others ("Specific Model": a picker over one switch per model) has
+            // no control of its own on the pages: the section of the first of them, where
+            // pagePositionOf puts it - not a block of its own next to its section
+            if (!where && settingsIndex) {
+                var persistent = settingsCatalog.settings || []
+                for (var v = 0; v < persistent.length; v++) {
+                    if (persistent[v].virtualParent !== entry.key)
+                        continue
+                    var part = settingsIndex[persistent[v].key]
+                    if (part && part.pos && (!where || part.pos < where.pos))
+                        where = part
+                }
+            }
             if (!where)
                 return parentDisplayName(entry)
             var context = pageContextOf(where.file)
@@ -183,8 +205,8 @@ import QtQuick 2.12 as Quick212
             return parts.length > 0 ? parts.join(" › ") : parentDisplayName(entry)
         }
 
-        // The title of a result in the modern look: inside a card section that sectionOf leaves
-        // out, the card's title before it ("METS: order index"), except for the card's own switch,
+        // Modern look, the title of a result: inside a card section that sectionOf leaves out,
+        // the card's title before it ("METS: order index"), except for the card's own switch,
         // whose title already is the card's
         function modernTitle(entry) {
             var title = searchTitle(entry)
@@ -218,11 +240,14 @@ import QtQuick 2.12 as Quick212
             settings.setValue(key, value)
         }
 
+        // Modern look, "Changed": the changed settings listed in the block of one section, and
+        // their reset. The listed ones only, as Reset all: with a text in the field the block
+        // shows the ones matching it, and a setting not shown is not reset
         function changedIn(section) {
             var list = []
-            for (var i = 0; i < searchableSettings.length; i++)
-                if (isChanged(searchableSettings[i]) && sectionOf(searchableSettings[i]) === section)
-                    list.push(searchableSettings[i])
+            for (var i = 0; i < filteredSettings.length; i++)
+                if (sectionOf(filteredSettings[i]) === section)
+                    list.push(filteredSettings[i])
             return list
         }
 
@@ -676,28 +701,6 @@ import QtQuick 2.12 as Quick212
             }
         }
 
-        UiMessageDialog {
-            id: resetSectionDialog
-            text: qsTr("Reset section?")
-            informativeText: qsTr("%1 settings in “%2” go back to their default values.")
-                             .arg(settingsPane.resetSectionName ? settingsPane.changedIn(settingsPane.resetSectionName).length : 0)
-                             .arg(settingsPane.resetSectionName)
-            buttons: (MessageDialog.Yes | MessageDialog.No)
-            yesText: qsTr("Reset")
-            noText: qsTr("Cancel")
-            destructive: true
-            // The reset makes this page again, the dialog with it: only once the dialog has closed
-            // (its dim and the focus are given back on the way), not from the answer itself
-            property bool confirmed: false
-            onYesClicked: confirmed = true
-            onClosed: {
-                if (!confirmed)
-                    return
-                confirmed = false
-                settingsPane.resetSection(settingsPane.resetSectionName)
-            }
-        }
-
         // A text field keeps the focus (the cursor and the keyboard) until another control
         // takes it; empty space of the page never does. A tap on it drops the focus, as in
         // other Android apps; a drag of the page does while the keyboard is up (below).
@@ -724,9 +727,21 @@ import QtQuick 2.12 as Quick212
             }
         }
 
-        // QtQuick 2.7 of this file has no pointer handlers
-        Quick212.TapHandler {
-            onTapped: settingsPane.dropTextFocus()
+        // A tap on empty space of the page (between the sections, beside a description, below the
+        // last search result) drops the focus too, as in other apps: nothing there ever takes it.
+        // An item of the Flickable behind its content, as big as the page - not a handler declared
+        // here: the Flickable gives such a handler to its content item (addPointerHandler,
+        // qquickflickable.cpp), which is only as tall as the content, and a tap below a short list
+        // of results would miss it. The content is above this item, so a tap on a switch, a field
+        // or a section goes to that control as before; the grab of the handler is passive and the
+        // Flickable filters the touches of its children, so a drag still scrolls the page.
+        Item {
+            parent: settingsPane.contentItem
+            anchors.fill: parent
+            z: -1
+            Handlers.TapHandler {
+                onTapped: settingsPane.dropTextFocus()
+            }
         }
 
         function showSettingsSearch() {
@@ -928,19 +943,7 @@ import QtQuick 2.12 as Quick212
             for (var j = 0; j < persistentSettings.length; j++) {
                 if (persistentSettings[j].control === "virtualOption")
                     continue
-                // Modern look: the settings of the Wahoo Options page. The catalog hides them
-                // (names made from the keys, no description); here they go under the titles
-                // of that page, as links only - the page sends the new values to the trainer
-                var pageOnly = window.ui.modern ? pageOnlySettings[persistentSettings[j].key] : undefined
-                if (pageOnly) {
-                    items.push({ key: persistentSettings[j].key, name: pageOnly.name,
-                                 description: pageOnly.description || null, parent: "Wahoo Options",
-                                 type: persistentSettings[j].type, catalogKind: "link" })
-                    continue
-                }
                 if (!persistentSettings[j].visible)
-                    continue
-                if (window.ui.modern && modernHiddenSettings[persistentSettings[j].key])
                     continue
                 if (settingsPane.isTileOrderSetting(persistentSettings[j]))
                     continue
@@ -978,26 +981,6 @@ import QtQuick 2.12 as Quick212
             "settings-shortcuts", "settings-treadmill-inclination-override",
             "custominclinationresistance", "homeform", "gears"
         ]
-
-        // Modern look: custom_inclination_resistance_table is the whole table as one text line;
-        // it is changed on its own page, which the search lists as a link. The settings no page
-        // shows are searchHiddenSettings, for both looks
-        readonly property var modernHiddenSettings: ({ "custom_inclination_resistance_table": true })
-
-        // The English titles and descriptions as written on gears.qml: translated through its
-        // context (the texts are extracted there, not here)
-        readonly property var pageOnlySettings: ({
-            "wahoo_without_wheel_diameter": {
-                name: "Without Wheel Diameter Protocol",
-                description: "Enable this for simplified Wahoo protocol that adds gears directly to grade instead of using wheel diameter changes. Default is false." },
-            "gear_crankset_size": {
-                name: "Chainring Size",
-                description: "Tooth count of your chainring on the bike you are currently riding on your trainer - enter 42 for Zwift Ride" },
-            "gear_cog_size": {
-                name: "Cog Size",
-                description: "Tooth count of your rear cog on your trainer - enter 14 if you have the Zwift Cog" },
-            "gear_wheel_size": { name: "Virtual Wheel Size" }
-        })
 
         // Descriptions of catalog settings without a label on any page, only here so that
         // lupdate takes them into the settings context
@@ -1179,10 +1162,6 @@ import QtQuick 2.12 as Quick212
                     continue
                 if (changedOnly && !isChanged(searchableSettings[i]))
                     continue
-                // The links to another page are of the modern look (the list is built once,
-                // the look may be switched on this very page)
-                if (searchableSettings[i].catalogKind === "link" && !window.ui.modern)
-                    continue
                 if (!changedOnly && searchHiddenSettings[searchableSettings[i].key])
                     continue
                 var matched = true
@@ -1264,9 +1243,12 @@ import QtQuick 2.12 as Quick212
         // cycles them with a controller button itself). Left out of the search by text only;
         // QZ writes them, isPrivateSetting keeps them out of "Changed". Garmin ANT+ and Peloton
         // Bike OCR are no longer offered (their switches are commented out on the pages): they
-        // are visible: false in the catalog, so neither the search nor "Changed" lists them
+        // are visible: false in the catalog, so neither the search nor "Changed" lists them.
+        // The custom inclination to resistance table is the whole table in one text, and the
+        // search already lists its page under the same name: one result is enough
         readonly property var searchHiddenSettings: ({ "mywhoosh_link_camera_value": true,
-                                                       "mywhoosh_link_emote_value": true })
+                                                       "mywhoosh_link_emote_value": true,
+                                                       "custom_inclination_resistance_table": true })
 
         // Not listed among the changed settings, and so never reset with a whole section:
         // - the accounts and passwords: the same keys QZSettings::isSensitiveSettingKey keeps
@@ -1360,6 +1342,10 @@ import QtQuick 2.12 as Quick212
                 rootItem.setAppLanguage(value)
             else if (key === "heart_rate_belt_name")
                 rootItem.reconnectHeartRateBelt(value)
+            // The Wahoo Options page stores the circumference of the wheel picked: the default
+            // wheel goes back with the default circumference, or the gears keep the old one
+            else if (key === "gear_wheel_size")
+                writeDefault("gear_circumference", "number", settingDefaults["gear_circumference"])
             else if (key === "watt_offset" || key === "watt_gain" || key === "power_sensor_name") {
                 settings.treadmillDataPoints = ""
                 settings.ergDataPoints = ""
@@ -1470,7 +1456,7 @@ import QtQuick 2.12 as Quick212
                     var picked = entry.options ? entry.options[virtualSelectedIndex(entry)] : null
                     return picked && picked.label ? translatedText(picked.label) : ""
                 }
-                if (entry.catalogKind !== "setting" && entry.catalogKind !== "link")
+                if (entry.catalogKind !== "setting")
                     return ""
                 if (isPrivateSetting(entry) || isBluetoothDeviceSetting(entry))
                     return ""
@@ -3102,6 +3088,18 @@ import QtQuick 2.12 as Quick212
             property bool resistance_compatibility: false
             // Keep newly added properties at the end to preserve settings order on iOS.
             property bool strava_synthetic_gps_track: false
+            property int rouvy_virtual_gearing_profile: 0
+
+            property bool trixter_xdream_bike_enabled: false
+            property bool trixter_xdream_bike_heartrate_enabled: true
+            property bool trixter_xdream_bike_steering_enabled: true
+            property int trixter_xdream_bike_steering_l : -45
+            property int trixter_xdream_bike_steering_cl : -2
+            property int trixter_xdream_bike_steering_cr : 2
+            property int trixter_xdream_bike_steering_r : 45
+            property int trixter_xdream_bike_steering_max : 45
+            property int trixter_xdream_bike_connection_timeout_ms : 500
+            property bool treadmill_calories_model: false
             property bool ui_modern_new_install_checked: false
             property bool ui_modern_offer_pending: false
             property int chart_smooth_lines: 0
@@ -3309,17 +3307,26 @@ import QtQuick 2.12 as Quick212
                         anchors.right: parent.right
                         anchors.top: parent.top
                         anchors.bottom: parent.bottom
-                        width: 44
+                        // The touch target of Material 3, 48 wide; the text stops 44 from the edge
+                        width: 48
                         Accessible.role: Accessible.Button
                         Accessible.name: qsTr("Clear")
-                        // clear(), not text = "": with only a word being composed text is already
-                        // "", setting it does nothing and the word stays. clear() resets the input
-                        // method first (on Android that commits the word into text) and then
-                        // empties text (TextInput::clear; since Qt 6.2 clear() drops the word
-                        // itself, QTBUG-95461)
+                        // As the classic "Clear": back no longer brings the cleared results up, a result
+                        // tapped before the index came no longer opens (onTextEdited is not called for
+                        // a text set here)
+                        function clear() {
+                            settingsPane.searchReturn = null
+                            settingsPane.pendingJump = null
+                            // clear(), not text = "": with only a word being composed text is already
+                            // "", setting it does nothing and the word stays. clear() resets the input
+                            // method first (on Android that commits the word into text) and then
+                            // empties text (TextInput::clear; since Qt 6.2 clear() drops the word
+                            // itself, QTBUG-95461)
+                            settingsSearchTextField.clear()
+                        }
                         // Qt 5.15: a double tap of the screen reader does not reach onClicked
-                        Accessible.onPressAction: settingsSearchTextField.clear()
-                        onClicked: settingsSearchTextField.clear()
+                        Accessible.onPressAction: clear()
+                        onClicked: clear()
                         UiIcon {
                             anchors.centerIn: parent
                             width: 20
@@ -3339,6 +3346,7 @@ import QtQuick 2.12 as Quick212
                     onClicked: settingsPane.setChangedOnly(checked)
                 }
 
+                // Modern look: the bar stays, the field clears with its own button
                 UiButton {
                     visible: !window.ui.modern
                     text: qsTr("Clear")
@@ -3397,7 +3405,9 @@ import QtQuick 2.12 as Quick212
                     }
                 }
 
-                // The classic look: the native dialog, as in master; the modern one: a card
+                // The classic look: the native dialog, as before; the modern one: a card. The reset
+                // makes this page again, the dialog with it: only once the dialog has closed, not
+                // from the answer itself
                 UiMessageDialog {
                     id: resetChangedDialog
                     text: qsTr("Reset changed settings?")
@@ -3406,7 +3416,6 @@ import QtQuick 2.12 as Quick212
                     yesText: qsTr("Reset")
                     noText: qsTr("Cancel")
                     destructive: true
-                    // As resetSectionDialog: the reset makes the page again, only once this has closed
                     property bool confirmed: false
                     onYesClicked: confirmed = true
                     onClosed: {
@@ -3417,6 +3426,27 @@ import QtQuick 2.12 as Quick212
                     }
                 }
 
+                // Modern look, "Changed": Reset section of a block
+                UiMessageDialog {
+                    id: resetSectionDialog
+                    text: qsTr("Reset section?")
+                    informativeText: qsTr("Settings in “%2” that go back to their default values: %1")
+                                     .arg(settingsPane.resetSectionName ? settingsPane.changedIn(settingsPane.resetSectionName).length : 0)
+                                     .arg(window.ui.plainTitle(settingsPane.resetSectionName))
+                    buttons: (MessageDialog.Yes | MessageDialog.No)
+                    yesText: qsTr("Reset")
+                    noText: qsTr("Cancel")
+                    destructive: true
+                    property bool confirmed: false
+                    onYesClicked: confirmed = true
+                    onClosed: {
+                        if (!confirmed)
+                            return
+                        confirmed = false
+                        settingsPane.resetSection(settingsPane.resetSectionName)
+                    }
+                }
+
                 Repeater {
                     id: searchResultsRepeater
                     model: filteredSettings
@@ -3424,30 +3454,32 @@ import QtQuick 2.12 as Quick212
                     delegate: Item {
                         id: searchResultFrame
                         property var entry: modelData
-                        // "Changed": a header with the section and its reset above the first
-                        // setting of every section
-                        readonly property string section: settingsPane.changedOnly ? settingsPane.sectionOf(entry) : ""
-                        // Modern look: every section is a block as on its page (T-612) - the
-                        // accent outline round its header and its cards, the cards 8 in from it.
-                        // Every result draws its own piece of the outline, clipped to itself
+                        // Modern look, "Changed": every section is a block as on its page - the
+                        // accent outline round its header and its cards, the cards 8 in from it, a
+                        // header with the section and its reset above the first setting of the
+                        // section. Every result draws its own piece of the outline, clipped to itself
                         readonly property bool inBlock: settingsPane.changedOnly && window.ui.modern
+                        readonly property string section: inBlock ? settingsPane.sectionOf(entry) : ""
+                        // The length checked in both: a new, shorter list may reach these bindings
+                        // before the Repeater drops the result
                         readonly property bool firstInSection: inBlock &&
-                            (index === 0 || settingsPane.sectionOf(filteredSettings[index - 1]) !== section)
-                        // ">=": a new, shorter list may reach this binding before the Repeater drops the result
+                            (index === 0 || index - 1 >= filteredSettings.length ||
+                             settingsPane.sectionOf(filteredSettings[index - 1]) !== section)
                         readonly property bool lastInSection: inBlock &&
                             (index >= filteredSettings.length - 1 || settingsPane.sectionOf(filteredSettings[index + 1]) !== section)
                         // 16 between blocks: 8 of the spacing of the column and 8 here
                         readonly property real blockGap: firstInSection && index > 0 ? 8 : 0
                         readonly property real blockInset: inBlock ? 8 : 0
                         readonly property real blockBottom: lastInSection ? 8 : 0
-                        // The header row of the block: 48 high, the title and Reset section in its middle;
-                        // higher when a long path or a big text scale takes more (the title 12 from its edges)
+                        // The header row of the block: 48 high, the title and Reset section in its
+                        // middle; higher when a long path or a big text scale takes more
                         readonly property real headerHeight: firstInSection ? blockGap + sectionHeader.height : 0
                         width: Math.max(1, settingsSearchResults.width)
                         Layout.fillWidth: true
                         Layout.minimumWidth: 0
                         Layout.preferredWidth: width
-                        Layout.preferredHeight: implicitHeight
+                        // Classic look: from the layout's own implicitHeight, as before
+                        Layout.preferredHeight: window.ui.modern ? implicitHeight : searchResultContent.implicitHeight + 8
                         implicitWidth: width
                         // No editor in the result, only its value as text and the chevron. Modern
                         // look: the Reset button of "Changed" makes the title row 48 px high, the
@@ -3468,8 +3500,16 @@ import QtQuick 2.12 as Quick212
                         readonly property bool controlAtBottom: controlOnTop && !hasDescription
                         readonly property real topPad: window.ui.modern ? (controlOnTop ? 6 : 12) : 4
                         readonly property real bottomPad: window.ui.modern ? (controlAtBottom ? 6 : 12) : 4
-                        implicitHeight: headerHeight + (window.ui.modern ? modernResultContent.height : searchResultContent.implicitHeight) +
-                                        topPad + bottomPad + blockBottom
+                        // Modern look, the heights of a Material 3 list item: two lines (the title and
+                        // the path) at least 72, the content in the middle; with a description at
+                        // least 88, the content on top. The card only, without the header and the
+                        // bottom of a block of "Changed"
+                        readonly property real minHeight: window.ui.modern ? (hasDescription ? 88 : 72) : 0
+                        implicitHeight: headerHeight +
+                                        Math.max(minHeight,
+                                                 (window.ui.modern ? modernResultContent.height : searchResultContent.implicitHeight) +
+                                                 topPad + bottomPad) +
+                                        blockBottom
 
                         // This result's piece of the outline of its block: down to the next result
                         // (over the spacing of the column) unless it is the last of the section;
@@ -3507,13 +3547,13 @@ import QtQuick 2.12 as Quick212
                             anchors.left: parent.left
                             anchors.right: parent.right
                             anchors.top: parent.top
-                            // The title 16 in from the block, as the text of the cards; the right
-                            // edge is the one of the cards, 8 in from the outline
+                            // The title 16 in from the outline (the text of the cards is 24 in: the
+                            // cards 8 in, their text 16 in them); the right edge is the one of the
+                            // cards, 8 in from the outline
                             anchors.leftMargin: 16
                             anchors.rightMargin: searchResultFrame.blockInset
                             anchors.topMargin: searchResultFrame.blockGap
-                            // 48 for one line; 12 above and below a longer title (without them the
-                            // text touched the outline and the first card, OnePlus 12, beta-3038)
+                            // 48 for one line; 12 above and below a longer title
                             height: Math.max(48, sectionTitles.height)
                             readonly property string fullPath: window.ui.plainTitle(searchResultFrame.section)
                             readonly property int lastCut: fullPath.lastIndexOf(" › ")
@@ -3537,7 +3577,7 @@ import QtQuick 2.12 as Quick212
                                     textFormat: Text.PlainText
                                 }
                                 Label {
-                                    // Title Small 14 Medium (T-593)
+                                    // Title Small 14 Medium
                                     width: parent.width
                                     text: sectionHeader.lastCut >= 0 ? sectionHeader.fullPath.slice(sectionHeader.lastCut + 3)
                                                                      : sectionHeader.fullPath
@@ -3549,15 +3589,17 @@ import QtQuick 2.12 as Quick212
                                 }
                             }
                             // 48 wide, the icon 16 in from the right edge of the cards: the same
-                            // column as the reset icons of the cards
-                            ToolButton {
+                            // column as the reset icons of the cards. A flat UiButton, as theirs
+                            UiButton {
                                 id: resetSectionButton
                                 anchors.right: parent.right
                                 anchors.rightMargin: 4
                                 anchors.verticalCenter: parent.verticalCenter
-                                width: 48
-                                height: 48
-                                Accessible.name: qsTr("Reset section")
+                                flat: true
+                                implicitWidth: 48
+                                leftPadding: 0
+                                rightPadding: 0
+                                Accessible.name: qsTr("Reset section") + ": " + sectionHeader.fullPath
                                 UiIcon { anchors.centerIn: parent; width: 24; height: 24; name: "restart_alt"; color: window.ui.textMuted }
                                 onClicked: {
                                     settingsPane.resetSectionName = searchResultFrame.section
@@ -3613,10 +3655,16 @@ import QtQuick 2.12 as Quick212
                             anchors.left: parent.left
                             anchors.right: parent.right
                             anchors.top: parent.top
-                            // 16 in from the edge of the card, as Material 3 (T-593)
+                            // 16 in from the edge of the card, as Material 3; without a description
+                            // in the middle of the card (its height without the header and the
+                            // bottom of a block)
                             anchors.leftMargin: 16 + searchResultFrame.blockInset
                             anchors.rightMargin: 16 + searchResultFrame.blockInset
-                            anchors.topMargin: searchResultFrame.headerHeight + searchResultFrame.topPad
+                            anchors.topMargin: searchResultFrame.headerHeight +
+                                (searchResultFrame.hasDescription ? searchResultFrame.topPad
+                                 : Math.max(searchResultFrame.topPad,
+                                            (searchResultFrame.implicitHeight - searchResultFrame.headerHeight -
+                                             searchResultFrame.blockBottom - height) / 2))
 
                             Item {
                                 id: modernResultRow
@@ -3642,10 +3690,10 @@ import QtQuick 2.12 as Quick212
                                         wrapMode: Text.WordWrap
                                     }
 
-                                    // The full path, in the accent colour as the way to the
-                                    // setting; not repeated under the header of a block
+                                    // The full path, in the accent colour as the way to the setting;
+                                    // not repeated under the header of a block of "Changed"
                                     Label {
-                                        visible: !settingsPane.changedOnly
+                                        visible: !searchResultFrame.inBlock
                                         width: parent.width
                                         text: window.ui.plainTitle(settingsPane.sectionOf(entry))
                                         color: window.ui.accent
@@ -3693,11 +3741,14 @@ import QtQuick 2.12 as Quick212
                                         color: window.ui.textMuted
                                     }
 
-                                    ToolButton {
+                                    // A flat UiButton: the state layer of the modern look, no ripple
+                                    UiButton {
                                         visible: settingsPane.changedOnly
                                         anchors.verticalCenter: parent.verticalCenter
-                                        width: 48
-                                        height: 48
+                                        flat: true
+                                        implicitWidth: 48
+                                        leftPadding: 0
+                                        rightPadding: 0
                                         Accessible.name: qsTr("Reset") + ": " + window.ui.plainTitle(searchResultFrame.titleText)
                                         UiIcon { anchors.centerIn: parent; width: 24; height: 24; name: "restart_alt"; color: window.ui.textMuted }
                                         onClicked: settingsPane.resetSetting(entry)
@@ -4540,6 +4591,36 @@ import QtQuick 2.12 as Quick212
                         color: window.ui.modern ? window.ui.textMuted : Material.color(Material.Lime)
                     }
 
+                    IndicatorOnlySwitch {
+                        id: switchTreadmillCaloriesModelDelegate
+                        text: qsTr("Treadmill Calories from Walking/Running Model")
+                        spacing: 0
+                        bottomPadding: 0
+                        topPadding: 0
+                        rightPadding: 0
+                        leftPadding: 0
+                        clip: false
+                        checked: settings.treadmill_calories_model
+                        Layout.alignment: Qt.AlignLeft | Qt.AlignTop
+                        Layout.fillWidth: true
+                        onClicked: settings.treadmill_calories_model = checked
+                        Accessible.onPressAction: { toggle(); settings.treadmill_calories_model = checked }
+                    }
+
+                    Label {
+                        text: qsTr("Treadmills whose console does not report calories. Calories come from belt speed, incline and your weight, height, age and sex, using a walking model below your walk-to-run speed (set by your height) and a running model above it. Turn off to use the power-based value instead. A console that reports calories, an external power sensor (Stryd etc.), and Calculate Calories from Heart Rate when it is on, still take priority.")
+                        font.bold: !window.ui.modern
+                        font.italic: !window.ui.modern
+                        font.pixelSize: window.fontHint
+                        bottomPadding: window.hintGap
+                        textFormat: Text.PlainText
+                        wrapMode: Text.WordWrap
+                        verticalAlignment: Text.AlignVCenter
+                        Layout.alignment: Qt.AlignLeft | Qt.AlignTop
+                        Layout.fillWidth: true
+                        color: window.ui.modern ? window.ui.textMuted : Material.color(Material.Lime)
+                    }
+
                     Label {
                         id: labelHeartRateBelt
                         text: qsTr("Heart Belt Name:")
@@ -5208,6 +5289,7 @@ import QtQuick 2.12 as Quick212
                         }
                         SettingsNumberField {
                             id: rollingreistanceTextField
+                            decimals: 4
                             savedText: settings.rolling_resistance
                             horizontalAlignment: Text.AlignRight
                             Layout.fillHeight: false
@@ -6929,6 +7011,195 @@ import QtQuick 2.12 as Quick212
                             Layout.alignment: Qt.AlignLeft | Qt.AlignTop
                             Layout.fillWidth: true
                             onClicked: { settings.sp_ht_9600ie = checked; window.settings_restart_to_apply = true; }
+                        }
+                    }
+                    AccordionElement {
+                        id: trixterXDreambikeAccordion
+                        title: qsTr("Trixter X-Dream Bike Options (Windows/Linux only)")
+                        indicatRectColor: Material.color(Material.Grey)
+                        textColor: Material.color(Material.Yellow)
+                        color: Material.backgroundColor
+                        accordionContent:
+                            ColumnLayout {
+                            IndicatorOnlySwitch {
+                                id: trixterXDream
+                                text: qsTr("Trixter X-Dream Bike Enabled")
+                                hoverEnabled: true
+                                ToolTip.visible: hovered
+                                ToolTip.text: qsTr("Use this to enable or disable detection of the Trixter X-Dream Bike. Not supported in iOS.")
+                                spacing: 0
+                                bottomPadding: 0
+                                topPadding: 0
+                                rightPadding: 0
+                                leftPadding: 0
+                                clip: false
+                                checked: settings.trixter_xdream_bike_enabled
+                                Layout.alignment: Qt.AlignLeft | Qt.AlignTop
+                                Layout.fillWidth: true
+                                onClicked: settings.trixter_xdream_bike_enabled = checked
+                                Accessible.onPressAction: { toggle(); clicked(); }
+                            }
+                            RowLayout {
+                                id: trixterXDreambikeConnection
+                                spacing: 10
+                                Label {
+                                    id: labelTrixterXDreambikeConnectionTimeout
+                                    text: qsTr("Initial connection timeout (ms)")
+                                    Layout.fillWidth: true
+                                }
+                                UiSpinBox {
+                                    id: trixterXDreambikeConnectionTimeout
+                                    value: settings.trixter_xdream_bike_connection_timeout_ms
+                                    hoverEnabled: true
+                                    ToolTip.visible: hovered
+                                    ToolTip.text: qsTr("The number of milliseconds the app will wait for data from the bike when searching a port.")
+                                    Accessible.name: qsTr("The number of milliseconds the app will wait for data from the bike when searching a port : ")+value
+                                    Layout.fillHeight: false
+                                    Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
+                                    inputMethodHints: Qt.ImhDigitsOnly
+                                    stepSize: 100
+                                    from: 100
+                                    to: 10000
+                                    onValueChanged: settings.trixter_xdream_bike_connection_timeout_ms = value
+                                }
+                            }
+                            IndicatorOnlySwitch {
+                                id: trixterXDreamHeartRate
+                                text: qsTr("Heart Rate Signal Enabled")
+                                hoverEnabled: true
+                                ToolTip.visible: hovered
+                                ToolTip.text: qsTr("Use this to enable or disable the heart rate signal.")
+                                spacing: 0
+                                bottomPadding: 0
+                                topPadding: 0
+                                rightPadding: 0
+                                leftPadding: 0
+                                clip: false
+                                checked: settings.trixter_xdream_bike_heartrate_enabled
+                                Layout.alignment: Qt.AlignLeft | Qt.AlignTop
+                                Layout.fillWidth: true
+                                onClicked: settings.trixter_xdream_bike_heartrate_enabled = checked
+                                Accessible.onPressAction: { toggle(); clicked(); }
+                            }
+                            IndicatorOnlySwitch {
+                                id: trixterXDreamSteering
+                                text: qsTr("Steering Enabled")
+                                hoverEnabled: true
+                                ToolTip.visible: hovered
+                                ToolTip.text: qsTr("Use this to enable or disable steering.")
+                                spacing: 0
+                                bottomPadding: 0
+                                topPadding: 0
+                                rightPadding: 0
+                                leftPadding: 0
+                                clip: false
+                                checked: settings.trixter_xdream_bike_steering_enabled
+                                Layout.alignment: Qt.AlignLeft | Qt.AlignTop
+                                Layout.fillWidth: true
+                                onClicked: settings.trixter_xdream_bike_steering_enabled = checked
+                                Accessible.onPressAction: { toggle(); clicked(); }
+                            }
+                            ColumnLayout {
+                                id: trixterXDreamCalibration
+                                spacing: 10
+                                Label {
+                                    id: labelTrixterXDreambikeSteeringBoundariesAngular
+                                    text: qsTr("Steering Calibration (Use values from Steering Tile with default calibration)")
+                                    Layout.fillWidth: true
+                                }
+                                RowLayout {
+                                    Label {
+                                        text: qsTr("Unadjusted steering angle that is 100% left.")
+                                        Layout.fillWidth: true
+                                    }
+                                    UiSpinBox {
+                                        id: trixterXDreambikeSteeringAngleLeftSpinBox
+                                        value: settings.trixter_xdream_bike_steering_l
+                                        hoverEnabled: true
+                                        ToolTip.visible: hovered
+                                        ToolTip.text: qsTr("Unadjusted steering angle that is 100% left.")
+                                        Accessible.name: qsTr("Unadjusted steering angle that is 100% left : ") + value
+                                        Layout.fillHeight: false
+                                        Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
+                                        inputMethodHints: Qt.ImhDigitsOnly
+
+                                        from: -settings.trixter_xdream_bike_steering_max
+                                        to: trixterXDreambikeSteeringAngleCenterLeftSpinBox.value
+                                        onValueChanged: settings.trixter_xdream_bike_steering_l = value
+                                    }
+                                }
+                                RowLayout {
+                                    Label {
+                                        text: qsTr("Leftmost unadjusted steering angle to be mapped to 0 degrees.")
+                                        Layout.fillWidth: true
+                                    }
+                                    UiSpinBox {
+                                        id: trixterXDreambikeSteeringAngleCenterLeftSpinBox
+                                        value: settings.trixter_xdream_bike_steering_cl
+                                        hoverEnabled: true
+                                        ToolTip.visible: hovered
+                                        ToolTip.text: qsTr("Leftmost unadjusted steering angle to be mapped to 0 degrees.")
+                                        Accessible.name: qsTr("Leftmost unadjusted steering angle to be mapped to 0 degrees : ") + value
+                                        Layout.fillHeight: false
+                                        Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
+                                        inputMethodHints: Qt.ImhDigitsOnly
+
+                                        from: trixterXDreambikeSteeringAngleLeftSpinBox.value
+                                        to: trixterXDreambikeSteeringAngleCenterRightSpinBox.value
+                                        onValueChanged: settings.trixter_xdream_bike_steering_cl = value
+                                    }
+                                }
+                                RowLayout {
+                                    Label {
+                                        text: qsTr("Rightmost unadjusted steering angle to be mapped to 0 degrees.")
+                                        Layout.fillWidth: true
+                                    }
+                                    UiSpinBox {
+                                        id: trixterXDreambikeSteeringAngleCenterRightSpinBox
+                                        value: settings.trixter_xdream_bike_steering_cr
+                                        hoverEnabled: true
+                                        ToolTip.visible: hovered
+                                        ToolTip.text: qsTr("Rightmost unadjusted steering angle to be mapped to 0 degrees.")
+                                        Accessible.name: qsTr("Rightmost unadjusted steering angle to be mapped to 0 degrees : ") + value
+                                        Layout.fillHeight: false
+                                        Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
+                                        inputMethodHints: Qt.ImhDigitsOnly
+                                        from: trixterXDreambikeSteeringAngleCenterLeftSpinBox.value
+                                        to: trixterXDreambikeSteeringAngleRightSpinBox.value
+                                        onValueChanged: settings.trixter_xdream_bike_steering_cr = value
+                                    }}
+                                RowLayout {
+                                    Label {
+                                        text: qsTr("Unadjusted steering angle that is 100% right.")
+                                        Layout.fillWidth: true
+                                    }
+                                    UiSpinBox {
+                                        id: trixterXDreambikeSteeringAngleRightSpinBox
+                                        value: settings.trixter_xdream_bike_steering_r
+                                        hoverEnabled: true
+                                        ToolTip.visible: hovered
+                                        ToolTip.text: qsTr("Unadjusted steering angle that is 100% right.")
+                                        Accessible.name: qsTr("Unadjusted steering angle that is 100% right : ") + value
+                                        Layout.fillHeight: false
+                                        Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
+                                        inputMethodHints: Qt.ImhDigitsOnly
+                                        from: trixterXDreambikeSteeringAngleCenterRightSpinBox.value
+                                        to: 45
+                                        onValueChanged: settings.trixter_xdream_bike_steering_r = value
+                                    }}
+                                UiButton {
+                                    id: resetTrixterXDreambikeSteeringAnglesReset
+                                    text: "RESET"
+                                    Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
+                                    onClicked: {
+                                        settings.trixter_xdream_bike_steering_l = -settings.trixter_xdream_bike_steering_max
+                                        settings.trixter_xdream_bike_steering_cl = -2
+                                        settings.trixter_xdream_bike_steering_cr = 2
+                                        settings.trixter_xdream_bike_steering_r = settings.trixter_xdream_bike_steering_max
+                                        trixterXDreamCalibration.update()
+                                    }
+                                }
+                            }
                         }
                     }
                     AccordionElement {
@@ -10721,6 +10992,25 @@ import QtQuick 2.12 as Quick212
                         Layout.fillWidth: true
                         color: window.ui.modern ? window.ui.textMuted : Material.color(Material.Lime)
                     }
+                    Label {
+                        text: qsTr("Virtual Gearing Profile")
+                        Layout.fillWidth: true
+                    }
+                    UiComboBox {
+                        Accessible.name: qsTr("Virtual Gearing Profile") + ": " + displayText
+                        Layout.fillWidth: true
+                        model: [qsTr("Mixed Terrain (1×24)"), qsTr("Flat"),
+                                qsTr("All-Arounder"), qsTr("Climbing")]
+                        currentIndex: settings.rouvy_virtual_gearing_profile
+                        onActivated: settings.rouvy_virtual_gearing_profile = currentIndex
+                    }
+                    Label {
+                        text: qsTr("Select the same sequential gearing profile as in Rouvy.")
+                        wrapMode: Text.WordWrap
+                        Layout.fillWidth: true
+                        color: window.ui.modern ? window.ui.textMuted : Material.color(Material.Lime)
+                    }
+
                 }
             }
 
@@ -20966,6 +21256,16 @@ import QtQuick 2.12 as Quick212
                 visible: window.ui.modern
                 Layout.fillWidth: true
                 Layout.fillHeight: true
+            }
+
+            // Modern look: a little air after the last section, so it does not touch the screen
+            // edge. An item of the column, not 12 added to contentHeight above: that made iOS log
+            // "Binding loop detected for property contentHeight" when a section was opened while
+            // another one was open
+            Item {
+                visible: window.ui.modern
+                Layout.preferredHeight: 12
+                Layout.preferredWidth: 1
             }
         }
 

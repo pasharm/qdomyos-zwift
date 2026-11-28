@@ -83,6 +83,7 @@ class DataObject : public QObject {
     void setValueFontSize(int value);
     void setValueFontColor(const QString &value);
     void setLabelFontSize(int value);
+    void setWritable(bool writable);
     void setVisible(bool visible);
     void setGridId(int id);
     void setLargeButtonColor(const QString &color);
@@ -510,11 +511,13 @@ class homeform : public QObject {
         bool antbike =
             settings.value(QZSettings::antbike, QZSettings::default_antbike).toBool();
         // bluetooth.cpp connects these with no Bluetooth name stored: the Peloton OCR bike in its constructor,
-        // a DirCon device by the name picked in filter_device (connectDirconDevice()).
-        // TEMP-FIX: the Trixter X-Dream check of master (trixter_xdream_bike_enabled) is left out of this
-        // port: the Trixter driver is not in feat/modern-ui yet; it comes back with the next master merge (T-719)
+        // the Trixter X-Dream bike by its serial port (not connected on iOS), a DirCon
+        // device by the name picked in filter_device (connectDirconDevice())
         bool peloton_bike_ocr =
             settings.value(QZSettings::peloton_bike_ocr, QZSettings::default_peloton_bike_ocr).toBool();
+        bool trixter_xdream_bike = settings.value(QZSettings::trixter_xdream_bike_enabled,
+                                                  QZSettings::default_trixter_xdream_bike_enabled)
+                                       .toBool();
         bool dircon = settings.value(QZSettings::filter_device, QZSettings::default_filter_device)
                           .toString()
                           .contains(QStringLiteral("(DirCon)"), Qt::CaseInsensitive);
@@ -525,7 +528,7 @@ class homeform : public QObject {
                 proformtdf4ip.isEmpty() && proformtdf1ip.isEmpty() && proformtreadmillip.isEmpty() &&
                 freebeatSerialPort.isEmpty() && daumSerialPort.isEmpty() && computrainerSerialPort.isEmpty() &&
                 kettlerUsbSerialPort.isEmpty() && csafeRowerSerialPort.isEmpty() && csafeEllipticalSerialPort.isEmpty() &&
-                proform_rower_ip.isEmpty() && !peloton_bike_ocr && !dircon;
+                proform_rower_ip.isEmpty() && !peloton_bike_ocr && !trixter_xdream_bike && !dircon;
     }
 
     Q_INVOKABLE bool firstRun() { return neverConnected(); }
@@ -545,6 +548,14 @@ class homeform : public QObject {
     static bool startFirstSetupLog();
     Q_INVOKABLE bool firstSetupLogActive() const { return firstSetupLog; }
 
+    // With Auto Resistance off the Resistance and Target R. tiles and the resistance presets send nothing to a
+    // bike or a rower. Home.qml asks the rider until Apply, then not again until Auto Resistance is toggled; the
+    // keyboard, the web page and external remotes call Plus/Minus/LargeButton directly and are not affected.
+    // Returns 0: send the press as usual, 1: applied here, 2: ask the rider first.
+    Q_INVOKABLE int resistanceTilePressed(const QString &kind, const QString &name);
+    // The rider chose "Apply": apply this press and the next ones until Auto Resistance is toggled, it stays off
+    // (commands from apps are still ignored). kind is "plus", "minus" or "large".
+    Q_INVOKABLE void applyResistanceTileWithAutoResistanceOff(const QString &kind, const QString &name);
 
     Q_INVOKABLE bool autoInclinationEnabled() {
         QSettings settings;
@@ -691,6 +702,8 @@ class homeform : public QObject {
     bool autoResistance() { return m_autoresistance; }
     void setAutoResistance(bool value) {
         m_autoresistance = value;
+        // the next resistance tile press with Auto Resistance off asks again
+        m_resistanceTilesWithoutAutoResistance = false;
         emit autoResistanceChanged(value);
         if (bluetoothManager->device()) {
             bluetoothManager->device()->setAutoResistance(value);
@@ -883,6 +896,8 @@ public:
     static QString getAndroidDataAppDir();
 #endif
     Q_INVOKABLE static QString getWritableAppDir();
+    Q_INVOKABLE static QUrl localFileUrl(const QString &path);
+    static void hideDeletionMarker(const QString &markerPath);
     static QString safeFileName(const QString &name, const QString &fallback);
     Q_INVOKABLE static QString getProfileDir();
     Q_INVOKABLE static void clearFiles();
@@ -1383,6 +1398,9 @@ public:
     void removeOldWorkoutImages();
 
     bool m_autoresistance = true;
+    // the rider answered "Apply" once: resistance tiles work with Auto Resistance off until it is toggled
+    // (setAutoResistance)
+    bool m_resistanceTilesWithoutAutoResistance = false;
     bool m_stopRequested = false;
     bool m_startRequested = false;
     bool m_overridePower = false;

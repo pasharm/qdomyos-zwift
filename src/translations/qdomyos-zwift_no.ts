@@ -170,6 +170,22 @@
         <translation>Vil du stoppe den pågående treningsøkten?</translation>
     </message>
     <message>
+        <source>Auto Resistance is off</source>
+        <translation>Automatisk motstand er av</translation>
+    </message>
+    <message>
+        <source>QZ is not changing the resistance now. Apply: levels from the Resistance, Target R. and preset tiles take effect while Auto Resistance stays off. Commands from apps (for example Zwift) are still ignored.</source>
+        <translation>QZ endrer ikke motstanden nå. «Bruk»: nivåer fra flisene Motstand, Målmotst. og forhåndsvalg gjelder så lenge automatisk motstand er av. Kommandoer fra apper (for eksempel Zwift) ignoreres fortsatt.</translation>
+    </message>
+    <message>
+        <source>Apply</source>
+        <translation>Bruk</translation>
+    </message>
+    <message>
+        <source>Enable Auto Resistance</source>
+        <translation>Slå på automatisk motstand</translation>
+    </message>
+    <message>
         <source>Permissions Required</source>
         <translation>Tillatelser kreves</translation>
     </message>
@@ -387,14 +403,6 @@ Vil du slå på de nødvendige tjenestene?</translation>
         <translation>Denne appen skal koble seg automatisk til sykkelen/tredemøllen/romaskinen din. &lt;b&gt;Hvis den ikke gjør det, sjekk&lt;/b&gt;:&lt;br&gt;1) Echelon/Domyos-appen MÅ være lukket mens qdomyos-zwift kjører,&lt;br&gt;2) både Bluetooth og Bluetooth-tillatelsene MÅ være slått på&lt;br&gt;3) sykkelen/tredemøllen/romaskinen bør slås på FØR du starter denne appen&lt;br&gt;4) prøv å starte enheten på nytt&lt;br&gt;&lt;br&gt;Hvis sykkelen/tredemøllen kobles fra hvert 30. sekund, kan du prøve å slå av innstillingen «Slå på virtuell enhet» i sidefeltet til venstre.&lt;br&gt;&lt;br&gt;Hvis du får problemer, kan du gjerne kontakte meg på roberto.viola83@gmail.com.&lt;br&gt;&lt;br&gt;&lt;b&gt;God tur!&lt;/b&gt;&lt;br/ &gt;&lt;i&gt;QZ fraskriver seg uttrykkelig ansvar for&lt;br&gt;tilfeldige skader og følgeskader og påtar seg&lt;br&gt;intet ansvar for tap&lt;br&gt;eller skade noen måtte lide som følge av&lt;br&gt;bruk eller misbruk av appen.&lt;/i&gt;&lt;br&gt;&lt;br&gt;Roberto Viola</translation>
     </message>
     <message>
-        <source>Equipment not found</source>
-        <translation>Finner ikke treningsapparatet</translation>
-    </message>
-    <message>
-        <source>Turn on your bike, treadmill or rower, then tap the Bluetooth icon at the top to search again.</source>
-        <translation>Slå på sykkelen, tredemøllen eller romaskinen, og trykk deretter på Bluetooth-ikonet øverst for å søke på nytt.</translation>
-    </message>
-    <message>
         <source>Looking for your equipment…</source>
         <translation>Søker etter treningsapparatet …</translation>
     </message>
@@ -405,6 +413,14 @@ Vil du slå på de nødvendige tjenestene?</translation>
     <message>
         <source>Not connecting?</source>
         <translation>Får du ikke koblet til?</translation>
+    </message>
+    <message>
+        <source>Equipment not found</source>
+        <translation>Finner ikke treningsapparatet</translation>
+    </message>
+    <message>
+        <source>Turn on your bike, treadmill or rower, then tap the Bluetooth icon at the top to search again.</source>
+        <translation>Slå på sykkelen, tredemøllen eller romaskinen, og trykk deretter på Bluetooth-ikonet øverst for å søke på nytt.</translation>
     </message>
 </context>
 <context>
@@ -1171,6 +1187,10 @@ Vil du oppdatere QZ-innstillingene?</translation>
     <message>
         <source>%1 (HR sensor) not found. Make sure it is on and broadcasting heart rate.</source>
         <translation>Fant ikke %1 (pulssensor). Kontroller at den er på og sender pulsdata.</translation>
+    </message>
+    <message>
+        <source>Coach S connected!</source>
+        <translation>Coach S tilkoblet!</translation>
     </message>
 </context>
 <context>
@@ -2428,6 +2448,26 @@ Vil du oppdatere QZ-innstillingene?</translation>
         <translation>1 engelsk mil</translation>
     </message>
     <message>
+        <source>Full screen</source>
+        <translation>Fullskjerm</translation>
+    </message>
+    <message>
+        <source>Exit full screen</source>
+        <translation>Avslutt fullskjerm</translation>
+    </message>
+    <message>
+        <source>Swipe left or right to switch charts</source>
+        <translation>Sveip til venstre eller høyre for å bytte diagram</translation>
+    </message>
+    <message>
+        <source>A workout named {name} already exists. Replace it?</source>
+        <translation>Det finnes allerede en treningsøkt med navnet {name}. Vil du erstatte den?</translation>
+    </message>
+    <message>
+        <source>Replace</source>
+        <translation>Erstatt</translation>
+    </message>
+    <message>
         <source>AVG</source>
         <translation>GJ.SN.</translation>
     </message>
@@ -2572,26 +2612,6 @@ Vil du oppdatere QZ-innstillingene?</translation>
     <message>
         <source>min/mi</source>
         <translation>min/mi</translation>
-    </message>
-    <message>
-        <source>Full screen</source>
-        <translation>Fullskjerm</translation>
-    </message>
-    <message>
-        <source>Exit full screen</source>
-        <translation>Avslutt fullskjerm</translation>
-    </message>
-    <message>
-        <source>Swipe left or right to switch charts</source>
-        <translation>Sveip til venstre eller høyre for å bytte diagram</translation>
-    </message>
-    <message>
-        <source>A workout named {name} already exists. Replace it?</source>
-        <translation>Det finnes allerede en treningsøkt med navnet {name}. Vil du erstatte den?</translation>
-    </message>
-    <message>
-        <source>Replace</source>
-        <translation>Erstatt</translation>
     </message>
     <message>
         <source>lvl</source>
@@ -5402,6 +5422,38 @@ Skal QZ få endre denne verdien?
     <message>
         <source>Reset</source>
         <translation>Tilbakestill</translation>
+    </message>
+    <message>
+        <source>Reset section?</source>
+        <translation>Tilbakestille delen?</translation>
+    </message>
+    <message>
+        <source>%1 settings in “%2” go back to their default values.</source>
+        <translation>%1 innstillinger i «%2» går tilbake til standardverdiene.</translation>
+    </message>
+    <message>
+        <source>%1 settings reset</source>
+        <translation>%1 innstillinger er tilbakestilt</translation>
+    </message>
+    <message>
+        <source>Add Up Quick Resistance Taps</source>
+        <translation>Legg sammen raske motstandstrykk</translation>
+    </message>
+    <message>
+        <source>Bikes that report their resistance back take about a second to confirm a new level, so several quick taps on the resistance +/- buttons change it by only one. Enable this setting to add the taps up: 3 quick taps change the resistance by 3. Default is off.</source>
+        <translation>Sykler som melder tilbake motstanden, bruker omtrent ett sekund på å bekrefte et nytt nivå, så flere raske trykk på motstandsknappene +/- endrer den bare med én. Slå på denne innstillingen for å legge sammen trykkene: 3 raske trykk endrer motstanden med 3. Standard: av.</translation>
+    </message>
+    <message>
+        <source>QZ opens FS- devices as treadmills unless &quot;Fit Plus Bike&quot; is on. When an FS- device also reports bike data, QZ asks whether it is a bike; answering No turns this question off. Not shown in the settings page.</source>
+        <translation>QZ åpner FS-enheter som tredemøller med mindre «Fit Plus-sykkel» er på. Når en FS-enhet også sender sykkeldata, spør QZ om det er en sykkel. Svarer du Nei, slås dette spørsmålet av. Vises ikke på innstillingssiden.</translation>
+    </message>
+    <message>
+        <source>Settings in “%2” that go back to their default values: %1</source>
+        <translation>Innstillinger i «%2» som går tilbake til standardverdiene: %1</translation>
+    </message>
+    <message>
+        <source>Reset section</source>
+        <translation>Tilbakestill delen</translation>
     </message>
     <message>
         <source>Choose Auto to follow your device language, or pick a specific language for QZ.</source>
@@ -8268,135 +8320,6 @@ Standard: A = -0.96, B = 1.33</translation>
         <translation>Sletter alle QZ-logger, .fit-filer og bilder fra QZ (QZ lagrer disse filene for hver økt) fra enheten, men beholder lagrede profiler og innstillinger.</translation>
     </message>
     <message>
-        <source>Modern interface</source>
-        <translation>Moderne grensesnitt</translation>
-    </message>
-    <message>
-        <source>New look of the main screen, the side menu, the settings and the wizard. Turn it off to get the classic look back.</source>
-        <translation>Nytt utseende på hovedskjermen, sidemenyen, innstillingene og veiviseren. Slå av for å få tilbake det klassiske utseendet.</translation>
-    </message>
-    <message>
-        <source>Snap tiles to rows</source>
-        <translation>Fest fliser til rader</translation>
-    </message>
-    <message>
-        <source>When the tiles on the main screen stop scrolling, they settle on a whole row or on the end of the list, so no tile is cut in half.</source>
-        <translation>Når flisene på hovedskjermen slutter å rulle, stopper de på en hel rad eller ved slutten av listen, slik at ingen flis kuttes i to.</translation>
-    </message>
-    <message>
-        <source>Buttons follow the workout state</source>
-        <translation>Knappene følger treningsøkten</translation>
-    </message>
-    <message>
-        <source>Modern interface: one wide Start or Pause button, while paused Resume and Stop. In any look the paused button says Resume. Off: Start/Pause and Stop side by side, and the paused button says Start.</source>
-        <translation>Moderne grensesnitt: én bred knapp for Start eller Pause, og under pause Fortsett og Stopp. Uansett utseende står det Fortsett på knappen under pause. Av: Start/pause og Stopp side om side, og knappen viser Start under pause.</translation>
-    </message>
-    <message>
-        <source>Theme</source>
-        <translation>Tema</translation>
-    </message>
-    <message>
-        <source>Graphite</source>
-        <translation>Grafitt</translation>
-    </message>
-    <message>
-        <source>Black (OLED)</source>
-        <translation type="vanished">Svart (OLED)</translation>
-    </message>
-    <message>
-        <source>Midnight blue</source>
-        <translation>Midnattsblå</translation>
-    </message>
-    <message>
-        <source>Accent color</source>
-        <translation>Aksentfarge</translation>
-    </message>
-    <message>
-        <source>Text size</source>
-        <translation type="vanished">Tekststørrelse</translation>
-    </message>
-    <message>
-        <source>Size of the text of the modern interface, in percent, from 80 to 170. The default is 100.</source>
-        <translation type="vanished">Tekststørrelsen i det moderne grensesnittet, i prosent, fra 80 til 170. Standard: 100.</translation>
-    </message>
-    <message>
-        <source>Appearance</source>
-        <translation>Utseende</translation>
-    </message>
-    <message>
-        <source>As on the phone</source>
-        <translation>Som på telefonen</translation>
-    </message>
-    <message>
-        <source>Dark</source>
-        <translation>Mørkt</translation>
-    </message>
-    <message>
-        <source>Light</source>
-        <extracomment>Colour theme: the light one (not &quot;easy&quot; as in the effort scale)</extracomment>
-        <translation>Lyst</translation>
-    </message>
-    <message>
-        <source>Black / white</source>
-        <translation>Svart / hvitt</translation>
-    </message>
-    <message>
-        <source>Wallpaper color</source>
-        <translation>Farge fra bakgrunnsbildet</translation>
-    </message>
-    <message>
-        <source>Violet</source>
-        <translation>Fiolett</translation>
-    </message>
-    <message>
-        <source>Blue</source>
-        <translation>Blå</translation>
-    </message>
-    <message>
-        <source>Teal</source>
-        <translation>Blågrønn</translation>
-    </message>
-    <message>
-        <source>Green</source>
-        <translation>Grønn</translation>
-    </message>
-    <message>
-        <source>Orange</source>
-        <translation>Oransje</translation>
-    </message>
-    <message>
-        <source>Pink</source>
-        <translation>Rosa</translation>
-    </message>
-    <message>
-        <source>Reset section</source>
-        <translation>Tilbakestill delen</translation>
-    </message>
-    <message>
-        <source>Reset section?</source>
-        <translation>Tilbakestille delen?</translation>
-    </message>
-    <message>
-        <source>%1 settings in “%2” go back to their default values.</source>
-        <translation>%1 innstillinger i «%2» går tilbake til standardverdiene.</translation>
-    </message>
-    <message>
-        <source>%1 settings reset</source>
-        <translation>%1 innstillinger er tilbakestilt</translation>
-    </message>
-    <message>
-        <source>Add Up Quick Resistance Taps</source>
-        <translation>Legg sammen raske motstandstrykk</translation>
-    </message>
-    <message>
-        <source>Bikes that report their resistance back take about a second to confirm a new level, so several quick taps on the resistance +/- buttons change it by only one. Enable this setting to add the taps up: 3 quick taps change the resistance by 3. Default is off.</source>
-        <translation>Sykler som melder tilbake motstanden, bruker omtrent ett sekund på å bekrefte et nytt nivå, så flere raske trykk på motstandsknappene +/- endrer den bare med én. Slå på denne innstillingen for å legge sammen trykkene: 3 raske trykk endrer motstanden med 3. Standard: av.</translation>
-    </message>
-    <message>
-        <source>QZ opens FS- devices as treadmills unless &quot;Fit Plus Bike&quot; is on. When an FS- device also reports bike data, QZ asks whether it is a bike; answering No turns this question off. Not shown in the settings page.</source>
-        <translation>QZ åpner FS-enheter som tredemøller med mindre «Fit Plus-sykkel» er på. Når en FS-enhet også sender sykkeldata, spør QZ om det er en sykkel. Svarer du Nei, slås dette spørsmålet av. Vises ikke på innstillingssiden.</translation>
-    </message>
-    <message>
         <source>Hidden on its page right now: change it here</source>
         <translation type="vanished">Skjult på sin egen side akkurat nå: endre den her</translation>
     </message>
@@ -8905,6 +8828,107 @@ Standard: A = -0.96, B = 1.33</translation>
         <translation>Eksperimentelt: korrigerer gradvis farten QZ setter på tredemøllen, ut fra data fra Runn/Stryd, når driveren gir egne fartsmålinger fra maskinen. Krever «Bruk fart fra effektsensoren». Standard: av.</translation>
     </message>
     <message>
+        <source>Modern interface</source>
+        <translation>Moderne grensesnitt</translation>
+    </message>
+    <message>
+        <source>New look of the main screen, the side menu, the settings and the wizard. Turn it off to get the classic look back.</source>
+        <translation>Nytt utseende på hovedskjermen, sidemenyen, innstillingene og veiviseren. Slå av for å få tilbake det klassiske utseendet.</translation>
+    </message>
+    <message>
+        <source>Snap tiles to rows</source>
+        <translation>Fest fliser til rader</translation>
+    </message>
+    <message>
+        <source>When the tiles on the main screen stop scrolling, they settle on a whole row or on the end of the list, so no tile is cut in half.</source>
+        <translation>Når flisene på hovedskjermen slutter å rulle, stopper de på en hel rad eller ved slutten av listen, slik at ingen flis kuttes i to.</translation>
+    </message>
+    <message>
+        <source>Buttons follow the workout state</source>
+        <translation>Knappene følger treningsøkten</translation>
+    </message>
+    <message>
+        <source>Modern interface: one wide Start or Pause button, while paused Resume and Stop. In any look the paused button says Resume. Off: Start/Pause and Stop side by side, and the paused button says Start.</source>
+        <translation>Moderne grensesnitt: én bred knapp for Start eller Pause, og under pause Fortsett og Stopp. Uansett utseende står det Fortsett på knappen under pause. Av: Start/pause og Stopp side om side, og knappen viser Start under pause.</translation>
+    </message>
+    <message>
+        <source>Appearance</source>
+        <translation>Utseende</translation>
+    </message>
+    <message>
+        <source>As on the phone</source>
+        <translation>Som på telefonen</translation>
+    </message>
+    <message>
+        <source>Dark</source>
+        <translation>Mørkt</translation>
+    </message>
+    <message>
+        <source>Light</source>
+        <extracomment>Colour theme: the light one (not &quot;easy&quot; as in the effort scale)</extracomment>
+        <translation>Lyst</translation>
+    </message>
+    <message>
+        <source>Theme</source>
+        <translation>Tema</translation>
+    </message>
+    <message>
+        <source>Graphite</source>
+        <translation>Grafitt</translation>
+    </message>
+    <message>
+        <source>Black (OLED)</source>
+        <translation type="vanished">Svart (OLED)</translation>
+    </message>
+    <message>
+        <source>Black / white</source>
+        <translation>Svart / hvitt</translation>
+    </message>
+    <message>
+        <source>Wallpaper color</source>
+        <translation>Farge fra bakgrunnsbildet</translation>
+    </message>
+    <message>
+        <source>Midnight blue</source>
+        <translation>Midnattsblå</translation>
+    </message>
+    <message>
+        <source>Accent color</source>
+        <translation>Aksentfarge</translation>
+    </message>
+    <message>
+        <source>Text size</source>
+        <translation type="vanished">Tekststørrelse</translation>
+    </message>
+    <message>
+        <source>Size of the text of the modern interface, in percent, from 80 to 170. The default is 100.</source>
+        <translation type="vanished">Tekststørrelsen i det moderne grensesnittet, i prosent, fra 80 til 170. Standard: 100.</translation>
+    </message>
+    <message>
+        <source>Violet</source>
+        <translation>Fiolett</translation>
+    </message>
+    <message>
+        <source>Blue</source>
+        <translation>Blå</translation>
+    </message>
+    <message>
+        <source>Teal</source>
+        <translation>Blågrønn</translation>
+    </message>
+    <message>
+        <source>Green</source>
+        <translation>Grønn</translation>
+    </message>
+    <message>
+        <source>Orange</source>
+        <translation>Oransje</translation>
+    </message>
+    <message>
+        <source>Pink</source>
+        <translation>Rosa</translation>
+    </message>
+    <message>
         <source>Tile size:</source>
         <translation>Flisstørrelse:</translation>
     </message>
@@ -9059,6 +9083,14 @@ Standard: A = -0.96, B = 1.33</translation>
     <message>
         <source>Use Console Gears</source>
         <translation>Bruk girene på konsollen</translation>
+    </message>
+    <message>
+        <source>Treadmill Calories from Walking/Running Model</source>
+        <translation>Tredemøllekalorier fra gå-/løpemodell</translation>
+    </message>
+    <message>
+        <source>Treadmills whose console does not report calories. Calories come from belt speed, incline and your weight, height, age and sex, using a walking model below your walk-to-run speed (set by your height) and a running model above it. Turn off to use the power-based value instead. A console that reports calories, an external power sensor (Stryd etc.), and Calculate Calories from Heart Rate when it is on, still take priority.</source>
+        <translation>Tredemøller der konsollen ikke sender kalorier. Kaloriene beregnes ut fra båndets hastighet, stigning og din vekt, høyde, alder og kjønn: en gåmodell under din overgangshastighet fra gange til løp (bestemt av høyden din) og en løpemodell over den. Slå av for å bruke den effektbaserte verdien i stedet. Kalorier fra en konsoll, en ekstern effektsensor (Stryd osv.) og Beregn kalorier ut fra puls (når den er på) har fortsatt forrang.</translation>
     </message>
 </context>
 <context>

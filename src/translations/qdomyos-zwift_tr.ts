@@ -170,6 +170,22 @@
         <translation>Mevcut antrenman durdurulsun mu?</translation>
     </message>
     <message>
+        <source>Auto Resistance is off</source>
+        <translation>Otomatik direnç kapalı</translation>
+    </message>
+    <message>
+        <source>QZ is not changing the resistance now. Apply: levels from the Resistance, Target R. and preset tiles take effect while Auto Resistance stays off. Commands from apps (for example Zwift) are still ignored.</source>
+        <translation>QZ şu anda direnci değiştirmiyor. “Uygula”: Direnç, Hedef dir. ve ön ayar kutucuklarındaki seviyeler otomatik direnç kapalı kaldığı sürece geçerli olur. Uygulamalardan gelen komutlar (örneğin Zwift) yine yok sayılır.</translation>
+    </message>
+    <message>
+        <source>Apply</source>
+        <translation>Uygula</translation>
+    </message>
+    <message>
+        <source>Enable Auto Resistance</source>
+        <translation>Otomatik direnci aç</translation>
+    </message>
+    <message>
         <source>Permissions Required</source>
         <translation>İzin gerekli</translation>
     </message>
@@ -387,14 +403,6 @@ Gerekli hizmetleri açmak ister misiniz?</translation>
         <translation>Bu uygulama bisikletinize/koşu bandınıza/kürek makinenize otomatik olarak bağlanmalıdır. &lt;b&gt;Bağlanmazsa şunları kontrol edin&lt;/b&gt;:&lt;br&gt;1) qdomyos-zwift çalışırken Echelon/Domyos uygulamanız MUTLAKA kapalı olmalıdır;&lt;br&gt;2) Bluetooth ve Bluetooth izinleri MUTLAKA açık olmalıdır&lt;br&gt;3) bisikletiniz/koşu bandınız/kürek makineniz bu uygulamayı başlatmadan ÖNCE açılmış olmalıdır&lt;br&gt;4) cihazınızı yeniden başlatmayı deneyin&lt;br&gt;&lt;br&gt;Bisikletinizin/koşu bandınızın bağlantısı her 30 saniyede bir kopuyorsa sol çubuktaki &quot;Sanal cihazı etkinleştir&quot; ayarını kapatmayı deneyin.&lt;br&gt;&lt;br&gt;Sorun yaşarsanız roberto.viola83@gmail.com adresinden bana çekinmeden ulaşabilirsiniz.&lt;br&gt;&lt;br&gt;&lt;b&gt;İyi sürüşler!&lt;/b&gt;&lt;br/ &gt;&lt;i&gt;QZ, arızi veya dolaylı zararlara ilişkin&lt;br&gt;sorumluluğu açıkça reddeder ve uygulamanın&lt;br&gt;kullanımı veya kötüye kullanımı sonucunda&lt;br&gt;herhangi bir kişinin uğradığı kayıp&lt;br&gt;veya zarardan hiçbir sorumluluk kabul etmez.&lt;/i&gt;&lt;br&gt;&lt;br&gt;Roberto Viola</translation>
     </message>
     <message>
-        <source>Equipment not found</source>
-        <translation>Cihaz bulunamadı</translation>
-    </message>
-    <message>
-        <source>Turn on your bike, treadmill or rower, then tap the Bluetooth icon at the top to search again.</source>
-        <translation>Bisikletinizi, koşu bandınızı veya kürek makinenizi açın, ardından yeniden aramak için üstteki Bluetooth simgesine dokunun.</translation>
-    </message>
-    <message>
         <source>Looking for your equipment…</source>
         <translation>Cihazınız aranıyor…</translation>
     </message>
@@ -405,6 +413,14 @@ Gerekli hizmetleri açmak ister misiniz?</translation>
     <message>
         <source>Not connecting?</source>
         <translation>Bağlanmıyor mu?</translation>
+    </message>
+    <message>
+        <source>Equipment not found</source>
+        <translation>Cihaz bulunamadı</translation>
+    </message>
+    <message>
+        <source>Turn on your bike, treadmill or rower, then tap the Bluetooth icon at the top to search again.</source>
+        <translation>Bisikletinizi, koşu bandınızı veya kürek makinenizi açın, ardından yeniden aramak için üstteki Bluetooth simgesine dokunun.</translation>
     </message>
 </context>
 <context>
@@ -1171,6 +1187,10 @@ QZ ayarları güncellensin mi?</translation>
     <message>
         <source>YPOO M5 initialization failed; reconnect required</source>
         <translation>YPOO M5 başlatılamadı; yeniden bağlanmak gerekiyor</translation>
+    </message>
+    <message>
+        <source>Coach S connected!</source>
+        <translation>Coach S bağlandı!</translation>
     </message>
 </context>
 <context>
@@ -2428,6 +2448,26 @@ QZ ayarları güncellensin mi?</translation>
         <translation>1 mil</translation>
     </message>
     <message>
+        <source>Full screen</source>
+        <translation>Tam ekran</translation>
+    </message>
+    <message>
+        <source>Exit full screen</source>
+        <translation>Tam ekrandan çık</translation>
+    </message>
+    <message>
+        <source>Swipe left or right to switch charts</source>
+        <translation>Grafikler arasında geçiş için sola veya sağa kaydırın</translation>
+    </message>
+    <message>
+        <source>A workout named {name} already exists. Replace it?</source>
+        <translation>{name} adlı bir antrenman zaten var. Değiştirilsin mi?</translation>
+    </message>
+    <message>
+        <source>Replace</source>
+        <translation>Değiştir</translation>
+    </message>
+    <message>
         <source>AVG</source>
         <translation>ORT.</translation>
     </message>
@@ -2572,26 +2612,6 @@ QZ ayarları güncellensin mi?</translation>
     <message>
         <source>min/mi</source>
         <translation>dk/mi</translation>
-    </message>
-    <message>
-        <source>Full screen</source>
-        <translation>Tam ekran</translation>
-    </message>
-    <message>
-        <source>Exit full screen</source>
-        <translation>Tam ekrandan çık</translation>
-    </message>
-    <message>
-        <source>Swipe left or right to switch charts</source>
-        <translation>Grafikler arasında geçiş için sola veya sağa kaydırın</translation>
-    </message>
-    <message>
-        <source>A workout named {name} already exists. Replace it?</source>
-        <translation>{name} adlı bir antrenman zaten var. Değiştirilsin mi?</translation>
-    </message>
-    <message>
-        <source>Replace</source>
-        <translation>Değiştir</translation>
     </message>
     <message>
         <source>lvl</source>
@@ -4988,7 +5008,7 @@ QZ&apos;nin bu değeri değiştirmesine izin verilsin mi?
     </message>
     <message>
         <source>Fake device (%1) is active. If this was unintentional, disable it in Settings.</source>
-        <translation>Sanal cihaz (%1) etkin. Bunu istemediyseniz Ayarlar'dan devre dışı bırakın.</translation>
+        <translation>Sanal cihaz (%1) etkin. Bunu istemediyseniz Ayarlar&apos;dan devre dışı bırakın.</translation>
     </message>
     <message>
         <source>Bike</source>
@@ -5402,6 +5422,38 @@ QZ&apos;nin bu değeri değiştirmesine izin verilsin mi?
     <message>
         <source>Reset</source>
         <translation>Sıfırla</translation>
+    </message>
+    <message>
+        <source>Reset section?</source>
+        <translation>Bölüm sıfırlansın mı?</translation>
+    </message>
+    <message>
+        <source>%1 settings in “%2” go back to their default values.</source>
+        <translation>&quot;%2&quot; bölümündeki %1 ayar varsayılan değerlerine döner.</translation>
+    </message>
+    <message>
+        <source>%1 settings reset</source>
+        <translation>%1 ayar sıfırlandı</translation>
+    </message>
+    <message>
+        <source>Add Up Quick Resistance Taps</source>
+        <translation>Hızlı direnç dokunuşlarını topla</translation>
+    </message>
+    <message>
+        <source>Bikes that report their resistance back take about a second to confirm a new level, so several quick taps on the resistance +/- buttons change it by only one. Enable this setting to add the taps up: 3 quick taps change the resistance by 3. Default is off.</source>
+        <translation>Direncini geri bildiren bisikletler yeni bir seviyeyi yaklaşık bir saniyede onaylar, bu yüzden direnç +/- düğmelerine birkaç hızlı dokunuş direnci yalnızca bir kademe değiştirir. Dokunuşların toplanması için bu ayarı açın: 3 hızlı dokunuş direnci 3 değiştirir. Varsayılan: kapalı.</translation>
+    </message>
+    <message>
+        <source>QZ opens FS- devices as treadmills unless &quot;Fit Plus Bike&quot; is on. When an FS- device also reports bike data, QZ asks whether it is a bike; answering No turns this question off. Not shown in the settings page.</source>
+        <translation>&quot;Fit Plus bisiklet&quot; açık değilse QZ, FS- cihazlarını koşu bandı olarak açar. Bir FS- cihazı bisiklet verisi de gönderdiğinde QZ bunun bir bisiklet olup olmadığını sorar; Hayır yanıtı bu soruyu kapatır. Ayarlar sayfasında gösterilmez.</translation>
+    </message>
+    <message>
+        <source>Settings in “%2” that go back to their default values: %1</source>
+        <translation>&quot;%2&quot; bölümündeki %1 ayar varsayılan değerlerine döner.</translation>
+    </message>
+    <message>
+        <source>Reset section</source>
+        <translation>Bölümü sıfırla</translation>
     </message>
     <message>
         <source>Choose Auto to follow your device language, or pick a specific language for QZ.</source>
@@ -7589,7 +7641,7 @@ IMPORTANT NOTES:
     </message>
     <message>
         <source>Enable this if changing resistance in QZ only sets the bike to level 1 or maximum. Sends FTMS resistance multiplied by 10. Default: disabled.</source>
-        <translation>QZ'de direnç değiştirildiğinde bisiklet yalnızca 1. seviyeye veya en yüksek seviyeye geçiyorsa etkinleştirin. FTMS direnç değerini 10 ile çarparak gönderir. Varsayılan: kapalı.</translation>
+        <translation>QZ&apos;de direnç değiştirildiğinde bisiklet yalnızca 1. seviyeye veya en yüksek seviyeye geçiyorsa etkinleştirin. FTMS direnç değerini 10 ile çarparak gönderir. Varsayılan: kapalı.</translation>
     </message>
     <message>
         <source>AutoLap on Distance:</source>
@@ -8284,131 +8336,6 @@ Varsayılan: A = -0.96, B = 1.33</translation>
         <translation>Kayıtlı profillerinize ve ayarlarınıza dokunmadan cihazdaki tüm QZ günlüklerini, QZ .fit dosyalarını ve QZ görüntülerini (QZ bunları her antrenman için kaydeder) siler.</translation>
     </message>
     <message>
-        <source>Modern interface</source>
-        <translation>Modern arayüz</translation>
-    </message>
-    <message>
-        <source>New look of the main screen, the side menu, the settings and the wizard. Turn it off to get the classic look back.</source>
-        <translation>Ana ekranın, yan menünün, ayarların ve sihirbazın yeni görünümü. Klasik görünüme dönmek için kapatın.</translation>
-    </message>
-    <message>
-        <source>Snap tiles to rows</source>
-        <translation>Kutucukları satırlara hizala</translation>
-    </message>
-    <message>
-        <source>When the tiles on the main screen stop scrolling, they settle on a whole row or on the end of the list, so no tile is cut in half.</source>
-        <translation>Ana ekrandaki kutucukların kaydırması durduğunda tam bir satıra veya listenin sonuna oturur, böylece hiçbir kutucuk yarıda kesilmez.</translation>
-    </message>
-    <message>
-        <source>Buttons follow the workout state</source>
-        <translation>Antrenman durumuna göre düğmeler</translation>
-    </message>
-    <message>
-        <source>Modern interface: one wide Start or Pause button, while paused Resume and Stop. In any look the paused button says Resume. Off: Start/Pause and Stop side by side, and the paused button says Start.</source>
-        <translation>Modern arayüz: tek geniş Başlat veya Duraklat düğmesi, duraklatıldığında Devam et ve Durdur. Her görünümde duraklatıldığında düğmede Devam et yazar. Kapalı: Başlat/Duraklat ve Durdur yan yana, duraklatıldığında düğmede Başlat yazar.</translation>
-    </message>
-    <message>
-        <source>Theme</source>
-        <translation>Tema</translation>
-    </message>
-    <message>
-        <source>Graphite</source>
-        <translation>Grafit</translation>
-    </message>
-    <message>
-        <source>Midnight blue</source>
-        <translation>Gece mavisi</translation>
-    </message>
-    <message>
-        <source>Accent color</source>
-        <translation>Vurgu rengi</translation>
-    </message>
-    <message>
-        <source>Text size</source>
-        <translation type="vanished">Yazı boyutu</translation>
-    </message>
-    <message>
-        <source>Size of the text of the modern interface, in percent, from 80 to 170. The default is 100.</source>
-        <translation type="vanished">Modern arayüzün yazı boyutu, yüzde olarak, 80 ile 170 arası. Varsayılan: 100.</translation>
-    </message>
-    <message>
-        <source>Appearance</source>
-        <translation>Görünüm</translation>
-    </message>
-    <message>
-        <source>As on the phone</source>
-        <translation>Telefondaki gibi</translation>
-    </message>
-    <message>
-        <source>Dark</source>
-        <translation>Koyu</translation>
-    </message>
-    <message>
-        <source>Light</source>
-        <extracomment>Colour theme: the light one (not &quot;easy&quot; as in the effort scale)</extracomment>
-        <translation>Açık</translation>
-    </message>
-    <message>
-        <source>Black / white</source>
-        <translation>Siyah / beyaz</translation>
-    </message>
-    <message>
-        <source>Wallpaper color</source>
-        <translation>Duvar kâğıdı rengi</translation>
-    </message>
-    <message>
-        <source>Violet</source>
-        <translation>Mor</translation>
-    </message>
-    <message>
-        <source>Blue</source>
-        <translation>Mavi</translation>
-    </message>
-    <message>
-        <source>Teal</source>
-        <translation>Turkuaz</translation>
-    </message>
-    <message>
-        <source>Green</source>
-        <translation>Yeşil</translation>
-    </message>
-    <message>
-        <source>Orange</source>
-        <translation>Turuncu</translation>
-    </message>
-    <message>
-        <source>Pink</source>
-        <translation>Pembe</translation>
-    </message>
-    <message>
-        <source>Reset section</source>
-        <translation>Bölümü sıfırla</translation>
-    </message>
-    <message>
-        <source>Reset section?</source>
-        <translation>Bölüm sıfırlansın mı?</translation>
-    </message>
-    <message>
-        <source>%1 settings in “%2” go back to their default values.</source>
-        <translation>&quot;%2&quot; bölümündeki %1 ayar varsayılan değerlerine döner.</translation>
-    </message>
-    <message>
-        <source>%1 settings reset</source>
-        <translation>%1 ayar sıfırlandı</translation>
-    </message>
-    <message>
-        <source>Add Up Quick Resistance Taps</source>
-        <translation>Hızlı direnç dokunuşlarını topla</translation>
-    </message>
-    <message>
-        <source>Bikes that report their resistance back take about a second to confirm a new level, so several quick taps on the resistance +/- buttons change it by only one. Enable this setting to add the taps up: 3 quick taps change the resistance by 3. Default is off.</source>
-        <translation>Direncini geri bildiren bisikletler yeni bir seviyeyi yaklaşık bir saniyede onaylar, bu yüzden direnç +/- düğmelerine birkaç hızlı dokunuş direnci yalnızca bir kademe değiştirir. Dokunuşların toplanması için bu ayarı açın: 3 hızlı dokunuş direnci 3 değiştirir. Varsayılan: kapalı.</translation>
-    </message>
-    <message>
-        <source>QZ opens FS- devices as treadmills unless &quot;Fit Plus Bike&quot; is on. When an FS- device also reports bike data, QZ asks whether it is a bike; answering No turns this question off. Not shown in the settings page.</source>
-        <translation>&quot;Fit Plus bisiklet&quot; açık değilse QZ, FS- cihazlarını koşu bandı olarak açar. Bir FS- cihazı bisiklet verisi de gönderdiğinde QZ bunun bir bisiklet olup olmadığını sorar; Hayır yanıtı bu soruyu kapatır. Ayarlar sayfasında gösterilmez.</translation>
-    </message>
-    <message>
         <source>Hidden on its page right now: change it here</source>
         <translation type="vanished">Şu anda kendi sayfasında gizli: buradan değiştirin</translation>
     </message>
@@ -8917,6 +8844,103 @@ Varsayılan: A = -0.96, B = 1.33</translation>
         <translation>Deneysel: QZ&apos;deki koşu bandı sürücüsü cihazın kendi hız ölçümlerini veriyorsa, QZ&apos;nin kontrol ettiği koşu bandı hızı Runn/Stryd verilerine göre kademeli olarak düzeltilir. &quot;Hızı güç sensöründen al&quot; ayarı gerekir. Varsayılan: kapalı.</translation>
     </message>
     <message>
+        <source>Modern interface</source>
+        <translation>Modern arayüz</translation>
+    </message>
+    <message>
+        <source>New look of the main screen, the side menu, the settings and the wizard. Turn it off to get the classic look back.</source>
+        <translation>Ana ekranın, yan menünün, ayarların ve sihirbazın yeni görünümü. Klasik görünüme dönmek için kapatın.</translation>
+    </message>
+    <message>
+        <source>Snap tiles to rows</source>
+        <translation>Kutucukları satırlara hizala</translation>
+    </message>
+    <message>
+        <source>When the tiles on the main screen stop scrolling, they settle on a whole row or on the end of the list, so no tile is cut in half.</source>
+        <translation>Ana ekrandaki kutucukların kaydırması durduğunda tam bir satıra veya listenin sonuna oturur, böylece hiçbir kutucuk yarıda kesilmez.</translation>
+    </message>
+    <message>
+        <source>Buttons follow the workout state</source>
+        <translation>Antrenman durumuna göre düğmeler</translation>
+    </message>
+    <message>
+        <source>Modern interface: one wide Start or Pause button, while paused Resume and Stop. In any look the paused button says Resume. Off: Start/Pause and Stop side by side, and the paused button says Start.</source>
+        <translation>Modern arayüz: tek geniş Başlat veya Duraklat düğmesi, duraklatıldığında Devam et ve Durdur. Her görünümde duraklatıldığında düğmede Devam et yazar. Kapalı: Başlat/Duraklat ve Durdur yan yana, duraklatıldığında düğmede Başlat yazar.</translation>
+    </message>
+    <message>
+        <source>Appearance</source>
+        <translation>Görünüm</translation>
+    </message>
+    <message>
+        <source>As on the phone</source>
+        <translation>Telefondaki gibi</translation>
+    </message>
+    <message>
+        <source>Dark</source>
+        <translation>Koyu</translation>
+    </message>
+    <message>
+        <source>Light</source>
+        <extracomment>Colour theme: the light one (not &quot;easy&quot; as in the effort scale)</extracomment>
+        <translation>Açık</translation>
+    </message>
+    <message>
+        <source>Theme</source>
+        <translation>Tema</translation>
+    </message>
+    <message>
+        <source>Graphite</source>
+        <translation>Grafit</translation>
+    </message>
+    <message>
+        <source>Black / white</source>
+        <translation>Siyah / beyaz</translation>
+    </message>
+    <message>
+        <source>Wallpaper color</source>
+        <translation>Duvar kâğıdı rengi</translation>
+    </message>
+    <message>
+        <source>Midnight blue</source>
+        <translation>Gece mavisi</translation>
+    </message>
+    <message>
+        <source>Accent color</source>
+        <translation>Vurgu rengi</translation>
+    </message>
+    <message>
+        <source>Text size</source>
+        <translation type="vanished">Yazı boyutu</translation>
+    </message>
+    <message>
+        <source>Size of the text of the modern interface, in percent, from 80 to 170. The default is 100.</source>
+        <translation type="vanished">Modern arayüzün yazı boyutu, yüzde olarak, 80 ile 170 arası. Varsayılan: 100.</translation>
+    </message>
+    <message>
+        <source>Violet</source>
+        <translation>Mor</translation>
+    </message>
+    <message>
+        <source>Blue</source>
+        <translation>Mavi</translation>
+    </message>
+    <message>
+        <source>Teal</source>
+        <translation>Turkuaz</translation>
+    </message>
+    <message>
+        <source>Green</source>
+        <translation>Yeşil</translation>
+    </message>
+    <message>
+        <source>Orange</source>
+        <translation>Turuncu</translation>
+    </message>
+    <message>
+        <source>Pink</source>
+        <translation>Pembe</translation>
+    </message>
+    <message>
         <source>Tile size:</source>
         <translation>Kutucuk boyutu:</translation>
     </message>
@@ -9047,6 +9071,14 @@ Varsayılan: A = -0.96, B = 1.33</translation>
     <message>
         <source>Use Console Gears</source>
         <translation>Konsol viteslerini kullan</translation>
+    </message>
+    <message>
+        <source>Treadmill Calories from Walking/Running Model</source>
+        <translation>Yürüme/koşu modeliyle koşu bandı kalorisi</translation>
+    </message>
+    <message>
+        <source>Treadmills whose console does not report calories. Calories come from belt speed, incline and your weight, height, age and sex, using a walking model below your walk-to-run speed (set by your height) and a running model above it. Turn off to use the power-based value instead. A console that reports calories, an external power sensor (Stryd etc.), and Calculate Calories from Heart Rate when it is on, still take priority.</source>
+        <translation>Konsolu kalori göndermeyen koşu bantları için. Kalori; bant hızı, eğim ve kilonuz, boyunuz, yaşınız ve cinsiyetinizden hesaplanır: boyunuza göre belirlenen yürümeden koşuya geçiş hızınızın altında yürüme modeli, üstünde koşu modeli kullanılır. Bunun yerine güce dayalı değeri kullanmak için kapatın. Konsolun gönderdiği kalori, harici bir güç sensörü (Stryd vb.) ve açıksa Kaloriyi nabıza göre hesapla yine önceliklidir.</translation>
     </message>
 </context>
 <context>

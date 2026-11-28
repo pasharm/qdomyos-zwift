@@ -174,6 +174,22 @@
         <translation>ストップ</translation>
     </message>
     <message>
+        <source>Auto Resistance is off</source>
+        <translation>自動負荷はオフです</translation>
+    </message>
+    <message>
+        <source>QZ is not changing the resistance now. Apply: levels from the Resistance, Target R. and preset tiles take effect while Auto Resistance stays off. Commands from apps (for example Zwift) are still ignored.</source>
+        <translation>QZ は現在負荷を変更していません。「適用」：負荷レベル、目標負荷、プリセットのタイルで選んだレベルは、自動負荷がオフの間反映されます。アプリ（Zwift など）からのコマンドは引き続き無視されます。</translation>
+    </message>
+    <message>
+        <source>Apply</source>
+        <translation>適用</translation>
+    </message>
+    <message>
+        <source>Enable Auto Resistance</source>
+        <translation>自動負荷をオンにする</translation>
+    </message>
+    <message>
         <source>Cancel</source>
         <translation>キャンセル</translation>
     </message>
@@ -387,14 +403,6 @@ Would you like to enable the required services?</source>
         <translation>このアプリはお使いのバイク/トレッドミル/ローイングマシンに自動的に接続されます。&lt;b&gt;接続されない場合は、次を確認してください&lt;/b&gt;：&lt;br&gt;1) qdomyos-zwiftの実行中は、Echelon/Domyosアプリを必ず閉じてください。&lt;br&gt;2) Bluetoothと、Bluetoothの権限の両方を必ず有効にしてください&lt;br&gt;3) このアプリを起動する前に、バイク/トレッドミル/ローイングマシンの電源を入れてください&lt;br&gt;4) デバイスを再起動してみてください&lt;br&gt;&lt;br&gt;バイク/トレッドミルが30秒ごとに切断される場合は、左側のバーにある「バーチャルデバイスを有効化」設定をオフにしてみてください。&lt;br&gt;&lt;br&gt;問題がある場合は、お気軽に roberto.viola83@gmail.com までご連絡ください。&lt;br&gt;&lt;br&gt;&lt;b&gt;良いライドを！&lt;/b&gt;&lt;br/ &gt;&lt;i&gt;QZは、本アプリの使用または誤用の結果として&lt;br&gt;生じた付随的損害または結果的損害について&lt;br&gt;一切の責任を明示的に否認し、いかなる人が被った&lt;br&gt;損失または損害についても&lt;br&gt;責任を負いません。&lt;/i&gt;&lt;br&gt;&lt;br&gt;Roberto Viola</translation>
     </message>
     <message>
-        <source>Equipment not found</source>
-        <translation>機器が見つかりません</translation>
-    </message>
-    <message>
-        <source>Turn on your bike, treadmill or rower, then tap the Bluetooth icon at the top to search again.</source>
-        <translation>バイク、トレッドミル、またはローイングマシンの電源を入れ、上部のBluetoothアイコンをタップして再検索してください。</translation>
-    </message>
-    <message>
         <source>Looking for your equipment…</source>
         <translation>機器を探しています…</translation>
     </message>
@@ -405,6 +413,14 @@ Would you like to enable the required services?</source>
     <message>
         <source>Not connecting?</source>
         <translation>接続できませんか？</translation>
+    </message>
+    <message>
+        <source>Equipment not found</source>
+        <translation>機器が見つかりません</translation>
+    </message>
+    <message>
+        <source>Turn on your bike, treadmill or rower, then tap the Bluetooth icon at the top to search again.</source>
+        <translation>バイク、トレッドミル、またはローイングマシンの電源を入れ、上部のBluetoothアイコンをタップして再検索してください。</translation>
     </message>
 </context>
 <context>
@@ -1171,6 +1187,10 @@ QZの設定を更新しますか?</translation>
     <message>
         <source>YPOO M5 initialization failed; reconnect required</source>
         <translation>YPOO M5の初期化に失敗しました。再接続が必要です</translation>
+    </message>
+    <message>
+        <source>Coach S connected!</source>
+        <translation>Coach Sに接続しました！</translation>
     </message>
 </context>
 <context>
@@ -2380,30 +2400,6 @@ QZの設定を更新しますか?</translation>
         <translation>分/mi</translation>
     </message>
     <message>
-        <source>Full screen</source>
-        <translation>全画面表示</translation>
-    </message>
-    <message>
-        <source>Exit full screen</source>
-        <translation>全画面表示を終了</translation>
-    </message>
-    <message>
-        <source>Swipe left or right to switch charts</source>
-        <translation>左右にスワイプしてグラフを切り替え</translation>
-    </message>
-    <message>
-        <source>A workout named {name} already exists. Replace it?</source>
-        <translation>{name} という名前のワークアウトは既にあります。置き換えますか?</translation>
-    </message>
-    <message>
-        <source>Replace</source>
-        <translation>置き換え</translation>
-    </message>
-    <message>
-        <source>{value} s</source>
-        <translation>{value} 秒</translation>
-    </message>
-    <message>
         <source>lvl</source>
         <translation>lvl</translation>
     </message>
@@ -2430,6 +2426,30 @@ QZの設定を更新しますか?</translation>
     <message>
         <source>1 Mile</source>
         <translation>1マイル</translation>
+    </message>
+    <message>
+        <source>Full screen</source>
+        <translation>全画面表示</translation>
+    </message>
+    <message>
+        <source>Exit full screen</source>
+        <translation>全画面表示を終了</translation>
+    </message>
+    <message>
+        <source>Swipe left or right to switch charts</source>
+        <translation>左右にスワイプしてグラフを切り替え</translation>
+    </message>
+    <message>
+        <source>A workout named {name} already exists. Replace it?</source>
+        <translation>{name} という名前のワークアウトは既にあります。置き換えますか?</translation>
+    </message>
+    <message>
+        <source>Replace</source>
+        <translation>置き換え</translation>
+    </message>
+    <message>
+        <source>{value} s</source>
+        <translation>{value} 秒</translation>
     </message>
     <message>
         <source>Peloton Workout in progress!</source>
@@ -4136,10 +4156,6 @@ This may take a few moments on first startup.</source>
         <translation>ワークアウト履歴のデータベースを開けませんでした。</translation>
     </message>
     <message>
-        <source>Bluetooth is off</source>
-        <translation>Bluetoothがオフです</translation>
-    </message>
-    <message>
         <source>Searching for the device...</source>
         <translation>機器を検索しています...</translation>
     </message>
@@ -4435,6 +4451,10 @@ This may take a few moments on first startup.</source>
     <message>
         <source>Unable to open an email application</source>
         <translation>メールアプリを開けませんでした</translation>
+    </message>
+    <message>
+        <source>Bluetooth is off</source>
+        <translation>Bluetoothがオフです</translation>
     </message>
 </context>
 <context>
@@ -6670,6 +6690,38 @@ QZ がこの値を変更することを許可しますか？
         <translation>km/h</translation>
     </message>
     <message>
+        <source>Reset section?</source>
+        <translation>セクションをリセットしますか？</translation>
+    </message>
+    <message>
+        <source>%1 settings in “%2” go back to their default values.</source>
+        <translation>「%2」の%1個の設定が既定値に戻ります。</translation>
+    </message>
+    <message>
+        <source>%1 settings reset</source>
+        <translation>%1個の設定をリセットしました</translation>
+    </message>
+    <message>
+        <source>Add Up Quick Resistance Taps</source>
+        <translation>負荷レベルのクイックタップを合算</translation>
+    </message>
+    <message>
+        <source>Bikes that report their resistance back take about a second to confirm a new level, so several quick taps on the resistance +/- buttons change it by only one. Enable this setting to add the taps up: 3 quick taps change the resistance by 3. Default is off.</source>
+        <translation>負荷レベルを返送するバイクは新しいレベルの確定に約1秒かかるため、負荷レベル +/- ボタンを素早く何度押しても1段階しか変わりません。この設定を有効にするとタップが合算され、3回素早くタップすると負荷レベルが3変わります。デフォルトはオフです。</translation>
+    </message>
+    <message>
+        <source>QZ opens FS- devices as treadmills unless &quot;Fit Plus Bike&quot; is on. When an FS- device also reports bike data, QZ asks whether it is a bike; answering No turns this question off. Not shown in the settings page.</source>
+        <translation>「Fit Plus Bike」がオンでない限り、QZはFS-デバイスをトレッドミルとして開きます。FS-デバイスがバイクのデータも送信する場合、QZはバイクかどうかを確認します。「いいえ」と答えるとこの確認はオフになります。設定ページには表示されません。</translation>
+    </message>
+    <message>
+        <source>Settings in “%2” that go back to their default values: %1</source>
+        <translation>「%2」の%1個の設定が既定値に戻ります。</translation>
+    </message>
+    <message>
+        <source>Reset section</source>
+        <translation>セクションをリセット</translation>
+    </message>
+    <message>
         <source>Minimum speed for Peloton walking sessions. Set to 0 to disable. Applied to all speed targets in walking workouts.</source>
         <translation>Pelotonウォーキングセッションの最低速度です。0に設定すると無効になります。ウォーキングワークアウトのすべての目標速度に適用されます。</translation>
     </message>
@@ -7433,6 +7485,107 @@ Please enter it below:</source>
         <translation>ワークアウト履歴でのこのグラフの順番です。順番は「UI・画面表示設定」の上へ・下へボタンで変更します。</translation>
     </message>
     <message>
+        <source>Modern interface</source>
+        <translation>モダンインターフェース</translation>
+    </message>
+    <message>
+        <source>New look of the main screen, the side menu, the settings and the wizard. Turn it off to get the classic look back.</source>
+        <translation>メイン画面、サイドメニュー、設定、ウィザードの新しいデザインです。オフにすると従来のデザインに戻ります。</translation>
+    </message>
+    <message>
+        <source>Snap tiles to rows</source>
+        <translation>タイルを行に揃える</translation>
+    </message>
+    <message>
+        <source>When the tiles on the main screen stop scrolling, they settle on a whole row or on the end of the list, so no tile is cut in half.</source>
+        <translation>メイン画面のタイルのスクロールが止まると、行単位またはリストの末尾に揃い、タイルが途中で切れなくなります。</translation>
+    </message>
+    <message>
+        <source>Buttons follow the workout state</source>
+        <translation>ワークアウトの状態に応じたボタン</translation>
+    </message>
+    <message>
+        <source>Modern interface: one wide Start or Pause button, while paused Resume and Stop. In any look the paused button says Resume. Off: Start/Pause and Stop side by side, and the paused button says Start.</source>
+        <translation>モダンインターフェース: 幅の広いスタートまたは一時停止ボタンを1つ表示し、一時停止中は再開とストップを表示します。どの表示でも、一時停止中のボタンは再開になります。オフ: スタート/一時停止とストップを並べて表示し、一時停止中のボタンはスタートになります。</translation>
+    </message>
+    <message>
+        <source>Appearance</source>
+        <translation>外観</translation>
+    </message>
+    <message>
+        <source>As on the phone</source>
+        <translation>端末の設定に合わせる</translation>
+    </message>
+    <message>
+        <source>Dark</source>
+        <translation>ダーク</translation>
+    </message>
+    <message>
+        <source>Light</source>
+        <extracomment>Colour theme: the light one (not &quot;easy&quot; as in the effort scale)</extracomment>
+        <translation>ライト</translation>
+    </message>
+    <message>
+        <source>Theme</source>
+        <translation>テーマ</translation>
+    </message>
+    <message>
+        <source>Graphite</source>
+        <translation>グラファイト</translation>
+    </message>
+    <message>
+        <source>Black (OLED)</source>
+        <translation type="vanished">ブラック (OLED)</translation>
+    </message>
+    <message>
+        <source>Black / white</source>
+        <translation>ブラック / ホワイト</translation>
+    </message>
+    <message>
+        <source>Wallpaper color</source>
+        <translation>壁紙の色</translation>
+    </message>
+    <message>
+        <source>Midnight blue</source>
+        <translation>ミッドナイトブルー</translation>
+    </message>
+    <message>
+        <source>Accent color</source>
+        <translation>アクセントカラー</translation>
+    </message>
+    <message>
+        <source>Text size</source>
+        <translation type="vanished">文字サイズ</translation>
+    </message>
+    <message>
+        <source>Size of the text of the modern interface, in percent, from 80 to 170. The default is 100.</source>
+        <translation type="vanished">モダンインターフェースの文字サイズ（パーセント、80～170）。既定値は 100 です。</translation>
+    </message>
+    <message>
+        <source>Violet</source>
+        <translation>バイオレット</translation>
+    </message>
+    <message>
+        <source>Blue</source>
+        <translation>ブルー</translation>
+    </message>
+    <message>
+        <source>Teal</source>
+        <translation>ティール</translation>
+    </message>
+    <message>
+        <source>Green</source>
+        <translation>グリーン</translation>
+    </message>
+    <message>
+        <source>Orange</source>
+        <translation>オレンジ</translation>
+    </message>
+    <message>
+        <source>Pink</source>
+        <translation>ピンク</translation>
+    </message>
+    <message>
         <source>Tile size:</source>
         <translation>画面表示（タイル）サイズ:</translation>
     </message>
@@ -8053,130 +8206,6 @@ IMPORTANT NOTES:
         <translation>km</translation>
     </message>
     <message>
-        <source>Modern interface</source>
-        <translation>モダンインターフェース</translation>
-    </message>
-    <message>
-        <source>New look of the main screen, the side menu, the settings and the wizard. Turn it off to get the classic look back.</source>
-        <translation>メイン画面、サイドメニュー、設定、ウィザードの新しいデザインです。オフにすると従来のデザインに戻ります。</translation>
-    </message>
-    <message>
-        <source>Snap tiles to rows</source>
-        <translation>タイルを行に揃える</translation>
-    </message>
-    <message>
-        <source>When the tiles on the main screen stop scrolling, they settle on a whole row or on the end of the list, so no tile is cut in half.</source>
-        <translation>メイン画面のタイルのスクロールが止まると、行単位またはリストの末尾に揃い、タイルが途中で切れなくなります。</translation>
-    </message>
-    <message>
-        <source>Buttons follow the workout state</source>
-        <translation>ワークアウトの状態に応じたボタン</translation>
-    </message>
-    <message>
-        <source>Modern interface: one wide Start or Pause button, while paused Resume and Stop. In any look the paused button says Resume. Off: Start/Pause and Stop side by side, and the paused button says Start.</source>
-        <translation>モダンインターフェース: 幅の広いスタートまたは一時停止ボタンを1つ表示し、一時停止中は再開とストップを表示します。どの表示でも、一時停止中のボタンは再開になります。オフ: スタート/一時停止とストップを並べて表示し、一時停止中のボタンはスタートになります。</translation>
-    </message>
-    <message>
-        <source>Theme</source>
-        <translation>テーマ</translation>
-    </message>
-    <message>
-        <source>Graphite</source>
-        <translation>グラファイト</translation>
-    </message>
-    <message>
-        <source>Black (OLED)</source>
-        <translation type="vanished">ブラック (OLED)</translation>
-    </message>
-    <message>
-        <source>Midnight blue</source>
-        <translation>ミッドナイトブルー</translation>
-    </message>
-    <message>
-        <source>Accent color</source>
-        <translation>アクセントカラー</translation>
-    </message>
-    <message>
-        <source>Text size</source>
-        <translation type="vanished">文字サイズ</translation>
-    </message>
-    <message>
-        <source>Size of the text of the modern interface, in percent, from 80 to 170. The default is 100.</source>
-        <translation type="vanished">モダンインターフェースの文字サイズ（パーセント、80～170）。既定値は 100 です。</translation>
-    </message>
-    <message>
-        <source>Appearance</source>
-        <translation>外観</translation>
-    </message>
-    <message>
-        <source>As on the phone</source>
-        <translation>端末の設定に合わせる</translation>
-    </message>
-    <message>
-        <source>Dark</source>
-        <translation>ダーク</translation>
-    </message>
-    <message>
-        <source>Black / white</source>
-        <translation>ブラック / ホワイト</translation>
-    </message>
-    <message>
-        <source>Wallpaper color</source>
-        <translation>壁紙の色</translation>
-    </message>
-    <message>
-        <source>Violet</source>
-        <translation>バイオレット</translation>
-    </message>
-    <message>
-        <source>Blue</source>
-        <translation>ブルー</translation>
-    </message>
-    <message>
-        <source>Teal</source>
-        <translation>ティール</translation>
-    </message>
-    <message>
-        <source>Green</source>
-        <translation>グリーン</translation>
-    </message>
-    <message>
-        <source>Orange</source>
-        <translation>オレンジ</translation>
-    </message>
-    <message>
-        <source>Pink</source>
-        <translation>ピンク</translation>
-    </message>
-    <message>
-        <source>Reset section</source>
-        <translation>セクションをリセット</translation>
-    </message>
-    <message>
-        <source>Reset section?</source>
-        <translation>セクションをリセットしますか？</translation>
-    </message>
-    <message>
-        <source>%1 settings in “%2” go back to their default values.</source>
-        <translation>「%2」の%1個の設定が既定値に戻ります。</translation>
-    </message>
-    <message>
-        <source>%1 settings reset</source>
-        <translation>%1個の設定をリセットしました</translation>
-    </message>
-    <message>
-        <source>Add Up Quick Resistance Taps</source>
-        <translation>負荷レベルのクイックタップを合算</translation>
-    </message>
-    <message>
-        <source>Bikes that report their resistance back take about a second to confirm a new level, so several quick taps on the resistance +/- buttons change it by only one. Enable this setting to add the taps up: 3 quick taps change the resistance by 3. Default is off.</source>
-        <translation>負荷レベルを返送するバイクは新しいレベルの確定に約1秒かかるため、負荷レベル +/- ボタンを素早く何度押しても1段階しか変わりません。この設定を有効にするとタップが合算され、3回素早くタップすると負荷レベルが3変わります。デフォルトはオフです。</translation>
-    </message>
-    <message>
-        <source>QZ opens FS- devices as treadmills unless &quot;Fit Plus Bike&quot; is on. When an FS- device also reports bike data, QZ asks whether it is a bike; answering No turns this question off. Not shown in the settings page.</source>
-        <translation>「Fit Plus Bike」がオンでない限り、QZはFS-デバイスをトレッドミルとして開きます。FS-デバイスがバイクのデータも送信する場合、QZはバイクかどうかを確認します。「いいえ」と答えるとこの確認はオフになります。設定ページには表示されません。</translation>
-    </message>
-    <message>
         <source>Inclination Delay:</source>
         <translation>傾斜変更の遅延秒数：</translation>
     </message>
@@ -8635,11 +8664,6 @@ AとBの両方が0の場合、QZはデフォルトの計算式（9.8 × 体重 �
     <message>
         <source>Experimental Features</source>
         <translation>実験的機能</translation>
-    </message>
-    <message>
-        <source>Light</source>
-        <extracomment>Colour theme: the light one (not &quot;easy&quot; as in the effort scale)</extracomment>
-        <translation>ライト</translation>
     </message>
     <message>
         <source>Gym Mode</source>
@@ -9116,6 +9140,14 @@ AとBの両方が0の場合、QZはデフォルトの計算式（9.8 × 体重 �
     <message>
         <source>Use Console Gears</source>
         <translation>コンソールのギアを使用</translation>
+    </message>
+    <message>
+        <source>Treadmill Calories from Walking/Running Model</source>
+        <translation>歩行・走行モデルによるトレッドミルの消費カロリー</translation>
+    </message>
+    <message>
+        <source>Treadmills whose console does not report calories. Calories come from belt speed, incline and your weight, height, age and sex, using a walking model below your walk-to-run speed (set by your height) and a running model above it. Turn off to use the power-based value instead. A console that reports calories, an external power sensor (Stryd etc.), and Calculate Calories from Heart Rate when it is on, still take priority.</source>
+        <translation>コンソールが消費カロリーを送らないトレッドミル向けです。ベルト速度、傾斜、体重・身長・年齢・性別から計算し、身長から決まる歩行から走行への切り替え速度より遅いときは歩行モデル、速いときは走行モデルを使います。オフにするとパワーに基づく値を使います。コンソールが送る消費カロリー、外部パワーセンサー（Stryd など）、オンのときの「心拍数ベースで消費カロリーを計算」が引き続き優先されます。</translation>
     </message>
 </context>
 <context>

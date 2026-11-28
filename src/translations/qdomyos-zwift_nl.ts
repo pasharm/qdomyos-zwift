@@ -170,6 +170,22 @@
         <translation>Wil je de huidige training echt stoppen?</translation>
     </message>
     <message>
+        <source>Auto Resistance is off</source>
+        <translation>Automatische weerstand staat uit</translation>
+    </message>
+    <message>
+        <source>QZ is not changing the resistance now. Apply: levels from the Resistance, Target R. and preset tiles take effect while Auto Resistance stays off. Commands from apps (for example Zwift) are still ignored.</source>
+        <translation>QZ verandert de weerstand nu niet. ‘Toepassen’: niveaus van de tegels Weerstand, Doelweerst. en de voorinstellingen gelden zolang automatische weerstand uit blijft. Opdrachten van apps (bijvoorbeeld Zwift) worden nog steeds genegeerd.</translation>
+    </message>
+    <message>
+        <source>Apply</source>
+        <translation>Toepassen</translation>
+    </message>
+    <message>
+        <source>Enable Auto Resistance</source>
+        <translation>Automatische weerstand aanzetten</translation>
+    </message>
+    <message>
         <source>Permissions Required</source>
         <translation>Machtigingen vereist</translation>
     </message>
@@ -387,14 +403,6 @@ Wil je de vereiste voorzieningen inschakelen?</translation>
         <translation>Deze app zou automatisch verbinding moeten maken met je fiets, loopband of roeitrainer. &lt;b&gt;Lukt dat niet, controleer dan het volgende&lt;/b&gt;:&lt;br&gt;1) je Echelon/Domyos-app MOET gesloten zijn zolang qdomyos-zwift draait;&lt;br&gt;2) Bluetooth en de Bluetooth-machtigingen MOETEN ingeschakeld zijn&lt;br&gt;3) je fiets, loopband of roeitrainer moet aanstaan VOORDAT je deze app start&lt;br&gt;4) probeer je apparaat opnieuw op te starten&lt;br&gt;&lt;br&gt;Verbreekt je fiets of loopband elke 30 seconden de verbinding, schakel dan de instelling ‘virtueel apparaat’ in de linkerbalk uit.&lt;br&gt;&lt;br&gt;Heb je problemen, neem dan gerust contact met me op via roberto.viola83@gmail.com.&lt;br&gt;&lt;br&gt;&lt;b&gt;Veel trainingsplezier!&lt;/b&gt;&lt;br/ &gt;&lt;i&gt;QZ wijst uitdrukkelijk elke aansprakelijkheid af voor&lt;br&gt;incidentele schade of gevolgschade en aanvaardt&lt;br&gt;geen verantwoordelijkheid of aansprakelijkheid voor verlies&lt;br&gt;of schade die iemand lijdt als gevolg van&lt;br&gt;het gebruik of misbruik van de app.&lt;/i&gt;&lt;br&gt;&lt;br&gt;Roberto Viola</translation>
     </message>
     <message>
-        <source>Equipment not found</source>
-        <translation>Apparaat niet gevonden</translation>
-    </message>
-    <message>
-        <source>Turn on your bike, treadmill or rower, then tap the Bluetooth icon at the top to search again.</source>
-        <translation>Zet je fiets, loopband of roeitrainer aan en tik bovenaan op het Bluetooth-pictogram om opnieuw te zoeken.</translation>
-    </message>
-    <message>
         <source>Looking for your equipment…</source>
         <translation>Je apparaat wordt gezocht…</translation>
     </message>
@@ -405,6 +413,14 @@ Wil je de vereiste voorzieningen inschakelen?</translation>
     <message>
         <source>Not connecting?</source>
         <translation>Geen verbinding?</translation>
+    </message>
+    <message>
+        <source>Equipment not found</source>
+        <translation>Apparaat niet gevonden</translation>
+    </message>
+    <message>
+        <source>Turn on your bike, treadmill or rower, then tap the Bluetooth icon at the top to search again.</source>
+        <translation>Zet je fiets, loopband of roeitrainer aan en tik bovenaan op het Bluetooth-pictogram om opnieuw te zoeken.</translation>
     </message>
 </context>
 <context>
@@ -1171,6 +1187,10 @@ Wil je de QZ-instellingen bijwerken?</translation>
     <message>
         <source>YPOO M5 initialization failed; reconnect required</source>
         <translation>Initialisatie van YPOO M5 mislukt; opnieuw verbinden vereist</translation>
+    </message>
+    <message>
+        <source>Coach S connected!</source>
+        <translation>Coach S verbonden!</translation>
     </message>
 </context>
 <context>
@@ -2428,6 +2448,26 @@ Wil je de QZ-instellingen bijwerken?</translation>
         <translation>1 mijl</translation>
     </message>
     <message>
+        <source>Full screen</source>
+        <translation>Volledig scherm</translation>
+    </message>
+    <message>
+        <source>Exit full screen</source>
+        <translation>Volledig scherm sluiten</translation>
+    </message>
+    <message>
+        <source>Swipe left or right to switch charts</source>
+        <translation>Veeg naar links of rechts om van grafiek te wisselen</translation>
+    </message>
+    <message>
+        <source>A workout named {name} already exists. Replace it?</source>
+        <translation>Er bestaat al een training met de naam {name}. Vervangen?</translation>
+    </message>
+    <message>
+        <source>Replace</source>
+        <translation>Vervangen</translation>
+    </message>
+    <message>
         <source>AVG</source>
         <translation>GEM.</translation>
     </message>
@@ -2572,26 +2612,6 @@ Wil je de QZ-instellingen bijwerken?</translation>
     <message>
         <source>min/mi</source>
         <translation>min/mi</translation>
-    </message>
-    <message>
-        <source>Full screen</source>
-        <translation>Volledig scherm</translation>
-    </message>
-    <message>
-        <source>Exit full screen</source>
-        <translation>Volledig scherm sluiten</translation>
-    </message>
-    <message>
-        <source>Swipe left or right to switch charts</source>
-        <translation>Veeg naar links of rechts om van grafiek te wisselen</translation>
-    </message>
-    <message>
-        <source>A workout named {name} already exists. Replace it?</source>
-        <translation>Er bestaat al een training met de naam {name}. Vervangen?</translation>
-    </message>
-    <message>
-        <source>Replace</source>
-        <translation>Vervangen</translation>
     </message>
     <message>
         <source>lvl</source>
@@ -5402,6 +5422,38 @@ Mag QZ deze waarde wijzigen?
     <message>
         <source>Reset</source>
         <translation>Resetten</translation>
+    </message>
+    <message>
+        <source>Reset section?</source>
+        <translation>Sectie resetten?</translation>
+    </message>
+    <message>
+        <source>%1 settings in “%2” go back to their default values.</source>
+        <translation>%1 instellingen in ‘%2’ worden teruggezet naar hun standaardwaarden.</translation>
+    </message>
+    <message>
+        <source>%1 settings reset</source>
+        <translation>%1 instellingen gereset</translation>
+    </message>
+    <message>
+        <source>Add Up Quick Resistance Taps</source>
+        <translation>Snelle weerstandstikken optellen</translation>
+    </message>
+    <message>
+        <source>Bikes that report their resistance back take about a second to confirm a new level, so several quick taps on the resistance +/- buttons change it by only one. Enable this setting to add the taps up: 3 quick taps change the resistance by 3. Default is off.</source>
+        <translation>Fietsen die hun weerstand terugmelden, hebben ongeveer een seconde nodig om een nieuw niveau te bevestigen, waardoor meerdere snelle tikken op de weerstandsknoppen +/- de weerstand maar met één veranderen. Schakel deze instelling in om de tikken op te tellen: 3 snelle tikken veranderen de weerstand met 3. Standaard: uit.</translation>
+    </message>
+    <message>
+        <source>QZ opens FS- devices as treadmills unless &quot;Fit Plus Bike&quot; is on. When an FS- device also reports bike data, QZ asks whether it is a bike; answering No turns this question off. Not shown in the settings page.</source>
+        <translation>QZ opent FS-apparaten als loopband, tenzij ‘Fit Plus-fiets’ aanstaat. Als een FS-apparaat ook fietsgegevens stuurt, vraagt QZ of het een fiets is; met het antwoord Nee wordt deze vraag uitgeschakeld. Wordt niet getoond op de instellingenpagina.</translation>
+    </message>
+    <message>
+        <source>Settings in “%2” that go back to their default values: %1</source>
+        <translation>Instellingen in ‘%2’ die worden teruggezet naar hun standaardwaarden: %1</translation>
+    </message>
+    <message>
+        <source>Reset section</source>
+        <translation>Sectie resetten</translation>
     </message>
     <message>
         <source>Choose Auto to follow your device language, or pick a specific language for QZ.</source>
@@ -8284,131 +8336,6 @@ Standaard: A = -0.96, B = 1.33</translation>
         <translation>Wist alle logboeken, .fit-bestanden en afbeeldingen van QZ (QZ slaat deze bestanden voor elke sessie op) van je apparaat, maar behoudt je opgeslagen profielen en instellingen.</translation>
     </message>
     <message>
-        <source>Modern interface</source>
-        <translation>Moderne interface</translation>
-    </message>
-    <message>
-        <source>New look of the main screen, the side menu, the settings and the wizard. Turn it off to get the classic look back.</source>
-        <translation>Nieuw uiterlijk van het hoofdscherm, het zijmenu, de instellingen en de wizard. Schakel dit uit om het klassieke uiterlijk terug te krijgen.</translation>
-    </message>
-    <message>
-        <source>Snap tiles to rows</source>
-        <translation>Tegels uitlijnen op rijen</translation>
-    </message>
-    <message>
-        <source>When the tiles on the main screen stop scrolling, they settle on a whole row or on the end of the list, so no tile is cut in half.</source>
-        <translation>Wanneer de tegels op het hoofdscherm stoppen met scrollen, komen ze precies op een hele rij of op het einde van de lijst uit, zodat geen tegel half wordt afgesneden.</translation>
-    </message>
-    <message>
-        <source>Buttons follow the workout state</source>
-        <translation>Knoppen volgens de trainingsstatus</translation>
-    </message>
-    <message>
-        <source>Modern interface: one wide Start or Pause button, while paused Resume and Stop. In any look the paused button says Resume. Off: Start/Pause and Stop side by side, and the paused button says Start.</source>
-        <translation>Moderne interface: één brede knop Start of Pauze, tijdens de pauze Hervatten en Stop. In elke weergave staat er tijdens de pauze Hervatten op de knop. Uit: Start/Pauze en Stop naast elkaar, en tijdens de pauze staat er Start op de knop.</translation>
-    </message>
-    <message>
-        <source>Theme</source>
-        <translation>Thema</translation>
-    </message>
-    <message>
-        <source>Graphite</source>
-        <translation>Grafiet</translation>
-    </message>
-    <message>
-        <source>Midnight blue</source>
-        <translation>Middernachtblauw</translation>
-    </message>
-    <message>
-        <source>Accent color</source>
-        <translation>Accentkleur</translation>
-    </message>
-    <message>
-        <source>Text size</source>
-        <translation type="vanished">Tekstgrootte</translation>
-    </message>
-    <message>
-        <source>Size of the text of the modern interface, in percent, from 80 to 170. The default is 100.</source>
-        <translation type="vanished">Tekstgrootte van de moderne interface, in procenten, van 80 tot 170. Standaard: 100.</translation>
-    </message>
-    <message>
-        <source>Appearance</source>
-        <translation>Weergave</translation>
-    </message>
-    <message>
-        <source>As on the phone</source>
-        <translation>Zoals op de telefoon</translation>
-    </message>
-    <message>
-        <source>Dark</source>
-        <translation>Donker</translation>
-    </message>
-    <message>
-        <source>Light</source>
-        <extracomment>Colour theme: the light one (not &quot;easy&quot; as in the effort scale)</extracomment>
-        <translation>Licht</translation>
-    </message>
-    <message>
-        <source>Black / white</source>
-        <translation>Zwart / wit</translation>
-    </message>
-    <message>
-        <source>Wallpaper color</source>
-        <translation>Kleur van je achtergrond</translation>
-    </message>
-    <message>
-        <source>Violet</source>
-        <translation>Violet</translation>
-    </message>
-    <message>
-        <source>Blue</source>
-        <translation>Blauw</translation>
-    </message>
-    <message>
-        <source>Teal</source>
-        <translation>Blauwgroen</translation>
-    </message>
-    <message>
-        <source>Green</source>
-        <translation>Groen</translation>
-    </message>
-    <message>
-        <source>Orange</source>
-        <translation>Oranje</translation>
-    </message>
-    <message>
-        <source>Pink</source>
-        <translation>Roze</translation>
-    </message>
-    <message>
-        <source>Reset section</source>
-        <translation>Sectie resetten</translation>
-    </message>
-    <message>
-        <source>Reset section?</source>
-        <translation>Sectie resetten?</translation>
-    </message>
-    <message>
-        <source>%1 settings in “%2” go back to their default values.</source>
-        <translation>%1 instellingen in ‘%2’ worden teruggezet naar hun standaardwaarden.</translation>
-    </message>
-    <message>
-        <source>%1 settings reset</source>
-        <translation>%1 instellingen gereset</translation>
-    </message>
-    <message>
-        <source>Add Up Quick Resistance Taps</source>
-        <translation>Snelle weerstandstikken optellen</translation>
-    </message>
-    <message>
-        <source>Bikes that report their resistance back take about a second to confirm a new level, so several quick taps on the resistance +/- buttons change it by only one. Enable this setting to add the taps up: 3 quick taps change the resistance by 3. Default is off.</source>
-        <translation>Fietsen die hun weerstand terugmelden, hebben ongeveer een seconde nodig om een nieuw niveau te bevestigen, waardoor meerdere snelle tikken op de weerstandsknoppen +/- de weerstand maar met één veranderen. Schakel deze instelling in om de tikken op te tellen: 3 snelle tikken veranderen de weerstand met 3. Standaard: uit.</translation>
-    </message>
-    <message>
-        <source>QZ opens FS- devices as treadmills unless &quot;Fit Plus Bike&quot; is on. When an FS- device also reports bike data, QZ asks whether it is a bike; answering No turns this question off. Not shown in the settings page.</source>
-        <translation>QZ opent FS-apparaten als loopband, tenzij ‘Fit Plus-fiets’ aanstaat. Als een FS-apparaat ook fietsgegevens stuurt, vraagt QZ of het een fiets is; met het antwoord Nee wordt deze vraag uitgeschakeld. Wordt niet getoond op de instellingenpagina.</translation>
-    </message>
-    <message>
         <source>Hidden on its page right now: change it here</source>
         <translation type="vanished">Nu verborgen op de eigen pagina: hier wijzigen</translation>
     </message>
@@ -8917,6 +8844,103 @@ Standaard: A = -0.96, B = 1.33</translation>
         <translation>Experimenteel: corrigeert de door QZ ingestelde loopbandsnelheid geleidelijk op basis van Runn/Stryd, als het stuurprogramma eigen snelheidsmetingen van het apparaat levert. Vereist ‘Snelheid van de vermogenssensor gebruiken’. Standaard: uit.</translation>
     </message>
     <message>
+        <source>Modern interface</source>
+        <translation>Moderne interface</translation>
+    </message>
+    <message>
+        <source>New look of the main screen, the side menu, the settings and the wizard. Turn it off to get the classic look back.</source>
+        <translation>Nieuw uiterlijk van het hoofdscherm, het zijmenu, de instellingen en de wizard. Schakel dit uit om het klassieke uiterlijk terug te krijgen.</translation>
+    </message>
+    <message>
+        <source>Snap tiles to rows</source>
+        <translation>Tegels uitlijnen op rijen</translation>
+    </message>
+    <message>
+        <source>When the tiles on the main screen stop scrolling, they settle on a whole row or on the end of the list, so no tile is cut in half.</source>
+        <translation>Wanneer de tegels op het hoofdscherm stoppen met scrollen, komen ze precies op een hele rij of op het einde van de lijst uit, zodat geen tegel half wordt afgesneden.</translation>
+    </message>
+    <message>
+        <source>Buttons follow the workout state</source>
+        <translation>Knoppen volgens de trainingsstatus</translation>
+    </message>
+    <message>
+        <source>Modern interface: one wide Start or Pause button, while paused Resume and Stop. In any look the paused button says Resume. Off: Start/Pause and Stop side by side, and the paused button says Start.</source>
+        <translation>Moderne interface: één brede knop Start of Pauze, tijdens de pauze Hervatten en Stop. In elke weergave staat er tijdens de pauze Hervatten op de knop. Uit: Start/Pauze en Stop naast elkaar, en tijdens de pauze staat er Start op de knop.</translation>
+    </message>
+    <message>
+        <source>Appearance</source>
+        <translation>Weergave</translation>
+    </message>
+    <message>
+        <source>As on the phone</source>
+        <translation>Zoals op de telefoon</translation>
+    </message>
+    <message>
+        <source>Dark</source>
+        <translation>Donker</translation>
+    </message>
+    <message>
+        <source>Light</source>
+        <extracomment>Colour theme: the light one (not &quot;easy&quot; as in the effort scale)</extracomment>
+        <translation>Licht</translation>
+    </message>
+    <message>
+        <source>Theme</source>
+        <translation>Thema</translation>
+    </message>
+    <message>
+        <source>Graphite</source>
+        <translation>Grafiet</translation>
+    </message>
+    <message>
+        <source>Black / white</source>
+        <translation>Zwart / wit</translation>
+    </message>
+    <message>
+        <source>Wallpaper color</source>
+        <translation>Kleur van je achtergrond</translation>
+    </message>
+    <message>
+        <source>Midnight blue</source>
+        <translation>Middernachtblauw</translation>
+    </message>
+    <message>
+        <source>Accent color</source>
+        <translation>Accentkleur</translation>
+    </message>
+    <message>
+        <source>Text size</source>
+        <translation type="vanished">Tekstgrootte</translation>
+    </message>
+    <message>
+        <source>Size of the text of the modern interface, in percent, from 80 to 170. The default is 100.</source>
+        <translation type="vanished">Tekstgrootte van de moderne interface, in procenten, van 80 tot 170. Standaard: 100.</translation>
+    </message>
+    <message>
+        <source>Violet</source>
+        <translation>Violet</translation>
+    </message>
+    <message>
+        <source>Blue</source>
+        <translation>Blauw</translation>
+    </message>
+    <message>
+        <source>Teal</source>
+        <translation>Blauwgroen</translation>
+    </message>
+    <message>
+        <source>Green</source>
+        <translation>Groen</translation>
+    </message>
+    <message>
+        <source>Orange</source>
+        <translation>Oranje</translation>
+    </message>
+    <message>
+        <source>Pink</source>
+        <translation>Roze</translation>
+    </message>
+    <message>
         <source>Tile size:</source>
         <translation>Tegelgrootte:</translation>
     </message>
@@ -9047,6 +9071,14 @@ Standaard: A = -0.96, B = 1.33</translation>
     <message>
         <source>Use Console Gears</source>
         <translation>Versnellingen van de console gebruiken</translation>
+    </message>
+    <message>
+        <source>Treadmill Calories from Walking/Running Model</source>
+        <translation>Loopbandcalorieën uit wandel-/hardloopmodel</translation>
+    </message>
+    <message>
+        <source>Treadmills whose console does not report calories. Calories come from belt speed, incline and your weight, height, age and sex, using a walking model below your walk-to-run speed (set by your height) and a running model above it. Turn off to use the power-based value instead. A console that reports calories, an external power sensor (Stryd etc.), and Calculate Calories from Heart Rate when it is on, still take priority.</source>
+        <translation>Voor loopbanden waarvan de console geen calorieën doorgeeft. De calorieën komen uit bandsnelheid, helling en je gewicht, lengte, leeftijd en geslacht: een wandelmodel onder je overgangssnelheid van wandelen naar hardlopen (bepaald door je lengte) en een hardloopmodel daarboven. Zet uit om in plaats daarvan de op vermogen gebaseerde waarde te gebruiken. Calorieën van een console, een externe vermogenssensor (Stryd enz.) en Calorieën berekenen uit hartslag (als die aan staat) gaan nog steeds voor.</translation>
     </message>
 </context>
 <context>

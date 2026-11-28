@@ -170,6 +170,22 @@
         <translation>현재 운동을 중지하시겠습니까?</translation>
     </message>
     <message>
+        <source>Auto Resistance is off</source>
+        <translation>자동 저항이 꺼져 있습니다</translation>
+    </message>
+    <message>
+        <source>QZ is not changing the resistance now. Apply: levels from the Resistance, Target R. and preset tiles take effect while Auto Resistance stays off. Commands from apps (for example Zwift) are still ignored.</source>
+        <translation>지금은 QZ가 저항을 바꾸지 않습니다. '적용': 저항, 목표 저항, 프리셋 타일의 레벨이 자동 저항이 꺼져 있는 동안 적용됩니다. 앱(예: Zwift)의 명령은 계속 무시됩니다.</translation>
+    </message>
+    <message>
+        <source>Apply</source>
+        <translation>적용</translation>
+    </message>
+    <message>
+        <source>Enable Auto Resistance</source>
+        <translation>자동 저항 켜기</translation>
+    </message>
+    <message>
         <source>Permissions Required</source>
         <translation>권한 필요</translation>
     </message>
@@ -387,14 +403,6 @@ Would you like to enable the required services?</source>
         <translation>이 앱은 자전거/트레드밀/로잉 머신에 자동으로 연결됩니다. &lt;b&gt;연결되지 않으면 다음을 확인하세요&lt;/b&gt;:&lt;br&gt;1) qdomyos-zwift가 실행되는 동안 Echelon/Domyos 앱은 반드시 닫혀 있어야 합니다.&lt;br&gt;2) Bluetooth와 Bluetooth 권한을 반드시 모두 켜야 합니다&lt;br&gt;3) 이 앱을 시작하기 전에 자전거/트레드밀/로잉 머신의 전원을 켜야 합니다&lt;br&gt;4) 기기를 다시 시작해 보세요&lt;br&gt;&lt;br&gt;자전거/트레드밀이 30초마다 연결이 끊기면 왼쪽 메뉴에서 [가상 기기 사용] 설정을 꺼 보세요.&lt;br&gt;&lt;br&gt;문제가 있으면 언제든지 roberto.viola83@gmail.com으로 연락하세요.&lt;br&gt;&lt;br&gt;&lt;b&gt;즐거운 라이드 되세요!&lt;/b&gt;&lt;br/ &gt;&lt;i&gt;QZ는 앱의 사용 또는 오용으로 인해&lt;br&gt;발생한 부수적 또는 결과적 손해에 대한&lt;br&gt;책임을 명시적으로 부인하며, 누구에게 발생한&lt;br&gt;어떠한 손실이나 손해에 대해서도&lt;br&gt;책임을 지지 않습니다.&lt;/i&gt;&lt;br&gt;&lt;br&gt;Roberto Viola</translation>
     </message>
     <message>
-        <source>Equipment not found</source>
-        <translation>운동 기구를 찾을 수 없습니다</translation>
-    </message>
-    <message>
-        <source>Turn on your bike, treadmill or rower, then tap the Bluetooth icon at the top to search again.</source>
-        <translation>자전거, 트레드밀 또는 로잉 머신의 전원을 켠 다음 상단의 Bluetooth 아이콘을 눌러 다시 검색하세요.</translation>
-    </message>
-    <message>
         <source>Looking for your equipment…</source>
         <translation>운동 기구를 찾는 중…</translation>
     </message>
@@ -405,6 +413,14 @@ Would you like to enable the required services?</source>
     <message>
         <source>Not connecting?</source>
         <translation>연결되지 않나요?</translation>
+    </message>
+    <message>
+        <source>Equipment not found</source>
+        <translation>운동 기구를 찾을 수 없습니다</translation>
+    </message>
+    <message>
+        <source>Turn on your bike, treadmill or rower, then tap the Bluetooth icon at the top to search again.</source>
+        <translation>자전거, 트레드밀 또는 로잉 머신의 전원을 켠 다음 상단의 Bluetooth 아이콘을 눌러 다시 검색하세요.</translation>
     </message>
 </context>
 <context>
@@ -1171,6 +1187,10 @@ QZ 설정을 업데이트하시겠습니까?</translation>
     <message>
         <source>YPOO M5 initialization failed; reconnect required</source>
         <translation>YPOO M5 초기화에 실패했습니다. 다시 연결해야 합니다</translation>
+    </message>
+    <message>
+        <source>Coach S connected!</source>
+        <translation>Coach S 연결됨!</translation>
     </message>
 </context>
 <context>
@@ -2428,6 +2448,26 @@ QZ 설정을 업데이트하시겠습니까?</translation>
         <translation>1마일</translation>
     </message>
     <message>
+        <source>Full screen</source>
+        <translation>전체 화면</translation>
+    </message>
+    <message>
+        <source>Exit full screen</source>
+        <translation>전체 화면 종료</translation>
+    </message>
+    <message>
+        <source>Swipe left or right to switch charts</source>
+        <translation>왼쪽이나 오른쪽으로 스와이프하여 그래프를 전환하세요</translation>
+    </message>
+    <message>
+        <source>A workout named {name} already exists. Replace it?</source>
+        <translation>{name} 운동이 이미 있습니다. 바꾸시겠습니까?</translation>
+    </message>
+    <message>
+        <source>Replace</source>
+        <translation>바꾸기</translation>
+    </message>
+    <message>
         <source>AVG</source>
         <translation>평균</translation>
     </message>
@@ -2572,26 +2612,6 @@ QZ 설정을 업데이트하시겠습니까?</translation>
     <message>
         <source>min/mi</source>
         <translation>분/mi</translation>
-    </message>
-    <message>
-        <source>Full screen</source>
-        <translation>전체 화면</translation>
-    </message>
-    <message>
-        <source>Exit full screen</source>
-        <translation>전체 화면 종료</translation>
-    </message>
-    <message>
-        <source>Swipe left or right to switch charts</source>
-        <translation>왼쪽이나 오른쪽으로 스와이프하여 그래프를 전환하세요</translation>
-    </message>
-    <message>
-        <source>A workout named {name} already exists. Replace it?</source>
-        <translation>{name} 운동이 이미 있습니다. 바꾸시겠습니까?</translation>
-    </message>
-    <message>
-        <source>Replace</source>
-        <translation>바꾸기</translation>
     </message>
     <message>
         <source>lvl</source>
@@ -5399,6 +5419,38 @@ QZ가 이 값을 변경하도록 허용하시겠습니까?
     <message>
         <source>Reset</source>
         <translation>초기화</translation>
+    </message>
+    <message>
+        <source>Reset section?</source>
+        <translation>섹션을 초기화하시겠습니까?</translation>
+    </message>
+    <message>
+        <source>%1 settings in “%2” go back to their default values.</source>
+        <translation>“%2”의 설정 %1개가 기본값으로 돌아갑니다.</translation>
+    </message>
+    <message>
+        <source>%1 settings reset</source>
+        <translation>설정 %1개를 초기화했습니다</translation>
+    </message>
+    <message>
+        <source>Add Up Quick Resistance Taps</source>
+        <translation>빠른 저항 탭 합산</translation>
+    </message>
+    <message>
+        <source>Bikes that report their resistance back take about a second to confirm a new level, so several quick taps on the resistance +/- buttons change it by only one. Enable this setting to add the taps up: 3 quick taps change the resistance by 3. Default is off.</source>
+        <translation>현재 저항을 보고하는 자전거는 새 레벨을 확인하는 데 약 1초가 걸리므로 저항 +/- 버튼을 여러 번 빠르게 눌러도 1만 바뀝니다. 이 설정을 켜면 누른 횟수가 합산됩니다. 3번 빠르게 누르면 저항이 3 바뀝니다. 기본값: 꺼짐.</translation>
+    </message>
+    <message>
+        <source>QZ opens FS- devices as treadmills unless &quot;Fit Plus Bike&quot; is on. When an FS- device also reports bike data, QZ asks whether it is a bike; answering No turns this question off. Not shown in the settings page.</source>
+        <translation>[Fit Plus 자전거]가 꺼져 있으면 QZ는 FS- 기기를 트레드밀로 엽니다. FS- 기기가 자전거 데이터도 보내면 QZ가 자전거인지 묻고, [아니요]라고 답하면 이 질문이 꺼집니다. 설정 페이지에는 표시되지 않습니다.</translation>
+    </message>
+    <message>
+        <source>Settings in “%2” that go back to their default values: %1</source>
+        <translation>“%2”의 설정 %1개가 기본값으로 돌아갑니다.</translation>
+    </message>
+    <message>
+        <source>Reset section</source>
+        <translation>섹션 초기화</translation>
     </message>
     <message>
         <source>Choose Auto to follow your device language, or pick a specific language for QZ.</source>
@@ -8281,131 +8333,6 @@ A와 B가 모두 0이면 QZ는 기본 공식 9.8 × 체중 × (경사도/100)을
         <translation>저장된 프로필과 설정은 그대로 두고 기기에서 QZ 로그, QZ .fit 파일, QZ 이미지(QZ가 운동마다 저장하는 파일)를 모두 삭제합니다.</translation>
     </message>
     <message>
-        <source>Modern interface</source>
-        <translation>새 인터페이스</translation>
-    </message>
-    <message>
-        <source>New look of the main screen, the side menu, the settings and the wizard. Turn it off to get the classic look back.</source>
-        <translation>메인 화면, 사이드 메뉴, 설정, 마법사의 새로운 디자인입니다. 끄면 클래식 디자인으로 돌아갑니다.</translation>
-    </message>
-    <message>
-        <source>Snap tiles to rows</source>
-        <translation>타일을 행에 맞추기</translation>
-    </message>
-    <message>
-        <source>When the tiles on the main screen stop scrolling, they settle on a whole row or on the end of the list, so no tile is cut in half.</source>
-        <translation>메인 화면의 타일 스크롤이 멈추면 한 행 단위 또는 목록 끝에 맞춰 정렬되어 타일이 반만 잘려 보이지 않습니다.</translation>
-    </message>
-    <message>
-        <source>Buttons follow the workout state</source>
-        <translation>운동 상태에 따른 버튼</translation>
-    </message>
-    <message>
-        <source>Modern interface: one wide Start or Pause button, while paused Resume and Stop. In any look the paused button says Resume. Off: Start/Pause and Stop side by side, and the paused button says Start.</source>
-        <translation>새 인터페이스: 넓은 시작 또는 일시 중지 버튼 하나를 표시하고, 일시 중지 중에는 재개와 중지를 표시합니다. 어떤 화면에서든 일시 중지 중인 버튼은 재개로 표시됩니다. 끄기: 시작/일시 중지와 중지를 나란히 표시하고, 일시 중지 중인 버튼은 시작으로 표시됩니다.</translation>
-    </message>
-    <message>
-        <source>Theme</source>
-        <translation>테마</translation>
-    </message>
-    <message>
-        <source>Graphite</source>
-        <translation>그래파이트</translation>
-    </message>
-    <message>
-        <source>Midnight blue</source>
-        <translation>미드나이트 블루</translation>
-    </message>
-    <message>
-        <source>Accent color</source>
-        <translation>강조 색상</translation>
-    </message>
-    <message>
-        <source>Text size</source>
-        <translation type="vanished">글자 크기</translation>
-    </message>
-    <message>
-        <source>Size of the text of the modern interface, in percent, from 80 to 170. The default is 100.</source>
-        <translation type="vanished">새 인터페이스의 글자 크기를 퍼센트로 지정합니다(80–170). 기본값: 100.</translation>
-    </message>
-    <message>
-        <source>Appearance</source>
-        <translation>화면 모드</translation>
-    </message>
-    <message>
-        <source>As on the phone</source>
-        <translation>휴대폰 설정과 동일</translation>
-    </message>
-    <message>
-        <source>Dark</source>
-        <translation>다크</translation>
-    </message>
-    <message>
-        <source>Light</source>
-        <extracomment>Colour theme: the light one (not &quot;easy&quot; as in the effort scale)</extracomment>
-        <translation>라이트</translation>
-    </message>
-    <message>
-        <source>Black / white</source>
-        <translation>검정 / 흰색</translation>
-    </message>
-    <message>
-        <source>Wallpaper color</source>
-        <translation>배경화면 색상</translation>
-    </message>
-    <message>
-        <source>Violet</source>
-        <translation>보라</translation>
-    </message>
-    <message>
-        <source>Blue</source>
-        <translation>파랑</translation>
-    </message>
-    <message>
-        <source>Teal</source>
-        <translation>청록</translation>
-    </message>
-    <message>
-        <source>Green</source>
-        <translation>초록</translation>
-    </message>
-    <message>
-        <source>Orange</source>
-        <translation>주황</translation>
-    </message>
-    <message>
-        <source>Pink</source>
-        <translation>분홍</translation>
-    </message>
-    <message>
-        <source>Reset section</source>
-        <translation>섹션 초기화</translation>
-    </message>
-    <message>
-        <source>Reset section?</source>
-        <translation>섹션을 초기화하시겠습니까?</translation>
-    </message>
-    <message>
-        <source>%1 settings in “%2” go back to their default values.</source>
-        <translation>“%2”의 설정 %1개가 기본값으로 돌아갑니다.</translation>
-    </message>
-    <message>
-        <source>%1 settings reset</source>
-        <translation>설정 %1개를 초기화했습니다</translation>
-    </message>
-    <message>
-        <source>Add Up Quick Resistance Taps</source>
-        <translation>빠른 저항 탭 합산</translation>
-    </message>
-    <message>
-        <source>Bikes that report their resistance back take about a second to confirm a new level, so several quick taps on the resistance +/- buttons change it by only one. Enable this setting to add the taps up: 3 quick taps change the resistance by 3. Default is off.</source>
-        <translation>현재 저항을 보고하는 자전거는 새 레벨을 확인하는 데 약 1초가 걸리므로 저항 +/- 버튼을 여러 번 빠르게 눌러도 1만 바뀝니다. 이 설정을 켜면 누른 횟수가 합산됩니다. 3번 빠르게 누르면 저항이 3 바뀝니다. 기본값: 꺼짐.</translation>
-    </message>
-    <message>
-        <source>QZ opens FS- devices as treadmills unless &quot;Fit Plus Bike&quot; is on. When an FS- device also reports bike data, QZ asks whether it is a bike; answering No turns this question off. Not shown in the settings page.</source>
-        <translation>[Fit Plus 자전거]가 꺼져 있으면 QZ는 FS- 기기를 트레드밀로 엽니다. FS- 기기가 자전거 데이터도 보내면 QZ가 자전거인지 묻고, [아니요]라고 답하면 이 질문이 꺼집니다. 설정 페이지에는 표시되지 않습니다.</translation>
-    </message>
-    <message>
         <source>Hidden on its page right now: change it here</source>
         <translation type="vanished">현재 원래 페이지에서 숨겨져 있습니다: 여기에서 변경하세요</translation>
     </message>
@@ -8914,6 +8841,103 @@ A와 B가 모두 0이면 QZ는 기본 공식 9.8 × 체중 × (경사도/100)을
         <translation>실험적 기능: 트레드밀 드라이버가 기기 자체의 속도 측정값을 제공하는 경우, Runn/Stryd 피드백으로 QZ가 제어하는 트레드밀 속도를 점진적으로 보정합니다. [파워 센서의 속도 사용]이 필요합니다. 기본값: 꺼짐.</translation>
     </message>
     <message>
+        <source>Modern interface</source>
+        <translation>새 인터페이스</translation>
+    </message>
+    <message>
+        <source>New look of the main screen, the side menu, the settings and the wizard. Turn it off to get the classic look back.</source>
+        <translation>메인 화면, 사이드 메뉴, 설정, 마법사의 새로운 디자인입니다. 끄면 클래식 디자인으로 돌아갑니다.</translation>
+    </message>
+    <message>
+        <source>Snap tiles to rows</source>
+        <translation>타일을 행에 맞추기</translation>
+    </message>
+    <message>
+        <source>When the tiles on the main screen stop scrolling, they settle on a whole row or on the end of the list, so no tile is cut in half.</source>
+        <translation>메인 화면의 타일 스크롤이 멈추면 한 행 단위 또는 목록 끝에 맞춰 정렬되어 타일이 반만 잘려 보이지 않습니다.</translation>
+    </message>
+    <message>
+        <source>Buttons follow the workout state</source>
+        <translation>운동 상태에 따른 버튼</translation>
+    </message>
+    <message>
+        <source>Modern interface: one wide Start or Pause button, while paused Resume and Stop. In any look the paused button says Resume. Off: Start/Pause and Stop side by side, and the paused button says Start.</source>
+        <translation>새 인터페이스: 넓은 시작 또는 일시 중지 버튼 하나를 표시하고, 일시 중지 중에는 재개와 중지를 표시합니다. 어떤 화면에서든 일시 중지 중인 버튼은 재개로 표시됩니다. 끄기: 시작/일시 중지와 중지를 나란히 표시하고, 일시 중지 중인 버튼은 시작으로 표시됩니다.</translation>
+    </message>
+    <message>
+        <source>Appearance</source>
+        <translation>화면 모드</translation>
+    </message>
+    <message>
+        <source>As on the phone</source>
+        <translation>휴대폰 설정과 동일</translation>
+    </message>
+    <message>
+        <source>Dark</source>
+        <translation>다크</translation>
+    </message>
+    <message>
+        <source>Light</source>
+        <extracomment>Colour theme: the light one (not &quot;easy&quot; as in the effort scale)</extracomment>
+        <translation>라이트</translation>
+    </message>
+    <message>
+        <source>Theme</source>
+        <translation>테마</translation>
+    </message>
+    <message>
+        <source>Graphite</source>
+        <translation>그래파이트</translation>
+    </message>
+    <message>
+        <source>Black / white</source>
+        <translation>검정 / 흰색</translation>
+    </message>
+    <message>
+        <source>Wallpaper color</source>
+        <translation>배경화면 색상</translation>
+    </message>
+    <message>
+        <source>Midnight blue</source>
+        <translation>미드나이트 블루</translation>
+    </message>
+    <message>
+        <source>Accent color</source>
+        <translation>강조 색상</translation>
+    </message>
+    <message>
+        <source>Text size</source>
+        <translation type="vanished">글자 크기</translation>
+    </message>
+    <message>
+        <source>Size of the text of the modern interface, in percent, from 80 to 170. The default is 100.</source>
+        <translation type="vanished">새 인터페이스의 글자 크기를 퍼센트로 지정합니다(80–170). 기본값: 100.</translation>
+    </message>
+    <message>
+        <source>Violet</source>
+        <translation>보라</translation>
+    </message>
+    <message>
+        <source>Blue</source>
+        <translation>파랑</translation>
+    </message>
+    <message>
+        <source>Teal</source>
+        <translation>청록</translation>
+    </message>
+    <message>
+        <source>Green</source>
+        <translation>초록</translation>
+    </message>
+    <message>
+        <source>Orange</source>
+        <translation>주황</translation>
+    </message>
+    <message>
+        <source>Pink</source>
+        <translation>분홍</translation>
+    </message>
+    <message>
         <source>Tile size:</source>
         <translation>타일 크기:</translation>
     </message>
@@ -9044,6 +9068,14 @@ A와 B가 모두 0이면 QZ는 기본 공식 9.8 × 체중 × (경사도/100)을
     <message>
         <source>Use Console Gears</source>
         <translation>콘솔 기어 사용</translation>
+    </message>
+    <message>
+        <source>Treadmill Calories from Walking/Running Model</source>
+        <translation>걷기/달리기 모델로 트레드밀 칼로리 계산</translation>
+    </message>
+    <message>
+        <source>Treadmills whose console does not report calories. Calories come from belt speed, incline and your weight, height, age and sex, using a walking model below your walk-to-run speed (set by your height) and a running model above it. Turn off to use the power-based value instead. A console that reports calories, an external power sensor (Stryd etc.), and Calculate Calories from Heart Rate when it is on, still take priority.</source>
+        <translation>콘솔이 칼로리를 보내지 않는 트레드밀용입니다. 벨트 속도, 경사, 체중, 키, 나이, 성별로 칼로리를 계산하며, 키로 정해지는 걷기에서 달리기로 바뀌는 속도보다 느리면 걷기 모델, 빠르면 달리기 모델을 사용합니다. 끄면 대신 파워 기반 값을 사용합니다. 콘솔이 보내는 칼로리, 외부 파워 센서(Stryd 등), 켜져 있을 때의 심박수로 칼로리 계산이 계속 우선합니다.</translation>
     </message>
 </context>
 <context>
