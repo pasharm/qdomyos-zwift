@@ -6167,7 +6167,8 @@ bool homeform::handleKeyboardShortcut(const QString &sequence) {
 // longer tells what the app sends.
 static int32_t targetZoneBasePower(bike *dev, bool overridePower, trainprogram *program, double ftp,
                                    bool appErgMode) {
-    const bool programStarted = program && program->isStarted();
+    // as in updateTargetPowerOverride(): a program without rows is no program, even marked started
+    const bool programStarted = program && program->isStarted() && !program->rows.isEmpty();
     const bool programPower = programStarted && program->currentRow().power != -1;
     virtualbike *virtualBike = dev->VirtualBike();
     const qint64 lastAppFrame = virtualBike ? virtualBike->whenLastFTMSFrameReceived() : 0;
