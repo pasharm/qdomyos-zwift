@@ -223,7 +223,7 @@ public class BetaUpdate {
         }
         int flags = PendingIntent.FLAG_UPDATE_CURRENT | (Build.VERSION.SDK_INT >= 23 ? PendingIntent.FLAG_IMMUTABLE : 0);
         PendingIntent pending = PendingIntent.getActivity(context, NOTIFICATION_ID, installIntent(context, build), flags);
-        builder.setSmallIcon(R.drawable.icon)
+        builder.setSmallIcon(R.drawable.ic_stat_qz)
                 .setContentTitle(title)
                 .setContentText(text)
                 .setContentIntent(pending)
