@@ -163,6 +163,10 @@ function process_arr(arr) {
     distributionPowerZones[4] = 0;
     distributionPowerZones[5] = 0;
     distributionPowerZones[6] = 0;
+    let distributionHeartZones = [0, 0, 0, 0, 0];
+    let wattsRow = [];
+    let pace = [];
+    let sport = '';
 
     for (let el of arr) {
         let wattel = {};
@@ -1200,7 +1204,7 @@ function formatMinSec(value) {
 // time spent in each of the 5 heart rate zones; hidden while there is no heart rate at all
 function drawHeartDistribution(distribution, backgroundFill) {
     let total = distribution.reduce(function(a, b) { return a + b; }, 0);
-    $('#heartDistributionBox').toggle(total > 0);
+    if (total > 0) $('#heartDistributionBox').show(); else $('#heartDistributionBox').hide();
     if (total === 0)
         return;
     let labels = [
@@ -1223,9 +1227,16 @@ function drawHeartDistribution(distribution, backgroundFill) {
             }]
         },
         options: {
+            animation: false,
             responsive: true,
             aspectRatio: 1.5,
-            animation: false,
+            // the top y label stands on the top edge of the plot area, half of it above: room for it
+            // below the full screen button, which is in the title row (chartfullscreen.js)
+            layout: {
+                padding: {
+                    top: 10,
+                },
+            },
             plugins: {
                 title: {
                     display: true,
@@ -1237,13 +1248,18 @@ function drawHeartDistribution(distribution, backgroundFill) {
                             return items.length ? labels[items[0].dataIndex].join(' ') : '';
                         },
                         label: function(item) {
-                            return formatMinSec(item.raw) + ' (' + Math.round(100 * item.raw / total) + '%)';
+                            return tooltipTime(item.parsed.y) + ' (' + Math.round(100 * item.parsed.y / total) + '%)';
                         }
                     }
                 },
                 legend: {
                     display: false,
                 },
+            },
+            // the bar of the zone under the finger anywhere in its column, as in the power distribution
+            interaction: {
+                mode: 'index',
+                intersect: false,
             },
             scales: {
                 y: {
@@ -1290,7 +1306,7 @@ function bestAverages(values, durations) {
 
 function drawPowerCurve(wattsRow, backgroundFill) {
     let best = bestAverages(wattsRow, POWER_CURVE_DURATIONS);
-    $('#powerCurveBox').toggle(best.length > 0);
+    if (best.length > 0) $('#powerCurveBox').show(); else $('#powerCurveBox').hide();
     if (best.length === 0)
         return;
     let labels = POWER_CURVE_DURATIONS.slice(0, best.length).map(function(d) {
@@ -1322,9 +1338,15 @@ function drawPowerCurve(wattsRow, backgroundFill) {
             }]
         },
         options: {
+            animation: false,
             responsive: true,
             aspectRatio: 1.5,
-            animation: false,
+            // room for the top y label below the full screen button, as in the heart rate distribution
+            layout: {
+                padding: {
+                    top: 10,
+                },
+            },
             plugins: {
                 title: {
                     display: true,
@@ -1333,13 +1355,18 @@ function drawPowerCurve(wattsRow, backgroundFill) {
                 tooltip: {
                     callbacks: {
                         label: function(item) {
-                            return item.dataset.label + ': ' + item.raw + ' W';
+                            return item.dataset.label + ': ' + item.parsed.y + ' ' + t('unit.w', 'W');
                         }
                     }
                 },
                 legend: {
                     display: false,
                 },
+            },
+            // both values (best power and FTP) of the duration under the finger
+            interaction: {
+                mode: 'index',
+                intersect: false,
             },
             scales: {
                 y: {
@@ -1359,10 +1386,10 @@ function drawPowerCurve(wattsRow, backgroundFill) {
 // treadmill pace, minutes per km or mile; the axis is reversed so faster is higher
 function drawPace(pace, maxEl, backgroundFill) {
     let any = pace.some(function(p) { return p.y !== null; });
-    $('#paceBox').toggle(any);
+    if (any) $('#paceBox').show(); else $('#paceBox').hide();
     if (!any)
         return;
-    let unit = miles === 1 ? t('chart.paceUnitKm', 'min/km') : t('chart.paceUnitMile', 'min/mi');
+    let unit = miles === 1 ? t('unit.minPerKm', 'min/km') : t('unit.minPerMi', 'min/mi');
     let config = {
         type: 'line',
         plugins: [backgroundFill],
@@ -1379,9 +1406,15 @@ function drawPace(pace, maxEl, backgroundFill) {
             }]
         },
         options: {
+            animation: false,
             responsive: true,
             aspectRatio: 1.5,
-            animation: false,
+            // room for the top y label below the full screen button, as in the heart rate distribution
+            layout: {
+                padding: {
+                    top: 10,
+                },
+            },
             plugins: {
                 title: {
                     display: true,
@@ -1389,14 +1422,20 @@ function drawPace(pace, maxEl, backgroundFill) {
                 },
                 tooltip: {
                     callbacks: {
+                        title: tooltipTimeTitle,
                         label: function(item) {
-                            return formatMinSec(item.raw.y * 60) + ' ' + unit;
+                            return tooltipTime(item.parsed.y * 60) + ' ' + unit;
                         }
                     }
                 },
                 legend: {
                     display: false,
                 },
+            },
+            // the pace at the time under the finger, not only on a point
+            interaction: {
+                mode: 'index',
+                intersect: false,
             },
             scales: {
                 x: {
@@ -1416,7 +1455,9 @@ function drawPace(pace, maxEl, backgroundFill) {
                     reverse: true,
                     ticks: {
                         callback: function(value, index, values) {
-                            return formatMinSec(value * 60);
+                            // whole seconds first: 4.1 * 60 is 245.99..., a floor of it lost a second
+                            var s = Math.round(value * 60);
+                            return Math.floor(s / 60).toString() + ":" + (s % 60).toString().padStart(2, "0");
                         },
                     }
                 }
@@ -1494,7 +1535,7 @@ function dochart_init() {
         }, 5000, 3);
     // The workout is loaded only after the settings: the zones and the units are needed to draw
     // it, and with both requests sent at once a workout that arrived first was drawn without
-    // zones (all the time in zone 7, the zone 7 band from 0)
+    // zones (all the time in the last power zone and in the last heart rate zone)
     function load_workout_data() {
         let el = new MainWSQueueElement({
             msg: 'getpreviewsessionarray'
@@ -1519,10 +1560,11 @@ function dochart_init() {
         load_workout_data();
     }).catch(function(err) {
         console.error('Error is ' + err);
+        // without the settings the default zones still split the workout
         ensurePowerZones();
         ensureHeartZones();
         load_workout_data();
-    })
+    });
 }
 
 

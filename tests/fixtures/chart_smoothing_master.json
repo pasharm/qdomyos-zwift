@@ -145,6 +145,36 @@
        "sha256": "a049c07d2ab9412afca9348097c818d9d10c73e99182593e4323e15a02e02de4"
       }
      ]
+    },
+    {
+     "canvas": "canvasHeartDistribution",
+     "type": "bar",
+     "lines": [
+      {
+       "label": null,
+       "cubicInterpolationMode": null,
+       "points": 5,
+       "sha256": "1cac66a44e52768b475646e0885d80b012e410366fdb49332041092f1c1349a9"
+      }
+     ]
+    },
+    {
+     "canvas": "canvasPowerCurve",
+     "type": "line",
+     "lines": [
+      {
+       "label": "Watts",
+       "cubicInterpolationMode": null,
+       "points": 10,
+       "sha256": "6d0a64acc9c60e45f00a6646473aedc2c108fb4521a50459bf974907cefa5d6f"
+      },
+      {
+       "label": "FTP",
+       "cubicInterpolationMode": null,
+       "points": 10,
+       "sha256": "a049c07d2ab9412afca9348097c818d9d10c73e99182593e4323e15a02e02de4"
+      }
+     ]
     }
    ],
    "texts": {
