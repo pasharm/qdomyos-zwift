@@ -12855,6 +12855,8 @@ void homeform::loadSettings(const QUrl &filename) {
     // Emit signal when settings are loaded as they might contain user profile changes
     if (homeform::singleton()) {
         emit homeform::singleton()->userProfileChanged();
+        // the file has its own profile_name
+        emit homeform::singleton()->profileNameChanged();
     }
 }
 
@@ -12863,6 +12865,8 @@ void homeform::restoreSettings() {
     QZSettings::restoreAll(); 
     // Emit signal when settings are restored as this might affect user profiles
     emit userProfileChanged();
+    // restoreAll puts back the default profile_name
+    emit profileNameChanged();
 }
 
 QString homeform::getProfileDir() {
@@ -12877,6 +12881,7 @@ void homeform::saveProfile(QString profilename) {
 
     QSettings settings;
     settings.setValue(QZSettings::profile_name, profilename);
+    emit profileNameChanged();
     QSettings settings2Save(path + "/" + profilename + QStringLiteral(".qzs"), QSettings::IniFormat);
     auto settigsAllKeys = settings.allKeys();
     for (const QString &s : qAsConst(settigsAllKeys)) {
