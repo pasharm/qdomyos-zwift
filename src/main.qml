@@ -168,6 +168,17 @@ ApplicationWindow {
         }
     }
 
+    // A tap on the search status (the drawer, the home page) or Choose on the "not found" bar: the window of
+    // Gym mode without it, to connect a trainer other than the Manual Device for this session. Only while
+    // nothing is connected: the choice restarts the search and would drop the trainer in use
+    // (deviceChoiceOffered; the device checked again here - the flag is up to a second old)
+    function openDeviceChoice() {
+        if (!deviceChoiceOffered || rootItem.hasConnectedDevice() || popupGymMode.visible)
+            return
+        drawer.close()
+        popupGymMode.open()
+    }
+
     signal gpx_open_clicked(url name)
     signal gpxpreview_open_clicked(url name)
     signal profile_open_clicked(url name)
@@ -966,6 +977,12 @@ ApplicationWindow {
             return r
         }
         function pollState() {
+            // Opened from the search status (openDeviceChoice): the search goes on behind the window, and
+            // the Manual Device found meanwhile is connected - nothing left to choose
+            if (!settings.gym_mode && rootItem.hasConnectedDevice()) {
+                close()
+                return
+            }
             // switched on: the search starts by itself right now
             bluetoothOff = rootItem.bluetoothSearchOff()
             var next = rootItem.bluetoothNextSearchSeconds()
@@ -1112,7 +1129,9 @@ ApplicationWindow {
                     text: qsTr("Skip")
                     cardSurface: true
                     onClicked: {
-                        gymModePopupDismissed = true
+                        // opened from the search status: Gym mode switched on later still opens it by itself
+                        if (settings.gym_mode)
+                            gymModePopupDismissed = true
                         popupGymMode.close()
                     }
                 }
@@ -1300,6 +1319,7 @@ ApplicationWindow {
         }
         function onChangeOfdevice() {
             window.equipmentConnected = window.ui.modern && rootItem.supportDeviceConnected()
+            window.deviceChoiceOffered = !rootItem.hasConnectedDevice() && !rootItem.bluetoothSearchOff()
         }
     }
 
@@ -1307,6 +1327,12 @@ ApplicationWindow {
     // above. Not rootItem.device: with no equipment its getter flips on every read to blink the
     // Bluetooth icon of the home page, and one more binding reading it would stop the blinking
     property bool equipmentConnected: false
+    // Both looks: the trainer can be chosen for this session (openDeviceChoice) - no device at all, not even
+    // one connecting or waiting to reconnect (bluetooth::selectGymModeDevice() ignores the choice then), and
+    // Bluetooth on (with it off the window would only say so). For the drawer status line, the home page
+    // button, the classic status text and the "not found" bar; set by onChangeOfdevice above, once a second,
+    // not by rootItem.device, which flips on every read while there is no device
+    property bool deviceChoiceOffered: false
 
     // after a reinstall the training programs, GPX routes, settings files and profiles of the
     // previous install are hidden in the QZ folder: with access to it QZ copies them back as its own
@@ -2630,6 +2656,7 @@ ApplicationWindow {
                         color: window.ui.textMain
                     }
                     Row {
+                        id: drawerStatus
                         anchors.left: drawerAppName.left
                         anchors.right: drawerAppName.right
                         anchors.top: drawerAppName.bottom
@@ -2643,10 +2670,15 @@ ApplicationWindow {
                             color: window.equipmentConnected ? window.ui.ok : window.ui.textMuted
                         }
                         Label {
-                            // the dot and its gap; with the bars also their 13 and the gap before them.
-                            // Their own condition, not drawerSignal.visible: that one is false while the
-                            // drawer is closed, and Row places what is not hidden by itself (explicitVisible)
-                            width: parent.width - 14 - (window.equipmentConnected ? 13 + 6 : 0)
+                            id: drawerStatusText
+                            // the button over the line says it
+                            Accessible.ignored: drawerStatusArea.enabled
+                            // the dot and its gap; with the bars also their 13 and the gap before them, without
+                            // them the arrow (16) and its gap. Their own condition, not drawerSignal.visible: that
+                            // one is false while the drawer is closed, and Row places what is not hidden by itself
+                            // (explicitVisible). As wide as the text, so the arrow follows it
+                            width: window.deviceChoiceOffered ? Math.min(implicitWidth, parent.width - 14 - 16 - 6)
+                                                              : parent.width - 14 - (window.equipmentConnected ? 13 + 6 : 0)
                             // "Connecting..." - the untranslated start value of homeform::m_info, kept until the
                             // equipment writes its own status: shown as the search, or as connected next to the green dot
                             text: (typeof rootItem !== "undefined" && rootItem) ? (rootItem.info !== "Connecting..." ? rootItem.info
@@ -2673,6 +2705,34 @@ ApplicationWindow {
                             layer.enabled: !window.ui.dark
                             layer.effect: ColorOverlay { color: window.ui.textMuted }
                         }
+                        // No equipment yet: the line opens the choice of the trainer (openDeviceChoice), the
+                        // arrow says it leads on, as on the rows that open a page
+                        UiIcon {
+                            visible: window.deviceChoiceOffered
+                            anchors.verticalCenter: parent.verticalCenter
+                            width: 16
+                            height: 16
+                            name: "chevron_right"
+                            color: window.ui.textMuted
+                        }
+                    }
+                    // The whole status line, 48 high (the touch target of Material) around its centre: it reaches
+                    // over the lower part of the name, which takes no taps, and stops above the profile chip,
+                    // declared later. A tap closes the drawer and opens the choice
+                    MouseArea {
+                        id: drawerStatusArea
+                        enabled: window.deviceChoiceOffered
+                        x: drawerStatus.x
+                        width: drawerStatus.width
+                        y: drawerStatus.y + drawerStatus.height / 2 - height / 2
+                        height: 48
+                        onClicked: window.openDeviceChoice()
+                        // TalkBack (Qt 5.15) reads no description when the name is set: the action goes in the name
+                        Accessible.role: Accessible.Button
+                        Accessible.name: drawerStatusText.text + ". " + qsTr("Select a device")
+                        Accessible.focusable: enabled
+                        Accessible.ignored: !enabled
+                        Accessible.onPressAction: window.openDeviceChoice()
                     }
 
                     // Profile chip
@@ -2942,7 +3002,12 @@ ApplicationWindow {
             anchors.right: parent.right
             anchors.bottom: parent.bottom
             anchors.rightMargin: 16 + window.getRightPadding()
-            anchors.bottomMargin: 16 + window.getBottomPadding()
+            // over the "not found" bar, which comes in the same state (no device) and lies in the same corner;
+            // still on the screen when both bars are tall (landscape, large text)
+            anchors.bottomMargin: deviceNotFoundSuggestion.visible
+                                  ? Math.min(deviceNotFoundSuggestion.anchors.bottomMargin
+                                             + deviceNotFoundSuggestion.height + 8, parent.height - height - 16)
+                                  : 16 + window.getBottomPadding()
         }
     }
 
@@ -2951,7 +3016,8 @@ ApplicationWindow {
     // take the drawing order, QTBUG-137823, qtdeclarative 292896c799). Declared before the pages, a
     // touch on the bar reached the tile or the support button under it. Anything else with buttons drawn
     // over the pages and not in a Popup goes here too (the toasts and the lap prompt above have none).
-    HeartRateSuggestion {}
+    HeartRateSuggestion { id: heartRateSuggestion }
+    DeviceNotFoundSuggestion { id: deviceNotFoundSuggestion; below: heartRateSuggestion }
 }
 
 /*##^##

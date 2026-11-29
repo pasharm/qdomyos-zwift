@@ -101,6 +101,13 @@
     </message>
 </context>
 <context>
+    <name>DeviceNotFoundSuggestion</name>
+    <message>
+        <source>%1 not found. Choose another device?</source>
+        <translation>%1을(를) 찾을 수 없습니다. 다른 기기를 선택할까요?</translation>
+    </message>
+</context>
+<context>
     <name>HeartRateSuggestion</name>
     <message>
         <source>Heart rate sensor found: %1</source>
@@ -409,6 +416,10 @@ Would you like to enable the required services?</source>
     <message>
         <source>Turn on your bike, treadmill or rower: QZ connects to it automatically.</source>
         <translation>자전거, 트레드밀 또는 로잉 머신의 전원을 켜세요. QZ가 자동으로 연결합니다.</translation>
+    </message>
+    <message>
+        <source>Choose your equipment</source>
+        <translation>운동 기구 선택</translation>
     </message>
     <message>
         <source>Not connecting?</source>

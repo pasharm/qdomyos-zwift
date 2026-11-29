@@ -101,6 +101,13 @@
     </message>
 </context>
 <context>
+    <name>DeviceNotFoundSuggestion</name>
+    <message>
+        <source>%1 not found. Choose another device?</source>
+        <translation>لم يتم العثور على %1. هل تريد اختيار جهاز آخر؟</translation>
+    </message>
+</context>
+<context>
     <name>HeartRateSuggestion</name>
     <message>
         <source>Heart rate sensor found: %1</source>
@@ -390,6 +397,10 @@ Would you like to enable the required services?</source>
     <message>
         <source>Turn on your bike, treadmill or rower: QZ connects to it automatically.</source>
         <translation>شغّل دراجتك أو جهاز المشي أو جهاز التجديف: سيتصل QZ به تلقائيًا.</translation>
+    </message>
+    <message>
+        <source>Choose your equipment</source>
+        <translation>اختر جهازك</translation>
     </message>
     <message>
         <source>Not connecting?</source>

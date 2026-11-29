@@ -376,7 +376,8 @@ void bluetooth::finished() {
 
     const QString manualDevice =
         settings.value(QZSettings::filter_device, QZSettings::default_filter_device).toString();
-    if (!onlyDiscover && !gymModeEnabled() &&
+    // not after a trainer was chosen for this session (selectGymModeDevice()): the search is for that one now
+    if (!onlyDiscover && !gymModeEnabled() && gymModeSessionDevice.isEmpty() &&
         manualDevice.compare(QZSettings::default_filter_device, Qt::CaseInsensitive) != 0) {
         emit manualDeviceNotFound(manualDevice);
     }
@@ -654,13 +655,15 @@ void bluetooth::debug(const QString &text) {
 }
 
 bool bluetooth::tryConnectSelectedDirconDevice() {
-    if (!dirconDiscovery || filterDevice.isEmpty() || !filterDevice.contains(QStringLiteral("(DirCon)"))) {
+    // a trainer chosen for this session (selectGymModeDevice()) instead of the Manual Device, as the BLE search does
+    const QString wanted = !gymModeSessionDevice.isEmpty() ? gymModeSessionDevice : filterDevice;
+    if (!dirconDiscovery || wanted.isEmpty() || !wanted.contains(QStringLiteral("(DirCon)"))) {
         return false;
     }
 
-    const DirconDeviceInfo deviceInfo = dirconDiscovery->findDeviceByName(filterDevice);
+    const DirconDeviceInfo deviceInfo = dirconDiscovery->findDeviceByName(wanted);
     if (deviceInfo.displayName.isEmpty()) {
-        qDebug() << "bluetooth::tryConnectSelectedDirconDevice() DirCon device not found:" << filterDevice;
+        qDebug() << "bluetooth::tryConnectSelectedDirconDevice() DirCon device not found:" << wanted;
         return false;
     }
 
@@ -713,7 +716,8 @@ void bluetooth::connectDirconDevice(const DirconDeviceInfo &deviceInfo) {
 }
 
 void bluetooth::onDirconDeviceDiscovered(const QString &displayName) {
-    if (filterDevice.compare(displayName, Qt::CaseInsensitive) == 0 &&
+    const QString wanted = !gymModeSessionDevice.isEmpty() ? gymModeSessionDevice : filterDevice;
+    if (wanted.compare(displayName, Qt::CaseInsensitive) == 0 &&
         (!discoveryAgent || !discoveryAgent->isActive())) {
         tryConnectSelectedDirconDevice();
     }
@@ -4486,6 +4490,14 @@ void bluetooth::selectGymModeDevice(const QString &deviceName) {
         return;
     }
 
+    // restart() below drops the trainer in use: out of Gym mode (the window opened from the search status) the
+    // choice is for the search, while nothing is connected - the window can stay open while the Manual Device or a
+    // DirCon trainer connects. Gym mode switches the trainer, as it did
+    if (!gymModeEnabled() && device()) {
+        debug(QStringLiteral("gym mode: a device is connected already, the choice is ignored"));
+        return;
+    }
+
     gymModeSessionDevice = normalizedDeviceName;
     onlyDiscover = false;
     forceHeartBeltOffForTimeout = false;
@@ -4831,7 +4843,10 @@ void bluetooth::restart() {
     // the trainer is gone: the search still running may connect the next one
     deviceListScan = false;
 
-    if (settings.value(QZSettings::bluetooth_no_reconnection, QZSettings::default_bluetooth_no_reconnection).toBool()) {
+    // with nothing connected (a trainer chosen for the session, selectGymModeDevice()) there is no
+    // reconnection to refuse: the search goes on
+    if (device() &&
+        settings.value(QZSettings::bluetooth_no_reconnection, QZSettings::default_bluetooth_no_reconnection).toBool()) {
         exit(EXIT_SUCCESS);
     }
 

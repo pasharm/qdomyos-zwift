@@ -233,6 +233,9 @@ class homeform : public QObject {
     Q_PROPERTY(QVariantList heartRateSensorSuggestions READ heartRateSensorSuggestions NOTIFY
                    heartRateSensorSuggestionsChanged)
     Q_PROPERTY(bool heartRateSensorOfferOnTap READ heartRateSensorOfferOnTap NOTIFY heartRateSensorSuggestionsChanged)
+    // the Manual Device the first search did not find, while nothing is connected: the bar that offers to
+    // choose another trainer (DeviceNotFoundSuggestion.qml); empty - no bar
+    Q_PROPERTY(QString manualDeviceMissing READ manualDeviceMissing NOTIFY manualDeviceMissingChanged)
     Q_PROPERTY(bool targetPowerReleaseVisible READ targetPowerReleaseVisible NOTIFY targetPowerReleaseVisibleChanged)
 
     // workout preview
@@ -311,6 +314,9 @@ class homeform : public QObject {
     // "Not now" (dontAskAgain false): the sensors offered now are not offered again until QZ restarts;
     // "Don't ask again" (dontAskAgain true): heart_rate_belt_suggest off as well
     Q_INVOKABLE void heartRateSensorSuggestionDismiss(bool dontAskAgain);
+    QString manualDeviceMissing() const { return m_manualDeviceMissing; }
+    // "Not now" and "Choose" on the bar: it goes until the next start (the window of the choice is open)
+    Q_INVOKABLE void manualDeviceMissingDismiss() { setManualDeviceMissing(QString()); }
 
     Q_INVOKABLE void save_screenshot() {
 
@@ -1273,6 +1279,13 @@ public:
     QVariantList m_heartRateSensorSuggestions;
     bool m_heartRateSensorOfferOnTap = false;
     QSet<QString> heartRateSensorsDismissed; // addresses
+    QString m_manualDeviceMissing;
+    void setManualDeviceMissing(const QString &name) {
+        if (m_manualDeviceMissing == name)
+            return;
+        m_manualDeviceMissing = name;
+        emit manualDeviceMissingChanged();
+    }
     QString m_garminWorkoutPromptName = QStringLiteral("");
     QString m_garminWorkoutPromptDate = QStringLiteral("");
     QString m_garminWorkoutPromptFile = QStringLiteral("");
@@ -1611,6 +1624,7 @@ public:
     void androidNotificationPromptRequestedChanged(bool value);
     void modernOfferRequestedChanged(bool value);
     void heartRateSensorSuggestionsChanged();
+    void manualDeviceMissingChanged();
     // The bar's answer saved in QSettings from here: a QML page open meanwhile (settings, wizard) holds its own
     // Settings copy of these keys, which does not read QSettings again, so it takes the new value from these
     void heartRateSensorChosenFromOffer(const QString &name);

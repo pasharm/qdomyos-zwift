@@ -446,6 +446,26 @@ Page {
                 lineHeight: text.indexOf("\n") >= 0 ? 0.8 : 1
                 text: page.searchStatus !== "" ? page.searchStatus : rootItem.info
                 visible: !window.ui.modern
+                // the button below says it while the choice is offered
+                Accessible.ignored: window.deviceChoiceOffered
+
+                // No device yet: a tap on the search status chooses another trainer for this session
+                // (main.qml openDeviceChoice), as the status line of the drawer in the modern look
+                MouseArea {
+                    anchors.fill: parent
+                    // wider and lower than the text, not higher: Start and Stop end just above it
+                    anchors.leftMargin: -8
+                    anchors.rightMargin: -8
+                    anchors.bottomMargin: -8
+                    enabled: window.deviceChoiceOffered
+                    onClicked: window.openDeviceChoice()
+                    // TalkBack (Qt 5.15) reads no description when the name is set: the action goes in the name
+                    Accessible.role: Accessible.Button
+                    Accessible.name: statusLabel.text + ". " + qsTranslate("main", "Select a device")
+                    Accessible.focusable: enabled
+                    Accessible.ignored: !enabled
+                    Accessible.onPressAction: window.openDeviceChoice()
+                }
             }
         }
 
@@ -619,7 +639,19 @@ Page {
                         font.pixelSize: window.ui.fontLabel
                     }
 
-                    Item { width: 1; height: 8 }
+                    // Another trainer than the one QZ waits for (the Manual Device, the first one found):
+                    // the window of Gym mode for this session (main.qml openDeviceChoice, deviceChoiceOffered)
+                    UiButton {
+                        id: chooseEquipmentButton
+                        anchors.horizontalCenter: parent.horizontalCenter
+                        visible: window.deviceChoiceOffered
+                        // the context of lupdate, as the texts above
+                        text: qsTranslate("HomeForm.ui", "Choose your equipment")
+                        onClicked: window.openDeviceChoice()
+                    }
+
+                    // with the button its own inset (6) and the spacing make the gap to the card
+                    Item { width: 1; height: chooseEquipmentButton.visible ? 0 : 8 }
 
                     // "Not connecting?": a short checklist, always open, cut from the old help text
                     // (already translated): the numbered checks and the hint about the virtual device,

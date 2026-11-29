@@ -121,6 +121,7 @@
         <file>Toast.qml</file>
         <file>ToastManager.qml</file>
         <file>HeartRateSuggestion.qml</file>
+        <file>DeviceNotFoundSuggestion.qml</file>
         <file>sounds/training-program-segment.wav</file>
         <file>inner_templates/chartjs/elliptical.png</file>
         <file>inner_templates/chartjs/row.png</file>
