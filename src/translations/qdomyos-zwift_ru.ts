@@ -2645,22 +2645,6 @@ Do you want to update QZ settings?</source>
         <translation>Введите число</translation>
     </message>
     <message>
-        <source>{value} min</source>
-        <translation>{value} мин</translation>
-    </message>
-    <message>
-        <source>Heart Rate Distribution</source>
-        <translation>Распределение пульса</translation>
-    </message>
-    <message>
-        <source>Power Curve</source>
-        <translation>Кривая мощности</translation>
-    </message>
-    <message>
-        <source>{value} s</source>
-        <translation>{value} с</translation>
-    </message>
-    <message>
         <source>Allowed range: {min} to {max}</source>
         <translation>Допустимо: от {min} до {max}</translation>
     </message>

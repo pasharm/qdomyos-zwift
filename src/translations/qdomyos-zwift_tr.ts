@@ -2645,22 +2645,6 @@ QZ ayarları güncellensin mi?</translation>
         <translation>Bir sayı girin</translation>
     </message>
     <message>
-        <source>{value} min</source>
-        <translation>{value} dk</translation>
-    </message>
-    <message>
-        <source>Heart Rate Distribution</source>
-        <translation>Nabız dağılımı</translation>
-    </message>
-    <message>
-        <source>Power Curve</source>
-        <translation>Güç eğrisi</translation>
-    </message>
-    <message>
-        <source>{value} s</source>
-        <translation>{value} sn</translation>
-    </message>
-    <message>
         <source>Allowed range: {min} to {max}</source>
         <translation>İzin verilen aralık: {min} ile {max} arası</translation>
     </message>

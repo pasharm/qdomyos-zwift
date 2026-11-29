@@ -2645,22 +2645,6 @@ Zaktualizować ustawienia QZ?</translation>
         <translation>Wpisz liczbę</translation>
     </message>
     <message>
-        <source>{value} min</source>
-        <translation>{value} min</translation>
-    </message>
-    <message>
-        <source>Heart Rate Distribution</source>
-        <translation>Rozkład tętna</translation>
-    </message>
-    <message>
-        <source>Power Curve</source>
-        <translation>Krzywa mocy</translation>
-    </message>
-    <message>
-        <source>{value} s</source>
-        <translation>{value} s</translation>
-    </message>
-    <message>
         <source>Allowed range: {min} to {max}</source>
         <translation>Dozwolony zakres: od {min} do {max}</translation>
     </message>

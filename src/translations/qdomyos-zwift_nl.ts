@@ -2645,22 +2645,6 @@ Wil je de QZ-instellingen bijwerken?</translation>
         <translation>Voer een getal in</translation>
     </message>
     <message>
-        <source>{value} min</source>
-        <translation>{value} min</translation>
-    </message>
-    <message>
-        <source>Heart Rate Distribution</source>
-        <translation>Hartslagverdeling</translation>
-    </message>
-    <message>
-        <source>Power Curve</source>
-        <translation>Vermogenscurve</translation>
-    </message>
-    <message>
-        <source>{value} s</source>
-        <translation>{value} s</translation>
-    </message>
-    <message>
         <source>Allowed range: {min} to {max}</source>
         <translation>Toegestaan bereik: {min} tot {max}</translation>
     </message>

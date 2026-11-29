@@ -2645,22 +2645,6 @@ QZ 설정을 업데이트하시겠습니까?</translation>
         <translation>숫자를 입력하세요</translation>
     </message>
     <message>
-        <source>{value} min</source>
-        <translation>{value}분</translation>
-    </message>
-    <message>
-        <source>Heart Rate Distribution</source>
-        <translation>심박수 분포</translation>
-    </message>
-    <message>
-        <source>Power Curve</source>
-        <translation>파워 곡선</translation>
-    </message>
-    <message>
-        <source>{value} s</source>
-        <translation>{value}초</translation>
-    </message>
-    <message>
         <source>Allowed range: {min} to {max}</source>
         <translation>허용 범위: {min}~{max}</translation>
     </message>

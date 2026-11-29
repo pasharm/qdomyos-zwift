@@ -2645,22 +2645,6 @@ Vil du oppdatere QZ-innstillingene?</translation>
         <translation>Angi et tall</translation>
     </message>
     <message>
-        <source>{value} min</source>
-        <translation>{value} min</translation>
-    </message>
-    <message>
-        <source>Heart Rate Distribution</source>
-        <translation>Pulsfordeling</translation>
-    </message>
-    <message>
-        <source>Power Curve</source>
-        <translation>Effektkurve</translation>
-    </message>
-    <message>
-        <source>{value} s</source>
-        <translation>{value} s</translation>
-    </message>
-    <message>
         <source>Allowed range: {min} to {max}</source>
         <translation>Tillatt område: {min} til {max}</translation>
     </message>
