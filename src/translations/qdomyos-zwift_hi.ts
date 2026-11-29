@@ -101,6 +101,13 @@
     </message>
 </context>
 <context>
+    <name>DeviceNotFoundSuggestion</name>
+    <message>
+        <source>%1 not found. Choose another device?</source>
+        <translation>%1 नहीं मिला। कोई दूसरा डिवाइस चुनें?</translation>
+    </message>
+</context>
+<context>
     <name>HeartRateSuggestion</name>
     <message>
         <source>Heart rate sensor found: %1</source>
@@ -390,6 +397,10 @@ Would you like to enable the required services?</source>
     <message>
         <source>Turn on your bike, treadmill or rower: QZ connects to it automatically.</source>
         <translation>अपनी बाइक, ट्रेडमिल या रोइंग मशीन चालू करें: QZ उससे अपने आप कनेक्ट हो जाएगा।</translation>
+    </message>
+    <message>
+        <source>Choose your equipment</source>
+        <translation>अपना उपकरण चुनें</translation>
     </message>
     <message>
         <source>Not connecting?</source>
@@ -4373,7 +4384,7 @@ restart the app.</source>
     </message>
     <message>
         <source>Select a device</source>
-        <translation type="unfinished"></translation>
+        <translation>डिवाइस चुनें</translation>
     </message>
     <message>
         <source>Skip</source>

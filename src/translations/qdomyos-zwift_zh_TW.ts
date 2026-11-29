@@ -101,6 +101,13 @@
     </message>
 </context>
 <context>
+    <name>DeviceNotFoundSuggestion</name>
+    <message>
+        <source>%1 not found. Choose another device?</source>
+        <translation>找不到 %1。選擇其他裝置？</translation>
+    </message>
+</context>
+<context>
     <name>HeartRateSuggestion</name>
     <message>
         <source>Heart rate sensor found: %1</source>
@@ -390,6 +397,10 @@ Would you like to enable the required services?</source>
     <message>
         <source>Turn on your bike, treadmill or rower: QZ connects to it automatically.</source>
         <translation>請開啟自行車、跑步機或划船機：QZ 會自動連線。</translation>
+    </message>
+    <message>
+        <source>Choose your equipment</source>
+        <translation>選擇設備</translation>
     </message>
     <message>
         <source>Not connecting?</source>
@@ -4373,7 +4384,7 @@ restart the app.</source>
     </message>
     <message>
         <source>Select a device</source>
-        <translation type="unfinished"></translation>
+        <translation>選擇裝置</translation>
     </message>
     <message>
         <source>Skip</source>

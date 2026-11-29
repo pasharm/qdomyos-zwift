@@ -918,11 +918,13 @@ homeform::homeform(QQmlApplicationEngine *engine, bluetooth *bl) {
     connect(bluetoothManager, &bluetooth::bluetoothDeviceConnected, this, &homeform::bluetoothDeviceConnected);
     connect(bluetoothManager, &bluetooth::bluetoothDeviceDisconnected, this, &homeform::bluetoothDeviceDisconnected);
     connect(bluetoothManager, &bluetooth::deviceFound, this, &homeform::deviceFound);
+    // A bar instead of a toast: it offers to choose another trainer nearby for this session, and stays while
+    // the search goes on, until the device is connected or the bar is answered
     connect(bluetoothManager, &bluetooth::manualDeviceNotFound, this, [this](const QString &name) {
-        setToastRequested(
-            QObject::tr("QZ is looking for %1. Please wake it up or change this device under the Manual Device "
-                        "setting in Advanced Settings.")
-                .arg(name));
+        // also with Bluetooth off (the first search ends at once, and the signal comes once): the bar waits
+        // hidden until Bluetooth is on (DeviceNotFoundSuggestion.qml, deviceChoiceOffered)
+        if (!bluetoothManager->device())
+            setManualDeviceMissing(name);
     });
     connect(bluetoothManager, &bluetooth::deviceConnected, this, &homeform::deviceConnected);
     connect(bluetoothManager, &bluetooth::heartRateSensorFound, this, &homeform::heartRateSensorFound);
@@ -2110,6 +2112,8 @@ void homeform::selectGymModeDevice(const QString &deviceName) {
         return;
 
     bluetoothManager->selectGymModeDevice(deviceName);
+    // another trainer is chosen: the "not found" bar of the Manual Device has nothing left to offer
+    setManualDeviceMissing(QString());
 }
 
 // A heart rate sensor nearby while none is chosen: offered in a bar over the pages, the strongest first
@@ -6378,6 +6382,8 @@ void homeform::pelotonOffset_Plus() { Plus(QStringLiteral("peloton_offset")); }
 void homeform::pelotonOffset_Minus() { Minus(QStringLiteral("peloton_offset")); }
 
 void homeform::bluetoothDeviceConnected(bluetoothdevice *b) {
+    // the Manual Device was found after all, or another trainer was chosen
+    setManualDeviceMissing(QString());
     // Rowing intensity is displayed, not adjusted. Other devices keep their existing controls.
     target_zone->setWritable(b->deviceType() != ROWING);
     this->innerTemplateManager->start(b);
