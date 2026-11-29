@@ -2452,10 +2452,6 @@ QZの設定を更新しますか?</translation>
         <translation>置き換え</translation>
     </message>
     <message>
-        <source>{value} s</source>
-        <translation>{value} 秒</translation>
-    </message>
-    <message>
         <source>Peloton Workout in progress!</source>
         <translation>Pelotonワークアウト進行中！</translation>
     </message>
@@ -2632,18 +2628,6 @@ QZの設定を更新しますか?</translation>
     <message>
         <source>Enter a number</source>
         <translation>数値を入力してください</translation>
-    </message>
-    <message>
-        <source>{value} min</source>
-        <translation>{value} 分</translation>
-    </message>
-    <message>
-        <source>Heart Rate Distribution</source>
-        <translation>心拍数の分布</translation>
-    </message>
-    <message>
-        <source>Power Curve</source>
-        <translation>パワーカーブ</translation>
     </message>
     <message>
         <source>Allowed range: {min} to {max}</source>

@@ -2626,22 +2626,6 @@ Vill du uppdatera QZ-inställningarna?</translation>
         <translation>Ange ett tal</translation>
     </message>
     <message>
-        <source>{value} min</source>
-        <translation>{value} min</translation>
-    </message>
-    <message>
-        <source>Heart Rate Distribution</source>
-        <translation>Pulsfördelning</translation>
-    </message>
-    <message>
-        <source>Power Curve</source>
-        <translation>Effektkurva</translation>
-    </message>
-    <message>
-        <source>{value} s</source>
-        <translation>{value} s</translation>
-    </message>
-    <message>
         <source>Allowed range: {min} to {max}</source>
         <translation>Tillåtet: {min} till {max}</translation>
     </message>

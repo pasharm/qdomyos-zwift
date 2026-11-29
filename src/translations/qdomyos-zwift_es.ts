@@ -2452,10 +2452,6 @@ Do you want to update QZ settings?</source>
         <translation>Reemplazar</translation>
     </message>
     <message>
-        <source>{value} s</source>
-        <translation>{value} s</translation>
-    </message>
-    <message>
         <source>Peloton Workout in progress!</source>
         <translation>¡Entrenamiento de Peloton en curso!</translation>
     </message>
@@ -2632,18 +2628,6 @@ Do you want to update QZ settings?</source>
     <message>
         <source>Enter a number</source>
         <translation>Introduce un número</translation>
-    </message>
-    <message>
-        <source>{value} min</source>
-        <translation>{value} min</translation>
-    </message>
-    <message>
-        <source>Heart Rate Distribution</source>
-        <translation>Distribución de la frecuencia cardíaca</translation>
-    </message>
-    <message>
-        <source>Power Curve</source>
-        <translation>Curva de potencia</translation>
     </message>
     <message>
         <source>Allowed range: {min} to {max}</source>
