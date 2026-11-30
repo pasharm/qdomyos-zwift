@@ -1260,6 +1260,7 @@ public:
     // the wheel circumference question was shown in this session (it stays pending until answered)
     bool m_wahooWheelQuestionShown = false;
     void setTileNames();
+    void setHrZoneTileNames(bool individualMode);
     TemplateInfoSenderBuilder *userTemplateManager = nullptr;
     TemplateInfoSenderBuilder *innerTemplateManager = nullptr;
     QList<QObject *> dataList;

@@ -3690,16 +3690,31 @@ Beim ersten Start kann dies einen Moment dauern.</translation>
         <translation>Anstieg</translation>
     </message>
     <message>
-        <source>Sprint</source>
-        <translation type="vanished">Sprint</translation>
-    </message>
-    <message>
         <source>Power Avg</source>
         <translation>Mittelwertbildung</translation>
     </message>
     <message>
         <source>Off</source>
         <translation>Aus</translation>
+    </message>
+    <message>
+        <source>Sprint</source>
+        <translation>Sprint</translation>
+    </message>
+    <message>
+        <source>Gear +</source>
+        <extracomment>Button tile on the home page: one virtual gear up</extracomment>
+        <translation>Gang +</translation>
+    </message>
+    <message>
+        <source>Gear -</source>
+        <extracomment>Button tile on the home page: one virtual gear down</extracomment>
+        <translation>Gang -</translation>
+    </message>
+    <message>
+        <source>ERG MODE</source>
+        <extracomment>Button tile on the home page: turns the ERG mode (the trainer holds the target power) on and off</extracomment>
+        <translation>ERG-MODUS</translation>
     </message>
     <message>
         <source>HRV (ms)</source>
@@ -3730,6 +3745,30 @@ Beim ersten Start kann dies einen Moment dauern.</translation>
         <translation>Schrittzahl</translation>
     </message>
     <message>
+        <source>Heat Zone %1</source>
+        <extracomment>Tile title: time spent in heat zone %1, from a CORE body temperature sensor</extracomment>
+        <translation>Hitzezone %1</translation>
+    </message>
+    <message>
+        <source>Core Temp</source>
+        <extracomment>Tile title: core body temperature, from a CORE sensor</extracomment>
+        <translation>Kerntemp.</translation>
+    </message>
+    <message>
+        <source>HR Zone %1</source>
+        <extracomment>Tile title: time spent in heart rate zone %1 only</extracomment>
+        <translation>HF-Zone %1</translation>
+    </message>
+    <message>
+        <source>HR Zone %1+</source>
+        <extracomment>Tile title: time spent in heart rate zone %1 and in the zones above it</extracomment>
+        <translation>HF-Zone %1+</translation>
+    </message>
+    <message>
+        <source>Stroke Rate</source>
+        <translation>Schlagfrequenz</translation>
+    </message>
+    <message>
         <source>Odometer (m)</source>
         <translation>Kilometerzähler (m)</translation>
     </message>
@@ -3744,6 +3783,15 @@ Beim ersten Start kann dies einen Moment dauern.</translation>
     <message>
         <source>T.Pace(m/500m)</source>
         <translation>Z.Tempo(m/500m)</translation>
+    </message>
+    <message>
+        <source>Sequence</source>
+        <extracomment>Tile title on a jump rope: jumps in a row without a miss</extracomment>
+        <translation>Sprünge am Stück</translation>
+    </message>
+    <message>
+        <source>Jumps Count</source>
+        <translation>Sprünge</translation>
     </message>
     <message>
         <source>Stop</source>
