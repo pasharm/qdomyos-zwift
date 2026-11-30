@@ -1450,9 +1450,10 @@ import QtQuick 2.12 as Quick212
         // The value of a result as text, read only. It is changed on its own page, where its
         // rules are (the range, the settings it depends on, the restart question); an editor
         // here would have to repeat them all. Empty when the value cannot be told for sure - a
-        // Bluetooth device, a stored value that is not one of the list, a secret, a text of
-        // several lines, a type not known here: then the result shows no value rather than a
-        // wrong one. A number in the unit of its page, as the title says (searchTitle)
+        // stored value that is not one of the list, a secret, a text of several lines, a type
+        // not known here: then the result shows no value rather than a wrong one. A Bluetooth
+        // device shows its saved name, as its page does (the list of devices found is not read).
+        // A number in the unit of its page, as the title says (searchTitle)
         function searchValueText(entry) {
             try {
                 if (entry.catalogKind === "virtual") {
@@ -1461,11 +1462,17 @@ import QtQuick 2.12 as Quick212
                 }
                 if (entry.catalogKind !== "setting")
                     return ""
-                if (isPrivateSetting(entry) || isBluetoothDeviceSetting(entry))
+                if (isPrivateSetting(entry))
                     return ""
                 var value = settingValue(entry)
                 if (value === undefined || value === null)
                     return ""
+                // The name is saved without the signal of the list ("Name", not "Name (80%)");
+                // "Disabled" translated, as the labels of its field
+                if (isBluetoothDeviceSetting(entry)) {
+                    var name = String(value)
+                    return name === "Disabled" ? qsTr("Disabled") : name
+                }
                 if (entry.type === "boolean")
                     return value ? qsTr("On") : qsTr("Off")
                 // As its page: a saved language with no translation is loaded as Auto
