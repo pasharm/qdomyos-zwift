@@ -662,7 +662,13 @@ HomeForm {
                 id: editSizeButton
                 readonly property bool plus: index === 1
                 property bool editControl: true
-                function editAction() { setTileSize(settings.ui_zoom + (plus ? 5 : -5)) }
+                // dimmed at the end of the range: nothing then (a size set outside 50..200 in the
+                // settings would jump to the other side)
+                function editAction() {
+                    if (plus ? settings.ui_zoom >= 200 : settings.ui_zoom <= 50)
+                        return
+                    setTileSize(settings.ui_zoom + (plus ? 5 : -5))
+                }
                 // 48 of touch around a circle of 40
                 width: 48
                 height: 48
@@ -1890,8 +1896,12 @@ HomeForm {
         property real lastScrollY: 0
         property bool isSwiping: false
 
-        function indexAtMouse(mx, my) {
+        // forDrop: a drop after the last tile moves it to the end (moveTile() takes an index past
+        // the end); a press there takes no tile
+        function indexAtMouse(mx, my, forDrop) {
             var cols = gridView.tileColumns
+            // Modern look, edit mode (T-784): the header is the tile size row, not a tile
+            if (editMode && my + gridView.contentY < 0) return -1
             // The gap above the first row counts as the first row
             var adjustedY = Math.max(0, my + gridView.contentY)
             var col = Math.floor((mx - gridView.x) / gridView.cellWidth)
@@ -1902,7 +1912,8 @@ HomeForm {
             // count the check never held, and a press below the last tile (the tiles to add of
             // the edit mode, T-784) read past the end
             var n = appModel.length !== undefined ? appModel.length : appModel.count
-            if (idx < 0 || idx >= n) return -1
+            if (idx < 0) return -1
+            if (idx >= n) return forDrop ? n : -1
             return idx
         }
 
@@ -1942,7 +1953,7 @@ HomeForm {
                     c.editAction()
             }
             if (currentId !== -1) {
-                var idx = indexAtMouse(mouseX, mouseY)
+                var idx = indexAtMouse(mouseX, mouseY, true)
                 if (idx !== -1 && idx !== startIndex)
                     rootItem.moveTile(tileName, idx, startIndex)
             }

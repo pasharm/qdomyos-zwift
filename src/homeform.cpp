@@ -3204,14 +3204,12 @@ void homeform::setTileEnabled(QObject *tile, bool enabled) {
     QSettings settings;
     qDebug() << "setTileEnabled" << static_cast<DataObject *>(tile)->name() << enabled << keys.first;
     if (enabled) {
-        // after the last tile shown: one past the highest order of the enabled tiles, within the
-        // 100 places sortTiles() reads
+        // after the last tile shown: one past the highest place of the enabled tiles (gridId is
+        // the place sortTiles() used, with the default order of this device type when the key
+        // is not stored), within the 100 places sortTiles() reads
         int last = -1;
-        for (QObject *o : dataList) {
-            const QString orderKey = m_tileKeys.value(o).second;
-            if (!orderKey.isEmpty())
-                last = qMax(last, settings.value(orderKey, 0).toInt());
-        }
+        for (QObject *o : dataList)
+            last = qMax(last, static_cast<DataObject *>(o)->gridId());
         settings.setValue(keys.second, qMin(last + 1, 99));
     }
     settings.setValue(keys.first, enabled);
