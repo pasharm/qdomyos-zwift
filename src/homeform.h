@@ -1006,6 +1006,10 @@ public:
     static void loadAppTranslation(const QString &language);
     Q_INVOKABLE void moveTile(QString name, int newIndex, int oldIndex);
     DataObject *tileFromName(QString name);
+    // T-784, edit mode of the home page: the tiles of this device type that are off, and a tile
+    // (modelData of the grid or of hiddenTiles()) on, at the end, or off
+    Q_INVOKABLE QVariantList hiddenTiles();
+    Q_INVOKABLE void setTileEnabled(QObject *tile, bool enabled);
 
     QList<double> workout_watt_points() {
         QList<double> l;
@@ -1261,6 +1265,10 @@ public:
     bool m_wahooWheelQuestionShown = false;
     void setTileNames();
     void setHrZoneTileNames(bool individualMode);
+    bool fillTiles(QList<QObject *> &list, bool all);
+    void addTile(QList<QObject *> &list, DataObject *tile, const QString &enabledKey, const QString &orderKey);
+    // the enabled and order keys of each tile sortTiles() has met (T-784)
+    QHash<QObject *, QPair<QString, QString>> m_tileKeys;
     TemplateInfoSenderBuilder *userTemplateManager = nullptr;
     TemplateInfoSenderBuilder *innerTemplateManager = nullptr;
     QList<QObject *> dataList;
@@ -1642,6 +1650,8 @@ public:
   signals:
 
     void changeOfdevice();
+    // sortTiles() set a new list of tiles (appModel)
+    void tilesSorted();
     void changeOflap();
     void androidDocumentPicked(QString kind, QUrl localUrl);
     // setAppLanguage() applied a new language

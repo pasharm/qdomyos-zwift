@@ -580,6 +580,294 @@ HomeForm {
         console.log("home.qml completed");
     }
 
+    // Modern look, edit mode of the home page (T-784): the lock of the toolbar turns into Done,
+    // the tile size row is above the tiles, each tile has a remove button and a drag handle, and
+    // the tiles that are off come below a divider, dimmed, to add at the end with a tap
+    readonly property bool editMode: window.ui.modern && window.lockTiles
+    property var hiddenTileList: []
+    function refreshHiddenTiles() {
+        hiddenTileList = editMode && typeof rootItem !== "undefined" && rootItem ? rootItem.hiddenTiles() : []
+    }
+    onEditModeChanged: refreshHiddenTiles()
+    Connections {
+        target: typeof rootItem !== "undefined" ? rootItem : null
+        ignoreUnknownSignals: true
+        function onTilesSorted() { refreshHiddenTiles() }
+    }
+    // The tile size of the settings (ui_zoom), in steps of 5 %: through the same path as the
+    // settings page, so both Settings copies of the home page take it (Connections above)
+    function setTileSize(v) {
+        window.tileSettingChanged("ui_zoom", Math.max(50, Math.min(200, Math.round(v / 5) * 5)))
+    }
+    // The control of the edit mode under the point (x, y of loc): presses there are taken by loc
+    // (it moves and scrolls the tiles), so a tap that did not move is handed to the control.
+    // A control has editControl: true and editAction()
+    function editControlAt(item, x, y) {
+        for (var i = item.children.length - 1; i >= 0; i--) {
+            var c = item.children[i]
+            if (!c.visible)
+                continue
+            if (c.editControl === true) {
+                var p = loc.mapToItem(c, x, y)
+                if (p.x >= 0 && p.y >= 0 && p.x < c.width && p.y < c.height)
+                    return c
+            }
+            var r = editControlAt(c, x, y)
+            if (r)
+                return r
+        }
+        return null
+    }
+
+    // The tile size row: in the header of the grid while editing, at the page side margins
+    Item {
+        id: editSizeCard
+        visible: editMode
+        x: window.contentSideMargin - gridView.x
+        y: 8
+        width: gridBox.width - 2 * window.contentSideMargin
+        height: Math.max(72, editSizeTexts.height + 16)
+        Rectangle {
+            anchors.fill: parent
+            radius: 16
+            color: window.ui.surface
+            Accessible.ignored: true
+        }
+        Column {
+            id: editSizeTexts
+            anchors.left: parent.left
+            anchors.leftMargin: 16
+            // the minus button is left of the value: 4 + 48 + 8
+            anchors.right: editSizeValue.left
+            anchors.rightMargin: 4 + 48 + 8
+            anchors.verticalCenter: parent.verticalCenter
+            Text {
+                width: parent.width
+                text: qsTr("Tile size")
+                color: window.ui.textMain
+                font.pixelSize: window.ui.fontBody
+                elide: Text.ElideRight
+            }
+            Text {
+                width: parent.width
+                text: qsTr("Tiles per row: %1").arg(gridView.tileColumns)
+                color: window.ui.textMuted
+                font.pixelSize: window.ui.fontCaption
+                elide: Text.ElideRight
+            }
+        }
+        Repeater {
+            model: 2
+            Item {
+                id: editSizeButton
+                readonly property bool plus: index === 1
+                property bool editControl: true
+                function editAction() { setTileSize(settings.ui_zoom + (plus ? 5 : -5)) }
+                // 48 of touch around a circle of 40
+                width: 48
+                height: 48
+                x: plus ? editSizeCard.width - 4 - width : editSizeValue.x - 4 - width
+                anchors.verticalCenter: parent.verticalCenter
+                opacity: (plus ? settings.ui_zoom < 200 : settings.ui_zoom > 50) ? 1 : 0.38
+                Rectangle {
+                    anchors.centerIn: parent
+                    width: 40
+                    height: 40
+                    radius: 20
+                    color: Qt.tint(window.ui.surface, window.ui.alpha(window.ui.accent, 0.16))
+                    UiIcon {
+                        anchors.centerIn: parent
+                        width: 24
+                        height: 24
+                        name: editSizeButton.plus ? "add" : "remove"
+                        color: window.ui.accent
+                    }
+                }
+                Accessible.role: Accessible.Button
+                Accessible.name: plus ? qsTr("Larger tiles") : qsTr("Smaller tiles")
+                Accessible.focusable: true
+                Accessible.onPressAction: editAction()
+            }
+        }
+        Text {
+            id: editSizeValue
+            // as wide as the widest value, so the buttons stay where they are
+            width: editSizeValueMetrics.advanceWidth
+            x: editSizeCard.width - 4 - 48 - 4 - width
+            anchors.verticalCenter: parent.verticalCenter
+            horizontalAlignment: Text.AlignHCenter
+            text: Math.round(settings.ui_zoom) + " %"
+            color: window.ui.textMain
+            font.pixelSize: window.ui.fontLabelLarge
+            font.weight: Font.Medium
+            Accessible.role: Accessible.StaticText
+            Accessible.name: qsTr("Tile size") + ": " + text
+            TextMetrics {
+                id: editSizeValueMetrics
+                font: editSizeValue.font
+                text: "200 %"
+            }
+        }
+    }
+
+    // The tiles that are off: in the footer of the grid while editing, below a divider
+    Item {
+        id: editAddSection
+        visible: editMode && hiddenTileList.length > 0
+        width: gridView.width
+        readonly property int rows: Math.ceil(hiddenTileList.length / gridView.tileColumns)
+        height: editAddTiles.y + rows * gridView.cellHeight + 16
+        Rectangle {
+            id: editAddDivider
+            x: window.contentSideMargin - gridView.x
+            y: 12
+            width: gridBox.width - 2 * window.contentSideMargin
+            height: 1
+            color: window.ui.outline
+            Accessible.ignored: true
+        }
+        Text {
+            id: editAddTitle
+            x: editAddDivider.x + 4
+            y: editAddDivider.y + 1 + 16
+            width: editAddDivider.width - 8
+            text: qsTr("Available tiles")
+            color: window.ui.accent
+            font.pixelSize: window.ui.fontLabelLarge
+            font.weight: Font.Medium
+            Accessible.role: Accessible.Heading
+            Accessible.name: text
+        }
+        Text {
+            id: editAddHint
+            x: editAddTitle.x
+            anchors.top: editAddTitle.bottom
+            anchors.topMargin: 2
+            width: editAddTitle.width
+            text: qsTr("Tap a tile to add it at the end")
+            color: window.ui.textMuted
+            font.pixelSize: window.ui.fontCaption
+            wrapMode: Text.WordWrap
+        }
+        Item {
+            id: editAddTiles
+            y: editAddHint.y + editAddHint.height + 12
+            width: parent.width
+            height: editAddSection.rows * gridView.cellHeight
+            Repeater {
+                model: hiddenTileList
+                Item {
+                    id: hiddenTile
+                    readonly property real zoom: settings.ui_zoom / 100
+                    readonly property var tile: modelData
+                    property bool editControl: true
+                    function editAction() { rootItem.setTileEnabled(tile, true) }
+                    x: (index % gridView.tileColumns) * gridView.cellWidth
+                    y: Math.floor(index / gridView.tileColumns) * gridView.cellHeight
+                    width: gridView.cellWidth - gridView.tileGap
+                    height: 125 * zoom
+
+                    // The tile as it will look once added, dimmed (Material 3 disabled content 38 %,
+                    // the card a little more): its icon, name and the value of this ride
+                    Item {
+                        anchors.fill: parent
+                        opacity: 0.45
+                        UiFrame {
+                            id: hiddenCard
+                            width: parent.width - 2 * hiddenTile.zoom
+                            height: 123 * hiddenTile.zoom
+                            radius: 16 * hiddenTile.zoom
+                            fill: window.ui.surface
+                            stroke: window.ui.alpha(window.ui.textMain, 0.06)
+                            strokeWidth: 1
+                            Accessible.ignored: true
+                        }
+                        Image {
+                            id: hiddenIcon
+                            x: 12 * hiddenTile.zoom
+                            y: 10 * hiddenTile.zoom
+                            width: 20 * hiddenTile.zoom
+                            height: 20 * hiddenTile.zoom
+                            source: hiddenTile.tile ? hiddenTile.tile.icon : ""
+                            fillMode: Image.PreserveAspectFit
+                            smooth: true
+                            visible: settings.theme_tile_icon_enabled
+                            Accessible.ignored: true
+                            readonly property bool mono: /\/(cadence|clock|elevationgain|fan|inclination|joul|odometer|pace|speed)\.png$/.test(String(source))
+                            layer.enabled: mono
+                            layer.effect: ColorOverlay { color: window.ui.textMuted }
+                        }
+                        Text {
+                            anchors.left: hiddenIcon.visible ? hiddenIcon.right : hiddenCard.left
+                            anchors.leftMargin: (hiddenIcon.visible ? 6 : 12) * hiddenTile.zoom
+                            anchors.right: hiddenCard.right
+                            anchors.rightMargin: 8 + 28 + 4
+                            anchors.verticalCenter: hiddenIcon.verticalCenter
+                            text: hiddenTile.tile ? hiddenTile.tile.name : ""
+                            color: window.ui.textMuted
+                            font.pixelSize: 13 * hiddenTile.zoom
+                            font.weight: Font.Medium
+                            elide: Text.ElideRight
+                            Accessible.ignored: true
+                        }
+                        Text {
+                            id: hiddenValue
+                            anchors.horizontalCenter: hiddenCard.horizontalCenter
+                            y: 34 * hiddenTile.zoom
+                            width: Math.max(40, hiddenCard.width - 20 * hiddenTile.zoom)
+                            height: 50 * hiddenTile.zoom
+                            text: !hiddenTile.tile ? "" : hiddenTile.tile.largeButton ? hiddenTile.tile.largeButtonLabel : hiddenTile.tile.value
+                            color: window.ui.textMain
+                            horizontalAlignment: Text.AlignHCenter
+                            verticalAlignment: Text.AlignVCenter
+                            font.pointSize: (hiddenTile.tile && hiddenTile.tile.valueFontSize > 0 ? hiddenTile.tile.valueFontSize : 36) * hiddenTile.zoom
+                            fontSizeMode: Text.Fit
+                            minimumPointSize: 10
+                            font.bold: true
+                            Accessible.ignored: true
+                        }
+                        Text {
+                            anchors.top: hiddenValue.bottom
+                            anchors.horizontalCenter: hiddenCard.horizontalCenter
+                            width: hiddenCard.width - 16 * hiddenTile.zoom
+                            height: 26 * hiddenTile.zoom
+                            text: hiddenTile.tile && !hiddenTile.tile.largeButton ? hiddenTile.tile.secondLine : ""
+                            color: window.ui.textMuted
+                            horizontalAlignment: Text.AlignHCenter
+                            verticalAlignment: Text.AlignVCenter
+                            font.pointSize: settings.theme_tile_secondline_textsize * hiddenTile.zoom
+                            fontSizeMode: Text.Fit
+                            minimumPointSize: 7
+                            Accessible.ignored: true
+                        }
+                    }
+                    // "+" where the remove button of the tiles above is: one place for both
+                    Rectangle {
+                        x: hiddenCard.width - 8 - width
+                        y: 8
+                        width: 28
+                        height: 28
+                        radius: 14
+                        color: window.ui.ok
+                        UiIcon {
+                            anchors.centerIn: parent
+                            width: 18
+                            height: 18
+                            name: "add"
+                            // style-check: ok the ink of a filled ok/danger badge, there is no okInk
+                            color: window.ui.dangerInk
+                        }
+                        Accessible.ignored: true
+                    }
+                    Accessible.role: Accessible.Button
+                    Accessible.name: qsTr("Add tile: %1").arg(hiddenTile.tile ? hiddenTile.tile.name : "")
+                    Accessible.focusable: true
+                    Accessible.onPressAction: editAction()
+                }
+            }
+        }
+    }
+
     // The scrolled area: the page, cut off at its edges. It is as wide as the page, so the shadows
     // of the outer columns stay. It reaches up under the toolbar, which hangs over the page
     // (main.qml), so the tiles can take its place once it has slid away. Not while the tiles are
@@ -639,8 +927,9 @@ HomeForm {
         focus: true
         model: appModel
         // While the tiles are being moved the gap above the first row is part of the content,
-        // so it scrolls away with the tiles instead of staying as an empty band
-        topMargin: window.lockTiles ? 30 : 0
+        // so it scrolls away with the tiles instead of staying as an empty band. Modern look: the
+        // tile size row takes its place in the header (editRoom)
+        topMargin: window.lockTiles && !window.ui.modern ? 30 : 0
         // Modern look: while the support button "?" is in the corner the list goes on under the
         // last row by the button and its 16 dp margin (main.qml), so at the end it covers no tile
         bottomMargin: window.ui.modern && window.supportHelpShown ? 56 + 16 : 0
@@ -654,7 +943,9 @@ HomeForm {
         // (HomeForm modernTilesTop); with the top bar off a smaller gap when the status line is
         // not shown
         readonly property real barRoom: window.lockTiles ? 0 : headerToolbar.contentHeight
-        readonly property real rowsRoom: window.lockTiles ? 0
+        // Modern look, edit mode (T-784): the tile size row with 8 above and below it
+        readonly property real editRoom: editSizeCard.height + 16
+        readonly property real rowsRoom: window.lockTiles ? (window.ui.modern ? editRoom : 0)
                                          : barRoom + (modernControlsShown ? modernTilesTop
                                                       : rootItem.topBarHeight + (window.ui.modern && !modernInfoShown ? 12 : 30))
         header: Item {
@@ -663,7 +954,21 @@ HomeForm {
             // Under the tiles, as in the page before: the help text below the row (shown while
             // searching) reaches down over the tiles. GridView would put the header at z 1, over them
             z: -1
-            Component.onCompleted: topBar.parent = this
+            Component.onCompleted: {
+                topBar.parent = this
+                editSizeCard.parent = this
+            }
+        }
+        // Modern look, edit mode (T-784): the tiles that are off, below the tiles
+        footer: Item {
+            width: gridView.width
+            height: editAddSection.visible ? editAddSection.height : 0
+            Component.onCompleted: editAddSection.parent = this
+        }
+        // The bounds of contentY: the header lies above the first row (originY)
+        function clampContentY(y) {
+            var top = originY - topMargin
+            return Math.max(top, Math.min(originY + contentHeight + bottomMargin - height, y))
         }
         // At the top when the tiles get locked or unlocked: stay at the top, with the row or the gap
         function keepAtTop() {
@@ -902,7 +1207,8 @@ HomeForm {
                     anchors.left: modernIcon.visible ? modernIcon.right : modernCard.left
                     anchors.leftMargin: (modernIcon.visible ? 6 : 12) * modernTile.zoom
                     anchors.right: modernCard.right
-                    anchors.rightMargin: 10 * modernTile.zoom
+                    // edit mode: ends before the remove button (8 + 28 + 4)
+                    anchors.rightMargin: editMode ? 8 + 28 + 4 : 10 * modernTile.zoom
                     anchors.verticalCenter: modernIcon.verticalCenter
                     text: name
                     color: window.ui.textMuted
@@ -994,6 +1300,9 @@ HomeForm {
                     objectName: minusName
                     autoRepeat: true
                     visible: writable && !largeButton
+                    // edit mode (T-784): loc takes the presses, the value buttons do nothing
+                    // then: dimmed as a disabled control of Material 3
+                    opacity: editMode ? 0.38 : 1
                     // A touch area of 64 x 80, easier to hit while riding, around the circle as it
                     // always looked: 32 (a 44 button less the 6 insets of Material), 12 from the
                     // edge, on the value's centre
@@ -1037,6 +1346,7 @@ HomeForm {
                     objectName: plusName
                     autoRepeat: true
                     visible: writable && !largeButton
+                    opacity: editMode ? 0.38 : 1
                     // A touch area of 64 x 80, easier to hit while riding, around the circle as it
                     // always looked: 32 (a 44 button less the 6 insets of Material), 12 from the
                     // edge, on the value's centre
@@ -1103,6 +1413,61 @@ HomeForm {
                     Accessible.description: name + ": " + largeButtonLabel
                     Accessible.focusable: true
                     Accessible.onPressAction: { tileButtonPressed("large", objectName) }
+                }
+
+                // Edit mode (T-784): the drag handle in the bottom right corner, over the second
+                // line if it is long (the handle matters more), on a disc of the card colour
+                Rectangle {
+                    visible: editMode
+                    x: modernCard.width - 8 - 12 - width / 2
+                    y: modernCard.height - 8 - 12 - height / 2
+                    width: 32
+                    height: 32
+                    radius: 16
+                    color: largeButton ? "transparent" : window.ui.surface
+                    UiIcon {
+                        anchors.centerIn: parent
+                        width: 24
+                        height: 24
+                        name: "drag_indicator"
+                        // style-check: ok "white" as the label of the large button (largeButtonLabel)
+                        color: largeButton ? "white" : window.ui.textMuted
+                    }
+                    Accessible.ignored: true
+                }
+
+                // Edit mode (T-784): remove the tile from the page (it goes to the tiles to add).
+                // 40 of touch around a circle of 28, 8 from the top right corner of the card
+                Item {
+                    id: modernRemove
+                    property bool editControl: true
+                    function editAction() { rootItem.setTileEnabled(modelData, false) }
+                    visible: editMode
+                    x: modernCard.width - 2 - width
+                    y: 2
+                    width: 40
+                    height: 40
+                    Rectangle {
+                        anchors.centerIn: parent
+                        width: 28
+                        height: 28
+                        radius: 14
+                        // style-check: ok a delete action: the tile leaves the page
+                        color: window.ui.danger
+                        UiIcon {
+                            anchors.centerIn: parent
+                            width: 18
+                            height: 18
+                            name: "remove"
+                            // style-check: ok the ink of the delete badge
+                            color: window.ui.dangerInk
+                        }
+                    }
+                    Accessible.role: Accessible.Button
+                    Accessible.name: qsTr("Remove tile: %1").arg(name)
+                    Accessible.focusable: true
+                    Accessible.ignored: !visible
+                    Accessible.onPressAction: editAction()
                 }
             }
             }
@@ -1507,13 +1872,10 @@ HomeForm {
             var edgeZone = 80
             if (loc.mouseY > gridView.height - edgeZone) {
                 var factor = (loc.mouseY - (gridView.height - edgeZone)) / edgeZone
-                gridView.contentY = Math.min(
-                    gridView.contentHeight - gridView.height,
-                    gridView.contentY + scrollSpeed * (1 + factor * 2)
-                )
+                gridView.contentY = gridView.clampContentY(gridView.contentY + scrollSpeed * (1 + factor * 2))
             } else if (loc.mouseY < edgeZone) {
                 var factor2 = (edgeZone - loc.mouseY) / edgeZone
-                gridView.contentY = Math.max(-gridView.topMargin, gridView.contentY - scrollSpeed * (1 + factor2 * 2))
+                gridView.contentY = gridView.clampContentY(gridView.contentY - scrollSpeed * (1 + factor2 * 2))
             } else {
                 running = false
             }
@@ -1536,7 +1898,11 @@ HomeForm {
             if (col < 0 || col >= cols) return -1
             var row = Math.floor(adjustedY / gridView.cellHeight)
             var idx = row * cols + col
-            if (idx < 0 || idx >= appModel.count) return -1
+            // appModel is a list of tiles (a JS array in QML): it has length, not count. With
+            // count the check never held, and a press below the last tile (the tiles to add of
+            // the edit mode, T-784) read past the end
+            var n = appModel.length !== undefined ? appModel.length : appModel.count
+            if (idx < 0 || idx >= n) return -1
             return idx
         }
 
@@ -1546,8 +1912,11 @@ HomeForm {
 
         onPressed: {
             lastScrollY = mouseY
+            pressY = mouseY
             isSwiping = false
         }
+        // where the finger came down: a slow scroll moves less than 5 px between two events
+        property real pressY: 0
 
         onPressAndHold: {
             if (isSwiping) return
@@ -1565,6 +1934,13 @@ HomeForm {
 
         onReleased: {
             autoScrollTimer.running = false
+            // Modern look, edit mode (T-784): a tap that neither moved a tile nor scrolled goes
+            // to the control under it (remove, add, tile size)
+            if (currentId === -1 && !isSwiping && editMode) {
+                var c = editControlAt(gridView.contentItem, mouseX, mouseY)
+                if (c)
+                    c.editAction()
+            }
             if (currentId !== -1) {
                 var idx = indexAtMouse(mouseX, mouseY)
                 if (idx !== -1 && idx !== startIndex)
@@ -1580,10 +1956,8 @@ HomeForm {
             if (currentId === -1) {
                 // No drag in progress: scroll the grid like a normal flick
                 var dy = mouseY - lastScrollY
-                if (Math.abs(dy) > 5) isSwiping = true
-                gridView.contentY = Math.max(-gridView.topMargin,
-                    Math.min(gridView.contentHeight - gridView.height,
-                             gridView.contentY - dy))
+                if (Math.abs(dy) > 5 || (editMode && Math.abs(mouseY - pressY) > 10)) isSwiping = true
+                gridView.contentY = gridView.clampContentY(gridView.contentY - dy)
                 lastScrollY = mouseY
                 return
             }
