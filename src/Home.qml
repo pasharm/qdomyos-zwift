@@ -589,10 +589,25 @@ HomeForm {
         hiddenTileList = editMode && typeof rootItem !== "undefined" && rootItem ? rootItem.hiddenTiles() : []
     }
     onEditModeChanged: refreshHiddenTiles()
+    // A tile added or removed: sortTiles() sets a new appModel and the grid goes back to its top
+    // (emulator, run 46345922602: after "+" the page jumped up). The place of the page is kept
+    property real keptContentY: NaN
+    function setTileEnabled(tile, enabled) {
+        keptContentY = gridView.contentY
+        rootItem.setTileEnabled(tile, enabled)
+    }
     Connections {
         target: typeof rootItem !== "undefined" ? rootItem : null
         ignoreUnknownSignals: true
-        function onTilesSorted() { refreshHiddenTiles() }
+        function onTilesSorted() {
+            refreshHiddenTiles()
+            if (!isNaN(keptContentY)) {
+                var y = keptContentY
+                keptContentY = NaN
+                // after the grid has laid out the new model and the footer its new height
+                Qt.callLater(function() { gridView.contentY = gridView.clampContentY(y) })
+            }
+        }
     }
     // The tile size of the settings (ui_zoom), in steps of 5 %: through the same path as the
     // settings page, so both Settings copies of the home page take it (Connections above)
@@ -767,7 +782,7 @@ HomeForm {
                     readonly property real zoom: settings.ui_zoom / 100
                     readonly property var tile: modelData
                     property bool editControl: true
-                    function editAction() { rootItem.setTileEnabled(tile, true) }
+                    function editAction() { setTileEnabled(tile, true) }
                     x: (index % gridView.tileColumns) * gridView.cellWidth
                     y: Math.floor(index / gridView.tileColumns) * gridView.cellHeight
                     width: gridView.cellWidth - gridView.tileGap
@@ -1447,7 +1462,7 @@ HomeForm {
                 Item {
                     id: modernRemove
                     property bool editControl: true
-                    function editAction() { rootItem.setTileEnabled(modelData, false) }
+                    function editAction() { setTileEnabled(modelData, false) }
                     visible: editMode
                     x: modernCard.width - 2 - width
                     y: 2
