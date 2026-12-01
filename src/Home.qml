@@ -875,7 +875,7 @@ HomeForm {
                     height: modernCard.height - 36 * modernTile.zoom
                     anchors.verticalCenter: modernCard.verticalCenter
                     radius: width / 2
-                    color: valueFontColor
+                    color: window.ui.zoneBar(valueFontColor)
                     Accessible.ignored: true
                 }
 
