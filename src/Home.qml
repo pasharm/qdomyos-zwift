@@ -635,8 +635,12 @@ HomeForm {
         var entry = tileLabels[rootItem.tileEnabledKey(tile)]
         if (!entry)
             return null
+        // the units: "(" or the full-width "（" of the Japanese labels (settings.qml cuts at both too)
         var bare = function(s) {
             var cut = s.indexOf("(")
+            var wide = s.indexOf("（")
+            if (wide >= 0 && (cut < 0 || wide < cut))
+                cut = wide
             return (cut >= 0 ? s.slice(0, cut) : s).trim().toLowerCase()
         }
         if (entry.description === "" && bare(entry.label) === bare(tile.name || ""))
@@ -649,12 +653,23 @@ HomeForm {
     property var tileInfoEntry: null
     property var tileInfoTile: null
     property var tileInfoWasFor: null
+    // the press came down on the tooltip itself: it only closes it - no tile under it is added or
+    // removed on the release (loc takes the presses over the tooltip too)
+    property bool tileInfoPressedOn: false
     function showTileInfo(badge, tile, entry) {
         if (!entry || tileInfoWasFor === tile)
             return
         tileInfoTile = tile
         tileInfoEntry = entry
         tileInfoBadge = badge
+    }
+    // The action of a screen reader comes past loc (no press closes the tooltip): the same badge
+    // closes it, as a second tap does
+    function tileInfoAccessAction(badge, tile, entry) {
+        if (tileInfoBadge === badge)
+            tileInfoBadge = null
+        else
+            showTileInfo(badge, tile, entry)
     }
     // A tile added or removed: sortTiles() sets a new appModel and the grid goes back to its top
     // (emulator, run 46345922602: after "+" the page jumped up). The place of the page is kept
@@ -992,7 +1007,7 @@ HomeForm {
                         Accessible.name: !info ? "" : info.description !== "" ? info.label + ". " + info.description : info.label
                         Accessible.focusable: true
                         Accessible.ignored: !visible
-                        Accessible.onPressAction: editAction()
+                        Accessible.onPressAction: tileInfoAccessAction(hiddenInfo, hiddenTile.tile, info)
                     }
                     Accessible.role: Accessible.Button
                     Accessible.name: qsTr("Add tile: %1").arg(hiddenTile.tile ? hiddenTile.tile.name : "")
@@ -1667,7 +1682,7 @@ HomeForm {
                     Accessible.name: !info ? "" : info.description !== "" ? info.label + ". " + info.description : info.label
                     Accessible.focusable: true
                     Accessible.ignored: !visible
-                    Accessible.onPressAction: editAction()
+                    Accessible.onPressAction: tileInfoAccessAction(modernInfo, modelData, info)
                 }
 
                 // Edit mode (T-784): remove the tile from the page (it goes to the tiles to add).
@@ -2154,6 +2169,9 @@ HomeForm {
             if (editMode)
                 gridView.cancelFlick()
             // T-796: a press anywhere closes the tooltip of a tile
+            var onTip = tileInfoTip.visible ? loc.mapToItem(tileInfoTip, mouseX, mouseY) : null
+            tileInfoPressedOn = onTip !== null && onTip.x >= 0 && onTip.y >= 0
+                                && onTip.x < tileInfoTip.width && onTip.y < tileInfoTip.height
             tileInfoWasFor = tileInfoBadge ? tileInfoTile : null
             tileInfoBadge = null
             lastScrollY = mouseY
@@ -2172,7 +2190,8 @@ HomeForm {
         property real holdY: 0
 
         onPressAndHold: {
-            if (isSwiping) return
+            // a hold on the tooltip of a tile takes no tile under it (T-796)
+            if (isSwiping || tileInfoPressedOn) return
             var idx = indexAtMouse(mouseX, mouseY)
             holdY = mouseY
             if (idx !== -1) {
@@ -2191,7 +2210,7 @@ HomeForm {
             // Modern look, edit mode (T-784): a tap that neither moved a tile nor scrolled goes
             // to the control under it (remove, add, tile size)
             if (currentId === -1 && !isSwiping && editMode) {
-                var c = editControlAt(gridView.contentItem, mouseX, mouseY)
+                var c = tileInfoPressedOn ? null : editControlAt(gridView.contentItem, mouseX, mouseY)
                 if (c)
                     c.editAction()
             }
@@ -2215,6 +2234,7 @@ HomeForm {
             tileName = ""
             isSwiping = false
             tileInfoWasFor = null
+            tileInfoPressedOn = false
         }
 
         onPositionChanged: {
