@@ -105,8 +105,21 @@ class LiveChartTimeAxis(unittest.TestCase):
                 hook = text.find("afterBuildTicks: timeAxisTicks")
                 ticks = text.find("ticks: {", x)
                 self.assertTrue(0 <= x < hook < ticks, "afterBuildTicks is not an option of the x axis")
+                # long labels are skipped, not turned (the canvas edge cut them)
+                label = text.find("return timeAxisLabel(value, this);")
+                self.assertGreater(text.find("maxRotation: 0,", label), label)
+                self.assertLess(text.find("maxRotation: 0,", label), text.find("padding: -20,", label))
                 # the old hh:mm labels
                 self.assertNotIn('Math.floor(value / 3600).toString().padStart(2, "0")', text)
+
+    def test_zoom_leaves_the_ticks_to_the_axis(self):
+        # with maxTicksLimit Chart.js keeps that many labels however wide they are: the
+        # hh:mm:ss labels of the zoom after an hour ran into each other
+        text = (CHARTJS / "dochartlive.js").read_text(encoding="utf-8")
+        zoom = text[text.find("function updateZoomRange"):text.find("function refresh()")]
+        self.assertTrue(zoom)
+        self.assertNotIn("maxTicksLimit =", zoom)
+        self.assertNotIn("stepSize =", zoom)
 
     def test_pages_load_globals_first(self):
         for htm in ("chartlive.htm", "treadmillchartlive.htm"):
