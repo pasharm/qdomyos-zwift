@@ -494,13 +494,13 @@ ApplicationWindow {
             var l1 = lum(c1), l2 = lum(c2)
             return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05)
         }
-        // A colour that reads below 4.5:1 (WCAG AA for text) on the given background: darkened on
-        // a light page and lightened on a dark one, keeping its hue; a colour that reads is kept
-        function readableOn(colour, background) {
+        // A colour below the given contrast ratio on the background: darkened on a light page and
+        // lightened on a dark one, keeping its hue; a colour that already reaches it is kept
+        function readableOn(colour, background, ratio) {
             var c = Qt.lighter(colour, 1.0)  // a colour name or "#rrggbb" -> color
             var bgc = Qt.lighter(background, 1.0)
             var h = Math.max(0, c.hslHue), s = c.hslSaturation, l = c.hslLightness
-            for (var i = 0; i < 50 && contrast(c, bgc) < 4.5; i++) {
+            for (var i = 0; i < 50 && contrast(c, bgc) < ratio; i++) {
                 l = dark ? Math.min(1, l + 0.02) : Math.max(0, l - 0.02)
                 c = Qt.hsla(h, s, l, 1)
             }
@@ -508,8 +508,10 @@ ApplicationWindow {
         }
         // Zone colours of the tiles (named colours from homeform.cpp) are made for the classic
         // black page: on the card of either theme each one keeps its hue and shifts in lightness
-        // just enough to read as text (yellow on white is 1.07:1, green on a dark card 3.3:1)
-        function zoneInk(c) { return readableOn(c, surface) }
+        // just enough to read as text, 4.5:1 (yellow on white is 1.07:1, green on a dark card 3.3:1)
+        function zoneInk(c) { return readableOn(c, surface, 4.5) }
+        // The zone bar on the left of a tile: 3:1, as WCAG asks of a graphic that is not text
+        function zoneBar(c) { return readableOn(c, surface, 3) }
 
         // Theme of the web pages in a WebView (charts, workout history, maps, workout editor and
         // preview): their qz-theme-bridge.js maps these onto CSS variables. Null in the classic
