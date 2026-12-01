@@ -485,8 +485,31 @@ ApplicationWindow {
         // ...and reads through here ("Changed" and the cards of the settings search): the copy of
         // the window is the one that applies the look
         function option(key) { return settings[key] }
-        // Zone colours of the tiles are made for a dark page: darker ones on a light page
-        function zoneInk(c) { return dark ? c : Qt.darker(c, 1.7) }
+        // WCAG contrast ratio of two colours
+        function contrast(c1, c2) {
+            function lum(c) {
+                function ch(v) { return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4) }
+                return 0.2126 * ch(c.r) + 0.7152 * ch(c.g) + 0.0722 * ch(c.b)
+            }
+            var l1 = lum(c1), l2 = lum(c2)
+            return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05)
+        }
+        // A colour that reads below 4.5:1 (WCAG AA for text) on the given background: darkened on
+        // a light page and lightened on a dark one, keeping its hue; a colour that reads is kept
+        function readableOn(colour, background) {
+            var c = Qt.lighter(colour, 1.0)  // a colour name or "#rrggbb" -> color
+            var bgc = Qt.lighter(background, 1.0)
+            var h = Math.max(0, c.hslHue), s = c.hslSaturation, l = c.hslLightness
+            for (var i = 0; i < 50 && contrast(c, bgc) < 4.5; i++) {
+                l = dark ? Math.min(1, l + 0.02) : Math.max(0, l - 0.02)
+                c = Qt.hsla(h, s, l, 1)
+            }
+            return c
+        }
+        // Zone colours of the tiles (named colours from homeform.cpp) are made for the classic
+        // black page: on the card of either theme each one keeps its hue and shifts in lightness
+        // just enough to read as text (yellow on white is 1.07:1, green on a dark card 3.3:1)
+        function zoneInk(c) { return readableOn(c, surface) }
 
         // Theme of the web pages in a WebView (charts, workout history, maps, workout editor and
         // preview): their qz-theme-bridge.js maps these onto CSS variables. Null in the classic
