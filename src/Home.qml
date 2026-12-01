@@ -986,6 +986,16 @@ HomeForm {
             height: editAddSection.visible ? editAddSection.height : 0
             Component.onCompleted: editAddSection.parent = this
         }
+        // Modern look, edit mode (T-784): deep in the tiles to add the page lies more than two rows
+        // below the last tile, and Qt 5.15 GridView loops then: such a jump drops the delegates and
+        // makes the last row again (qquickgridview.cpp v5.15.0:495-510), the cleanup keeps one of
+        // them (588-610), and a new delegate asks for another fill a frame later
+        // (qquickitemview.cpp:1801-1808) - delegates made and dropped for ever, the window never idles.
+        // The same in 6.8.2 (qquickgridview.cpp:481-496). A cache as tall as the section keeps the
+        // tiles within reach, so the jump never comes. Any other room under the tiles in the edit
+        // mode needs to be in here too. 320 - the default of Qt
+        cacheBuffer: editMode && editAddSection.visible
+                     ? Math.max(320, Math.ceil(editAddSection.height + cellHeight)) : 320
         // The bounds of contentY: the header lies above the first row (originY)
         function clampContentY(y) {
             var top = originY - topMargin
