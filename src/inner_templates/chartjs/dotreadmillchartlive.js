@@ -352,6 +352,8 @@ function process_arr(arr) {
                         callback: function(value) {
                             return timeAxisLabel(value, this);
                         },
+                        // a long label (hh:mm:ss) is skipped, not turned and cut at the bottom
+                        maxRotation: 0,
                         padding: -20,
                         align: "end",
                     },
