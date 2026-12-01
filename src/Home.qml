@@ -1937,10 +1937,19 @@ HomeForm {
         anchors.fill: parent
 
         onPressed: {
+            // Modern look, edit mode (T-784): a finger on a flicking page stops it, as a Flickable does
+            if (editMode)
+                gridView.cancelFlick()
             lastScrollY = mouseY
             pressY = mouseY
             isSwiping = false
+            fingerVelocity = 0
+            lastMoveTime = Date.now()
         }
+        // Modern look, edit mode (T-784): the speed of the finger in px/s (down > 0), for the flick
+        // on release - the grid is not interactive while the tiles are unlocked, loc scrolls it
+        property real fingerVelocity: 0
+        property real lastMoveTime: 0
         // where the finger came down: a slow scroll moves less than 5 px between two events
         property real pressY: 0
 
@@ -1969,8 +1978,18 @@ HomeForm {
             }
             if (currentId !== -1) {
                 var idx = indexAtMouse(mouseX, mouseY, true)
-                if (idx !== -1 && idx !== startIndex)
+                if (idx !== -1 && idx !== startIndex) {
+                    // moveTile() sorts the tiles again and the new appModel puts the grid back at
+                    // its top (phone, 01.12): the place of the page is kept, as after + and -
+                    if (editMode)
+                        keptContentY = gridView.contentY
                     rootItem.moveTile(tileName, idx, startIndex)
+                }
+            } else if (editMode && isSwiping && Date.now() - lastMoveTime < 100
+                       && Math.abs(fingerVelocity) > 300) {
+                // the page goes on by the speed of the finger (Flickable.flick works on a grid that
+                // is not interactive: qquickflickable.cpp v5.15.0:1843, the same in 6.8.2)
+                gridView.flick(0, fingerVelocity)
             }
             currentId = -1
             startIndex = -1
@@ -1984,6 +2003,14 @@ HomeForm {
                 var dy = mouseY - lastScrollY
                 if (Math.abs(dy) > 5 || (editMode && Math.abs(mouseY - pressY) > 10)) isSwiping = true
                 gridView.contentY = gridView.clampContentY(gridView.contentY - dy)
+                var now = Date.now()
+                var dt = now - lastMoveTime
+                if (dt > 0) {
+                    // smoothed: one late event must not make or kill a flick
+                    var v = dy * 1000 / dt
+                    fingerVelocity = dt > 100 ? v : 0.6 * v + 0.4 * fingerVelocity
+                }
+                lastMoveTime = now
                 lastScrollY = mouseY
                 return
             }
