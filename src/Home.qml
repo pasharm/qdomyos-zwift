@@ -1962,10 +1962,13 @@ HomeForm {
         property real lastMoveTime: 0
         // where the finger came down: a slow scroll moves less than 5 px between two events
         property real pressY: 0
+        // where the long press took the tile: the edge scroll starts from there (T-784)
+        property real holdY: 0
 
         onPressAndHold: {
             if (isSwiping) return
             var idx = indexAtMouse(mouseX, mouseY)
+            holdY = mouseY
             if (idx !== -1) {
                 startIndex = idx
                 newIndex = idx
@@ -2025,7 +2028,17 @@ HomeForm {
                 return
             }
             var edgeZone = 80
-            if (mouseY > gridView.height - edgeZone || mouseY < edgeZone)
+            var nearBottom = mouseY > gridView.height - edgeZone
+            var nearTop = mouseY < edgeZone
+            // Modern look, edit mode (T-784): a tile held by the edge scrolls the page only once the
+            // finger goes on to that edge. A tile of the top row taken by a long press lies in the zone
+            // already, and the timer took the page up to its top while the finger stood still
+            // (emulator, TEMP-LOG of run 46693786373: hold at y 67, contentY 918 -> -88 in 65 steps)
+            if (editMode) {
+                nearBottom = nearBottom && mouseY > holdY + 16
+                nearTop = nearTop && mouseY < holdY - 16
+            }
+            if (nearBottom || nearTop)
                 autoScrollTimer.running = true
             else
                 autoScrollTimer.running = false
