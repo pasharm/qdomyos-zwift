@@ -10,7 +10,8 @@ function get_template_name() {
 
 // Time axis of the live charts (chartlive.htm, treadmillchartlive.htm), x in seconds.
 // Without a step Chart.js takes a decimal one (100 s), and hh:mm labels showed it as
-// 00:01 00:03 00:05 on a 5 min workout. Here: a round step of time, at most 6 ticks;
+// 00:01 00:03 00:05 on a 5 min workout. Here: a round step of time, at most 6 steps on
+// the axis (up to 6 h, then a step of an hour);
 // labels m:ss in the first hour, hh:mm later, hh:mm:ss when the step is under a minute
 // (the zoom of the live charts shows 2.5 min).
 function timeAxisStep(range) {
