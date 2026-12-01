@@ -3194,6 +3194,10 @@ QVariantList homeform::hiddenTiles() {
     return out;
 }
 
+// T-796: the edit mode of the home page shows the label of the tile in the tile settings (the
+// settings catalog keeps it under this key), for the tiles whose name is short or empty
+QString homeform::tileEnabledKey(QObject *tile) const { return m_tileKeys.value(tile).first; }
+
 // T-784: a tile on (at the end of the tiles shown) or off, from the edit mode of the home page.
 // The grid is rebuilt a moment later, as after moveTile(): the call comes from a delegate of the
 // model being replaced

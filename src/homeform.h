@@ -1010,6 +1010,8 @@ public:
     // (modelData of the grid or of hiddenTiles()) on, at the end, or off
     Q_INVOKABLE QVariantList hiddenTiles();
     Q_INVOKABLE void setTileEnabled(QObject *tile, bool enabled);
+    // T-796: the settings key that turns the tile on (tile_*_enabled), empty for a tile without one
+    Q_INVOKABLE QString tileEnabledKey(QObject *tile) const;
 
     QList<double> workout_watt_points() {
         QList<double> l;

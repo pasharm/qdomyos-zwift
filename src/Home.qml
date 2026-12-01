@@ -588,7 +588,74 @@ HomeForm {
     function refreshHiddenTiles() {
         hiddenTileList = editMode && typeof rootItem !== "undefined" && rootItem ? rootItem.hiddenTiles() : []
     }
-    onEditModeChanged: refreshHiddenTiles()
+    onEditModeChanged: {
+        refreshHiddenTiles()
+        tileInfoBadge = null
+        if (editMode)
+            loadTileLabels()
+    }
+
+    // Edit mode (T-796): an "i" on the tiles whose name says less than their label in the tile
+    // settings (a short form, units only, no name at all) or that have a description there; a tap
+    // shows that label and description 1:1. Both come from the settings catalog (its English text,
+    // translated by the context of the tile settings page, as the settings search does it)
+    property var tileLabels: ({})
+    property bool tileLabelsAsked: false
+    function loadTileLabels() {
+        if (tileLabelsAsked)
+            return
+        tileLabelsAsked = true
+        var xhr = new XMLHttpRequest()
+        xhr.onreadystatechange = function() {
+            if (xhr.readyState !== XMLHttpRequest.DONE)
+                return
+            var map = {}
+            try {
+                var list = JSON.parse(xhr.responseText).settings || []
+                for (var i = 0; i < list.length; i++) {
+                    var s = list[i]
+                    if (s.key.indexOf("tile_") !== 0 || s.key.slice(-8) !== "_enabled" || !s.name)
+                        continue
+                    map[s.key] = { label: qsTranslate("settings-tiles", s.name),
+                                   description: s.description ? qsTranslate("settings-tiles", s.description) : "" }
+                }
+            } catch (e) {
+                console.log("tile labels: unable to read the settings catalog: " + e)
+            }
+            tileLabels = map
+        }
+        xhr.open("GET", "qrc:/settings-catalog.json")
+        xhr.send()
+    }
+    // The label of the tile in the settings and its description, or null when the name on the tile
+    // already says it: the same words before the units in brackets
+    function tileInfo(tile) {
+        if (!tile || typeof rootItem === "undefined" || !rootItem)
+            return null
+        var entry = tileLabels[rootItem.tileEnabledKey(tile)]
+        if (!entry)
+            return null
+        var bare = function(s) {
+            var cut = s.indexOf("(")
+            return (cut >= 0 ? s.slice(0, cut) : s).trim().toLowerCase()
+        }
+        if (entry.description === "" && bare(entry.label) === bare(tile.name || ""))
+            return null
+        return entry
+    }
+    // The open tooltip: the badge it hangs on (null - closed). Any press on the page closes it, and a
+    // tap on the badge it came from does not open it again (tileInfoWasFor, set by the press)
+    property Item tileInfoBadge: null
+    property var tileInfoEntry: null
+    property var tileInfoTile: null
+    property var tileInfoWasFor: null
+    function showTileInfo(badge, tile, entry) {
+        if (!entry || tileInfoWasFor === tile)
+            return
+        tileInfoTile = tile
+        tileInfoEntry = entry
+        tileInfoBadge = badge
+    }
     // A tile added or removed: sortTiles() sets a new appModel and the grid goes back to its top
     // (emulator, run 46345922602: after "+" the page jumped up). The place of the page is kept
     property real keptContentY: NaN
@@ -601,6 +668,7 @@ HomeForm {
         ignoreUnknownSignals: true
         function onTilesSorted() {
             refreshHiddenTiles()
+            tileInfoBadge = null
             if (!isNaN(keptContentY)) {
                 var y = keptContentY
                 keptContentY = NaN
@@ -624,8 +692,11 @@ HomeForm {
                 continue
             if (c.editControl === true) {
                 var p = loc.mapToItem(c, x, y)
-                if (p.x >= 0 && p.y >= 0 && p.x < c.width && p.y < c.height)
-                    return c
+                if (p.x >= 0 && p.y >= 0 && p.x < c.width && p.y < c.height) {
+                    // a control inside a control takes the tap first: the "i" on a tile to add (T-796)
+                    var inner = editControlAt(c, x, y)
+                    return inner ? inner : c
+                }
             }
             var r = editControlAt(c, x, y)
             if (r)
@@ -880,11 +951,98 @@ HomeForm {
                         }
                         Accessible.ignored: true
                     }
+                    // T-796: the "i" with the label of the tile in the settings, not dimmed, where the
+                    // tiles above have it (bottom left corner, the mirror of their drag handle)
+                    Item {
+                        id: hiddenInfo
+                        readonly property var info: editMode ? tileInfo(hiddenTile.tile) : null
+                        property bool editControl: true
+                        function editAction() { showTileInfo(hiddenInfo, hiddenTile.tile, info) }
+                        visible: info !== null
+                        x: 0
+                        y: hiddenCard.height - height
+                        width: 40
+                        height: 40
+                        Rectangle {
+                            anchors.centerIn: parent
+                            width: 28
+                            height: 28
+                            radius: 14
+                            color: Qt.tint(window.ui.surface, window.ui.alpha(window.ui.accent, 0.16))
+                            // "i" of a dot and a bar: the icon font has the info sign only in a circle
+                            Rectangle {
+                                anchors.horizontalCenter: parent.horizontalCenter
+                                y: 7
+                                width: 3.5
+                                height: 3.5
+                                radius: 1.75
+                                color: window.ui.accent
+                            }
+                            Rectangle {
+                                anchors.horizontalCenter: parent.horizontalCenter
+                                y: 12.5
+                                width: 3
+                                height: 9
+                                radius: 1
+                                color: window.ui.accent
+                            }
+                        }
+                        Accessible.role: Accessible.Button
+                        // the description in the name: TalkBack reads Accessible.description only with no name
+                        Accessible.name: !info ? "" : info.description !== "" ? info.label + ". " + info.description : info.label
+                        Accessible.focusable: true
+                        Accessible.ignored: !visible
+                        Accessible.onPressAction: editAction()
+                    }
                     Accessible.role: Accessible.Button
                     Accessible.name: qsTr("Add tile: %1").arg(hiddenTile.tile ? hiddenTile.tile.name : "")
                     Accessible.focusable: true
                     Accessible.onPressAction: editAction()
                 }
+            }
+        }
+    }
+
+    // Edit mode (T-796): the tooltip of the "i" of a tile - its label in the tile settings and the
+    // description there. Material 3 rich tooltip: corner 12, 16 at the sides, 12 above and below, up
+    // to 312 wide, the shadow of a menu; above the badge, below it when there is no room
+    UiMenuBackground {
+        id: tileInfoTip
+        parent: gridBox
+        z: 10
+        radius: 12
+        visible: tileInfoBadge !== null && tileInfoEntry !== null
+        readonly property point badgeAt: tileInfoBadge ? tileInfoBadge.mapToItem(gridBox, tileInfoBadge.width / 2, 0)
+                                                       : Qt.point(0, 0)
+        width: Math.min(312, gridBox.width - 32,
+                        Math.max(tileInfoTitle.implicitWidth, tileInfoText.visible ? tileInfoText.implicitWidth : 0) + 32)
+        height: tileInfoColumn.height + 24
+        x: Math.max(16, Math.min(gridBox.width - 16 - width, badgeAt.x - width / 2))
+        // the circle of 28 is 6 inside the badge of 40
+        y: badgeAt.y + 6 - 4 - height >= 0 ? badgeAt.y + 6 - 4 - height : badgeAt.y + 34 + 4
+        Column {
+            id: tileInfoColumn
+            x: 16
+            y: 12
+            width: parent.width - 32
+            spacing: 4
+            Text {
+                id: tileInfoTitle
+                width: parent.width
+                text: tileInfoEntry ? tileInfoEntry.label : ""
+                color: window.ui.textMain
+                font.pixelSize: window.ui.fontLabelLarge
+                font.weight: Font.Medium
+                wrapMode: Text.Wrap
+            }
+            Text {
+                id: tileInfoText
+                width: parent.width
+                visible: text !== ""
+                text: tileInfoEntry ? tileInfoEntry.description : ""
+                color: window.ui.textMuted
+                font.pixelSize: window.ui.fontLabelLarge
+                wrapMode: Text.Wrap
             }
         }
     }
@@ -1467,6 +1625,51 @@ HomeForm {
                     Accessible.ignored: true
                 }
 
+                // Edit mode (T-796): "i" in the bottom left corner, the mirror of the drag handle, on
+                // the tiles whose name says less than their label in the tile settings; a tap shows
+                // that label. 40 of touch around a circle of 28, the tonal colour of the size buttons
+                Item {
+                    id: modernInfo
+                    readonly property var info: editMode && !largeButton ? tileInfo(modelData) : null
+                    property bool editControl: true
+                    function editAction() { showTileInfo(modernInfo, modelData, info) }
+                    visible: info !== null
+                    x: 0
+                    y: modernCard.height - height
+                    width: 40
+                    height: 40
+                    Rectangle {
+                        anchors.centerIn: parent
+                        width: 28
+                        height: 28
+                        radius: 14
+                        color: Qt.tint(window.ui.surface, window.ui.alpha(window.ui.accent, 0.16))
+                        // "i" of a dot and a bar: the icon font has the info sign only in a circle
+                        Rectangle {
+                            anchors.horizontalCenter: parent.horizontalCenter
+                            y: 7
+                            width: 3.5
+                            height: 3.5
+                            radius: 1.75
+                            color: window.ui.accent
+                        }
+                        Rectangle {
+                            anchors.horizontalCenter: parent.horizontalCenter
+                            y: 12.5
+                            width: 3
+                            height: 9
+                            radius: 1
+                            color: window.ui.accent
+                        }
+                    }
+                    Accessible.role: Accessible.Button
+                    // the description in the name: TalkBack reads Accessible.description only with no name
+                    Accessible.name: !info ? "" : info.description !== "" ? info.label + ". " + info.description : info.label
+                    Accessible.focusable: true
+                    Accessible.ignored: !visible
+                    Accessible.onPressAction: editAction()
+                }
+
                 // Edit mode (T-784): remove the tile from the page (it goes to the tiles to add).
                 // 40 of touch around a circle of 28, 8 from the top right corner of the card
                 Item {
@@ -1950,6 +2153,9 @@ HomeForm {
             // Modern look, edit mode (T-784): a finger on a flicking page stops it, as a Flickable does
             if (editMode)
                 gridView.cancelFlick()
+            // T-796: a press anywhere closes the tooltip of a tile
+            tileInfoWasFor = tileInfoBadge ? tileInfoTile : null
+            tileInfoBadge = null
             lastScrollY = mouseY
             pressY = mouseY
             isSwiping = false
@@ -2008,6 +2214,7 @@ HomeForm {
             startIndex = -1
             tileName = ""
             isSwiping = false
+            tileInfoWasFor = null
         }
 
         onPositionChanged: {
