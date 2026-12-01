@@ -99,6 +99,12 @@ class LiveChartTimeAxis(unittest.TestCase):
                 text = (CHARTJS / name).read_text(encoding="utf-8")
                 self.assertEqual(text.count("afterBuildTicks: timeAxisTicks"), 1)
                 self.assertEqual(text.count("return timeAxisLabel(value, this);"), 1)
+                # Chart.js calls the hook from the options of the scale, not from its ticks:
+                # in the x block, before its ticks
+                x = text.find("x: {")
+                hook = text.find("afterBuildTicks: timeAxisTicks")
+                ticks = text.find("ticks: {", x)
+                self.assertTrue(0 <= x < hook < ticks, "afterBuildTicks is not an option of the x axis")
                 # the old hh:mm labels
                 self.assertNotIn('Math.floor(value / 3600).toString().padStart(2, "0")', text)
 
