@@ -17,6 +17,8 @@ on:
       - 'src/qml.qrc'
       - 'tests/test_live_chart_smoothing.py'
       - 'tests/live_chart_smoothing_harness.js'
+      - 'src/inner_templates/chartjs/globals.js'
+      - 'tests/test_live_chart_time_axis.py'
       - '.github/workflows/chart-smoothing.yml'
   workflow_dispatch:
 
@@ -47,3 +49,7 @@ jobs:
       # second must not pick other peaks along the whole line
       - name: Test the thinning of the chart lines
         run: python3 -m unittest -v tests/test_chart_thinning.py
+
+      # the time axis of the live charts: a round step of time, m:ss in the first hour
+      - name: Test the time axis of the live charts
+        run: python3 -m unittest -v tests/test_live_chart_time_axis.py
