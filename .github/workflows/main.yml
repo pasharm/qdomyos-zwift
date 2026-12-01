@@ -34,8 +34,9 @@ jobs:
     runs-on: macos-15-intel
     # with app_run there is no build: boot up to 2 x 10 min + four walks (the tree of the home page comes in
     # 188-1442 s on x86_64, ~30 min a walk at worst) + 20 %: (20 + 4 * 30) * 1.2 = 168; a build would add up to
-    # 111 min (T-782 lesson 3), so a run without app_run needs a larger limit
-    timeout-minutes: 180
+    # 111 min (T-782 lesson 3), so a run without app_run needs a larger limit; + up to 145 min of waiting for the
+    # .app of app_run
+    timeout-minutes: 330
     env:
       BUILD: ${{ inputs.app_run == '' }}
     steps:
@@ -79,6 +80,24 @@ jobs:
         run: |
           mkdir -p out
           bash .github/scripts/build_ios_simulator.sh out/xcodebuild.log
+
+      # T-795: app_run may still be building (the session that started this run is closed): wait for its
+      # ios-cloud-sim artifact up to 140 min; a run completed without it fails the job
+      - name: Wait for the .app of app_run
+        if: env.BUILD != 'true'
+        timeout-minutes: 145
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN: ${{ inputs.app_run }}
+        run: |
+          for i in $(seq 1 140); do
+            A=$(gh api "repos/${{ github.repository }}/actions/runs/$RUN/artifacts" --jq '.artifacts[] | select(.name=="ios-cloud-sim") | .id' || true)
+            if [ -n "$A" ]; then echo "artifact $A after $i min"; exit 0; fi
+            S=$(gh run view "$RUN" -R "${{ github.repository }}" --json status --jq .status || true)
+            if [ "$S" = completed ]; then echo "!! run $RUN completed without ios-cloud-sim"; exit 1; fi
+            sleep 60
+          done
+          echo "!! no ios-cloud-sim in run $RUN after 140 min"; exit 1
 
       - name: The .app of an earlier run
         if: env.BUILD != 'true'
