@@ -3210,7 +3210,14 @@ void homeform::setTileEnabled(QObject *tile, bool enabled) {
         int last = -1;
         for (QObject *o : dataList)
             last = qMax(last, static_cast<DataObject *>(o)->gridId());
-        settings.setValue(keys.second, qMin(last + 1, 99));
+        // Tiles that share one order key take places one after another up to the key: Gears + and
+        // Gears - (tile_biggears_order) stand at key - 1 and key, so the key of the pair is one more
+        // past the last place, or one of them lands on the place of the last tile
+        int sharing = 0;
+        for (auto it = m_tileKeys.constBegin(); it != m_tileKeys.constEnd(); ++it)
+            if (it.value().second == keys.second)
+                sharing++;
+        settings.setValue(keys.second, qMin(last + qMax(1, sharing), 99));
     }
     settings.setValue(keys.first, enabled);
     QTimer::singleShot(100, this, &homeform::sortTilesTimeout);
