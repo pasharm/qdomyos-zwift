@@ -3675,10 +3675,6 @@ Isso pode levar alguns instantes na primeira inicialização.</translation>
         <translation>Subida</translation>
     </message>
     <message>
-        <source>Sprint</source>
-        <translation type="vanished">Sprint</translation>
-    </message>
-    <message>
         <source>Power Avg</source>
         <translation>Média móvel de potência</translation>
     </message>

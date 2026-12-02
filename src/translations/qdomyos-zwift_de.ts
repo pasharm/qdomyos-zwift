@@ -3675,10 +3675,6 @@ Beim ersten Start kann dies einen Moment dauern.</translation>
         <translation>Anstieg</translation>
     </message>
     <message>
-        <source>Sprint</source>
-        <translation type="vanished">Sprint</translation>
-    </message>
-    <message>
         <source>Power Avg</source>
         <translation>Mittelwertbildung</translation>
     </message>

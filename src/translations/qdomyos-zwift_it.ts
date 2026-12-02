@@ -3675,10 +3675,6 @@ Al primo avvio potrebbe richiedere qualche istante.</translation>
         <translation>Salita</translation>
     </message>
     <message>
-        <source>Sprint</source>
-        <translation type="vanished">Sprint</translation>
-    </message>
-    <message>
         <source>Power Avg</source>
         <translation>Media mobile potenza</translation>
     </message>

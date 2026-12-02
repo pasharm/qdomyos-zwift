@@ -3675,10 +3675,6 @@ Esto puede tardar un poco en el primer inicio.</translation>
         <translation>Subida</translation>
     </message>
     <message>
-        <source>Sprint</source>
-        <translation type="vanished">Sprint</translation>
-    </message>
-    <message>
         <source>Power Avg</source>
         <translation>Promediado de potencia</translation>
     </message>

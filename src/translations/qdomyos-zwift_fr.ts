@@ -3675,10 +3675,6 @@ Cela peut prendre quelques instants au premier démarrage.</translation>
         <translation>Montée</translation>
     </message>
     <message>
-        <source>Sprint</source>
-        <translation type="vanished">Sprint</translation>
-    </message>
-    <message>
         <source>Power Avg</source>
         <translation>Moyennage de puissance</translation>
     </message>
