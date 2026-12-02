@@ -343,7 +343,7 @@ ScrollView {
                                 bottomPadding: window.textScale !== 1 ? 0 : 16
                                 // Modern look: the number keyboard, as the inclination table fields. The
                                 // offset can be negative: on iOS Qt 5.15.2 gives Qt.ImhFormattedNumbersOnly the
-                                // decimal pad without a minus (QTBUG-91455), so the numbers and punctuation keys
+                                // decimal pad without a minus (QTBUG-91455), so it gets the numbers and punctuation keys
                                 inputMethodHints: !window.ui.modern ? Qt.ImhNone
                                                   : Qt.platform.os === "ios" ? Qt.ImhPreferNumbers
                                                   : Qt.ImhFormattedNumbersOnly
