@@ -12,6 +12,9 @@
   <script src="bike.js"></script>
   <script src="main_ws_manager.js"></script>
   <script src="../i18n/i18n.js"></script>
+  <!-- Cesium's own token, read before cesium-key.js may replace it: the same token after it means
+       that the build has no ion key of its own -->
+  <script>const qzCesiumOwnToken = Cesium.Ion.defaultAccessToken;</script>
   <script src="cesium-key.js"></script>
   <style>
   canvas{
@@ -45,14 +48,36 @@
   width: 100%;
   height: 100%;"></div>
   <script>    
-    // Initialize the Cesium Viewer in the HTML element with the `cesiumContainer` ID.
-    const viewer = new Cesium.Viewer('cesiumContainer', {
-      terrainProvider: Cesium.createWorldTerrain(),
+    // cesium-key.js gets the ion key from a CI secret. A build without it (a fork, an own build)
+    // has an empty token there or none at all: then the default imagery (Bing) and the world terrain
+    // come from ion, both fail and the globe stays black space. Such a build starts on OpenStreetMap
+    // over the plain WGS84 ellipsoid instead, which need no key; the layer picker keeps every layer.
+    const qzIonToken = Cesium.Ion.defaultAccessToken;
+    const qzHasIonKey = qzIonToken !== '' && qzIonToken !== qzCesiumOwnToken;
+    const viewerOptions = {
       // No "?" button: Cesium cannot remember in localStorage that its help was shown (null in
       // the Android WebView, a new port on every start), so the mouse help opened by itself at
       // every app start, over the top of the map, in English only.
       navigationHelpButton: false
-    });
+    };
+    if (qzHasIonKey) {
+      viewerOptions.terrainProvider = Cesium.createWorldTerrain();
+    } else {
+      const imageryModels = Cesium.createDefaultImageryProviderViewModels();
+      const terrainModels = Cesium.createDefaultTerrainProviderViewModels();
+      viewerOptions.imageryProviderViewModels = imageryModels;
+      viewerOptions.terrainProviderViewModels = terrainModels;
+      // The name has soft hyphens in it ("Open\u00adStreet\u00adMap" in Cesium 1.94). If either
+      // model is not found, the picker selects its first one, as before this change.
+      viewerOptions.selectedImageryProviderViewModel = imageryModels.find(function (model) {
+        return model.name.split('\u00ad').join('') === 'OpenStreetMap';
+      });
+      viewerOptions.selectedTerrainProviderViewModel = terrainModels.find(function (model) {
+        return model.name === 'WGS84 Ellipsoid';
+      });
+    }
+    // Initialize the Cesium Viewer in the HTML element with the `cesiumContainer` ID.
+    const viewer = new Cesium.Viewer('cesiumContainer', viewerOptions);
 
     $('.cesium-viewer-animationContainer').css("visibility", "hidden");
 	 $('.cesium-viewer-bottom').css("visibility", "hidden");
@@ -244,6 +269,12 @@ viewer.trackedEntity = bike;
     bike.position = Cesium.Cartesian3.fromDegrees(realLon, realLat, lastBikeHeight);
     bike.orientation = Cesium.Transforms.headingPitchRollQuaternion(Cesium.Cartesian3.fromDegrees(realLon, realLat), new Cesium.HeadingPitchRoll(Cesium.Math.toRadians(realAzimuth), 0, 0));
 
+    // The plain ellipsoid (a build without an ion key, or picked in the layer picker) has no
+    // heights to sample: sampleTerrainMostDetailed rejects on it (no tile availability) on every
+    // position. Its ground is at height 0.
+    if (viewer.terrainProvider instanceof Cesium.EllipsoidTerrainProvider) {
+       lastBikeHeight = 0;
+    } else {
 Promise.resolve(
        Cesium.sampleTerrainMostDetailed(
          viewer.terrainProvider,
@@ -258,6 +289,7 @@ Promise.resolve(
            lastBikeHeight = samples[0].height
            //bike.modelMatrix = Cesium.Transforms.headingPitchRollToFixedFrame(Cesium.Cartesian3.fromDegrees(realLon, realLat, lastBikeHeight), hpr);
        });
+    }
 
 
          setTimeout(a,refreshRate);
