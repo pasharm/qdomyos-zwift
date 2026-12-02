@@ -596,8 +596,8 @@ HomeForm {
     }
 
     // Edit mode (T-796): an "i" on the tiles whose name says less than their label in the tile
-    // settings (a short form, units only, no name at all) or that have a description there; a tap
-    // shows that label and description 1:1. Both come from the settings catalog (its English text,
+    // settings (a short form, no name at all); a tap shows that label and the description of the tile
+    // section there 1:1. Both come from the settings catalog (its English text,
     // translated by the context of the tile settings page, as the settings search does it)
     property var tileLabels: ({})
     property bool tileLabelsAsked: false
@@ -612,12 +612,19 @@ HomeForm {
             var map = {}
             try {
                 var list = JSON.parse(xhr.responseText).settings || []
+                var byKey = {}
+                for (var j = 0; j < list.length; j++)
+                    byKey[list[j].key] = list[j]
                 for (var i = 0; i < list.length; i++) {
                     var s = list[i]
                     if (s.key.indexOf("tile_") !== 0 || s.key.slice(-8) !== "_enabled" || !s.name)
                         continue
+                    // the description of the tile section on the settings page: the catalog keeps it on the
+                    // setting inside the section, the order of the tile (tile_speed_order), when there is one
+                    var order = byKey[s.key.slice(0, -8) + "_order"]
+                    var text = s.description || (order ? order.description : "") || ""
                     map[s.key] = { label: qsTranslate("settings-tiles", s.name),
-                                   description: s.description ? qsTranslate("settings-tiles", s.description) : "" }
+                                   description: text !== "" ? qsTranslate("settings-tiles", text) : "" }
                 }
             } catch (e) {
                 console.log("tile labels: unable to read the settings catalog: " + e)
@@ -643,7 +650,8 @@ HomeForm {
                 cut = wide
             return (cut >= 0 ? s.slice(0, cut) : s).trim().toLowerCase()
         }
-        if (entry.description === "" && bare(entry.label) === bare(tile.name || ""))
+        // only where the name on the tile says less (decision 02.12): a description alone gives no badge
+        if (bare(entry.label) === bare(tile.name || ""))
             return null
         return entry
     }
@@ -1033,8 +1041,10 @@ HomeForm {
                         Math.max(tileInfoTitle.implicitWidth, tileInfoText.visible ? tileInfoText.implicitWidth : 0) + 32)
         height: tileInfoColumn.height + 24
         x: Math.max(16, Math.min(gridBox.width - 16 - width, badgeAt.x - width / 2))
-        // the circle of 28 is 6 inside the badge of 40
-        y: badgeAt.y + 6 - 4 - height >= 0 ? badgeAt.y + 6 - 4 - height : badgeAt.y + 34 + 4
+        // the circle of 28 is 6 inside the badge of 40. A long description with a large text may fit
+        // neither above nor below: then kept inside the page, over the badge
+        y: Math.max(0, Math.min(gridBox.height - height,
+                                badgeAt.y + 6 - 4 - height >= 0 ? badgeAt.y + 6 - 4 - height : badgeAt.y + 34 + 4))
         Column {
             id: tileInfoColumn
             x: 16
