@@ -31,6 +31,8 @@ ScrollView {
         property alias text: stepperInput.text
         // The column title, for a screen reader: the field and its - and + say what they change
         property string label
+        // The value can be negative: on iOS the keyboard needs the minus (see inputMethodHints)
+        property bool signed: false
         signal step(real delta)
         signal edited(string value)
         // A number typed but not confirmed is applied first: a MouseArea does not take the focus
@@ -80,7 +82,10 @@ ScrollView {
             color: window.ui.textMain
             selectionColor: window.ui.accent
             selectedTextColor: window.ui.accentInk
-            inputMethodHints: Qt.ImhFormattedNumbersOnly
+            // iOS: Qt 5.15.2 shows the decimal pad for Qt.ImhFormattedNumbersOnly, without a minus
+            // (QTBUG-91455, fixed in Qt 5.15.4); a signed value gets the numbers and punctuation keys
+            inputMethodHints: stepper.signed && Qt.platform.os === "ios" ? Qt.ImhPreferNumbers
+                                                                           : Qt.ImhFormattedNumbersOnly
             Accessible.name: stepper.label + ": " + text
             onAccepted: stepper.edited(text)
             onEditingFinished: stepper.edited(text)
@@ -416,6 +421,7 @@ ScrollView {
                         Layout.preferredWidth: 1
                         Layout.fillHeight: true
                         label: qsTr("Inclination (%)")
+                        signed: true
                         text: formatNumber(inclination)
                         // After each change the text is bound to the model again, not set to a
                         // number: a set text drops the binding and keeps an old number when
@@ -522,7 +528,8 @@ ScrollView {
                                 selectedTextColor: "white"
                                 selectionColor: Material.accent
                                 horizontalAlignment: Text.AlignHCenter
-                                inputMethodHints: Qt.ImhFormattedNumbersOnly
+                                // A negative inclination needs the minus: on iOS not the decimal pad (see Stepper)
+                                inputMethodHints: Qt.platform.os === "ios" ? Qt.ImhPreferNumbers : Qt.ImhFormattedNumbersOnly
                                 background: Rectangle {
                                     color: "white"
                                     border.color: "#cccccc"

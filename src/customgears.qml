@@ -341,8 +341,12 @@ ScrollView {
                                 // well over the middle of the field
                                 topPadding: window.textScale !== 1 ? 0 : 8
                                 bottomPadding: window.textScale !== 1 ? 0 : 16
-                                // Modern look: the number keyboard, as the inclination table fields
-                                inputMethodHints: window.ui.modern ? Qt.ImhFormattedNumbersOnly : Qt.ImhNone
+                                // Modern look: the number keyboard, as the inclination table fields. The
+                                // offset can be negative: on iOS Qt 5.15.2 gives Qt.ImhFormattedNumbersOnly the
+                                // decimal pad without a minus (QTBUG-91455), so the numbers and punctuation keys
+                                inputMethodHints: !window.ui.modern ? Qt.ImhNone
+                                                  : Qt.platform.os === "ios" ? Qt.ImhPreferNumbers
+                                                  : Qt.ImhFormattedNumbersOnly
                                 // Modern look: no Material paddings and insets, they differ above
                                 // and below and the number sat high in the low field. Bindings that
                                 // act only then: "undefined" in the classic look reset them to the Qt
