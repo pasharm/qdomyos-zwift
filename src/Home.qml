@@ -655,6 +655,22 @@ HomeForm {
             return null
         return entry
     }
+    // T-797: the name of a tile for the add and remove buttons of the edit mode. The button tiles
+    // (ERG, the presets) have no name, only the text on the button, often a bare number ("4%",
+    // "Zone 3"): their label in the tile settings, then that text when it says something else
+    function tileEditName(tile) {
+        if (!tile)
+            return ""
+        if (tile.name)
+            return tile.name
+        var button = tile.largeButtonLabel || ""
+        var entry = typeof rootItem !== "undefined" && rootItem ? tileLabels[rootItem.tileEnabledKey(tile)] : null
+        if (!entry)
+            return button
+        if (button === "" || button.toLowerCase() === entry.label.toLowerCase())
+            return entry.label
+        return entry.label + ", " + button
+    }
     // The open tooltip: the badge it hangs on (null - closed). Any press on the page closes it, and a
     // tap on the badge it came from does not open it again (tileInfoWasFor, set by the press)
     property Item tileInfoBadge: null
@@ -1018,7 +1034,7 @@ HomeForm {
                         Accessible.onPressAction: tileInfoAccessAction(hiddenInfo, hiddenTile.tile, info)
                     }
                     Accessible.role: Accessible.Button
-                    Accessible.name: qsTr("Add tile: %1").arg(hiddenTile.tile ? hiddenTile.tile.name : "")
+                    Accessible.name: qsTr("Add tile: %1").arg(tileEditName(hiddenTile.tile))
                     Accessible.focusable: true
                     Accessible.onPressAction: editAction()
                 }
@@ -1736,7 +1752,7 @@ HomeForm {
                         }
                     }
                     Accessible.role: Accessible.Button
-                    Accessible.name: qsTr("Remove tile: %1").arg(name)
+                    Accessible.name: qsTr("Remove tile: %1").arg(tileEditName(modelData))
                     Accessible.focusable: true
                     Accessible.ignored: !visible
                     Accessible.onPressAction: editAction()
