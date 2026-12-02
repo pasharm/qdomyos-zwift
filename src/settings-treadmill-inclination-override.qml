@@ -77,7 +77,6 @@ ScrollView {
                 horizontalAlignment: Text.AlignRight
                 Layout.fillHeight: false
                 Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
-                inputMethodHints: Qt.ImhFormattedNumbersOnly
                 onAccepted: settings.treadmill_inclination_ovveride_gain = value
                 onActiveFocusChanged: if(this.focus) this.cursorPosition = this.text.length
             }
@@ -104,7 +103,6 @@ ScrollView {
                 horizontalAlignment: Text.AlignRight
                 Layout.fillHeight: false
                 Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
-                inputMethodHints: Qt.ImhFormattedNumbersOnly
                 onAccepted: settings.treadmill_inclination_ovveride_offset = value
                 onActiveFocusChanged: if(this.focus) this.cursorPosition = this.text.length
             }
@@ -132,7 +130,6 @@ ScrollView {
                 horizontalAlignment: Text.AlignRight
                 Layout.fillHeight: false
                 Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
-                inputMethodHints: Qt.ImhFormattedNumbersOnly
                 onAccepted: settings.treadmill_inclination_override_0 = value
                 onActiveFocusChanged: if(this.focus) this.cursorPosition = this.text.length
             }
@@ -159,7 +156,6 @@ ScrollView {
                 horizontalAlignment: Text.AlignRight
                 Layout.fillHeight: false
                 Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
-                inputMethodHints: Qt.ImhFormattedNumbersOnly
                 onAccepted: settings.treadmill_inclination_override_05 = value
                 onActiveFocusChanged: if(this.focus) this.cursorPosition = this.text.length
             }
@@ -186,7 +182,6 @@ ScrollView {
                 horizontalAlignment: Text.AlignRight
                 Layout.fillHeight: false
                 Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
-                inputMethodHints: Qt.ImhFormattedNumbersOnly
                 onAccepted: settings.treadmill_inclination_override_10 = value
                 onActiveFocusChanged: if(this.focus) this.cursorPosition = this.text.length
             }
@@ -213,7 +208,6 @@ ScrollView {
                 horizontalAlignment: Text.AlignRight
                 Layout.fillHeight: false
                 Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
-                inputMethodHints: Qt.ImhFormattedNumbersOnly
                 onAccepted: settings.treadmill_inclination_override_15 = value
                 onActiveFocusChanged: if(this.focus) this.cursorPosition = this.text.length
             }
@@ -240,7 +234,6 @@ ScrollView {
                 horizontalAlignment: Text.AlignRight
                 Layout.fillHeight: false
                 Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
-                inputMethodHints: Qt.ImhFormattedNumbersOnly
                 onAccepted: settings.treadmill_inclination_override_20 = value
                 onActiveFocusChanged: if(this.focus) this.cursorPosition = this.text.length
             }
@@ -267,7 +260,6 @@ ScrollView {
                 horizontalAlignment: Text.AlignRight
                 Layout.fillHeight: false
                 Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
-                inputMethodHints: Qt.ImhFormattedNumbersOnly
                 onAccepted: settings.treadmill_inclination_override_25 = value
                 onActiveFocusChanged: if(this.focus) this.cursorPosition = this.text.length
             }
@@ -294,7 +286,6 @@ ScrollView {
                 horizontalAlignment: Text.AlignRight
                 Layout.fillHeight: false
                 Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
-                inputMethodHints: Qt.ImhFormattedNumbersOnly
                 onAccepted: settings.treadmill_inclination_override_30 = value
                 onActiveFocusChanged: if(this.focus) this.cursorPosition = this.text.length
             }
@@ -321,7 +312,6 @@ ScrollView {
                 horizontalAlignment: Text.AlignRight
                 Layout.fillHeight: false
                 Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
-                inputMethodHints: Qt.ImhFormattedNumbersOnly
                 onAccepted: settings.treadmill_inclination_override_35 = value
                 onActiveFocusChanged: if(this.focus) this.cursorPosition = this.text.length
             }
@@ -348,7 +338,6 @@ ScrollView {
                 horizontalAlignment: Text.AlignRight
                 Layout.fillHeight: false
                 Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
-                inputMethodHints: Qt.ImhFormattedNumbersOnly
                 onAccepted: settings.treadmill_inclination_override_40 = value
                 onActiveFocusChanged: if(this.focus) this.cursorPosition = this.text.length
             }
@@ -375,7 +364,6 @@ ScrollView {
                 horizontalAlignment: Text.AlignRight
                 Layout.fillHeight: false
                 Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
-                inputMethodHints: Qt.ImhFormattedNumbersOnly
                 onAccepted: settings.treadmill_inclination_override_45 = value
                 onActiveFocusChanged: if(this.focus) this.cursorPosition = this.text.length
             }
@@ -402,7 +390,6 @@ ScrollView {
                 horizontalAlignment: Text.AlignRight
                 Layout.fillHeight: false
                 Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
-                inputMethodHints: Qt.ImhFormattedNumbersOnly
                 onAccepted: settings.treadmill_inclination_override_50 = value
                 onActiveFocusChanged: if(this.focus) this.cursorPosition = this.text.length
             }
@@ -429,7 +416,6 @@ ScrollView {
                 horizontalAlignment: Text.AlignRight
                 Layout.fillHeight: false
                 Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
-                inputMethodHints: Qt.ImhFormattedNumbersOnly
                 onAccepted: settings.treadmill_inclination_override_55 = value
                 onActiveFocusChanged: if(this.focus) this.cursorPosition = this.text.length
             }
@@ -456,7 +442,6 @@ ScrollView {
                 horizontalAlignment: Text.AlignRight
                 Layout.fillHeight: false
                 Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
-                inputMethodHints: Qt.ImhFormattedNumbersOnly
                 onAccepted: settings.treadmill_inclination_override_60 = value
                 onActiveFocusChanged: if(this.focus) this.cursorPosition = this.text.length
             }
@@ -483,7 +468,6 @@ ScrollView {
                 horizontalAlignment: Text.AlignRight
                 Layout.fillHeight: false
                 Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
-                inputMethodHints: Qt.ImhFormattedNumbersOnly
                 onAccepted: settings.treadmill_inclination_override_65 = value
                 onActiveFocusChanged: if(this.focus) this.cursorPosition = this.text.length
             }
@@ -510,7 +494,6 @@ ScrollView {
                 horizontalAlignment: Text.AlignRight
                 Layout.fillHeight: false
                 Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
-                inputMethodHints: Qt.ImhFormattedNumbersOnly
                 onAccepted: settings.treadmill_inclination_override_70 = value
                 onActiveFocusChanged: if(this.focus) this.cursorPosition = this.text.length
             }
@@ -537,7 +520,6 @@ ScrollView {
                 horizontalAlignment: Text.AlignRight
                 Layout.fillHeight: false
                 Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
-                inputMethodHints: Qt.ImhFormattedNumbersOnly
                 onAccepted: settings.treadmill_inclination_override_75 = value
                 onActiveFocusChanged: if(this.focus) this.cursorPosition = this.text.length
             }
@@ -564,7 +546,6 @@ ScrollView {
                 horizontalAlignment: Text.AlignRight
                 Layout.fillHeight: false
                 Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
-                inputMethodHints: Qt.ImhFormattedNumbersOnly
                 onAccepted: settings.treadmill_inclination_override_80 = value
                 onActiveFocusChanged: if(this.focus) this.cursorPosition = this.text.length
             }
@@ -591,7 +572,6 @@ ScrollView {
                 horizontalAlignment: Text.AlignRight
                 Layout.fillHeight: false
                 Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
-                inputMethodHints: Qt.ImhFormattedNumbersOnly
                 onAccepted: settings.treadmill_inclination_override_85 = value
                 onActiveFocusChanged: if(this.focus) this.cursorPosition = this.text.length
             }
@@ -618,7 +598,6 @@ ScrollView {
                 horizontalAlignment: Text.AlignRight
                 Layout.fillHeight: false
                 Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
-                inputMethodHints: Qt.ImhFormattedNumbersOnly
                 onAccepted: settings.treadmill_inclination_override_90 = value
                 onActiveFocusChanged: if(this.focus) this.cursorPosition = this.text.length
             }
@@ -645,7 +624,6 @@ ScrollView {
                 horizontalAlignment: Text.AlignRight
                 Layout.fillHeight: false
                 Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
-                inputMethodHints: Qt.ImhFormattedNumbersOnly
                 onAccepted: settings.treadmill_inclination_override_95 = value
                 onActiveFocusChanged: if(this.focus) this.cursorPosition = this.text.length
             }
@@ -672,7 +650,6 @@ ScrollView {
                 horizontalAlignment: Text.AlignRight
                 Layout.fillHeight: false
                 Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
-                inputMethodHints: Qt.ImhFormattedNumbersOnly
                 onAccepted: settings.treadmill_inclination_override_100 = value
                 onActiveFocusChanged: if(this.focus) this.cursorPosition = this.text.length
             }
@@ -699,7 +676,6 @@ ScrollView {
                 horizontalAlignment: Text.AlignRight
                 Layout.fillHeight: false
                 Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
-                inputMethodHints: Qt.ImhFormattedNumbersOnly
                 onAccepted: settings.treadmill_inclination_override_105 = value
                 onActiveFocusChanged: if(this.focus) this.cursorPosition = this.text.length
             }
@@ -726,7 +702,6 @@ ScrollView {
                 horizontalAlignment: Text.AlignRight
                 Layout.fillHeight: false
                 Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
-                inputMethodHints: Qt.ImhFormattedNumbersOnly
                 onAccepted: settings.treadmill_inclination_override_110 = value
                 onActiveFocusChanged: if(this.focus) this.cursorPosition = this.text.length
             }
@@ -753,7 +728,6 @@ ScrollView {
                 horizontalAlignment: Text.AlignRight
                 Layout.fillHeight: false
                 Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
-                inputMethodHints: Qt.ImhFormattedNumbersOnly
                 onAccepted: settings.treadmill_inclination_override_115 = value
                 onActiveFocusChanged: if(this.focus) this.cursorPosition = this.text.length
             }
@@ -780,7 +754,6 @@ ScrollView {
                 horizontalAlignment: Text.AlignRight
                 Layout.fillHeight: false
                 Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
-                inputMethodHints: Qt.ImhFormattedNumbersOnly
                 onAccepted: settings.treadmill_inclination_override_120 = value
                 onActiveFocusChanged: if(this.focus) this.cursorPosition = this.text.length
             }
@@ -807,7 +780,6 @@ ScrollView {
                 horizontalAlignment: Text.AlignRight
                 Layout.fillHeight: false
                 Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
-                inputMethodHints: Qt.ImhFormattedNumbersOnly
                 onAccepted: settings.treadmill_inclination_override_125 = value
                 onActiveFocusChanged: if(this.focus) this.cursorPosition = this.text.length
             }
@@ -834,7 +806,6 @@ ScrollView {
                 horizontalAlignment: Text.AlignRight
                 Layout.fillHeight: false
                 Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
-                inputMethodHints: Qt.ImhFormattedNumbersOnly
                 onAccepted: settings.treadmill_inclination_override_130 = value
                 onActiveFocusChanged: if(this.focus) this.cursorPosition = this.text.length
             }
@@ -861,7 +832,6 @@ ScrollView {
                 horizontalAlignment: Text.AlignRight
                 Layout.fillHeight: false
                 Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
-                inputMethodHints: Qt.ImhFormattedNumbersOnly
                 onAccepted: settings.treadmill_inclination_override_135 = value
                 onActiveFocusChanged: if(this.focus) this.cursorPosition = this.text.length
             }
@@ -888,7 +858,6 @@ ScrollView {
                 horizontalAlignment: Text.AlignRight
                 Layout.fillHeight: false
                 Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
-                inputMethodHints: Qt.ImhFormattedNumbersOnly
                 onAccepted: settings.treadmill_inclination_override_140 = value
                 onActiveFocusChanged: if(this.focus) this.cursorPosition = this.text.length
             }
@@ -915,7 +884,6 @@ ScrollView {
                 horizontalAlignment: Text.AlignRight
                 Layout.fillHeight: false
                 Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
-                inputMethodHints: Qt.ImhFormattedNumbersOnly
                 onAccepted: settings.treadmill_inclination_override_145 = value
                 onActiveFocusChanged: if(this.focus) this.cursorPosition = this.text.length
             }
@@ -942,7 +910,6 @@ ScrollView {
                 horizontalAlignment: Text.AlignRight
                 Layout.fillHeight: false
                 Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
-                inputMethodHints: Qt.ImhFormattedNumbersOnly
                 onAccepted: settings.treadmill_inclination_override_150 = value
                 onActiveFocusChanged: if(this.focus) this.cursorPosition = this.text.length
             }

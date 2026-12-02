@@ -54,10 +54,13 @@ UiTextField {
     }
 
     // Number keyboard on Android: the comma it may offer counts as a point (see `value`).
-    // iOS keeps the full keyboard (d09a2cf96: its decimal separator)
+    // iOS keeps the full keyboard (d09a2cf96: its decimal separator), but a signed field opens it
+    // on the numbers and punctuation keys, where the minus is. Do not give a signed field
+    // Qt.ImhFormattedNumbersOnly on iOS: Qt 5.15.2 shows the decimal pad for it, which has no minus
+    // (QTBUG-91455, fixed in Qt 5.15.4 and 6.0.3: there it shows the numbers and punctuation keys too)
     inputMethodHints: Qt.platform.os === "android"
                       ? (signed || decimals > 0 ? Qt.ImhFormattedNumbersOnly : Qt.ImhDigitsOnly)
-                      : Qt.ImhNone
+                      : signed ? Qt.ImhPreferNumbers : Qt.ImhNone
 
     // Room for the reason under the line (classic) or under the field (modern) while the
     // value is not valid
