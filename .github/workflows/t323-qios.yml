@@ -1,0 +1,154 @@
+# T-323: libqios*.a with the fifth patch (qtbase-qz-a11y-password-value.patch - VoiceOver gets the shown
+# text of a password field, not the password) on top of the four of T-782. A copy of t782-qios.yml of
+# T-782 (commit 1d84eb18b); "a11y" here has all five patches, and the report compares it with the
+# committed binary/libqios*.a of the branch (the four patches): only quiaccessibilityelement.o may differ.
+# T-782: rebuild qt-patches/ios/5.15.2/binary/libqios*.a the way tools/build_qios_uiscene.sh
+# does on the author's Mac and compare the result with the committed archives, object by object.
+# The paths are the author's ones (they end up in the debug info, the bitcode and its command line):
+#   Xcode         /Applications/Xcode.app        (Xcode 27.0 renamed, not a symlink: clang resolves links)
+#   Qt            /Users/cagnulein/Qt/5.15.2/ios  (his Qt package qt-5.15.2-xcode27-uiscene, 16.09)
+#   qtbase source /tmp/qtbase-source-5.15.2-qz-backport  (v5.15.2 + qios-uiscene.patch)
+#   project       /Users/cagnulein/qdomyos-zwift
+#   build dir     /tmp/qz-qios-build.1YQVVq  (read from the committed libqios_debug.a)
+#   deployment    12.0  (the committed objects say ios12.0.0; the script passes 15.0)
+# Two variants with the same compiler: "base" (qios-uiscene.patch only) and "a11y" (+ the Qt
+# accessibility commits), so the report shows which objects the new patches change.
+# Test branch only, never for a PR.
+name: T-323 libqios rebuild
+
+on:
+  push:
+    branches: ['test/t323-qios*']
+  workflow_dispatch:
+
+jobs:
+  rebuild:
+    runs-on: xcode-27
+    timeout-minutes: 90
+    env:
+      XCODE_APP: /Applications/Xcode_27.app
+      QT_ASSET_ID: '567674009'
+      QT_ASSET_SHA256: 2d85fdb3cd64b8520ddaed3b4916bfc96da0e11d5d9716e447ee072c54ccce1a
+      QTBASE_SRC: /tmp/qtbase-source-5.15.2-qz-backport
+      PROJ: /Users/cagnulein/qdomyos-zwift
+      FIXED_BUILD_DIR: /tmp/qz-qios-build.1YQVVq
+      # 12.0 as the committed objects; a branch ending in -15 builds with 15.0, the target of the script
+      # and of the app (the author keeps 15, 7270267212 in PR 4645)
+      DEPLOY: ${{ endsWith(github.ref_name, '-15') && '15.0' || '12.0' }}
+      OUT: /tmp/t323-out
+      A11Y_PATCHES: >-
+        qt-patches/ios/5.15.2/qtbase-743f4c7ca3-a11y-editable-text-traits.patch
+        qt-patches/ios/5.15.2/qtbase-c5d381a592-a11y-text-last-character.patch
+        qt-patches/ios/5.15.2/qtbase-b006d6d9de-a11y-layout-changed.patch
+        qt-patches/ios/5.15.2/qtbase-qz-a11y-no-role-on-show.patch
+        qt-patches/ios/5.15.2/qtbase-qz-a11y-password-value.patch
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Xcode 27.0 as /Applications/Xcode.app
+        run: |
+          ls -ld /Applications/Xcode*.app
+          if [ -L /Applications/Xcode.app ]; then sudo rm /Applications/Xcode.app; fi
+          if [ -e /Applications/Xcode.app ]; then echo "/Applications/Xcode.app is a real folder" >&2; exit 1; fi
+          sudo mv "$XCODE_APP" /Applications/Xcode.app
+          sudo xcode-select -s /Applications/Xcode.app/Contents/Developer
+          mkdir -p "$OUT"
+          { xcodebuild -version; xcrun clang --version | head -1; xcrun --sdk iphoneos --show-sdk-version; sw_vers -productVersion; uname -m; echo "deployment $DEPLOY"; } | tee "$OUT/toolchain.txt"
+
+      - name: Author's Qt package at /Users/cagnulein/Qt
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          curl -fsSL --retry 3 --retry-all-errors -H "Accept: application/octet-stream" \
+            -H "Authorization: Bearer $GH_TOKEN" -o /tmp/qt.tar.xz \
+            "https://api.github.com/repos/cagnulein/qt5.15.2/releases/assets/$QT_ASSET_ID"
+          printf '%s  %s\n' "$QT_ASSET_SHA256" /tmp/qt.tar.xz | shasum -a 256 -c -
+          sudo mkdir -p /Users/cagnulein/Qt
+          sudo chown -R "$(whoami)" /Users/cagnulein
+          tar -xf /tmp/qt.tar.xz -C /Users/cagnulein/Qt
+          rm /tmp/qt.tar.xz
+          ls -l /Users/cagnulein/Qt/5.15.2/ios/plugins/platforms/ | tee "$OUT/qt-package-platforms.txt"
+          /Users/cagnulein/Qt/5.15.2/ios/bin/qmake -v
+
+      - name: Debug Qt libraries the package does not ship (make dependencies of the debug build)
+        run: |
+          # The package is release only (Xcode Cloud); the debug libqios build lists the Qt *_debug.a
+          # libraries as make dependencies. A static plugin is not linked, so they do not change
+          # its objects. Take them from the official Qt 5.15.2 iOS and never overwrite the package.
+          python3 -m pip install --quiet --break-system-packages aqtinstall
+          python3 -m aqt install-qt mac ios 5.15.2 -O /tmp/aqt > /tmp/aqt.log 2>&1 || { tail -20 /tmp/aqt.log; exit 1; }
+          cp -n /tmp/aqt/5.15.2/ios/lib/*_debug.* /Users/cagnulein/Qt/5.15.2/ios/lib/ 2>/dev/null || true
+          ls /Users/cagnulein/Qt/5.15.2/ios/lib/ | grep -c _debug | tee "$OUT/debug-libs-added.txt"
+          rm -rf /tmp/aqt
+
+      - name: qtbase v5.15.2
+        run: |
+          git clone --depth 1 --branch v5.15.2 --filter=blob:none --sparse https://github.com/qt/qtbase.git "$QTBASE_SRC"
+          git -C "$QTBASE_SRC" sparse-checkout set src/plugins/platforms/ios
+
+      - name: Project copy at /Users/cagnulein/qdomyos-zwift
+        run: |
+          mkdir -p "$PROJ/tools" "$PROJ/qt-patches/ios"
+          cp -R "$GITHUB_WORKSPACE/qt-patches/ios/5.15.2" "$PROJ/qt-patches/ios/"
+          # the committed script with the author's build directory instead of mktemp
+          # and the deployment target of the committed objects
+          sed -e 's|^BUILD_DIR="$(mktemp -d /tmp/qz-qios-build.XXXXXX)"$|BUILD_DIR="$FIXED_BUILD_DIR"; mkdir -p "$BUILD_DIR"|' \
+              -e 's|"QMAKE_IOS_DEPLOYMENT_TARGET=15.0"|"QMAKE_IOS_DEPLOYMENT_TARGET=$DEPLOY"|' \
+            "$GITHUB_WORKSPACE/tools/build_qios_uiscene.sh" > "$PROJ/tools/build_qios_uiscene.sh"
+          chmod +x "$PROJ/tools/build_qios_uiscene.sh"
+          diff "$GITHUB_WORKSPACE/tools/build_qios_uiscene.sh" "$PROJ/tools/build_qios_uiscene.sh" || true
+          grep -q '^BUILD_DIR="$FIXED_BUILD_DIR"' "$PROJ/tools/build_qios_uiscene.sh"
+          grep -q 'QMAKE_IOS_DEPLOYMENT_TARGET=$DEPLOY' "$PROJ/tools/build_qios_uiscene.sh"
+
+      - name: Build base and a11y, release and debug
+        run: |
+          for variant in base a11y; do
+            git -C "$QTBASE_SRC" checkout -- .
+            git -C "$QTBASE_SRC" apply -p1 "$GITHUB_WORKSPACE/qt-patches/ios/5.15.2/qios-uiscene.patch"
+            if [ "$variant" = a11y ]; then
+              for p in $A11Y_PATCHES; do echo "applying $p"; git -C "$QTBASE_SRC" apply -p1 "$GITHUB_WORKSPACE/$p"; done
+            fi
+            git -C "$QTBASE_SRC" diff --stat | tail -1
+            mkdir -p "$OUT/$variant"
+            for cfg in release debug; do
+              rm -rf "$FIXED_BUILD_DIR"
+              ( cd "$PROJ" && BUILD_CONFIG=$cfg OUTPUT_DIR="$OUT/$variant" QTBASE_SOURCE_DIR="$QTBASE_SRC" \
+                  QT_IOS_DIR=/Users/cagnulein/Qt/5.15.2/ios ./tools/build_qios_uiscene.sh ) > "$OUT/$variant/build-$cfg.log" 2>&1 \
+                || { tail -50 "$OUT/$variant/build-$cfg.log"; exit 1; }
+              tail -1 "$OUT/$variant/build-$cfg.log"
+            done
+          done
+          ls -lR "$OUT"
+
+      - name: Compare
+        run: |
+          B="$GITHUB_WORKSPACE/qt-patches/ios/5.15.2/binary"
+          C=.github/t782/compare_qios.py
+          {
+            echo "# T-323 libqios rebuild"
+            echo
+            echo '```'; cat "$OUT/toolchain.txt"; echo '```'
+            echo
+            for lib in libqios.a libqios_debug.a; do
+              # T-323: the committed archives of the branch are the four patches of T-782 - against a11y (five)
+              # only quiaccessibilityelement.o may differ
+              python3 $C "$B/$lib" "$OUT/a11y/$lib" --summary --title "binary/$lib (four patches, committed) vs a11y (five, rebuilt here)" || true
+              echo
+              python3 $C "$OUT/base/$lib" "$OUT/a11y/$lib" --summary --title "base vs a11y ($lib, same compiler)" || true
+              echo
+            done
+            cp /Users/cagnulein/Qt/5.15.2/ios/plugins/platforms/libqios.a "$OUT/qt-package-libqios.a"
+            cmp -s "$B/libqios.a" "$OUT/qt-package-libqios.a" && echo "cmp binary/libqios.a vs Qt package libqios.a: identical" \
+              || python3 $C "$B/libqios.a" "$OUT/qt-package-libqios.a" --summary --title "binary/libqios.a vs Qt package" || true
+          } > "$OUT/report.md"
+          python3 $C "$B/libqios.a" "$OUT/base/libqios.a" --title "binary/libqios.a vs base, every part" > "$OUT/report-release-full.md" || true
+          cat "$OUT/report.md"
+          cat "$OUT/report.md" >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: t323-qios
+          path: /tmp/t323-out/
+          retention-days: 30
