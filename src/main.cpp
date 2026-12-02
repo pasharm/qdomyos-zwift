@@ -2007,9 +2007,13 @@ int main(int argc, char *argv[]) {
         // Expose FileSearcher for fast recursive file searching
         FileSearcher fileSearcher;
         engine.rootContext()->setContextProperty("fileSearcher", &fileSearcher);
-        // personal: the newer beta build (UiBetaUpdate.qml)
+        // personal: the newer beta build (UiBetaUpdate.qml). Android only: the committed Xcode project has no
+        // betaupdate.cpp, an iOS build of this branch fails to link ("vtable for BetaUpdate", T-796, run 46777361762);
+        // UiBetaUpdate.qml is active on Android only and checks typeof betaUpdate
+#ifdef Q_OS_ANDROID
         BetaUpdate betaUpdate;
         engine.rootContext()->setContextProperty("betaUpdate", &betaUpdate);
+#endif
 
 #if defined(Q_OS_ANDROID) && QT_VERSION < QT_VERSION_CHECK(5, 15, 9)
         androidAccessibility::registerOverQt();
