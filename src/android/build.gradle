@@ -189,7 +189,7 @@ android {
     defaultConfig {
         // FunRun as an app of its own next to the QZ app: the same build with another id and name
         // (-PfunrunAppId=io.github.stev2020.questrun -PfunrunAppLabel=Kvestrun); the code keeps its namespace
-        applicationId = project.findProperty('funrunAppId') ?: "org.cagnulen.qdomyoszwift"
+        applicationId = project.findProperty('funrunAppId') ?: "org.cagnulen.qdomyoszwift.t581"
         manifestPlaceholders = [appLabel: project.findProperty('funrunAppLabel') ?: "Kvestrun"]
         resConfig "en"
         minSdk 21
