@@ -1034,6 +1034,13 @@ HomeForm {
         parent: gridBox
         z: 10
         radius: 12
+        // The layer (the shadow) stays on while the tooltip is hidden. A press on the tooltip closes
+        // it inside the delivery of that press, and in Qt 5 the shadow items are targets of the touch
+        // too (they accept touch by default): "layer.enabled: visible" of UiMenuBackground deleted them
+        // there and the next step of the delivery called into a deleted item - QZ crashed (6T, emulator
+        // 46834474359). QTBUG-91272, fixed in Qt 6.5.5/6.6.3/6.7 (qtdeclarative 10536ea750). Anything
+        // here that hides on a press keeps its items alive until the delivery is over
+        layer.enabled: window.ui.modern
         visible: tileInfoBadge !== null && tileInfoEntry !== null
         readonly property point badgeAt: tileInfoBadge ? tileInfoBadge.mapToItem(gridBox, tileInfoBadge.width / 2, 0)
                                                        : Qt.point(0, 0)
@@ -1059,6 +1066,10 @@ HomeForm {
                 font.pixelSize: window.ui.fontLabelLarge
                 font.weight: Font.Medium
                 wrapMode: Text.Wrap
+                // a Text of Qt 5 without these is not in the accessibility tree (6T dump: the tooltip
+                // on the screen, its texts nowhere in the tree)
+                Accessible.role: Accessible.StaticText
+                Accessible.name: text
             }
             Text {
                 id: tileInfoText
@@ -1068,6 +1079,8 @@ HomeForm {
                 color: window.ui.textMuted
                 font.pixelSize: window.ui.fontLabelLarge
                 wrapMode: Text.Wrap
+                Accessible.role: Accessible.StaticText
+                Accessible.name: text
             }
         }
     }
