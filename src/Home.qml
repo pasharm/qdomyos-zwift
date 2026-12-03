@@ -848,14 +848,33 @@ HomeForm {
         width: gridView.width
         readonly property int rows: Math.ceil(hiddenTileList.length / gridView.tileColumns)
         height: editAddTiles.y + rows * gridView.cellHeight + 16
+        // T-809: the section lies on its own surface, the whole width of the page with the corners
+        // of a Material 3 bottom sheet (28), instead of a thin divider: "here they stand" and "take
+        // them from here" are told apart by the surface. It goes on below the section to the bottom
+        // of the page (gridBox clips it), so a short list does not end in mid screen
         Rectangle {
+            id: editAddBand
+            x: -gridView.x
+            y: editAddDivider.y - 4
+            width: gridBox.width
+            height: editAddSection.height - y + gridBox.height
+            radius: 28
+            color: window.ui.surfaceHigh
+            Rectangle {
+                y: 28
+                width: parent.width
+                height: parent.height - 28
+                color: parent.color
+            }
+            Accessible.ignored: true
+        }
+        // The place of the old divider: the title and the hint keep their distances from it
+        Item {
             id: editAddDivider
             x: window.contentSideMargin - gridView.x
             y: 12
             width: gridBox.width - 2 * window.contentSideMargin
             height: 1
-            color: window.ui.outline
-            Accessible.ignored: true
         }
         Text {
             id: editAddTitle
@@ -898,18 +917,20 @@ HomeForm {
                     width: gridView.cellWidth - gridView.tileGap
                     height: 125 * zoom
 
-                    // The tile as it will look once added, dimmed (Material 3 disabled content 38 %,
-                    // the card a little more): its icon, name and the value of this ride
+                    // The tile as it will look once added: its icon, name and the value of this ride.
+                    // T-809: an outlined card of Material 3 (the surface of the section, a 1 dp
+                    // outline, no shadow) next to the white cards of the tiles above, and not dimmed:
+                    // dimming says "disabled" in Material 3, and these cards take a tap. The value is
+                    // in the secondary colour – a sample, not the data of the ride
                     Item {
                         anchors.fill: parent
-                        opacity: 0.45
                         UiFrame {
                             id: hiddenCard
                             width: parent.width - 2 * hiddenTile.zoom
                             height: 123 * hiddenTile.zoom
                             radius: 16 * hiddenTile.zoom
-                            fill: window.ui.surface
-                            stroke: window.ui.alpha(window.ui.textMain, 0.06)
+                            fill: window.ui.surfaceHigh
+                            stroke: window.ui.outline
                             strokeWidth: 1
                             Accessible.ignored: true
                         }
@@ -948,7 +969,7 @@ HomeForm {
                             width: Math.max(40, hiddenCard.width - 20 * hiddenTile.zoom)
                             height: 50 * hiddenTile.zoom
                             text: !hiddenTile.tile ? "" : hiddenTile.tile.largeButton ? hiddenTile.tile.largeButtonLabel : hiddenTile.tile.value
-                            color: window.ui.textMain
+                            color: window.ui.textMuted
                             horizontalAlignment: Text.AlignHCenter
                             verticalAlignment: Text.AlignVCenter
                             font.pointSize: (hiddenTile.tile && hiddenTile.tile.valueFontSize > 0 ? hiddenTile.tile.valueFontSize : 36) * hiddenTile.zoom
@@ -1007,7 +1028,7 @@ HomeForm {
                             width: 28
                             height: 28
                             radius: 14
-                            color: Qt.tint(window.ui.surface, window.ui.alpha(window.ui.accent, 0.16))
+                            color: Qt.tint(window.ui.surfaceHigh, window.ui.alpha(window.ui.accent, 0.16))
                             // "i" of a dot and a bar: the icon font has the info sign only in a circle
                             Rectangle {
                                 anchors.horizontalCenter: parent.horizontalCenter
