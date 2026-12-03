@@ -37,6 +37,13 @@
     html.modern #resizeHandle { border-bottom-right-radius: 15px !important; color: var(--qz-text) !important;
                                 background: linear-gradient(135deg, transparent 50%, var(--qz-outline) 50%) !important; }
     html.modern #chartContainer { border-radius: 12px !important; background: var(--qz-surface); }
+    /* Credits of a build without an ion key (see qzCredits below): top left, where no panel is; the
+       text only - no Cesium logo and no "Data attribution" link that opens a pop-up */
+    #qzCredits { position: absolute; top: 4px; left: 4px; z-index: 1; padding: 1px 4px; border-radius: 2px;
+                 background: rgba(255, 255, 255, 0.7); color: #333; font: 11px sans-serif; pointer-events: none; }
+    #qzCredits .cesium-widget-credits { position: static; display: inline; padding: 0; color: inherit;
+                                        font-size: inherit; text-shadow: none; }
+    #qzCredits .cesium-credit-logoContainer, #qzCredits .cesium-credit-expand-link { display: none !important; }
   </style>
 </head>
 <body>
@@ -63,15 +70,42 @@
     if (qzHasIonKey) {
       viewerOptions.terrainProvider = Cesium.createWorldTerrain();
     } else {
+      // Cesium's own token is revoked too (401); left in place, the search button of the viewer
+      // would put Cesium's long "default ion access token" notice into the credits on the map
+      Cesium.Ion.defaultAccessToken = '';
       const imageryModels = Cesium.createDefaultImageryProviderViewModels();
       const terrainModels = Cesium.createDefaultTerrainProviderViewModels();
       viewerOptions.imageryProviderViewModels = imageryModels;
       viewerOptions.terrainProviderViewModels = terrainModels;
       // The name has soft hyphens in it ("Open\u00adStreet\u00adMap" in Cesium 1.94). If either
       // model is not found, the picker selects its first one, as before this change.
-      viewerOptions.selectedImageryProviderViewModel = imageryModels.find(function (model) {
+      const osmIndex = imageryModels.findIndex(function (model) {
         return model.name.split('\u00ad').join('') === 'OpenStreetMap';
       });
+      if (osmIndex >= 0) {
+        // The OpenStreetMap tiles must show the "OpenStreetMap contributors" copyright on the map. Cesium 1.94
+        // gives its OSM layer an outdated credit that is shown only in a pop-up, and this page hides
+        // Cesium's credit bar - so the same layer with an on-screen credit, in its own box
+        // (qzCredits). Plain text, not a link: a link would take the map page away in the app.
+        const osm = imageryModels[osmIndex];
+        imageryModels[osmIndex] = new Cesium.ProviderViewModel({
+          name: osm.name,
+          tooltip: osm.tooltip,
+          iconUrl: osm.iconUrl,
+          category: osm.category,
+          creationFunction: function () {
+            return new Cesium.OpenStreetMapImageryProvider({
+              url: 'https://tile.openstreetmap.org/',
+              credit: new Cesium.Credit('\u00a9 OpenStreetMap contributors', true)
+            });
+          }
+        });
+        viewerOptions.selectedImageryProviderViewModel = imageryModels[osmIndex];
+        const credits = document.createElement('div');
+        credits.id = 'qzCredits';
+        document.body.appendChild(credits);
+        viewerOptions.creditContainer = credits;
+      }
       viewerOptions.selectedTerrainProviderViewModel = terrainModels.find(function (model) {
         return model.name === 'WGS84 Ellipsoid';
       });
@@ -305,6 +339,11 @@ Promise.resolve(
 							}
 						)).then(function(dataSource) {
 							// Add start and end markers
+							// Over the plain ellipsoid (a build without an ion key) the ground is at height 0,
+							// not at the elevation of the GPX, and the markers would float that high above it
+							const markerGround = function (cartographic) {
+								return viewer.terrainProvider instanceof Cesium.EllipsoidTerrainProvider ? 0 : cartographic.height;
+							};
 							const entities = dataSource.entities.values;
 							if (entities.length > 0) {
 								// Find the polyline entity (the track)
@@ -314,7 +353,7 @@ Promise.resolve(
 									if (positions.length > 0) {
 										// Add start marker (green) - elevated 45m above ground
 										const startPos = Cesium.Cartographic.fromCartesian(positions[0]);
-										const elevatedStartPos = Cesium.Cartesian3.fromRadians(startPos.longitude, startPos.latitude, startPos.height + 45);
+										const elevatedStartPos = Cesium.Cartesian3.fromRadians(startPos.longitude, startPos.latitude, markerGround(startPos) + 45);
 										viewer.entities.add({
 											position: elevatedStartPos,
 											billboard: {
@@ -337,7 +376,7 @@ Promise.resolve(
 										
 										// Add end marker (red) - elevated 45m above ground
 										const endPos = Cesium.Cartographic.fromCartesian(positions[positions.length - 1]);
-										const elevatedEndPos = Cesium.Cartesian3.fromRadians(endPos.longitude, endPos.latitude, endPos.height + 45);
+										const elevatedEndPos = Cesium.Cartesian3.fromRadians(endPos.longitude, endPos.latitude, markerGround(endPos) + 45);
 										viewer.entities.add({
 											position: elevatedEndPos,
 											billboard: {
