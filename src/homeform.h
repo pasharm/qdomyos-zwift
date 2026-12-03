@@ -1005,7 +1005,6 @@ public:
     Q_INVOKABLE void setAppLanguage(const QString &language);
     static void loadAppTranslation(const QString &language);
     Q_INVOKABLE void moveTile(QString name, int newIndex, int oldIndex);
-    DataObject *tileFromName(QString name);
     // T-784, edit mode of the home page: the tiles of this device type that are off, and a tile
     // (modelData of the grid or of hiddenTiles()) on, at the end, or off
     Q_INVOKABLE QVariantList hiddenTiles();
