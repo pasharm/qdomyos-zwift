@@ -290,6 +290,8 @@ class homeform : public QObject {
     Q_INVOKABLE bool bluetoothSearchOff();
     // says a toast to the screen reader (TalkBack, VoiceOver), when one is on
     Q_INVOKABLE void announceForAccessibility(const QString &text);
+    // TalkBack's focus to an item of the page, when TalkBack is on (Android only)
+    Q_INVOKABLE void accessibilityFocus(QObject *item);
     // Tap on the Bluetooth icon: search right away, or when Android allows it again (with a toast saying when)
     Q_INVOKABLE void bluetoothSearchNow();
     // Seconds to the next automatic search, the countdown of the status line; 0 while a search runs
@@ -1005,11 +1007,11 @@ public:
     Q_INVOKABLE void setAppLanguage(const QString &language);
     static void loadAppTranslation(const QString &language);
     Q_INVOKABLE void moveTile(QString name, int newIndex, int oldIndex);
-    // T-784, edit mode of the home page: the tiles of this device type that are off, and a tile
+    // Edit mode of the home page: the tiles of this device type that are off, and a tile
     // (modelData of the grid or of hiddenTiles()) on, at the end, or off
     Q_INVOKABLE QVariantList hiddenTiles();
     Q_INVOKABLE void setTileEnabled(QObject *tile, bool enabled);
-    // T-796: the settings key that turns the tile on (tile_*_enabled), empty for a tile without one
+    // The settings key that turns the tile on (tile_*_enabled), empty for a tile without one
     Q_INVOKABLE QString tileEnabledKey(QObject *tile) const;
 
     QList<double> workout_watt_points() {
@@ -1268,7 +1270,7 @@ public:
     void setHrZoneTileNames(bool individualMode);
     bool fillTiles(QList<QObject *> &list, bool all);
     void addTile(QList<QObject *> &list, DataObject *tile, const QString &enabledKey, const QString &orderKey);
-    // the enabled and order keys of each tile sortTiles() has met (T-784)
+    // the enabled and order keys of each tile sortTiles() has met
     QHash<QObject *, QPair<QString, QString>> m_tileKeys;
     TemplateInfoSenderBuilder *userTemplateManager = nullptr;
     TemplateInfoSenderBuilder *innerTemplateManager = nullptr;

@@ -1804,7 +1804,7 @@ ApplicationWindow {
         opacity: window.rootReady ? 1 : 0
         property bool settingsPageActive: stackView.currentItem && typeof stackView.currentItem.showSettingsSearch === "function"
         // The map, video and chart buttons: everywhere in the classic look, on the home page only
-        // in the modern one (T-446), and not in its edit mode of the tiles (T-784: Done only)
+        // in the modern one (T-446), and not in its edit mode of the tiles (Done only)
         readonly property bool workoutButtonsShown: !window.ui.modern || (stackView.depth === 1 && !window.lockTiles)
         // Modern look: load and save belong to the settings page itself. The pages opened from
         // it (the settings files of the load button among them) kept both, and load could open
@@ -2144,7 +2144,7 @@ ApplicationWindow {
 
         ToolButton {
             id: toolButtonLockTiles
-            // Modern look, edit mode of the home page (T-784): the lock is a small filled "Done"
+            // Modern look, edit mode of the home page: the lock is a small filled "Done"
             // button (Material 3, 32 high), the only one on the right, so the way out is in sight
             readonly property bool editDone: window.ui.modern && window.lockTiles
             // the name says what a tap does, like auto resistance: lockTiles is the move mode
@@ -2163,7 +2163,7 @@ ApplicationWindow {
                 width: 12 + 18 + 8 + lockDoneText.implicitWidth + 16
                 height: Math.max(32, lockDoneText.implicitHeight + 6)
                 radius: height / 2
-                color: toolButtonLockTiles.down ? Qt.tint(window.ui.accent, window.ui.alpha(window.ui.accentInk, 0.12)) : window.ui.accent
+                color: toolButtonLockTiles.down ? Qt.tint(window.ui.accent, window.ui.alpha(window.ui.accentInk, 0.10)) : window.ui.accent
                 UiIcon {
                     x: 12
                     anchors.verticalCenter: parent.verticalCenter
@@ -2213,7 +2213,7 @@ ApplicationWindow {
             anchors.verticalCenter: parent.verticalCenter
             // Modern look: a workout control, on the home page only and while the equipment is
             // connected (before that there is no resistance to follow)
-            // Not in the edit mode of the home page (T-784): Done is the only button there
+            // Not in the edit mode of the home page: Done is the only button there
             visible: window.ui.modern ? stackView.depth === 1 && typeof rootItem !== "undefined" && !rootItem.labelHelp && window.equipmentConnected
                                         && !window.lockTiles
                                       : !headerToolbar.settingsPageActive

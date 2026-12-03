@@ -320,6 +320,38 @@ Would you like to enable the required services?</source>
         <source>Give load control back to the app</source>
         <translation>Kembalikan kendali beban ke aplikasi</translation>
     </message>
+    <message>
+        <source>Tile size</source>
+        <translation>Ukuran ubin</translation>
+    </message>
+    <message>
+        <source>Tiles per row: %1</source>
+        <translation>Ubin per baris: %1</translation>
+    </message>
+    <message>
+        <source>Larger tiles</source>
+        <translation>Ubin lebih besar</translation>
+    </message>
+    <message>
+        <source>Smaller tiles</source>
+        <translation>Ubin lebih kecil</translation>
+    </message>
+    <message>
+        <source>Available tiles</source>
+        <translation>Ubin yang tersedia</translation>
+    </message>
+    <message>
+        <source>Tap a tile to add it at the end</source>
+        <translation>Ketuk ubin untuk menambahkannya di akhir</translation>
+    </message>
+    <message>
+        <source>Add tile: %1</source>
+        <translation>Tambah ubin: %1</translation>
+    </message>
+    <message>
+        <source>Remove tile: %1</source>
+        <translation>Hapus ubin: %1</translation>
+    </message>
 </context>
 <context>
     <name>HomeForm.ui</name>
@@ -4877,6 +4909,10 @@ Jika memilih Tidak, QZ mengaktifkan Without Wheel Diameter Protocol (Pengaturan 
     <message>
         <source>Rower</source>
         <translation>Mesin dayung</translation>
+    </message>
+    <message>
+        <source>Done</source>
+        <translation>Selesai</translation>
     </message>
 </context>
 <context>

@@ -62,6 +62,11 @@ HomeForm {
     // would do nothing on a bike or a rower: the rider is asked until Apply, then not again until Auto Resistance
     // is toggled (homeform::resistanceTilePressed)
     function tileButtonPressed(kind, name) {
+        // Modern look, edit mode: the buttons of the tiles are dimmed and do nothing. A finger never
+        // reaches them (loc takes the presses), but a screen reader calls Accessible.onPressAction,
+        // which does not look at enabled
+        if (editMode)
+            return
         var result = rootItem.resistanceTilePressed(kind, name)
         if (result === 2) {
             autoResistanceOffDialog.kind = kind
@@ -580,9 +585,21 @@ HomeForm {
         console.log("home.qml completed");
     }
 
-    // Modern look, edit mode of the home page (T-784): the lock of the toolbar turns into Done,
+    // Modern look: some tile icons are plain black and some plain white, so either kind gets
+    // lost on one of the themes: those are painted in the text colour (the tiles and the tiles
+    // to add). Coloured icons (heart, watt, kcal, resistance) stay as they are
+    readonly property var monoIcons: ["cadence", "clock", "elevationgain", "fan", "inclination",
+                                      "joul", "odometer", "pace", "speed"]
+    function monoTileIcon(source) {
+        // the file name of the icon without the folder and ".png"
+        var s = String(source)
+        var name = s.substring(s.lastIndexOf("/") + 1)
+        return name.endsWith(".png") && monoIcons.indexOf(name.substring(0, name.length - 4)) >= 0
+    }
+
+    // Modern look, edit mode of the home page: the lock of the toolbar turns into Done,
     // the tile size row is above the tiles, each tile has a remove button and a drag handle, and
-    // the tiles that are off come below a divider, dimmed, to add at the end with a tap
+    // the tiles that are off come below them, in a section of their own, to add at the end with a tap
     readonly property bool editMode: window.ui.modern && window.lockTiles
     property var hiddenTileList: []
     function refreshHiddenTiles() {
@@ -591,6 +608,9 @@ HomeForm {
     onEditModeChanged: {
         refreshHiddenTiles()
         tileInfoBadge = null
+        // a place kept for a sort that has not come (the tile was not found) is not for a later one
+        keptContentY = NaN
+        keptFocus = null
         if (editMode)
             loadTileLabels()
     }
@@ -598,7 +618,8 @@ HomeForm {
     // Edit mode (T-796): an "i" on the tiles whose name says less than their label in the tile
     // settings (a short form, no name at all); a tap shows that label and the description of the tile
     // section there 1:1. Both come from the settings catalog (its English text,
-    // translated by the context of the tile settings page, as the settings search does it)
+    // translated by the context of the tile settings page, as the settings search does it). The add
+    // and remove buttons name the button tiles by the same label (tileEditName)
     property var tileLabels: ({})
     property bool tileLabelsAsked: false
     function loadTileLabels() {
@@ -696,11 +717,50 @@ HomeForm {
             showTileInfo(badge, tile, entry)
     }
     // A tile added or removed: sortTiles() sets a new appModel and the grid goes back to its top
-    // (emulator, run 46345922602: after "+" the page jumped up). The place of the page is kept
+    // (after "+" the page jumped up). The place of the page is kept
     property real keptContentY: NaN
-    function setTileEnabled(tile, enabled) {
+    // The add or remove button that was pressed is gone with the old model, and TalkBack went back
+    // to the top of the page: the focus goes to the button now in its place - the next tile to add,
+    // the next tile to remove - or to the last of its list (focusAfterSort)
+    property var keptFocus: null
+    function setTileEnabled(tile, enabled, index) {
         keptContentY = gridView.contentY
+        keptFocus = { adds: enabled, index: index }
         rootItem.setTileEnabled(tile, enabled)
+    }
+    // the add or remove button (editAdds, editIndex) in item, or null
+    function findEditButton(item, adds, index) {
+        for (var i = 0; i < item.children.length; i++) {
+            var c = item.children[i]
+            if (c.editControl === true && c.visible && c.editAdds === adds && c.editIndex === index)
+                return c
+            var r = findEditButton(c, adds, index)
+            if (r)
+                return r
+        }
+        return null
+    }
+    function focusAfterSort() {
+        var f = keptFocus
+        keptFocus = null
+        if (!f || !editMode)
+            return
+        var tiles = appModel && appModel.length !== undefined ? appModel.length : 0
+        var adds = f.adds
+        var count = adds ? hiddenTileList.length : tiles
+        var index = Math.min(f.index, count - 1)
+        if (count === 0) {
+            // the last tile to add was added: the remove button of that tile, the last one; the last tile
+            // of the page was removed: the add button of that tile, the first one
+            adds = !adds
+            count = adds ? hiddenTileList.length : tiles
+            index = adds ? 0 : count - 1
+        }
+        if (count === 0)
+            return
+        var b = findEditButton(gridView.contentItem, adds, index)
+        if (b)
+            rootItem.accessibilityFocus(b)
     }
     Connections {
         target: typeof rootItem !== "undefined" ? rootItem : null
@@ -711,9 +771,13 @@ HomeForm {
             if (!isNaN(keptContentY)) {
                 var y = keptContentY
                 keptContentY = NaN
-                // after the grid has laid out the new model and the footer its new height
-                Qt.callLater(function() { gridView.contentY = gridView.clampContentY(y) })
+                // the new model and the new height of the footer are in the grid already (both set
+                // before this signal); forceLayout() makes sure nothing is left to lay out before
+                // clampContentY() reads the bounds of the new list
+                gridView.forceLayout()
+                gridView.contentY = gridView.clampContentY(y)
             }
+            focusAfterSort()
         }
     }
     // The tile size of the settings (ui_zoom), in steps of 5 %: through the same path as the
@@ -841,16 +905,16 @@ HomeForm {
         }
     }
 
-    // The tiles that are off: in the footer of the grid while editing, below a divider
+    // The tiles that are off: in the footer of the grid while editing
     Item {
         id: editAddSection
         visible: editMode && hiddenTileList.length > 0
         width: gridView.width
         readonly property int rows: Math.ceil(hiddenTileList.length / gridView.tileColumns)
         height: editAddTiles.y + rows * gridView.cellHeight + 16
-        // T-809: the section lies on its own surface, the whole width of the page with the corners
-        // of a Material 3 bottom sheet (28), instead of a thin divider: "here they stand" and "take
-        // them from here" are told apart by the surface. It goes on below the section to the bottom
+        // The section lies on its own surface, the whole width of the page with the corners of a
+        // Material 3 bottom sheet (28): "here they stand" and "take them from here" are told apart
+        // by the surface. It goes on below the section to the bottom
         // of the page (gridBox clips it), so a short list does not end in mid screen
         Rectangle {
             id: editAddBand
@@ -868,7 +932,7 @@ HomeForm {
             }
             Accessible.ignored: true
         }
-        // The place of the old divider: the title and the hint keep their distances from it
+        // The top line of the section: the title and the hint are placed from it
         Item {
             id: editAddDivider
             x: window.contentSideMargin - gridView.x
@@ -911,14 +975,16 @@ HomeForm {
                     readonly property real zoom: settings.ui_zoom / 100
                     readonly property var tile: modelData
                     property bool editControl: true
-                    function editAction() { setTileEnabled(tile, true) }
+                    readonly property bool editAdds: true
+                    readonly property int editIndex: index
+                    function editAction() { setTileEnabled(tile, true, index) }
                     x: (index % gridView.tileColumns) * gridView.cellWidth
                     y: Math.floor(index / gridView.tileColumns) * gridView.cellHeight
                     width: gridView.cellWidth - gridView.tileGap
                     height: 125 * zoom
 
                     // The tile as it will look once added: its icon, name and the value of this ride.
-                    // T-809: an outlined card of Material 3 (the surface of the section, a 1 dp
+                    // An outlined card of Material 3 (the surface of the section, a 1 dp
                     // outline, no shadow) next to the white cards of the tiles above, and not dimmed:
                     // dimming says "disabled" in Material 3, and these cards take a tap. The value is
                     // in the secondary colour – a sample, not the data of the ride
@@ -945,7 +1011,7 @@ HomeForm {
                             smooth: true
                             visible: settings.theme_tile_icon_enabled
                             Accessible.ignored: true
-                            readonly property bool mono: /\/(cadence|clock|elevationgain|fan|inclination|joul|odometer|pace|speed)\.png$/.test(String(source))
+                            readonly property bool mono: monoTileIcon(source)
                             layer.enabled: mono
                             layer.effect: ColorOverlay { color: window.ui.textMuted }
                         }
@@ -993,20 +1059,21 @@ HomeForm {
                             Accessible.ignored: true
                         }
                     }
-                    // "+" where the remove button of the tiles above is: one place for both
+                    // "+" where the remove button of the tiles above is, of its size: one place for both
                     Rectangle {
-                        x: hiddenCard.width - 8 - width
-                        y: 8
-                        width: 28
-                        height: 28
-                        radius: 14
+                        readonly property real s: Math.min(1, Math.max(hiddenTile.zoom, 0.75))
+                        x: hiddenCard.width - 22 * s - width / 2
+                        y: 22 * s - height / 2
+                        width: 28 * s
+                        height: width
+                        radius: width / 2
                         color: window.ui.ok
                         UiIcon {
                             anchors.centerIn: parent
-                            width: 18
-                            height: 18
+                            width: 18 * parent.s
+                            height: width
                             name: "add"
-                            // style-check: ok the ink of a filled ok/danger badge, there is no okInk
+                            // the mark of a filled ok/danger badge (there is no okInk)
                             color: window.ui.dangerInk
                         }
                         Accessible.ignored: true
@@ -1197,7 +1264,7 @@ HomeForm {
         // (HomeForm modernTilesTop); with the top bar off a smaller gap when the status line is
         // not shown
         readonly property real barRoom: window.lockTiles ? 0 : headerToolbar.contentHeight
-        // Modern look, edit mode (T-784): the tile size row with 8 above and below it
+        // Modern look, edit mode: the tile size row with 8 above and below it
         readonly property real editRoom: editSizeCard.height + 16
         readonly property real rowsRoom: window.lockTiles ? (window.ui.modern ? editRoom : 0)
                                          : barRoom + (modernControlsShown ? modernTilesTop
@@ -1213,17 +1280,17 @@ HomeForm {
                 editSizeCard.parent = this
             }
         }
-        // Modern look, edit mode (T-784): the tiles that are off, below the tiles
+        // Modern look, edit mode: the tiles that are off, below the tiles
         footer: Item {
             width: gridView.width
             height: editAddSection.visible ? editAddSection.height : 0
             Component.onCompleted: editAddSection.parent = this
         }
-        // Modern look, edit mode (T-784): deep in the tiles to add the page lies more than two rows
+        // Modern look, edit mode: deep in the tiles to add the page lies more than two rows
         // below the last tile, and Qt 5.15 GridView loops then: such a jump drops the delegates and
         // makes the last row again (qquickgridview.cpp v5.15.0:495-510), the cleanup keeps one of
         // them (588-610), and a new delegate asks for another fill a frame later
-        // (qquickitemview.cpp:1801-1808) - delegates made and dropped for ever, the window never idles.
+        // (qquickitemview.cpp v5.15.0:1801-1808) - delegates made and dropped for ever, the window never idles.
         // The same in 6.8.2 (qquickgridview.cpp:481-496). A cache as tall as the section keeps the
         // tiles within reach, so the jump never comes. Any other room under the tiles in the edit
         // mode needs to be in here too. 320 - the default of Qt
@@ -1255,6 +1322,9 @@ HomeForm {
         // Modern look before connection: the grid is still empty and the "searching" state
         // (HomeForm modernEmpty) is in its header: the grid does not scroll then, the state does
         interactive: !window.lockTiles && !(window.ui.modern && rootItem.labelHelp)
+        // Modern look, edit mode: loc scrolls the grid, which is not interactive; main.cpp (Android)
+        // scrolls it to the item TalkBack moves to, as an interactive one
+        readonly property bool scrolledByPage: editMode
         id: gridView
         objectName: "gridview"
 
@@ -1422,6 +1492,9 @@ HomeForm {
                 id: modernTile
                 anchors.fill: parent
                 readonly property real zoom: settings.ui_zoom / 100
+                // Edit mode: the remove circle and the drag handle get smaller with a tile below 100 %, to
+                // 75 % at most - at a fixed size they covered each other and the value at 50-55 %
+                readonly property real badgeScale: Math.min(1, Math.max(zoom, 0.75))
                 readonly property bool zoned: !largeButton && valueFontColor !== "white"
 
                 // UiFrame, not Rectangle.border: a thin border breaks up on Android
@@ -1459,10 +1532,7 @@ HomeForm {
                     smooth: true
                     visible: settings.theme_tile_icon_enabled && !largeButton
                     Accessible.ignored: true
-                    // Some tile icons are plain black and some plain white, so either kind
-                    // gets lost on one of the themes: paint those in the text colour.
-                    // Coloured icons (heart, watt, kcal, resistance) stay as they are.
-                    readonly property bool mono: /\/(cadence|clock|elevationgain|fan|inclination|joul|odometer|pace|speed)\.png$/.test(String(source))
+                    readonly property bool mono: monoTileIcon(source)
                     layer.enabled: mono
                     layer.effect: ColorOverlay { color: window.ui.textMuted }
                 }
@@ -1556,7 +1626,8 @@ HomeForm {
                     Accessible.name: text
                     Accessible.description: qsTr("Give load control back to the app")
                     Accessible.focusable: true
-                    Accessible.onPressAction: { rootItem.releaseTargetPower() }
+                    // edit mode: as the value buttons, nothing (see tileButtonPressed)
+                    Accessible.onPressAction: { if (!editMode) rootItem.releaseTargetPower() }
                 }
 
                 RoundButton {
@@ -1564,9 +1635,10 @@ HomeForm {
                     objectName: minusName
                     autoRepeat: true
                     visible: writable && !largeButton
-                    // edit mode (T-784): loc takes the presses, the value buttons do nothing
+                    // edit mode: loc takes the presses, the value buttons do nothing
                     // then: dimmed as a disabled control of Material 3
                     opacity: editMode ? 0.38 : 1
+                    enabled: !editMode
                     // A touch area of 64 x 80, easier to hit while riding, around the circle as it
                     // always looked: 32 (a 44 button less the 6 insets of Material), 12 from the
                     // edge, on the value's centre
@@ -1611,6 +1683,7 @@ HomeForm {
                     autoRepeat: true
                     visible: writable && !largeButton
                     opacity: editMode ? 0.38 : 1
+                    enabled: !editMode
                     // A touch area of 64 x 80, easier to hit while riding, around the circle as it
                     // always looked: 32 (a 44 button less the 6 insets of Material), 12 from the
                     // edge, on the value's centre
@@ -1654,6 +1727,8 @@ HomeForm {
                     objectName: identificator
                     autoRepeat: true
                     visible: largeButton
+                    // edit mode: does nothing (tileButtonPressed); a screen reader says so
+                    enabled: !editMode
                     width: modernTile.width - 2 * modernTile.zoom
                     height: 123 * modernTile.zoom
                     onClicked: tileButtonPressed("large", objectName)
@@ -1679,22 +1754,22 @@ HomeForm {
                     Accessible.onPressAction: { tileButtonPressed("large", objectName) }
                 }
 
-                // Edit mode (T-784): the drag handle in the bottom right corner, over the second
+                // Edit mode: the drag handle in the bottom right corner, over the second
                 // line if it is long (the handle matters more), on a disc of the card colour
                 Rectangle {
                     visible: editMode
-                    x: modernCard.width - 8 - 12 - width / 2
-                    y: modernCard.height - 8 - 12 - height / 2
-                    width: 32
-                    height: 32
-                    radius: 16
+                    x: modernCard.width - 20 * modernTile.badgeScale - width / 2
+                    y: modernCard.height - 20 * modernTile.badgeScale - height / 2
+                    width: 32 * modernTile.badgeScale
+                    height: width
+                    radius: width / 2
                     color: largeButton ? "transparent" : window.ui.surface
                     UiIcon {
                         anchors.centerIn: parent
-                        width: 24
-                        height: 24
+                        width: 24 * modernTile.badgeScale
+                        height: width
                         name: "drag_indicator"
-                        // style-check: ok "white" as the label of the large button (largeButtonLabel)
+                        // "white" as the label of the large button (largeButtonLabel)
                         color: largeButton ? "white" : window.ui.textMuted
                     }
                     Accessible.ignored: true
@@ -1745,30 +1820,33 @@ HomeForm {
                     Accessible.onPressAction: tileInfoAccessAction(modernInfo, modelData, info)
                 }
 
-                // Edit mode (T-784): remove the tile from the page (it goes to the tiles to add).
-                // 40 of touch around a circle of 28, 8 from the top right corner of the card
+                // Edit mode: remove the tile from the page (it goes to the tiles to add).
+                // 48 of touch around a circle of 28, 8 from the top right corner of the card
                 Item {
                     id: modernRemove
                     property bool editControl: true
-                    function editAction() { setTileEnabled(modelData, false) }
+                    readonly property bool editAdds: false
+                    readonly property int editIndex: index
+                    function editAction() { setTileEnabled(modelData, false, index) }
                     visible: editMode
-                    x: modernCard.width - 2 - width
-                    y: 2
-                    width: 40
-                    height: 40
+                    // the centre of the circle 22 from the top right corner (smaller with the tile, badgeScale)
+                    x: modernCard.width - 22 * modernTile.badgeScale - width / 2
+                    y: 22 * modernTile.badgeScale - height / 2
+                    width: 48
+                    height: 48
                     Rectangle {
                         anchors.centerIn: parent
-                        width: 28
-                        height: 28
-                        radius: 14
-                        // style-check: ok a delete action: the tile leaves the page
+                        width: 28 * modernTile.badgeScale
+                        height: width
+                        radius: width / 2
+                        // a delete action: the tile leaves the page
                         color: window.ui.danger
                         UiIcon {
                             anchors.centerIn: parent
-                            width: 18
-                            height: 18
+                            width: 18 * modernTile.badgeScale
+                            height: width
                             name: "remove"
-                            // style-check: ok the ink of the delete badge
+                            // the mark of the delete badge
                             color: window.ui.dangerInk
                         }
                     }
@@ -2203,7 +2281,7 @@ HomeForm {
         // the end); a press there takes no tile
         function indexAtMouse(mx, my, forDrop) {
             var cols = gridView.tileColumns
-            // Modern look, edit mode (T-784): the header is the tile size row, not a tile
+            // Modern look, edit mode: the header is the tile size row, not a tile
             if (editMode && my + gridView.contentY < 0) return -1
             // The gap above the first row counts as the first row
             var adjustedY = Math.max(0, my + gridView.contentY)
@@ -2213,7 +2291,7 @@ HomeForm {
             var idx = row * cols + col
             // appModel is a list of tiles (a JS array in QML): it has length, not count. With
             // count the check never held, and a press below the last tile (the tiles to add of
-            // the edit mode, T-784) read past the end
+            // the edit mode) read past the end
             var n = appModel.length !== undefined ? appModel.length : appModel.count
             if (idx < 0) return -1
             if (idx >= n) return forDrop ? n : -1
@@ -2225,7 +2303,9 @@ HomeForm {
         anchors.fill: parent
 
         onPressed: {
-            // Modern look, edit mode (T-784): a finger on a flicking page stops it, as a Flickable does
+            // Modern look, edit mode: a finger on a flicking page stops it, as a Flickable does, and
+            // that tap only stops it: no control under the finger is pressed on release
+            stoppedFlick = editMode && gridView.flicking
             if (editMode)
                 gridView.cancelFlick()
             // T-796: a press anywhere closes the tooltip of a tile
@@ -2240,14 +2320,16 @@ HomeForm {
             fingerVelocity = 0
             lastMoveTime = Date.now()
         }
-        // Modern look, edit mode (T-784): the speed of the finger in px/s (down > 0), for the flick
+        // Modern look, edit mode: the speed of the finger in px/s (down > 0), for the flick
         // on release - the grid is not interactive while the tiles are unlocked, loc scrolls it
         property real fingerVelocity: 0
         property real lastMoveTime: 0
         // where the finger came down: a slow scroll moves less than 5 px between two events
         property real pressY: 0
-        // where the long press took the tile: the edge scroll starts from there (T-784)
+        // where the long press took the tile: the edge scroll starts from there
         property real holdY: 0
+        // the press stopped a flick of the page (edit mode)
+        property bool stoppedFlick: false
 
         onPressAndHold: {
             // a hold on the tooltip of a tile takes no tile under it (T-796)
@@ -2267,9 +2349,9 @@ HomeForm {
 
         onReleased: {
             autoScrollTimer.running = false
-            // Modern look, edit mode (T-784): a tap that neither moved a tile nor scrolled goes
+            // Modern look, edit mode: a tap that neither moved a tile nor scrolled goes
             // to the control under it (remove, add, tile size)
-            if (currentId === -1 && !isSwiping && editMode) {
+            if (currentId === -1 && !isSwiping && !stoppedFlick && editMode) {
                 var c = tileInfoPressedOn ? null : editControlAt(gridView.contentItem, mouseX, mouseY)
                 if (c)
                     c.editAction()
@@ -2278,7 +2360,7 @@ HomeForm {
                 var idx = indexAtMouse(mouseX, mouseY, true)
                 if (idx !== -1 && idx !== startIndex) {
                     // moveTile() sorts the tiles again and the new appModel puts the grid back at
-                    // its top (phone, 01.12): the place of the page is kept, as after + and -
+                    // its top: the place of the page is kept, as after + and -
                     if (editMode)
                         keptContentY = gridView.contentY
                     rootItem.moveTile(tileName, idx, startIndex)
@@ -2295,6 +2377,17 @@ HomeForm {
             isSwiping = false
             tileInfoWasFor = null
             tileInfoPressedOn = false
+        }
+
+        // The press taken away (a popup, the app sent to the background): no release comes, so the
+        // edge scroll would run on and the next tap would still carry the held tile
+        onCanceled: {
+            autoScrollTimer.running = false
+            currentId = -1
+            startIndex = -1
+            tileName = ""
+            isSwiping = false
+            stoppedFlick = false
         }
 
         onPositionChanged: {
@@ -2317,10 +2410,9 @@ HomeForm {
             var edgeZone = 80
             var nearBottom = mouseY > gridView.height - edgeZone
             var nearTop = mouseY < edgeZone
-            // Modern look, edit mode (T-784): a tile held by the edge scrolls the page only once the
+            // Modern look, edit mode: a tile held by the edge scrolls the page only once the
             // finger goes on to that edge. A tile of the top row taken by a long press lies in the zone
             // already, and the timer took the page up to its top while the finger stood still
-            // (emulator, TEMP-LOG of run 46693786373: hold at y 67, contentY 918 -> -88 in 65 steps)
             if (editMode) {
                 nearBottom = nearBottom && mouseY > holdY + 16
                 nearTop = nearTop && mouseY < holdY - 16

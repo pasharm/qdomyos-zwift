@@ -320,6 +320,38 @@ Would you like to enable the required services?</source>
         <source>Give load control back to the app</source>
         <translation>คืนการควบคุมแรงต้านให้แอป</translation>
     </message>
+    <message>
+        <source>Tile size</source>
+        <translation>ขนาดไทล์</translation>
+    </message>
+    <message>
+        <source>Tiles per row: %1</source>
+        <translation>ไทล์ต่อแถว: %1</translation>
+    </message>
+    <message>
+        <source>Larger tiles</source>
+        <translation>ไทล์ใหญ่ขึ้น</translation>
+    </message>
+    <message>
+        <source>Smaller tiles</source>
+        <translation>ไทล์เล็กลง</translation>
+    </message>
+    <message>
+        <source>Available tiles</source>
+        <translation>ไทล์ที่ใช้ได้</translation>
+    </message>
+    <message>
+        <source>Tap a tile to add it at the end</source>
+        <translation>แตะไทล์เพื่อเพิ่มไว้ท้ายสุด</translation>
+    </message>
+    <message>
+        <source>Add tile: %1</source>
+        <translation>เพิ่มไทล์: %1</translation>
+    </message>
+    <message>
+        <source>Remove tile: %1</source>
+        <translation>นำไทล์ออก: %1</translation>
+    </message>
 </context>
 <context>
     <name>HomeForm.ui</name>
@@ -4877,6 +4909,10 @@ No: QZ turns on Without Wheel Diameter Protocol (Settings &gt; Bike Options &gt;
     <message>
         <source>Rower</source>
         <translation>เครื่องกรรเชียงบก</translation>
+    </message>
+    <message>
+        <source>Done</source>
+        <translation>เสร็จสิ้น</translation>
     </message>
 </context>
 <context>

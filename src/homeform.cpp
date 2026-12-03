@@ -13,6 +13,7 @@
 #ifdef Q_OS_ANDROID
 #include "keepawakehelper.h"
 #include <jni.h>
+#include <QAccessible>
 #include <QAndroidJniObject>
 #endif
 #include "fitdatabaseprocessor.h"
@@ -2750,6 +2751,23 @@ void homeform::announceForAccessibility(const QString &text) {
 #endif
 }
 
+// The page puts TalkBack's focus back after it made its items again (the edit mode of the home page,
+// a tile added or removed: the focused button is gone, and TalkBack went back to the top of the
+// page)
+void homeform::accessibilityFocus(QObject *item) {
+#ifdef Q_OS_ANDROID
+    if (!item || !QAccessible::isActive())
+        return;
+    QAccessibleInterface *iface = QAccessible::queryAccessibleInterface(item);
+    if (!iface || !iface->isValid())
+        return;
+    QAndroidJniObject::callStaticMethod<void>("org/cagnulen/qdomyoszwift/CustomQtActivity", "accessibilityFocus",
+                                              "(I)V", jint(QAccessible::uniqueId(iface)));
+#else
+    Q_UNUSED(item)
+#endif
+}
+
 void homeform::onTrainingProgramIntervalTransition() {
     QSettings settings;
     if (settings.value(QZSettings::trainprogram_sound_on_segment,
@@ -3217,7 +3235,7 @@ void homeform::addTile(QList<QObject *> &list, DataObject *tile, const QString &
     m_tileKeys.insert(tile, qMakePair(enabledKey, orderKey));
 }
 
-// T-784, edit mode of the home page (modern look): the tiles of this device type that are off.
+// Edit mode of the home page (modern look): the tiles of this device type that are off.
 // One entry per settings key: the two gear tiles share theirs and are shown as one
 QVariantList homeform::hiddenTiles() {
     QList<QObject *> all;
@@ -3238,13 +3256,12 @@ QVariantList homeform::hiddenTiles() {
     return out;
 }
 
-// T-796: the edit mode of the home page shows the label of the tile in the tile settings (the
-// settings catalog keeps it under this key), for the tiles whose name is short or empty
 QString homeform::tileEnabledKey(QObject *tile) const { return m_tileKeys.value(tile).first; }
 
-// T-784: a tile on (at the end of the tiles shown) or off, from the edit mode of the home page.
-// The grid is rebuilt a moment later, as after moveTile(): the call comes from a delegate of the
-// model being replaced
+// A tile on (at the end of the tiles shown) or off, from the edit mode of the home page.
+// The grid is rebuilt once this call has returned (queued, not at once): the call comes from a
+// delegate of the model being replaced. Queued, not 100 ms later as after moveTile(): a second
+// tap a moment later counts the places the first one gave
 void homeform::setTileEnabled(QObject *tile, bool enabled) {
     if (!tile || !m_tileKeys.contains(tile))
         return;
@@ -3268,11 +3285,11 @@ void homeform::setTileEnabled(QObject *tile, bool enabled) {
         settings.setValue(keys.second, qMin(last + qMax(1, sharing), 99));
     }
     settings.setValue(keys.first, enabled);
-    QTimer::singleShot(100, this, &homeform::sortTilesTimeout);
+    QMetaObject::invokeMethod(this, &homeform::sortTiles, Qt::QueuedConnection);
 }
 
 // The tiles of the current device type in their order: the enabled ones, or with all every tile
-// the type can show (T-784: the tiles to add in the edit mode of the home page). The keys of each
+// the type can show (the tiles to add in the edit mode of the home page). The keys of each
 // tile are kept for setTileEnabled(). False with no device yet
 bool homeform::fillTiles(QList<QObject *> &list, bool all) {
 

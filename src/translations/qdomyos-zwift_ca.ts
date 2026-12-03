@@ -320,6 +320,38 @@ Would you like to enable the required services?</source>
         <source>Give load control back to the app</source>
         <translation>Torna el control de la càrrega a l’aplicació</translation>
     </message>
+    <message>
+        <source>Tile size</source>
+        <translation>Mida de les rajoles</translation>
+    </message>
+    <message>
+        <source>Tiles per row: %1</source>
+        <translation>Rajoles per fila: %1</translation>
+    </message>
+    <message>
+        <source>Larger tiles</source>
+        <translation>Rajoles més grans</translation>
+    </message>
+    <message>
+        <source>Smaller tiles</source>
+        <translation>Rajoles més petites</translation>
+    </message>
+    <message>
+        <source>Available tiles</source>
+        <translation>Rajoles disponibles</translation>
+    </message>
+    <message>
+        <source>Tap a tile to add it at the end</source>
+        <translation>Toca una rajola per afegir-la al final</translation>
+    </message>
+    <message>
+        <source>Add tile: %1</source>
+        <translation>Afegeix la rajola: %1</translation>
+    </message>
+    <message>
+        <source>Remove tile: %1</source>
+        <translation>Treu la rajola: %1</translation>
+    </message>
 </context>
 <context>
     <name>HomeForm.ui</name>
@@ -4877,6 +4909,10 @@ Si tries No, QZ activa Without Wheel Diameter Protocol (Configuració &gt; Opcio
     <message>
         <source>Rower</source>
         <translation>Rem</translation>
+    </message>
+    <message>
+        <source>Done</source>
+        <translation>Fet</translation>
     </message>
 </context>
 <context>

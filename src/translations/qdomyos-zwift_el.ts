@@ -320,6 +320,38 @@ Would you like to enable the required services?</source>
         <source>Give load control back to the app</source>
         <translation>Επιστροφή ελέγχου φορτίου στην εφαρμογή</translation>
     </message>
+    <message>
+        <source>Tile size</source>
+        <translation>Μέγεθος πλακιδίων</translation>
+    </message>
+    <message>
+        <source>Tiles per row: %1</source>
+        <translation>Πλακίδια ανά σειρά: %1</translation>
+    </message>
+    <message>
+        <source>Larger tiles</source>
+        <translation>Μεγαλύτερα πλακίδια</translation>
+    </message>
+    <message>
+        <source>Smaller tiles</source>
+        <translation>Μικρότερα πλακίδια</translation>
+    </message>
+    <message>
+        <source>Available tiles</source>
+        <translation>Διαθέσιμα πλακίδια</translation>
+    </message>
+    <message>
+        <source>Tap a tile to add it at the end</source>
+        <translation>Πατήστε ένα πλακίδιο για να το προσθέσετε στο τέλος</translation>
+    </message>
+    <message>
+        <source>Add tile: %1</source>
+        <translation>Προσθήκη πλακιδίου: %1</translation>
+    </message>
+    <message>
+        <source>Remove tile: %1</source>
+        <translation>Αφαίρεση πλακιδίου: %1</translation>
+    </message>
 </context>
 <context>
     <name>HomeForm.ui</name>
@@ -4877,6 +4909,10 @@ No: QZ turns on Without Wheel Diameter Protocol (Settings &gt; Bike Options &gt;
     <message>
         <source>Rower</source>
         <translation>Κωπηλατικό</translation>
+    </message>
+    <message>
+        <source>Done</source>
+        <translation>Τέλος</translation>
     </message>
 </context>
 <context>

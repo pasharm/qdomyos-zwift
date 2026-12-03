@@ -320,6 +320,38 @@ Would you like to enable the required services?</source>
         <source>Give load control back to the app</source>
         <translation>Redă aplicației controlul sarcinii</translation>
     </message>
+    <message>
+        <source>Tile size</source>
+        <translation>Dimensiunea panourilor</translation>
+    </message>
+    <message>
+        <source>Tiles per row: %1</source>
+        <translation>Panouri pe rând: %1</translation>
+    </message>
+    <message>
+        <source>Larger tiles</source>
+        <translation>Panouri mai mari</translation>
+    </message>
+    <message>
+        <source>Smaller tiles</source>
+        <translation>Panouri mai mici</translation>
+    </message>
+    <message>
+        <source>Available tiles</source>
+        <translation>Panouri disponibile</translation>
+    </message>
+    <message>
+        <source>Tap a tile to add it at the end</source>
+        <translation>Atingeți un panou pentru a-l adăuga la sfârșit</translation>
+    </message>
+    <message>
+        <source>Add tile: %1</source>
+        <translation>Adaugă panoul: %1</translation>
+    </message>
+    <message>
+        <source>Remove tile: %1</source>
+        <translation>Elimină panoul: %1</translation>
+    </message>
 </context>
 <context>
     <name>HomeForm.ui</name>
@@ -4877,6 +4909,10 @@ Dacă alegi Nu, QZ activează Without Wheel Diameter Protocol (Setări &gt; Opț
     <message>
         <source>Rower</source>
         <translation>Aparat de vâslit</translation>
+    </message>
+    <message>
+        <source>Done</source>
+        <translation>Gata</translation>
     </message>
 </context>
 <context>
