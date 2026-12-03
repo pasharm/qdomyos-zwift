@@ -320,6 +320,38 @@ Would you like to enable the required services?</source>
         <source>Give load control back to the app</source>
         <translation>Trả quyền điều khiển tải về cho ứng dụng</translation>
     </message>
+    <message>
+        <source>Tile size</source>
+        <translation>Kích thước ô</translation>
+    </message>
+    <message>
+        <source>Tiles per row: %1</source>
+        <translation>Số ô mỗi hàng: %1</translation>
+    </message>
+    <message>
+        <source>Larger tiles</source>
+        <translation>Ô lớn hơn</translation>
+    </message>
+    <message>
+        <source>Smaller tiles</source>
+        <translation>Ô nhỏ hơn</translation>
+    </message>
+    <message>
+        <source>Available tiles</source>
+        <translation>Các ô có sẵn</translation>
+    </message>
+    <message>
+        <source>Tap a tile to add it at the end</source>
+        <translation>Chạm vào một ô để thêm vào cuối</translation>
+    </message>
+    <message>
+        <source>Add tile: %1</source>
+        <translation>Thêm ô: %1</translation>
+    </message>
+    <message>
+        <source>Remove tile: %1</source>
+        <translation>Xóa ô: %1</translation>
+    </message>
 </context>
 <context>
     <name>HomeForm.ui</name>
@@ -4866,6 +4898,10 @@ Nếu chọn Không, QZ sẽ bật Without Wheel Diameter Protocol (Cài đặt 
     <message>
         <source>Rower</source>
         <translation>Máy chèo thuyền</translation>
+    </message>
+    <message>
+        <source>Done</source>
+        <translation>Xong</translation>
     </message>
 </context>
 <context>

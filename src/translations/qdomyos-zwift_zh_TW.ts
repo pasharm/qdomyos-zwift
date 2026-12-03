@@ -320,6 +320,38 @@ Would you like to enable the required services?</source>
         <source>Give load control back to the app</source>
         <translation>將負載控制權交還給應用程式</translation>
     </message>
+    <message>
+        <source>Tile size</source>
+        <translation>資訊磚大小</translation>
+    </message>
+    <message>
+        <source>Tiles per row: %1</source>
+        <translation>每列資訊磚數：%1</translation>
+    </message>
+    <message>
+        <source>Larger tiles</source>
+        <translation>放大資訊磚</translation>
+    </message>
+    <message>
+        <source>Smaller tiles</source>
+        <translation>縮小資訊磚</translation>
+    </message>
+    <message>
+        <source>Available tiles</source>
+        <translation>可用的資訊磚</translation>
+    </message>
+    <message>
+        <source>Tap a tile to add it at the end</source>
+        <translation>點按資訊磚即可加到最後</translation>
+    </message>
+    <message>
+        <source>Add tile: %1</source>
+        <translation>新增資訊磚：%1</translation>
+    </message>
+    <message>
+        <source>Remove tile: %1</source>
+        <translation>移除資訊磚：%1</translation>
+    </message>
 </context>
 <context>
     <name>HomeForm.ui</name>
@@ -4866,6 +4898,10 @@ No: QZ turns on Without Wheel Diameter Protocol (Settings &gt; Bike Options &gt;
     <message>
         <source>Rower</source>
         <translation>划船機</translation>
+    </message>
+    <message>
+        <source>Done</source>
+        <translation>完成</translation>
     </message>
 </context>
 <context>

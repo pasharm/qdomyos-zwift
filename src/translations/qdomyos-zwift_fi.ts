@@ -320,6 +320,38 @@ Would you like to enable the required services?</source>
         <source>Give load control back to the app</source>
         <translation>Palauta kuorman hallinta sovellukselle</translation>
     </message>
+    <message>
+        <source>Tile size</source>
+        <translation>Ruutujen koko</translation>
+    </message>
+    <message>
+        <source>Tiles per row: %1</source>
+        <translation>Ruutuja rivillä: %1</translation>
+    </message>
+    <message>
+        <source>Larger tiles</source>
+        <translation>Suuremmat ruudut</translation>
+    </message>
+    <message>
+        <source>Smaller tiles</source>
+        <translation>Pienemmät ruudut</translation>
+    </message>
+    <message>
+        <source>Available tiles</source>
+        <translation>Käytettävissä olevat ruudut</translation>
+    </message>
+    <message>
+        <source>Tap a tile to add it at the end</source>
+        <translation>Lisää ruutu loppuun napauttamalla sitä</translation>
+    </message>
+    <message>
+        <source>Add tile: %1</source>
+        <translation>Lisää ruutu: %1</translation>
+    </message>
+    <message>
+        <source>Remove tile: %1</source>
+        <translation>Poista ruutu: %1</translation>
+    </message>
 </context>
 <context>
     <name>HomeForm.ui</name>
@@ -4866,6 +4898,10 @@ Jos valitset Ei, QZ ottaa käyttöön asetuksen Without Wheel Diameter Protocol 
     <message>
         <source>Rower</source>
         <translation>Soutulaite</translation>
+    </message>
+    <message>
+        <source>Done</source>
+        <translation>Valmis</translation>
     </message>
 </context>
 <context>
