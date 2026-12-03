@@ -14,10 +14,11 @@ of the keys of the decimal pad are not known yet (the first run is the survey).
 import json
 import os
 import sys
+import time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from iosnav import (init, shot, wait_for, tap, tap_point, page, summary, dismiss_alerts, tree, say,  # noqa: E402
-                    find_in, middle, keyboard_top, keyboard_shown)
+                    find_in, middle, keyboard_top)
 
 init(*sys.argv[1:5])
 CASE = sys.argv[5] if len(sys.argv) > 5 else "offset"
@@ -46,8 +47,40 @@ def field_of(t, label):
     return best
 
 
+DIGITS = tuple("0123456789")
+
+
+def keys_top(t):
+    """The y of the top of the keyboard, None - no keyboard. keyboard_top() knows the keyboard by its shift / delete /
+    space keys, and the decimal pad has no shift and no space (run 46997480845: age, the field tapped, "no on-screen
+    keyboard 15 s"); so also 9+ digit keys in the lower half of the screen - the top of the highest of them."""
+    top = keyboard_top(t)
+    if top is not None:
+        return top
+    if not t or "frame" not in t[0]:
+        return None
+    h = t[0]["frame"]["height"]
+    digits = [e for e in t[1:] if isinstance(e, dict) and "frame" in e and (e.get("AXLabel") or "").strip() in DIGITS
+              and e["frame"]["y"] > h / 2]
+    return min(e["frame"]["y"] for e in digits) if len(digits) >= 9 else None
+
+
+def keys_shown(timeout=20):
+    end = time.monotonic() + timeout
+    while keys_top(tree()) is None:
+        if time.monotonic() >= end:
+            say(f"no keyboard {timeout} s (neither shift/delete/space nor 9 digit keys)")
+            return False
+        time.sleep(1)
+    return True
+
+
 dismiss_alerts()
-ok = wait_for("Lap", exact=True)
+# the first launch of a fresh install: in run 46997480845 the home page came 80 s after Allow (age) and was not there
+# in 90 s (offset) - a longer wait, the walk is the same
+ok = wait_for("Lap", timeout=240, exact=True)
+if not ok:
+    shot(f"{CASE}-no-home")
 page("home", ok)
 ok = ok and tap("◄", "Settings") and tap("Settings", "General Options")
 page("settings", ok)
@@ -62,13 +95,21 @@ if ok:
     say(f"field: {field and {k: field.get(k) for k in ('type', 'AXLabel', 'AXValue', 'frame')}}")
 ok = ok and field is not None and tap_point(*middle(field), what=f"the field of {LABEL}")
 page(f"{CASE}: field tapped", ok)
-ok = ok and keyboard_shown(f"{CASE}: on-screen keyboard")
 if ok:
-    page(f"{CASE}: on-screen keyboard", True)
-    base = shot(f"{CASE}-keyboard")
+    ok = keys_shown()
+    page(f"{CASE}: on-screen keyboard", ok)
+elif field is None:
+    shot(f"{CASE}-no-field")
+base = shot(f"{CASE}-keyboard") if field is not None else None
+if ok:
     with open(base + ".ui.json", encoding="utf-8") as f:
         t = json.load(f)
-    top = keyboard_top(t)
+    top = keys_top(t)
+    if top is None:
+        # the keyboard went away between the wait and the frame: the frame shows what is there
+        say("keyboard gone in the frame")
+        page(f"{CASE}: keys listed", False)
+        sys.exit(summary())
     keys = [e for e in t[1:] if isinstance(e, dict) and "frame" in e and middle(e)[1] >= top]
     has_minus = False
     for e in keys:
