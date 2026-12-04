@@ -1331,6 +1331,8 @@ public:
     QDateTime androidNotificationLastPost;
     QString androidNotificationLastTitle;
     QString androidNotificationLastText;
+    int androidNotificationElapsedSeen = -1;
+    QDateTime androidNotificationElapsedChanged; // when the workout time last moved
     qint64 currentUpdateJitter = 0;
 
     peloton *pelotonHandler = nullptr;
