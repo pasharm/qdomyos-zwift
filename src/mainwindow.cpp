@@ -185,7 +185,7 @@ void MainWindow::update() {
                       bluetoothManager->device()->currentCordinate(), strideLength, groundContact,
                       verticalOscillation, stepCount,
                       target_cadence, target_watt, target_resistance, target_inclination, target_speed,
-                      bluetoothManager->device()->CoreBodyTemperature.value(), bluetoothManager->device()->SkinTemperature.value(),
+                      bluetoothManager->device()->coreBodyTemperatureCelsius(), bluetoothManager->device()->skinTemperatureCelsius(),
                       bluetoothManager->device()->HeatStrainIndex.value(),
                       bluetoothManager->device()->currentHRV().value(),
                       bluetoothManager->device()->getRRIntervalsAndClear());

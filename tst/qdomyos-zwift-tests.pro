@@ -80,6 +80,7 @@ SOURCES += \
         Devices/TestTargetPowerRelease.cpp \
         Devices/TestPausePower.cpp \
         Devices/TestRowerWorkoutCounters.cpp \
+        Devices/TestCoreTemperatureCelsius.cpp \
         VirtualRowerCadenceTest.cpp \
         main.cpp
 

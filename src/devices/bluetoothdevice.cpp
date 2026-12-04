@@ -195,6 +195,21 @@ void bluetoothdevice::coreBodyTemperature(double coreBodyTemperature) { CoreBody
 void bluetoothdevice::skinTemperature(double skinTemperature) { SkinTemperature.setValue(skinTemperature); }
 void bluetoothdevice::heatStrainIndex(double heatStrainIndex) { HeatStrainIndex.setValue(heatStrainIndex); }
 void bluetoothdevice::coreTemperatureCelsius(bool celsius) { CoreTemperatureCelsius = celsius; }
+
+static double coreSensorTemperatureToCelsius(double value, bool celsius) {
+    if (celsius || value == 0) {
+        return value;
+    }
+    return (value - 32.0) * 5.0 / 9.0;
+}
+
+double bluetoothdevice::coreBodyTemperatureCelsius() {
+    return coreSensorTemperatureToCelsius(CoreBodyTemperature.value(), CoreTemperatureCelsius);
+}
+
+double bluetoothdevice::skinTemperatureCelsius() {
+    return coreSensorTemperatureToCelsius(SkinTemperature.value(), CoreTemperatureCelsius);
+}
 void bluetoothdevice::rrIntervalReceived(double rrInterval) {
     // RR-interval is in milliseconds
     // Add to buffer for RMSSD calculation (keep max 30 samples for real-time HRV display)

@@ -509,7 +509,14 @@ class bluetoothdevice : public QObject {
     metric CoreBodyTemperature;  // Core body temperature in °C or °F
     metric SkinTemperature;      // Skin temperature in °C or °F
     metric HeatStrainIndex;      // Heat Strain Index (0-25.4, scaled by 10)
-    bool CoreTemperatureCelsius = true; // Unit of the two temperatures above, as the CORE sensor reports it
+    bool CoreTemperatureCelsius = true; // Unit of CoreBodyTemperature and SkinTemperature, as the CORE sensor reports it
+
+    /**
+     * @brief CoreBodyTemperature / SkinTemperature in °C, whatever unit the CORE sensor reports. The FIT file needs °C:
+     * its core temperature fields are the native Garmin ones, whose unit is C. 0 (no reading) stays 0.
+     */
+    double coreBodyTemperatureCelsius();
+    double skinTemperatureCelsius();
 
     /**
      * @brief HRV Heart Rate Variability metric (RMSSD). Unit: milliseconds
