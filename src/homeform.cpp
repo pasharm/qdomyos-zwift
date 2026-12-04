@@ -11137,7 +11137,7 @@ void homeform::update() {
                             bluetoothManager->device()->currentCordinate(), strideLength, groundContact, verticalOscillation, stepCount,
                             target_cadence->value().toDouble(), target_power->value().toDouble(), target_resistance->value().toDouble(),
                             target_incline->value().toDouble(), targetSpeedKmh(bluetoothManager->device()),
-                            bluetoothManager->device()->CoreBodyTemperature.value(), bluetoothManager->device()->SkinTemperature.value(), bluetoothManager->device()->HeatStrainIndex.value(),
+                            bluetoothManager->device()->coreBodyTemperatureCelsius(), bluetoothManager->device()->skinTemperatureCelsius(), bluetoothManager->device()->HeatStrainIndex.value(),
                             0.0, QList<double>());
                         
                         gapFill.afterInterruption = m_nextLineAfterInterruption;
@@ -11179,7 +11179,7 @@ void homeform::update() {
                 bluetoothManager->device()->currentCordinate(), strideLength, groundContact, verticalOscillation, stepCount,
                 target_cadence->value().toDouble(), target_power->value().toDouble(), target_resistance->value().toDouble(),
                 target_incline->value().toDouble(), targetSpeedKmh(bluetoothManager->device()),
-                bluetoothManager->device()->CoreBodyTemperature.value(), bluetoothManager->device()->SkinTemperature.value(), bluetoothManager->device()->HeatStrainIndex.value(),
+                bluetoothManager->device()->coreBodyTemperatureCelsius(), bluetoothManager->device()->skinTemperatureCelsius(), bluetoothManager->device()->HeatStrainIndex.value(),
                 bluetoothManager->device()->currentHRV().value(),
                 bluetoothManager->device()->getRRIntervalsAndClear());
 

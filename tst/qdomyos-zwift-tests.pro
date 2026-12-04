@@ -105,6 +105,7 @@ SOURCES += \
         Devices/TestRowerWorkoutCounters.cpp \
         Devices/TestTargetZoneStart.cpp \
         Devices/TestTargetZoneStep.cpp \
+        Devices/TestCoreTemperatureCelsius.cpp \
         VirtualRowerCadenceTest.cpp \
         main.cpp
 
