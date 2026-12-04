@@ -1325,6 +1325,12 @@ public:
 
     // Timer jitter detection variables (same logic as trainprogram::scheduler)
     QDateTime lastUpdateCall = QDateTime::currentDateTimeUtc();
+
+    // Android notification: live line instead of "QZ is running" (machine, state, time, values)
+    void updateAndroidNotification(QSettings &settings);
+    QDateTime androidNotificationLastPost;
+    QString androidNotificationLastTitle;
+    QString androidNotificationLastText;
     qint64 currentUpdateJitter = 0;
 
     peloton *pelotonHandler = nullptr;
