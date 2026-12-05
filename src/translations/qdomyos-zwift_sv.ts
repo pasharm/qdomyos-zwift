@@ -4235,6 +4235,11 @@ Det kan ta en stund vid första starten.</translation>
         <translation>%1 km</translation>
     </message>
     <message>
+        <source>Paused</source>
+        <extracomment>Android 16 Live Update: the status bar chip while the workout is paused. At most 7 characters, else the chip shows only the icon</extracomment>
+        <translation>Paus</translation>
+    </message>
+    <message>
         <source>Odometer (m)</source>
         <translation>Vägmätare (m)</translation>
     </message>
