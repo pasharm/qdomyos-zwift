@@ -51,7 +51,9 @@ page_case() {
   settings_open || { shot "$c-0-no-settings" now; fail "$c: settings not opened"; return 1; }
   settle
   scroll_to "$SEC" 30 --first --exact || { shot "$c-0-no-section" now; return 1; }
-  tap_ui "$SEC" "^$LU .*\$" --first --land-below || { shot "$c-0-not-opened" now; return 1; }
+  # landing: the first row of the section (the Live Update row is ~1600 dp below its title - beyond the swipes of
+  # --land-below), then scroll_to goes down to it (as t647)
+  tap_ui "$SEC" '^Moderne Oberfläche$' --first --land-below || { shot "$c-0-not-opened" now; return 1; }
   scroll_to "^$LU .*\$" 30 --first --exact || { shot "$c-0-no-box" now; return 1; }
   # not under the pinned title of the open section (T-561)
   read -r -a at <<< "$EMU_AT"
@@ -63,7 +65,7 @@ page_case() {
   shot "$c-1-saved"
   expect "$c-1-saved" "^$LU $N_SPEED\$" "Live Update: the saved 'Speed' shown as '$N_SPEED'"
   # the iOS row is two rows above - in the tree, maybe above the screen
-  expect "$c-1-saved" "^$N_CAD\$" "iOS Live Activity left: the saved 'Cadence' shown as '$N_CAD'" --any
+  expect "$c-1-saved" "^$N_CAD\$" "iOS Live Activity left: the saved 'Cadence' named '$N_CAD' in the tree" --any
   [ "$side" = h ] && expect_not "$c-1-saved" "^$LU Speed\$" "no English name in the Live Update box"
   # the list open: its items
   tap_ui "^$LU $N_SPEED\$" "^$N_INC\$" --first || { shot "$c-2-no-list" now; return 1; }
