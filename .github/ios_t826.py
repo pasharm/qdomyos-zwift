@@ -15,7 +15,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from iosnav import (init, shot, wait_for, tap, tap_at, page, summary, dismiss_alerts, tree, place, middle,  # noqa: E402
-                    swipe, say, find)
+                    swipe, say, find, press)
 
 init(*sys.argv[1:5])
 CASE = sys.argv[5] if len(sys.argv) > 5 else "classic"
@@ -31,7 +31,7 @@ LEFT = "iOS Live Activity Linke Metrik"
 RIGHT = "iOS Live Activity Rechte Metrik"
 SPEED = "Geschwindigkeit"
 CADENCE = "Trittfrequenz"
-HINT = "Nur iOS: Wählen Sie aus, welche zwei Metriken"
+
 
 
 def press_exact(label, landing):
@@ -93,12 +93,14 @@ if ok:
                 left = label
 if left:
     # the card opens the setting on its page: the box shows the saved value translated
-    # landing: the hint under the two rows (the card itself starts with the row title too)
-    ok = tap(left, HINT)
+    # landing: the label of the row on the page, exact (the card starts with it too; the hint is the card's
+    # description in the classic look - on the screen before the tap)
+    ok = press(left) and wait_for(LEFT + ":", timeout=30, exact=True)
     page("the row of the left metric", ok)
     if ok:
         box = wait_for(SPEED, timeout=30, exact=True)
-        page(f"the box shows {SPEED!r}", box)
+        e = find(SPEED, exact=True)
+        page(f"the box shows {SPEED!r} on the screen", box and e is not None and place(e, tree()) == "on")
         page("no box with the English 'Speed'", find("Speed", exact=True) is None)
         shot("row-left")
 
