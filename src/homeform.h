@@ -1325,6 +1325,8 @@ public:
     QDateTime androidNotificationLastPost;
     QString androidNotificationLastTitle;
     QString androidNotificationLastText;
+    QString androidNotificationLastChip; // null: no Live Update chip
+    QString androidLiveUpdateChipText(bluetoothdevice *device, const QString &metric, bool miles);
     int androidNotificationElapsedSeen = -1;
     QDateTime androidNotificationElapsedChanged; // when the workout time last moved
     qint64 currentUpdateJitter = 0;
