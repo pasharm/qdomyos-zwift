@@ -1498,6 +1498,11 @@ import QtQuick 2.12 as Quick212
                     }
                     return ""
                 }
+                // A list of metrics: the translated name, as its page shows it (the saved name is English)
+                if (entry.options && entry.options.expression === "rootItem.metrics") {
+                    var metric = String(value)
+                    return metricLabels.hasOwnProperty(metric) ? metricLabels[metric] : metric
+                }
                 if (entry.type === "integer" || entry.type === "number") {
                     if (!isFinite(value))
                         return ""
@@ -3224,6 +3229,38 @@ import QtQuick 2.12 as Quick212
                 return option.value === "auto" || option.value === "en" || translated.indexOf(option.value) >= 0
             })
         }
+        // The names of rootItem.metrics (bluetoothdevice::metrics()) as the lists of metrics show
+        // them. Display only: the setting keeps the English name, bluetoothdevice::metricValueForSetting()
+        // compares it and the iOS Live Activity picks the icon of the metric by it
+        property var metricLabels: ({
+            "Speed": qsTr("Speed"),
+            "Inclination": qsTr("Inclination"),
+            "Cadence": qsTr("Cadence"),
+            "Elevation": qsTr("Elevation"),
+            "Calories": qsTr("Calories"),
+            "Odometer": qsTr("Odometer"),
+            "Pace": qsTr("Pace"),
+            "Resistance": qsTr("Resistance"),
+            "Watt": qsTr("Watt"),
+            "Weight Loss": qsTr("Weight Loss"),
+            "AVG Watt": qsTr("AVG Watt"),
+            "FTP": qsTr("FTP"),
+            "Heart Rate": qsTr("Heart Rate"),
+            "Fan": qsTr("Fan"),
+            "Jouls": qsTr("Jouls"),
+            "Lap Elapsed": qsTr("Lap Elapsed"),
+            "Elapsed": qsTr("Elapsed"),
+            "Moving Time": qsTr("Moving Time"),
+            "Peloton Offset": qsTr("Peloton Offset"),
+            "Peloton Resistance": qsTr("Peloton Resistance"),
+            "Date Time": qsTr("Date Time"),
+            "Target Resistance": qsTr("Target Resistance"),
+            "Target Peloton Resistance": qsTr("Target Peloton Resistance"),
+            "Target Cadence": qsTr("Target Cadence"),
+            "Target Power": qsTr("Target Power"),
+            "Gear": qsTr("Gear"),
+            "Watt/Kg": qsTr("Watt/Kg")
+        })
         Timer {
             id: settingsSearchDebounceTimer
             // The results while typing: after 1.5 s the search looked like it did not react
@@ -9459,19 +9496,19 @@ import QtQuick 2.12 as Quick212
                             wrapMode: window.ui.modern ? Text.WordWrap : window.labelWrap
                             Layout.fillWidth: true
                         }
-                        UiComboBox {
+                        ValueComboBox {
                             id: iosLiveActivityCompactLeadingMetricComboBox
                             model: rootItem.metrics
+                            labels: metricLabels
                             savedText: settings.ios_live_activity_compact_leading_metric
                             Layout.fillHeight: false
                             Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
-                            onActivated: displayText = currentValue
                         }
                         UiButton {
                             text: qsTr("OK")
                             enabled: iosLiveActivityCompactLeadingMetricComboBox.dirty
                             Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
-                            onClicked: { settings.ios_live_activity_compact_leading_metric = iosLiveActivityCompactLeadingMetricComboBox.displayText; toast.show(qsTr("Setting saved!")); }
+                            onClicked: { settings.ios_live_activity_compact_leading_metric = iosLiveActivityCompactLeadingMetricComboBox.value; toast.show(qsTr("Setting saved!")); }
                         }
                     }
 
@@ -9483,19 +9520,19 @@ import QtQuick 2.12 as Quick212
                             wrapMode: window.ui.modern ? Text.WordWrap : window.labelWrap
                             Layout.fillWidth: true
                         }
-                        UiComboBox {
+                        ValueComboBox {
                             id: iosLiveActivityCompactTrailingMetricComboBox
                             model: rootItem.metrics
+                            labels: metricLabels
                             savedText: settings.ios_live_activity_compact_trailing_metric
                             Layout.fillHeight: false
                             Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
-                            onActivated: displayText = currentValue
                         }
                         UiButton {
                             text: qsTr("OK")
                             enabled: iosLiveActivityCompactTrailingMetricComboBox.dirty
                             Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
-                            onClicked: { settings.ios_live_activity_compact_trailing_metric = iosLiveActivityCompactTrailingMetricComboBox.displayText; toast.show(qsTr("Setting saved!")); }
+                            onClicked: { settings.ios_live_activity_compact_trailing_metric = iosLiveActivityCompactTrailingMetricComboBox.value; toast.show(qsTr("Setting saved!")); }
                         }
                     }
 
@@ -9521,21 +9558,21 @@ import QtQuick 2.12 as Quick212
                             wrapMode: window.labelWrap
                             Layout.fillWidth: true
                         }
-                        UiComboBox {
+                        ValueComboBox {
                             id: androidLiveUpdateChipMetricComboBox
                             model: rootItem.metrics
+                            labels: metricLabels
                             savedText: settings.android_live_update_chip_metric
                             // the label already ends with ":" - its translation is reused for the screen reader
                             Accessible.name: qsTr("Android Live Update Metric:") + " " + displayText
                             Layout.fillHeight: false
                             Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
-                            onActivated: displayText = currentValue
                         }
                         UiButton {
                             text: qsTr("OK")
                             enabled: androidLiveUpdateChipMetricComboBox.dirty
                             Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
-                            onClicked: { settings.android_live_update_chip_metric = androidLiveUpdateChipMetricComboBox.displayText; toast.show(qsTr("Setting saved!")); }
+                            onClicked: { settings.android_live_update_chip_metric = androidLiveUpdateChipMetricComboBox.value; toast.show(qsTr("Setting saved!")); }
                         }
                     }
 
@@ -10426,15 +10463,15 @@ import QtQuick 2.12 as Quick212
                             wrapMode: window.ui.modern ? Text.WordWrap : window.labelWrap
                             Layout.fillWidth: true
                         }
-                        UiComboBox {
+                        ValueComboBox {
                             id: pelotonHeartRateMetricTextField
                             model: rootItem.metrics
+                            labels: metricLabels
                             savedText: settings.peloton_heartrate_metric
                             Layout.fillHeight: false
                             Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
                             onActivated: {
                                 console.log("combomodel activated" + pelotonHeartRateMetricTextField.currentIndex)
-                                displayText = pelotonHeartRateMetricTextField.currentValue
                              }
 
                         }
@@ -10443,7 +10480,7 @@ import QtQuick 2.12 as Quick212
                             text: qsTr("OK")
                             enabled: pelotonHeartRateMetricTextField.dirty
                             Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
-                            onClicked: { settings.peloton_heartrate_metric = pelotonHeartRateMetricTextField.displayText; toast.show(qsTr("Setting saved!")); }
+                            onClicked: { settings.peloton_heartrate_metric = pelotonHeartRateMetricTextField.value; toast.show(qsTr("Setting saved!")); }
                         }
                     }
 
