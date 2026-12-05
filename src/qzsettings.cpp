@@ -1188,6 +1188,9 @@ const QString QZSettings::applewatch_as_treadmill_speed = QStringLiteral("applew
 const QString QZSettings::horizon_treadmill_omega_z = QStringLiteral("horizon_treadmill_omega_z");
 const QString QZSettings::nordictrack_elliptical_s700 = QStringLiteral("nordictrack_elliptical_s700");
 
+const QString QZSettings::android_live_update_chip_metric = QStringLiteral("android_live_update_chip_metric");
+const QString QZSettings::default_android_live_update_chip_metric = QStringLiteral("Heart Rate");
+
 // Zwift Play/Ride per-button gear mapping
 const QString QZSettings::zwiftplay_gear_ls1 = QStringLiteral("zwiftplay_gear_ls1");
 const QString QZSettings::zwiftplay_gear_ls2 = QStringLiteral("zwiftplay_gear_ls2");
@@ -1396,7 +1399,7 @@ const QString QZSettings::history_chart_heart_distribution_order = QStringLitera
 const QString QZSettings::history_chart_power_curve_order = QStringLiteral("history_chart_power_curve_order");
 const QString QZSettings::history_chart_pace_order = QStringLiteral("history_chart_pace_order");
 
-const uint32_t allSettingsCount = 1087;
+const uint32_t allSettingsCount = 1088;
 
 QVariant allSettings[allSettingsCount][2] = {
     {QZSettings::cryptoKeySettingsProfiles, QZSettings::default_cryptoKeySettingsProfiles},
@@ -2511,6 +2514,7 @@ QVariant allSettings[allSettingsCount][2] = {
     {QZSettings::history_chart_heart_distribution_order, QZSettings::default_history_chart_heart_distribution_order},
     {QZSettings::history_chart_power_curve_order, QZSettings::default_history_chart_power_curve_order},
     {QZSettings::history_chart_pace_order, QZSettings::default_history_chart_pace_order},
+    {QZSettings::android_live_update_chip_metric, QZSettings::default_android_live_update_chip_metric},
 };
 
 void QZSettings::qDebugAllSettings(bool showDefaults) {

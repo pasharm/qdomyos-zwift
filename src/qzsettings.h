@@ -3594,6 +3594,11 @@ class QZSettings {
     static const QString history_chart_pace_order;
     static constexpr int default_history_chart_pace_order = 9;
 
+    // Android 16 and newer: the value in the status bar chip of the QZ notification during a workout (one of
+    // bluetoothdevice::metrics()); with no value (0, e.g. no heart rate sensor) the chip shows the workout time
+    static const QString android_live_update_chip_metric;
+    static const QString default_android_live_update_chip_metric;
+
     /**
      * @brief Write the QSettings values using the constants from this namespace.
      * @param showDefaults Optionally indicates if the default should be shown with the key.
