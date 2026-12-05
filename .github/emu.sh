@@ -42,6 +42,25 @@ conf_is() {
   fi
 }
 
+# rec_start <case> / rec_stop <case>: screenrecord of the case into rec/<case>.mp4 for the before/after video of
+# the PR (Visual validation; as t824 - one file per case, screenrecord stops by itself at 180 s)
+rec_start() {
+  mkdir -p rec
+  # a recorder left by an early return of the previous case
+  adb shell pkill -INT screenrecord < /dev/null > /dev/null 2>&1
+  adb shell rm -f "/sdcard/$1.mp4" < /dev/null > /dev/null 2>&1
+  adb shell screenrecord --time-limit 175 "/sdcard/$1.mp4" < /dev/null > /dev/null 2>&1 &
+  REC_PID=$!
+  emu_sleep 1
+}
+rec_stop() {
+  adb shell pkill -INT screenrecord < /dev/null > /dev/null 2>&1
+  wait "$REC_PID" 2>/dev/null
+  emu_sleep 2
+  adb pull "/sdcard/$1.mp4" "rec/$1.mp4" < /dev/null > /dev/null 2>&1 \
+    && say "rec $1: $(wc -c < "rec/$1.mp4") bytes" || near rec "$1: no recording"
+}
+
 # page_case <case> <ui_modern>
 page_case() {
   local c=$1 side=${1%?} at y
@@ -50,7 +69,8 @@ page_case() {
   start_case "$c" $CONF_D "ui_modern=$2" || return 1
   settings_open || { shot "$c-0-no-settings" now; fail "$c: settings not opened"; return 1; }
   settle
-  scroll_to "$SEC" 30 --first --exact || { shot "$c-0-no-section" now; return 1; }
+  rec_start "$c"
+  scroll_to "$SEC" 30 --first --exact || { shot "$c-0-no-section" now; rec_stop "$c"; return 1; }
   # landing: the first row of the section (the Live Update row is ~1600 dp below its title - beyond the swipes of
   # --land-below), then scroll_to goes down to it (as t647)
   tap_ui "$SEC" '^Moderne Oberfläche$' --first --land-below || { shot "$c-0-not-opened" now; return 1; }
@@ -92,6 +112,7 @@ page_case() {
   fi
   emu_sleep 6
   shot "$c-3-saved"
+  rec_stop "$c"
   conf_is "$c-3" android_live_update_chip_metric Inclination
   expect "$c-3-saved" "^$LU $N_INC\$" "the box after OK shows '$N_INC'"
 }
