@@ -13,6 +13,8 @@ Rectangle {
     property int depth: nested ? 2 : 1
     // "expand_more" turns over when the section opens; "chevron_right" opens a page
     property string chevron: "expand_more"
+    // Name of a leading icon (a key of UiIcons.codes); empty - no icon, the title starts at 16
+    property string iconName: ""
     signal clicked()
 
     Layout.fillWidth: true
@@ -44,11 +46,25 @@ Rectangle {
         color: window.ui.accent
     }
 
+    // Leading icon, so a section is found by eye in the long list: Material 3 list item - 24 icon
+    // 16 in from the edge and 16 to the text; muted as the icons of the drawer, accent when open
+    UiIcon {
+        id: headerIcon
+        visible: header.iconName !== ""
+        anchors.left: parent.left
+        anchors.leftMargin: 16
+        anchors.verticalCenter: parent.verticalCenter
+        width: 24
+        height: 24
+        name: header.iconName
+        color: header.isOpen ? window.ui.accent : window.ui.textMuted
+    }
+
     Label {
         id: headerTitle
-        anchors.left: parent.left
+        anchors.left: headerIcon.visible ? headerIcon.right : parent.left
         // 16 in from the edge, as the text of a setting from the edge of its frame (was 18 at the
-        // top level)
+        // top level); 16 from the icon when there is one
         anchors.leftMargin: 16
         anchors.right: headerChevron.left
         anchors.rightMargin: 8

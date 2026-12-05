@@ -3889,6 +3889,7 @@ import QtQuick 2.12 as Quick212
             AccordionElement {
                 id: generalOptionsAccordion
                 title: qsTr("General Options")
+                iconName: "tune"
                 indicatRectColor: Material.color(Material.Grey)
                 textColor: Material.color(Material.Grey)
                 color: Material.backgroundColor
@@ -4456,6 +4457,7 @@ import QtQuick 2.12 as Quick212
             AccordionElement {
                 id: heartRateOptionsAccordion
                 title: qsTr("Heart Rate Options")
+                iconName: "favorite"
                 indicatRectColor: Material.color(Material.Grey)
                 textColor: Material.color(Material.Grey)
                 color: Material.backgroundColor
@@ -5131,6 +5133,7 @@ import QtQuick 2.12 as Quick212
             AccordionElement {
                 id: bikeOptionsAccordion
                 title: qsTr("Bike Options")
+                iconName: "pedal_bike"
                 indicatRectColor: Material.color(Material.Grey)
                 textColor: Material.color(Material.Grey)
                 color: Material.backgroundColor
@@ -8391,6 +8394,7 @@ import QtQuick 2.12 as Quick212
             AccordionElement {
                 id: uiAntOptionsAccordion
                 title: qsTr("Ant+ Options (only for some Android)")
+                iconName: "sensors"
                 indicatRectColor: Material.color(Material.Grey)
                 textColor: Material.color(Material.Grey)
                 color: Material.backgroundColor
@@ -8629,6 +8633,7 @@ import QtQuick 2.12 as Quick212
             NewPageElement {
                 id: tileOptionsAccordion
                 title: qsTr("Tiles Options")
+                iconName: "grid_view"
                 indicatRectColor: Material.color(Material.Grey)
                 textColor: Material.color(Material.Grey)
                 color: Material.backgroundColor
@@ -8639,6 +8644,7 @@ import QtQuick 2.12 as Quick212
             AccordionElement {
                 id: uiGeneralOptionsAccordion
                 title: qsTr("General UI Options")
+                iconName: "palette"
                 indicatRectColor: Material.color(Material.Grey)
                 textColor: Material.color(Material.Grey)
                 color: Material.backgroundColor
@@ -9759,6 +9765,7 @@ import QtQuick 2.12 as Quick212
             AccordionElement {
                 id: pelotonAccordion
                 title: qsTr("Peloton Options") + "\uD83E\uDD47"
+                iconName: "live_tv"
                 indicatRectColor: Material.color(Material.Grey)
                 textColor: Material.color(Material.Grey)
                 color: Material.backgroundColor
@@ -10672,6 +10679,7 @@ import QtQuick 2.12 as Quick212
 
             AccordionElement {
                 title: qsTr("Zwift Options") + "\uD83E\uDD47"
+                iconName: "sports_esports"
                 indicatRectColor: Material.color(Material.Grey)
                 textColor: Material.color(Material.Grey)
                 color: Material.backgroundColor
@@ -11023,6 +11031,7 @@ import QtQuick 2.12 as Quick212
 
             AccordionElement {
                 title: qsTr("Rouvy Options") + "\uD83E\uDD47"
+                iconName: "landscape"
                 indicatRectColor: Material.color(Material.Grey)
                 textColor: Material.color(Material.Grey)
                 color: Material.backgroundColor
@@ -11081,6 +11090,7 @@ import QtQuick 2.12 as Quick212
             AccordionElement {
                 id: garminOptionsAccordion
                 title: qsTr("Garmin Options") + "\uD83E\uDD47"
+                iconName: "watch"
                 indicatRectColor: Material.color(Material.Grey)
                 textColor: Material.color(Material.Grey)
                 color: Material.backgroundColor
@@ -12429,6 +12439,7 @@ import QtQuick 2.12 as Quick212
             AccordionElement {
                 id: trainingProgramOptionsAccordion
                 title: qsTr("Training Program Options")
+                iconName: "list_alt"
                 indicatRectColor: Material.color(Material.Grey)
                 textColor: Material.color(Material.Grey)
                 color: Material.backgroundColor
@@ -13510,6 +13521,7 @@ import QtQuick 2.12 as Quick212
             AccordionElement {
                 id:treadmillAccordion
                 title: qsTr("Treadmill Options")
+                iconName: "directions_run"
                 indicatRectColor: Material.color(Material.Grey)
                 textColor: Material.color(Material.Grey)
                 color: Material.backgroundColor
@@ -15650,6 +15662,7 @@ import QtQuick 2.12 as Quick212
             AccordionElement {
                 id: toorxTreadmillAccordion
                 title: qsTr("Toorx/iConsole Options")
+                iconName: "fitness_center"
                 indicatRectColor: Material.color(Material.Grey)
                 textColor: Material.color(Material.Grey)
                 color: Material.backgroundColor
@@ -16019,6 +16032,7 @@ import QtQuick 2.12 as Quick212
 
             AccordionElement {
                 title: qsTr("Rower Options")
+                iconName: "rowing"
                 indicatRectColor: Material.color(Material.Grey)
                 textColor: Material.color(Material.Grey)
                 color: Material.backgroundColor
@@ -16215,6 +16229,7 @@ import QtQuick 2.12 as Quick212
             AccordionElement {
                 id: ellipticalAccordion
                 title: qsTr("Elliptical Options")
+                iconName: "directions_walk"
                 indicatRectColor: Material.color(Material.Grey)
                 textColor: Material.color(Material.Grey)
                 color: Material.backgroundColor
@@ -16553,6 +16568,7 @@ import QtQuick 2.12 as Quick212
             AccordionElement {
                 id: advancedSettingsAccordion
                 title: qsTr("Advanced Settings")
+                iconName: "build"
                 indicatRectColor: Material.color(Material.Grey)
                 textColor: Material.color(Material.Grey)
                 color: Material.backgroundColor
@@ -17678,6 +17694,7 @@ import QtQuick 2.12 as Quick212
             AccordionElement {
                 id: accesoriesAccordion
                 title: qsTr("Accessories")
+                iconName: "devices_other"
                 indicatRectColor: Material.color(Material.Grey)
                 textColor: Material.color(Material.Grey)
                 color: Material.backgroundColor
@@ -19740,6 +19757,7 @@ import QtQuick 2.12 as Quick212
             NewPageElement {
                 id: labelTTSSettings
                 title: qsTr("TTS (Text to Speech) Settings 🔊")
+                iconName: "record_voice_over"
                 indicatRectColor: Material.color(Material.Grey)
                 textColor: Material.color(Material.Grey)
                 color: Material.backgroundColor
@@ -19750,6 +19768,7 @@ import QtQuick 2.12 as Quick212
             AccordionElement {
                 id: mapsAccordion
                 title: qsTr("Maps 🗺️")
+                iconName: "map"
                 indicatRectColor: Material.color(Material.Grey)
                 textColor: Material.color(Material.Grey)
                 color: Material.backgroundColor
@@ -19808,6 +19827,7 @@ import QtQuick 2.12 as Quick212
             AccordionElement {
                 id: videoAccordion
                 title: qsTr("Video 🎥")
+                iconName: "videocam"
                 indicatRectColor: Material.color(Material.Grey)
                 textColor: Material.color(Material.Grey)
                 color: Material.backgroundColor
@@ -19850,6 +19870,7 @@ import QtQuick 2.12 as Quick212
             StaticAccordionElement {
                 id: experimentalFeatureAccordion
                 title: qsTr("Experimental Features")
+                iconName: "science"
                 indicatRectColor: Material.color(Material.Grey)
                 textColor: Material.color(Material.Grey)
                 color: Material.backgroundColor
