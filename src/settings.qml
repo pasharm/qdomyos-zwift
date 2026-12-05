@@ -16229,7 +16229,7 @@ import QtQuick 2.12 as Quick212
             AccordionElement {
                 id: ellipticalAccordion
                 title: qsTr("Elliptical Options")
-                iconName: "directions_walk"
+                iconName: "nordic_walking"
                 indicatRectColor: Material.color(Material.Grey)
                 textColor: Material.color(Material.Grey)
                 color: Material.backgroundColor

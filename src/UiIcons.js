@@ -48,6 +48,7 @@ var codes = {
     "map": 0xe55b,
     "menu": 0xe5d2,
     "motion_mode": 0xf842,
+    "nordic_walking": 0xe50e,
     "open_in_new": 0xe89e,
     "palette": 0xe40a,
     "pause": 0xe034,
