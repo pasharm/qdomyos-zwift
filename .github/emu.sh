@@ -77,13 +77,19 @@ page_case() {
   tap_ui "^$N_INC\$" "^$LU $N_INC\$" --first || { shot "$c-3-no-choice" now; return 1; }
   settle
   find_ui "^$LU $N_INC\$" --first || { fail "$c: the box after the choice: $EMU_WHY"; return 1; }
-  read -r -a at <<< "$EMU_AT"
-  # the OK of the row: the topmost OK below the top of the box less a row (the OK of the row above is higher)
-  y=$(( ${at[5]:-0} - 60 ))
-  find_ui '^OK$' --below "$y" --first || { fail "$c: no OK of the row: $EMU_WHY"; shot "$c-3-no-ok" now; return 1; }
-  set -- $EMU_AT
-  say "$c: tap OK at $1 $2"
-  adb shell input tap "$1" "$2" < /dev/null > /dev/null 2>&1
+  if [ "$2" = true ]; then
+    # modern look: the OK after a list is hidden and saves on the choice (UiButton applyOnSelect, Qt.callLater
+    # after the list's own onActivated - run 47566646506: no OK in hm-3/bm-3)
+    say "$c: modern look - the choice saves itself, no OK"
+  else
+    read -r -a at <<< "$EMU_AT"
+    # the OK of the row: the topmost OK below the top of the box less a row (the OK of the row above is higher)
+    y=$(( ${at[5]:-0} - 60 ))
+    find_ui '^OK$' --below "$y" --first || { fail "$c: no OK of the row: $EMU_WHY"; shot "$c-3-no-ok" now; return 1; }
+    set -- $EMU_AT
+    say "$c: tap OK at $1 $2"
+    adb shell input tap "$1" "$2" < /dev/null > /dev/null 2>&1
+  fi
   emu_sleep 6
   shot "$c-3-saved"
   conf_is "$c-3" android_live_update_chip_metric Inclination
