@@ -19827,7 +19827,6 @@ import QtQuick 2.12 as Quick212
             AccordionElement {
                 id: videoAccordion
                 title: qsTr("Video 🎥")
-                iconName: "videocam"
                 indicatRectColor: Material.color(Material.Grey)
                 textColor: Material.color(Material.Grey)
                 color: Material.backgroundColor

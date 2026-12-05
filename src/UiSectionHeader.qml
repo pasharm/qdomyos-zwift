@@ -47,13 +47,17 @@ Rectangle {
     }
 
     // Leading icon, so a section is found by eye in the long list: Material 3 list item - 24 icon
-    // 16 in from the edge and 16 to the text; muted as the icons of the drawer, accent when open
+    // 16 in from the edge and 16 to the text; muted as the icons of the drawer, accent when open.
+    // In the middle of a title of one or two lines; with three and more (large text, a long translation)
+    // at the middle of its first line, as the content of a three-line list item stands at the top
     UiIcon {
         id: headerIcon
         visible: header.iconName !== ""
         anchors.left: parent.left
         anchors.leftMargin: 16
-        anchors.verticalCenter: parent.verticalCenter
+        y: headerTitle.lineCount >= 3
+           ? Math.round(headerTitle.y + (headerTitle.contentHeight / headerTitle.lineCount - height) / 2)
+           : Math.round((parent.height - height) / 2)
         width: 24
         height: 24
         name: header.iconName
