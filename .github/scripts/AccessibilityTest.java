@@ -33,6 +33,7 @@ import android.os.Looper;
 import android.os.SystemClock;
 import android.view.InputDevice;
 import android.view.MotionEvent;
+import android.view.accessibility.AccessibilityEvent;
 import android.view.accessibility.AccessibilityNodeInfo;
 import java.lang.reflect.Constructor;
 import java.util.ArrayList;
@@ -54,6 +55,18 @@ public class AccessibilityTest {
         Constructor<UiAutomation> constructor = UiAutomation.class.getConstructor(Looper.class, connectionInterface);
         automation = constructor.newInstance(thread.getLooper(), connection);
         UiAutomation.class.getMethod("connect").invoke(automation);
+        // TEMP-LOG T-829: every accessibility event of QZ this client gets (they drop its node cache)
+        automation.setOnAccessibilityEventListener(new UiAutomation.OnAccessibilityEventListener() {
+            @Override
+            public void onAccessibilityEvent(AccessibilityEvent event) {
+                if (event.getPackageName() != null && PACKAGE.equals(event.getPackageName().toString())) {
+                    System.out.println("EVT " + System.currentTimeMillis() % 100000 + " "
+                            + AccessibilityEvent.eventTypeToString(event.getEventType())
+                            + " changes=" + event.getContentChangeTypes() + " class=" + event.getClassName()
+                            + " desc=" + event.getContentDescription());
+                }
+            }
+        });
         try {
             run(args);
         } finally {
@@ -310,6 +323,19 @@ public class AccessibilityTest {
             for (AccessibilityNodeInfo node : appNodes()) {
                 System.out.println("INFO node " + describe(node));
             }
+            // TEMP-LOG T-829: the same nodes asked again past the client's cache (refresh() bypasses it)
+            int colon = expect.indexOf(':');
+            String stem = colon > 0 ? expect.substring(0, colon) : expect;
+            for (AccessibilityNodeInfo node : appNodes()) {
+                CharSequence before = node.getContentDescription();
+                if (before == null || !before.toString().contains(stem)) {
+                    continue;
+                }
+                boolean ok = node.refresh();
+                AccessibilityNodeInfo parent = node.getParent();
+                System.out.println("REFRESH '" + before + "' -> '" + node.getContentDescription() + "' ok=" + ok
+                        + " parent=" + (parent != null ? parent.getClassName() + " '" + parent.getContentDescription() + "'" : "null"));
+            }
             return false;
         }
         Thread.sleep(2000);
@@ -318,6 +344,12 @@ public class AccessibilityTest {
             return false;
         }
         System.out.println("OK pressed '" + button + "': " + describe(shown));
+        // TEMP-LOG T-829: where the value node and the pressed button sit in the tree
+        AccessibilityNodeInfo shownParent = shown.getParent();
+        AccessibilityNodeInfo targetParent = target.getParent();
+        System.out.println("TREE value parent=" + (shownParent != null ? shownParent.getClassName() + " '"
+                + shownParent.getContentDescription() + "'" : "null") + " button parent="
+                + (targetParent != null ? targetParent.getClassName() + " '" + targetParent.getContentDescription() + "'" : "null"));
         return true;
     }
 
