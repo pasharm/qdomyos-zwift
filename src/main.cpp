@@ -45,6 +45,7 @@
 #include <QAccessible>
 #include <QAndroidJniEnvironment>
 #include <QAndroidJniObject>
+#include <android/log.h> // TEMP-LOG: T-829
 #include <QKeyEvent>
 #include <QPointer>
 #include <QQuickItem>
@@ -1312,6 +1313,7 @@ static QTimer *accessibilityRefreshTimer() {
         QObject::connect(timer, &QTimer::timeout, [] {
             if (!QAccessible::isActive())
                 return;
+            __android_log_print(ANDROID_LOG_INFO, "QZ-A11Y", "refresh: accessibilityTreeChanged"); // TEMP-LOG: T-829
             QAndroidJniObject::callStaticMethod<void>("org/cagnulen/qdomyoszwift/CustomQtActivity",
                                                       "accessibilityTreeChanged", "()V");
             popupsOpened();
@@ -1402,6 +1404,17 @@ static void popupsOpened() {
 }
 
 static void androidAccessibilityUpdate(QAccessibleEvent *event) {
+    // TEMP-LOG: T-829 - every accessibility event Qt reports, before the filter
+    if (event->type() != QAccessible::LocationChanged) {
+        QObject *o = event->object();
+        QString name;
+        if (event->accessibleInterface())
+            name = event->accessibleInterface()->text(QAccessible::Name);
+        __android_log_print(ANDROID_LOG_INFO, "QZ-A11Y", "event type=0x%x class=%s objectName=%s name=%s ignored=%d",
+                            int(event->type()), o ? o->metaObject()->className() : "-",
+                            o ? qPrintable(o->objectName()) : "-", qPrintable(name.left(60)),
+                            o ? int(accessibleIgnored(o)) : -1);
+    }
     if (event->type() != QAccessible::ObjectShow && event->type() != QAccessible::ObjectHide)
         return;
     if (!event->object() || accessibleIgnored(event->object()))
