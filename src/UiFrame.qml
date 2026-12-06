@@ -1,4 +1,5 @@
 import QtQuick 2.12
+// T-568 paths check: this file is not in the old list of paths
 
 // Rounded rectangle with an outline. Rectangle.border with a radius comes out broken on
 // Android at a fractional scale: the thin ring is drawn in pieces, with gaps along the top
