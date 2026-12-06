@@ -9,8 +9,9 @@
 //         | swipe:right|left|up|down | dtap | dtap:<desc> | touch:<desc> | touchat:<x>,<y> | focused | mark:<text>
 //         | click=<name> | fwd@<x>,<y> | drag@<x>,<y1>,<y2> | tswipe:right|left|up|down
 //         | settext:<desc>=<text> | select:<desc>=<start>,<end> | paste:<desc> | cut:<desc> | copy:<desc>
-//         | clearfocus:<desc>
+//         | clearfocus:<desc> | inputfocused
 // settext/select/paste/cut/copy/clearfocus: the editing actions of Voice Access (T-749), see editAction().
+// inputfocused: the node findFocus(FOCUS_INPUT) gives, where a service types (T-749).
 // touchat: a resting finger at a point, for a node with no description in the tree.
 // tswipe:<dir>: a swipe timed - "moved after <ms> ms" from the end of the stroke to TalkBack's focus on
 // another node (polled every 20 ms), or "no change in 5000 ms" (T-560: the cost of the app's node answers).
@@ -179,6 +180,14 @@ public class A11yDriver {
         }
         if (verb.equals("focused")) {
             printFocused(step);
+            return;
+        }
+        if (verb.equals("inputfocused")) {
+            // the node with the input focus, as a service that types into the focused field finds it
+            // (Voice Access, T-749): findFocus(FOCUS_INPUT) from the root of the active window
+            AccessibilityNodeInfo top = automation.getRootInActiveWindow();
+            AccessibilityNodeInfo input = top == null ? null : top.findFocus(AccessibilityNodeInfo.FOCUS_INPUT);
+            System.out.println(step + ": input focus " + (input == null ? "NONE" : describe(input) + " " + fieldText(input)));
             return;
         }
         if (verb.equals("touchat")) {
