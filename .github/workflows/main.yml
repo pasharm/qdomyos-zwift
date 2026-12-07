@@ -261,7 +261,9 @@ jobs:
               xcrun simctl io "$UDID" screenshot "out/$SIDE-$LOOK-start-$(printf %02d $N)-$((SECONDS - START))s.png" > /dev/null 2>&1 || true
               sleep 3
             done
-            grep -a -E "^A11Y(DONE|HK|VC) " "out/$LOOK.stderr.txt" | head -40 || echo "!! $LOOK: no line of the library on the stderr of the app"
+            # a pipe gives the code of head: the check is a command of its own (review of 07.12)
+            grep -a -q "^A11YDONE .* loaded" "out/$LOOK.stderr.txt" || echo "!! $LOOK: the library is not loaded (no A11YDONE loaded on the stderr of the app)"
+            grep -a -E "^A11Y(DONE|HK|VC) " "out/$LOOK.stderr.txt" | head -40 || true
             xcrun simctl spawn "$UDID" launchctl list | grep -i "$BID" || { echo "!! $LOOK: app not running"; FAIL=1; }
             # the notification question keeps the app inactive: the library closes it (iosnav dismiss_alerts)
             # bash -e of the step: a failed walk must not end the step before the other look and the logs

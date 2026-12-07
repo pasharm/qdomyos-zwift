@@ -28,7 +28,7 @@ import time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from iosnav import (init, shot, wait_for, tap, page, summary, say, tree, middle, place, press,  # noqa: E402
-                    keyboard_top, home, qt_dialog, tap_point, screen, _press)
+                    keyboard_top, home, qt_dialog, tap_point, screen, swipe, _press)
 
 init(*sys.argv[1:5])
 PREFIX = sys.argv[4]
@@ -69,8 +69,10 @@ def ask(command):
     done = len([x for x in probe_lines("A11YDONE") if " loaded" not in x])
     tmp = os.path.join(DATA, "tmp")
     os.makedirs(tmp, exist_ok=True)
-    with open(os.path.join(tmp, "t851_req.txt"), "w", encoding="utf-8") as f:
+    # written aside and renamed: the library polls every second and must never read a half-written request
+    with open(os.path.join(tmp, "t851_req.part"), "w", encoding="utf-8") as f:
         f.write(command)
+    os.replace(os.path.join(tmp, "t851_req.part"), os.path.join(tmp, "t851_req.txt"))
     end = time.time() + ANSWER_WAIT
     while time.time() < end:
         if len([x for x in probe_lines("A11YDONE") if " loaded" not in x]) > done:
@@ -103,35 +105,41 @@ def count(lines, name):
 
 
 def field_in(t, name):
-    """The element of the field (not its Label "Name:"): the label starts with name trimmed and it is no StaticText."""
-    for e in t:
-        if not isinstance(e, dict) or e.get("type") == "StaticText":
-            continue
-        if (e.get("AXLabel") or "").startswith(name.rstrip()):
+    """The element of the field, not its Label "Name:" (a StaticText in the classic look, a GenericElement in the
+    modern one - dumps of runs 45101352184, 45038450598): a label starting with the name and its space ("Player Age:
+    31") first; none (an empty field, its end trimmed by idb to "Nickname:") - the last of the elements with the
+    trimmed name, as the Label stands before the field in the row (settings.qml 4231)."""
+    items = [e for e in t if isinstance(e, dict)]
+    for e in items:
+        if (e.get("AXLabel") or "").startswith(name) and (e.get("AXLabel") or "") != name.rstrip():
             return e
-    return None
+    same = [e for e in items if (e.get("AXLabel") or "") == name.rstrip()]
+    return same[-1] if len(same) > 1 else None
 
 
-def field_on(name, scrolls=4):
-    """Tap the middle of the field as a finger (and VoiceOver with no press action) does; its Label row is brought
-    onto the screen by press() of iosnav first when needed. True - tapped."""
+def field_on(name, scrolls=6):
+    """Tap the middle of the field as a finger (and VoiceOver with no press action) does; the page is swiped to bring
+    it onto the screen first when needed. True - tapped."""
     for _ in range(scrolls + 1):
         t = tree()
         e = field_in(t, name)
         if e is None:
             say(f"no field {name!r} in the tree")
             return False
-        if place(e, t) == "on":
+        where = place(e, t)
+        if where == "on":
             kb = keyboard_top(t)
             if kb is not None and middle(e)[1] >= kb:
                 say(f"field {name!r} under the keyboard (y {middle(e)[1]:.0f}, keyboard {kb:.0f}) - not tapped")
                 return False
             _press(*middle(e), f"field {name!r}")
             return True
-        if not press(name.rstrip(" :") + ":", scrolls=1):
+        if where not in ("above", "below"):
             break
-        ask("resign bring-on")
+        say(f"field {name!r} {where} the screen (y {middle(e)[1]:.0f}): swipe")
+        swipe("up" if where == "below" else "down")
         time.sleep(3)
+    say(f"field {name!r} not brought onto the screen")
     return False
 
 
@@ -238,6 +246,9 @@ def settings():
 
 def combo():
     before = ask("dump before-combo")
+    # the notifications are counted by the position in the stderr of the app, not by what ask() returns: the tap,
+    # the waits and the frames between the requests are not inside any of them (review of 07.12)
+    n_open = len(probe_lines())
     opened = ask(f"activate {GENDER}*")
     act = [x for x in opened or [] if x.startswith("A11YACT ")]
     say("activate:", act)
@@ -246,25 +257,26 @@ def combo():
         field_on(GENDER)
     time.sleep(10)
     shot("gender-open")
-    during = ask("dump combo-open")
+    ask("dump combo-open")
+    n_close = len(probe_lines())
     # close the list: a tap above it, on the toolbar band (the modal popup closes on a press outside)
     w, h = screen()
     tap_point(w / 2, h * 0.12, "outside the open list")
     time.sleep(10)
     shot("gender-closed")
     after = ask("dump combo-closed")
-    a = {lab: p for p, _, lab in elems(before, "before-combo")}
-    b = {lab: p for p, _, lab in elems(after, "combo-closed")}
-    common = [lab for lab in a if lab in b]
-    changed = [lab for lab in common if a[lab] != b[lab]]
+    lines = probe_lines()
+    on_open, on_close = lines[n_open:n_close], lines[n_close:]
+    # objects: the sets of pointers (a label may repeat: "OK" of every row); a freed address may be taken again by a
+    # new object, so new_objects is the least number of new ones
+    a = {p for p, _, _ in elems(before, "before-combo")}
+    b = {p for p, _, _ in elems(after, "combo-closed")}
     measure("combo", f"activate={act[0].split('activate=')[-1] if act else '-'}",
-            f"open: ScreenChanged={count((opened or []) + (during or []), 'ScreenChanged')}",
-            f"LayoutChanged={count((opened or []) + (during or []), 'LayoutChanged')}",
-            f"close: ScreenChanged={count(after, 'ScreenChanged')}", f"LayoutChanged={count(after, 'LayoutChanged')}",
-            f"same_labels={len(common)}", f"new_objects={len(changed)}")
-    for x in notifications((opened or []) + (during or []) + (after or [])):
+            f"open: ScreenChanged={count(on_open, 'ScreenChanged')}", f"LayoutChanged={count(on_open, 'LayoutChanged')}",
+            f"close: ScreenChanged={count(on_close, 'ScreenChanged')}", f"LayoutChanged={count(on_close, 'LayoutChanged')}",
+            f"elements before={len(a)} after={len(b)}", f"kept={len(a & b)}", f"new_objects={len(b - a)}")
+    for x in notifications(on_open + on_close):
         say("  ", x)
-
 
 def field():
     if field_in(tree(), NICK) is None:
@@ -310,6 +322,13 @@ def field():
     time.sleep(3)
 
 
+loaded = [x for x in probe_lines("A11YDONE") if " loaded" in x]
+if not loaded or os.path.realpath(DATA) not in os.path.realpath(loaded[0].split("requests in ", 1)[-1]):
+    # no library, or it reads another folder: every request would wait ANSWER_WAIT for nothing (~27 min a look)
+    say("!! the library is not loaded or reads elsewhere:", loaded[:1], "data:", DATA)
+    ANSWER_WAIT = 5
+else:
+    say("library:", loaded[0])
 health()
 ok = wait_for(HOME, 1500, exact=True)
 page("home", ok)
