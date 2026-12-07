@@ -56,7 +56,7 @@ jobs:
       - name: Check the inputs
         env:
           GH_TOKEN: ${{ github.token }}
-          RUN_ID: ${{ inputs.run_id || '47907756595' }}
+          RUN_ID: ${{ inputs.run_id || '47922765157' }}
           ISSUE: ${{ inputs.issue || '5' }}
         run: |
           set -euo pipefail
@@ -78,7 +78,7 @@ jobs:
       - name: Download the APK from the CI run
         env:
           GH_TOKEN: ${{ github.token }}
-          RUN_ID: ${{ inputs.run_id || '47907756595' }}
+          RUN_ID: ${{ inputs.run_id || '47922765157' }}
           ARTIFACT: ${{ inputs.artifact || 'fdroid-android-trial' }}
         run: |
           set -euo pipefail
@@ -107,7 +107,7 @@ jobs:
           # Certificate of android-debug.apk in the nightly releases (main.yml
           # re-signs it with the CI signing key). The NordicTrack, FitPro and
           # Peloton APKs keep the debug key of the runner, new in every build.
-          if grep -qF 'certificate SHA-256 digest: 86fcce9620469d01118dc9f0ca00163d93affe142b75c00b70bdbd9ca6595ef6' signer.txt; then
+          if grep -qF 'certificate SHA-256 digest: 154add7415a9d7635aa38c109939c8d08ee6ed7fdf0027b84bf7fcb0c8e50262' signer.txt; then
             echo "other_key=false" >> "$GITHUB_OUTPUT"
           else
             echo "::warning::This APK is not signed with the key of the nightly android-debug.apk, so it does not install over an installed QZ: the tester has to uninstall QZ first. The release notes say so."
@@ -118,7 +118,7 @@ jobs:
         id: publish
         env:
           GH_TOKEN: ${{ github.token }}
-          RUN_ID: ${{ inputs.run_id || '47907756595' }}
+          RUN_ID: ${{ inputs.run_id || '47922765157' }}
           ISSUE: ${{ inputs.issue || '5' }}
           OTHER_KEY: ${{ steps.signature.outputs.other_key }}
         run: |
