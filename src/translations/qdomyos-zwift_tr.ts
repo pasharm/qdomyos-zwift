@@ -5156,14 +5156,14 @@ QZ&apos;nin bu değeri değiştirmesine izin verilsin mi?
         <source>QZ was installed from an APK file, and Android 15 and later may not let it turn on Display over other apps.
 
 1. On the next screen, open qdomyos-zwift and turn on its switch.
-2. If Android says the setting is restricted: open Settings &gt; Apps &gt; qdomyos-zwift, tap ⋮ at the top right &gt; Allow restricted settings, then turn on the switch again.
+2. If Android says the setting is restricted: open Settings &gt; Apps &gt; qdomyos-zwift, tap the three dots at the top right &gt; Allow restricted settings, then turn on the switch again.
 3. Tap the floating window button again.
 
 Open the permission screen?</source>
         <translation>QZ bir APK dosyasından yüklendi ve Android 15 ve sonrası, Diğer uygulamaların üzerinde göster iznini açmasına izin vermeyebilir.
 
 1. Sonraki ekranda qdomyos-zwift&apos;i açın ve anahtarını açın.
-2. Android ayarın kısıtlandığını söylerse: Ayarlar &gt; Uygulamalar &gt; qdomyos-zwift&apos;i açın, sağ üstteki ⋮ simgesine dokunun &gt; Kısıtlanmış ayarlara izin verme, ardından anahtarı tekrar açın.
+2. Android ayarın kısıtlandığını söylerse: Ayarlar &gt; Uygulamalar &gt; qdomyos-zwift&apos;i açın, sağ üstteki üç noktaya dokunun &gt; Kısıtlanmış ayarlara izin verme, ardından anahtarı tekrar açın.
 3. Kayan pencere düğmesine tekrar dokunun.
 
 İzin ekranı açılsın mı?</translation>

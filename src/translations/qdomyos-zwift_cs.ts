@@ -5156,14 +5156,14 @@ Povolit QZ tuto hodnotu měnit?
         <source>QZ was installed from an APK file, and Android 15 and later may not let it turn on Display over other apps.
 
 1. On the next screen, open qdomyos-zwift and turn on its switch.
-2. If Android says the setting is restricted: open Settings &gt; Apps &gt; qdomyos-zwift, tap ⋮ at the top right &gt; Allow restricted settings, then turn on the switch again.
+2. If Android says the setting is restricted: open Settings &gt; Apps &gt; qdomyos-zwift, tap the three dots at the top right &gt; Allow restricted settings, then turn on the switch again.
 3. Tap the floating window button again.
 
 Open the permission screen?</source>
         <translation>QZ byl nainstalován ze souboru APK a Android 15 a novější mu nemusí dovolit zapnout Zobrazení přes ostatní aplikace.
 
 1. Na další obrazovce otevřete qdomyos-zwift a zapněte jeho přepínač.
-2. Pokud Android oznámí, že je nastavení omezené: otevřete Nastavení &gt; Aplikace &gt; qdomyos-zwift, klepněte na ⋮ vpravo nahoře &gt; Povolit omezená nastavení a přepínač zapněte znovu.
+2. Pokud Android oznámí, že je nastavení omezené: otevřete Nastavení &gt; Aplikace &gt; qdomyos-zwift, klepněte na tři tečky vpravo nahoře &gt; Povolit omezená nastavení a přepínač zapněte znovu.
 3. Znovu klepněte na tlačítko plovoucího okna.
 
 Otevřít obrazovku oprávnění?</translation>

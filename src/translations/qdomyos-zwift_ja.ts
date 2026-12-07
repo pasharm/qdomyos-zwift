@@ -5161,14 +5161,14 @@ QZ がこの値を変更することを許可しますか？
         <source>QZ was installed from an APK file, and Android 15 and later may not let it turn on Display over other apps.
 
 1. On the next screen, open qdomyos-zwift and turn on its switch.
-2. If Android says the setting is restricted: open Settings &gt; Apps &gt; qdomyos-zwift, tap ⋮ at the top right &gt; Allow restricted settings, then turn on the switch again.
+2. If Android says the setting is restricted: open Settings &gt; Apps &gt; qdomyos-zwift, tap the three dots at the top right &gt; Allow restricted settings, then turn on the switch again.
 3. Tap the floating window button again.
 
 Open the permission screen?</source>
         <translation>QZ は APK ファイルからインストールされたため、Android 15 以降では「他のアプリの上に重ねて表示」をオンにできない場合があります。
 
 1. 次の画面で qdomyos-zwift を開き、スイッチをオンにします。
-2. 設定が制限されていると Android に表示された場合: 設定 &gt; アプリ &gt; qdomyos-zwift を開き、右上の ⋮ &gt; 制限付き設定を許可 をタップしてから、もう一度スイッチをオンにします。
+2. 設定が制限されていると Android に表示された場合: 設定 &gt; アプリ &gt; qdomyos-zwift を開き、右上の 3 つの点 &gt; 制限付き設定を許可 をタップしてから、もう一度スイッチをオンにします。
 3. もう一度フローティングウィンドウのボタンをタップします。
 
 権限の画面を開きますか？</translation>

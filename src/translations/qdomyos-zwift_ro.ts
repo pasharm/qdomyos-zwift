@@ -4875,14 +4875,14 @@ Dacă alegi Nu, QZ activează Without Wheel Diameter Protocol (Setări &gt; Opț
         <source>QZ was installed from an APK file, and Android 15 and later may not let it turn on Display over other apps.
 
 1. On the next screen, open qdomyos-zwift and turn on its switch.
-2. If Android says the setting is restricted: open Settings &gt; Apps &gt; qdomyos-zwift, tap ⋮ at the top right &gt; Allow restricted settings, then turn on the switch again.
+2. If Android says the setting is restricted: open Settings &gt; Apps &gt; qdomyos-zwift, tap the three dots at the top right &gt; Allow restricted settings, then turn on the switch again.
 3. Tap the floating window button again.
 
 Open the permission screen?</source>
         <translation>QZ a fost instalat dintr-un fișier APK, iar Android 15 și versiunile ulterioare s-ar putea să nu îi permită să activeze Afișare peste alte aplicații.
 
 1. Pe ecranul următor, deschide qdomyos-zwift și activează comutatorul.
-2. Dacă Android spune că setarea este restricționată: deschide Setări &gt; Aplicații &gt; qdomyos-zwift, atinge ⋮ din dreapta sus &gt; Permite setările restricționate, apoi activează din nou comutatorul.
+2. Dacă Android spune că setarea este restricționată: deschide Setări &gt; Aplicații &gt; qdomyos-zwift, atinge cele trei puncte din dreapta sus &gt; Permite setările restricționate, apoi activează din nou comutatorul.
 3. Atinge din nou butonul ferestrei flotante.
 
 Deschizi ecranul permisiunii?</translation>

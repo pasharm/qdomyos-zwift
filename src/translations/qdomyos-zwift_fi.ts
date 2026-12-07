@@ -4875,14 +4875,14 @@ Jos valitset Ei, QZ ottaa käyttöön asetuksen Without Wheel Diameter Protocol 
         <source>QZ was installed from an APK file, and Android 15 and later may not let it turn on Display over other apps.
 
 1. On the next screen, open qdomyos-zwift and turn on its switch.
-2. If Android says the setting is restricted: open Settings &gt; Apps &gt; qdomyos-zwift, tap ⋮ at the top right &gt; Allow restricted settings, then turn on the switch again.
+2. If Android says the setting is restricted: open Settings &gt; Apps &gt; qdomyos-zwift, tap the three dots at the top right &gt; Allow restricted settings, then turn on the switch again.
 3. Tap the floating window button again.
 
 Open the permission screen?</source>
         <translation>QZ on asennettu APK-tiedostosta, eikä Android 15 tai uudempi välttämättä anna sen ottaa käyttöön asetusta Näkyminen muiden päällä.
 
 1. Avaa seuraavalla näytöllä qdomyos-zwift ja ota sen kytkin käyttöön.
-2. Jos Android ilmoittaa, että asetus on rajoitettu: avaa Asetukset &gt; Sovellukset &gt; qdomyos-zwift, napauta oikeassa yläkulmassa ⋮ &gt; Salli rajoitetut asetukset ja ota kytkin uudelleen käyttöön.
+2. Jos Android ilmoittaa, että asetus on rajoitettu: avaa Asetukset &gt; Sovellukset &gt; qdomyos-zwift, napauta oikeassa yläkulmassa kolmea pistettä &gt; Salli rajoitetut asetukset ja ota kytkin uudelleen käyttöön.
 3. Napauta kelluvan ikkunan painiketta uudelleen.
 
 Avataanko käyttöoikeusnäyttö?</translation>

@@ -4875,14 +4875,14 @@ No: QZ turns on Without Wheel Diameter Protocol (Settings &gt; Bike Options &gt;
         <source>QZ was installed from an APK file, and Android 15 and later may not let it turn on Display over other apps.
 
 1. On the next screen, open qdomyos-zwift and turn on its switch.
-2. If Android says the setting is restricted: open Settings &gt; Apps &gt; qdomyos-zwift, tap ⋮ at the top right &gt; Allow restricted settings, then turn on the switch again.
+2. If Android says the setting is restricted: open Settings &gt; Apps &gt; qdomyos-zwift, tap the three dots at the top right &gt; Allow restricted settings, then turn on the switch again.
 3. Tap the floating window button again.
 
 Open the permission screen?</source>
         <translation>QZ 是透過 APK 檔案安裝的，Android 15 以上版本可能不允許它開啟「重疊顯示於其他應用程式上方」。
 
 1. 在下一個畫面中開啟 qdomyos-zwift，並開啟其開關。
-2. 如果 Android 提示這項設定受到限制：開啟 設定 &gt; 應用程式 &gt; qdomyos-zwift，輕觸右上角的 ⋮ &gt; 解除受限制的設定，然後再次開啟開關。
+2. 如果 Android 提示這項設定受到限制：開啟 設定 &gt; 應用程式 &gt; qdomyos-zwift，輕觸右上角的三個點 &gt; 解除受限制的設定，然後再次開啟開關。
 3. 再次輕觸浮動視窗按鈕。
 
 要開啟權限畫面嗎？</translation>

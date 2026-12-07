@@ -5153,14 +5153,14 @@ Zezwolić QZ na zmianę tej wartości?
         <source>QZ was installed from an APK file, and Android 15 and later may not let it turn on Display over other apps.
 
 1. On the next screen, open qdomyos-zwift and turn on its switch.
-2. If Android says the setting is restricted: open Settings &gt; Apps &gt; qdomyos-zwift, tap ⋮ at the top right &gt; Allow restricted settings, then turn on the switch again.
+2. If Android says the setting is restricted: open Settings &gt; Apps &gt; qdomyos-zwift, tap the three dots at the top right &gt; Allow restricted settings, then turn on the switch again.
 3. Tap the floating window button again.
 
 Open the permission screen?</source>
         <translation>QZ zainstalowano z pliku APK, a Android 15 i nowsze mogą nie pozwolić mu włączyć Wyświetlania nad innymi aplikacjami.
 
 1. Na następnym ekranie otwórz qdomyos-zwift i włącz jego przełącznik.
-2. Jeśli Android poinformuje, że ustawienie jest ograniczone: otwórz Ustawienia &gt; Aplikacje &gt; qdomyos-zwift, kliknij ⋮ w prawym górnym rogu &gt; Zezwól na ustawienia z ograniczonym dostępem, a potem ponownie włącz przełącznik.
+2. Jeśli Android poinformuje, że ustawienie jest ograniczone: otwórz Ustawienia &gt; Aplikacje &gt; qdomyos-zwift, kliknij trzy kropki w prawym górnym rogu &gt; Zezwól na ustawienia z ograniczonym dostępem, a potem ponownie włącz przełącznik.
 3. Ponownie kliknij przycisk okna pływającego.
 
 Otworzyć ekran uprawnienia?</translation>
