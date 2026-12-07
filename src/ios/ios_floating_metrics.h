@@ -14,7 +14,17 @@ public:
         QString value;
         QString valueFontColor;
     };
-    static void update(const QList<Metric> &metrics, const QString &emptyLabel);
+    // Modern look: the dark palette of the chosen theme and accent (colours as QML names them, "#rrggbb").
+    // Empty in the classic look, which keeps its own drawing.
+    struct Style {
+        QString background;
+        QString surface;
+        QString outline;
+        QString text;
+        QString muted;
+        QString accent;
+    };
+    static void update(const QList<Metric> &metrics, const QString &emptyLabel, const Style &style = Style());
     static bool running();
 };
 #endif

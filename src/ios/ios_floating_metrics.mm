@@ -23,6 +23,12 @@ static void QZDrawFittedText(NSString *text, CGRect rect, UIFont *font, UIColor 
     CGContextRestoreGState(ctx);
 }
 
+// A colour named as QML names it ("#rrggbb", "red"); the fallback when the name is empty or unknown.
+static UIColor *QZColor(NSString *name, UIColor *fallback) {
+    const QColor color(QString::fromUtf8(name.UTF8String));
+    return color.isValid() ? [UIColor colorWithRed:color.redF() green:color.greenF() blue:color.blueF() alpha:color.alphaF()] : fallback;
+}
+
 // All AVKit and UIKit operations are performed on the main queue.
 API_AVAILABLE(ios(15.0))
 @interface QZFloatingMetrics : NSObject <AVPictureInPictureControllerDelegate, AVPictureInPictureSampleBufferPlaybackDelegate>
@@ -32,6 +38,8 @@ API_AVAILABLE(ios(15.0))
 @property(nonatomic, copy) NSArray<NSArray<NSString *> *> *metrics;
 @property(nonatomic, copy) NSString *lastFrame;
 @property(nonatomic, copy) NSString *emptyLabel;
+// Modern look: background, surface, outline, text, muted, accent; empty in the classic look
+@property(nonatomic, copy) NSArray<NSString *> *style;
 @property(nonatomic) BOOL pending;
 @property(nonatomic) BOOL observing;
 + (instancetype)shared;
@@ -139,7 +147,9 @@ API_AVAILABLE(ios(15.0))
     NSUInteger offset = MIN(page * metricsPerPage, all.count);
     NSRange range = NSMakeRange(offset, MIN(metricsPerPage, all.count - offset));
     NSArray<NSArray<NSString *> *> *shown = [all subarrayWithRange:range];
-    NSString *signature = [NSString stringWithFormat:@"%@/%lu/%lu/%@", shown, (unsigned long)page, (unsigned long)pages, self.emptyLabel ?: @""];
+    // The palette is part of the frame: a change of theme or accent redraws it even with the same values
+    NSArray<NSString *> *style = self.style.count == 6 ? self.style : nil;
+    NSString *signature = [NSString stringWithFormat:@"%@/%lu/%lu/%@/%@", shown, (unsigned long)page, (unsigned long)pages, self.emptyLabel ?: @"", style ?: @[]];
     if ([signature isEqualToString:self.lastFrame] && self.layer.status != AVQueuedSampleBufferRenderingStatusFailed) return;
     CVPixelBufferRef pixel = NULL;
     NSDictionary *attrs = @{(id)kCVPixelBufferCGImageCompatibilityKey:@YES, (id)kCVPixelBufferCGBitmapContextCompatibilityKey:@YES, (id)kCVPixelBufferIOSurfacePropertiesKey:@{}};
@@ -152,7 +162,12 @@ API_AVAILABLE(ios(15.0))
     if (!ctx) { qWarning() << "Floating metrics: bitmap context creation failed"; CVPixelBufferUnlockBaseAddress(pixel, 0); CVPixelBufferRelease(pixel); return; }
     CGContextTranslateCTM(ctx, 0, 270); CGContextScaleCTM(ctx, 1, -1);
     UIGraphicsPushContext(ctx);
-    [[UIColor colorWithWhite:0.06 alpha:1] setFill]; UIRectFill(CGRectMake(0, 0, 480, 270));
+    // Modern look: the dark palette of the theme - the window lies over the video of another app, as the Android
+    // floating window does; the metrics on cards like the home page tiles (Home.qml modernCard)
+    UIColor *background = style ? QZColor(style[0], UIColor.blackColor) : [UIColor colorWithWhite:0.06 alpha:1];
+    UIColor *labelColor = style ? QZColor(style[4], UIColor.lightGrayColor) : UIColor.lightGrayColor;
+    UIColor *textColor = style ? QZColor(style[3], UIColor.whiteColor) : UIColor.whiteColor;
+    [background setFill]; UIRectFill(CGRectMake(0, 0, 480, 270));
     // Fit the selected metrics into the full 16:9 source frame. AVKit
     // scales this frame to the actual PiP window; its minimum size is OS-owned.
     const CGFloat frameWidth = 480.0;
@@ -162,7 +177,8 @@ API_AVAILABLE(ios(15.0))
     const CGFloat footerHeight = pages > 1 ? 22.0 : 0.0;
     const CGFloat cellWidth = frameWidth / columns;
     const CGFloat cellHeight = (frameHeight - topPadding - bottomPadding - footerHeight) / rows;
-    const CGFloat horizontalPadding = 3.0;
+    // Modern look: the text 12 in from both cell edges, inside the card and clear of the zone bar
+    const CGFloat horizontalPadding = style ? 12.0 : 3.0;
     const CGFloat textWidth = cellWidth - 2 * horizontalPadding;
     const CGFloat labelHeight = cellHeight * 0.29;
     const CGFloat valueHeight = cellHeight * 0.60;
@@ -175,22 +191,49 @@ API_AVAILABLE(ios(15.0))
     const CGFloat valueSize = MIN(valueHeight * 0.70, textWidth * 0.55);
     UIFont *labelFont = [UIFont systemFontOfSize:labelSize weight:UIFontWeightMedium];
     UIFont *valueFont = [UIFont monospacedDigitSystemFontOfSize:valueSize weight:UIFontWeightBold];
+    // Cards: 2 apart from the cell edge (4 between two), corner 12, a 1 px stroke of the text at 0.06; the zone bar
+    // 4 wide, 6 from the card edge
+    const CGFloat cardGap = 2.0, cardCorner = 12.0, zoneBar = 4.0, zoneBarX = 6.0;
     for (NSUInteger i = 0; i < shown.count; ++i) {
-        CGFloat x = (i % columns) * cellWidth + horizontalPadding;
-        CGFloat y = topPadding + (i / columns) * cellHeight + verticalPadding;
-        QZDrawFittedText(shown[i][0], CGRectMake(x, y, textWidth, labelHeight), labelFont, UIColor.lightGrayColor);
+        const CGFloat cellX = (i % columns) * cellWidth;
+        const CGFloat cellY = topPadding + (i / columns) * cellHeight;
+        CGFloat x = cellX + horizontalPadding;
+        CGFloat y = cellY + verticalPadding;
         // Qt parses the same named and hexadecimal colors used by QML.
         // The PiP always has a dark background, like the original dark QZ tiles.
-        const QColor color(QString::fromUtf8(shown[i][2].UTF8String));
-        UIColor *valueColor = color.isValid()
-            ? [UIColor colorWithRed:color.redF() green:color.greenF() blue:color.blueF() alpha:color.alphaF()]
-            : UIColor.whiteColor;
+        UIColor *valueColor = QZColor(shown[i][2], textColor);
+        if (style) {
+            // A zone colour as on a modern home tile: its bar and the value; "white" (no zone) - the text colour
+            const bool zoned = QColor(QString::fromUtf8(shown[i][2].UTF8String)).isValid() && ![shown[i][2] isEqualToString:@"white"];
+            if (!zoned) valueColor = textColor;
+            const CGRect card = CGRectInset(CGRectMake(cellX, cellY, cellWidth, cellHeight), cardGap, cardGap);
+            UIBezierPath *cardPath = [UIBezierPath bezierPathWithRoundedRect:card cornerRadius:cardCorner];
+            [QZColor(style[1], background) setFill]; [cardPath fill];
+            [[textColor colorWithAlphaComponent:0.06] setStroke]; cardPath.lineWidth = 1; [cardPath stroke];
+            if (zoned) {
+                const CGFloat barHeight = card.size.height * 0.6;
+                [valueColor setFill];
+                [[UIBezierPath bezierPathWithRoundedRect:CGRectMake(card.origin.x + zoneBarX, card.origin.y + (card.size.height - barHeight) / 2, zoneBar, barHeight)
+                                            cornerRadius:zoneBar / 2] fill];
+            }
+        }
+        QZDrawFittedText(shown[i][0], CGRectMake(x, y, textWidth, labelHeight), labelFont, labelColor);
         QZDrawFittedText(shown[i][1], CGRectMake(x, y + labelHeight + gap, textWidth, valueHeight), valueFont, valueColor);
     }
     // Keep the empty state and page indicator at their original nominal size.
     UIFont *smallFont = [UIFont systemFontOfSize:17 weight:UIFontWeightMedium];
-    if (shown.count == 0) QZDrawFittedText(self.emptyLabel ?: @"", CGRectMake(10, 110, 460, 30), smallFont, UIColor.lightGrayColor);
-    if (pages > 1) QZDrawFittedText([NSString stringWithFormat:@"%lu / %lu", (unsigned long)page + 1, (unsigned long)pages], CGRectMake(10, 250, 460, 17), smallFont, UIColor.lightGrayColor);
+    if (shown.count == 0) QZDrawFittedText(self.emptyLabel ?: @"", CGRectMake(10, 110, 460, 30), smallFont, labelColor);
+    if (pages > 1 && style) {
+        // Modern look: a dot per page in the footer, the current one in the accent colour
+        const CGFloat dot = 7.0, step = 14.0, firstX = 240.0 - (pages - 1) * step / 2.0;
+        const CGFloat dotY = frameHeight - bottomPadding - footerHeight / 2.0;
+        for (NSUInteger k = 0; k < pages; ++k) {
+            [(k == page ? QZColor(style[5], textColor) : QZColor(style[2], labelColor)) setFill];
+            [[UIBezierPath bezierPathWithOvalInRect:CGRectMake(firstX + k * step - dot / 2, dotY - dot / 2, dot, dot)] fill];
+        }
+    } else if (pages > 1) {
+        QZDrawFittedText([NSString stringWithFormat:@"%lu / %lu", (unsigned long)page + 1, (unsigned long)pages], CGRectMake(10, 250, 460, 17), smallFont, UIColor.lightGrayColor);
+    }
     UIGraphicsPopContext(); CGContextRelease(ctx);
     CVPixelBufferUnlockBaseAddress(pixel, 0);
     CMVideoFormatDescriptionRef format = NULL; CMSampleBufferRef sample = NULL;
@@ -259,7 +302,7 @@ bool iosFloatingMetrics::supported() {
 void iosFloatingMetrics::start() { if (@available(iOS 15.0, *)) dispatch_async(dispatch_get_main_queue(), ^{ [[QZFloatingMetrics shared] start]; }); }
 void iosFloatingMetrics::stop() { if (@available(iOS 15.0, *)) dispatch_async(dispatch_get_main_queue(), ^{ QZFloatingMetrics *pip = [QZFloatingMetrics shared]; if (pip.controller.isPictureInPictureActive) [pip.controller stopPictureInPicture]; else [pip finish]; }); }
 bool iosFloatingMetrics::running() { if (@available(iOS 15.0, *)) return [QZFloatingMetrics shared].controller != nil; return false; }
-void iosFloatingMetrics::update(const QList<iosFloatingMetrics::Metric> &metrics, const QString &emptyLabel) {
+void iosFloatingMetrics::update(const QList<iosFloatingMetrics::Metric> &metrics, const QString &emptyLabel, const iosFloatingMetrics::Style &style) {
     if (@available(iOS 15.0, *)) {
         NSMutableArray *items = [NSMutableArray arrayWithCapacity:metrics.size()];
         // Include the color in the frame signature as well as the display data:
@@ -270,7 +313,14 @@ void iosFloatingMetrics::update(const QList<iosFloatingMetrics::Metric> &metrics
                                [NSString stringWithUTF8String:metric.valueFontColor.toUtf8().constData()]]];
         }
         NSString *emptyText = [NSString stringWithUTF8String:emptyLabel.toUtf8().constData()];
-        dispatch_async(dispatch_get_main_queue(), ^{ [QZFloatingMetrics shared].metrics = items; [QZFloatingMetrics shared].emptyLabel = emptyText; [[QZFloatingMetrics shared] render]; });
+        NSArray<NSString *> *palette = nil;
+        if (!style.surface.isEmpty()) {
+            NSMutableArray<NSString *> *colors = [NSMutableArray arrayWithCapacity:6];
+            for (const QString &color : {style.background, style.surface, style.outline, style.text, style.muted, style.accent})
+                [colors addObject:[NSString stringWithUTF8String:color.toUtf8().constData()]];
+            palette = colors;
+        }
+        dispatch_async(dispatch_get_main_queue(), ^{ QZFloatingMetrics *pip = [QZFloatingMetrics shared]; pip.metrics = items; pip.emptyLabel = emptyText; pip.style = palette; [pip render]; });
     }
 }
 #endif

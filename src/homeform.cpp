@@ -3250,7 +3250,26 @@ void homeform::updateFloatingMetrics() {
         if (tile->visibleItem() && !tile->largeButton() && !tile->value().isEmpty())
             metrics.append(iosFloatingMetrics::Metric{tile->name(), tile->value(), tile->valueFontColor()});
     }
-    iosFloatingMetrics::update(metrics, tr("No enabled metrics"));
+    // Modern look: the dark palette of the chosen theme, from the same fragment the Android floating window
+    // gets ("#modern=1&bg=...&accent=..."); empty in the classic look, so the PiP keeps its own drawing
+    iosFloatingMetrics::Style style;
+    if (engine && !engine->rootObjects().isEmpty()) {
+        QObject *ui = engine->rootObjects().constFirst()->property("ui").value<QObject *>();
+        QVariant fragment;
+        if (ui && QMetaObject::invokeMethod(ui, "floatingThemeFragment", Q_RETURN_ARG(QVariant, fragment))) {
+            const QString text = fragment.toString();
+            if (text.startsWith(QLatin1Char('#'))) {
+                const QUrlQuery query(text.mid(1));
+                style.background = query.queryItemValue(QStringLiteral("bg"), QUrl::FullyDecoded);
+                style.surface = query.queryItemValue(QStringLiteral("surface"), QUrl::FullyDecoded);
+                style.outline = query.queryItemValue(QStringLiteral("outline"), QUrl::FullyDecoded);
+                style.text = query.queryItemValue(QStringLiteral("text"), QUrl::FullyDecoded);
+                style.muted = query.queryItemValue(QStringLiteral("muted"), QUrl::FullyDecoded);
+                style.accent = query.queryItemValue(QStringLiteral("accent"), QUrl::FullyDecoded);
+            }
+        }
+    }
+    iosFloatingMetrics::update(metrics, tr("No enabled metrics"), style);
 #endif
 }
 
