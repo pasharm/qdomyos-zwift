@@ -331,7 +331,7 @@ jobs:
     # trim_ci.py --then-emu (T-551): the emulator of the emu branch on the APK of this run, only after a green build
     needs: android-build
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 45
     permissions:
       # gh workflow run with GITHUB_TOKEN: a workflow_dispatch of this token does start a run (T-551)
       actions: write
@@ -343,7 +343,28 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           REF: 'test/t876-emu'
           WHAT: 'emulator'
+          BASE: '47946680170'
+          IN1: '47946680170'
         run: |
+          for i in $(seq 1 80); do
+            names=$(gh api "repos/${BASE_REPO:-$GITHUB_REPOSITORY}/actions/runs/$BASE/artifacts" --jq '.artifacts[].name') || names=""
+            if printf '%s\n' "$names" | grep -x fdroid-android-trial > /dev/null; then
+              echo "base run $BASE: fdroid-android-trial is there"
+              break
+            fi
+            state=$(gh run view "$BASE" --repo "${BASE_REPO:-$GITHUB_REPOSITORY}" --json status --jq .status) || state=""
+            if [ "$state" = completed ]; then
+              echo "::error::$WHAT not started: base run $BASE has no fdroid-android-trial (failed, or not a CI build)"
+              echo "$WHAT NOT started: base run $BASE has no fdroid-android-trial" >> "$GITHUB_STEP_SUMMARY"
+              exit 1
+            fi
+            if [ "$i" = 80 ]; then
+              echo "::error::$WHAT not started: base run $BASE still has no fdroid-android-trial after 40 min ($state)"
+              exit 1
+            fi
+            echo "base run $BASE: ${state:-?}, no fdroid-android-trial yet - waiting"
+            sleep 30
+          done
           set -o pipefail
           busy=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow main.yml --branch "$REF" --limit 20 \
             --json url,status --jq '[.[] | select(.status != "completed") | .url] | join(" ")')
@@ -362,7 +383,7 @@ jobs:
             echo "$WHAT: unfinished run(s) on $REF, its main.yml does not cancel them - starting alongside: $busy"
           fi
           since=$(date -u -d '-30 seconds' +%Y-%m-%dT%H:%M:%SZ)
-          started=$(gh workflow run main.yml --repo "$GITHUB_REPOSITORY" --ref "$REF" -f "head=${{ github.run_id }}" 2>&1) || { echo "$started"; exit 1; }
+          started=$(gh workflow run main.yml --repo "$GITHUB_REPOSITORY" --ref "$REF" -f "head=${{ github.run_id }}" -f "base=$IN1" 2>&1) || { echo "$started"; exit 1; }
           echo "$started"
           url=$(printf '%s\n' "$started" | grep -o 'https://[^ ]*/actions/runs/[0-9]*' | head -n 1 || true)
           for i in 1 2 3 4 5 6 7 8 9 10 11 12; do
