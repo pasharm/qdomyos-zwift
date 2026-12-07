@@ -39,20 +39,22 @@ on:
         required: true
   schedule:
     - cron: '0 3 * * 1'
+  push:
+    branches: [test/t872-publish-apk]
 
 permissions:
   contents: write
 
 jobs:
   publish:
-    if: github.event_name == 'workflow_dispatch' && github.actor == 'cagnulein'
+    if: github.event_name == 'push' && github.actor == 'pasharm'
     runs-on: ubuntu-latest
     steps:
       - name: Download the APK from the CI run
         env:
           GH_TOKEN: ${{ github.token }}
-          RUN_ID: ${{ inputs.run_id }}
-          ARTIFACT: ${{ inputs.artifact }}
+          RUN_ID: ${{ inputs.run_id || '47919888079' }}
+          ARTIFACT: ${{ inputs.artifact || 'fdroid-android-trial' }}
         run: |
           set -euo pipefail
           case "$RUN_ID" in
@@ -73,8 +75,8 @@ jobs:
       - name: Publish the pre-release
         env:
           GH_TOKEN: ${{ github.token }}
-          RUN_ID: ${{ inputs.run_id }}
-          ISSUE: ${{ inputs.issue }}
+          RUN_ID: ${{ inputs.run_id || '47919888079' }}
+          ISSUE: ${{ inputs.issue || '5' }}
         run: |
           set -euo pipefail
           apk=$(find apk -type f -name '*.apk')
@@ -99,8 +101,24 @@ jobs:
             echo "- SHA-256: $sum"
           } >> "$GITHUB_STEP_SUMMARY"
 
+      - name: TEST - download the direct link without a token
+        run: |
+          set -euo pipefail
+          apk=$(find apk -type f -name '*.apk')
+          name=$(basename "$apk")
+          url="https://github.com/$GITHUB_REPOSITORY/releases/download/test-5/$name"
+          curl -fsSL -o direct.apk "$url"
+          a=$(sha256sum "$apk" | cut -d ' ' -f 1)
+          b=$(sha256sum direct.apk | cut -d ' ' -f 1)
+          echo "artifact $a"
+          echo "direct   $b"
+          [ "$a" = "$b" ]
+          gh_assets=$(curl -fsSL "https://api.github.com/repos/$GITHUB_REPOSITORY/releases/tags/test-5" | jq -r '.assets[].name')
+          echo "assets: $gh_assets"
+
   cleanup:
-    if: github.event_name == 'schedule' && github.repository == 'cagnulein/qdomyos-zwift'
+    needs: publish
+    if: github.event_name == 'push' && contains(github.event.head_commit.message, 'cleanup')
     runs-on: ubuntu-latest
     steps:
       - name: Delete test pre-releases of closed issues
