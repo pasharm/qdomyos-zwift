@@ -994,6 +994,15 @@ ApplicationWindow {
             close.accepted = false
             return
         }
+        // Home page with the tiles unlocked (the edit mode of the modern look): back leaves that
+        // mode as the lock button (Done) does, it does not offer to exit. The tile changes are
+        // already saved. Not in navigateBack: its callers mean one page back, and a loop there
+        // (keptWorkoutEditor) would unlock the tiles on the way
+        if (window.lockTiles) {
+            close.accepted = false
+            toolButtonLockTiles.clicked()
+            return
+        }
         if (backToExitTimer.running) {
             return  // second press within the interval: let the app close
         }
