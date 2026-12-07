@@ -21,14 +21,19 @@
 #   zh-Hant-US with app_language=zh_CN (an explicit choice): zh_CN on both sides
 # The home page in Chinese: Start/Stop/Pause of zh_CN and zh_TW; no wait for the support button (its text
 # is translated too).
+# Each side on an emulator of its own: 18 restarts of the system per side (review of 408ae713f: ~25-35 min of
+# one job against the limit of 48)
+# emu-split: sides
 HOME_RX='^(Start|Stop|Pause|开始|停止|暂停|開始|暫停)$'
 HOME_READY_RX=
 . .github/lib.sh
 . .github/qz.sh
 
-# sys_locale <locale>: the system language, the system restarted, the configuration of Android has it
+# sys_locale <locale> <qualifier>: the system language, the system restarted, the configuration of Android
+# has it - the locale qualifier of `am get-config` (zh-rHK; b+zh+Hant+US with a script), or the case would
+# run on the language of the case before (review of 408ae713f: mo after hk expects zh_TW too)
 sys_locale() {
-  local loc=$1 i cfg
+  local loc=$1 want=$2 i p cfg
   say "== locale $loc"
   adb shell am force-stop "$PKG" < /dev/null > /dev/null 2>&1
   adb shell "su 0 setprop persist.sys.locale $loc" < /dev/null >> "$STEPLOG" 2>&1
@@ -37,30 +42,36 @@ sys_locale() {
   timeout 120 adb wait-for-device < /dev/null >> "$STEPLOG" 2>&1 || say "locale $loc: adb wait-for-device: no device in 120 s"
   for i in $(seq 1 40); do
     cfg=$(timeout 30 adb shell am get-config < /dev/null 2>/dev/null | tr -d '\r' | grep -m1 '^config:')
-    if [ -n "$cfg" ] && timeout 30 adb shell dumpsys window < /dev/null 2>/dev/null | grep -q 'mCurrentFocus=Window{'; then
-      say "locale $loc: $cfg (look $i)"
-      say "locale $loc: persist.sys.locale=$(adb shell getprop persist.sys.locale < /dev/null | tr -d '\r')"
-      adb shell wm dismiss-keyguard < /dev/null >> "$STEPLOG" 2>&1
-      if [ "${EMU_API:-35}" -ge 31 ]; then
-        for i in BLUETOOTH_ADVERTISE BLUETOOTH_CONNECT BLUETOOTH_SCAN; do
-          adb shell pm grant "$PKG" "android.permission.$i" < /dev/null >> "$STEPLOG" 2>&1
-        done
-      fi
-      emu_sleep 10
-      return 0
-    fi
+    case $cfg in
+      # the qualifier may come first, right after "config: "
+      *"-$want-"* | *" $want-"*)
+        if timeout 30 adb shell dumpsys window < /dev/null 2>/dev/null | grep -q 'mCurrentFocus=Window{'; then
+          say "locale $loc: $cfg (look $i)"
+          adb shell wm dismiss-keyguard < /dev/null >> "$STEPLOG" 2>&1
+          if [ "${EMU_API:-35}" -ge 31 ]; then
+            for p in BLUETOOTH_ADVERTISE BLUETOOTH_CONNECT BLUETOOTH_SCAN; do
+              adb shell pm grant "$PKG" "android.permission.$p" < /dev/null >> "$STEPLOG" 2>&1
+            done
+          fi
+          emu_sleep 10
+          return 0
+        fi ;;
+    esac
     emu_sleep 3
   done
-  proves_nothing "locale $loc: no configuration after the restart"
+  say "locale $loc: last config '$cfg', persist.sys.locale=$(adb shell getprop persist.sys.locale < /dev/null | tr -d '\r')"
+  proves_nothing "locale $loc: no $want in the configuration of Android"
 }
 
 # lang_case <case> <want: file | none> [key=value ...]: QZ started, the language line of this start checked
 lang_case() {
   local c=$1 want=$2 from got
   shift 2
+  # a partial run (EMU_CASES): a case not selected is not checked (start_case gives 1 for it too)
+  case_on "$c" "${FUNCNAME[*]}" || { say "== $c: skipped (cases: $EMU_CASES)"; return 0; }
   from=$(($(wc -l < full_logcat.txt) + 1))
-  start_case "$c" fakedevice_treadmill=true "$@" || { shot "$c-0-no-home" now; }
-  shot "$c-home" now
+  # no home page (start_case took its frame): the line of the log is checked all the same
+  start_case "$c" fakedevice_treadmill=true "$@" && shot "$c-home" now
   got=$(tail -n +"$from" full_logcat.txt | grep -a -m1 -oE \
     'Translation loaded successfully for "[a-z]+" : "[A-Za-z_]+"|No translation available for locale: "[A-Za-z_]+"')
   if [ -z "$got" ]; then
@@ -84,24 +95,23 @@ for side in h b; do
   side_on "$side" "$apk" || continue
   say "== $side: start"
   install_apk "$apk"
-  # expected of the side: head base
-  while read -r loc name h b extra; do
+  # system locale, its qualifier in `am get-config`, case, expected of head, of base, app_language
+  while read -r loc qual name h b extra; do
     [ -n "$loc" ] || continue
-    sys_locale "$loc"
+    sys_locale "$loc" "$qual"
     if [ "$side" = h ]; then want=$h; else want=$b; fi
-    # shellcheck disable=SC2086
-    lang_case "$side$name" "$want" app_language=${extra:-auto}
+    lang_case "$side$name" "$want" "app_language=${extra:-auto}"
   done <<'EOF'
-zh-HK hk zh_TW none
-zh-MO mo zh_TW none
-zh-SG sg zh_CN none
-zh-TW tw zh_TW zh_TW
-zh-CN cn zh_CN zh_CN
-zh-Hant-US hant zh_TW zh_CN
-zh-Hans-HK hans zh_CN none
-zh-Hant-US pick zh_CN zh_CN zh_CN
+zh-HK zh-rHK hk zh_TW none
+zh-MO zh-rMO mo zh_TW none
+zh-SG zh-rSG sg zh_CN none
+zh-TW zh-rTW tw zh_TW zh_TW
+zh-CN zh-rCN cn zh_CN zh_CN
+zh-Hant-US b+zh+Hant+US hant zh_TW zh_CN
+zh-Hans-HK b+zh+Hans+HK hans zh_CN none
+zh-Hant-US b+zh+Hant+US pick zh_CN zh_CN zh_CN
 EOF
 done
 
-sys_locale en-US
+sys_locale en-US en-rUS
 finish
