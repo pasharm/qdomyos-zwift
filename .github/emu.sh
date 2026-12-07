@@ -1,37 +1,29 @@
 #!/bin/bash
-# Test only (T-396): the Auto app language on a Chinese system locale. The translation files go by script
-# (qdomyos-zwift_zh_TW Traditional, _zh_CN Simplified), a system locale is named by region: master loads no
-# file for zh_HK, zh_MO, zh_SG (English), and on Android Qt 5.15.0 drops the script of the system locale
-# (qandroidsystemlocale.cpp:71-74: language + country), so zh-Hant-US is zh_CN.
-#   head (apk-head): test/t396 - fix/auto-language-chinese-script with the CI trimmed
-#   base (apk-base): master e3b50fd30 with the CI trimmed (test/t858-base, run 47905554457); loadAppTranslation
-#                    and main.cpp are the same as on master 6c018fb55
-# The language: persist.sys.locale and a restart of zygote (root of the google_apis image), as T-588.
-# The check: the line of homeform::loadAppTranslation in the log of the case (log_debug=true):
-#   'Translation loaded successfully for "locale" : "<file>"' or 'No translation available for locale: ...'.
-# Expected (file loaded; none - English):
-#   system       head    base
-#   zh-HK        zh_TW   none
-#   zh-MO        zh_TW   none
-#   zh-SG        zh_CN   none
-#   zh-TW        zh_TW   zh_TW
-#   zh-CN        zh_CN   zh_CN
-#   zh-Hant-US   zh_TW   zh_CN   (API 24+: the first entry of uiLanguages() keeps Hant)
-#   zh-Hans-HK   zh_CN   none
-#   zh-Hant-US with app_language=zh_CN (an explicit choice): zh_CN on both sides
-# The home page in Chinese: Start/Stop/Pause of zh_CN and zh_TW; no wait for the support button (its text
-# is translated too).
-# Each side on an emulator of its own: 18 restarts of the system per side (review of 408ae713f: ~25-35 min of
-# one job against the limit of 48)
+# Test only (T-396): Visual validation of the PR "complete the Traditional Chinese (Taiwan) translation" - the
+# same screens on a system in Traditional Chinese (zh-TW, App Language Auto) before and after.
+#   head (apk-head): test/t396-tr - i18n/traditional-chinese-translation with the CI trimmed
+#   base (apk-base): test/t396-base - master 6c018fb55 (the base of the PR) with the same trim
+# Both sides load qdomyos-zwift_zh_TW (the locale zh_TW has its file on master too): the base shows the strings
+# already translated on master and English for the rest, the head the whole translation.
+# Per side, in one emulator of its own (# emu-split: sides): the system language zh-TW (persist.sys.locale and
+# a restart of zygote, as the T-396 loader scenario), then
+#   <s>cl - classic look: home page (fake treadmill), the menu, Settings, the settings page scrolled 3 times
+#   <s>md - modern look: home page, the menu, Settings
+# with a screen recording of each case (<case>.mp4) for the side-by-side video, and a check of the language line
+# of the log (zh_TW loaded on both sides). The share of English labels per screen - from dumps/, after the run.
+# Synthetic profile: no name or e-mail, weight 75, FTP 200.
 # emu-split: sides
-HOME_RX='^(Start|Stop|Pause|开始|停止|暂停|開始|暫停)$'
-HOME_READY_RX=
+HOME_RX='^(Start|Stop|Pause|開始|停止|暫停)$'
+HOME_READY_RX='^(Contact QZ support|聯絡 QZ 支援)$'
+SET_ENTRY_RX='^(Settings|設定)$'
+SET_PAGE_RX='^(General Options|一般選項)$'
 . .github/lib.sh
 . .github/qz.sh
 
-# sys_locale <locale> <qualifier>: the system language, the system restarted, the configuration of Android
-# has it - the locale qualifier of `am get-config` (zh-rHK; b+zh+Hant+US with a script), or the case would
-# run on the language of the case before (review of 408ae713f: mo after hk expects zh_TW too)
+# the profile and the device of every case: synthetic, the same on both sides
+CONF_D='fakedevice_treadmill=true user_email= user_nickname= weight=75 ftp=200 age=35 height=175 app_language=auto'
+
+# sys_locale <locale> <qualifier>: as the T-396 loader scenario (test/t396-emu 9e6304364)
 sys_locale() {
   local loc=$1 want=$2 i p cfg
   say "== locale $loc"
@@ -43,7 +35,6 @@ sys_locale() {
   for i in $(seq 1 40); do
     cfg=$(timeout 30 adb shell am get-config < /dev/null 2>/dev/null | tr -d '\r' | grep -m1 '^config:')
     case $cfg in
-      # the qualifier may come first, right after "config: "
       *"-$want-"* | *" $want-"*)
         if timeout 30 adb shell dumpsys window < /dev/null 2>/dev/null | grep -q 'mCurrentFocus=Window{'; then
           say "locale $loc: $cfg (look $i)"
@@ -63,28 +54,62 @@ sys_locale() {
   proves_nothing "locale $loc: no $want in the configuration of Android"
 }
 
-# lang_case <case> <want: file | none> [key=value ...]: QZ started, the language line of this start checked
-lang_case() {
-  local c=$1 want=$2 from got
-  shift 2
-  # a partial run (EMU_CASES): a case not selected is not checked (start_case gives 1 for it too)
+# rec_start <case> / rec_stop <case>: screenrecord of the case into <case>.mp4 (as t826: stops by itself at 175 s)
+rec_start() {
+  adb shell pkill -INT screenrecord < /dev/null > /dev/null 2>&1
+  adb shell rm -f "/sdcard/$1.mp4" < /dev/null > /dev/null 2>&1
+  adb shell screenrecord --time-limit 175 "/sdcard/$1.mp4" < /dev/null > /dev/null 2>&1 &
+  REC_PID=$!
+  emu_sleep 1
+}
+rec_stop() {
+  adb shell pkill -INT screenrecord < /dev/null > /dev/null 2>&1
+  wait "$REC_PID" 2>/dev/null
+  emu_sleep 2
+  adb pull "/sdcard/$1.mp4" "$1.mp4" < /dev/null > /dev/null 2>&1 \
+    && say "rec $1: $(wc -c < "$1.mp4") bytes" || near rec "$1: no recording"
+}
+
+# lang_line <case> <from line of full_logcat>: the file loaded at this start is zh_TW on both sides
+lang_line() {
+  local got
+  got=$(tail -n +"$2" full_logcat.txt | grep -a -m1 -oE \
+    'Translation loaded successfully for "[a-z]+" : "[A-Za-z_]+"|No translation available for locale: "[A-Za-z_]+"')
+  case $got in
+    *': "zh_TW"') say "check $1: language $got: OK" ;;
+    '') fail "check $1: no line of loadAppTranslation in the log of the start" ;;
+    *) fail "check $1: '$got', expected zh_TW" ;;
+  esac
+}
+
+# page_case <case> <ui_modern> <scrolls of the settings page>
+page_case() {
+  local c=$1 from i
   case_on "$c" "${FUNCNAME[*]}" || { say "== $c: skipped (cases: $EMU_CASES)"; return 0; }
   from=$(($(wc -l < full_logcat.txt) + 1))
-  # no home page (start_case took its frame): the line of the log is checked all the same
-  start_case "$c" fakedevice_treadmill=true "$@" && shot "$c-home" now
-  got=$(tail -n +"$from" full_logcat.txt | grep -a -m1 -oE \
-    'Translation loaded successfully for "[a-z]+" : "[A-Za-z_]+"|No translation available for locale: "[A-Za-z_]+"')
-  if [ -z "$got" ]; then
-    fail "check $c: no line of loadAppTranslation in the log of the start"
+  # shellcheck disable=SC2086
+  start_case "$c" $CONF_D "ui_modern=$2" || return 1
+  lang_line "$c" "$from"
+  rec_start "$c"
+  emu_sleep 3
+  shot "$c-1-home"
+  open_drawer "$SET_ENTRY_RX" || { rec_stop "$c"; return 1; }
+  emu_sleep 2
+  shot "$c-2-menu"
+  if ! tap_ui "$SET_ENTRY_RX" "$SET_PAGE_RX"; then
+    fail "$c: the settings page did not open"
+    rec_stop "$c"
     return 1
   fi
-  say "$c: $got"
-  case $want in
-    none) case $got in "No translation available"*) say "check $c: English, expected none: OK" ;;
-                       *) fail "check $c: '$got', expected none" ;; esac ;;
-    *) case $got in *": \"$want\"") say "check $c: $want, expected $want: OK" ;;
-                    *) fail "check $c: '$got', expected $want" ;; esac ;;
-  esac
+  emu_sleep 3
+  shot "$c-3-settings"
+  for i in $(seq 1 "$3"); do
+    swipe_xy 720 2000 720 900 600 || break
+    emu_sleep 3
+    shot "$c-4-settings-$i"
+  done
+  emu_sleep 2
+  rec_stop "$c"
 }
 
 emu_init
@@ -95,22 +120,9 @@ for side in h b; do
   side_on "$side" "$apk" || continue
   say "== $side: start"
   install_apk "$apk"
-  # system locale, its qualifier in `am get-config`, case, expected of head, of base, app_language
-  while read -r loc qual name h b extra; do
-    [ -n "$loc" ] || continue
-    sys_locale "$loc" "$qual"
-    if [ "$side" = h ]; then want=$h; else want=$b; fi
-    lang_case "$side$name" "$want" "app_language=${extra:-auto}"
-  done <<'EOF'
-zh-HK zh-rHK hk zh_TW none
-zh-MO zh-rMO mo zh_TW none
-zh-SG zh-rSG sg zh_CN none
-zh-TW zh-rTW tw zh_TW zh_TW
-zh-CN zh-rCN cn zh_CN zh_CN
-zh-Hant-US b+zh+Hant+US hant zh_TW zh_CN
-zh-Hans-HK b+zh+Hans+HK hans zh_CN none
-zh-Hant-US b+zh+Hant+US pick zh_CN zh_CN zh_CN
-EOF
+  sys_locale zh-TW zh-rTW
+  page_case "${side}cl" false 3
+  page_case "${side}md" true 0
 done
 
 sys_locale en-US en-rUS
