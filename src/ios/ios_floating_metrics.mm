@@ -191,7 +191,24 @@ API_AVAILABLE(ios(15.0))
     UIFont *smallFont = [UIFont systemFontOfSize:17 weight:UIFontWeightMedium];
     if (shown.count == 0) QZDrawFittedText(self.emptyLabel ?: @"", CGRectMake(10, 110, 460, 30), smallFont, UIColor.lightGrayColor);
     if (pages > 1) QZDrawFittedText([NSString stringWithFormat:@"%lu / %lu", (unsigned long)page + 1, (unsigned long)pages], CGRectMake(10, 250, 460, 17), smallFont, UIColor.lightGrayColor);
-    UIGraphicsPopContext(); CGContextRelease(ctx);
+    UIGraphicsPopContext();
+    // TEMP-LOG: T-853 test branch only - the first 8 drawn frames as PNG in Library/Caches of the container
+    {
+        static int t853Saved = 0;
+        if (t853Saved < 8) {
+            CGImageRef t853Image = CGBitmapContextCreateImage(ctx);
+            if (t853Image) {
+                NSString *dir = NSSearchPathForDirectoriesInDomains(NSCachesDirectory, NSUserDomainMask, YES).firstObject;
+                NSString *path = [dir stringByAppendingPathComponent:[NSString stringWithFormat:@"t853-pip-%02d.png", t853Saved]];
+                BOOL ok = [UIImagePNGRepresentation([UIImage imageWithCGImage:t853Image]) writeToFile:path atomically:YES];
+                NSLog(@"TEMP-LOG T-853 pip frame %d saved %d metrics %lu columns %lu rows %lu pages %lu %@", t853Saved, ok,
+                      (unsigned long)all.count, (unsigned long)columns, (unsigned long)rows, (unsigned long)pages, path);
+                CGImageRelease(t853Image);
+                ++t853Saved;
+            }
+        }
+    }
+    CGContextRelease(ctx);
     CVPixelBufferUnlockBaseAddress(pixel, 0);
     CMVideoFormatDescriptionRef format = NULL; CMSampleBufferRef sample = NULL;
     OSStatus formatStatus = CMVideoFormatDescriptionCreateForImageBuffer(kCFAllocatorDefault, pixel, &format);
