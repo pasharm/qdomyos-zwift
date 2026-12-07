@@ -1,0 +1,325 @@
+"""Test only (T-851): measure in the iOS simulator what the VoiceOver report of 07.12 (PR 4645, TestFlight 2.22
+(1766) = the commit of this branch) is about. No VoiceOver here: what VoiceOver gets - the order and the objects of
+the elements, its notifications, the answers of the element to its gestures - comes from .github/t851_probe.m in the
+app (request file <app data>/tmp/t851_req.txt, lines A11Y* on the stderr file of the app).
+
+usage: ios_t851.py <idb> <udid> <out_dir> <prefix> <look> <app data dir> <stderr file of the app>
+
+Parts, in both looks (the look of the tester is not known):
+  health  - the HealthKit sheet at the start ("Santé" of the report): is it there, does it go away by itself, what
+            the app did about it (A11YHK / A11YVC lines); then "Don't Allow" so that the walk can go on
+  summary - Stop after some seconds of the fake bike, the summary page (ChartJsTest.qml): the elements of the tree
+            and the views - is the WKWebView with the statistics and the charts in the tree of VoiceOver at all
+  scroll  - Settings, "General Options" expanded: the order of the elements, how many are off the screen; the
+            three-finger scroll on a row and on the "Back" of the toolbar (focus there after a jump to the top)
+  combo   - the Gender list opened and closed: the notifications in between (ScreenChanged sends VoiceOver to the
+            top of the screen) and whether the element objects are the same after it (a new object = the focus of
+            VoiceOver lost)
+  field   - Nickname: the double tap of VoiceOver (accessibilityActivate) and a tap in the middle of its frame - does
+            the keyboard come, which responder; Player Age with the keyboard up - the shift of the view by the
+            keyboard against the frames of the elements
+"MEASURE <prefix> <part> ..." lines are the results (no pass or fail: this is a measurement). The pages of the walk
+(could it get there) give the SUMMARY line and the exit code (tools/ios/iosnav.py).
+"""
+import os
+import re
+import sys
+import time
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from iosnav import (init, shot, wait_for, tap, page, summary, say, tree, middle, place, press,  # noqa: E402
+                    keyboard_top, home, qt_dialog, tap_point, screen, _press)
+
+init(*sys.argv[1:5])
+PREFIX = sys.argv[4]
+LOOK = sys.argv[5]
+DATA = sys.argv[6]
+STDERR = sys.argv[7]
+# main.qml 1777 of this commit: "Main menu" on the home page, "Back" on a pushed page - both looks
+MENU = "Main menu"
+BACK = "Back"
+HOME = "Lap"
+# settings.qml of this commit: the title of the section (3857), the rows (Accessible.name)
+SECTION = "General Options"
+# the fields have a Label left of them with the same words and a colon ("Nickname:", dumps of t710): the names of
+# the fields carry ": " - the space tells them apart for the library (its labels come from Qt as they are); idb may
+# trim the end of an empty field ("Nickname: " -> "Nickname:"), so taps find the field by its type (field_on)
+ROW = "App Language: "  # 3878: qsTr("App Language:") + " " + displayText; the Label - "App Language:"
+GENDER = "Gender: "     # 4108; the Label - "Gender:"
+AGE = "Player Age: "    # 4061; the Label - "Player Age:"
+NICK = "Nickname: "     # 4246 - the empty nickname of the tester: "Nickname: "; the Label - "Nickname:"
+# the HealthKit sheet of iOS: its labels (any of them)
+HK_SIGNS = ("Health Access", "Turn On All", "Don’t Allow", "Don't Allow")
+ANSWER_WAIT = 90
+FAKE_BIKE = 40
+
+
+def probe_lines(kind=None):
+    try:
+        with open(STDERR, encoding="utf-8", errors="replace") as f:
+            lines = [line.rstrip("\n") for line in f if line.startswith("A11Y")]
+    except OSError:
+        return []
+    return [x for x in lines if kind is None or x.startswith(kind + " ")]
+
+
+def ask(command):
+    """Write the command for the library and wait for its A11YDONE line; the new A11Y lines (or None)."""
+    before = len(probe_lines())
+    done = len([x for x in probe_lines("A11YDONE") if " loaded" not in x])
+    tmp = os.path.join(DATA, "tmp")
+    os.makedirs(tmp, exist_ok=True)
+    with open(os.path.join(tmp, "t851_req.txt"), "w", encoding="utf-8") as f:
+        f.write(command)
+    end = time.time() + ANSWER_WAIT
+    while time.time() < end:
+        if len([x for x in probe_lines("A11YDONE") if " loaded" not in x]) > done:
+            return probe_lines()[before:]
+        time.sleep(1)
+    say(f"!! no answer of the library in {ANSWER_WAIT} s: {command!r}")
+    return None
+
+
+def measure(part, *words):
+    print("MEASURE", PREFIX, part, *words, flush=True)
+
+
+def elems(lines, tag):
+    """(ptr, y, label) of the A11YELEM lines of a dump."""
+    out = []
+    for x in lines or []:
+        m = re.match(r"A11YELEM \S+ (\S+) (\d+) (\S+) y=(-?[0-9.]+) h=\S+ traits=\S+ label='(.*)'$", x)
+        if m and m.group(1) == tag:
+            out.append((m.group(3), float(m.group(4)), m.group(5)))
+    return out
+
+
+def notifications(lines):
+    return [x for x in lines or [] if x.startswith("A11YNOTIFY ")]
+
+
+def count(lines, name):
+    return sum(1 for x in notifications(lines) if f" {name} " in x)
+
+
+def field_in(t, name):
+    """The element of the field (not its Label "Name:"): the label starts with name trimmed and it is no StaticText."""
+    for e in t:
+        if not isinstance(e, dict) or e.get("type") == "StaticText":
+            continue
+        if (e.get("AXLabel") or "").startswith(name.rstrip()):
+            return e
+    return None
+
+
+def field_on(name, scrolls=4):
+    """Tap the middle of the field as a finger (and VoiceOver with no press action) does; its Label row is brought
+    onto the screen by press() of iosnav first when needed. True - tapped."""
+    for _ in range(scrolls + 1):
+        t = tree()
+        e = field_in(t, name)
+        if e is None:
+            say(f"no field {name!r} in the tree")
+            return False
+        if place(e, t) == "on":
+            kb = keyboard_top(t)
+            if kb is not None and middle(e)[1] >= kb:
+                say(f"field {name!r} under the keyboard (y {middle(e)[1]:.0f}, keyboard {kb:.0f}) - not tapped")
+                return False
+            _press(*middle(e), f"field {name!r}")
+            return True
+        if not press(name.rstrip(" :") + ":", scrolls=1):
+            break
+        ask("resign bring-on")
+        time.sleep(3)
+    return False
+
+
+# ---------- health ----------
+
+def hk_on(t):
+    return any(isinstance(e, dict) and (e.get("AXLabel") or "") in HK_SIGNS for e in t)
+
+
+def health():
+    t = tree()
+    first = hk_on(t)
+    shot("start")
+    say("A11YHK / A11YVC so far:")
+    for x in probe_lines("A11YHK") + probe_lines("A11YVC"):
+        say("  ", x)
+    if not first:
+        measure("health", "sheet_at_walk_start=no", f"hk_lines={len(probe_lines('A11YHK'))}")
+        return
+    # the sheet is there: does it go away by itself in 60 s?
+    stayed = True
+    for i in range(6):
+        time.sleep(10)
+        if not hk_on(tree()):
+            stayed = False
+            shot(f"health-gone-{i}")
+            break
+    measure("health", "sheet_at_walk_start=yes", f"stayed_60s={'yes' if stayed else 'no'}",
+            f"hk_lines={len(probe_lines('A11YHK'))}")
+    if stayed:
+        t = tree()
+        for e in t:
+            if isinstance(e, dict) and (e.get("AXLabel") or "") in ("Don’t Allow", "Don't Allow"):
+                _press(*middle(e), "Don't Allow of the Health sheet")
+                time.sleep(5)
+                break
+
+
+# ---------- summary ----------
+
+def summary_page():
+    time.sleep(FAKE_BIKE)
+    ok = press("Stop")
+    page("Stop tapped", ok)
+    if not ok:
+        return
+    time.sleep(5)
+    if qt_dialog("Stop Workout") == "shown":
+        for e in tree():
+            if isinstance(e, dict) and e.get("AXLabel") == "Stop" and e.get("type") == "Button":
+                _press(*middle(e), "Stop of the question")
+                break
+    if wait_for("Skip", 15, exact=True):
+        press("Skip")
+    ok = wait_for(BACK, 180, exact=True)
+    page("summary", ok)
+    if not ok:
+        return
+    # the page loads chart.htm and draws for some seconds
+    time.sleep(20)
+    t = tree()
+    shot("summary")
+    labels = [e.get("AXLabel") for e in t if isinstance(e, dict) and e.get("AXLabel")]
+    lines = ask("dump summary")
+    views = [x for x in lines or [] if x.startswith("A11YVIEW ")]
+    web = [x for x in views if "WKWebView" in x or "WKContentView" in x]
+    el = elems(lines, "summary")
+    measure("summary", f"tree_labels={len(labels)}", f"probe_elements={len(el)}",
+            f"wkwebview_views={len(web)}", "labels=" + "|".join(str(x) for x in labels[:30]))
+    for x in web[:6]:
+        say("  web view:", x)
+    ok = home(BACK)
+    page("home after the summary", ok)
+
+
+# ---------- settings ----------
+
+def settings():
+    ok = tap(MENU, "Settings") and tap("Settings", SECTION, timeout=300)
+    page("settings", ok)
+    ok = ok and tap(SECTION, ROW.rstrip(), timeout=300)
+    page(f"{SECTION} expanded", ok)
+    if not ok:
+        return False
+    time.sleep(8)
+    shot("general-open")
+    lines = ask("dump general-open")
+    el = elems(lines, "general-open")
+    h = screen()[1]
+    below = [x for x in el if x[1] >= h]
+    measure("scroll", f"elements={len(el)}", f"below_screen={len(below)}", f"screen_h={h:.0f}",
+            "first=" + "|".join(x[2] for x in el[:6]), "last=" + "|".join(x[2] for x in el[-4:]))
+    for x in el:
+        say("  elem", f"y={x[1]:.0f}", repr(x[2]))
+    # the three-finger scroll: on the toolbar arrow (VoiceOver after a jump to the top) and on a row
+    for label in (BACK, ROW + "*"):
+        got = ask(f"scroll down {label}")
+        s = [x for x in got or [] if x.startswith("A11YSCROLL ")]
+        measure("scroll", f"on={label!r}", " ; ".join(s))
+    got = ask(f"scroll up {ROW}*")
+    measure("scroll", "back up", " ; ".join(x for x in got or [] if x.startswith("A11YSCROLL ")))
+    return True
+
+
+def combo():
+    before = ask("dump before-combo")
+    opened = ask(f"activate {GENDER}*")
+    act = [x for x in opened or [] if x.startswith("A11YACT ")]
+    say("activate:", act)
+    if not act or "activate=YES" not in act[0]:
+        # no press action: a tap, as VoiceOver does then
+        field_on(GENDER)
+    time.sleep(10)
+    shot("gender-open")
+    during = ask("dump combo-open")
+    # close the list: a tap above it, on the toolbar band (the modal popup closes on a press outside)
+    w, h = screen()
+    tap_point(w / 2, h * 0.12, "outside the open list")
+    time.sleep(10)
+    shot("gender-closed")
+    after = ask("dump combo-closed")
+    a = {lab: p for p, _, lab in elems(before, "before-combo")}
+    b = {lab: p for p, _, lab in elems(after, "combo-closed")}
+    common = [lab for lab in a if lab in b]
+    changed = [lab for lab in common if a[lab] != b[lab]]
+    measure("combo", f"activate={act[0].split('activate=')[-1] if act else '-'}",
+            f"open: ScreenChanged={count((opened or []) + (during or []), 'ScreenChanged')}",
+            f"LayoutChanged={count((opened or []) + (during or []), 'LayoutChanged')}",
+            f"close: ScreenChanged={count(after, 'ScreenChanged')}", f"LayoutChanged={count(after, 'LayoutChanged')}",
+            f"same_labels={len(common)}", f"new_objects={len(changed)}")
+    for x in notifications((opened or []) + (during or []) + (after or [])):
+        say("  ", x)
+
+
+def field():
+    if field_in(tree(), NICK) is None:
+        measure("field", "nickname not in the tree")
+        return
+    got = ask(f"activate {NICK}*")
+    act = [x for x in got or [] if x.startswith("A11YACT ")]
+    time.sleep(5)
+    kb = keyboard_top(tree())
+    resp = [x for x in ask("responder after-activate") or [] if x.startswith("A11YRESP ")]
+    measure("field", "nickname double tap:", act[0] if act else "-", f"keyboard={'yes' if kb else 'no'}",
+            resp[0] if resp else "-")
+    ask("resign after-activate")
+    time.sleep(3)
+    ok = field_on(NICK)
+    time.sleep(5)
+    kb = keyboard_top(tree())
+    resp = [x for x in ask("responder after-tap") or [] if x.startswith("A11YRESP ")]
+    shot("nickname-tap")
+    measure("field", f"nickname tap in the middle of its frame: tapped={ok}", f"keyboard={'yes' if kb else 'no'}",
+            resp[0] if resp else "-")
+    ask("resign after-tap")
+    time.sleep(3)
+    # Player Age with the keyboard up: the shift of the view against the frames
+    ok = field_on(AGE)
+    time.sleep(6)
+    t = tree()
+    kb = keyboard_top(t)
+    lines = ask("dump kbd-age")
+    xf = [x for x in lines or [] if x.startswith("A11YXFORM ") and " key=1 " in x]
+    age = [x for x in elems(lines, "kbd-age") if x[2].startswith(AGE)]
+    shot("age-keyboard")
+    measure("field", f"age tapped={ok}", f"keyboard_top={kb}", xf[0] if xf else "no key window line",
+            f"age frame y={age[0][1] if age else '-'}")
+    # the report: Nickname after a number field - the double tap went to Weight
+    got = ask(f"activate {NICK}*")
+    act = [x for x in got or [] if x.startswith("A11YACT ")]
+    time.sleep(5)
+    resp = [x for x in ask("responder nick-after-age") or [] if x.startswith("A11YRESP ")]
+    shot("nickname-after-age")
+    measure("field", "nickname double tap with the Age keyboard up:", act[0] if act else "-", resp[0] if resp else "-")
+    ask("resign age")
+    time.sleep(3)
+
+
+health()
+ok = wait_for(HOME, 1500, exact=True)
+page("home", ok)
+if ok:
+    shot("home")
+    summary_page()
+if settings():
+    combo()
+    field()
+say("all A11YHK / A11YVC lines:")
+for x in probe_lines("A11YHK") + probe_lines("A11YVC"):
+    say("  ", x)
+sys.exit(summary())
