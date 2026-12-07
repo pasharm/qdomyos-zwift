@@ -134,7 +134,8 @@ API_AVAILABLE(ios(15.0))
         qDebug() << "Floating metrics: PiP possible changed" << self.controller.isPictureInPicturePossible << "pending" << self.pending;
 }
 - (void)render {
-    if (!self.layer) return;
+    // TEMP-LOG: T-853 test branch only - the simulator has no PiP: draw without the layer too, the frames go to PNG
+    // if (!self.layer) return;
     NSArray<NSArray<NSString *> *> *all = self.metrics ?: @[];
     // Keep pagination independent of the adaptive grid. Use the same layout
     // on every page so that the last (possibly partial) page does not jump.
@@ -235,7 +236,32 @@ API_AVAILABLE(ios(15.0))
     } else if (pages > 1) {
         QZDrawFittedText([NSString stringWithFormat:@"%lu / %lu", (unsigned long)page + 1, (unsigned long)pages], CGRectMake(10, 250, 460, 17), smallFont, UIColor.lightGrayColor);
     }
-    UIGraphicsPopContext(); CGContextRelease(ctx);
+    UIGraphicsPopContext();
+    // TEMP-LOG: T-853 test branch only - the 10th and 20th drawn frame and the first frame of each page (2+ pages)
+    // as PNG in Library/Caches of the container: t853-head-f10.png, t853-head-f20.png, t853-head-p0.png, ...
+    {
+        static int t853Frames = 0;
+        static NSMutableSet<NSNumber *> *t853Pages = nil;
+        if (!t853Pages) t853Pages = [NSMutableSet new];
+        ++t853Frames;
+        NSString *name = nil;
+        if (pages > 1 && ![t853Pages containsObject:@(page)]) { [t853Pages addObject:@(page)]; name = [NSString stringWithFormat:@"t853-head-p%lu.png", (unsigned long)page]; }
+        else if (pages == 1 && (t853Frames == 10 || t853Frames == 20)) name = [NSString stringWithFormat:@"t853-head-f%d.png", t853Frames];
+        if (name) {
+            CGImageRef t853Image = CGBitmapContextCreateImage(ctx);
+            if (t853Image) {
+                NSString *dir = NSSearchPathForDirectoriesInDomains(NSCachesDirectory, NSUserDomainMask, YES).firstObject;
+                NSString *path = [dir stringByAppendingPathComponent:name];
+                BOOL ok = [UIImagePNGRepresentation([UIImage imageWithCGImage:t853Image]) writeToFile:path atomically:YES];
+                NSLog(@"TEMP-LOG T-853 head frame %@ saved %d metrics %lu columns %lu rows %lu pages %lu style %lu", name, ok,
+                      (unsigned long)all.count, (unsigned long)columns, (unsigned long)rows, (unsigned long)pages, (unsigned long)style.count);
+                CGImageRelease(t853Image);
+            }
+        }
+    }
+    CGContextRelease(ctx);
+    // TEMP-LOG: T-853 test branch only - no layer (the simulator): the frame is not enqueued
+    if (!self.layer) { CVPixelBufferUnlockBaseAddress(pixel, 0); CVPixelBufferRelease(pixel); return; }
     CVPixelBufferUnlockBaseAddress(pixel, 0);
     CMVideoFormatDescriptionRef format = NULL; CMSampleBufferRef sample = NULL;
     OSStatus formatStatus = CMVideoFormatDescriptionCreateForImageBuffer(kCFAllocatorDefault, pixel, &format);

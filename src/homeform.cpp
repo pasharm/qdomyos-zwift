@@ -3250,6 +3250,23 @@ void homeform::updateFloatingMetrics() {
         if (tile->visibleItem() && !tile->largeButton() && !tile->value().isEmpty())
             metrics.append(iosFloatingMetrics::Metric{tile->name(), tile->value(), tile->valueFontColor()});
     }
+    // TEMP-LOG: T-853 test branch only - the fake bike has no zones: every 4th metric red, the next limegreen (a
+    // zone colour from C++, as for heart rate and power zones); after 40 calls copies up to 15 metrics - 2 pages
+    {
+        static int t853Calls = 0;
+        ++t853Calls;
+        for (int k = 0; k < metrics.size(); ++k) {
+            if (k % 4 == 1) metrics[k].valueFontColor = QStringLiteral("red");
+            else if (k % 4 == 2) metrics[k].valueFontColor = QStringLiteral("limegreen");
+        }
+        const int t853Real = metrics.size();
+        for (int k = 0; t853Calls > 40 && t853Real > 0 && metrics.size() < 15; ++k) {
+            iosFloatingMetrics::Metric copy = metrics.at(k % t853Real);
+            copy.name += QStringLiteral(" 2");
+            metrics.append(copy);
+        }
+        if (t853Calls % 10 == 0) qDebug() << "TEMP-LOG T-853 metrics" << t853Real << "sent" << metrics.size();
+    }
     // Modern look: the dark palette of the chosen theme, from the same fragment the Android floating window
     // gets ("#modern=1&bg=...&accent=..."); empty in the classic look, so the PiP keeps its own drawing
     iosFloatingMetrics::Style style;
@@ -9175,8 +9192,8 @@ void homeform::update() {
         */
 
 #if defined(Q_OS_IOS) && !defined(IO_UNDER_QT)
-        if (iosFloatingMetrics::running())
-            updateFloatingMetrics();
+        // TEMP-LOG: T-853 test branch only - every second, the PiP running or not: the frames are drawn off screen
+        updateFloatingMetrics();
 #endif
         qDebug() << "homeform::update tiles updated!";
 
