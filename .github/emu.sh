@@ -1,7 +1,7 @@
 #!/bin/bash
 # Test only (T-858): the floating window button without the overlay permission.
-#   head (apk-head): test/t858-floating = fix/floating-restricted-settings 218fe899b (master e3b50fd30 + the change)
-#     + CI trim (run 47907658531)
+#   head (apk-head): test/t858-floating = fix/floating-restricted-settings 632da97a5 (master e3b50fd30 + the change;
+#     step 2 names the three dots in words) + CI trim (run 47933838874)
 #   base (apk-base): test/t858-base = master e3b50fd30 + the same CI trim (run 47905554457)
 # emu-split: sides
 # The head: FloatingHandler.show() on Android 15+ (API 35) for an app installed from a file (package source
