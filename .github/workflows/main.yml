@@ -244,6 +244,8 @@ jobs:
             [ "$RC" = 0 ] || { echo "!! $PASS walk: code $RC (see $PASS.walk.txt)"; FAIL=1; }
             mkdir -p "out/pip-$PASS" "out/logs-$PASS"
             cp "$DATA"/Library/Caches/t853-pip-*.png "out/pip-$PASS/" 2>/dev/null || echo "!! $PASS: no PiP frames"
+            # the variants of the modern look, drawn off screen by the TEMP-LOG of this branch
+            cp "$DATA"/Library/Caches/t853-var-*.png "out/pip-$PASS/" 2>/dev/null || { echo "!! $PASS: no variant frames"; FAIL=1; }
             ls -l "out/pip-$PASS"
             find "$DATA" -name "debug-*.log" -exec cp {} "out/logs-$PASS/" \; || true
             cat out/logs-$PASS/debug-*.log "out/$PASS.stderr.txt" 2>/dev/null | grep -a -E "Floating metrics|TEMP-LOG T-853" > "out/pip-$PASS.log.txt" || true

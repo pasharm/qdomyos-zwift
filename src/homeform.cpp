@@ -9156,8 +9156,8 @@ void homeform::update() {
         */
 
 #if defined(Q_OS_IOS) && !defined(IO_UNDER_QT)
-        if (iosFloatingMetrics::running())
-            updateFloatingMetrics();
+        // TEMP-LOG: T-853 test branch only - every second, the PiP running or not: the variants are drawn off screen
+        updateFloatingMetrics();
 #endif
         qDebug() << "homeform::update tiles updated!";
 
