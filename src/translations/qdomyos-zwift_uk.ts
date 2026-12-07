@@ -4705,10 +4705,6 @@ Do you want to do it now?</source>
         <translation>Перезапустити зараз?</translation>
     </message>
     <message>
-        <source>This FitShow device also reports bike data. Is it a bike?</source>
-        <translation>Цей пристрій FitShow передає й дані велотренажера. Це велотренажер?</translation>
-    </message>
-    <message>
         <source>Strava</source>
         <translation>Strava</translation>
     </message>
@@ -4843,12 +4839,6 @@ Do you want to switch to the classic Bluetooth bridge for this session?</source>
         <translation>Не забудьте зберегти профіль «%1», якщо хочете залишити в ньому ці зміни.</translation>
     </message>
     <message>
-        <source>Yes: QZ enables &quot;Fit Plus Bike&quot; and closes, open it again to connect to it as a bike.
-No: QZ keeps it as a treadmill and won&apos;t ask again (a bike can still be set by hand: &quot;Fit Plus Bike&quot; in Fitplus Bike Options).</source>
-        <translation>Так: QZ увімкне «Велотренажер Fit Plus» і закриється – запустіть QZ знову, щоб під’єднатися до пристрою як до велотренажера.
-Ні: QZ залишить його біговою доріжкою й більше не питатиме (велотренажер можна задати вручну: «Велотренажер Fit Plus» у «Параметри велотренажера Fitplus»).</translation>
-    </message>
-    <message>
         <source>Saved! Look in the Files app.</source>
         <translation>Збережено! Шукайте в застосунку «Файли».</translation>
     </message>
@@ -4869,6 +4859,16 @@ In the next window, allow access to the QZ folder.</source>
 Знайти їх?
 
 У наступному вікні дозвольте доступ до папки QZ.</translation>
+    </message>
+    <message>
+        <source>This FitShow device looks like a bike. Is it a bike?</source>
+        <translation>Схоже, цей пристрій FitShow – велотренажер. Це велотренажер?</translation>
+    </message>
+    <message>
+        <source>Yes: QZ enables &quot;Fit Plus Bike&quot; and closes, open it again to connect to it as a bike.
+No: QZ keeps it as a treadmill and won&apos;t ask again (a bike can still be set by hand: &quot;Fit Plus Bike&quot; in Fitplus Bike Options).</source>
+        <translation>Так: QZ увімкне «Велотренажер Fit Plus» і закриється – запустіть QZ знову, щоб під’єднатися до пристрою як до велотренажера.
+Ні: QZ залишить його біговою доріжкою й більше не питатиме (велотренажер, як і раніше, можна задати вручну: «Велотренажер Fit Plus» у розділі «Параметри велотренажера Fitplus»).</translation>
     </message>
     <message>
         <source>Back</source>

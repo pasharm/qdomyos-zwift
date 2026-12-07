@@ -4858,14 +4858,14 @@ In the next window, allow access to the QZ folder.</source>
         <translation>否则 QZ 将使用默认设置，数据或阻力可能不准确。</translation>
     </message>
     <message>
-        <source>This FitShow device also reports bike data. Is it a bike?</source>
-        <translation>此 FitShow 设备也报告单车数据。它是单车吗？</translation>
+        <source>This FitShow device looks like a bike. Is it a bike?</source>
+        <translation>此 FitShow 设备看起来是单车。它是单车吗？</translation>
     </message>
     <message>
         <source>Yes: QZ enables &quot;Fit Plus Bike&quot; and closes, open it again to connect to it as a bike.
 No: QZ keeps it as a treadmill and won&apos;t ask again (a bike can still be set by hand: &quot;Fit Plus Bike&quot; in Fitplus Bike Options).</source>
-        <translation>是：QZ 将启用“Fit Plus Bike”并关闭，请重新打开 QZ 以作为单车连接。
-否：QZ 将其保留为跑步机，且不再询问（仍可手动设置为单车：Fitplus Bike Options 中的“Fit Plus Bike”）。</translation>
+        <translation>是：QZ 将启用“Fit Plus 单车”并关闭，请重新打开 QZ 以作为单车连接。
+否：QZ 将其保留为跑步机，且不再询问（仍可手动设置为单车：“Fitplus 自行车选项”中的“Fit Plus 单车”）。</translation>
     </message>
     <message>
         <source>You are already connected to Peloton. Do you want to log out?</source>
