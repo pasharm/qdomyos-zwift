@@ -2216,7 +2216,7 @@ Bạn có muốn cập nhật cài đặt QZ không?</translation>
     </message>
     <message>
         <source>Req. Watts</source>
-        <translation>Watt yêu cầu</translation>
+        <translation>Công suất yêu cầu</translation>
     </message>
     <message>
         <source>Target R.</source>
@@ -5417,7 +5417,7 @@ Nếu chọn Không, QZ sẽ bật Không dùng giao thức đường kính bán
     </message>
     <message>
         <source>AVG Watt</source>
-        <translation>Công suất trung bình</translation>
+        <translation>Watt trung bình</translation>
     </message>
     <message>
         <source>FTP</source>
@@ -5429,7 +5429,7 @@ Nếu chọn Không, QZ sẽ bật Không dùng giao thức đường kính bán
     </message>
     <message>
         <source>Jouls</source>
-        <translation>Công (kJ)</translation>
+        <translation>Tổng công (kJ)</translation>
     </message>
     <message>
         <source>Lap Elapsed</source>
@@ -6454,7 +6454,7 @@ Nếu chọn Không, QZ sẽ bật Không dùng giao thức đường kính bán
     </message>
     <message>
         <source>Typically, Peloton coaches call out a range for target incline, resistance and/or speed. Use this setting to choose the difficulty of the target QZ communicates. Difficulty level can be set to lower, upper or average. Click OK.</source>
-        <translation>Thông thường, huấn luyện viên Peloton đưa ra một khoảng cho độ dốc, lực cản và/hoặc tốc độ mục tiêu. Dùng cài đặt này để chọn độ khó của mục tiêu mà QZ gửi đi. Có thể đặt độ khó là thấp, cao hoặc trung bình. Chọn OK.</translation>
+        <translation>Thông thường, huấn luyện viên Peloton đưa ra một phạm vi cho độ dốc, lực cản và/hoặc tốc độ mục tiêu. Dùng cài đặt này để chọn độ khó của mục tiêu mà QZ gửi đi. Có thể đặt độ khó là thấp, cao hoặc trung bình. Chọn OK.</translation>
     </message>
     <message>
         <source>Treadmill Level:</source>
@@ -6844,7 +6844,7 @@ Vui lòng nhập mã bên dưới:</translation>
     </message>
     <message>
         <source>Alternatively to &apos;PID on Heart Zone&apos; setting you can use this couple of settings in order to specify a HR range.</source>
-        <translation>Thay cho cài đặt “Giữ vùng nhịp tim (PID)”, bạn có thể dùng cặp cài đặt này để đặt một khoảng nhịp tim.</translation>
+        <translation>Thay cho cài đặt “Giữ vùng nhịp tim (PID)”, bạn có thể dùng cặp cài đặt này để đặt một phạm vi nhịp tim.</translation>
     </message>
     <message>
         <source>PID &apos;Pushy&apos;</source>
@@ -7004,7 +7004,7 @@ Vui lòng nhập mã bên dưới:</translation>
     </message>
     <message>
         <source>(Speed Tile) This controls the amount of the increase or decrease in the speed (in kph/mph) when you press the plus or minus button in the Speed Tile. Default is 0.5 kph.</source>
-        <translation>(Ô tốc độ) Đặt mức tăng hoặc giảm tốc độ (km/h hoặc mph) khi bạn nhấn nút cộng hoặc trừ trên ô tốc độ. Mặc định: 0.5 km/h.</translation>
+        <translation>(Ô Tốc độ) Đặt mức tăng hoặc giảm tốc độ (km/h hoặc mph) khi bạn nhấn nút cộng hoặc trừ trên ô Tốc độ. Mặc định: 0.5 km/h.</translation>
     </message>
     <message>
         <source>Min. Inclination:</source>
@@ -8793,7 +8793,7 @@ Mặc định: A = -0.96, B = 1.33</translation>
     </message>
     <message>
         <source>Enables a virtual bluetooth bridge to the Tacx App.</source>
-        <translation>Bật thiết bị Bluetooth ảo cho ứng dụng Tacx.</translation>
+        <translation>Bật thiết bị ảo Bluetooth cho ứng dụng Tacx.</translation>
     </message>
     <message>
         <source>lbs</source>
@@ -8861,7 +8861,7 @@ Mặc định: A = -0.96, B = 1.33</translation>
     </message>
     <message>
         <source>This changes the size of the tiles that display your metrics. The default is 100%. To fit more tiles on your screen, choose a smaller percentage. To make them larger, choose a percentage over 100%. Do not enter the percent symbol. Formerly named “UI Zoom”.</source>
-        <translation>Thay đổi kích thước các ô hiển thị chỉ số. Mặc định là 100%. Để hiển thị nhiều ô hơn trên màn hình, chọn tỷ lệ phần trăm nhỏ hơn. Để ô lớn hơn, chọn tỷ lệ trên 100%. Không nhập ký hiệu phần trăm. Trước đây có tên “UI Zoom”.</translation>
+        <translation>Thay đổi kích thước các ô hiển thị chỉ số. Mặc định: 100%. Để hiển thị nhiều ô hơn trên màn hình, chọn tỷ lệ phần trăm nhỏ hơn. Để ô lớn hơn, chọn tỷ lệ trên 100%. Không nhập ký hiệu phần trăm. Trước đây có tên “UI Zoom”.</translation>
     </message>
     <message>
         <source>Use System Text Size</source>
@@ -8877,7 +8877,7 @@ Mặc định: A = -0.96, B = 1.33</translation>
     </message>
     <message>
         <source>Size of the text of the app (settings, menus, dialogs), in percent, from 80 to 170. The default is 100. The tiles keep their own size setting.</source>
-        <translation>Cỡ chữ của ứng dụng (cài đặt, menu, hộp thoại), tính theo phần trăm, từ 80 đến 170. Mặc định là 100. Các ô có cài đặt kích thước riêng.</translation>
+        <translation>Cỡ chữ của ứng dụng (cài đặt, menu, hộp thoại), tính theo phần trăm, từ 80 đến 170. Mặc định: 100. Các ô có cài đặt kích thước riêng.</translation>
     </message>
     <message>
         <source>Life Fitness Options</source>
@@ -9105,7 +9105,7 @@ Mặc định: A = -0.96, B = 1.33</translation>
     </message>
     <message>
         <source>Treadmills whose console does not report calories. Calories come from belt speed, incline and your weight, height, age and sex, using a walking model below your walk-to-run speed (set by your height) and a running model above it. Turn off to use the power-based value instead. A console that reports calories, an external power sensor (Stryd etc.), and Calculate Calories from Heart Rate when it is on, still take priority.</source>
-        <translation>Dành cho máy chạy bộ có bảng điều khiển không báo lượng calo. Calo được tính từ tốc độ băng tải, độ dốc, cân nặng, chiều cao, tuổi và giới tính, dùng mô hình đi bộ dưới tốc độ chuyển từ đi bộ sang chạy bộ (xác định theo chiều cao) và mô hình chạy bộ trên tốc độ đó. Tắt để sử dụng giá trị dựa trên công suất. Bảng điều khiển báo calo, cảm biến công suất ngoài (Stryd, v.v.) và tính calo từ nhịp tim khi được bật vẫn được ưu tiên.</translation>
+        <translation>Dành cho máy chạy bộ có bảng điều khiển không báo lượng calo. Calo được tính từ tốc độ băng tải, độ dốc, cân nặng, chiều cao, tuổi và giới tính, dùng mô hình đi bộ dưới tốc độ chuyển từ đi bộ sang chạy bộ (xác định theo chiều cao) và mô hình chạy bộ trên tốc độ đó. Tắt để sử dụng giá trị dựa trên công suất. Bảng điều khiển báo calo, cảm biến công suất ngoài (Stryd, v.v.) và Tính calo theo nhịp tim khi được bật vẫn được ưu tiên.</translation>
     </message>
     <message>
         <source>Trixter X-Dream Bike Options (Windows/Linux only)</source>
@@ -9604,7 +9604,7 @@ Mặc định: A = -0.96, B = 1.33</translation>
     </message>
     <message>
         <source>AVG Watt</source>
-        <translation>Công suất trung bình</translation>
+        <translation>Watt trung bình</translation>
     </message>
     <message>
         <source>Average watts produced for the session.</source>
@@ -9640,7 +9640,7 @@ Mặc định: A = -0.96, B = 1.33</translation>
     </message>
     <message>
         <source>Jouls</source>
-        <translation>Công (kJ)</translation>
+        <translation>Tổng công (kJ)</translation>
     </message>
     <message>
         <source>Cumulative power produced during the session in kilojoules.</source>
