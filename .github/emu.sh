@@ -30,7 +30,7 @@ vi_case() {
   shift 2
   start_case "$c" "$@" app_language=vi applewatch_fakedevice=true || return 1
   survey_page "$c-home" 6
-  vi_check "survey-$c-home-01"
+  vi_check "survey-$c-home-1"
   [ -n "$zoom" ] && return 0
   open_drawer "$SET_ENTRY_RX" || return 1
   settle
@@ -38,7 +38,7 @@ vi_case() {
   vi_check "$c-menu"
   tap_ui "$SET_ENTRY_RX" "$SET_PAGE_RX" || return 1
   survey_page "$c-settings" 8
-  vi_check "survey-$c-settings-01"
+  vi_check "survey-$c-settings-1"
 }
 
 emu_init
