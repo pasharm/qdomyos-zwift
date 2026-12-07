@@ -113,8 +113,6 @@ jobs:
           echo "artifact $a"
           echo "direct   $b"
           [ "$a" = "$b" ]
-          gh_assets=$(curl -fsSL "https://api.github.com/repos/$GITHUB_REPOSITORY/releases/tags/test-5" | jq -r '.assets[].name')
-          echo "assets: $gh_assets"
 
   cleanup:
     needs: publish
