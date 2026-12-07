@@ -387,15 +387,47 @@ void fitplusbike::update() {
 
             // btinit();
 
+            // TEMP-LOG: T-864 test build – resume (02 44 02) after Pause, a new run (02 44 01, 02 44 02)
+            // after Stop, like the FitShow app; nothing on the first Start, btinit already did it
+            if (fitshowControlBranch() && consoleControl != ConsoleControl::None) {
+                uint8_t runPrepare[] = {0x02, 0x44, 0x01, 0x45, 0x03};
+                uint8_t run[] = {0x02, 0x44, 0x02, 0x46, 0x03};
+                if (consoleControl == ConsoleControl::Stopped)
+                    writeCharacteristic(runPrepare, sizeof(runPrepare), QStringLiteral("console run prepare"), false,
+                                        true);
+                writeCharacteristic(run, sizeof(run), QStringLiteral("console run"), false, true);
+                consoleControl = ConsoleControl::None;
+            }
+
             requestStart = -1;
             emit bikeStarted();
         }
         if (requestStop != -1) {
             qDebug() << QStringLiteral("stopping...");
             // writeCharacteristic(initDataF0C800B8, sizeof(initDataF0C800B8), "stop tape");
+
+            // TEMP-LOG: T-864 test build – Pause 02 44 03, Stop 02 44 04, like the FitShow app
+            if (fitshowControlBranch()) {
+                const bool pause = requestPause != -1;
+                uint8_t pauseData[] = {0x02, 0x44, 0x03, 0x47, 0x03};
+                uint8_t stopData[] = {0x02, 0x44, 0x04, 0x40, 0x03};
+                if (pause)
+                    writeCharacteristic(pauseData, sizeof(pauseData), QStringLiteral("console pause"), false, true);
+                else
+                    writeCharacteristic(stopData, sizeof(stopData), QStringLiteral("console stop"), false, true);
+                consoleControl = pause ? ConsoleControl::Paused : ConsoleControl::Stopped;
+            }
+            requestPause = -1;
             requestStop = -1;
         }
     }
+}
+
+bool fitplusbike::fitshowControlBranch() {
+    QSettings settings;
+    const bool sportstech_sx600 =
+        settings.value(QZSettings::sportstech_sx600, QZSettings::default_sportstech_sx600).toBool();
+    return !merach_MRK && !H9110_OSAKA && !sportstech_sx600;
 }
 
 void fitplusbike::serviceDiscovered(const QBluetoothUuid &gatt) {
@@ -413,6 +445,26 @@ void fitplusbike::characteristicChanged(const QLowEnergyCharacteristic &characte
     qDebug() << QStringLiteral(" << ") + newValue.toHex(' ');
 
     lastPacket = newValue;
+
+    // TEMP-LOG: T-864 test build – Pause/Resume pressed on the console: 02 42 <state>, 02 running, 03 paused
+    if (newValue.length() >= 4 && (uint8_t)newValue.at(0) == 0x02 && (uint8_t)newValue.at(1) == 0x42 &&
+        fitshowControlBranch()) {
+        const uint8_t state = (uint8_t)newValue.at(2);
+        if (consoleStatus != -1 && state != consoleStatus) {
+            qDebug() << QStringLiteral("T864 console state ") + QString::number(consoleStatus) + QStringLiteral(" -> ") +
+                            QString::number(state) + QStringLiteral(" QZ paused ") + QString::number(isPaused());
+            if (homeform::singleton()) {
+                if (consoleStatus == 0x02 && state == 0x03 && !isPaused()) {
+                    consoleControl = ConsoleControl::Paused;
+                    QMetaObject::invokeMethod(homeform::singleton(), "PauseFromDevice", Qt::QueuedConnection);
+                } else if (consoleStatus == 0x03 && state == 0x02 && isPaused()) {
+                    consoleControl = ConsoleControl::None;
+                    QMetaObject::invokeMethod(homeform::singleton(), "StartFromDevice", Qt::QueuedConnection);
+                }
+            }
+        }
+        consoleStatus = state;
+    }
 
     bool virtufit_etappe = virtufitEtappe ||
                            settings.value(QZSettings::virtufit_etappe, QZSettings::default_virtufit_etappe).toBool();

@@ -86,6 +86,13 @@ class fitplusbike : public bike {
     bool virtufitLayoutDetected = false;
     bool validFrameSeen = false;
 
+    // FitShow bike control (02 44 xx): what QZ last asked the console to do, and the console
+    // state from the 02 42 status frame (byte 2: 02 running, 03 paused)
+    enum class ConsoleControl : uint8_t { None, Paused, Stopped };
+    ConsoleControl consoleControl = ConsoleControl::None;
+    int16_t consoleStatus = -1;
+    bool fitshowControlBranch();
+
 #ifdef Q_OS_IOS
     lockscreen *h = 0;
 #endif
