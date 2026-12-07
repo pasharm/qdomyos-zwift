@@ -544,13 +544,15 @@ ApplicationWindow {
             return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05)
         }
         // A colour below the given contrast ratio on the background: darkened on a light page and
-        // lightened on a dark one, keeping its hue; a colour that already reaches it is kept
-        function readableOn(colour, background, ratio) {
+        // lightened on a dark one, keeping its hue; a colour that already reaches it is kept.
+        // onDark (optional): the background is dark whatever the theme of the page (the floating window)
+        function readableOn(colour, background, ratio, onDark) {
             var c = Qt.lighter(colour, 1.0)  // a colour name or "#rrggbb" -> color
             var bgc = Qt.lighter(background, 1.0)
             var h = Math.max(0, c.hslHue), s = c.hslSaturation, l = c.hslLightness
+            var lighten = onDark === undefined ? dark : onDark
             for (var i = 0; i < 50 && contrast(c, bgc) < ratio; i++) {
-                l = dark ? Math.min(1, l + 0.02) : Math.max(0, l - 0.02)
+                l = lighten ? Math.min(1, l + 0.02) : Math.max(0, l - 0.02)
                 c = Qt.hsla(h, s, l, 1)
             }
             return c
@@ -613,7 +615,11 @@ ApplicationWindow {
                 outline: d.outline,
                 text: d.textMain,
                 muted: d.textMuted,
-                accent: accents[uiLookSettings.ui_accent] || accents["violet"],
+                // "system": the wallpaper accent of the dark page, as accentOf() gives it in the dark theme
+                // (without this the window stayed violet and did not reopen on choosing it)
+                accent: uiLookSettings.ui_accent === "system" && systemAccentAvailable
+                        ? readableOn(systemAccentDark, d.surfaceHighest, 4.5, true).toString()
+                        : accents[uiLookSettings.ui_accent] || accents["violet"],
                 // the dark values of accentInk and danger above
                 accentInk: "#12101A",
                 danger: "#FF8A80"
