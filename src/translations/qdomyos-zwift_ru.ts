@@ -4142,14 +4142,6 @@ This may take a few moments on first startup.</source>
         <translation>скорость изменена на </translation>
     </message>
     <message>
-        <source>Files of a previous installation restored: %1.</source>
-        <translation>Восстановлено файлов: %1.</translation>
-    </message>
-    <message>
-        <source>No files of a previous installation were found.</source>
-        <translation>Файлы прошлой установки не найдены.</translation>
-    </message>
-    <message>
         <source>Start pressed</source>
         <extracomment>Text-to-speech: spoken when the workout is started or resumed with the Start button.</extracomment>
         <translation>Нажата кнопка Старт</translation>
@@ -4164,6 +4156,14 @@ This may take a few moments on first startup.</source>
         <comment>TTS voice language</comment>
         <extracomment>Text-to-speech: not a word to translate - the code of the language of this translation, such as &quot;de&quot;, &quot;pt_BR&quot; or &quot;zh_CN&quot;. The voice that reads the translated texts aloud is chosen by it.</extracomment>
         <translation>ru</translation>
+    </message>
+    <message>
+        <source>Files of a previous installation restored: %1.</source>
+        <translation>Восстановлено файлов: %1.</translation>
+    </message>
+    <message>
+        <source>No files of a previous installation were found.</source>
+        <translation>Файлы прошлой установки не найдены.</translation>
     </message>
     <message>
         <source>JSON parser error</source>

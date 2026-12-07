@@ -3607,30 +3607,30 @@ The following questions will customize QZ for your equipment and goals.</source>
     </message>
     <message>
         <source>Cruise</source>
-        <translation type="unfinished"></translation>
+        <translation>क्रूज़</translation>
     </message>
     <message>
         <source>Climb</source>
-        <translation type="unfinished"></translation>
+        <translation>चढ़ाई</translation>
     </message>
     <message>
         <source>Sprint</source>
-        <translation type="unfinished"></translation>
+        <translation>स्प्रिंट</translation>
     </message>
     <message>
         <source>Gear +</source>
         <extracomment>Button tile on the home page: one virtual gear up</extracomment>
-        <translation type="unfinished"></translation>
+        <translation>गियर +</translation>
     </message>
     <message>
         <source>Gear -</source>
         <extracomment>Button tile on the home page: one virtual gear down</extracomment>
-        <translation type="unfinished"></translation>
+        <translation>गियर -</translation>
     </message>
     <message>
         <source>ERG MODE</source>
         <extracomment>Button tile on the home page: turns the ERG mode (the trainer holds the target power) on and off</extracomment>
-        <translation type="unfinished"></translation>
+        <translation>ERG मोड</translation>
     </message>
     <message>
         <source>Power Avg</source>
@@ -3663,35 +3663,35 @@ The following questions will customize QZ for your equipment and goals.</source>
     <message>
         <source>Heat Zone %1</source>
         <extracomment>Tile title: time spent in heat zone %1, from a CORE body temperature sensor</extracomment>
-        <translation type="unfinished"></translation>
+        <translation>ताप ज़ोन %1</translation>
     </message>
     <message>
         <source>Core Temp</source>
         <extracomment>Tile title: core body temperature, from a CORE sensor</extracomment>
-        <translation type="unfinished"></translation>
+        <translation>कोर तापमान</translation>
     </message>
     <message>
         <source>HR Zone %1</source>
         <extracomment>Tile title: time spent in heart rate zone %1 only</extracomment>
-        <translation type="unfinished"></translation>
+        <translation>हृदय गति ज़ोन %1</translation>
     </message>
     <message>
         <source>HR Zone %1+</source>
         <extracomment>Tile title: time spent in heart rate zone %1 and in the zones above it</extracomment>
-        <translation type="unfinished"></translation>
+        <translation>हृदय गति ज़ोन %1+</translation>
     </message>
     <message>
         <source>Stroke Rate</source>
-        <translation type="unfinished"></translation>
+        <translation>स्ट्रोक दर</translation>
     </message>
     <message>
         <source>Sequence</source>
         <extracomment>Tile title on a jump rope: jumps in a row without a miss</extracomment>
-        <translation type="unfinished"></translation>
+        <translation>लगातार छलांगें</translation>
     </message>
     <message>
         <source>Jumps Count</source>
-        <translation type="unfinished"></translation>
+        <translation>छलांगें</translation>
     </message>
     <message>
         <source>Stop</source>
@@ -3929,14 +3929,6 @@ The following questions will customize QZ for your equipment and goals.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Files of a previous installation restored: %1.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>No files of a previous installation were found.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Start pressed</source>
         <extracomment>Text-to-speech: spoken when the workout is started or resumed with the Start button.</extracomment>
         <translation type="unfinished"></translation>
@@ -3950,6 +3942,14 @@ The following questions will customize QZ for your equipment and goals.</source>
         <source>en</source>
         <comment>TTS voice language</comment>
         <extracomment>Text-to-speech: not a word to translate - the code of the language of this translation, such as &quot;de&quot;, &quot;pt_BR&quot; or &quot;zh_CN&quot;. The voice that reads the translated texts aloud is chosen by it.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Files of a previous installation restored: %1.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>No files of a previous installation were found.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>

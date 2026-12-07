@@ -9139,7 +9139,9 @@ import QtQuick 2.12 as Quick212
                         color: window.ui.modern ? window.ui.textMuted : Material.color(Material.Lime)
                     }
 
+                    // The Horizontal window (hfloating.htm) takes its height from its bar, not from this setting
                     RowLayout {
+                        visible: settings.floatingwindow_type === 0
                         spacing: 10
                         Label {
                             id: labelFloatingHeight
@@ -9169,6 +9171,7 @@ import QtQuick 2.12 as Quick212
 
                     Label {
                         text: qsTr("Android Only: height of the floating window.")
+                        visible: settings.floatingwindow_type === 0
                         font.bold: !window.ui.modern
                         font.italic: !window.ui.modern
                         font.pixelSize: window.fontHint

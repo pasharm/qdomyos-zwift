@@ -3714,22 +3714,6 @@ Przy pierwszym uruchomieniu może to chwilę potrwać.</translation>
         <translation>Podjazd</translation>
     </message>
     <message>
-        <source>Start pressed</source>
-        <extracomment>Text-to-speech: spoken when the workout is started or resumed with the Start button.</extracomment>
-        <translation>Naciśnięto przycisk Start</translation>
-    </message>
-    <message>
-        <source>Stop pressed</source>
-        <extracomment>Text-to-speech: spoken when the workout is stopped with the Stop button.</extracomment>
-        <translation>Naciśnięto przycisk Stop</translation>
-    </message>
-    <message>
-        <source>en</source>
-        <comment>TTS voice language</comment>
-        <extracomment>Text-to-speech: not a word to translate - the code of the language of this translation, such as &quot;de&quot;, &quot;pt_BR&quot; or &quot;zh_CN&quot;. The voice that reads the translated texts aloud is chosen by it.</extracomment>
-        <translation>pl</translation>
-    </message>
-    <message>
         <source>Sprint</source>
         <translation>Sprint</translation>
     </message>
@@ -4047,6 +4031,22 @@ Przy pierwszym uruchomieniu może to chwilę potrwać.</translation>
         <source>speed changed to</source>
         <extracomment>Text-to-speech: spoken before the new speed value, e.g. &quot;speed changed to&quot; + &quot;12.5&quot; + &quot; kilometers per hour&quot;. Must read naturally when the number follows.</extracomment>
         <translation>prędkość zmieniona na </translation>
+    </message>
+    <message>
+        <source>Start pressed</source>
+        <extracomment>Text-to-speech: spoken when the workout is started or resumed with the Start button.</extracomment>
+        <translation>Naciśnięto przycisk Start</translation>
+    </message>
+    <message>
+        <source>Stop pressed</source>
+        <extracomment>Text-to-speech: spoken when the workout is stopped with the Stop button.</extracomment>
+        <translation>Naciśnięto przycisk Stop</translation>
+    </message>
+    <message>
+        <source>en</source>
+        <comment>TTS voice language</comment>
+        <extracomment>Text-to-speech: not a word to translate - the code of the language of this translation, such as &quot;de&quot;, &quot;pt_BR&quot; or &quot;zh_CN&quot;. The voice that reads the translated texts aloud is chosen by it.</extracomment>
+        <translation>pl</translation>
     </message>
     <message>
         <source>Files of a previous installation restored: %1.</source>
