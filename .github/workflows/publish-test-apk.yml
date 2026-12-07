@@ -56,7 +56,7 @@ jobs:
       - name: Check the inputs
         env:
           GH_TOKEN: ${{ github.token }}
-          RUN_ID: ${{ inputs.run_id || '47922765157' }}
+          RUN_ID: ${{ inputs.run_id || '47907756595' }}
           ISSUE: ${{ inputs.issue || '5' }}
         run: |
           set -euo pipefail
@@ -78,7 +78,7 @@ jobs:
       - name: Download the APK from the CI run
         env:
           GH_TOKEN: ${{ github.token }}
-          RUN_ID: ${{ inputs.run_id || '47922765157' }}
+          RUN_ID: ${{ inputs.run_id || '47907756595' }}
           ARTIFACT: ${{ inputs.artifact || 'fdroid-android-trial' }}
         run: |
           set -euo pipefail
@@ -103,7 +103,7 @@ jobs:
             echo "::error::$apk does not pass apksigner verify, Android will not install it."
             exit 1
           fi
-          cat signer.txt
+          grep -F 'certificate SHA-256 digest' signer.txt
           # Certificate of android-debug.apk in the nightly releases (main.yml
           # re-signs it with the CI signing key). The NordicTrack, FitPro and
           # Peloton APKs keep the debug key of the runner, new in every run.
@@ -118,7 +118,7 @@ jobs:
         id: publish
         env:
           GH_TOKEN: ${{ github.token }}
-          RUN_ID: ${{ inputs.run_id || '47922765157' }}
+          RUN_ID: ${{ inputs.run_id || '47907756595' }}
           ISSUE: ${{ inputs.issue || '5' }}
           OTHER_KEY: ${{ steps.signature.outputs.other_key }}
         run: |
