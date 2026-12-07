@@ -20,6 +20,8 @@
 #   ha - head, en, modern, source OTHER (adb): the permission screen at once, no box (a store or adb install)
 #   hc - head, en, classic, source 4: the native box of Android (Yes/No); Back noted, No closes it
 #   hr - head, ru, modern, source 4: the box in Russian (the frame for the user)
+#   <side>s - en, modern, source 4, floating_startup with the fake bike: master - the permission screen when the
+#             device connects, head API 35 - the box (startup_case)
 # On API 35+ bm and hm are recorded (bm.mp4, hm.mp4 and the marks of their frames) for the PR video.
 # The dimming of the modern box is not checked: UiMessageDialog is not changed by the head.
 . .github/lib.sh
@@ -265,6 +267,35 @@ classic_case() {
   windows_check "$c" "$c-3-no" off
 }
 
+# startup_case <case>: "floating window at startup" (floating_startup) without the permission - floatingOpen() runs
+# from homeform::deviceConnected, so a device must connect: the fake bike (the fake treadmill starts a workout).
+# API 35, source 4: master - the permission screen; head - the box. The ANR of the first start in run 47917781711
+# was the load of the emulator, not the fake bike (calm_down)
+startup_case() {
+  local c=$1
+  overlay default
+  calm_down
+  if [ "${EMU_API:-0}" -lt 35 ]; then
+    say "$c: API $EMU_API - no box below 35"
+    return 0
+  fi
+  start_case "$c" applewatch_fakedevice=true fakedevice_treadmill=false skipLocationServicesDialog=true \
+    floating_startup=true app_language=en ui_modern=true ui_theme_mode=light || return 1
+  if [ "$side" = h ]; then
+    wait_ui "$BOX_TITLE" 60 || { fail "$c: no box after the device connected"; shot "$c-0-no-box" now; return 1; }
+    settle
+    shot "$c-1-box"
+    expect_not "$c-1-box" "$PERM_SCREEN" "no permission screen under the box"
+    tap_ui "$BOX_CANCEL" "$FLOAT_BTN" 15 || { shot "$c-0-box-stays" now; return 1; }
+  else
+    wait_ui "$PERM_SCREEN" 60 || { fail "$c: no permission screen after the device connected"; shot "$c-0-no-perm" now; return 1; }
+    settle
+    shot "$c-1-perm-screen"
+    back_to_app "$c" || return 1
+  fi
+  windows_check "$c" "$c-2-end" off
+}
+
 # ru_case <case>: the box in Russian, closed by Cancel
 ru_case() {
   local c=$1
@@ -298,6 +329,7 @@ for side in b h; do
   set_source "$apk" 4
   perm_case "${side}m" true en 4
   rec_stop
+  startup_case "${side}s"
   if [ "$side" = h ]; then
     classic_case hc
     ru_case hr
