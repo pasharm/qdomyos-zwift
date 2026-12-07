@@ -17,7 +17,7 @@ HOME_RX='^(Start|Stop|Pause|Aloita|Pysäytä|Tauko)$'
 HOME_READY_RX='^(Contact QZ support|Ota yhteyttä QZ-tukeen)$'
 SET_ENTRY_RX='^(Settings|Asetukset)$'
 SET_PAGE_RX='^(General Options|Yleiset asetukset)$'
-WIZ_ENTRY_RX='^(Wizard|Ohjattu määritys)$'
+WIZ_ENTRY_RX='^(Wizard|Ohjattu toiminto)$'
 # a Finnish word on the screen: a letter ä or ö, or one of the words above
 FI_RX='.*([äöÄÖ]|Asetukset|Aloita|Tauko).*'
 
