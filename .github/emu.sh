@@ -1,7 +1,7 @@
 #!/bin/bash
 # Test only (T-858): the floating window button without the overlay permission.
-#   head (apk-head): test/t858-floating = fix/floating-restricted-settings f8392e7f4 (master e3b50fd30 + the change)
-#     + CI trim (run 47905072861)
+#   head (apk-head): test/t858-floating = fix/floating-restricted-settings 218fe899b (master e3b50fd30 + the change)
+#     + CI trim (run 47907658531)
 #   base (apk-base): test/t858-base = master e3b50fd30 + the same CI trim (run 47905554457)
 # emu-split: sides
 # The head: FloatingHandler.show() on Android 15+ (API 35) for an app installed from a file (package source
@@ -24,7 +24,7 @@
 . .github/qz.sh
 
 PERM_SCREEN='^(Display over other apps|Appear on top|Поверх других приложений)$'
-BOX_TITLE='^(Android Blocks the Floating Window|Android блокирует плавающее окно)$'
+BOX_TITLE='^(Allow the Floating Window|Разрешите плавающее окно)$'
 BOX_OPEN='^(Open|Открыть)$'
 BOX_CANCEL='^(Cancel|Отмена)$'
 FLOAT_BTN='^(Floating window|Плавающее окно)$'
