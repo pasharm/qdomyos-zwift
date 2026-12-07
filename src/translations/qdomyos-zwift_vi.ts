@@ -4902,14 +4902,14 @@ Nếu chọn Không, QZ sẽ bật Without Wheel Diameter Protocol (Cài đặt 
         <source>QZ was installed from an APK file, and Android 15 and later may not let it turn on Display over other apps.
 
 1. On the next screen, open qdomyos-zwift and turn on its switch.
-2. If Android says the setting is restricted: open Settings &gt; Apps &gt; qdomyos-zwift, tap ⋮ at the top right &gt; Allow restricted settings, then turn on the switch again.
+2. If Android says the setting is restricted: open Settings &gt; Apps &gt; qdomyos-zwift, tap the three dots at the top right &gt; Allow restricted settings, then turn on the switch again.
 3. Tap the floating window button again.
 
 Open the permission screen?</source>
         <translation>QZ được cài đặt từ tệp APK, và Android 15 trở lên có thể không cho phép ứng dụng bật Hiện trên các ứng dụng khác.
 
 1. Trên màn hình tiếp theo, mở qdomyos-zwift và bật công tắc.
-2. Nếu Android báo rằng chế độ cài đặt bị hạn chế: mở Cài đặt &gt; Ứng dụng &gt; qdomyos-zwift, nhấn ⋮ ở góc trên bên phải &gt; Cho phép các chế độ cài đặt bị hạn chế, rồi bật lại công tắc.
+2. Nếu Android báo rằng chế độ cài đặt bị hạn chế: mở Cài đặt &gt; Ứng dụng &gt; qdomyos-zwift, nhấn vào dấu ba chấm ở góc trên bên phải &gt; Cho phép các chế độ cài đặt bị hạn chế, rồi bật lại công tắc.
 3. Nhấn lại nút cửa sổ nổi.
 
 Mở màn hình quyền?</translation>

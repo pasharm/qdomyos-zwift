@@ -5125,14 +5125,14 @@ No: QZ turns on Without Wheel Diameter Protocol (Settings &gt; Bike Options &gt;
         <source>QZ was installed from an APK file, and Android 15 and later may not let it turn on Display over other apps.
 
 1. On the next screen, open qdomyos-zwift and turn on its switch.
-2. If Android says the setting is restricted: open Settings &gt; Apps &gt; qdomyos-zwift, tap ⋮ at the top right &gt; Allow restricted settings, then turn on the switch again.
+2. If Android says the setting is restricted: open Settings &gt; Apps &gt; qdomyos-zwift, tap the three dots at the top right &gt; Allow restricted settings, then turn on the switch again.
 3. Tap the floating window button again.
 
 Open the permission screen?</source>
         <translation>QZ se instaló desde un archivo APK, y es posible que Android 15 y versiones posteriores no le permitan activar Mostrar sobre otras aplicaciones.
 
 1. En la siguiente pantalla, abre qdomyos-zwift y activa su interruptor.
-2. Si Android dice que el ajuste está restringido: abre Ajustes &gt; Aplicaciones &gt; qdomyos-zwift, toca ⋮ arriba a la derecha &gt; Permitir ajustes restringidos y vuelve a activar el interruptor.
+2. Si Android dice que el ajuste está restringido: abre Ajustes &gt; Aplicaciones &gt; qdomyos-zwift, toca los tres puntos arriba a la derecha &gt; Permitir ajustes restringidos y vuelve a activar el interruptor.
 3. Vuelve a tocar el botón de la ventana flotante.
 
 ¿Abrir la pantalla del permiso?</translation>

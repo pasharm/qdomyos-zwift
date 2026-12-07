@@ -1372,7 +1372,7 @@ ApplicationWindow {
     UiMessageDialog {
         id: popupFloatingRestricted
         text: qsTr("Allow the Floating Window")
-        informativeText: qsTr("QZ was installed from an APK file, and Android 15 and later may not let it turn on Display over other apps.\n\n1. On the next screen, open qdomyos-zwift and turn on its switch.\n2. If Android says the setting is restricted: open Settings > Apps > qdomyos-zwift, tap ⋮ at the top right > Allow restricted settings, then turn on the switch again.\n3. Tap the floating window button again.\n\nOpen the permission screen?")
+        informativeText: qsTr("QZ was installed from an APK file, and Android 15 and later may not let it turn on Display over other apps.\n\n1. On the next screen, open qdomyos-zwift and turn on its switch.\n2. If Android says the setting is restricted: open Settings > Apps > qdomyos-zwift, tap the three dots at the top right > Allow restricted settings, then turn on the switch again.\n3. Tap the floating window button again.\n\nOpen the permission screen?")
         buttons: (MessageDialog.Yes | MessageDialog.No)
         yesText: qsTr("Open")
         noText: qsTr("Cancel")

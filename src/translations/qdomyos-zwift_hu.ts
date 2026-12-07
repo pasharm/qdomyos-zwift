@@ -5101,14 +5101,14 @@ Engedélyezi, hogy a QZ módosítsa ezt az értéket?
         <source>QZ was installed from an APK file, and Android 15 and later may not let it turn on Display over other apps.
 
 1. On the next screen, open qdomyos-zwift and turn on its switch.
-2. If Android says the setting is restricted: open Settings &gt; Apps &gt; qdomyos-zwift, tap ⋮ at the top right &gt; Allow restricted settings, then turn on the switch again.
+2. If Android says the setting is restricted: open Settings &gt; Apps &gt; qdomyos-zwift, tap the three dots at the top right &gt; Allow restricted settings, then turn on the switch again.
 3. Tap the floating window button again.
 
 Open the permission screen?</source>
         <translation>A QZ APK-fájlból lett telepítve, és előfordulhat, hogy az Android 15 és újabb nem engedi bekapcsolni számára a Megjelenítés a többi alkalmazás fölött beállítást.
 
 1. A következő képernyőn nyissa meg a qdomyos-zwift elemet, és kapcsolja be a kapcsolóját.
-2. Ha az Android jelzi, hogy a beállítás korlátozott: nyissa meg a Beállítások &gt; Alkalmazások &gt; qdomyos-zwift menüt, koppintson a jobb felső ⋮ ikonra &gt; Korlátozott beállítások engedélyezése, majd kapcsolja be újra a kapcsolót.
+2. Ha az Android jelzi, hogy a beállítás korlátozott: nyissa meg a Beállítások &gt; Alkalmazások &gt; qdomyos-zwift menüt, koppintson a jobb felső három pontra &gt; Korlátozott beállítások engedélyezése, majd kapcsolja be újra a kapcsolót.
 3. Koppintson újra a lebegő ablak gombjára.
 
 Megnyitja az engedély képernyőjét?</translation>
