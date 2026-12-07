@@ -20,6 +20,7 @@
 #   ha - head, en, modern, source OTHER (adb): the permission screen at once, no box (a store or adb install)
 #   hc - head, en, classic, source 4: the native box of Android (Yes/No); Back noted, No closes it
 #   hr - head, ru, modern, source 4: the box in Russian (the frame for the user)
+# On API 35+ bm and hm are recorded (bm.mp4, hm.mp4 and the marks of their frames) for the PR video.
 # The dimming of the modern box is not checked: UiMessageDialog is not changed by the head.
 . .github/lib.sh
 . .github/qz.sh
@@ -140,37 +141,79 @@ windows_check() {
   fi
 }
 
-# perm_case <case> <modern> <lang> <source>: the button without the permission, then with it
+# rec_start <case> / rec_stop: screenrecord of the case for the before/after video of the upstream PR (visual
+# validation, docs/android-testing/visual-pr-validation.md): <case>.mp4, and <case>-marks.txt - each frame of
+# the case with the seconds since the start of the recording, taken before its screencap (the steps of the two
+# sides are aligned by them and by the frames). 720x1280 as the UI comparison workflow of upstream
+REC_C=""
+rec_start() {
+  adb shell rm -f /sdcard/t858-rec.mp4 < /dev/null > /dev/null 2>&1
+  adb shell screenrecord --size 720x1280 --time-limit 170 /sdcard/t858-rec.mp4 < /dev/null > /dev/null 2>&1 &
+  REC_PID=$!
+  REC_T0=$(date +%s.%N)
+  emu_sleep 2
+  if kill -0 "$REC_PID" 2> /dev/null; then
+    REC_C=$1
+    : > "$1-marks.txt"
+    say "rec $1: started"
+  else
+    near rec "$1: screenrecord did not start"
+  fi
+}
+rec_stop() {
+  local alive=no i
+  [ -n "$REC_C" ] || return 0
+  emu_sleep 2
+  kill -0 "$REC_PID" 2> /dev/null && alive=yes
+  adb shell pkill -INT screenrecord < /dev/null > /dev/null 2>&1
+  for i in $(seq 1 15); do kill -0 "$REC_PID" 2> /dev/null || break; emu_sleep 1; done
+  kill "$REC_PID" 2> /dev/null
+  emu_sleep 1
+  adb pull /sdcard/t858-rec.mp4 "$REC_C.mp4" < /dev/null >> "$STEPLOG" 2>&1
+  adb shell rm -f /sdcard/t858-rec.mp4 < /dev/null > /dev/null 2>&1
+  [ "$alive" = yes ] || near rec "$REC_C: the recording ended by its time limit before the case - the video is cut"
+  if [ -s "$REC_C.mp4" ]; then say "rec $REC_C: $(wc -c < "$REC_C.mp4") bytes"; else near rec "$REC_C: no video"; fi
+  REC_C=""
+}
+# mark <frame>: the frame in the marks of the recording (if one goes), just before its shot
+mark() {
+  [ -n "$REC_C" ] || return 0
+  echo "$1 $(echo "$(date +%s.%N) $REC_T0" | awk '{printf "%.2f", $1 - $2}')" >> "$REC_C-marks.txt"
+}
+
+# perm_case <case> <modern> <lang> <source>: the button without the permission, then with it; the main case of
+# each side on API 35+ is recorded (rec_stop - by the caller, after any return)
 perm_case() {
   local c=$1 modern=$2 lang=$3 src=$4 taps
   overlay default
   calm_down
   start_case "$c" $CONF_COMMON app_language="$lang" ui_modern="$modern" ui_theme_mode=light || return 1
-  shot "$c-1-home"
+  if [ "${EMU_API:-0}" -ge 35 ] && [ "$c" = "${side}m" ]; then rec_start "$c"; fi
+  mark "$c-1-home"; shot "$c-1-home"
   if box_expected "$src"; then
     tap_float "$c" "$modern" "$BOX_TITLE" || return 1
     settle
-    shot "$c-2-box"
+    mark "$c-2-box"; shot "$c-2-box"
     expect "$c-2-box" "$BOX_OPEN" "the Open button of the box"
     expect "$c-2-box" "$BOX_CANCEL" "the Cancel button of the box"
     expect_not "$c-2-box" "$PERM_SCREEN" "no permission screen under the box"
-    tap_ui "$BOX_CANCEL" "$FLOAT_BTN" 15 || { shot "$c-0-box-stays" now; return 1; }
+    tap_ui "$BOX_CANCEL" "$FLOAT_BTN" 15 || { mark "$c-0-box-stays"; shot "$c-0-box-stays" now; return 1; }
     settle
-    shot "$c-3-cancel"
+    mark "$c-3-cancel"; shot "$c-3-cancel"
     expect_not "$c-3-cancel" "$BOX_TITLE" "the box closed by Cancel"
     windows_check "$c" "$c-3-cancel" off
     tap_float "$c" "$modern" "$BOX_TITLE" || return 1
     settle
-    shot "$c-4-box-again"
-    tap_ui "$BOX_OPEN" "$PERM_SCREEN" 20 --first || { shot "$c-0-no-perm-screen" now; return 1; }
+    mark "$c-4-box-again"; shot "$c-4-box-again"
+    tap_ui "$BOX_OPEN" "$PERM_SCREEN" 20 --first || { mark "$c-0-no-perm-screen"; shot "$c-0-no-perm-screen" now; return 1; }
   else
     tap_float "$c" "$modern" "$PERM_SCREEN" || return 1
   fi
   settle
-  shot "$c-5-perm-screen"
+  mark "$c-5-perm-screen"; shot "$c-5-perm-screen"
   back_to_app "$c" || return 1
   settle
-  shot "$c-6-back"
+  mark "$c-6-back"; shot "$c-6-back"
   expect_not "$c-6-back" "$BOX_TITLE" "no box after Back from the permission screen"
   windows_check "$c" "$c-6-back" off
   # the permission given: the head opens the window by the first tap, master by the third
@@ -182,13 +225,13 @@ perm_case() {
     n=$((n + 1))
     tap_float "$c" "$modern" - || return 1
     emu_sleep 2
-    shot "$c-7-tap$n"
+    mark "$c-7-tap$n"; shot "$c-7-tap$n"
     windows_check "$c" "$c-7-tap$n" "$want"
   done
   if [ "$side" = h ]; then
     tap_float "$c" "$modern" - || return 1
     emu_sleep 2
-    shot "$c-8-closed"
+    mark "$c-8-closed"; shot "$c-8-closed"
     windows_check "$c" "$c-8-closed" off
   fi
 }
@@ -254,6 +297,7 @@ for side in b h; do
   fi
   set_source "$apk" 4
   perm_case "${side}m" true en 4
+  rec_stop
   if [ "$side" = h ]; then
     classic_case hc
     ru_case hr

@@ -152,6 +152,8 @@ jobs:
           name: emulator-logcat-${{ inputs.head }}-api${{ matrix.api }}${{ matrix.side != 'both' && format('-{0}', matrix.side) || '' }}${{ (inputs.cases != '' || inputs.base == '' || inputs.apis != '[30, 35]') && '-part' || '' }}
           path: |
             *.png
+            *.mp4
+            *-marks.txt
             raw-?c-*
             full_logcat.txt
             steps.log
