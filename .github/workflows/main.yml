@@ -132,17 +132,9 @@ jobs:
           V=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "$PL" 2>/dev/null || true)
           case "$V" in ''|*'$'*) /usr/libexec/PlistBuddy -c 'Set :CFBundleVersion 1' "$PL" 2>/dev/null || /usr/libexec/PlistBuddy -c 'Add :CFBundleVersion string 1' "$PL" ;; esac
           codesign --force --deep --sign - "$APP"
-          # the case of T-851: the HealthKit entitlement (as the App Store build has it), so that the request of
-          # main.cpp (h.request() -> WorkoutTracking.swift) shows its sheet in the simulator; the plugins and
-          # frameworks keep the plain signature of the line above
-          printf '%s\n' '<?xml version="1.0" encoding="UTF-8"?>' \
-            '<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">' \
-            '<plist version="1.0"><dict>' \
-            '<key>com.apple.developer.healthkit</key><true/>' \
-            '<key>com.apple.developer.healthkit.access</key><array/>' \
-            '</dict></plist>' > out/t851-entitlements.plist
-          codesign --force --sign - --entitlements out/t851-entitlements.plist "$APP"
-          codesign -d --entitlements - "$APP" 2>&1 | tail -n 12 || true
+          # T-851: no HealthKit entitlement here - an ad-hoc signature with it made SpringBoard refuse every launch
+          # ("The request was denied by service delegate (SBMainWorkspace)", run 47852571200); the request of
+          # main.cpp still goes to HealthKit and its answer (an error with no entitlement) is logged by the library
           echo "app=$APP" >> $GITHUB_OUTPUT
           echo "bid=$BID" >> $GITHUB_OUTPUT
 
@@ -264,7 +256,8 @@ jobs:
             # a pipe gives the code of head: the check is a command of its own (review of 07.12)
             grep -a -q "^A11YDONE .* loaded" "out/$LOOK.stderr.txt" || echo "!! $LOOK: the library is not loaded (no A11YDONE loaded on the stderr of the app)"
             grep -a -E "^A11Y(DONE|HK|VC) " "out/$LOOK.stderr.txt" | head -40 || true
-            xcrun simctl spawn "$UDID" launchctl list | grep -i "$BID" || { echo "!! $LOOK: app not running"; FAIL=1; }
+            # not running - no walk: in run 47852571200 a walk over the empty simulator took 26 min a look
+            xcrun simctl spawn "$UDID" launchctl list | grep -i "$BID" || { echo "!! $LOOK: app not running - no walk"; FAIL=1; continue; }
             # the notification question keeps the app inactive: the library closes it (iosnav dismiss_alerts)
             # bash -e of the step: a failed walk must not end the step before the other look and the logs
             RC=0
