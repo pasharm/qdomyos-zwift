@@ -5667,8 +5667,8 @@ QZ&apos;nin bu değeri değiştirmesine izin verilsin mi?
         <translation>Direncini geri bildiren bisikletler yeni bir seviyeyi yaklaşık bir saniyede onaylar, bu yüzden direnç +/- düğmelerine birkaç hızlı dokunuş direnci yalnızca bir kademe değiştirir. Dokunuşların toplanması için bu ayarı açın: 3 hızlı dokunuş direnci 3 değiştirir. Varsayılan: kapalı.</translation>
     </message>
     <message>
-        <source>QZ opens FS- devices as treadmills unless &quot;Fit Plus Bike&quot; is on. When an FS- device also reports bike data, QZ asks whether it is a bike; answering No turns this question off. Not shown in the settings page.</source>
-        <translation>&quot;Fit Plus bisiklet&quot; açık değilse QZ, FS- cihazlarını koşu bandı olarak açar. Bir FS- cihazı bisiklet verisi de gönderdiğinde QZ bunun bir bisiklet olup olmadığını sorar; Hayır yanıtı bu soruyu kapatır. Ayarlar sayfasında gösterilmez.</translation>
+        <source>QZ opens FS- devices as treadmills unless &quot;Fit Plus Bike&quot; is on. When an FS- device says in its advertisement that it is a bike (or, without that data, reports FTMS bike data), QZ asks whether it is a bike; answering No turns this question off. Not shown in the settings page.</source>
+        <translation>&quot;Fit Plus bisiklet&quot; açık değilse QZ, FS- cihazlarını koşu bandı olarak açar. Bir FS- cihazı yayınında bisiklet olduğunu bildirdiğinde (ya da bu veri yoksa FTMS bisiklet verisi gönderdiğinde) QZ bunun bir bisiklet olup olmadığını sorar; Hayır yanıtı bu soruyu kapatır. Ayarlar sayfasında gösterilmez.</translation>
     </message>
     <message>
         <source>Settings in “%2” that go back to their default values: %1</source>

@@ -6389,8 +6389,8 @@ Consentire a QZ di modificare questo valore?
         <translation>Le bici che riportano la resistenza impiegano circa un secondo a confermare un nuovo livello, quindi più tocchi rapidi sui pulsanti +/- della resistenza la cambiano di uno solo. Attiva questa impostazione per sommare i tocchi: 3 tocchi rapidi cambiano la resistenza di 3. Predefinito: disattivato.</translation>
     </message>
     <message>
-        <source>QZ opens FS- devices as treadmills unless &quot;Fit Plus Bike&quot; is on. When an FS- device also reports bike data, QZ asks whether it is a bike; answering No turns this question off. Not shown in the settings page.</source>
-        <translation>QZ apre i dispositivi FS- come tapis roulant a meno che &quot;Fit Plus Bike&quot; sia attivo. Quando un dispositivo FS- invia anche dati da bici, QZ chiede se è una bici; rispondendo No questa domanda viene disattivata. Non mostrato nella pagina delle impostazioni.</translation>
+        <source>QZ opens FS- devices as treadmills unless &quot;Fit Plus Bike&quot; is on. When an FS- device says in its advertisement that it is a bike (or, without that data, reports FTMS bike data), QZ asks whether it is a bike; answering No turns this question off. Not shown in the settings page.</source>
+        <translation>QZ apre i dispositivi FS- come tapis roulant a meno che &quot;Fit Plus Bike&quot; sia attivo. Quando un dispositivo FS- indica nel suo annuncio di essere una bici (o, senza questo dato, invia dati bici FTMS), QZ chiede se è una bici; rispondendo No questa domanda viene disattivata. Non mostrato nella pagina delle impostazioni.</translation>
     </message>
     <message>
         <source>Settings in “%2” that go back to their default values: %1</source>

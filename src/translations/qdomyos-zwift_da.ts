@@ -5667,8 +5667,8 @@ Må QZ ændre værdien?
         <translation>Cykler, der melder modstanden tilbage, er ca. et sekund om at bekræfte et nyt niveau, så flere hurtige tryk på modstandsknapperne +/- kun ændrer den med ét niveau. Aktivér denne indstilling for at lægge trykkene sammen: 3 hurtige tryk ændrer modstanden med 3. Standard: fra.</translation>
     </message>
     <message>
-        <source>QZ opens FS- devices as treadmills unless &quot;Fit Plus Bike&quot; is on. When an FS- device also reports bike data, QZ asks whether it is a bike; answering No turns this question off. Not shown in the settings page.</source>
-        <translation>QZ åbner FS-enheder som løbebånd, medmindre "Fit Plus-cykel" er slået til. Når en FS-enhed også sender cykeldata, spørger QZ, om det er en cykel; svaret "Nej" slår dette spørgsmål fra. Vises ikke på indstillingssiden.</translation>
+        <source>QZ opens FS- devices as treadmills unless &quot;Fit Plus Bike&quot; is on. When an FS- device says in its advertisement that it is a bike (or, without that data, reports FTMS bike data), QZ asks whether it is a bike; answering No turns this question off. Not shown in the settings page.</source>
+        <translation>QZ åbner FS-enheder som løbebånd, medmindre "Fit Plus-cykel" er slået til. Når en FS-enhed i sin annoncering angiver, at den er en cykel (eller uden disse data sender FTMS-cykeldata), spørger QZ, om det er en cykel; svaret "Nej" slår dette spørgsmål fra. Vises ikke på indstillingssiden.</translation>
     </message>
     <message>
         <source>Settings in “%2” that go back to their default values: %1</source>

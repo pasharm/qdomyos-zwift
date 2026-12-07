@@ -5515,8 +5515,8 @@ No: QZ turns on Without Wheel Diameter Protocol (Settings &gt; Bike Options &gt;
         <translation>Велотренажёры, которые сообщают текущее сопротивление, подтверждают новый уровень примерно за секунду, поэтому несколько быстрых нажатий на кнопки сопротивления +/- меняют его только на единицу. Включите эту настройку, чтобы нажатия суммировались: 3 быстрых нажатия изменят сопротивление на 3. По умолчанию выключено.</translation>
     </message>
     <message>
-        <source>QZ opens FS- devices as treadmills unless &quot;Fit Plus Bike&quot; is on. When an FS- device also reports bike data, QZ asks whether it is a bike; answering No turns this question off. Not shown in the settings page.</source>
-        <translation>QZ открывает устройства FS- как беговые дорожки, если не включено «Fit Plus Bike». Когда устройство FS- передаёт и данные велотренажёра, QZ спрашивает, велотренажёр ли это; ответ «Нет» отключает этот вопрос. На странице настроек не показывается.</translation>
+        <source>QZ opens FS- devices as treadmills unless &quot;Fit Plus Bike&quot; is on. When an FS- device says in its advertisement that it is a bike (or, without that data, reports FTMS bike data), QZ asks whether it is a bike; answering No turns this question off. Not shown in the settings page.</source>
+        <translation>QZ открывает устройства FS- как беговые дорожки, если не включено «Fit Plus Bike». Когда устройство FS- в рекламе сообщает, что оно велотренажёр (или без этих данных передаёт данные велотренажёра FTMS), QZ спрашивает, велотренажёр ли это; ответ «Нет» отключает этот вопрос. На странице настроек не показывается.</translation>
     </message>
     <message>
         <source>Settings in “%2” that go back to their default values: %1</source>

@@ -5667,8 +5667,8 @@ Mag QZ deze waarde wijzigen?
         <translation>Fietsen die hun weerstand terugmelden, hebben ongeveer een seconde nodig om een nieuw niveau te bevestigen, waardoor meerdere snelle tikken op de weerstandsknoppen +/- de weerstand maar met één veranderen. Schakel deze instelling in om de tikken op te tellen: 3 snelle tikken veranderen de weerstand met 3. Standaard: uit.</translation>
     </message>
     <message>
-        <source>QZ opens FS- devices as treadmills unless &quot;Fit Plus Bike&quot; is on. When an FS- device also reports bike data, QZ asks whether it is a bike; answering No turns this question off. Not shown in the settings page.</source>
-        <translation>QZ opent FS-apparaten als loopband, tenzij ‘Fit Plus-fiets’ aanstaat. Als een FS-apparaat ook fietsgegevens stuurt, vraagt QZ of het een fiets is; met het antwoord Nee wordt deze vraag uitgeschakeld. Wordt niet getoond op de instellingenpagina.</translation>
+        <source>QZ opens FS- devices as treadmills unless &quot;Fit Plus Bike&quot; is on. When an FS- device says in its advertisement that it is a bike (or, without that data, reports FTMS bike data), QZ asks whether it is a bike; answering No turns this question off. Not shown in the settings page.</source>
+        <translation>QZ opent FS-apparaten als loopband, tenzij ‘Fit Plus-fiets’ aanstaat. Als een FS-apparaat in zijn advertentie aangeeft dat het een fiets is (of zonder die gegevens FTMS-fietsgegevens stuurt), vraagt QZ of het een fiets is; met het antwoord Nee wordt deze vraag uitgeschakeld. Wordt niet getoond op de instellingenpagina.</translation>
     </message>
     <message>
         <source>Settings in “%2” that go back to their default values: %1</source>

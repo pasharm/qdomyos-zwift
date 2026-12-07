@@ -8700,8 +8700,8 @@ Standard: A = -0.96, B = 1.33</translation>
         <translation>Fahrräder, die ihren Widerstand zurückmelden, brauchen etwa eine Sekunde, um eine neue Stufe zu bestätigen, daher ändern mehrere schnelle Tipps auf die Widerstandstasten +/- ihn nur um eins. Aktivieren Sie diese Einstellung, um die Tipps zu addieren: 3 schnelle Tipps ändern den Widerstand um 3. Standard ist aus.</translation>
     </message>
     <message>
-        <source>QZ opens FS- devices as treadmills unless &quot;Fit Plus Bike&quot; is on. When an FS- device also reports bike data, QZ asks whether it is a bike; answering No turns this question off. Not shown in the settings page.</source>
-        <translation>QZ öffnet FS-Geräte als Laufbänder, sofern &quot;Fit Plus Bike&quot; nicht aktiviert ist. Wenn ein FS-Gerät auch Fahrraddaten sendet, fragt QZ, ob es ein Fahrrad ist; die Antwort Nein schaltet diese Frage ab. Wird auf der Einstellungsseite nicht angezeigt.</translation>
+        <source>QZ opens FS- devices as treadmills unless &quot;Fit Plus Bike&quot; is on. When an FS- device says in its advertisement that it is a bike (or, without that data, reports FTMS bike data), QZ asks whether it is a bike; answering No turns this question off. Not shown in the settings page.</source>
+        <translation>QZ öffnet FS-Geräte als Laufbänder, sofern &quot;Fit Plus Bike&quot; nicht aktiviert ist. Wenn ein FS-Gerät in seiner Werbung angibt, dass es ein Fahrrad ist (oder ohne diese Daten FTMS-Fahrraddaten sendet), fragt QZ, ob es ein Fahrrad ist; die Antwort Nein schaltet diese Frage ab. Wird auf der Einstellungsseite nicht angezeigt.</translation>
     </message>
     <message>
         <source>Settings in “%2” that go back to their default values: %1</source>

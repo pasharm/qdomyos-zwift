@@ -5352,8 +5352,8 @@ No: QZ turns on Without Wheel Diameter Protocol (Settings &gt; Bike Options &gt;
         <translation>会回报阻力的单车大约需要一秒来确认新级别，因此快速多次点击阻力 +/- 按钮只会改变一级。启用此设置可累加点击：快速点击 3 次将阻力改变 3 级。默认关闭。</translation>
     </message>
     <message>
-        <source>QZ opens FS- devices as treadmills unless &quot;Fit Plus Bike&quot; is on. When an FS- device also reports bike data, QZ asks whether it is a bike; answering No turns this question off. Not shown in the settings page.</source>
-        <translation>除非开启“Fit Plus Bike”，否则 QZ 会将 FS- 设备作为跑步机打开。当 FS- 设备也报告单车数据时，QZ 会询问它是否为单车；回答“否”将关闭此询问。不在设置页面中显示。</translation>
+        <source>QZ opens FS- devices as treadmills unless &quot;Fit Plus Bike&quot; is on. When an FS- device says in its advertisement that it is a bike (or, without that data, reports FTMS bike data), QZ asks whether it is a bike; answering No turns this question off. Not shown in the settings page.</source>
+        <translation>除非开启“Fit Plus Bike”，否则 QZ 会将 FS- 设备作为跑步机打开。当 FS- 设备在广播中表明自己是单车（或在没有该信息时报告 FTMS 单车数据）时，QZ 会询问它是否为单车；回答“否”将关闭此询问。不在设置页面中显示。</translation>
     </message>
     <message>
         <source>Settings in “%2” that go back to their default values: %1</source>

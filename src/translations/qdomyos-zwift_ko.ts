@@ -5664,8 +5664,8 @@ QZ가 이 값을 변경하도록 허용하시겠습니까?
         <translation>현재 저항을 보고하는 자전거는 새 레벨을 확인하는 데 약 1초가 걸리므로 저항 +/- 버튼을 여러 번 빠르게 눌러도 1만 바뀝니다. 이 설정을 켜면 누른 횟수가 합산됩니다. 3번 빠르게 누르면 저항이 3 바뀝니다. 기본값: 꺼짐.</translation>
     </message>
     <message>
-        <source>QZ opens FS- devices as treadmills unless &quot;Fit Plus Bike&quot; is on. When an FS- device also reports bike data, QZ asks whether it is a bike; answering No turns this question off. Not shown in the settings page.</source>
-        <translation>[Fit Plus 자전거]가 꺼져 있으면 QZ는 FS- 기기를 트레드밀로 엽니다. FS- 기기가 자전거 데이터도 보내면 QZ가 자전거인지 묻고, [아니요]라고 답하면 이 질문이 꺼집니다. 설정 페이지에는 표시되지 않습니다.</translation>
+        <source>QZ opens FS- devices as treadmills unless &quot;Fit Plus Bike&quot; is on. When an FS- device says in its advertisement that it is a bike (or, without that data, reports FTMS bike data), QZ asks whether it is a bike; answering No turns this question off. Not shown in the settings page.</source>
+        <translation>[Fit Plus 자전거]가 꺼져 있으면 QZ는 FS- 기기를 트레드밀로 엽니다. FS- 기기가 광고 데이터에서 자전거라고 알리면(그 정보가 없으면 FTMS 자전거 데이터를 보내면) QZ가 자전거인지 묻고, [아니요]라고 답하면 이 질문이 꺼집니다. 설정 페이지에는 표시되지 않습니다.</translation>
     </message>
     <message>
         <source>Settings in “%2” that go back to their default values: %1</source>
