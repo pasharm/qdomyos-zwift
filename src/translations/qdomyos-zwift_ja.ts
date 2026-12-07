@@ -6956,8 +6956,8 @@ QZ がこの値を変更することを許可しますか？
         <translation>負荷レベルを返送するバイクは新しいレベルの確定に約1秒かかるため、負荷レベル +/- ボタンを素早く何度押しても1段階しか変わりません。この設定を有効にするとタップが合算され、3回素早くタップすると負荷レベルが3変わります。デフォルトはオフです。</translation>
     </message>
     <message>
-        <source>QZ opens FS- devices as treadmills unless &quot;Fit Plus Bike&quot; is on. When an FS- device also reports bike data, QZ asks whether it is a bike; answering No turns this question off. Not shown in the settings page.</source>
-        <translation>「Fit Plus Bike」がオンでない限り、QZはFS-デバイスをトレッドミルとして開きます。FS-デバイスがバイクのデータも送信する場合、QZはバイクかどうかを確認します。「いいえ」と答えるとこの確認はオフになります。設定ページには表示されません。</translation>
+        <source>QZ opens FS- devices as treadmills unless &quot;Fit Plus Bike&quot; is on. When an FS- device says in its advertisement that it is a bike (or, without that data, reports FTMS bike data), QZ asks whether it is a bike; answering No turns this question off. Not shown in the settings page.</source>
+        <translation>「Fit Plus Bike」がオンでない限り、QZはFS-デバイスをトレッドミルとして開きます。FS-デバイスがアドバタイズでバイクであることを示す場合（その情報がない場合はFTMSのバイクデータを送信する場合）、QZはバイクかどうかを確認します。「いいえ」と答えるとこの確認はオフになります。設定ページには表示されません。</translation>
     </message>
     <message>
         <source>Settings in “%2” that go back to their default values: %1</source>

@@ -6935,8 +6935,8 @@ No: QZ turns on Without Wheel Diameter Protocol (Settings &gt; Bike Options &gt;
         <translation>Las bicicletas que informan de su resistencia tardan alrededor de un segundo en confirmar un nuevo nivel, por lo que varios toques rápidos en los botones de resistencia +/- solo la cambian en uno. Activa este ajuste para sumar los toques: 3 toques rápidos cambian la resistencia en 3. Desactivado por defecto.</translation>
     </message>
     <message>
-        <source>QZ opens FS- devices as treadmills unless &quot;Fit Plus Bike&quot; is on. When an FS- device also reports bike data, QZ asks whether it is a bike; answering No turns this question off. Not shown in the settings page.</source>
-        <translation>QZ abre los dispositivos FS- como cintas de correr salvo que &quot;Fit Plus Bike&quot; esté activado. Cuando un dispositivo FS- también envía datos de bicicleta, QZ pregunta si es una bicicleta; responder No desactiva esta pregunta. No se muestra en la página de configuración.</translation>
+        <source>QZ opens FS- devices as treadmills unless &quot;Fit Plus Bike&quot; is on. When an FS- device says in its advertisement that it is a bike (or, without that data, reports FTMS bike data), QZ asks whether it is a bike; answering No turns this question off. Not shown in the settings page.</source>
+        <translation>QZ abre los dispositivos FS- como cintas de correr salvo que &quot;Fit Plus Bike&quot; esté activado. Cuando un dispositivo FS- indica en su anuncio que es una bicicleta (o, sin ese dato, envía datos de bicicleta FTMS), QZ pregunta si es una bicicleta; responder No desactiva esta pregunta. No se muestra en la página de configuración.</translation>
     </message>
     <message>
         <source>Settings in “%2” that go back to their default values: %1</source>

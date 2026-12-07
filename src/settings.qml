@@ -985,7 +985,7 @@ import QtQuick 2.12 as Quick212
         // Descriptions of catalog settings without a label on any page, only here so that
         // lupdate takes them into the settings context
         readonly property var catalogOnlyDescriptions: [
-            QT_TR_NOOP("QZ opens FS- devices as treadmills unless \"Fit Plus Bike\" is on. When an FS- device also reports bike data, QZ asks whether it is a bike; answering No turns this question off. Not shown in the settings page.")
+            QT_TR_NOOP("QZ opens FS- devices as treadmills unless \"Fit Plus Bike\" is on. When an FS- device says in its advertisement that it is a bike (or, without that data, reports FTMS bike data), QZ asks whether it is a bike; answering No turns this question off. Not shown in the settings page.")
         ]
 
         // Catalog texts that no settings page shows: listed here only so that lupdate takes them

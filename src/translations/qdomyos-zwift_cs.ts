@@ -5686,8 +5686,8 @@ Povolit QZ tuto hodnotu měnit?
         <translation>Kola, která hlásí zpět svůj odpor, potvrzují novou úroveň asi za sekundu, takže několik rychlých klepnutí na tlačítka odporu +/- ho změní jen o jednu. Zapnutím tohoto nastavení se klepnutí sčítají: 3 rychlá klepnutí změní odpor o 3. Výchozí: vypnuto.</translation>
     </message>
     <message>
-        <source>QZ opens FS- devices as treadmills unless &quot;Fit Plus Bike&quot; is on. When an FS- device also reports bike data, QZ asks whether it is a bike; answering No turns this question off. Not shown in the settings page.</source>
-        <translation>QZ otevírá zařízení FS- jako běžecké pásy, pokud není zapnuto „Kolo Fit Plus“. Když zařízení FS- posílá i data kola, QZ se zeptá, zda jde o kolo; odpověď Ne tuto otázku vypne. Na stránce nastavení se nezobrazuje.</translation>
+        <source>QZ opens FS- devices as treadmills unless &quot;Fit Plus Bike&quot; is on. When an FS- device says in its advertisement that it is a bike (or, without that data, reports FTMS bike data), QZ asks whether it is a bike; answering No turns this question off. Not shown in the settings page.</source>
+        <translation>QZ otevírá zařízení FS- jako běžecké pásy, pokud není zapnuto „Kolo Fit Plus“. Když zařízení FS- ve svém vysílání uvádí, že jde o kolo (nebo bez těchto údajů posílá data kola FTMS), QZ se zeptá, zda jde o kolo; odpověď Ne tuto otázku vypne. Na stránce nastavení se nezobrazuje.</translation>
     </message>
     <message>
         <source>Settings in “%2” that go back to their default values: %1</source>

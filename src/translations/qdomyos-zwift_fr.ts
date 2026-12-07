@@ -6935,8 +6935,8 @@ Autoriser QZ à modifier cette valeur ?
         <translation>Les vélos qui renvoient leur résistance mettent environ une seconde à confirmer un nouveau niveau, donc plusieurs appuis rapides sur les boutons de résistance +/- ne la modifient que d’un cran. Activez ce paramètre pour cumuler les appuis : 3 appuis rapides modifient la résistance de 3. Désactivé par défaut.</translation>
     </message>
     <message>
-        <source>QZ opens FS- devices as treadmills unless &quot;Fit Plus Bike&quot; is on. When an FS- device also reports bike data, QZ asks whether it is a bike; answering No turns this question off. Not shown in the settings page.</source>
-        <translation>QZ ouvre les appareils FS- comme tapis de course sauf si « Fit Plus Bike » est activé. Quand un appareil FS- transmet aussi des données de vélo, QZ demande s’il s’agit d’un vélo ; répondre Non désactive cette question. Non affiché dans la page des paramètres.</translation>
+        <source>QZ opens FS- devices as treadmills unless &quot;Fit Plus Bike&quot; is on. When an FS- device says in its advertisement that it is a bike (or, without that data, reports FTMS bike data), QZ asks whether it is a bike; answering No turns this question off. Not shown in the settings page.</source>
+        <translation>QZ ouvre les appareils FS- comme tapis de course sauf si « Fit Plus Bike » est activé. Quand un appareil FS- indique dans son annonce qu’il s’agit d’un vélo (ou, sans cette donnée, transmet des données de vélo FTMS), QZ demande s’il s’agit d’un vélo ; répondre Non désactive cette question. Non affiché dans la page des paramètres.</translation>
     </message>
     <message>
         <source>Settings in “%2” that go back to their default values: %1</source>

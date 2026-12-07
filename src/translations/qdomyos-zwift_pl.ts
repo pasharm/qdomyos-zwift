@@ -5683,8 +5683,8 @@ Zezwolić QZ na zmianę tej wartości?
         <translation>Rowery, które odsyłają bieżący opór, potwierdzają nowy poziom po około sekundzie, więc kilka szybkich dotknięć przycisków oporu +/- zmienia go tylko o jeden. Włącz to ustawienie, aby dotknięcia się sumowały: 3 szybkie dotknięcia zmienią opór o 3. Domyślnie: wyłączone.</translation>
     </message>
     <message>
-        <source>QZ opens FS- devices as treadmills unless &quot;Fit Plus Bike&quot; is on. When an FS- device also reports bike data, QZ asks whether it is a bike; answering No turns this question off. Not shown in the settings page.</source>
-        <translation>QZ otwiera urządzenia FS- jako bieżnie, chyba że włączono „Rower Fit Plus”. Gdy urządzenie FS- przesyła też dane roweru, QZ pyta, czy to rower; odpowiedź „Nie” wyłącza to pytanie. Nie jest wyświetlane na stronie ustawień.</translation>
+        <source>QZ opens FS- devices as treadmills unless &quot;Fit Plus Bike&quot; is on. When an FS- device says in its advertisement that it is a bike (or, without that data, reports FTMS bike data), QZ asks whether it is a bike; answering No turns this question off. Not shown in the settings page.</source>
+        <translation>QZ otwiera urządzenia FS- jako bieżnie, chyba że włączono „Rower Fit Plus”. Gdy urządzenie FS- w rozgłaszaniu podaje, że jest rowerem (lub bez tych danych przesyła dane roweru FTMS), QZ pyta, czy to rower; odpowiedź „Nie” wyłącza to pytanie. Nie jest wyświetlane na stronie ustawień.</translation>
     </message>
     <message>
         <source>Settings in “%2” that go back to their default values: %1</source>

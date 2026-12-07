@@ -5682,8 +5682,8 @@ Engedélyezi, hogy a QZ módosítsa ezt az értéket?
         <translation>Azoknak a kerékpároknak, amelyek visszajelzik az ellenállást, körülbelül egy másodpercre van szükségük az új szint megerősítéséhez, ezért az ellenállás +/- gombjainak több gyors megnyomása csak egy szinttel változtatja meg az értéket. Kapcsolja be ezt a beállítást, ha össze szeretné adni a koppintásokat: 3 gyors koppintás 3-mal változtatja meg az ellenállást. Alapértelmezett: ki.</translation>
     </message>
     <message>
-        <source>QZ opens FS- devices as treadmills unless &quot;Fit Plus Bike&quot; is on. When an FS- device also reports bike data, QZ asks whether it is a bike; answering No turns this question off. Not shown in the settings page.</source>
-        <translation>A QZ futópadként nyitja meg az FS- kezdetű eszközöket, hacsak nincs bekapcsolva a „Fit Plus kerékpár”. Ha egy FS- eszköz kerékpáradatokat is küld, a QZ megkérdezi, hogy kerékpárról van-e szó; a Nem válasz kikapcsolja ezt a kérdést. A beállítások oldalán nem jelenik meg.</translation>
+        <source>QZ opens FS- devices as treadmills unless &quot;Fit Plus Bike&quot; is on. When an FS- device says in its advertisement that it is a bike (or, without that data, reports FTMS bike data), QZ asks whether it is a bike; answering No turns this question off. Not shown in the settings page.</source>
+        <translation>A QZ futópadként nyitja meg az FS- kezdetű eszközöket, hacsak nincs bekapcsolva a „Fit Plus kerékpár”. Ha egy FS- eszköz a hirdetésében kerékpárként jelöli magát (vagy ilyen adat nélkül FTMS kerékpáradatokat küld), a QZ megkérdezi, hogy kerékpárról van-e szó; a Nem válasz kikapcsolja ezt a kérdést. A beállítások oldalán nem jelenik meg.</translation>
     </message>
     <message>
         <source>Settings in “%2” that go back to their default values: %1</source>
