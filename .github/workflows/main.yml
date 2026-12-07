@@ -67,7 +67,7 @@ jobs:
         run: |
           mkdir -p out
           xcrun -sdk iphonesimulator clang -arch x86_64 -dynamiclib -fobjc-arc -mios-simulator-version-min=15.0 \
-            -framework UIKit -framework Foundation -o "$PWD/t851_probe.dylib" .github/t851_probe.m
+            -framework UIKit -framework Foundation -framework CoreGraphics -o "$PWD/t851_probe.dylib" .github/t851_probe.m
           codesign --force --sign - "$PWD/t851_probe.dylib"
           file "$PWD/t851_probe.dylib"
           echo "PROBE_DYLIB=$PWD/t851_probe.dylib" >> $GITHUB_ENV
