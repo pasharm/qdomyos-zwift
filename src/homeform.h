@@ -1557,6 +1557,7 @@ public:
     void keyMediaPrevious();
     void keyMediaNext();
     void floatingOpen();
+    void floatingRestyle();
     void openFloatingWindowBrowser();
     void deviceFound(const QString &name);
     void heartRateSensorFound(const QString &name, const QString &address, int rssi, bool onTap);
