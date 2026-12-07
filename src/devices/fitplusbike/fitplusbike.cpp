@@ -386,6 +386,16 @@ void fitplusbike::update() {
                 requestResistance = 1;
             }
 
+            // TEMP-LOG: T-864 test build – a level QZ asks after the resume wins over the restore; a level asked
+            // while the console is paused is the one to send after the resume
+            if (restoreResistanceAt != 0) {
+                qDebug() << QStringLiteral("T864 restore cancelled, new level ") + QString::number(requestResistance);
+                restoreResistanceAt = 0;
+            } else if (consoleControl == ConsoleControl::Paused) {
+                resistanceBeforePause = requestResistance;
+                qDebug() << QStringLiteral("T864 level asked during pause ") + QString::number(requestResistance);
+            }
+
             if (requestResistance != currentResistance().value()) {
                 qDebug() << QStringLiteral("writing resistance ") + QString::number(requestResistance);
                 forceResistance(requestResistance);
@@ -425,10 +435,14 @@ void fitplusbike::update() {
                 uint8_t stopData[] = {0x02, 0x44, 0x04, 0x40, 0x03};
                 if (pause)
                     rememberResistanceForPause();
-                if (pause)
+                if (pause) {
                     writeCharacteristic(pauseData, sizeof(pauseData), QStringLiteral("console pause"), false, true);
-                else
+                } else {
+                    // a stop ends the workout: nothing to restore later
+                    restoreResistanceAt = 0;
+                    resistanceBeforePause = -1;
                     writeCharacteristic(stopData, sizeof(stopData), QStringLiteral("console stop"), false, true);
+                }
                 consoleControl = pause ? ConsoleControl::Paused : ConsoleControl::Stopped;
             }
             requestPause = -1;
@@ -1199,6 +1213,10 @@ void fitplusbike::controllerStateChanged(QLowEnergyController::ControllerState s
     qDebug() << QStringLiteral("controllerStateChanged") << state;
     if (state == QLowEnergyController::UnconnectedState && m_control) {
         lastResistanceBeforeDisconnection = Resistance.value();
+        // TEMP-LOG: T-864 test build – the console state before the drop says nothing after the reconnect
+        // (btinit starts the console again): without this a stored 03 and the first 02 look like Resume on the console
+        consoleStatus = -1;
+        restoreResistanceAt = 0;
         qDebug() << QStringLiteral("trying to connect back again...");
         initDone = false;
         connectBackLater();
