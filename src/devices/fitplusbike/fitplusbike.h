@@ -91,6 +91,11 @@ class fitplusbike : public bike {
     enum class ConsoleControl : uint8_t { None, Paused, Stopped };
     ConsoleControl consoleControl = ConsoleControl::None;
     int16_t consoleStatus = -1;
+    // the console drops the resistance to 0 on pause: the level to send again after the resume
+    resistance_t resistanceBeforePause = -1;
+    qint64 restoreResistanceAt = 0;
+    void rememberResistanceForPause();
+    void restoreResistanceAfterResume();
     bool fitshowControlBranch();
 
 #ifdef Q_OS_IOS

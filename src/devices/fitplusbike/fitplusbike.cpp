@@ -369,6 +369,16 @@ void fitplusbike::update() {
             }
         }
 
+        // TEMP-LOG: T-864 test build – the level the console dropped to 0 on pause
+        // (a new level requested by QZ in the meantime wins)
+        if (restoreResistanceAt != 0 && QDateTime::currentMSecsSinceEpoch() >= restoreResistanceAt) {
+            restoreResistanceAt = 0;
+            if (requestResistance == -1) {
+                qDebug() << QStringLiteral("T864 restoring resistance after resume ") +
+                                QString::number(resistanceBeforePause);
+                forceResistance(resistanceBeforePause);
+            }
+        }
         if (requestResistance != -1) {
             if (requestResistance > max_resistance) {
                 requestResistance = max_resistance;
@@ -396,6 +406,8 @@ void fitplusbike::update() {
                     writeCharacteristic(runPrepare, sizeof(runPrepare), QStringLiteral("console run prepare"), false,
                                         true);
                 writeCharacteristic(run, sizeof(run), QStringLiteral("console run"), false, true);
+                if (consoleControl == ConsoleControl::Paused)
+                    restoreResistanceAfterResume();
                 consoleControl = ConsoleControl::None;
             }
 
@@ -412,6 +424,8 @@ void fitplusbike::update() {
                 uint8_t pauseData[] = {0x02, 0x44, 0x03, 0x47, 0x03};
                 uint8_t stopData[] = {0x02, 0x44, 0x04, 0x40, 0x03};
                 if (pause)
+                    rememberResistanceForPause();
+                if (pause)
                     writeCharacteristic(pauseData, sizeof(pauseData), QStringLiteral("console pause"), false, true);
                 else
                     writeCharacteristic(stopData, sizeof(stopData), QStringLiteral("console stop"), false, true);
@@ -421,6 +435,20 @@ void fitplusbike::update() {
             requestStop = -1;
         }
     }
+}
+
+void fitplusbike::rememberResistanceForPause() {
+    const resistance_t r = qRound(currentResistance().value());
+    if (r > 0)
+        resistanceBeforePause = r;
+    restoreResistanceAt = 0;
+    qDebug() << QStringLiteral("T864 resistance before pause ") + QString::number(resistanceBeforePause);
+}
+
+void fitplusbike::restoreResistanceAfterResume() {
+    // give the console a moment to leave the paused state before the level command
+    if (resistanceBeforePause > 0)
+        restoreResistanceAt = QDateTime::currentMSecsSinceEpoch() + 1500;
 }
 
 bool fitplusbike::fitshowControlBranch() {
@@ -456,9 +484,11 @@ void fitplusbike::characteristicChanged(const QLowEnergyCharacteristic &characte
             if (homeform::singleton()) {
                 if (consoleStatus == 0x02 && state == 0x03 && !isPaused()) {
                     consoleControl = ConsoleControl::Paused;
+                    rememberResistanceForPause();
                     QMetaObject::invokeMethod(homeform::singleton(), "PauseFromDevice", Qt::QueuedConnection);
                 } else if (consoleStatus == 0x03 && state == 0x02 && isPaused()) {
                     consoleControl = ConsoleControl::None;
+                    restoreResistanceAfterResume();
                     QMetaObject::invokeMethod(homeform::singleton(), "StartFromDevice", Qt::QueuedConnection);
                 }
             }
