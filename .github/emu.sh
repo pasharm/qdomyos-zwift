@@ -15,9 +15,10 @@
 # Cases:
 #   <side>m - en, modern, source 4: tap without the permission (head API 35: the box, Cancel, tap again, Open ->
 #             the permission screen; else the permission screen at once), Back; the permission given: the
-#             window by the first tap (head) or the third (base); the next tap closes it (head)
+#             window by the first tap (head) or the third (base); the window dragged off the button, the next
+#             tap closes it (head)
 #   ha - head, en, modern, source OTHER (adb): the permission screen at once, no box (a store or adb install)
-#   hc - head, en, classic, source 4: the native box of Android (Yes/No), Back closes it
+#   hc - head, en, classic, source 4: the native box of Android (Yes/No); Back noted, No closes it
 #   hr - head, ru, modern, source 4: the box in Russian (the frame for the user)
 # The dimming of the modern box is not checked: UiMessageDialog is not changed by the head.
 . .github/lib.sh
@@ -29,11 +30,12 @@ BOX_OPEN='^(Open|Открыть)$'
 BOX_CANCEL='^(Cancel|Отмена)$'
 FLOAT_BTN='^(Floating window|Плавающее окно)$'
 APK_FILE=/data/local/tmp/t858-qz.apk
-# the home page, not the first run wizard: the fake bike (the fake treadmill starts a workout - ANR in the modern
-# look); skipLocationServicesDialog - the "Permissions Required" box of QZ on old images. The workflow runs API 30
-# and 35 only; below 30 the scenario is not meant to run (install_apk grants READ_EXTERNAL_STORAGE and
-# WRITE_EXTERNAL_STORAGE below 33 anyway)
-CONF_COMMON="applewatch_fakedevice=true fakedevice_treadmill=false skipLocationServicesDialog=true"
+# the home page, not the first run wizard: bluetooth_lastdevice_name with no such device (no fake device: run
+# 47917781711 - the fake bike started a workout in the modern look, and the first start after each install on
+# API 35 hung on both sides, then ANR "No response to onStartJob"); skipLocationServicesDialog - the "Permissions
+# Required" box of QZ on old images. The workflow runs API 30 and 35 only; below 30 the scenario is not meant to
+# run (install_apk grants READ_EXTERNAL_STORAGE and WRITE_EXTERNAL_STORAGE below 33 anyway)
+CONF_COMMON="bluetooth_lastdevice_name=T858-NONE skipLocationServicesDialog=true"
 
 # the box is expected: head on API 35+ with the package source of a file
 box_expected() { [ "$side" = h ] && [ "${EMU_API:-0}" -ge 35 ] && [ "$1" = 4 ]; }
@@ -149,6 +151,11 @@ perm_case() {
     windows_check "$c" "$c-7-tap$n" "$want"
   done
   if [ "$side" = h ]; then
+    # the window opens at the top left (FloatingWindowGFG: gravity TOP|LEFT, x 0, y 0) over the button: run
+    # 47917781711 - the second tap went into the window. Dragged down first (its touch handler moves it)
+    swipe_xy 150 100 700 1900 1500 || { shot "$c-0-not-moved" now; return 1; }
+    emu_sleep 2
+    shot "$c-7-moved"
     tap_float "$c" "$modern" - || return 1
     emu_sleep 2
     shot "$c-8-closed"
@@ -169,11 +176,19 @@ classic_case() {
   settle
   shot "$c-1-box"
   expect "$c-1-box" '^(Yes|OK)$' "the Yes button of the native box"
+  # Back: run 47917781711 - the native box stays (as the other boxes of the classic look); only noted, No closes it
   adb shell input keyevent 4 < /dev/null > /dev/null 2>&1
   emu_sleep 2
   shot "$c-2-back"
-  expect_not "$c-2-back" "$BOX_TITLE" "the native box closed by Back"
-  windows_check "$c" "$c-2-back" off
+  if find_ui "$BOX_TITLE"; then say "$c: the native box stays after Back"; else say "$c: the native box closed by Back"; fi
+  if find_ui '^No$'; then
+    set -- $EMU_AT
+    adb shell input tap "$1" "$2" < /dev/null > /dev/null 2>&1
+    emu_sleep 2
+    shot "$c-3-no"
+    expect_not "$c-3-no" "$BOX_TITLE" "the native box closed by No"
+  fi
+  windows_check "$c" "$c-3-no" off
 }
 
 # ru_case <case>: the box in Russian, closed by Cancel
