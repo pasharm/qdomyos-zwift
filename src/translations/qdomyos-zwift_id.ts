@@ -1888,7 +1888,7 @@ Perbarui pengaturan QZ?</translation>
     <message>
         <source>HR Loop (s)</source>
         <extracomment>Workout editor field: interval in seconds between heart-rate based adjustments of the machine (1-60 s). Avoid technical words like &quot;loop&quot;.</extracomment>
-        <translation>Siklus detak jantung (s)</translation>
+        <translation>Loop detak jantung (s)</translation>
     </message>
     <message>
         <source>HR Zone</source>
@@ -2287,7 +2287,7 @@ Perbarui pengaturan QZ?</translation>
     </message>
     <message>
         <source>PULSE</source>
-        <translation>DETAK JANTUNG</translation>
+        <translation>NADI</translation>
     </message>
     <message>
         <source>POWER</source>
@@ -2516,7 +2516,7 @@ Perbarui pengaturan QZ?</translation>
     </message>
     <message>
         <source>NEXT</source>
-        <translation>BERIKUTNYA</translation>
+        <translation>BERIKUT</translation>
     </message>
     <message>
         <source>CLEAR</source>
@@ -2798,7 +2798,7 @@ Pertanyaan berikut akan menyesuaikan QZ dengan alat dan tujuan Anda.</translatio
     </message>
     <message>
         <source>QZ will read the inclination in real time from the Zwift app and will adjust the inclination on your treadmill. It doesn&apos;t work on workout</source>
-        <translation>QZ membaca kemiringan dari aplikasi Zwift secara real time dan menyesuaikan kemiringan treadmill Anda. Tidak berfungsi pada latihan terstruktur</translation>
+        <translation>QZ membaca kemiringan dari aplikasi Zwift secara waktu nyata dan menyesuaikan kemiringan treadmill Anda. Tidak berfungsi pada latihan terstruktur</translation>
     </message>
     <message>
         <source>Username</source>
@@ -3360,7 +3360,7 @@ Pertanyaan berikut akan menyesuaikan QZ dengan alat dan tujuan Anda.</translatio
     <name>custominclinationresistance</name>
     <message>
         <source>Enable Custom Inclination to Resistance Table</source>
-        <translation>Aktifkan tabel kemiringan ke resistansi khusus</translation>
+        <translation>Aktifkan tabel kemiringan ke resistansi kustom</translation>
     </message>
     <message>
         <source>Set the resistance QZ should target at each incline. QZ interpolates automatically between points and uses the nearest endpoint outside the configured range. Changes are saved automatically.</source>
@@ -3784,7 +3784,7 @@ Pertanyaan berikut akan menyesuaikan QZ dengan alat dan tujuan Anda.</translatio
     </message>
     <message>
         <source>Power</source>
-        <translation>Daya</translation>
+        <translation>Kuat</translation>
     </message>
     <message>
         <source>Chall.</source>
@@ -4560,7 +4560,7 @@ choose a nickname in the general settings
 and enable the QZ Classifica setting in the
 experimental settings section and
 restart the app.</source>
-        <translation>QZ Classifica menampilkan secara real time
+        <translation>QZ Classifica menampilkan secara waktu nyata
 usaha setiap pengguna QZ! Untuk ikut,
 pilih nama panggilan di pengaturan umum,
 aktifkan pengaturan QZ Classifica di bagian
@@ -4867,7 +4867,7 @@ Beralih ke perangkat virtual Bluetooth klasik untuk sesi ini?</translation>
         <source>Enable Virtual Echelon in the experimental settings and restart qz, then open the official Echelon app on a separate device and connect to the bike once.
 
 </source>
-        <translation>Aktifkan Virtual Echelon di pengaturan eksperimental dan mulai ulang qz, lalu buka aplikasi resmi Echelon di perangkat lain dan hubungkan ke sepeda sekali.
+        <translation>Aktifkan “Echelon virtual” di pengaturan eksperimental dan mulai ulang qz, lalu buka aplikasi resmi Echelon di perangkat lain dan hubungkan ke sepeda sekali.
 
 </translation>
     </message>
@@ -4881,7 +4881,7 @@ Beralih ke perangkat virtual Bluetooth klasik untuk sesi ini?</translation>
     </message>
     <message>
         <source>You have to repeat this for each session, would you like to enable the Virtual Echelon setting now for this?</source>
-        <translation>Langkah ini harus diulang di setiap sesi. Aktifkan pengaturan Virtual Echelon sekarang?</translation>
+        <translation>Langkah ini harus diulang di setiap sesi. Aktifkan pengaturan “Echelon virtual” sekarang?</translation>
     </message>
     <message>
         <source>Yes</source>
@@ -6594,7 +6594,7 @@ Jika memilih Tidak, QZ mengaktifkan Without Wheel Diameter Protocol (Pengaturan 
     </message>
     <message>
         <source>Only for Android where QZ is running on the same Peloton device. This setting enables the AI (Artificial Intelligence) on QZ that will read the Peloton workout screen and will adjust the Peloton offset in order to stay in sync in realtime with your Peloton workout. A popup about screen recording will appear in order to notify this.</source>
-        <translation>Hanya untuk Android jika QZ berjalan di perangkat Peloton yang sama. Pengaturan ini mengaktifkan AI (kecerdasan buatan) di QZ yang membaca layar latihan Peloton dan menyesuaikan selisih waktu Peloton agar tetap sinkron secara real-time dengan latihan Peloton. Pop-up tentang perekaman layar akan muncul sebagai pemberitahuan.</translation>
+        <translation>Hanya untuk Android jika QZ berjalan di perangkat Peloton yang sama. Pengaturan ini mengaktifkan AI (kecerdasan buatan) di QZ yang membaca layar latihan Peloton dan menyesuaikan selisih waktu Peloton agar tetap sinkron secara waktu nyata dengan latihan Peloton. Pop-up tentang perekaman layar akan muncul sebagai pemberitahuan.</translation>
     </message>
     <message>
         <source>Peloton Auto Sync Companion (Exp.)</source>
@@ -6602,7 +6602,7 @@ Jika memilih Tidak, QZ mengaktifkan Without Wheel Diameter Protocol (Pengaturan 
     </message>
     <message>
         <source>This setting enables the AI (Artificial Intelligence) on the QZ Companion AI app that will read the Peloton workout screen and will adjust the Peloton offset in order to stay in sync in realtime with your Peloton workout.</source>
-        <translation>Pengaturan ini mengaktifkan AI (kecerdasan buatan) di aplikasi QZ Companion AI yang membaca layar latihan Peloton dan menyesuaikan selisih waktu Peloton agar tetap sinkron secara real-time dengan latihan Peloton.</translation>
+        <translation>Pengaturan ini mengaktifkan AI (kecerdasan buatan) di aplikasi QZ Companion AI yang membaca layar latihan Peloton dan menyesuaikan selisih waktu Peloton agar tetap sinkron secara waktu nyata dengan latihan Peloton.</translation>
     </message>
     <message>
         <source>Zwift Options</source>
@@ -6662,7 +6662,7 @@ Jika memilih Tidak, QZ mengaktifkan Without Wheel Diameter Protocol (Pengaturan 
     </message>
     <message>
         <source>Only for Android and iOS: QZ will read the inclination in real time from the Zwift app and will adjust the inclination on your treadmill. It doesn&apos;t work on workout</source>
-        <translation>Hanya untuk Android dan iOS: QZ membaca kemiringan secara real-time dari aplikasi Zwift dan menyesuaikan kemiringan treadmill Anda. Tidak berfungsi dalam latihan terstruktur Zwift</translation>
+        <translation>Hanya untuk Android dan iOS: QZ membaca kemiringan secara waktu nyata dari aplikasi Zwift dan menyesuaikan kemiringan treadmill Anda. Tidak berfungsi dalam latihan terstruktur Zwift</translation>
     </message>
     <message>
         <source>Only for PC where QZ is running on the same Zwift device. This setting enables the AI (Artificial Intelligence) on QZ that will read the Zwift inclination from the Zwift app and will adjust the inclination on your treadmill. A popup about screen recording will appear in order to notify this.</source>
@@ -7793,11 +7793,11 @@ CATATAN PENTING:
     </message>
     <message>
         <source>Add inclination gain factor to the power</source>
-        <translation>Tambahkan tambahan kemiringan ke daya</translation>
+        <translation>Sertakan tambahan kemiringan dalam daya</translation>
     </message>
     <message>
         <source>If you have a Bluetooth treadmill and also a Stryd device connected to QZ, by default Stryd can&apos;t get the inclination from the treadmill. Enabling this and QZ will add an inclination gain to the power read from the Stryd. Default: disabled.</source>
-        <translation>Jika treadmill Bluetooth dan perangkat Stryd sama-sama terhubung ke QZ, secara bawaan Stryd tidak dapat menerima kemiringan dari treadmill. Jika diaktifkan, QZ akan menambahkan tambahan kemiringan ke daya yang dibaca dari Stryd. Bawaan: nonaktif.</translation>
+        <translation>Jika treadmill Bluetooth dan perangkat Stryd sama-sama terhubung ke QZ, secara bawaan Stryd tidak dapat menerima kemiringan dari treadmill. Jika diaktifkan, QZ akan menyertakan tambahan kemiringan dalam daya yang dibaca dari Stryd. Bawaan: nonaktif.</translation>
     </message>
     <message>
         <source>Power Sensor Speed/Incline Coefficient A:</source>
@@ -7949,7 +7949,7 @@ Bawaan: A = -0.96, B = 1.33</translation>
     </message>
     <message>
         <source>Thinkrider Controller</source>
-        <translation>Pengendali Thinkrider</translation>
+        <translation>Kontroler Thinkrider</translation>
     </message>
     <message>
         <source>Thinkrider VS200 remote controller. Use it to change gears on QZ!</source>
@@ -7989,7 +7989,7 @@ Bawaan: A = -0.96, B = 1.33</translation>
     </message>
     <message>
         <source>Enable vibration feedback on Zwift Play controllers when changing gears. Default: enabled.</source>
-        <translation>Aktifkan umpan balik getaran pada pengendali Zwift Play saat mengganti gigi. Bawaan: aktif.</translation>
+        <translation>Aktifkan umpan balik getaran pada kontroler Zwift Play saat mengganti gigi. Bawaan: aktif.</translation>
     </message>
     <message>
         <source>Buttons debouncing</source>
@@ -8005,7 +8005,7 @@ Bawaan: A = -0.96, B = 1.33</translation>
     </message>
     <message>
         <source>You can swap the left to the right controller and viceversa.  Default is off.</source>
-        <translation>Tukar pengendali kiri dan kanan. Bawaan: nonaktif.</translation>
+        <translation>Tukar kontroler kiri dan kanan. Bawaan: nonaktif.</translation>
     </message>
     <message>
         <source>Use Zwift app ratio for gears (Experimental)</source>
@@ -8521,7 +8521,7 @@ Bawaan: A = -0.96, B = 1.33</translation>
     </message>
     <message>
         <source>Custom Inclination to Resistance Table</source>
-        <translation>Tabel kemiringan ke resistansi khusus</translation>
+        <translation>Tabel kemiringan ke resistansi kustom</translation>
     </message>
     <message>
         <source>Cruise</source>
@@ -8793,7 +8793,7 @@ Bawaan: A = -0.96, B = 1.33</translation>
     </message>
     <message>
         <source>Enables a virtual bluetooth bridge to the Tacx App.</source>
-        <translation>Mengaktifkan jembatan Bluetooth virtual ke aplikasi Tacx.</translation>
+        <translation>Mengaktifkan perangkat Bluetooth virtual untuk aplikasi Tacx.</translation>
     </message>
     <message>
         <source>lbs</source>
@@ -9437,7 +9437,7 @@ Bawaan: A = -0.96, B = 1.33</translation>
     </message>
     <message>
         <source>Time to Next + / -</source>
-        <translation>Waktu ke berikutnya + / -</translation>
+        <translation>Hingga berikutnya + / -</translation>
     </message>
     <message>
         <source>Fan Speed + / -</source>
@@ -9756,7 +9756,7 @@ Bawaan: A = -0.96, B = 1.33</translation>
     </message>
     <message>
         <source>Allows you to change resistance while in Auto-Follow Mode.This tile allows you override the target resistance sent by third-party apps. For example, you would use the Gears Tile to increase resistance and generate more watts for sprinting in Zwift.</source>
-        <translation>Memungkinkan perubahan resistansi dalam mode Auto-Follow. Dengan ubin ini, target resistansi yang dikirim aplikasi pihak ketiga dapat dikesampingkan. Misalnya, gunakan ubin Gigi untuk menaikkan resistansi dan menghasilkan lebih banyak watt saat sprint di Zwift.</translation>
+        <translation>Memungkinkan perubahan resistansi dalam mode ikuti otomatis. Dengan ubin ini, target resistansi yang dikirim aplikasi pihak ketiga dapat dikesampingkan. Misalnya, gunakan ubin Gigi untuk menaikkan resistansi dan menghasilkan lebih banyak watt saat sprint di Zwift.</translation>
     </message>
     <message>
         <source>Gears Big Buttons</source>
