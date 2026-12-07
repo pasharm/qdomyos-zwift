@@ -1,0 +1,90 @@
+diff --git a/src/plugins/platforms/ios/quiview.mm b/src/plugins/platforms/ios/quiview.mm
+index a4cdeda..03327b3 100644
+--- a/src/plugins/platforms/ios/quiview.mm
++++ b/src/plugins/platforms/ios/quiview.mm
+@@ -182,10 +182,21 @@ Q_LOGGING_CATEGORY(lcQpaTablet, "qt.qpa.input.tablet")
+ {
+     if ([subview isKindOfClass:[QUIView class]])
+         self.clipsToBounds = YES;
++#ifndef QT_NO_ACCESSIBILITY
++    else
++        // A native view is one of the elements of this view for VoiceOver (quiview_accessibility.mm)
++        UIAccessibilityPostNotification(UIAccessibilityLayoutChangedNotification, nil);
++#endif
+ }
+ 
+ - (void)willRemoveSubview:(UIView *)subview
+ {
++#ifndef QT_NO_ACCESSIBILITY
++    if (![subview isKindOfClass:[QUIView class]]) {
++        // Posted now and handled after the view is gone
++        UIAccessibilityPostNotification(UIAccessibilityLayoutChangedNotification, nil);
++    }
++#endif
+     for (UIView *view in self.subviews) {
+         if (view != subview && [view isKindOfClass:[QUIView class]])
+             return;
+diff --git a/src/plugins/platforms/ios/quiview_accessibility.mm b/src/plugins/platforms/ios/quiview_accessibility.mm
+index 313ecc4..6a0147e 100644
+--- a/src/plugins/platforms/ios/quiview_accessibility.mm
++++ b/src/plugins/platforms/ios/quiview_accessibility.mm
+@@ -89,6 +89,24 @@
+     [m_accessibleElements removeAllObjects];
+ }
+ 
++// The elements of the window, then the native views added to this view that are shown (a WKWebView of
++// QtWebView is one, QTBUG-138406): VoiceOver takes the elements of a container from here only, so a
++// native view would be out of its reach. Child windows have their own QUIView and are left out, as
++// before. The views are read on each call, so a view hidden or shown counts at once.
++- (NSArray *)qzAccessibilityElements
++{
++    [self initAccessibility];
++    NSMutableArray *views = nil;
++    for (UIView *view in self.subviews) {
++        if ([view isKindOfClass:[QUIView class]] || view.hidden || view.alpha < 0.01)
++            continue;
++        if (!views)
++            views = [NSMutableArray array];
++        [views addObject:view];
++    }
++    return views ? [m_accessibleElements arrayByAddingObjectsFromArray:views] : m_accessibleElements;
++}
++
+ // this is a container, returning yes here means the functions below will never be called
+ - (BOOL)isAccessibilityElement
+ {
+@@ -97,28 +115,25 @@
+ 
+ - (NSInteger)accessibilityElementCount
+ {
+-    [self initAccessibility];
+-    return [m_accessibleElements count];
++    return [[self qzAccessibilityElements] count];
+ }
+ 
+ - (id)accessibilityElementAtIndex:(NSInteger)index
+ {
+-    [self initAccessibility];
+-    if (NSUInteger(index) >= [m_accessibleElements count])
++    NSArray *elements = [self qzAccessibilityElements];
++    if (NSUInteger(index) >= [elements count])
+         return nil;
+-    return m_accessibleElements[index];
++    return elements[index];
+ }
+ 
+ - (NSInteger)indexOfAccessibilityElement:(id)element
+ {
+-    [self initAccessibility];
+-    return [m_accessibleElements indexOfObject:element];
++    return [[self qzAccessibilityElements] indexOfObject:element];
+ }
+ 
+ - (NSArray *)accessibilityElements
+ {
+-    [self initAccessibility];
+-    return m_accessibleElements;
++    return [self qzAccessibilityElements];
+ }
+ 
+ @end
