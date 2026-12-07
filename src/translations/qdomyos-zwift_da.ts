@@ -4740,6 +4740,16 @@ Vil du søge efter dem?
 Tillad adgang til QZ-mappen i det næste vindue.</translation>
     </message>
     <message>
+        <source>This FitShow device looks like a bike. Is it a bike?</source>
+        <translation>Denne FitShow-enhed ligner en cykel. Er det en cykel?</translation>
+    </message>
+    <message>
+        <source>Yes: QZ enables &quot;Fit Plus Bike&quot; and closes, open it again to connect to it as a bike.
+No: QZ keeps it as a treadmill and won&apos;t ask again (a bike can still be set by hand: &quot;Fit Plus Bike&quot; in Fitplus Bike Options).</source>
+        <translation>Ja: QZ aktiverer &quot;Fit Plus-cykel&quot; og lukker. Åbn QZ igen for at oprette forbindelse til enheden som cykel.
+Nej: QZ beholder den som løbebånd og spørger ikke igen (en cykel kan stadig angives manuelt: &quot;Fit Plus-cykel&quot; under &quot;Indstillinger for Fitplus-cykel&quot;).</translation>
+    </message>
+    <message>
         <source>You are already connected to Peloton. Do you want to log out?</source>
         <translation>Du er allerede tilsluttet Peloton. Vil du logge ud?</translation>
     </message>
@@ -4928,12 +4938,6 @@ Tillad adgang til QZ-mappen i det næste vindue.</translation>
         <translation>Husk at gemme profilen &quot;%1&quot;, hvis du vil beholde ændringerne i den.</translation>
     </message>
     <message>
-        <source>Yes: QZ enables &quot;Fit Plus Bike&quot; and closes, open it again to connect to it as a bike.
-No: QZ keeps it as a treadmill and won&apos;t ask again (a bike can still be set by hand: &quot;Fit Plus Bike&quot; in Fitplus Bike Options).</source>
-        <translation>Ja: QZ aktiverer "Fit Plus-cykel" og lukker. Åbn QZ igen for at oprette forbindelse til enheden som cykel.
-Nej: QZ beholder den som løbebånd og spørger ikke igen (en cykel kan stadig angives manuelt: "Fit Plus-cykel" under "Indstillinger for Fitplus-cykel").</translation>
-    </message>
-    <message>
         <source>Press back again to exit</source>
         <translation>Tryk på &quot;Tilbage&quot; igen for at afslutte</translation>
     </message>
@@ -4986,10 +4990,6 @@ Tillad adgang til QZ-mappen i det næste vindue.</translation>
     <message>
         <source>Restart now?</source>
         <translation>Vil du genstarte nu?</translation>
-    </message>
-    <message>
-        <source>This FitShow device also reports bike data. Is it a bike?</source>
-        <translation>Denne FitShow-enhed sender også cykeldata. Er det en cykel?</translation>
     </message>
     <message>
         <source>Garmin FTP Update</source>

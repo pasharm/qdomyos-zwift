@@ -4740,6 +4740,16 @@ Bunlar aransın mı?
 Sonraki pencerede QZ klasörüne erişime izin verin.</translation>
     </message>
     <message>
+        <source>This FitShow device looks like a bike. Is it a bike?</source>
+        <translation>Bu FitShow cihazı bir bisiklete benziyor. Bu bir bisiklet mi?</translation>
+    </message>
+    <message>
+        <source>Yes: QZ enables &quot;Fit Plus Bike&quot; and closes, open it again to connect to it as a bike.
+No: QZ keeps it as a treadmill and won&apos;t ask again (a bike can still be set by hand: &quot;Fit Plus Bike&quot; in Fitplus Bike Options).</source>
+        <translation>Evet: QZ &quot;Fit Plus bisiklet&quot; ayarını açar ve kapanır; cihaza bisiklet olarak bağlanmak için QZ&apos;yi yeniden açın.
+Hayır: QZ cihazı koşu bandı olarak tutar ve bir daha sormaz (bisiklet yine elle ayarlanabilir: &quot;Fitplus bisiklet seçenekleri&quot; bölümündeki &quot;Fit Plus bisiklet&quot;).</translation>
+    </message>
+    <message>
         <source>You are already connected to Peloton. Do you want to log out?</source>
         <translation>Peloton&apos;a zaten bağlısınız. Çıkış yapılsın mı?</translation>
     </message>
@@ -4928,12 +4938,6 @@ Sonraki pencerede QZ klasörüne erişime izin verin.</translation>
         <translation>Bu değişiklikleri &quot;%1&quot; profilinde tutmak istiyorsanız profili kaydetmeyi unutmayın.</translation>
     </message>
     <message>
-        <source>Yes: QZ enables &quot;Fit Plus Bike&quot; and closes, open it again to connect to it as a bike.
-No: QZ keeps it as a treadmill and won&apos;t ask again (a bike can still be set by hand: &quot;Fit Plus Bike&quot; in Fitplus Bike Options).</source>
-        <translation>Evet: QZ &quot;Fit Plus bisiklet&quot; ayarını açar ve kapanır; cihaza bisiklet olarak bağlanmak için QZ&apos;yi yeniden açın.
-Hayır: QZ cihazı koşu bandı olarak tutar ve bir daha sormaz (bisiklet yine elle ayarlanabilir: &quot;Fitplus bisiklet seçenekleri&quot; bölümündeki &quot;Fit Plus bisiklet&quot;).</translation>
-    </message>
-    <message>
         <source>Press back again to exit</source>
         <translation>Çıkmak için tekrar &quot;Geri&quot; düğmesine basın</translation>
     </message>
@@ -4986,10 +4990,6 @@ Sonraki pencerede QZ klasörüne erişime izin verin.</translation>
     <message>
         <source>Restart now?</source>
         <translation>Şimdi yeniden başlatılsın mı?</translation>
-    </message>
-    <message>
-        <source>This FitShow device also reports bike data. Is it a bike?</source>
-        <translation>Bu FitShow cihazı bisiklet verisi de gönderiyor. Bu bir bisiklet mi?</translation>
     </message>
     <message>
         <source>Garmin FTP Update</source>

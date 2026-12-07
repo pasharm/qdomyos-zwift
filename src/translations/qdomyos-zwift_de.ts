@@ -4842,14 +4842,14 @@ Erlauben Sie im nächsten Fenster den Zugriff auf den QZ-Ordner.</translation>
         <translation>Ohne diese Einstellung verwendet QZ die Standardwerte, und die Daten oder der Widerstand können abweichen.</translation>
     </message>
     <message>
-        <source>This FitShow device also reports bike data. Is it a bike?</source>
-        <translation>Dieses FitShow-Gerät sendet auch Fahrraddaten. Ist es ein Fahrrad?</translation>
+        <source>This FitShow device looks like a bike. Is it a bike?</source>
+        <translation>Dieses FitShow-Gerät scheint ein Fahrrad zu sein. Ist es ein Fahrrad?</translation>
     </message>
     <message>
         <source>Yes: QZ enables &quot;Fit Plus Bike&quot; and closes, open it again to connect to it as a bike.
 No: QZ keeps it as a treadmill and won&apos;t ask again (a bike can still be set by hand: &quot;Fit Plus Bike&quot; in Fitplus Bike Options).</source>
-        <translation>Ja: QZ aktiviert „Fit Plus Bike“ und wird beendet. Öffnen Sie QZ erneut, um es als Fahrrad zu verbinden.
-Nein: QZ behandelt es weiter als Laufband und fragt nicht erneut (ein Fahrrad lässt sich weiterhin manuell festlegen: „Fit Plus Bike“ in Fitplus Bike Options).</translation>
+        <translation>Ja: QZ aktiviert „Fit Plus Fahrrad“ und wird beendet. Öffnen Sie QZ erneut, um sich mit dem Gerät als Fahrrad zu verbinden.
+Nein: QZ behandelt es weiter als Laufband und fragt nicht erneut (ein Fahrrad lässt sich weiterhin manuell festlegen: „Fit Plus Fahrrad“ in „Bike-Optionen für Fitplus“).</translation>
     </message>
     <message>
         <source>You are already connected to Peloton. Do you want to log out?</source>

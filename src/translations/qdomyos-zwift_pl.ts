@@ -4737,6 +4737,16 @@ Poszukać ich?
 W następnym oknie zezwól na dostęp do folderu QZ.</translation>
     </message>
     <message>
+        <source>This FitShow device looks like a bike. Is it a bike?</source>
+        <translation>To urządzenie FitShow wygląda na rower. Czy to rower?</translation>
+    </message>
+    <message>
+        <source>Yes: QZ enables &quot;Fit Plus Bike&quot; and closes, open it again to connect to it as a bike.
+No: QZ keeps it as a treadmill and won&apos;t ask again (a bike can still be set by hand: &quot;Fit Plus Bike&quot; in Fitplus Bike Options).</source>
+        <translation>Tak: QZ włączy „Rower Fit Plus” i zamknie się – uruchom QZ ponownie, aby połączyć się z urządzeniem jako z rowerem.
+Nie: QZ pozostawi je jako bieżnię i nie zapyta ponownie (rower można nadal ustawić ręcznie: „Rower Fit Plus” w sekcji „Opcje roweru Fitplus”).</translation>
+    </message>
+    <message>
         <source>You are already connected to Peloton. Do you want to log out?</source>
         <translation>Jesteś już połączony z serwisem Peloton. Wylogować się?</translation>
     </message>
@@ -4925,12 +4935,6 @@ W następnym oknie zezwól na dostęp do folderu QZ.</translation>
         <translation>Pamiętaj, aby zapisać profil „%1”, jeśli chcesz zachować w nim te zmiany.</translation>
     </message>
     <message>
-        <source>Yes: QZ enables &quot;Fit Plus Bike&quot; and closes, open it again to connect to it as a bike.
-No: QZ keeps it as a treadmill and won&apos;t ask again (a bike can still be set by hand: &quot;Fit Plus Bike&quot; in Fitplus Bike Options).</source>
-        <translation>Tak: QZ włączy „Rower Fit Plus” i zamknie się – uruchom QZ ponownie, aby połączyć się z urządzeniem jako z rowerem.
-Nie: QZ pozostawi je jako bieżnię i nie zapyta ponownie (rower można nadal ustawić ręcznie: „Rower Fit Plus” w sekcji „Opcje roweru Fitplus”).</translation>
-    </message>
-    <message>
         <source>Press back again to exit</source>
         <translation>Naciśnij „Wstecz” jeszcze raz, aby wyjść</translation>
     </message>
@@ -4983,10 +4987,6 @@ W następnym oknie zezwól na dostęp do folderu QZ.</translation>
     <message>
         <source>Restart now?</source>
         <translation>Uruchomić ponownie teraz?</translation>
-    </message>
-    <message>
-        <source>This FitShow device also reports bike data. Is it a bike?</source>
-        <translation>To urządzenie FitShow przesyła też dane roweru. Czy to rower?</translation>
     </message>
     <message>
         <source>Garmin FTP Update</source>
