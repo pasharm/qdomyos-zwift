@@ -5118,6 +5118,34 @@ QZ がこの値を変更することを許可しますか？
 「いいえ」：QZ が「簡易Wahoo互換プロトコルを使用」をオンにし（設定 &gt; バイク設定 &gt; Wahooスマートトレーナー連携設定）、バーチャルギアは勾配を通じて動作します。「はい」を選んだ場合は、後で同じ場所で元に戻せます：この設定をオンにし、トレーナーを接続した状態で「トレーナーをデフォルト設定に戻す」をタップしてください。</translation>
     </message>
     <message>
+        <source>Android Blocks the Floating Window</source>
+        <translation>Android がフローティングウィンドウをブロックしています</translation>
+    </message>
+    <message>
+        <source>QZ was installed from an APK file, and Android 15 and later do not let it turn on Display over other apps.
+
+1. On the next screen, open qdomyos-zwift and try to turn on its switch: Android will say the setting is restricted.
+2. Open Settings &gt; Apps &gt; qdomyos-zwift, tap ⋮ at the top right &gt; Allow restricted settings.
+3. Turn on Display over other apps for qdomyos-zwift and tap the floating window button again.
+
+Open the permission screen?</source>
+        <translation>QZ は APK ファイルからインストールされたため、Android 15 以降では「他のアプリの上に重ねて表示」をオンにできません。
+
+1. 次の画面で qdomyos-zwift を開き、スイッチをオンにしてみてください。Android に設定が制限されていると表示されます。
+2. 設定 &gt; アプリ &gt; qdomyos-zwift を開き、右上の ⋮ &gt; 制限付き設定を許可 をタップします。
+3. qdomyos-zwift の「他のアプリの上に重ねて表示」をオンにして、もう一度フローティングウィンドウのボタンをタップします。
+
+権限の画面を開きますか？</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>開く</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>キャンセル</translation>
+    </message>
+    <message>
         <source>Fake device (%1) is active. If this was unintentional, disable it in Settings.</source>
         <translation>仮想デバイス（%1）が有効です。意図した設定でない場合は、設定から無効にしてください。</translation>
     </message>

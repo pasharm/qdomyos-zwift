@@ -5110,6 +5110,34 @@ Zezwolić QZ na zmianę tej wartości?
 „Nie”: QZ włączy „Protokół bez zmiany średnicy koła” (Ustawienia &gt; Opcje roweru &gt; Opcje Wahoo), a wirtualne biegi będą działać przez nachylenie. Po wybraniu „Tak” możesz to później cofnąć w tym samym miejscu: włącz tę opcję i przy podłączonym trenażerze dotknij „Przywróć domyślne ustawienia trenażera”.</translation>
     </message>
     <message>
+        <source>Android Blocks the Floating Window</source>
+        <translation>Android blokuje okno pływające</translation>
+    </message>
+    <message>
+        <source>QZ was installed from an APK file, and Android 15 and later do not let it turn on Display over other apps.
+
+1. On the next screen, open qdomyos-zwift and try to turn on its switch: Android will say the setting is restricted.
+2. Open Settings &gt; Apps &gt; qdomyos-zwift, tap ⋮ at the top right &gt; Allow restricted settings.
+3. Turn on Display over other apps for qdomyos-zwift and tap the floating window button again.
+
+Open the permission screen?</source>
+        <translation>QZ zainstalowano z pliku APK, a Android 15 i nowsze nie pozwalają mu włączyć Wyświetlania nad innymi aplikacjami.
+
+1. Na następnym ekranie otwórz qdomyos-zwift i spróbuj włączyć jego przełącznik: Android poinformuje, że ustawienie jest ograniczone.
+2. Otwórz Ustawienia &gt; Aplikacje &gt; qdomyos-zwift, kliknij ⋮ w prawym górnym rogu &gt; Zezwól na ustawienia z ograniczonym dostępem.
+3. Włącz Wyświetlanie nad innymi aplikacjami dla qdomyos-zwift i ponownie kliknij przycisk okna pływającego.
+
+Otworzyć ekran uprawnienia?</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Otwórz</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Anuluj</translation>
+    </message>
+    <message>
         <source>Fake device (%1) is active. If this was unintentional, disable it in Settings.</source>
         <translation>Symulowane urządzenie (%1) jest aktywne. Jeśli nie było to zamierzone, wyłącz je w Ustawieniach.</translation>
     </message>

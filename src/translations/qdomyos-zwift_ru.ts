@@ -5110,6 +5110,34 @@ No: QZ turns on Without Wheel Diameter Protocol (Settings &gt; Bike Options &gt;
 «Нет»: QZ включит «Без протокола диаметра колеса» (Настройки &gt; Параметры велотренажёра &gt; Параметры Wahoo), и виртуальные передачи будут работать через уклон. Если выбрать «Да», это можно позже отменить там же: включите эту настройку и при подключённом тренажёре нажмите «Восстановить настройки тренажёра по умолчанию».</translation>
     </message>
     <message>
+        <source>Android Blocks the Floating Window</source>
+        <translation>Android блокирует плавающее окно</translation>
+    </message>
+    <message>
+        <source>QZ was installed from an APK file, and Android 15 and later do not let it turn on Display over other apps.
+
+1. On the next screen, open qdomyos-zwift and try to turn on its switch: Android will say the setting is restricted.
+2. Open Settings &gt; Apps &gt; qdomyos-zwift, tap ⋮ at the top right &gt; Allow restricted settings.
+3. Turn on Display over other apps for qdomyos-zwift and tap the floating window button again.
+
+Open the permission screen?</source>
+        <translation>QZ установлен из файла APK, и Android 15 и новее не дают ему включить Поверх других приложений.
+
+1. На следующем экране откройте qdomyos-zwift и попробуйте включить переключатель: Android сообщит, что настройка ограничена.
+2. Откройте Настройки &gt; Приложения &gt; qdomyos-zwift, нажмите ⋮ справа вверху &gt; Разрешить доступ к настройкам.
+3. Включите Поверх других приложений для qdomyos-zwift и снова нажмите кнопку плавающего окна.
+
+Открыть экран разрешения?</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Открыть</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Отмена</translation>
+    </message>
+    <message>
         <source>Fake device (%1) is active. If this was unintentional, disable it in Settings.</source>
         <translation>Виртуальное устройство (%1) активно. Если вы включили его случайно, отключите его в настройках.</translation>
     </message>

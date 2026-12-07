@@ -5094,6 +5094,34 @@ Engedélyezi, hogy a QZ módosítsa ezt az értéket?
 „Nem”: a QZ bekapcsolja a „Kerékátmérő-protokoll nélkül” lehetőséget (Beállítások &gt; Kerékpár beállításai &gt; Wahoo beállításai), és a virtuális fokozatok a meredekségen keresztül működnek. „Igen” esetén ezt később ugyanott visszavonhatja: kapcsolja be ezt a lehetőséget, majd csatlakoztatott edzőgép mellett koppintson az „Alapértelmezett beállítás visszaállítása az edzőgépen” gombra.</translation>
     </message>
     <message>
+        <source>Android Blocks the Floating Window</source>
+        <translation>Az Android letiltja a lebegő ablakot</translation>
+    </message>
+    <message>
+        <source>QZ was installed from an APK file, and Android 15 and later do not let it turn on Display over other apps.
+
+1. On the next screen, open qdomyos-zwift and try to turn on its switch: Android will say the setting is restricted.
+2. Open Settings &gt; Apps &gt; qdomyos-zwift, tap ⋮ at the top right &gt; Allow restricted settings.
+3. Turn on Display over other apps for qdomyos-zwift and tap the floating window button again.
+
+Open the permission screen?</source>
+        <translation>A QZ APK-fájlból lett telepítve, és az Android 15 és újabb nem engedi bekapcsolni számára a Megjelenítés a többi alkalmazás fölött beállítást.
+
+1. A következő képernyőn nyissa meg a qdomyos-zwift elemet, és próbálja bekapcsolni a kapcsolóját: az Android jelzi, hogy a beállítás korlátozott.
+2. Nyissa meg a Beállítások &gt; Alkalmazások &gt; qdomyos-zwift menüt, koppintson a jobb felső ⋮ ikonra &gt; Korlátozott beállítások engedélyezése.
+3. Kapcsolja be a Megjelenítés a többi alkalmazás fölött beállítást a qdomyos-zwift számára, majd koppintson újra a lebegő ablak gombjára.
+
+Megnyitja az engedély képernyőjét?</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Megnyitás</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Mégse</translation>
+    </message>
+    <message>
         <source>Fake device (%1) is active. If this was unintentional, disable it in Settings.</source>
         <translation>A szimulált eszköz (%1) aktív. Ha ez nem volt szándékos, kapcsold ki a Beállításokban.</translation>
     </message>

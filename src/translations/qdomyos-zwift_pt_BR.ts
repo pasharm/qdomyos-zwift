@@ -4895,6 +4895,34 @@ Permitir que o QZ altere esse valor?
 Não: o QZ ativa Without Wheel Diameter Protocol (Configurações &gt; Opções da bicicleta &gt; Opções Wahoo), e as marchas virtuais funcionam pela inclinação. Se escolher Sim, você poderá desfazer isso depois: ative essa opção e, com o treinador conectado, toque em Restore Default Setting to the Trainer.</translation>
     </message>
     <message>
+        <source>Android Blocks the Floating Window</source>
+        <translation>O Android bloqueia a janela flutuante</translation>
+    </message>
+    <message>
+        <source>QZ was installed from an APK file, and Android 15 and later do not let it turn on Display over other apps.
+
+1. On the next screen, open qdomyos-zwift and try to turn on its switch: Android will say the setting is restricted.
+2. Open Settings &gt; Apps &gt; qdomyos-zwift, tap ⋮ at the top right &gt; Allow restricted settings.
+3. Turn on Display over other apps for qdomyos-zwift and tap the floating window button again.
+
+Open the permission screen?</source>
+        <translation>O QZ foi instalado de um arquivo APK, e o Android 15 e versões mais recentes não permitem que ele ative Sobrepor a outros apps.
+
+1. Na próxima tela, abra qdomyos-zwift e tente ativar a chave dele: o Android vai informar que a configuração está restrita.
+2. Abra Configurações &gt; Apps &gt; qdomyos-zwift, toque em ⋮ no canto superior direito &gt; Permitir configurações restritas.
+3. Ative Sobrepor a outros apps para qdomyos-zwift e toque novamente no botão da janela flutuante.
+
+Abrir a tela da permissão?</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Abrir</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Cancelar</translation>
+    </message>
+    <message>
         <source>Back</source>
         <translation>Voltar</translation>
     </message>

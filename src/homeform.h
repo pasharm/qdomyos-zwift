@@ -740,6 +740,8 @@ class homeform : public QObject {
     bool wahooWheelQuestionPending();
     // the answer from QML: false turns on Without Wheel Diameter Protocol
     Q_INVOKABLE void wahooWheelAnswer(bool writeWheelCircumference);
+    // the answer to floatingPermissionRestricted(): the system screen of the overlay permission
+    Q_INVOKABLE void floatingOpenPermission();
     void setStravaUploadRequested(bool value) {
         m_stravaUploadRequested = value;
     }
@@ -1629,6 +1631,9 @@ public:
     void folderFilesRestored();
     // wahooWheelQuestionPending(): QML asks whether QZ may write the wheel circumference of the trainer
     void wahooWheelQuestionRequested();
+    // floatingOpen() without the overlay permission on Android 15+, QZ installed from an APK file: Android
+    // blocks that permission, QML explains how to allow it (floatingOpenPermission())
+    void floatingPermissionRestricted();
     // wahooWheelAnswer(): the value of wahoo_without_wheel_diameter after the answer, for the QML Settings copies
     void wahooWheelAnswered(bool withoutWheelDiameter);
     void fitImportRunningChanged();

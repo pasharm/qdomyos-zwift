@@ -4895,6 +4895,34 @@ No: QZ turns on Without Wheel Diameter Protocol (Settings &gt; Bike Options &gt;
 إذا اخترت «لا»، يفعّل QZ خيار Without Wheel Diameter Protocol (الإعدادات &gt; خيارات الدراجة &gt; خيارات Wahoo)، وتعمل التروس الافتراضية عبر الميل. وإذا اخترت «نعم»، يمكنك التراجع لاحقًا من هناك: فعّل ذلك الخيار، ومع اتصال جهاز التدريب، اضغط على Restore Default Setting to the Trainer.</translation>
     </message>
     <message>
+        <source>Android Blocks the Floating Window</source>
+        <translation>يحظر Android النافذة العائمة</translation>
+    </message>
+    <message>
+        <source>QZ was installed from an APK file, and Android 15 and later do not let it turn on Display over other apps.
+
+1. On the next screen, open qdomyos-zwift and try to turn on its switch: Android will say the setting is restricted.
+2. Open Settings &gt; Apps &gt; qdomyos-zwift, tap ⋮ at the top right &gt; Allow restricted settings.
+3. Turn on Display over other apps for qdomyos-zwift and tap the floating window button again.
+
+Open the permission screen?</source>
+        <translation>تم تثبيت QZ من ملف APK، ولا يسمح Android 15 والإصدارات الأحدث له بتفعيل إظهار فوق التطبيقات الأخرى.
+
+1. في الشاشة التالية، افتح qdomyos-zwift وحاول تفعيل مفتاحه: سيخبرك Android بأن الإعداد محظور.
+2. افتح الإعدادات &gt; التطبيقات &gt; qdomyos-zwift، واضغط على ⋮ في أعلى اليسار &gt; السماح بالإعدادات المحظورة.
+3. فعّل إظهار فوق التطبيقات الأخرى لـ qdomyos-zwift ثم اضغط زر النافذة العائمة مرة أخرى.
+
+هل تريد فتح شاشة الإذن؟</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>فتح</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>إلغاء</translation>
+    </message>
+    <message>
         <source>Back</source>
         <translation>رجوع</translation>
     </message>

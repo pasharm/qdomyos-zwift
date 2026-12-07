@@ -5110,6 +5110,34 @@ No: QZ turns on Without Wheel Diameter Protocol (Settings &gt; Bike Options &gt;
 «Ні»: QZ увімкне «Без протоколу діаметра колеса» (Налаштування &gt; Параметри велотренажера &gt; Параметри Wahoo), і віртуальні передачі працюватимуть через ухил. Якщо обрати «Так», це можна згодом скасувати там само: увімкніть цей параметр і за підключеного тренажера натисніть «Відновити типові налаштування тренажера».</translation>
     </message>
     <message>
+        <source>Android Blocks the Floating Window</source>
+        <translation>Android блокує плаваюче вікно</translation>
+    </message>
+    <message>
+        <source>QZ was installed from an APK file, and Android 15 and later do not let it turn on Display over other apps.
+
+1. On the next screen, open qdomyos-zwift and try to turn on its switch: Android will say the setting is restricted.
+2. Open Settings &gt; Apps &gt; qdomyos-zwift, tap ⋮ at the top right &gt; Allow restricted settings.
+3. Turn on Display over other apps for qdomyos-zwift and tap the floating window button again.
+
+Open the permission screen?</source>
+        <translation>QZ встановлено з файлу APK, і Android 15 і новіші не дають йому ввімкнути Показувати поверх інших додатків.
+
+1. На наступному екрані відкрийте qdomyos-zwift і спробуйте ввімкнути перемикач: Android повідомить, що налаштування обмежене.
+2. Відкрийте Налаштування &gt; Додатки &gt; qdomyos-zwift, натисніть ⋮ праворуч угорі &gt; Дозволити налаштування з обмеженнями.
+3. Увімкніть Показувати поверх інших додатків для qdomyos-zwift і знову натисніть кнопку плаваючого вікна.
+
+Відкрити екран дозволу?</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Відкрити</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Скасувати</translation>
+    </message>
+    <message>
         <source>Fake device (%1) is active. If this was unintentional, disable it in Settings.</source>
         <translation>Віртуальний пристрій (%1) активний. Якщо це сталося ненавмисно, вимкніть його в налаштуваннях.</translation>
     </message>

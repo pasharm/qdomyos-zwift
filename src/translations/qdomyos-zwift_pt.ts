@@ -5118,6 +5118,34 @@ Permitir que o QZ altere esse valor?
 “Não”: o QZ ativa “Sem protocolo de diâmetro da roda” (Configurações &gt; Opções de Bicicleta &gt; Opções Wahoo), e as marchas virtuais funcionam pela inclinação. Com “Sim”, você pode desfazer isso depois no mesmo lugar: ative essa opção e, com o rolo conectado, toque em “Restaurar a configuração padrão no rolo”.</translation>
     </message>
     <message>
+        <source>Android Blocks the Floating Window</source>
+        <translation>O Android bloqueia a janela flutuante</translation>
+    </message>
+    <message>
+        <source>QZ was installed from an APK file, and Android 15 and later do not let it turn on Display over other apps.
+
+1. On the next screen, open qdomyos-zwift and try to turn on its switch: Android will say the setting is restricted.
+2. Open Settings &gt; Apps &gt; qdomyos-zwift, tap ⋮ at the top right &gt; Allow restricted settings.
+3. Turn on Display over other apps for qdomyos-zwift and tap the floating window button again.
+
+Open the permission screen?</source>
+        <translation>O QZ foi instalado a partir de um ficheiro APK, e o Android 15 e posterior não lhe permitem ativar Sobrepor a outras apps.
+
+1. No ecrã seguinte, abra qdomyos-zwift e tente ativar o respetivo interruptor: o Android vai indicar que a definição está restrita.
+2. Abra Definições &gt; Apps &gt; qdomyos-zwift, toque em ⋮ no canto superior direito &gt; Permitir definições restritas.
+3. Ative Sobrepor a outras apps para qdomyos-zwift e toque novamente no botão da janela flutuante.
+
+Abrir o ecrã da autorização?</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Abrir</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Cancelar</translation>
+    </message>
+    <message>
         <source>Fake device (%1) is active. If this was unintentional, disable it in Settings.</source>
         <translation>O dispositivo simulado (%1) está ativo. Se não foi intencional, desative-o nas Definições.</translation>
     </message>

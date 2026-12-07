@@ -4895,6 +4895,34 @@ Izinkan QZ mengubahnya?
 Jika memilih Tidak, QZ mengaktifkan Without Wheel Diameter Protocol (Pengaturan &gt; Opsi Sepeda &gt; Opsi Wahoo), dan gigi virtual bekerja melalui kemiringan. Jika memilih Ya, Anda dapat membatalkannya nanti: aktifkan opsi tersebut lalu, saat trainer terhubung, ketuk Restore Default Setting to the Trainer.</translation>
     </message>
     <message>
+        <source>Android Blocks the Floating Window</source>
+        <translation>Android memblokir jendela mengambang</translation>
+    </message>
+    <message>
+        <source>QZ was installed from an APK file, and Android 15 and later do not let it turn on Display over other apps.
+
+1. On the next screen, open qdomyos-zwift and try to turn on its switch: Android will say the setting is restricted.
+2. Open Settings &gt; Apps &gt; qdomyos-zwift, tap ⋮ at the top right &gt; Allow restricted settings.
+3. Turn on Display over other apps for qdomyos-zwift and tap the floating window button again.
+
+Open the permission screen?</source>
+        <translation>QZ dipasang dari file APK, dan Android 15 serta versi yang lebih baru tidak mengizinkannya mengaktifkan Tampilkan di atas aplikasi lain.
+
+1. Di layar berikutnya, buka qdomyos-zwift dan coba aktifkan tombolnya: Android akan menyatakan bahwa setelan dibatasi.
+2. Buka Setelan &gt; Aplikasi &gt; qdomyos-zwift, ketuk ⋮ di kanan atas &gt; Izinkan setelan terbatas.
+3. Aktifkan Tampilkan di atas aplikasi lain untuk qdomyos-zwift lalu ketuk tombol jendela mengambang lagi.
+
+Buka layar izin?</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Buka</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Batal</translation>
+    </message>
+    <message>
         <source>Back</source>
         <translation>Kembali</translation>
     </message>

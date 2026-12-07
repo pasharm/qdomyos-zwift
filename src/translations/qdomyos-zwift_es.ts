@@ -5118,6 +5118,34 @@ No: QZ turns on Without Wheel Diameter Protocol (Settings &gt; Bike Options &gt;
 «No»: QZ activa «Sin cambio de diámetro de rueda» (Ajustes &gt; Opciones de bicicleta &gt; Opciones de Wahoo) y las marchas virtuales funcionan a través de la pendiente. Con «Sí» puedes deshacerlo más tarde allí mismo: activa esa opción y, con el rodillo conectado, pulsa «Restaurar la configuración predeterminada del rodillo».</translation>
     </message>
     <message>
+        <source>Android Blocks the Floating Window</source>
+        <translation>Android bloquea la ventana flotante</translation>
+    </message>
+    <message>
+        <source>QZ was installed from an APK file, and Android 15 and later do not let it turn on Display over other apps.
+
+1. On the next screen, open qdomyos-zwift and try to turn on its switch: Android will say the setting is restricted.
+2. Open Settings &gt; Apps &gt; qdomyos-zwift, tap ⋮ at the top right &gt; Allow restricted settings.
+3. Turn on Display over other apps for qdomyos-zwift and tap the floating window button again.
+
+Open the permission screen?</source>
+        <translation>QZ se instaló desde un archivo APK, y Android 15 y versiones posteriores no le permiten activar Mostrar sobre otras aplicaciones.
+
+1. En la siguiente pantalla, abre qdomyos-zwift e intenta activar su interruptor: Android dirá que el ajuste está restringido.
+2. Abre Ajustes &gt; Aplicaciones &gt; qdomyos-zwift, toca ⋮ arriba a la derecha &gt; Permitir ajustes restringidos.
+3. Activa Mostrar sobre otras aplicaciones para qdomyos-zwift y vuelve a tocar el botón de la ventana flotante.
+
+¿Abrir la pantalla del permiso?</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Abrir</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Cancelar</translation>
+    </message>
+    <message>
         <source>Fake device (%1) is active. If this was unintentional, disable it in Settings.</source>
         <translation>El dispositivo simulado (%1) está activo. Si no era tu intención, desactívalo en Ajustes.</translation>
     </message>

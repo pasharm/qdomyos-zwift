@@ -4895,6 +4895,34 @@ No: QZ turns on Without Wheel Diameter Protocol (Settings &gt; Bike Options &gt;
 Αν επιλέξετε Όχι, το QZ ενεργοποιεί το Without Wheel Diameter Protocol (Ρυθμίσεις &gt; Επιλογές ποδηλάτου &gt; Επιλογές Wahoo) και οι εικονικές ταχύτητες λειτουργούν μέσω της κλίσης. Αν επιλέξετε Ναι, μπορείτε να επαναφέρετε την αλλαγή αργότερα: ενεργοποιήστε αυτήν την επιλογή και, με συνδεδεμένο το προπονητήριο, πατήστε Restore Default Setting to the Trainer.</translation>
     </message>
     <message>
+        <source>Android Blocks the Floating Window</source>
+        <translation>Το Android αποκλείει το αιωρούμενο παράθυρο</translation>
+    </message>
+    <message>
+        <source>QZ was installed from an APK file, and Android 15 and later do not let it turn on Display over other apps.
+
+1. On the next screen, open qdomyos-zwift and try to turn on its switch: Android will say the setting is restricted.
+2. Open Settings &gt; Apps &gt; qdomyos-zwift, tap ⋮ at the top right &gt; Allow restricted settings.
+3. Turn on Display over other apps for qdomyos-zwift and tap the floating window button again.
+
+Open the permission screen?</source>
+        <translation>Το QZ εγκαταστάθηκε από αρχείο APK, και το Android 15 και νεότερες εκδόσεις δεν του επιτρέπουν να ενεργοποιήσει την Εμφάνιση πάνω σε άλλες εφαρμογές.
+
+1. Στην επόμενη οθόνη, ανοίξτε το qdomyos-zwift και δοκιμάστε να ενεργοποιήσετε τον διακόπτη του: το Android θα πει ότι η ρύθμιση είναι περιορισμένη.
+2. Ανοίξτε Ρυθμίσεις &gt; Εφαρμογές &gt; qdomyos-zwift, πατήστε ⋮ πάνω δεξιά &gt; Επιτρέπονται περιορισμένες ρυθμίσεις.
+3. Ενεργοποιήστε την Εμφάνιση πάνω σε άλλες εφαρμογές για το qdomyos-zwift και πατήστε ξανά το κουμπί του αιωρούμενου παραθύρου.
+
+Άνοιγμα της οθόνης άδειας;</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Άνοιγμα</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Ακύρωση</translation>
+    </message>
+    <message>
         <source>Back</source>
         <translation>Πίσω</translation>
     </message>

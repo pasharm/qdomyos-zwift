@@ -5122,6 +5122,34 @@ No: QZ turns on Without Wheel Diameter Protocol (Settings &gt; Bike Options &gt;
 “否”：QZ 将开启“无车轮直径协议”（设置 &gt; 自行车选项 &gt; Wahoo 选项），虚拟变速通过坡度实现。选择“是”后，以后可在同一位置撤销：开启该选项，然后在骑行台已连接时点按“将骑行台恢复为默认设置”。</translation>
     </message>
     <message>
+        <source>Android Blocks the Floating Window</source>
+        <translation>Android 阻止了浮动窗口</translation>
+    </message>
+    <message>
+        <source>QZ was installed from an APK file, and Android 15 and later do not let it turn on Display over other apps.
+
+1. On the next screen, open qdomyos-zwift and try to turn on its switch: Android will say the setting is restricted.
+2. Open Settings &gt; Apps &gt; qdomyos-zwift, tap ⋮ at the top right &gt; Allow restricted settings.
+3. Turn on Display over other apps for qdomyos-zwift and tap the floating window button again.
+
+Open the permission screen?</source>
+        <translation>QZ 是通过 APK 文件安装的，Android 15 及更高版本不允许它开启“显示在其他应用的上层”。
+
+1. 在下一个屏幕上，打开 qdomyos-zwift 并尝试开启开关：Android 会提示该设置受到限制。
+2. 打开 设置 &gt; 应用 &gt; qdomyos-zwift，点按右上角的 ⋮ &gt; 允许受限制的设置。
+3. 为 qdomyos-zwift 开启“显示在其他应用的上层”，然后再次点按浮动窗口按钮。
+
+要打开权限屏幕吗？</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>打开</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>取消</translation>
+    </message>
+    <message>
         <source>Fake device (%1) is active. If this was unintentional, disable it in Settings.</source>
         <translation>模拟设备（%1）已启用。如果并非有意启用，请在设置中关闭。</translation>
     </message>
