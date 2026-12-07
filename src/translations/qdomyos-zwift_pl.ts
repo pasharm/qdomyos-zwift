@@ -5110,22 +5110,22 @@ Zezwolić QZ na zmianę tej wartości?
 „Nie”: QZ włączy „Protokół bez zmiany średnicy koła” (Ustawienia &gt; Opcje roweru &gt; Opcje Wahoo), a wirtualne biegi będą działać przez nachylenie. Po wybraniu „Tak” możesz to później cofnąć w tym samym miejscu: włącz tę opcję i przy podłączonym trenażerze dotknij „Przywróć domyślne ustawienia trenażera”.</translation>
     </message>
     <message>
-        <source>Android Blocks the Floating Window</source>
-        <translation>Android blokuje okno pływające</translation>
+        <source>Allow the Floating Window</source>
+        <translation>Zezwól na okno pływające</translation>
     </message>
     <message>
-        <source>QZ was installed from an APK file, and Android 15 and later do not let it turn on Display over other apps.
+        <source>QZ was installed from an APK file, and Android 15 and later may not let it turn on Display over other apps.
 
-1. On the next screen, open qdomyos-zwift and try to turn on its switch: Android will say the setting is restricted.
-2. Open Settings &gt; Apps &gt; qdomyos-zwift, tap ⋮ at the top right &gt; Allow restricted settings.
-3. Turn on Display over other apps for qdomyos-zwift and tap the floating window button again.
+1. On the next screen, open qdomyos-zwift and turn on its switch.
+2. If Android says the setting is restricted: open Settings &gt; Apps &gt; qdomyos-zwift, tap ⋮ at the top right &gt; Allow restricted settings, then turn on the switch again.
+3. Tap the floating window button again.
 
 Open the permission screen?</source>
-        <translation>QZ zainstalowano z pliku APK, a Android 15 i nowsze nie pozwalają mu włączyć Wyświetlania nad innymi aplikacjami.
+        <translation>QZ zainstalowano z pliku APK, a Android 15 i nowsze mogą nie pozwolić mu włączyć Wyświetlania nad innymi aplikacjami.
 
-1. Na następnym ekranie otwórz qdomyos-zwift i spróbuj włączyć jego przełącznik: Android poinformuje, że ustawienie jest ograniczone.
-2. Otwórz Ustawienia &gt; Aplikacje &gt; qdomyos-zwift, kliknij ⋮ w prawym górnym rogu &gt; Zezwól na ustawienia z ograniczonym dostępem.
-3. Włącz Wyświetlanie nad innymi aplikacjami dla qdomyos-zwift i ponownie kliknij przycisk okna pływającego.
+1. Na następnym ekranie otwórz qdomyos-zwift i włącz jego przełącznik.
+2. Jeśli Android poinformuje, że ustawienie jest ograniczone: otwórz Ustawienia &gt; Aplikacje &gt; qdomyos-zwift, kliknij ⋮ w prawym górnym rogu &gt; Zezwól na ustawienia z ograniczonym dostępem, a potem ponownie włącz przełącznik.
+3. Ponownie kliknij przycisk okna pływającego.
 
 Otworzyć ekran uprawnienia?</translation>
     </message>

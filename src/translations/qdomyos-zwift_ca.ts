@@ -4895,22 +4895,22 @@ Permets que QZ el canviï?
 Si tries No, QZ activa Without Wheel Diameter Protocol (Configuració &gt; Opcions de bicicleta &gt; Opcions de Wahoo) i les marxes virtuals funcionen mitjançant el pendent. Si tries Sí, pots desfer-ho més endavant: activa aquella opció i, amb l&apos;entrenador connectat, prem Restore Default Setting to the Trainer.</translation>
     </message>
     <message>
-        <source>Android Blocks the Floating Window</source>
-        <translation>Android bloqueja la finestra flotant</translation>
+        <source>Allow the Floating Window</source>
+        <translation>Permet la finestra flotant</translation>
     </message>
     <message>
-        <source>QZ was installed from an APK file, and Android 15 and later do not let it turn on Display over other apps.
+        <source>QZ was installed from an APK file, and Android 15 and later may not let it turn on Display over other apps.
 
-1. On the next screen, open qdomyos-zwift and try to turn on its switch: Android will say the setting is restricted.
-2. Open Settings &gt; Apps &gt; qdomyos-zwift, tap ⋮ at the top right &gt; Allow restricted settings.
-3. Turn on Display over other apps for qdomyos-zwift and tap the floating window button again.
+1. On the next screen, open qdomyos-zwift and turn on its switch.
+2. If Android says the setting is restricted: open Settings &gt; Apps &gt; qdomyos-zwift, tap ⋮ at the top right &gt; Allow restricted settings, then turn on the switch again.
+3. Tap the floating window button again.
 
 Open the permission screen?</source>
-        <translation>QZ s&apos;ha instal·lat des d&apos;un fitxer APK, i Android 15 i versions posteriors no li permeten activar Mostra sobre altres aplicacions.
+        <translation>QZ s&apos;ha instal·lat des d&apos;un fitxer APK, i és possible que Android 15 i versions posteriors no li permetin activar Mostra sobre altres aplicacions.
 
-1. A la pantalla següent, obre qdomyos-zwift i prova d&apos;activar-ne l&apos;interruptor: Android dirà que la configuració està restringida.
-2. Obre Configuració &gt; Aplicacions &gt; qdomyos-zwift, toca ⋮ a la part superior dreta &gt; Permet la configuració restringida.
-3. Activa Mostra sobre altres aplicacions per a qdomyos-zwift i torna a tocar el botó de la finestra flotant.
+1. A la pantalla següent, obre qdomyos-zwift i activa&apos;n l&apos;interruptor.
+2. Si Android diu que la configuració està restringida: obre Configuració &gt; Aplicacions &gt; qdomyos-zwift, toca ⋮ a la part superior dreta &gt; Permet la configuració restringida i torna a activar l&apos;interruptor.
+3. Torna a tocar el botó de la finestra flotant.
 
 Vols obrir la pantalla del permís?</translation>
     </message>

@@ -4895,22 +4895,22 @@ No: QZ turns on Without Wheel Diameter Protocol (Settings &gt; Bike Options &gt;
 選擇「否」：QZ 將啟用 Without Wheel Diameter Protocol（設定 &gt; 自行車選項 &gt; Wahoo 選項），虛擬變速將透過坡度運作。若選擇「是」，稍後仍可還原：啟用該選項，並在訓練台連線時點選 Restore Default Setting to the Trainer。</translation>
     </message>
     <message>
-        <source>Android Blocks the Floating Window</source>
-        <translation>Android 封鎖了浮動視窗</translation>
+        <source>Allow the Floating Window</source>
+        <translation>允許浮動視窗</translation>
     </message>
     <message>
-        <source>QZ was installed from an APK file, and Android 15 and later do not let it turn on Display over other apps.
+        <source>QZ was installed from an APK file, and Android 15 and later may not let it turn on Display over other apps.
 
-1. On the next screen, open qdomyos-zwift and try to turn on its switch: Android will say the setting is restricted.
-2. Open Settings &gt; Apps &gt; qdomyos-zwift, tap ⋮ at the top right &gt; Allow restricted settings.
-3. Turn on Display over other apps for qdomyos-zwift and tap the floating window button again.
+1. On the next screen, open qdomyos-zwift and turn on its switch.
+2. If Android says the setting is restricted: open Settings &gt; Apps &gt; qdomyos-zwift, tap ⋮ at the top right &gt; Allow restricted settings, then turn on the switch again.
+3. Tap the floating window button again.
 
 Open the permission screen?</source>
-        <translation>QZ 是透過 APK 檔案安裝的，Android 15 以上版本不允許它開啟「重疊顯示於其他應用程式上方」。
+        <translation>QZ 是透過 APK 檔案安裝的，Android 15 以上版本可能不允許它開啟「重疊顯示於其他應用程式上方」。
 
-1. 在下一個畫面中開啟 qdomyos-zwift，並嘗試開啟其開關：Android 會提示這項設定受到限制。
-2. 開啟 設定 &gt; 應用程式 &gt; qdomyos-zwift，輕觸右上角的 ⋮ &gt; 解除受限制的設定。
-3. 為 qdomyos-zwift 開啟「重疊顯示於其他應用程式上方」，然後再次輕觸浮動視窗按鈕。
+1. 在下一個畫面中開啟 qdomyos-zwift，並開啟其開關。
+2. 如果 Android 提示這項設定受到限制：開啟 設定 &gt; 應用程式 &gt; qdomyos-zwift，輕觸右上角的 ⋮ &gt; 解除受限制的設定，然後再次開啟開關。
+3. 再次輕觸浮動視窗按鈕。
 
 要開啟權限畫面嗎？</translation>
     </message>

@@ -5118,22 +5118,22 @@ Darf QZ diesen Wert ändern?
 „Nein“: QZ schaltet „Ohne Laufrad-Durchmesser-Protokoll“ ein (Einstellungen &gt; Fahrradoptionen &gt; Wahoo Optionen), und virtuelle Gänge laufen über die Steigung. Bei „Ja“ lässt sich das später dort rückgängig machen: diese Option einschalten und bei verbundenem Trainer auf „Standardeinstellung des Trainers wiederherstellen“ tippen.</translation>
     </message>
     <message>
-        <source>Android Blocks the Floating Window</source>
-        <translation>Android blockiert das schwebende Fenster</translation>
+        <source>Allow the Floating Window</source>
+        <translation>Schwebendes Fenster erlauben</translation>
     </message>
     <message>
-        <source>QZ was installed from an APK file, and Android 15 and later do not let it turn on Display over other apps.
+        <source>QZ was installed from an APK file, and Android 15 and later may not let it turn on Display over other apps.
 
-1. On the next screen, open qdomyos-zwift and try to turn on its switch: Android will say the setting is restricted.
-2. Open Settings &gt; Apps &gt; qdomyos-zwift, tap ⋮ at the top right &gt; Allow restricted settings.
-3. Turn on Display over other apps for qdomyos-zwift and tap the floating window button again.
+1. On the next screen, open qdomyos-zwift and turn on its switch.
+2. If Android says the setting is restricted: open Settings &gt; Apps &gt; qdomyos-zwift, tap ⋮ at the top right &gt; Allow restricted settings, then turn on the switch again.
+3. Tap the floating window button again.
 
 Open the permission screen?</source>
-        <translation>QZ wurde aus einer APK-Datei installiert, und ab Android 15 darf es Über anderen Apps einblenden nicht einschalten.
+        <translation>QZ wurde aus einer APK-Datei installiert, und ab Android 15 darf es Über anderen Apps einblenden möglicherweise nicht einschalten.
 
-1. Öffne auf dem nächsten Bildschirm qdomyos-zwift und versuche, den Schalter einzuschalten: Android meldet, dass die Einstellung eingeschränkt ist.
-2. Öffne Einstellungen &gt; Apps &gt; qdomyos-zwift, tippe oben rechts auf ⋮ &gt; Eingeschränkte Einstellungen zulassen.
-3. Schalte Über anderen Apps einblenden für qdomyos-zwift ein und tippe erneut auf die Schaltfläche für das schwebende Fenster.
+1. Öffne auf dem nächsten Bildschirm qdomyos-zwift und schalte den Schalter ein.
+2. Wenn Android meldet, dass die Einstellung eingeschränkt ist: Öffne Einstellungen &gt; Apps &gt; qdomyos-zwift, tippe oben rechts auf ⋮ &gt; Eingeschränkte Einstellungen zulassen und schalte den Schalter erneut ein.
+3. Tippe erneut auf die Schaltfläche für das schwebende Fenster.
 
 Bildschirm mit der Berechtigung öffnen?</translation>
     </message>

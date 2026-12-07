@@ -4895,22 +4895,22 @@ Saako QZ muuttaa arvoa?
 Jos valitset Ei, QZ ottaa käyttöön asetuksen Without Wheel Diameter Protocol (Asetukset &gt; Pyörän asetukset &gt; Wahoo-asetukset), ja virtuaalivaihteet toimivat kaltevuuden avulla. Jos valitset Kyllä, voit perua muutoksen myöhemmin: ota kyseinen asetus käyttöön ja valitse harjoitusvastuksen ollessa yhdistettynä Restore Default Setting to the Trainer.</translation>
     </message>
     <message>
-        <source>Android Blocks the Floating Window</source>
-        <translation>Android estää kelluvan ikkunan</translation>
+        <source>Allow the Floating Window</source>
+        <translation>Salli kelluva ikkuna</translation>
     </message>
     <message>
-        <source>QZ was installed from an APK file, and Android 15 and later do not let it turn on Display over other apps.
+        <source>QZ was installed from an APK file, and Android 15 and later may not let it turn on Display over other apps.
 
-1. On the next screen, open qdomyos-zwift and try to turn on its switch: Android will say the setting is restricted.
-2. Open Settings &gt; Apps &gt; qdomyos-zwift, tap ⋮ at the top right &gt; Allow restricted settings.
-3. Turn on Display over other apps for qdomyos-zwift and tap the floating window button again.
+1. On the next screen, open qdomyos-zwift and turn on its switch.
+2. If Android says the setting is restricted: open Settings &gt; Apps &gt; qdomyos-zwift, tap ⋮ at the top right &gt; Allow restricted settings, then turn on the switch again.
+3. Tap the floating window button again.
 
 Open the permission screen?</source>
-        <translation>QZ on asennettu APK-tiedostosta, eikä Android 15 tai uudempi anna sen ottaa käyttöön asetusta Näkyminen muiden päällä.
+        <translation>QZ on asennettu APK-tiedostosta, eikä Android 15 tai uudempi välttämättä anna sen ottaa käyttöön asetusta Näkyminen muiden päällä.
 
-1. Avaa seuraavalla näytöllä qdomyos-zwift ja yritä ottaa sen kytkin käyttöön: Android ilmoittaa, että asetus on rajoitettu.
-2. Avaa Asetukset &gt; Sovellukset &gt; qdomyos-zwift, napauta oikeassa yläkulmassa ⋮ &gt; Salli rajoitetut asetukset.
-3. Ota Näkyminen muiden päällä käyttöön sovellukselle qdomyos-zwift ja napauta kelluvan ikkunan painiketta uudelleen.
+1. Avaa seuraavalla näytöllä qdomyos-zwift ja ota sen kytkin käyttöön.
+2. Jos Android ilmoittaa, että asetus on rajoitettu: avaa Asetukset &gt; Sovellukset &gt; qdomyos-zwift, napauta oikeassa yläkulmassa ⋮ &gt; Salli rajoitetut asetukset ja ota kytkin uudelleen käyttöön.
+3. Napauta kelluvan ikkunan painiketta uudelleen.
 
 Avataanko käyttöoikeusnäyttö?</translation>
     </message>

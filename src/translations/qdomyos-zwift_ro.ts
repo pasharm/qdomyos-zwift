@@ -4895,22 +4895,22 @@ Permiți ca QZ să o modifice?
 Dacă alegi Nu, QZ activează Without Wheel Diameter Protocol (Setări &gt; Opțiuni bicicletă &gt; Opțiuni Wahoo), iar treptele virtuale funcționează prin înclinație. Dacă alegi Da, poți anula modificarea ulterior: activează opțiunea respectivă și, cu trainerul conectat, apasă Restore Default Setting to the Trainer.</translation>
     </message>
     <message>
-        <source>Android Blocks the Floating Window</source>
-        <translation>Android blochează fereastra flotantă</translation>
+        <source>Allow the Floating Window</source>
+        <translation>Permite fereastra flotantă</translation>
     </message>
     <message>
-        <source>QZ was installed from an APK file, and Android 15 and later do not let it turn on Display over other apps.
+        <source>QZ was installed from an APK file, and Android 15 and later may not let it turn on Display over other apps.
 
-1. On the next screen, open qdomyos-zwift and try to turn on its switch: Android will say the setting is restricted.
-2. Open Settings &gt; Apps &gt; qdomyos-zwift, tap ⋮ at the top right &gt; Allow restricted settings.
-3. Turn on Display over other apps for qdomyos-zwift and tap the floating window button again.
+1. On the next screen, open qdomyos-zwift and turn on its switch.
+2. If Android says the setting is restricted: open Settings &gt; Apps &gt; qdomyos-zwift, tap ⋮ at the top right &gt; Allow restricted settings, then turn on the switch again.
+3. Tap the floating window button again.
 
 Open the permission screen?</source>
-        <translation>QZ a fost instalat dintr-un fișier APK, iar Android 15 și versiunile ulterioare nu îi permit să activeze Afișare peste alte aplicații.
+        <translation>QZ a fost instalat dintr-un fișier APK, iar Android 15 și versiunile ulterioare s-ar putea să nu îi permită să activeze Afișare peste alte aplicații.
 
-1. Pe ecranul următor, deschide qdomyos-zwift și încearcă să activezi comutatorul: Android va spune că setarea este restricționată.
-2. Deschide Setări &gt; Aplicații &gt; qdomyos-zwift, atinge ⋮ din dreapta sus &gt; Permite setările restricționate.
-3. Activează Afișare peste alte aplicații pentru qdomyos-zwift și atinge din nou butonul ferestrei flotante.
+1. Pe ecranul următor, deschide qdomyos-zwift și activează comutatorul.
+2. Dacă Android spune că setarea este restricționată: deschide Setări &gt; Aplicații &gt; qdomyos-zwift, atinge ⋮ din dreapta sus &gt; Permite setările restricționate, apoi activează din nou comutatorul.
+3. Atinge din nou butonul ferestrei flotante.
 
 Deschizi ecranul permisiunii?</translation>
     </message>

@@ -4895,22 +4895,22 @@ No: QZ turns on Without Wheel Diameter Protocol (Settings &gt; Bike Options &gt;
 หากเลือก ไม่ QZ จะเปิดใช้ Without Wheel Diameter Protocol (การตั้งค่า &gt; ตัวเลือกจักรยาน &gt; ตัวเลือก Wahoo) และเกียร์เสมือนจะทำงานผ่านความชัน หากเลือก ใช่ คุณสามารถยกเลิกการเปลี่ยนแปลงภายหลังได้: เปิดตัวเลือกดังกล่าว และเมื่อเชื่อมต่อเทรนเนอร์แล้ว ให้แตะ Restore Default Setting to the Trainer</translation>
     </message>
     <message>
-        <source>Android Blocks the Floating Window</source>
-        <translation>Android บล็อกหน้าต่างลอย</translation>
+        <source>Allow the Floating Window</source>
+        <translation>อนุญาตหน้าต่างลอย</translation>
     </message>
     <message>
-        <source>QZ was installed from an APK file, and Android 15 and later do not let it turn on Display over other apps.
+        <source>QZ was installed from an APK file, and Android 15 and later may not let it turn on Display over other apps.
 
-1. On the next screen, open qdomyos-zwift and try to turn on its switch: Android will say the setting is restricted.
-2. Open Settings &gt; Apps &gt; qdomyos-zwift, tap ⋮ at the top right &gt; Allow restricted settings.
-3. Turn on Display over other apps for qdomyos-zwift and tap the floating window button again.
+1. On the next screen, open qdomyos-zwift and turn on its switch.
+2. If Android says the setting is restricted: open Settings &gt; Apps &gt; qdomyos-zwift, tap ⋮ at the top right &gt; Allow restricted settings, then turn on the switch again.
+3. Tap the floating window button again.
 
 Open the permission screen?</source>
-        <translation>QZ ติดตั้งจากไฟล์ APK และ Android 15 ขึ้นไปไม่อนุญาตให้เปิด แสดงทับบนแอปอื่นๆ
+        <translation>QZ ติดตั้งจากไฟล์ APK และ Android 15 ขึ้นไปอาจไม่อนุญาตให้เปิด แสดงทับบนแอปอื่นๆ
 
-1. ในหน้าจอถัดไป ให้เปิด qdomyos-zwift แล้วลองเปิดสวิตช์: Android จะแจ้งว่าการตั้งค่านี้ถูกจำกัด
-2. เปิด การตั้งค่า &gt; แอป &gt; qdomyos-zwift แตะ ⋮ ที่มุมขวาบน &gt; อนุญาตการตั้งค่าที่จำกัด
-3. เปิด แสดงทับบนแอปอื่นๆ ให้ qdomyos-zwift แล้วแตะปุ่มหน้าต่างลอยอีกครั้ง
+1. ในหน้าจอถัดไป ให้เปิด qdomyos-zwift แล้วเปิดสวิตช์
+2. หาก Android แจ้งว่าการตั้งค่านี้ถูกจำกัด: เปิด การตั้งค่า &gt; แอป &gt; qdomyos-zwift แตะ ⋮ ที่มุมขวาบน &gt; อนุญาตการตั้งค่าที่จำกัด แล้วเปิดสวิตช์อีกครั้ง
+3. แตะปุ่มหน้าต่างลอยอีกครั้ง
 
 เปิดหน้าจอสิทธิ์หรือไม่</translation>
     </message>

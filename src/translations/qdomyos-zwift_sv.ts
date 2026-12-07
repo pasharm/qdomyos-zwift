@@ -5094,22 +5094,22 @@ Vill du tillåta att QZ ändrar värdet?
 ”Nej”: QZ slår på ”Utan hjuldiameterprotokoll” (Inställningar &gt; Cykelalternativ &gt; Wahoo-alternativ), och virtuella växlar fungerar via lutningen. Med ”Ja” kan du ångra det senare på samma ställe: slå på det alternativet och tryck, med din smart trainer ansluten, på ”Återställ standardinställning på smart trainer”.</translation>
     </message>
     <message>
-        <source>Android Blocks the Floating Window</source>
-        <translation>Android blockerar det flytande fönstret</translation>
+        <source>Allow the Floating Window</source>
+        <translation>Tillåt det flytande fönstret</translation>
     </message>
     <message>
-        <source>QZ was installed from an APK file, and Android 15 and later do not let it turn on Display over other apps.
+        <source>QZ was installed from an APK file, and Android 15 and later may not let it turn on Display over other apps.
 
-1. On the next screen, open qdomyos-zwift and try to turn on its switch: Android will say the setting is restricted.
-2. Open Settings &gt; Apps &gt; qdomyos-zwift, tap ⋮ at the top right &gt; Allow restricted settings.
-3. Turn on Display over other apps for qdomyos-zwift and tap the floating window button again.
+1. On the next screen, open qdomyos-zwift and turn on its switch.
+2. If Android says the setting is restricted: open Settings &gt; Apps &gt; qdomyos-zwift, tap ⋮ at the top right &gt; Allow restricted settings, then turn on the switch again.
+3. Tap the floating window button again.
 
 Open the permission screen?</source>
-        <translation>QZ installerades från en APK-fil, och Android 15 och senare låter den inte aktivera Visa ovanpå andra appar.
+        <translation>QZ installerades från en APK-fil, och Android 15 och senare kanske inte låter den aktivera Visa ovanpå andra appar.
 
-1. Öppna qdomyos-zwift på nästa skärm och försök aktivera reglaget: Android säger att inställningen är begränsad.
-2. Öppna Inställningar &gt; Appar &gt; qdomyos-zwift, tryck på ⋮ uppe till höger &gt; Tillåt blockerade inställningar.
-3. Aktivera Visa ovanpå andra appar för qdomyos-zwift och tryck på knappen för det flytande fönstret igen.
+1. Öppna qdomyos-zwift på nästa skärm och aktivera reglaget.
+2. Om Android säger att inställningen är begränsad: öppna Inställningar &gt; Appar &gt; qdomyos-zwift, tryck på ⋮ uppe till höger &gt; Tillåt blockerade inställningar och aktivera reglaget igen.
+3. Tryck på knappen för det flytande fönstret igen.
 
 Öppna skärmen för behörigheten?</translation>
     </message>

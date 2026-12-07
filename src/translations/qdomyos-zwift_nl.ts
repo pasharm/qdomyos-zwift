@@ -5110,22 +5110,22 @@ Mag QZ deze waarde wijzigen?
 ‘Nee’: QZ schakelt ‘Zonder wieldiameterprotocol’ in (Instellingen &gt; Fietsopties &gt; Wahoo-opties) en virtuele versnellingen werken via het hellingspercentage. Met ‘Ja’ kun je dit later daar ongedaan maken: schakel die optie in en tik, terwijl de trainer verbonden is, op ‘Standaardinstelling van de trainer herstellen’.</translation>
     </message>
     <message>
-        <source>Android Blocks the Floating Window</source>
-        <translation>Android blokkeert het zwevende venster</translation>
+        <source>Allow the Floating Window</source>
+        <translation>Zwevend venster toestaan</translation>
     </message>
     <message>
-        <source>QZ was installed from an APK file, and Android 15 and later do not let it turn on Display over other apps.
+        <source>QZ was installed from an APK file, and Android 15 and later may not let it turn on Display over other apps.
 
-1. On the next screen, open qdomyos-zwift and try to turn on its switch: Android will say the setting is restricted.
-2. Open Settings &gt; Apps &gt; qdomyos-zwift, tap ⋮ at the top right &gt; Allow restricted settings.
-3. Turn on Display over other apps for qdomyos-zwift and tap the floating window button again.
+1. On the next screen, open qdomyos-zwift and turn on its switch.
+2. If Android says the setting is restricted: open Settings &gt; Apps &gt; qdomyos-zwift, tap ⋮ at the top right &gt; Allow restricted settings, then turn on the switch again.
+3. Tap the floating window button again.
 
 Open the permission screen?</source>
-        <translation>QZ is geïnstalleerd vanuit een APK-bestand, en Android 15 en hoger staan niet toe dat het Weergeven vóór andere apps aanzet.
+        <translation>QZ is geïnstalleerd vanuit een APK-bestand, en Android 15 en hoger staan mogelijk niet toe dat het Weergeven vóór andere apps aanzet.
 
-1. Open op het volgende scherm qdomyos-zwift en probeer de schakelaar aan te zetten: Android meldt dat de instelling beperkt is.
-2. Open Instellingen &gt; Apps &gt; qdomyos-zwift, tik rechtsboven op ⋮ &gt; Beperkte instellingen toestaan.
-3. Zet Weergeven vóór andere apps aan voor qdomyos-zwift en tik opnieuw op de knop van het zwevende venster.
+1. Open op het volgende scherm qdomyos-zwift en zet de schakelaar aan.
+2. Als Android meldt dat de instelling beperkt is: open Instellingen &gt; Apps &gt; qdomyos-zwift, tik rechtsboven op ⋮ &gt; Beperkte instellingen toestaan en zet de schakelaar opnieuw aan.
+3. Tik opnieuw op de knop van het zwevende venster.
 
 Het scherm met de toestemming openen?</translation>
     </message>

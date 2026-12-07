@@ -1363,14 +1363,16 @@ ApplicationWindow {
     // Android 15+ blocks the overlay permission of QZ installed from an APK file ("restricted setting"):
     // the switch on the permission screen does nothing until restricted settings are allowed in App info,
     // and the menu item for it appears only after Android has shown its own "restricted" dialog once
-    // (homeform::floatingPermissionRestricted). Android Settings list QZ by its application label,
+    // (homeform::floatingPermissionRestricted). Whether the user has already allowed them an app cannot read,
+    // so the box shows on every tap without the permission and says "may": step 2 is only for that dialog.
+    // Android Settings list QZ by its application label,
     // qdomyos-zwift (AndroidManifest.xml); the item names are those of Android Settings (AOSP strings
     // system_alert_window_settings, app_restricted_settings_lockscreen_title), so translations use the
     // names Android shows in that language
     UiMessageDialog {
         id: popupFloatingRestricted
-        text: qsTr("Android Blocks the Floating Window")
-        informativeText: qsTr("QZ was installed from an APK file, and Android 15 and later do not let it turn on Display over other apps.\n\n1. On the next screen, open qdomyos-zwift and try to turn on its switch: Android will say the setting is restricted.\n2. Open Settings > Apps > qdomyos-zwift, tap ⋮ at the top right > Allow restricted settings.\n3. Turn on Display over other apps for qdomyos-zwift and tap the floating window button again.\n\nOpen the permission screen?")
+        text: qsTr("Allow the Floating Window")
+        informativeText: qsTr("QZ was installed from an APK file, and Android 15 and later may not let it turn on Display over other apps.\n\n1. On the next screen, open qdomyos-zwift and turn on its switch.\n2. If Android says the setting is restricted: open Settings > Apps > qdomyos-zwift, tap ⋮ at the top right > Allow restricted settings, then turn on the switch again.\n3. Tap the floating window button again.\n\nOpen the permission screen?")
         buttons: (MessageDialog.Yes | MessageDialog.No)
         yesText: qsTr("Open")
         noText: qsTr("Cancel")

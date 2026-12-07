@@ -4895,22 +4895,22 @@ No: QZ turns on Without Wheel Diameter Protocol (Settings &gt; Bike Options &gt;
 नहीं चुनने पर QZ, Without Wheel Diameter Protocol (सेटिंग &gt; बाइक विकल्प &gt; Wahoo विकल्प) चालू करता है और वर्चुअल गियर ढलान के ज़रिये काम करते हैं। हाँ चुनने पर आप इसे बाद में वापस कर सकते हैं: वह विकल्प चालू करें और ट्रेनर के कनेक्ट रहने पर Restore Default Setting to the Trainer दबाएँ।</translation>
     </message>
     <message>
-        <source>Android Blocks the Floating Window</source>
-        <translation>Android फ़्लोटिंग विंडो को रोक रहा है</translation>
+        <source>Allow the Floating Window</source>
+        <translation>फ़्लोटिंग विंडो की अनुमति दें</translation>
     </message>
     <message>
-        <source>QZ was installed from an APK file, and Android 15 and later do not let it turn on Display over other apps.
+        <source>QZ was installed from an APK file, and Android 15 and later may not let it turn on Display over other apps.
 
-1. On the next screen, open qdomyos-zwift and try to turn on its switch: Android will say the setting is restricted.
-2. Open Settings &gt; Apps &gt; qdomyos-zwift, tap ⋮ at the top right &gt; Allow restricted settings.
-3. Turn on Display over other apps for qdomyos-zwift and tap the floating window button again.
+1. On the next screen, open qdomyos-zwift and turn on its switch.
+2. If Android says the setting is restricted: open Settings &gt; Apps &gt; qdomyos-zwift, tap ⋮ at the top right &gt; Allow restricted settings, then turn on the switch again.
+3. Tap the floating window button again.
 
 Open the permission screen?</source>
-        <translation>QZ को APK फ़ाइल से इंस्टॉल किया गया है, और Android 15 और उसके बाद के वर्शन इसे दूसरे ऐप्लिकेशन के ऊपर दिखाएं चालू नहीं करने देते।
+        <translation>QZ को APK फ़ाइल से इंस्टॉल किया गया है, और हो सकता है कि Android 15 और उसके बाद के वर्शन इसे दूसरे ऐप्लिकेशन के ऊपर दिखाएं चालू न करने दें।
 
-1. अगली स्क्रीन पर qdomyos-zwift खोलें और उसका स्विच चालू करने की कोशिश करें: Android बताएगा कि यह सेटिंग प्रतिबंधित है।
-2. सेटिंग &gt; ऐप्लिकेशन &gt; qdomyos-zwift खोलें, ऊपर दाईं ओर ⋮ पर टैप करें &gt; पाबंदी वाली सेटिंग को अनुमति दें।
-3. qdomyos-zwift के लिए दूसरे ऐप्लिकेशन के ऊपर दिखाएं चालू करें और फ़्लोटिंग विंडो का बटन फिर से टैप करें।
+1. अगली स्क्रीन पर qdomyos-zwift खोलें और उसका स्विच चालू करें।
+2. अगर Android बताए कि यह सेटिंग प्रतिबंधित है: सेटिंग &gt; ऐप्लिकेशन &gt; qdomyos-zwift खोलें, ऊपर दाईं ओर ⋮ पर टैप करें &gt; पाबंदी वाली सेटिंग को अनुमति दें, फिर स्विच दोबारा चालू करें।
+3. फ़्लोटिंग विंडो का बटन फिर से टैप करें।
 
 अनुमति वाली स्क्रीन खोलें?</translation>
     </message>

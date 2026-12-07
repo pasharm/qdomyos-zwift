@@ -5110,22 +5110,22 @@ QZ&apos;nin bu değeri değiştirmesine izin verilsin mi?
 “Hayır”: QZ, “Tekerlek çapı protokolü olmadan” seçeneğini açar (Ayarlar &gt; Bisiklet seçenekleri &gt; Wahoo seçenekleri) ve sanal vitesler eğim üzerinden çalışır. “Evet” derseniz bunu daha sonra aynı yerden geri alabilirsiniz: bu seçeneği açın ve cihaz bağlıyken “Antrenman cihazının varsayılan ayarını geri yükle” düğmesine dokunun.</translation>
     </message>
     <message>
-        <source>Android Blocks the Floating Window</source>
-        <translation>Android kayan pencereyi engelliyor</translation>
+        <source>Allow the Floating Window</source>
+        <translation>Kayan pencereye izin verin</translation>
     </message>
     <message>
-        <source>QZ was installed from an APK file, and Android 15 and later do not let it turn on Display over other apps.
+        <source>QZ was installed from an APK file, and Android 15 and later may not let it turn on Display over other apps.
 
-1. On the next screen, open qdomyos-zwift and try to turn on its switch: Android will say the setting is restricted.
-2. Open Settings &gt; Apps &gt; qdomyos-zwift, tap ⋮ at the top right &gt; Allow restricted settings.
-3. Turn on Display over other apps for qdomyos-zwift and tap the floating window button again.
+1. On the next screen, open qdomyos-zwift and turn on its switch.
+2. If Android says the setting is restricted: open Settings &gt; Apps &gt; qdomyos-zwift, tap ⋮ at the top right &gt; Allow restricted settings, then turn on the switch again.
+3. Tap the floating window button again.
 
 Open the permission screen?</source>
-        <translation>QZ bir APK dosyasından yüklendi ve Android 15 ve sonrası, Diğer uygulamaların üzerinde göster iznini açmasına izin vermiyor.
+        <translation>QZ bir APK dosyasından yüklendi ve Android 15 ve sonrası, Diğer uygulamaların üzerinde göster iznini açmasına izin vermeyebilir.
 
-1. Sonraki ekranda qdomyos-zwift&apos;i açın ve anahtarını açmayı deneyin: Android ayarın kısıtlandığını söyleyecek.
-2. Ayarlar &gt; Uygulamalar &gt; qdomyos-zwift&apos;i açın, sağ üstteki ⋮ simgesine dokunun &gt; Kısıtlanmış ayarlara izin verme.
-3. qdomyos-zwift için Diğer uygulamaların üzerinde göster&apos;i açın ve kayan pencere düğmesine tekrar dokunun.
+1. Sonraki ekranda qdomyos-zwift&apos;i açın ve anahtarını açın.
+2. Android ayarın kısıtlandığını söylerse: Ayarlar &gt; Uygulamalar &gt; qdomyos-zwift&apos;i açın, sağ üstteki ⋮ simgesine dokunun &gt; Kısıtlanmış ayarlara izin verme, ardından anahtarı tekrar açın.
+3. Kayan pencere düğmesine tekrar dokunun.
 
 İzin ekranı açılsın mı?</translation>
     </message>

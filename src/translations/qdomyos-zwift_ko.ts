@@ -5110,22 +5110,22 @@ QZ가 이 값을 변경하도록 허용하시겠습니까?
 [아니요]: QZ가 [휠 지름 없는 프로토콜]을 켜고([설정] &gt; [자전거 옵션] &gt; [Wahoo 옵션]), 가상 기어는 경사를 통해 작동합니다. [예]를 선택하면 나중에 같은 곳에서 되돌릴 수 있습니다. 이 옵션을 켜고 트레이너가 연결된 상태에서 [트레이너 기본 설정 복원]을 누르세요.</translation>
     </message>
     <message>
-        <source>Android Blocks the Floating Window</source>
-        <translation>Android가 플로팅 창을 차단합니다</translation>
+        <source>Allow the Floating Window</source>
+        <translation>플로팅 창 허용</translation>
     </message>
     <message>
-        <source>QZ was installed from an APK file, and Android 15 and later do not let it turn on Display over other apps.
+        <source>QZ was installed from an APK file, and Android 15 and later may not let it turn on Display over other apps.
 
-1. On the next screen, open qdomyos-zwift and try to turn on its switch: Android will say the setting is restricted.
-2. Open Settings &gt; Apps &gt; qdomyos-zwift, tap ⋮ at the top right &gt; Allow restricted settings.
-3. Turn on Display over other apps for qdomyos-zwift and tap the floating window button again.
+1. On the next screen, open qdomyos-zwift and turn on its switch.
+2. If Android says the setting is restricted: open Settings &gt; Apps &gt; qdomyos-zwift, tap ⋮ at the top right &gt; Allow restricted settings, then turn on the switch again.
+3. Tap the floating window button again.
 
 Open the permission screen?</source>
-        <translation>QZ가 APK 파일로 설치되어 Android 15 이상에서는 다른 앱 위에 표시를 켤 수 없습니다.
+        <translation>QZ가 APK 파일로 설치되어 Android 15 이상에서는 다른 앱 위에 표시를 켜지 못할 수 있습니다.
 
-1. 다음 화면에서 qdomyos-zwift를 열고 스위치를 켜 보세요. Android가 설정이 제한되었다고 알려 줍니다.
-2. 설정 &gt; 앱 &gt; qdomyos-zwift를 열고 오른쪽 상단의 ⋮ &gt; 제한된 설정 허용을 탭하세요.
-3. qdomyos-zwift의 다른 앱 위에 표시를 켜고 플로팅 창 버튼을 다시 탭하세요.
+1. 다음 화면에서 qdomyos-zwift를 열고 스위치를 켜세요.
+2. Android가 설정이 제한되었다고 알려 주면: 설정 &gt; 앱 &gt; qdomyos-zwift를 열고 오른쪽 상단의 ⋮ &gt; 제한된 설정 허용을 탭한 다음 스위치를 다시 켜세요.
+3. 플로팅 창 버튼을 다시 탭하세요.
 
 권한 화면을 여시겠습니까?</translation>
     </message>

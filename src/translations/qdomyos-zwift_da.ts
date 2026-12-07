@@ -5094,22 +5094,22 @@ Må QZ ændre værdien?
 »Nej«: QZ slår »Uden hjuldiameterprotokol« til (Indstillinger &gt; Cykelindstillinger &gt; Wahoo-indstillinger), og virtuelle gear virker via stigningen. Med »Ja« kan du senere fortryde det samme sted: slå denne indstilling til, og tryk, mens hometraineren er forbundet, på »Gendan hometrainerens standardindstilling«.</translation>
     </message>
     <message>
-        <source>Android Blocks the Floating Window</source>
-        <translation>Android blokerer det flydende vindue</translation>
+        <source>Allow the Floating Window</source>
+        <translation>Tillad det flydende vindue</translation>
     </message>
     <message>
-        <source>QZ was installed from an APK file, and Android 15 and later do not let it turn on Display over other apps.
+        <source>QZ was installed from an APK file, and Android 15 and later may not let it turn on Display over other apps.
 
-1. On the next screen, open qdomyos-zwift and try to turn on its switch: Android will say the setting is restricted.
-2. Open Settings &gt; Apps &gt; qdomyos-zwift, tap ⋮ at the top right &gt; Allow restricted settings.
-3. Turn on Display over other apps for qdomyos-zwift and tap the floating window button again.
+1. On the next screen, open qdomyos-zwift and turn on its switch.
+2. If Android says the setting is restricted: open Settings &gt; Apps &gt; qdomyos-zwift, tap ⋮ at the top right &gt; Allow restricted settings, then turn on the switch again.
+3. Tap the floating window button again.
 
 Open the permission screen?</source>
-        <translation>QZ er installeret fra en APK-fil, og Android 15 og nyere lader den ikke slå Vis oven på andre apps til.
+        <translation>QZ er installeret fra en APK-fil, og Android 15 og nyere lader den måske ikke slå Vis oven på andre apps til.
 
-1. På næste skærm skal du åbne qdomyos-zwift og prøve at slå dens kontakt til: Android siger, at indstillingen er begrænset.
-2. Åbn Indstillinger &gt; Apps &gt; qdomyos-zwift, tryk på ⋮ øverst til højre &gt; Tillad begrænsede indstillinger.
-3. Slå Vis oven på andre apps til for qdomyos-zwift, og tryk på knappen til det flydende vindue igen.
+1. På næste skærm skal du åbne qdomyos-zwift og slå dens kontakt til.
+2. Hvis Android siger, at indstillingen er begrænset: Åbn Indstillinger &gt; Apps &gt; qdomyos-zwift, tryk på ⋮ øverst til højre &gt; Tillad begrænsede indstillinger, og slå kontakten til igen.
+3. Tryk på knappen til det flydende vindue igen.
 
 Vil du åbne skærmen med tilladelsen?</translation>
     </message>
