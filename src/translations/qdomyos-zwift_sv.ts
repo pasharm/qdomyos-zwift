@@ -2590,6 +2590,11 @@ Vill du uppdatera QZ-inställningarna?</translation>
         <translation>VÄXEL +</translation>
     </message>
     <message>
+        <source>No connection to QZ</source>
+        <extracomment>Status chip over the metrics of the floating window opened in a web browser: the page has lost its connection to QZ (for example, QZ was closed), so the numbers shown are not live.</extracomment>
+        <translation>Ingen anslutning till QZ</translation>
+    </message>
+    <message>
         <source>Select metrics to display</source>
         <translation>Välj mätvärden att visa</translation>
     </message>
