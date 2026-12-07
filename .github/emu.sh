@@ -62,6 +62,21 @@ overlay() {
   say "overlay: $(adb shell appops get "$PKG" SYSTEM_ALERT_WINDOW < /dev/null 2>&1 | tr -d '\r' | head -n 1)"
 }
 
+# window_low: the floating window opens at the top left (FloatingWindowGFG: gravity TOP|LEFT, x 0, y 0) over the
+# button - run 47917781711, the next tap went into the window; `input swipe` does not drag it (run 47921397977).
+# Its saved place instead: SharedPreferences "FloatingWindowGFG", read by the service when it starts. Written
+# before the first window of this process (start_case stops the app)
+window_low() {
+  printf '%s\n' "<?xml version='1.0' encoding='utf-8' standalone='yes' ?>" '<map>' \
+    '    <int name="floatWindowLayoutUpdateParamX" value="0" />' \
+    '    <int name="floatWindowLayoutUpdateParamY" value="1400" />' '</map>' > t858-prefs.xml
+  adb push t858-prefs.xml /data/local/tmp/t858-prefs.xml < /dev/null > /dev/null 2>&1
+  adb shell "run-as $PKG mkdir -p shared_prefs" < /dev/null > /dev/null 2>&1
+  adb shell "run-as $PKG cp /data/local/tmp/t858-prefs.xml shared_prefs/FloatingWindowGFG.xml" < /dev/null > /dev/null 2>&1
+  adb shell "run-as $PKG cat shared_prefs/FloatingWindowGFG.xml" < /dev/null 2>&1 | grep -q 'value="1400"' ||
+    near window "FloatingWindowGFG.xml not written - the window may cover the button"
+}
+
 # float_running: the service of the floating window (FloatingWindowGFG) is running
 float_running() {
   adb shell dumpsys activity services "$PKG" < /dev/null 2>/dev/null | grep -q FloatingWindowGFG
@@ -141,6 +156,7 @@ perm_case() {
   windows_check "$c" "$c-6-back" off
   # the permission given: the head opens the window by the first tap, master by the third
   overlay allow
+  window_low
   if [ "$side" = b ]; then taps="off on"; else taps="on"; fi
   local n=0 want
   for want in $taps; do
@@ -151,11 +167,6 @@ perm_case() {
     windows_check "$c" "$c-7-tap$n" "$want"
   done
   if [ "$side" = h ]; then
-    # the window opens at the top left (FloatingWindowGFG: gravity TOP|LEFT, x 0, y 0) over the button: run
-    # 47917781711 - the second tap went into the window. Dragged down first (its touch handler moves it)
-    swipe_xy 150 100 700 1900 1500 || { shot "$c-0-not-moved" now; return 1; }
-    emu_sleep 2
-    shot "$c-7-moved"
     tap_float "$c" "$modern" - || return 1
     emu_sleep 2
     shot "$c-8-closed"
