@@ -87,7 +87,7 @@ jobs:
           fi
           cat signer.txt
           # Certificate of the nightly APKs.
-          if ! grep -qF 'certificate SHA-256 digest: d09c495bb25d187f709505a7ac55d66e451f3fd2ea4c3dea235284d2b616d5b4' signer.txt; then
+          if ! grep -qF 'certificate SHA-256 digest: 86fcce9620469d01118dc9f0ca00163d93affe142b75c00b70bdbd9ca6595ef6' signer.txt; then
             echo "::warning::This APK is not signed with the key of the nightly APKs. Android will not install it over a QZ installed from them: the tester has to uninstall QZ first."
           fi
 
