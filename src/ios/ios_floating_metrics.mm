@@ -191,9 +191,10 @@ API_AVAILABLE(ios(15.0))
     const CGFloat valueSize = MIN(valueHeight * 0.70, textWidth * 0.55);
     UIFont *labelFont = [UIFont systemFontOfSize:labelSize weight:UIFontWeightMedium];
     UIFont *valueFont = [UIFont monospacedDigitSystemFontOfSize:valueSize weight:UIFontWeightBold];
-    // Cards: 2 apart from the cell edge (4 between two), corner 12, a 1 px stroke of the text at 0.06; the zone bar
-    // 4 wide, 6 from the card edge
-    const CGFloat cardGap = 2.0, cardCorner = 12.0, zoneBar = 4.0, zoneBarX = 6.0;
+    // Cards: 2 apart from the cell edge (4 between two), a 1 px stroke of the text at 0.06; the zone bar 4 wide at
+    // 5-9 from the cell edge, 3 before the text, as on the home tile. The corner (16 there) and the bar height
+    // (all but 18 at each end there) are scaled down for the cells of the 480x270 frame, down to about 75 px high.
+    const CGFloat cardGap = 2.0, cardCorner = 12.0, zoneBar = 4.0, zoneBarX = 3.0;
     for (NSUInteger i = 0; i < shown.count; ++i) {
         const CGFloat cellX = (i % columns) * cellWidth;
         const CGFloat cellY = topPadding + (i / columns) * cellHeight;
@@ -204,7 +205,7 @@ API_AVAILABLE(ios(15.0))
         UIColor *valueColor = QZColor(shown[i][2], textColor);
         if (style) {
             // A zone colour as on a modern home tile: its bar and the value; "white" (no zone) - the text colour
-            const bool zoned = QColor(QString::fromUtf8(shown[i][2].UTF8String)).isValid() && ![shown[i][2] isEqualToString:@"white"];
+            const bool zoned = QZColor(shown[i][2], nil) && ![shown[i][2] isEqualToString:@"white"];
             if (!zoned) valueColor = textColor;
             const CGRect card = CGRectInset(CGRectMake(cellX, cellY, cellWidth, cellHeight), cardGap, cardGap);
             UIBezierPath *cardPath = [UIBezierPath bezierPathWithRoundedRect:card cornerRadius:cardCorner];
