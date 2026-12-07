@@ -1733,18 +1733,31 @@ void homeform::floatingOpen() {
 
         QAndroidJniObject javaHtmlFile = QAndroidJniObject::fromString(htmlFile);
         
-        QAndroidJniObject::callStaticMethod<void>(
-            "org/cagnulen/qdomyoszwift/FloatingHandler", "show", "(Landroid/content/Context;IIIILjava/lang/String;)V",
-            QtAndroid::androidContext().object(), 
+        // FloatingHandler.SHOWN (1), PERMISSION_SCREEN (2) or RESTRICTED (3); 0 if show() threw. Without
+        // the overlay permission no window opens, and the flag stays false, so the next tap opens it once
+        // allowed (the flag used to flip anyway, and that tap only "closed" the window that was not there)
+        jint shown = QAndroidJniObject::callStaticMethod<jint>(
+            "org/cagnulen/qdomyoszwift/FloatingHandler", "show", "(Landroid/content/Context;IIIILjava/lang/String;)I",
+            QtAndroid::androidContext().object(),
             settings.value("template_inner_QZWS_port", 6666).toInt(),
             settings.value(QZSettings::floating_width, QZSettings::default_floating_width).toInt(),
             settings.value(QZSettings::floating_height, QZSettings::default_floating_height).toInt(),
             settings.value(QZSettings::floating_transparency, QZSettings::default_floating_transparency).toInt(),
             javaHtmlFile.object<jstring>());
+        floating_open = (shown == 1);
+        if (shown == 3)
+            emit floatingPermissionRestricted();
     } else {
         QAndroidJniObject::callStaticMethod<void>("org/cagnulen/qdomyoszwift/FloatingHandler", "hide", "()V");
+        floating_open = false;
     }
-    floating_open = !floating_open;
+#endif
+}
+
+void homeform::floatingOpenPermission() {
+#ifdef Q_OS_ANDROID
+    QAndroidJniObject::callStaticMethod<void>("org/cagnulen/qdomyoszwift/FloatingHandler", "openOverlayPermission",
+                                              "(Landroid/content/Context;)V", QtAndroid::androidContext().object());
 #endif
 }
 

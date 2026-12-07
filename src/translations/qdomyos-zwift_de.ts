@@ -5157,6 +5157,34 @@ Darf QZ diesen Wert ändern?
         <translation>Nach neuerem Build suchen</translation>
     </message>
     <message>
+        <source>Allow the Floating Window</source>
+        <translation>Schwebendes Fenster erlauben</translation>
+    </message>
+    <message>
+        <source>QZ was installed from an APK file, and Android 15 and later may not let it turn on Display over other apps.
+
+1. On the next screen, open qdomyos-zwift and turn on its switch.
+2. If Android says the setting is restricted: open Settings &gt; Apps &gt; qdomyos-zwift, tap ⋮ at the top right &gt; Allow restricted settings, then turn on the switch again.
+3. Tap the floating window button again.
+
+Open the permission screen?</source>
+        <translation>QZ wurde aus einer APK-Datei installiert, und ab Android 15 darf es Über anderen Apps einblenden möglicherweise nicht einschalten.
+
+1. Öffne auf dem nächsten Bildschirm qdomyos-zwift und schalte den Schalter ein.
+2. Wenn Android meldet, dass die Einstellung eingeschränkt ist: Öffne Einstellungen &gt; Apps &gt; qdomyos-zwift, tippe oben rechts auf ⋮ &gt; Eingeschränkte Einstellungen zulassen und schalte den Schalter erneut ein.
+3. Tippe erneut auf die Schaltfläche für das schwebende Fenster.
+
+Bildschirm mit der Berechtigung öffnen?</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Öffnen</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Abbrechen</translation>
+    </message>
+    <message>
         <source>Fake device (%1) is active. If this was unintentional, disable it in Settings.</source>
         <translation>Das simulierte Gerät (%1) ist aktiv. Falls dies unbeabsichtigt ist, deaktiviere es in den Einstellungen.</translation>
     </message>

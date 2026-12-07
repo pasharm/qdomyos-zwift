@@ -1458,6 +1458,35 @@ ApplicationWindow {
         }
     }
 
+    // Android 15+ blocks the overlay permission of QZ installed from an APK file ("restricted setting"):
+    // the switch on the permission screen does nothing until restricted settings are allowed in App info,
+    // and the menu item for it appears only after Android has shown its own "restricted" dialog once
+    // (homeform::floatingPermissionRestricted). Whether the user has already allowed them an app cannot read,
+    // so the box shows on every tap without the permission and says "may": step 2 is only for that dialog.
+    // Android Settings list QZ by its application label,
+    // qdomyos-zwift (AndroidManifest.xml); the item names are those of Android Settings (AOSP strings
+    // system_alert_window_settings, app_restricted_settings_lockscreen_title), so translations use the
+    // names Android shows in that language
+    UiMessageDialog {
+        id: popupFloatingRestricted
+        text: qsTr("Allow the Floating Window")
+        informativeText: qsTr("QZ was installed from an APK file, and Android 15 and later may not let it turn on Display over other apps.\n\n1. On the next screen, open qdomyos-zwift and turn on its switch.\n2. If Android says the setting is restricted: open Settings > Apps > qdomyos-zwift, tap ⋮ at the top right > Allow restricted settings, then turn on the switch again.\n3. Tap the floating window button again.\n\nOpen the permission screen?")
+        buttons: (MessageDialog.Yes | MessageDialog.No)
+        yesText: qsTr("Open")
+        noText: qsTr("Cancel")
+        onYesClicked: rootItem.floatingOpenPermission()
+        onNoClicked: this.visible = false
+        visible: false
+    }
+
+    Connections {
+        target: rootItem
+        ignoreUnknownSignals: true
+        function onFloatingPermissionRestricted() {
+            popupFloatingRestricted.open()
+        }
+    }
+
     // a new workout history database was started (first start, reinstall, database removed):
     // the workouts of a previous install may still be in the QZ folder, hidden from the app
     UiMessageDialog {

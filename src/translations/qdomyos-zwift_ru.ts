@@ -5149,6 +5149,34 @@ No: QZ turns on Without Wheel Diameter Protocol (Settings &gt; Bike Options &gt;
         <translation>Проверить новую сборку</translation>
     </message>
     <message>
+        <source>Allow the Floating Window</source>
+        <translation>Разрешите плавающее окно</translation>
+    </message>
+    <message>
+        <source>QZ was installed from an APK file, and Android 15 and later may not let it turn on Display over other apps.
+
+1. On the next screen, open qdomyos-zwift and turn on its switch.
+2. If Android says the setting is restricted: open Settings &gt; Apps &gt; qdomyos-zwift, tap ⋮ at the top right &gt; Allow restricted settings, then turn on the switch again.
+3. Tap the floating window button again.
+
+Open the permission screen?</source>
+        <translation>QZ установлен из файла APK, и Android 15 и новее могут не дать ему включить Поверх других приложений.
+
+1. На следующем экране откройте qdomyos-zwift и включите переключатель.
+2. Если Android сообщит, что настройка ограничена: откройте Настройки &gt; Приложения &gt; qdomyos-zwift, нажмите ⋮ справа вверху &gt; Разрешить доступ к настройкам и снова включите переключатель.
+3. Снова нажмите кнопку плавающего окна.
+
+Открыть экран разрешения?</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Открыть</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Отмена</translation>
+    </message>
+    <message>
         <source>Fake device (%1) is active. If this was unintentional, disable it in Settings.</source>
         <translation>Виртуальное устройство (%1) активно. Если вы включили его случайно, отключите его в настройках.</translation>
     </message>

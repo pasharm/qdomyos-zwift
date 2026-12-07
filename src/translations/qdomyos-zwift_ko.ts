@@ -5146,6 +5146,34 @@ QZ가 이 값을 변경하도록 허용하시겠습니까?
         <translation>새 빌드 확인</translation>
     </message>
     <message>
+        <source>Allow the Floating Window</source>
+        <translation>플로팅 창 허용</translation>
+    </message>
+    <message>
+        <source>QZ was installed from an APK file, and Android 15 and later may not let it turn on Display over other apps.
+
+1. On the next screen, open qdomyos-zwift and turn on its switch.
+2. If Android says the setting is restricted: open Settings &gt; Apps &gt; qdomyos-zwift, tap ⋮ at the top right &gt; Allow restricted settings, then turn on the switch again.
+3. Tap the floating window button again.
+
+Open the permission screen?</source>
+        <translation>QZ가 APK 파일로 설치되어 Android 15 이상에서는 다른 앱 위에 표시를 켜지 못할 수 있습니다.
+
+1. 다음 화면에서 qdomyos-zwift를 열고 스위치를 켜세요.
+2. Android가 설정이 제한되었다고 알려 주면: 설정 &gt; 앱 &gt; qdomyos-zwift를 열고 오른쪽 상단의 ⋮ &gt; 제한된 설정 허용을 탭한 다음 스위치를 다시 켜세요.
+3. 플로팅 창 버튼을 다시 탭하세요.
+
+권한 화면을 여시겠습니까?</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>열기</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>취소</translation>
+    </message>
+    <message>
         <source>Fake device (%1) is active. If this was unintentional, disable it in Settings.</source>
         <translation>가상 기기(%1)가 활성화되었습니다. 의도한 설정이 아니라면 설정에서 비활성화하세요.</translation>
     </message>

@@ -4868,6 +4868,34 @@ No: QZ turns on Without Wheel Diameter Protocol (Settings &gt; Bike Options &gt;
 Αν επιλέξετε Όχι, το QZ ενεργοποιεί το Without Wheel Diameter Protocol (Ρυθμίσεις &gt; Επιλογές ποδηλάτου &gt; Επιλογές Wahoo) και οι εικονικές ταχύτητες λειτουργούν μέσω της κλίσης. Αν επιλέξετε Ναι, μπορείτε να επαναφέρετε την αλλαγή αργότερα: ενεργοποιήστε αυτήν την επιλογή και, με συνδεδεμένο το προπονητήριο, πατήστε Restore Default Setting to the Trainer.</translation>
     </message>
     <message>
+        <source>Allow the Floating Window</source>
+        <translation>Επιτρέψτε το αιωρούμενο παράθυρο</translation>
+    </message>
+    <message>
+        <source>QZ was installed from an APK file, and Android 15 and later may not let it turn on Display over other apps.
+
+1. On the next screen, open qdomyos-zwift and turn on its switch.
+2. If Android says the setting is restricted: open Settings &gt; Apps &gt; qdomyos-zwift, tap ⋮ at the top right &gt; Allow restricted settings, then turn on the switch again.
+3. Tap the floating window button again.
+
+Open the permission screen?</source>
+        <translation>Το QZ εγκαταστάθηκε από αρχείο APK, και το Android 15 και νεότερες εκδόσεις ενδέχεται να μην του επιτρέπουν να ενεργοποιήσει την Εμφάνιση πάνω σε άλλες εφαρμογές.
+
+1. Στην επόμενη οθόνη, ανοίξτε το qdomyos-zwift και ενεργοποιήστε τον διακόπτη του.
+2. Αν το Android πει ότι η ρύθμιση είναι περιορισμένη: ανοίξτε Ρυθμίσεις &gt; Εφαρμογές &gt; qdomyos-zwift, πατήστε ⋮ πάνω δεξιά &gt; Επιτρέπονται περιορισμένες ρυθμίσεις και ενεργοποιήστε ξανά τον διακόπτη.
+3. Πατήστε ξανά το κουμπί του αιωρούμενου παραθύρου.
+
+Άνοιγμα της οθόνης άδειας;</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Άνοιγμα</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Ακύρωση</translation>
+    </message>
+    <message>
         <source>Back</source>
         <translation>Πίσω</translation>
     </message>

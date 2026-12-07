@@ -4868,6 +4868,34 @@ No: QZ turns on Without Wheel Diameter Protocol (Settings &gt; Bike Options &gt;
 בחירה ב״לא״ תפעיל את Without Wheel Diameter Protocol (הגדרות &gt; אפשרויות אופניים &gt; אפשרויות Wahoo), וההילוכים הווירטואליים יפעלו באמצעות השיפוע. אם בחרת ״כן״, אפשר לבטל את השינוי בהמשך: הפעל את האפשרות הזאת, וכשמכשיר האימון מחובר לחץ על Restore Default Setting to the Trainer.</translation>
     </message>
     <message>
+        <source>Allow the Floating Window</source>
+        <translation>אפשרו את החלון הצף</translation>
+    </message>
+    <message>
+        <source>QZ was installed from an APK file, and Android 15 and later may not let it turn on Display over other apps.
+
+1. On the next screen, open qdomyos-zwift and turn on its switch.
+2. If Android says the setting is restricted: open Settings &gt; Apps &gt; qdomyos-zwift, tap ⋮ at the top right &gt; Allow restricted settings, then turn on the switch again.
+3. Tap the floating window button again.
+
+Open the permission screen?</source>
+        <translation>QZ הותקן מקובץ APK, וייתכן ש-Android 15 ואילך לא יאפשרו לו להפעיל את הצגה מעל אפליקציות אחרות.
+
+1. במסך הבא, פתחו את qdomyos-zwift והפעילו את המתג שלו.
+2. אם Android מודיע שההגדרה מוגבלת: פתחו את הגדרות &gt; אפליקציות &gt; qdomyos-zwift, הקישו על ⋮ בפינה העליונה &gt; הרשאה להגדרות מוגבלות, ואז הפעילו שוב את המתג.
+3. הקישו שוב על כפתור החלון הצף.
+
+לפתוח את מסך ההרשאה?</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>פתח</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>ביטול</translation>
+    </message>
+    <message>
         <source>Back</source>
         <translation>חזרה</translation>
     </message>

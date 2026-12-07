@@ -5,6 +5,8 @@ import android.app.Activity;
 import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
+import android.content.pm.PackageInstaller;
+import android.content.pm.PackageManager;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
@@ -31,7 +33,15 @@ public class FloatingHandler {
     static public int _alpha;
     static public String _htmlPage = "floating.htm";
 
-    public static void show(Context context, int port, int width, int height, int transparency, String htmlPage) {
+    // What show() did (homeform::floatingOpen): the window opened; the overlay permission is missing and
+    // its system screen opened; or the permission is missing and Android blocks it ("restricted setting"),
+    // so nothing opened and QML explains how to allow it before openOverlayPermission(). Not 0: a Java
+    // exception in show() makes the JNI call return 0, and that must not read as an open window
+    public static final int SHOWN = 1;
+    public static final int PERMISSION_SCREEN = 2;
+    public static final int RESTRICTED = 3;
+
+    public static int show(Context context, int port, int width, int height, int transparency, String htmlPage) {
         _context = context;
         _port = port;
         _width = width;
@@ -43,10 +53,37 @@ public class FloatingHandler {
             if (_intent == null)
                 _intent = new Intent(context, FloatingWindowGFG.class);
             context.startService(_intent);
-        } else {
-            Intent intent = new Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:" + _context.getPackageName()));
-            Activity a = (Activity) _context;
-            a.startActivityForResult(intent, -1);
+            return SHOWN;
+        }
+        if (isOverlayRestricted(context)) {
+            QLog.d("FloatingHandler", "overlay permission missing, restricted setting (installed from an APK file)");
+            return RESTRICTED;
+        }
+        openOverlayPermission(context);
+        return PERMISSION_SCREEN;
+    }
+
+    public static void openOverlayPermission(Context context) {
+        Intent intent = new Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:" + context.getPackageName()));
+        Activity a = (Activity) context;
+        a.startActivityForResult(intent, -1);
+    }
+
+    // Android 15 and later block the overlay permission of an app installed from an APK file: its switch
+    // shows "restricted setting" until the user allows restricted settings in App info (the enhanced
+    // confirmation of packages/modules/Permission guards OPSTR_SYSTEM_ALERT_WINDOW since Android 15, and
+    // treats the package sources "local file" and "downloaded file" as untrusted). Whether the user has
+    // already allowed them is not readable by an app (the app op ACCESS_RESTRICTED_SETTINGS needs
+    // MANAGE_APPOPS to read), so this tells only that the block may be there.
+    private static boolean isOverlayRestricted(Context context) {
+        if (Build.VERSION.SDK_INT < 35)
+            return false;
+        try {
+            int source = context.getPackageManager().getInstallSourceInfo(context.getPackageName()).getPackageSource();
+            return source == PackageInstaller.PACKAGE_SOURCE_LOCAL_FILE
+                    || source == PackageInstaller.PACKAGE_SOURCE_DOWNLOADED_FILE;
+        } catch (PackageManager.NameNotFoundException e) {
+            return false;
         }
     }
 

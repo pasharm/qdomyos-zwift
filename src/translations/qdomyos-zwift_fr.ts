@@ -5157,6 +5157,34 @@ Autoriser QZ à modifier cette valeur ?
         <translation>Rechercher une version plus récente</translation>
     </message>
     <message>
+        <source>Allow the Floating Window</source>
+        <translation>Autoriser la fenêtre flottante</translation>
+    </message>
+    <message>
+        <source>QZ was installed from an APK file, and Android 15 and later may not let it turn on Display over other apps.
+
+1. On the next screen, open qdomyos-zwift and turn on its switch.
+2. If Android says the setting is restricted: open Settings &gt; Apps &gt; qdomyos-zwift, tap ⋮ at the top right &gt; Allow restricted settings, then turn on the switch again.
+3. Tap the floating window button again.
+
+Open the permission screen?</source>
+        <translation>QZ a été installé à partir d&apos;un fichier APK, et Android 15 et versions ultérieures peuvent l&apos;empêcher d&apos;activer Superposition sur d&apos;autres applis.
+
+1. Sur l&apos;écran suivant, ouvrez qdomyos-zwift et activez son interrupteur.
+2. Si Android indique que le paramètre est restreint : ouvrez Paramètres &gt; Applications &gt; qdomyos-zwift, appuyez sur ⋮ en haut à droite &gt; Autoriser les paramètres restreints, puis réactivez l&apos;interrupteur.
+3. Appuyez à nouveau sur le bouton de la fenêtre flottante.
+
+Ouvrir l&apos;écran de l&apos;autorisation ?</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Ouvrir</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Annuler</translation>
+    </message>
+    <message>
         <source>Fake device (%1) is active. If this was unintentional, disable it in Settings.</source>
         <translation>L&apos;appareil simulé (%1) est actif. Si ce n&apos;était pas voulu, désactivez-le dans les paramètres.</translation>
     </message>

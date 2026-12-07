@@ -5149,6 +5149,34 @@ Povolit QZ tuto hodnotu měnit?
         <translation>Zkontrolovat novější sestavení</translation>
     </message>
     <message>
+        <source>Allow the Floating Window</source>
+        <translation>Povolte plovoucí okno</translation>
+    </message>
+    <message>
+        <source>QZ was installed from an APK file, and Android 15 and later may not let it turn on Display over other apps.
+
+1. On the next screen, open qdomyos-zwift and turn on its switch.
+2. If Android says the setting is restricted: open Settings &gt; Apps &gt; qdomyos-zwift, tap ⋮ at the top right &gt; Allow restricted settings, then turn on the switch again.
+3. Tap the floating window button again.
+
+Open the permission screen?</source>
+        <translation>QZ byl nainstalován ze souboru APK a Android 15 a novější mu nemusí dovolit zapnout Zobrazení přes ostatní aplikace.
+
+1. Na další obrazovce otevřete qdomyos-zwift a zapněte jeho přepínač.
+2. Pokud Android oznámí, že je nastavení omezené: otevřete Nastavení &gt; Aplikace &gt; qdomyos-zwift, klepněte na ⋮ vpravo nahoře &gt; Povolit omezená nastavení a přepínač zapněte znovu.
+3. Znovu klepněte na tlačítko plovoucího okna.
+
+Otevřít obrazovku oprávnění?</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Otevřít</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Zrušit</translation>
+    </message>
+    <message>
         <source>Fake device (%1) is active. If this was unintentional, disable it in Settings.</source>
         <translation>Simulované zařízení (%1) je aktivní. Pokud to nebylo záměrné, vypněte ho v Nastavení.</translation>
     </message>
