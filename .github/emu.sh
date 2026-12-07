@@ -62,6 +62,24 @@ overlay() {
   say "overlay: $(adb shell appops get "$PKG" SYSTEM_ALERT_WINDOW < /dev/null 2>&1 | tr -d '\r' | head -n 1)"
 }
 
+# calm_down: before a start of QZ, the 1 min load of the emulator below 2 per core (150 s at most). Run 47924594023
+# attempt 2: load 33 a minute after the boot - Pixel Launcher "isn't responding" and QZ ANR "No response to
+# onStartJob" at its first start (master too, run 47917781711); attempt 1 of the same code - no ANR
+calm_down() {
+  local cores lim l i
+  cores=$(adb shell nproc < /dev/null 2>/dev/null | tr -d '\r')
+  lim=$(( ${cores:-2} * 2 ))
+  for i in $(seq 1 30); do
+    l=$(adb shell cat /proc/loadavg < /dev/null 2>/dev/null | cut -d' ' -f1 | cut -d. -f1)
+    if [ "${l:-99}" -lt "$lim" ]; then
+      say "load $l (limit $lim) after $(( (i - 1) * 5 )) s"
+      return 0
+    fi
+    emu_sleep 5
+  done
+  near load "the load still $l (limit $lim) after 150 s"
+}
+
 # window_low: the floating window opens at the top left (FloatingWindowGFG: gravity TOP|LEFT, x 0, y 0) over the
 # button - run 47917781711, the next tap went into the window; `input swipe` does not drag it (run 47921397977).
 # Its saved place instead: SharedPreferences "FloatingWindowGFG", read by the service when it starts. Written
@@ -126,6 +144,7 @@ windows_check() {
 perm_case() {
   local c=$1 modern=$2 lang=$3 src=$4 taps
   overlay default
+  calm_down
   start_case "$c" $CONF_COMMON app_language="$lang" ui_modern="$modern" ui_theme_mode=light || return 1
   shot "$c-1-home"
   if box_expected "$src"; then
@@ -178,6 +197,7 @@ perm_case() {
 classic_case() {
   local c=$1
   overlay default
+  calm_down
   start_case "$c" $CONF_COMMON app_language=en ui_modern=false || return 1
   if [ "${EMU_API:-0}" -lt 35 ]; then
     say "$c: API $EMU_API - no box below 35 (perm_case covers it)"
@@ -206,6 +226,7 @@ classic_case() {
 ru_case() {
   local c=$1
   overlay default
+  calm_down
   start_case "$c" $CONF_COMMON app_language=ru ui_modern=true ui_theme_mode=light || return 1
   if [ "${EMU_API:-0}" -lt 35 ]; then
     say "$c: API $EMU_API - no box below 35"
