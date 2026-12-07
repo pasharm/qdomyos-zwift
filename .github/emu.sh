@@ -31,7 +31,8 @@ th_case() {
   shift 2
   start_case "$c" "$@" app_language=th applewatch_fakedevice=true || return 1
   survey_page "$c-home" 6
-  thai_check "survey-$c-home-01"
+  # survey frames are numbered by seq -w: no leading zero below 10 frames
+  thai_check "survey-$c-home-1"
   [ -n "$zoom" ] && return 0
   open_drawer "$SET_ENTRY_RX" || return 1
   settle
@@ -39,7 +40,7 @@ th_case() {
   thai_check "$c-menu"
   tap_ui "$SET_ENTRY_RX" "$SET_PAGE_RX" || return 1
   survey_page "$c-settings" 8
-  thai_check "survey-$c-settings-01"
+  thai_check "survey-$c-settings-1"
 }
 
 emu_init
