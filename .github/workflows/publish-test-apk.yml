@@ -48,7 +48,7 @@ permissions:
 
 jobs:
   publish:
-    if: github.event_name == 'push' && github.actor == 'pasharm'
+    if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.actor == 'pasharm'
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -119,7 +119,7 @@ jobs:
           set -euo pipefail
           apk=$(find apk -type f -name '*.apk')
           name=$(basename "$apk")
-          url="https://github.com/$GITHUB_REPOSITORY/releases/download/test-5/$name"
+          url="https://github.com/$GITHUB_REPOSITORY/releases/download/test-${{ inputs.issue || '5' }}/$name"
           curl -fsSL -o direct.apk "$url"
           a=$(sha256sum "$apk" | cut -d ' ' -f 1)
           b=$(sha256sum direct.apk | cut -d ' ' -f 1)
