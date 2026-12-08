@@ -1,0 +1,29 @@
+# Test only (T-879): the author's before/after comparison for the Finnish translation PR -
+# master 6c018fb55 (run 47946680170, test/t876-base: master + CI trim) against the PR branch
+# e1a32e13d (run 47950635770, test/t879-final: the PR commit + the same CI trim), 100 % and 170 % text.
+# The scenario module is translation_fi (a copy of T-876's translation_vi with Finnish labels).
+name: T-879 UI comparison
+on:
+  push:
+    branches:
+      - 'test/t879-uicmp'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  compare:
+    strategy:
+      fail-fast: false
+      matrix:
+        font_scale: [1.0, 1.7]
+    uses: ./.github/workflows/ui-comparison.yml
+    with:
+      scenario: translation_fi
+      before_run: '47946680170'
+      before_sha: 'bdcfd569989433132124f222d4af64b072958133'
+      before_source_sha: 'bdcfd569989433132124f222d4af64b072958133'
+      after_run: '47950635770'
+      after_sha: 'facd1b221c6522061fbbda601276a4dd6538cb1a'
+      after_source_sha: 'facd1b221c6522061fbbda601276a4dd6538cb1a'
+      api_level: 36
+      font_scale: ${{ matrix.font_scale }}
