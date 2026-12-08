@@ -20,8 +20,8 @@ jobs:
       before_run: '47946680170'
       before_sha: 'bdcfd569989433132124f222d4af64b072958133'
       before_source_sha: 'bdcfd569989433132124f222d4af64b072958133'
-      after_run: '47947400473'
-      after_sha: 'c7cbb3b811ab48a6a1d24d34a31c2c548e66be3d'
-      after_source_sha: 'c7cbb3b811ab48a6a1d24d34a31c2c548e66be3d'
+      after_run: '47957203582'
+      after_sha: '9dec858777388e1fc9daeca283187c456d7730fb'
+      after_source_sha: '9dec858777388e1fc9daeca283187c456d7730fb'
       api_level: 36
       font_scale: ${{ matrix.font_scale }}
