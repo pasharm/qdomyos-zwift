@@ -67,8 +67,7 @@ freebeatbike::freebeatbike(bool noWriteResistance, bool noHeartService, int8_t b
 #endif
     const QString tabletId = freebeat::tabletId(productId, buildId);
     model = freebeat::modelFromTabletId(tabletId);
-    QString freebeatSerialPort = freebeat::uartPort(
-        tabletId, settings.value(QZSettings::freebeat_serialport, QZSettings::default_freebeat_serialport).toString());
+    QString freebeatSerialPort = freebeat::uartPort(tabletId);
     qDebug() << "freebeatbike: tablet id" << tabletId << "model"
              << (model == freebeat::Model::Boom ? "Boom Bike" : "Lit Bike") << "port" << freebeatSerialPort;
 

@@ -7,7 +7,7 @@ Key smali files: `UsbParseData.smali`, `UsbParseData$ParseAction.smali`, `Serial
 
 | Parameter | Value |
 |-----------|-------|
-| Interface | Internal UART on the bike's Android tablet: `/dev/ttyS4` (firmware `ro.build.id` NHG50K Lit Bike, NHG51K Boom Bike), `/dev/ttyS0` (`ro.product.id` NHG49K Lit Bike). Other firmwares: QZ uses the configured `/dev` path, else `/dev/ttyS4` (the app's own list for older firmwares is not copied) |
+| Interface | Internal UART on the bike's Android tablet: `/dev/ttyS4` (firmware `ro.build.id` NHG50K Lit Bike, NHG51K Boom Bike), `/dev/ttyS0` (`ro.product.id` NHG49K Lit Bike). Other firmwares: QZ opens `/dev/ttyS4` as before (the app's own list for older firmwares is not copied) |
 | Baud rate | 9600 bps |
 | Frame | 8N1 |
 | Library | `libserial_port.so` (JNI wrapper of `android-serialport-api`) |

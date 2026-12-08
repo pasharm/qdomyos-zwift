@@ -144,35 +144,12 @@ inline Model modelFromTabletId(const QString &id) {
     return id == QStringLiteral("NHG51K") ? Model::Boom : Model::Lit;
 }
 
-// The port name goes into "su -c chmod" (FreebeatUSB), so only a plain /dev path is accepted.
-inline bool isPlainDevicePath(const QString &port) {
-    if (!port.startsWith(QStringLiteral("/dev/")) || port.contains(QStringLiteral(".."))) {
-        return false;
-    }
-    for (const QChar c : port) {
-        const ushort u = c.unicode();
-        const bool ok = (u >= 'a' && u <= 'z') || (u >= 'A' && u <= 'Z') || (u >= '0' && u <= '9') || u == '/' ||
-                        u == '_' || u == '-' || u == '.';
-        if (!ok) {
-            return false;
-        }
-    }
-    return true;
-}
-
-// UART of the bike controller: by tablet id for the three Freebeat firmwares the app
-// knows the port of (NHG49K, NHG50K, NHG51K), otherwise the configured /dev path,
-// otherwise /dev/ttyS4 as before.
-inline QString uartPort(const QString &id, const QString &configuredPort) {
+// UART of the bike controller by tablet id, as in the app: NHG49K -> /dev/ttyS0,
+// otherwise /dev/ttyS4 (NHG50K, NHG51K and the port QZ always opened before).
+// The Freebeat setting only enables the driver; its text is not used as a path.
+inline QString uartPort(const QString &id) {
     if (id == QStringLiteral("NHG49K")) {
         return QStringLiteral("/dev/ttyS0");
-    }
-    if (id == QStringLiteral("NHG50K") || id == QStringLiteral("NHG51K")) {
-        return QStringLiteral("/dev/ttyS4");
-    }
-    const QString port = configuredPort.trimmed();
-    if (isPlainDevicePath(port)) {
-        return port;
     }
     return QStringLiteral("/dev/ttyS4");
 }
