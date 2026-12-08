@@ -392,7 +392,7 @@ Would you like to enable the required services?</source>
     </message>
     <message>
         <source>Device connected</source>
-        <translation>เชื่อมต่ออุปกรณ์แล้ว</translation>
+        <translation>เชื่อมต่อแล้ว</translation>
     </message>
     <message>
         <source>Device not connected</source>
@@ -4719,7 +4719,7 @@ No: QZ keeps it as a treadmill and won&apos;t ask again (a bike can still be set
     </message>
     <message>
         <source>Workouts History</source>
-        <translation>ประวัติ​การออกกำลังกาย</translation>
+        <translation>ประวัติการฝึก</translation>
     </message>
     <message>
         <source>Swag Bag</source>
@@ -4739,7 +4739,7 @@ No: QZ keeps it as a treadmill and won&apos;t ask again (a bike can still be set
     </message>
     <message>
         <source>Workout Editor</source>
-        <translation>ตัวแก้ไข​การออกกำลังกาย</translation>
+        <translation>ตัวแก้ไขการฝึก</translation>
     </message>
     <message>
         <source>Save GPX</source>
