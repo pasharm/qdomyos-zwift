@@ -12,9 +12,10 @@ concurrency:
 
 jobs:
   ios-island:
-    runs-on: macos-26
-    # ~20 iPhone types, a boot and two screenshots each: ~1-2 min a type
-    timeout-minutes: 60
+    runs-on: macos-15-intel
+    # macos-26 (arm64) was not given in 15 min (capacity, run 48073773917). ~20 iPhone types, a boot and two
+    # screenshots each: ~2-4 min a type on x86_64
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
       - name: Measure the islands
