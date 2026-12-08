@@ -10,10 +10,22 @@ index 9a21989..2e658eb 100644
  
  QIOSPlatformAccessibility::QIOSPlatformAccessibility()
  {}
-@@ -129,12 +130,96 @@ static QT_MANGLE_NAMESPACE(QMacAccessibilityElement) *elementFor(QAccessibleInte
+@@ -129,12 +130,108 @@ static QT_MANGLE_NAMESPACE(QMacAccessibilityElement) *elementFor(QAccessibleInte
              withAccessibilityContainer:view];
  }
  
++// A dialog that is shown, by the visible property of its item: the state of a Qt Quick item is
++// invisible while its opacity is 0 (QAccessibleQuickItem::state()), and a Popup can fade in from 0 -
++// the combo box list of the Material style does - so the state is invisible right after it is shown.
++// So a dialog kept at opacity 0 on purpose counts as shown too.
++static bool isShownDialog(QAccessibleInterface *dialog)
++{
++    if (!dialog || !dialog->isValid() || !isScreenChangeObject(dialog))
++        return false;
++    const QVariant visible = dialog->object()->property("visible");
++    return visible.isValid() ? visible.toBool() : !dialog->state().invisible;
++}
++
 +// The element for VoiceOver in a dialog that is shown: its checked or selected element (the current
 +// entry of a combo box list), else its focused one, else its first one, depth first.
 +static QT_MANGLE_NAMESPACE(QMacAccessibilityElement) *dialogElement(QAccessibleInterface *dialog)
@@ -23,7 +35,7 @@ index 9a21989..2e658eb 100644
 +    QList<QAccessibleInterface *> stack{dialog};
 +    while (!stack.isEmpty()) {
 +        QAccessibleInterface *iface = stack.takeLast();
-+        if (!iface || !iface->isValid() || iface->state().invisible)
++        if (!iface || !iface->isValid() || (iface == dialog ? !isShownDialog(dialog) : iface->state().invisible))
 +            continue;
 +        if (auto *element = elementFor(iface)) {
 +            const QAccessible::State state = iface->state();
@@ -82,7 +94,7 @@ index 9a21989..2e658eb 100644
 +{
 +    dispatch_async(dispatch_get_main_queue(), ^{
 +        QAccessibleInterface *dialog = QAccessible::accessibleInterface(dialogId);
-+        const bool shown = dialog && dialog->isValid() && !dialog->state().invisible;
++        const bool shown = isShownDialog(dialog);
 +        if (id element = shown ? dialogElement(dialog) : nil)
 +            UIAccessibilityPostNotification(UIAccessibilityScreenChangedNotification, element);
 +        else if (shown && again)
@@ -107,7 +119,7 @@ index 9a21989..2e658eb 100644
      switch (event->type()) {
      case QAccessible::Focus:
          // 7a512d1267 (QTBUG-114608): there is no focus notification on iOS; the argument of
-@@ -144,16 +229,32 @@ void QIOSPlatformAccessibility::notifyAccessibilityUpdate(QAccessibleEvent *even
+@@ -144,16 +241,32 @@ void QIOSPlatformAccessibility::notifyAccessibilityUpdate(QAccessibleEvent *even
              UIAccessibilityPostNotification(UIAccessibilityLayoutChangedNotification, element);
          return;
      case QAccessible::ObjectCreated:
@@ -143,7 +155,7 @@ index 9a21989..2e658eb 100644
          invalidateCache(accessibleInterface);
          return;
      default:
-@@ -161,11 +262,13 @@ void QIOSPlatformAccessibility::notifyAccessibilityUpdate(QAccessibleEvent *even
+@@ -161,11 +274,13 @@ void QIOSPlatformAccessibility::notifyAccessibilityUpdate(QAccessibleEvent *even
      }
      invalidateCache(accessibleInterface);
      if (screenChange) {

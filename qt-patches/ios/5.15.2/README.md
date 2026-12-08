@@ -56,14 +56,17 @@ git apply -p1 qt-patches/ios/5.15.2/qtbase-qz-a11y-password-value.patch
 - `qtbase-qz-a11y-dialog-focus.patch` is a QDomyos-Zwift change on top of the
   two above: a dialog that is created posts no ScreenChanged; a dialog that is
   shown posts ScreenChanged with its checked, focused or first element, so
-  VoiceOver starts there and not at the top of the window.
+  VoiceOver starts there and not at the top of the window. A dialog counts as
+  shown by its `visible` property, not by its accessible state: a Popup can fade
+  in from opacity 0, and an item with opacity 0 has the invisible state.
 - `qtbase-qz-a11y-native-subviews.patch` is a QDomyos-Zwift change
   (QTBUG-138406, not fixed in Qt): a shown `WKWebView` of QtWebView is listed
   after the elements of the window, so VoiceOver reaches the web content (the
   workout summary); adding or removing one posts LayoutChanged.
 - `qtbase-qz-a11y-password-value.patch` is a QDomyos-Zwift change: a password
   field gives VoiceOver its `displayText` (the mask) instead of the password,
-  as Qt 6.5.6 does in qtdeclarative (`57c6168d00`, QTBUG-120097).
+  as Qt does in qtdeclarative since `57c6168d00` (QTBUG-120097; Qt 6.8, and
+  6.7.1 and 6.5.6 LTS by cherry-picks).
 
 Build the plugin with `tools/build_qios_uiscene.sh`. Set `BUILD_CONFIG=debug`
 to create the debug variant. The script defaults to the local Qt 5.15.2 iOS
