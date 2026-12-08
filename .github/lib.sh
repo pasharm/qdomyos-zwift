@@ -1,4 +1,4 @@
-# emu-lib: tools/emu/lib.sh sha 1e669a5f1f8f - edit there, then tools/emu/sync.py (T-505)
+# emu-lib: tools/emu/lib.sh sha 7f324df91569 - edit there, then tools/emu/sync.py (T-505)
 # Test only (T-505): the common functions of the emulator scenarios (.github/emu.sh of the emu branches).
 # One source: tools/emu/lib.sh of the work folder; tools/emu/sync.py copies it with uifind.py, emu_frame.py
 # and A11yDriver.java into .github/ of a branch. The scenario does
@@ -320,13 +320,22 @@ wait_ui() {
   return $rc
 }
 
-# wait_gone <regex> [seconds]: until no control with that name is on the screen
+# wait_gone <regex> [seconds]: until no control with that name is on the screen of the app. A screen of
+# another package (the launcher after a crash) is not "gone": "!! wait_gone …: the screen is not of the app", 1
+# (T-796, lesson 6: "the second tap closed the tooltip" passed with QZ fallen on iOS - its gone() had no such check)
 wait_gone() {
-  local secs=${2:-30} polls i
+  local secs=${2:-30} polls i pkg
   polls=$(( (secs + EMU_POLL - 1) / EMU_POLL ))
   [ "$polls" -ge 1 ] || polls=1
   for i in $(seq 1 "$polls"); do
-    dump && [ "$(uifind ui.xml --count "$1")" = 0 ] && return 0
+    if dump && [ "$(uifind ui.xml --count "$1")" = 0 ]; then
+      pkg=$(uifind ui.xml --package)
+      if [ -n "$pkg" ] && [ "$pkg" != "$PKG" ]; then
+        fail "wait_gone '$1': the screen is not of the app ($pkg on top)"
+        return 1
+      fi
+      return 0
+    fi
     [ "$i" -lt "$polls" ] && emu_sleep $((EMU_POLL > 2 ? EMU_POLL - 2 : 1))
   done
   return 1
@@ -530,6 +539,30 @@ ensure_app() {
     emu_sleep 3
   done
   fail "the app is not on top: $pkg"
+}
+
+# log_rate <check> <text> [sec] [max]: after the last action at most max lines with the text come to logcat in
+# sec seconds (default 5 and 5) - the screen settled. A frame and a dump do not show an endless loop of making
+# items, and still gives only "~~ near moving" on it (qml_quiet sees only QML warnings, a loop writes none):
+# T-784, lesson 4 - the footer of a GridView deeper than two rows under the last tile, ~25 "qml: completed"
+# a second (the log of the delegate in Home.qml) with the first commit. A change of a list or grid (header or
+# footer, the model replaced, cacheBuffer) - drag with no flick to the very end and log_rate on the line of
+# its delegate. 1 on a loop and when the device gives no time (date) - the count is the check.
+log_rate() {
+  local chk=$1 text=$2 sec=${3:-5} max=${4:-5} ts n
+  ts=$(adb shell "date '+%m-%d %H:%M:%S.000'" < /dev/null 2>/dev/null | tr -d '\r')
+  if [ -z "$ts" ]; then
+    fail "check $chk: no time of the device (date) - \"$text\" not counted"
+    return 1
+  fi
+  emu_sleep "$sec"
+  n=$(adb logcat -d -T "$ts" < /dev/null 2>/dev/null | grep -cF -- "$text")
+  if [ "$n" -le "$max" ]; then
+    say "check $chk: \"$text\" $n times in $sec s from $ts (at most $max) - the screen settled: OK"
+    return 0
+  fi
+  fail "check $chk: \"$text\" $n times in $sec s from $ts (more than $max) - the screen does not settle (a loop of making items?)"
+  return 1
 }
 
 # still [tries]: the screen does not move - two dumps of the same layout (class and place of every node)
@@ -942,6 +975,13 @@ scroll_past_why() {
   fi
 }
 
+# page_still <a.xml> <b.xml>: the page did not move between two dumps - the same nodes, texts and names up to
+# numbers (emu_frame.py same --ignore-digits): the home page ticks its clock and elapsed time every second, and
+# by the plain `same` its top or end never came (T-776, lesson 3: 16 false "the page still moves" per API, T-808)
+page_still() {
+  "$EMU_PY" "$EMU_GH/emu_frame.py" same "$1" "$2" --ignore-digits
+}
+
 # scroll_to <regex> [swipes] [uifind options] [--exact]: swipe the page until the control is on the screen.
 # The end of the page - the layout did not change after a swipe. Not reached - a frame not-reached-<time>, "!!"
 # Goes toward the end of the page only (up only for a row under a pinned header): from below the row - after
@@ -987,7 +1027,7 @@ scroll_to() {
     esac
     # the end: the same nodes with the same texts (by the layout only, rows of one height scrolled by
     # whole rows would look like the end)
-    if dump && "$EMU_PY" "$EMU_GH/emu_frame.py" same .emu_s.xml ui.xml; then
+    if dump && page_still .emu_s.xml ui.xml; then
       # at the end from the first look: the row may be above - scroll_to never goes back up (T-675, lesson 1:
       # the second size after the survey of the first, 45047414549)
       if [ "$i" = 1 ]; then
@@ -1011,7 +1051,7 @@ scroll_top() {
     dump || return 1
     cp ui.xml .emu_s.xml
     swipe_page down
-    dump && "$EMU_PY" "$EMU_GH/emu_frame.py" same .emu_s.xml ui.xml && return 0
+    dump && page_still .emu_s.xml ui.xml && return 0
   done
   fail "scroll to the top: the page still moves after ${1:-15} swipes"
 }
@@ -1029,18 +1069,18 @@ survey_page() {
     shot "survey-$1-$i"
     cp "dumps/survey-$1-$i.xml" .emu_s.xml 2>/dev/null || { fail "survey $1: no dump of screen $i"; return 1; }
     swipe_page up exact
-    if dump && "$EMU_PY" "$EMU_GH/emu_frame.py" same .emu_s.xml ui.xml; then
+    if dump && page_still .emu_s.xml ui.xml; then
       # not moved is not yet the end: a control under the finger may take the drag (T-505 pilot 8, API 35:
       # x 720 on "order index" of the tiles page, the survey ended at 5 of 24 screens) - once more by the
       # middle of the screen (exact goes by the label column x 300). The column chosen by the scenario
       # (EMU_SWIPE_X) stays: x 720 was the "+" of a SpinBox at the end of gears.qml, the retry changed the
       # value and the end was never seen (T-561, 43733376642)
       EMU_SWIPE_X=${EMU_SWIPE_X:-720} swipe_page up exact
-      if dump && "$EMU_PY" "$EMU_GH/emu_frame.py" same .emu_s.xml ui.xml; then
+      if dump && page_still .emu_s.xml ui.xml; then
         # the end is proved by a move back: a page that goes neither way is a swipe that does not work
         # (T-505, lesson 2: pilot 9 "ended" at 9 of 24 screens on a switch row), not its end
         swipe_page down exact
-        if dump && ! "$EMU_PY" "$EMU_GH/emu_frame.py" same .emu_s.xml ui.xml; then
+        if dump && ! page_still .emu_s.xml ui.xml; then
           say "survey $1: end of the page at $i"
           return 0
         fi

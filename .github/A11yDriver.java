@@ -1,4 +1,4 @@
-// emu-lib: tools/emu/A11yDriver.java sha f6393f1f6c5a - edit there, then tools/emu/sync.py (T-505)
+// emu-lib: tools/emu/A11yDriver.java sha 2d2c7148cb73 - edit there, then tools/emu/sync.py (T-505)
 // Test only (T-222, T-487; one source since T-505: tools/emu/A11yDriver.java of the work folder, copied
 // into .github/ of a branch by tools/emu/sync.py): send the app the accessibility actions TalkBack sends,
 // without TalkBack (or with it on, see --keep; the image has Google TalkBack 15). Runs through app_process
@@ -9,6 +9,10 @@
 //   step: list | sleep:<ms> | find:<desc> | focus:<desc> | click:<desc> | fwd:<desc> | back:<desc>
 //         | swipe:right|left|up|down | dtap | dtap:<desc> | touch:<desc> | touchat:<x>,<y> | focused | mark:<text>
 //         | click=<name> | fwd@<x>,<y> | drag@<x>,<y1>,<y2> | tswipe:right|left|up|down
+//         | settext:<desc>=<text> | select:<desc>=<start>,<end> | paste:<desc> | cut:<desc> | copy:<desc>
+//         | clearfocus:<desc> | inputfocused
+// settext/select/paste/cut/copy/clearfocus: the editing actions of Voice Access (T-749), see editAction().
+// inputfocused: the node findFocus(FOCUS_INPUT) gives, where a service types (T-749).
 // touchat: a resting finger at a point, for a node with no description in the tree.
 // tswipe:<dir>: a swipe timed - "moved after <ms> ms" from the end of the stroke to TalkBack's focus on
 // another node (polled every 20 ms), or "no change in 5000 ms" (T-560: the cost of the app's node answers).
@@ -24,6 +28,7 @@
 // real TalkBack; then the gesture steps go to its touch explorer, as a finger would, and after
 // each gesture the text of TalkBack's speech overlay (its "display speech output") is printed
 // as "said:", with a screenshot in /data/local/tmp/tbshots.
+// In both modes each TYPE_ANNOUNCEMENT event is printed as it comes: "announced: <package>: <text>".
 import android.os.HandlerThread;
 import android.os.Looper;
 import android.os.SystemClock;
@@ -34,6 +39,7 @@ import android.view.MotionEvent;
 import android.accessibilityservice.AccessibilityServiceInfo;
 import android.app.UiAutomation;
 import android.graphics.Bitmap;
+import android.view.accessibility.AccessibilityEvent;
 import android.view.accessibility.AccessibilityWindowInfo;
 import java.io.FileOutputStream;
 import java.util.LinkedHashSet;
@@ -68,6 +74,24 @@ public class A11yDriver {
         } else {
             UiAutomation.class.getMethod("connect").invoke(automation);
         }
+        // every announcement (View.announceForAccessibility) as it comes, between the lines of the steps: a toast the
+        // app says to the screen reader (T-749). The connection gets all the event types (TYPES_ALL_MASK,
+        // UiAutomationConnection.java:637 of android-15.0.0_r1)
+        automation.setOnAccessibilityEventListener(new UiAutomation.OnAccessibilityEventListener() {
+            @Override
+            public void onAccessibilityEvent(AccessibilityEvent event) {
+                if (event.getEventType() != AccessibilityEvent.TYPE_ANNOUNCEMENT) {
+                    return;
+                }
+                StringBuilder text = new StringBuilder();
+                for (CharSequence part : event.getText()) {
+                    text.append(part);
+                }
+                String line = "announced: " + event.getPackageName() + ": " + text;
+                Log.i("A11yDriver", line);
+                System.out.println(line);
+            }
+        });
         Thread.sleep(1500);
         try {
             for (int i = first; i < args.length; i++) {
@@ -159,6 +183,14 @@ public class A11yDriver {
             printFocused(step);
             return;
         }
+        if (verb.equals("inputfocused")) {
+            // the node with the input focus, as a service that types into the focused field finds it
+            // (Voice Access, T-749): findFocus(FOCUS_INPUT) from the root of the active window
+            AccessibilityNodeInfo top = automation.getRootInActiveWindow();
+            AccessibilityNodeInfo input = top == null ? null : top.findFocus(AccessibilityNodeInfo.FOCUS_INPUT);
+            System.out.println(step + ": input focus " + (input == null ? "NONE" : describe(input) + " " + fieldText(input)));
+            return;
+        }
         if (verb.equals("touchat")) {
             // touch exploration at a point: for a row with no name in the tree (T-514: the classic
             // program rows - an empty delegate text, the name Text not in the tree)
@@ -182,7 +214,17 @@ public class A11yDriver {
             list(root, 0);
             return;
         }
-        AccessibilityNodeInfo node = find(root, arg);
+        // settext:<desc>=<text>, select:<desc>=<start>,<end>: the node by the part before the first "="
+        String desc = arg;
+        String value = null;
+        if (verb.equals("settext") || verb.equals("select")) {
+            int eq = arg.indexOf('=');
+            if (eq >= 0) {
+                desc = arg.substring(0, eq);
+                value = arg.substring(eq + 1);
+            }
+        }
+        AccessibilityNodeInfo node = find(root, desc);
         if (node == null) {
             System.out.println(step + ": NOT FOUND");
             printWindows(step);
@@ -201,6 +243,11 @@ public class A11yDriver {
             stroke(bounds.centerX(), bounds.centerY(), bounds.centerX() + 4, bounds.centerY() + 4, 600);
             listen(step, 2500);
             printFocused(step);
+            return;
+        }
+        if (verb.equals("settext") || verb.equals("select") || verb.equals("paste") || verb.equals("cut")
+                || verb.equals("copy") || verb.equals("clearfocus")) {
+            editAction(step, verb, desc, value, node);
             return;
         }
         int action;
@@ -222,6 +269,56 @@ public class A11yDriver {
         AccessibilityNodeInfo after = find(automation.getRootInActiveWindow(), arg);
         System.out.println(step + ": returned " + result + ", after "
                 + (after == null ? "NOT FOUND by the same start" : describe(after)));
+    }
+
+    // The editing actions Voice Access sends a text field (T-749, fix 3b), without Voice Access: settext
+    // (ACTION_SET_TEXT), select (ACTION_SET_SELECTION, <start>,<end>), paste, cut, copy, clearfocus
+    // (ACTION_CLEAR_FOCUS). Which action a spoken command becomes is from Android's API, not seen from
+    // Voice Access itself. Prints the answer and the field's text and selection before and after
+    private static void editAction(String step, String verb, String desc, String value, AccessibilityNodeInfo node)
+            throws Exception {
+        android.os.Bundle args = null;
+        int action;
+        if (verb.equals("settext")) {
+            action = AccessibilityNodeInfo.ACTION_SET_TEXT;
+            args = new android.os.Bundle();
+            args.putCharSequence(AccessibilityNodeInfo.ACTION_ARGUMENT_SET_TEXT_CHARSEQUENCE, value == null ? "" : value);
+        } else if (verb.equals("select")) {
+            action = AccessibilityNodeInfo.ACTION_SET_SELECTION;
+            int comma = value == null ? -1 : value.indexOf(',');
+            if (comma < 0) {
+                System.out.println(step + ": BAD STEP (select:<desc>=<start>,<end>)");
+                return;
+            }
+            args = new android.os.Bundle();
+            args.putInt(AccessibilityNodeInfo.ACTION_ARGUMENT_SELECTION_START_INT,
+                    Integer.parseInt(value.substring(0, comma).trim()));
+            args.putInt(AccessibilityNodeInfo.ACTION_ARGUMENT_SELECTION_END_INT,
+                    Integer.parseInt(value.substring(comma + 1).trim()));
+        } else if (verb.equals("paste")) {
+            action = AccessibilityNodeInfo.ACTION_PASTE;
+        } else if (verb.equals("cut")) {
+            action = AccessibilityNodeInfo.ACTION_CUT;
+        } else if (verb.equals("copy")) {
+            action = AccessibilityNodeInfo.ACTION_COPY;
+        } else {
+            action = AccessibilityNodeInfo.ACTION_CLEAR_FOCUS;
+        }
+        System.out.println(step + ": before " + describe(node) + " " + fieldText(node));
+        boolean result = args == null ? node.performAction(action) : node.performAction(action, args);
+        Thread.sleep(1000);
+        AccessibilityNodeInfo top = automation.getRootInActiveWindow();
+        AccessibilityNodeInfo after = top == null ? null : find(top, desc);
+        if (after != null) {
+            after.refresh();
+        }
+        System.out.println(step + ": returned " + result + ", after "
+                + (after == null ? "NOT FOUND by the same start" : describe(after) + " " + fieldText(after)));
+    }
+
+    private static String fieldText(AccessibilityNodeInfo node) {
+        return "text='" + node.getText() + "' selection=" + node.getTextSelectionStart() + ","
+                + node.getTextSelectionEnd() + " editable=" + node.isEditable() + " focused=" + node.isFocused();
     }
 
     // What TalkBack shows of its speech during ms, and a screenshot 400 ms in

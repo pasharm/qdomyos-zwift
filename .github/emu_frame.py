@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# emu-lib: tools/emu/emu_frame.py sha 5344707b6ed9 - edit there, then tools/emu/sync.py (T-505)
+# emu-lib: tools/emu/emu_frame.py sha d0e5faf2a515 - edit there, then tools/emu/sync.py (T-505)
 # Test only (T-505): compare two raw frames of `adb exec-out screencap` (no -p) outside masks, and the
 # layout of two uiautomator dumps. Delivered with lib.sh by tools/emu/sync.py as .github/emu_frame.py.
 #
@@ -9,9 +9,11 @@
 #   emu_frame.py layout a.xml b.xml
 #       exit 0 when both dumps have the same nodes in the same places (class and bounds; texts may
 #       differ - a tile counting the time), 1 when something moved, appeared or went away
-#   emu_frame.py same a.xml b.xml
+#   emu_frame.py same a.xml b.xml [--ignore-digits]
 #       exit 0 when the dumps are the same with texts and names too - the end of a page after a swipe: a
-#       list of rows of one height scrolled by whole rows has the same layout, only other texts (T-505)
+#       list of rows of one height scrolled by whole rows has the same layout, only other texts (T-505).
+#       --ignore-digits: numbers in texts and names do not count (the home page ticks its clock, T-808),
+#       but a text that moved to another node does - a numbered list scrolled by a row is not the same
 #   emu_frame.py shift a.raw b.raw [--rows y1,y2] [--max N] [--tol N]
 #       two frames of one page scrolled to other places (base and head, a swipe stops a few px apart):
 #       prints "shift S rows N of M" - b is a moved by S px and still differs in N of the M rows compared
@@ -120,6 +122,39 @@ def layout_same(a, b, key=key_of):
     if na is None or nb is None:
         return False
     return [key(n) for n in na] == [key(n) for n in nb]
+
+
+def no_digits(s):
+    """Every run of digits as one 0: 0:02:08 and 0:02:10, 9:59 and 10:00 read the same."""
+    out = []
+    for c in s:
+        if c.isdigit():
+            if not out or out[-1] != "\0":
+                out.append("\0")
+        else:
+            out.append(c)
+    return "".join("0" if c == "\0" else c for c in out)
+
+
+def label_digits_of(n):
+    return key_of(n) + (no_digits(n.get("text") or ""), no_digits(n.get("content-desc") or ""))
+
+
+def same_but_digits(a, b):
+    """The same as `same` up to numbers in texts and names - the top of the home page, where the clock and the
+    elapsed time tick every second (T-776, lesson 3: 16 false "the page still moves" per API). A list scrolled by
+    whole rows whose texts differ only by numbers ("Zone 1".."Zone 6" / "Zone 2".."Zone 7") is a scroll, not a
+    tick: a changed node whose text or name is held by another node of the other dump - not the same."""
+    na, nb = nodes(a), nodes(b)
+    if na is None or nb is None or [label_digits_of(n) for n in na] != [label_digits_of(n) for n in nb]:
+        return False
+    held = {v for n in nb for v in (n.get("text"), n.get("content-desc")) if v}
+    for x, y in zip(na, nb):
+        if label_of(x) != label_of(y):
+            for v in (x.get("text"), x.get("content-desc")):
+                if v and v != y.get("text") and v != y.get("content-desc") and v in held:
+                    return False
+    return True
 
 
 def focus_masks(path):
@@ -886,7 +921,7 @@ def inside_main(args):
     return code
 
 
-USAGE = ("usage: emu_frame.py diff a.raw b.raw [...] | layout a.xml b.xml | same a.xml b.xml\n"
+USAGE = ("usage: emu_frame.py diff a.raw b.raw [...] | layout a.xml b.xml | same a.xml b.xml [--ignore-digits]\n"
          "       | shift a.raw b.raw [--rows y1,y2] [--max N] [--tol N]\n"
          "       | page a1.xml [a2.xml ...] -- b1.xml [b2.xml ...] [--rows y1,y2] [--no-bounds]\n"
          "       | dimmed pre.raw post.raw [--dump post.xml] [--keep x1,y1,x2,y2 ...] [--rows y1,y2] [--max-lit P]\n"
@@ -975,6 +1010,11 @@ def main(argv):
     if argv[0] == "layout":
         return 0 if layout_same(argv[1], argv[2]) else 1
     if argv[0] == "same":
+        if len(argv) == 4 and argv[3] == "--ignore-digits":
+            return 0 if same_but_digits(argv[1], argv[2]) else 1
+        if len(argv) != 3:
+            print(USAGE, file=sys.stderr)
+            return 2
         return 0 if layout_same(argv[1], argv[2], label_of) else 1
     if argv[0] != "diff" or len(argv) < 3:
         print(USAGE, file=sys.stderr)

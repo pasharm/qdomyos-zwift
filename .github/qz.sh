@@ -1,4 +1,4 @@
-# emu-lib: tools/emu/qz.sh sha 2f9f68bbfe25 - edit there, then tools/emu/sync.py (T-505)
+# emu-lib: tools/emu/qz.sh sha eba9b691bb9b - edit there, then tools/emu/sync.py (T-505)
 # Test only (T-505): QZ screens and settings for the emulator scenarios, on top of lib.sh (source lib.sh
 # first). One source: tools/emu/qz.sh of the work folder, copied into .github/ by tools/emu/sync.py.
 # Base: the T-498 scenario (test/t498-emu, c4c75732f); defects of the old copies - notes/emu-lib-2026-11-10.md.
@@ -277,7 +277,7 @@ menu_drag() {
       say "outcome 'menu': ok ('$1' shown after dragging the menu $2 $i)"
       return 0
     fi
-    "$EMU_PY" "$EMU_GH/emu_frame.py" same .emu_m.xml ui.xml && { EMU_WHY="its $edge: drag $i did not move it"; return 1; }
+    page_still .emu_m.xml ui.xml && { EMU_WHY="its $edge: drag $i did not move it"; return 1; }
   done
   EMU_WHY="still moving after 4 drags"
   return 1
@@ -581,7 +581,9 @@ qml_lines() {
 # test/t495-emu, t534, t537, t629, t649, t661 - T-661 lesson 8). A warning the base gives the same way (the file and
 # the text without the line number) is not of the PR (T-649 44964369133). Without the base side nothing filters what
 # master gives too (settings.qml ScrollView, 45021049226): only <files of the PR> (default - <files>) fail, the
-# rest is printed. Red: no head pid, an empty full_logcat.txt. After the cases: stops logcat_start
+# rest is printed. Red: no head pid, an empty full_logcat.txt. After the cases: stops logcat_start.
+# <files of the PR> - only from `git diff --name-only origin/master...<PR branch> -- '*.qml'`: a file the branch does
+# not change goes only into <files> (T-720 lesson 2: ChartJsTest.qml of master failed on every API)
 qml_quiet() {
   local files=$1 pr=${2:-$1} pid n=0 found known key
   if [ -z "$files" ]; then
