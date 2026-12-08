@@ -37,12 +37,12 @@ namespace freebeat {
 enum class Model { Lit, Boom };
 
 namespace detail {
-constexpr int resistanceNodes[15] = {1, 2, 5, 10, 15, 20, 25, 30, 40, 50, 60, 70, 80, 90, 100};
-constexpr int rpmNodes[16] = {0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 110, 120, 130, 140, 150};
+inline constexpr int resistanceNodes[15] = {1, 2, 5, 10, 15, 20, 25, 30, 40, 50, 60, 70, 80, 90, 100};
+inline constexpr int rpmNodes[16] = {0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 110, 120, 130, 140, 150};
 
 // lit_watt.json, sampled at the nodes above. The app clamps Lit RPM to 130.
 // The dip at resistance 20 / 30 RPM is in the app table as well.
-constexpr double litPower[15][16] = {
+inline constexpr double litPower[15][16] = {
     {0, 2.5, 5.7, 9.5, 13.9, 17.9, 23.2, 27, 34, 40, 45, 50, 56, 65, 65, 65},
     {0, 2.6, 6.2, 10.6, 15.7, 20.9, 27.1, 32.5, 40.8, 47.5, 54.8, 61, 67.8, 85, 85, 85},
     {0, 3.1, 7.9, 14, 21.2, 29.8, 38.9, 49, 61, 70, 84, 94, 103, 145, 145, 145},
@@ -61,7 +61,7 @@ constexpr double litPower[15][16] = {
 };
 
 // boombike_watt.json, sampled at the nodes above (150 RPM sampled at 149).
-constexpr double boomPower[15][16] = {
+inline constexpr double boomPower[15][16] = {
     {0, 1.2, 3.3, 6.2, 9.9, 14.3, 19.1, 24.3, 29.9, 35.8, 42, 48.6, 55.5, 62.7, 70, 76.5},
     {0, 1.4, 3.9, 7.5, 12, 17.3, 23.2, 29.6, 36.6, 43.9, 51.7, 60, 68.7, 77.8, 86.9, 95},
     {0, 1.9, 5.6, 11, 17.8, 25.9, 34.9, 44.9, 55.7, 67.3, 79.7, 92.8, 106.6, 121.1, 135.6, 147.1},
@@ -144,8 +144,25 @@ inline Model modelFromTabletId(const QString &id) {
     return id == QStringLiteral("NHG51K") ? Model::Boom : Model::Lit;
 }
 
-// UART of the bike controller: by tablet id when known, otherwise the configured
-// /dev path, otherwise /dev/ttyS4.
+// The port name goes into "su -c chmod" (FreebeatUSB), so only a plain /dev path is accepted.
+inline bool isPlainDevicePath(const QString &port) {
+    if (!port.startsWith(QStringLiteral("/dev/")) || port.contains(QStringLiteral(".."))) {
+        return false;
+    }
+    for (const QChar c : port) {
+        const ushort u = c.unicode();
+        const bool ok = (u >= 'a' && u <= 'z') || (u >= 'A' && u <= 'Z') || (u >= '0' && u <= '9') || u == '/' ||
+                        u == '_' || u == '-' || u == '.';
+        if (!ok) {
+            return false;
+        }
+    }
+    return true;
+}
+
+// UART of the bike controller: by tablet id for the three Freebeat firmwares the app
+// knows the port of (NHG49K, NHG50K, NHG51K), otherwise the configured /dev path,
+// otherwise /dev/ttyS4 as before.
 inline QString uartPort(const QString &id, const QString &configuredPort) {
     if (id == QStringLiteral("NHG49K")) {
         return QStringLiteral("/dev/ttyS0");
@@ -153,8 +170,9 @@ inline QString uartPort(const QString &id, const QString &configuredPort) {
     if (id == QStringLiteral("NHG50K") || id == QStringLiteral("NHG51K")) {
         return QStringLiteral("/dev/ttyS4");
     }
-    if (configuredPort.trimmed().startsWith(QStringLiteral("/dev/"))) {
-        return configuredPort.trimmed();
+    const QString port = configuredPort.trimmed();
+    if (isPlainDevicePath(port)) {
+        return port;
     }
     return QStringLiteral("/dev/ttyS4");
 }

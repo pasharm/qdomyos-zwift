@@ -59,5 +59,9 @@ TEST(FreebeatPower, ModelAndPortFromTabletId) {
     EXPECT_EQ(freebeat::uartPort(QStringLiteral("NHG51K"), QString()), QStringLiteral("/dev/ttyS4"));
     EXPECT_EQ(freebeat::uartPort(QString(), QStringLiteral(" /dev/ttyUSB0 ")), QStringLiteral("/dev/ttyUSB0"));
     EXPECT_EQ(freebeat::uartPort(QString(), QStringLiteral("com1")), QStringLiteral("/dev/ttyS4"));
+    // The port name goes into a root shell command: anything but a plain /dev path is ignored.
+    EXPECT_EQ(freebeat::uartPort(QString(), QStringLiteral("/dev/ttyS1;reboot")), QStringLiteral("/dev/ttyS4"));
+    EXPECT_EQ(freebeat::uartPort(QString(), QStringLiteral("/dev/tty S1")), QStringLiteral("/dev/ttyS4"));
+    EXPECT_EQ(freebeat::uartPort(QString(), QStringLiteral("/dev/../data/x")), QStringLiteral("/dev/ttyS4"));
     EXPECT_EQ(freebeat::uartPort(QString(), QString()), QStringLiteral("/dev/ttyS4"));
 }

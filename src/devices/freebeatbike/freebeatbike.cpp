@@ -55,13 +55,15 @@ freebeatbike::freebeatbike(bool noWriteResistance, bool noHeartService, int8_t b
     QString productId;
     QString buildId;
 #ifdef Q_OS_ANDROID
-    QProcess getprop;
-    getprop.start(QStringLiteral("getprop"), QStringList() << QStringLiteral("ro.product.id"));
-    if (getprop.waitForFinished(2000))
-        productId = QString::fromLatin1(getprop.readAllStandardOutput());
-    getprop.start(QStringLiteral("getprop"), QStringList() << QStringLiteral("ro.build.id"));
-    if (getprop.waitForFinished(2000))
-        buildId = QString::fromLatin1(getprop.readAllStandardOutput());
+    // One QProcess per property: a timed-out first call must not block the second one.
+    QProcess productProp;
+    productProp.start(QStringLiteral("getprop"), QStringList() << QStringLiteral("ro.product.id"));
+    if (productProp.waitForFinished(2000))
+        productId = QString::fromLatin1(productProp.readAllStandardOutput());
+    QProcess buildProp;
+    buildProp.start(QStringLiteral("getprop"), QStringList() << QStringLiteral("ro.build.id"));
+    if (buildProp.waitForFinished(2000))
+        buildId = QString::fromLatin1(buildProp.readAllStandardOutput());
 #endif
     const QString tabletId = freebeat::tabletId(productId, buildId);
     model = freebeat::modelFromTabletId(tabletId);
