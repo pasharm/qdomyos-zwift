@@ -1,0 +1,27 @@
+# Test only (T-877): the author's before/after comparison for the Romanian translation PR -
+# master 6c018fb55 (run 47946680170) against the PR branch (run 47951517596), 100 % and 170 % text.
+name: T-877 UI comparison
+on:
+  push:
+    branches:
+      - 'test/t877-uicmp'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  compare:
+    strategy:
+      fail-fast: false
+      matrix:
+        font_scale: [1.0, 1.7]
+    uses: ./.github/workflows/ui-comparison.yml
+    with:
+      scenario: translation_ro
+      before_run: '47946680170'
+      before_sha: 'bdcfd569989433132124f222d4af64b072958133'
+      before_source_sha: 'bdcfd569989433132124f222d4af64b072958133'
+      after_run: '47951517596'
+      after_sha: 'b6b5474854f10c2d0a0f4d2ae765d2e520b3a7c1'
+      after_source_sha: 'b6b5474854f10c2d0a0f4d2ae765d2e520b3a7c1'
+      api_level: 36
+      font_scale: ${{ matrix.font_scale }}
