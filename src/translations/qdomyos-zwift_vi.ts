@@ -9266,7 +9266,7 @@ Mặc định: A = -0.96, B = 1.33</translation>
     </message>
     <message>
         <source>On the Charts page, on the live chart of the main screen and in the charts of the workout email, draw the power, cadence and speed lines as a moving average over the chosen window instead of the raw second-by-second values. On the live chart it is the average of the last seconds up to each point. Auto: 3 seconds during the workout; after Stop 3 seconds plus 2 for every full 30 minutes of the workout, up to 15. Averages, maximums, zones, the power distribution and the FIT file still use the raw values. Default is Off.</source>
-        <translation>Trên trang Biểu đồ, biểu đồ trực tiếp của màn hình chính và biểu đồ trong email bài tập, vẽ các đường công suất, guồng chân và tốc độ dưới dạng trung bình trượt trong khoảng thời gian đã chọn thay cho giá trị thô từng giây. Trên biểu đồ trực tiếp, đó là trung bình của những giây cuối tính đến mỗi điểm. Tự động: 3 giây khi tập; sau khi Dừng, 3 giây cộng thêm 2 cho mỗi 30 phút tập đầy đủ, tối đa 15. Giá trị trung bình, tối đa, vùng, phân bố công suất và tệp FIT vẫn dùng giá trị thô. Mặc định là Tắt.</translation>
+        <translation>Trên trang Biểu đồ, biểu đồ trực tiếp của màn hình chính và biểu đồ trong email buổi tập, vẽ các đường công suất, guồng chân và tốc độ dưới dạng trung bình trượt trong khoảng thời gian đã chọn thay cho giá trị thô từng giây. Trên biểu đồ trực tiếp, đó là trung bình của những giây cuối tính đến mỗi điểm. Tự động: 3 giây khi tập; sau khi Dừng, 3 giây cộng thêm 2 cho mỗi 30 phút tập đầy đủ, tối đa 15. Giá trị trung bình, tối đa, vùng, phân bố công suất và tệp FIT vẫn dùng giá trị thô. Mặc định là Tắt.</translation>
     </message>
     <message>
         <source>Virtual Gearing Profile</source>
@@ -9802,7 +9802,7 @@ Mặc định: A = -0.96, B = 1.33</translation>
     </message>
     <message>
         <source>Time</source>
-        <translation>Giờ</translation>
+        <translation>Đồng hồ</translation>
     </message>
     <message>
         <source>Displays the current time.</source>
