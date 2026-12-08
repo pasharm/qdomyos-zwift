@@ -1874,6 +1874,18 @@ QZ ayarları güncellensin mi?</translation>
         <translation>Süre</translation>
     </message>
     <message>
+        <source>hours</source>
+        <translation>saat</translation>
+    </message>
+    <message>
+        <source>min</source>
+        <translation>dakika</translation>
+    </message>
+    <message>
+        <source>sec</source>
+        <translation>saniye</translation>
+    </message>
+    <message>
         <source>Distance</source>
         <translation>Mesafe</translation>
     </message>

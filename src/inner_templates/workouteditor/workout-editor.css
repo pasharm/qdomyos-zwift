@@ -1108,3 +1108,113 @@ html.modern .content > * + * {
         margin-top: 8px;
     }
 }
+
+/* Time wheels of the modern look (time-wheel.js): Duration and Pace picked on wheels, like the
+   time fields of the settings (UiTextField.qml) - a wheel 64 wide with 5 rows of 40, the digits
+   22 (fontHeadline), the middle one in the accent, the names of the wheels above in 13
+   (fontCaption) muted, a colon of 24 between them. The rows and the width are in em of the
+   digits, so they grow with the text size of the system (the web view scales the font sizes):
+   fixed 40 left the digits of 170 % (37) touching, and 2.9em ran three wheels past the dialog */
+html.modern input.time-wheel-field {
+    cursor: pointer;
+    caret-color: transparent;
+}
+
+html.modern .time-wheel-dialog .custom-dialog-content {
+    width: auto;
+    max-width: calc(100% - 32px);
+}
+
+html.modern .time-wheel-heads,
+html.modern .time-wheel-row {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* as wide as the wheel under it: 2.2em of the digits (22) = 3.7231em of the name (13). A longer
+   name (hu "másodperc", 65 at 13) runs out evenly on both sides into the room of the colons, as
+   a centred Label of the QML wheels does */
+html.modern .time-wheel-head {
+    display: flex;
+    justify-content: center;
+    white-space: nowrap;
+    width: 64px;
+    width: max(64px, 3.7231em);
+    margin-bottom: 4px;
+    text-align: center;
+    font-size: 13px;
+    color: var(--muted-color);
+}
+
+html.modern .time-wheel-colon {
+    width: 16px;
+    text-align: center;
+    font-size: 24px;
+    color: var(--text-color);
+}
+
+html.modern .time-wheel-frame {
+    position: relative;
+    display: table;
+    margin: 0 auto;
+    font-size: 22px;
+}
+
+/* the picked row: a tonal band behind the middle one, as wide as the wheels */
+html.modern .time-wheel-band {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 3.6364em;
+    height: 1.8182em;
+    border-radius: 12px;
+    background: var(--field-color);
+    pointer-events: none;
+}
+
+html.modern .time-wheel-row {
+    position: relative;
+}
+
+html.modern .time-wheel {
+    width: 64px;
+    width: max(64px, 2.2em);
+    height: 9.0909em;
+    overflow-y: scroll;
+    scroll-snap-type: y mandatory;
+    overscroll-behavior: contain;
+    scrollbar-width: none;
+    outline: none;
+    border-radius: 12px;
+}
+
+html.modern .time-wheel::-webkit-scrollbar {
+    display: none;
+}
+
+/* the first wheel takes the focus when the dialog opens: a ring only for a keyboard */
+/* qz-webview: ok - Chrome 86; an older WebView drops this rule: no ring there, as after a tap */
+html.modern .time-wheel:focus-visible {
+    box-shadow: inset 0 0 0 2px var(--accent-color);
+}
+
+/* two rows of room above the first and below the last, so that they reach the middle */
+html.modern .time-wheel-list {
+    padding: 3.6364em 0;
+}
+
+html.modern .time-wheel-item {
+    height: 1.8182em;
+    line-height: 1.8182em;
+    text-align: center;
+    color: var(--text-color);
+    scroll-snap-align: center;
+    font-variant-numeric: tabular-nums;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+html.modern .time-wheel-item.current {
+    color: var(--accent-color);
+}

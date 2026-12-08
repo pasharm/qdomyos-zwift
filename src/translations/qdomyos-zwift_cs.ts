@@ -1874,6 +1874,18 @@ Aktualizovat nastavení QZ?</translation>
         <translation>Délka</translation>
     </message>
     <message>
+        <source>hours</source>
+        <translation>hodiny</translation>
+    </message>
+    <message>
+        <source>min</source>
+        <translation>minuty</translation>
+    </message>
+    <message>
+        <source>sec</source>
+        <translation>sekundy</translation>
+    </message>
+    <message>
         <source>Distance</source>
         <translation>Vzdálenost</translation>
     </message>

@@ -1874,6 +1874,18 @@ Zaktualizować ustawienia QZ?</translation>
         <translation>Czas trwania</translation>
     </message>
     <message>
+        <source>hours</source>
+        <translation>godziny</translation>
+    </message>
+    <message>
+        <source>min</source>
+        <translation>minuty</translation>
+    </message>
+    <message>
+        <source>sec</source>
+        <translation>sekundy</translation>
+    </message>
+    <message>
         <source>Distance</source>
         <translation>Dystans</translation>
     </message>

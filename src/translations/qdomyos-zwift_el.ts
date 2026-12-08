@@ -1839,6 +1839,18 @@ Do you want to update QZ settings?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>hours</source>
+        <translation>ώρες</translation>
+    </message>
+    <message>
+        <source>min</source>
+        <translation>λεπτά</translation>
+    </message>
+    <message>
+        <source>sec</source>
+        <translation>δευτ.</translation>
+    </message>
+    <message>
         <source>Distance</source>
         <translation type="unfinished"></translation>
     </message>

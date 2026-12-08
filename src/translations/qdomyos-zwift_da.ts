@@ -1858,6 +1858,18 @@ Vil du opdatere QZ-indstillingerne?</translation>
         <translation>Varighed</translation>
     </message>
     <message>
+        <source>hours</source>
+        <translation>timer</translation>
+    </message>
+    <message>
+        <source>min</source>
+        <translation>minutter</translation>
+    </message>
+    <message>
+        <source>sec</source>
+        <translation>sekunder</translation>
+    </message>
+    <message>
         <source>Distance</source>
         <translation>Distance</translation>
     </message>

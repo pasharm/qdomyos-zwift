@@ -1882,6 +1882,18 @@ QZの設定を更新しますか?</translation>
         <translation>時間</translation>
     </message>
     <message>
+        <source>hours</source>
+        <translation>時間</translation>
+    </message>
+    <message>
+        <source>min</source>
+        <translation>分</translation>
+    </message>
+    <message>
+        <source>sec</source>
+        <translation>秒</translation>
+    </message>
+    <message>
         <source>Distance</source>
         <translation>距離</translation>
     </message>

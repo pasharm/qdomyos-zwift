@@ -1874,6 +1874,18 @@ Wil je de QZ-instellingen bijwerken?</translation>
         <translation>Duur</translation>
     </message>
     <message>
+        <source>hours</source>
+        <translation>uren</translation>
+    </message>
+    <message>
+        <source>min</source>
+        <translation>minuten</translation>
+    </message>
+    <message>
+        <source>sec</source>
+        <translation>seconden</translation>
+    </message>
+    <message>
         <source>Distance</source>
         <translation>Afstand</translation>
     </message>

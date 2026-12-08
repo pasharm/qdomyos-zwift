@@ -1874,6 +1874,18 @@ QZ 설정을 업데이트하시겠습니까?</translation>
         <translation>지속 시간</translation>
     </message>
     <message>
+        <source>hours</source>
+        <translation>시간</translation>
+    </message>
+    <message>
+        <source>min</source>
+        <translation>분</translation>
+    </message>
+    <message>
+        <source>sec</source>
+        <translation>초</translation>
+    </message>
+    <message>
         <source>Distance</source>
         <translation>거리</translation>
     </message>

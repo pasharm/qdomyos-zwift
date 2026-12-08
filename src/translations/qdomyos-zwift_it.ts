@@ -1882,6 +1882,18 @@ Vuoi aggiornare le impostazioni di QZ?</translation>
         <translation>Durata</translation>
     </message>
     <message>
+        <source>hours</source>
+        <translation>ore</translation>
+    </message>
+    <message>
+        <source>min</source>
+        <translation>minuti</translation>
+    </message>
+    <message>
+        <source>sec</source>
+        <translation>secondi</translation>
+    </message>
+    <message>
         <source>Distance</source>
         <translation>Distanza</translation>
     </message>

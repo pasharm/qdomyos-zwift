@@ -1858,6 +1858,18 @@ Szeretné frissíteni a QZ beállításait?</translation>
         <translation>Időtartam</translation>
     </message>
     <message>
+        <source>hours</source>
+        <translation>óra</translation>
+    </message>
+    <message>
+        <source>min</source>
+        <translation>perc</translation>
+    </message>
+    <message>
+        <source>sec</source>
+        <translation>másodperc</translation>
+    </message>
+    <message>
         <source>Distance</source>
         <translation>Távolság</translation>
     </message>

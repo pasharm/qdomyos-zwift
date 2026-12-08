@@ -1882,6 +1882,18 @@ Do you want to update QZ settings?</source>
         <translation>Длительность</translation>
     </message>
     <message>
+        <source>hours</source>
+        <translation>часы</translation>
+    </message>
+    <message>
+        <source>min</source>
+        <translation>минуты</translation>
+    </message>
+    <message>
+        <source>sec</source>
+        <translation>секунды</translation>
+    </message>
+    <message>
         <source>Distance</source>
         <translation>Дистанция</translation>
     </message>
