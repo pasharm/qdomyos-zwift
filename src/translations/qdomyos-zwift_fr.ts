@@ -7068,7 +7068,7 @@ Autoriser QZ à modifier cette valeur ?
     </message>
     <message>
         <source>Zwift Treadmill Auto Inclination (AI screen reading)</source>
-        <translation>Inclinaison automatique du tapis de course (Zwift) (lecture d'écran par IA)</translation>
+        <translation>Inclinaison automatique du tapis de course (Zwift, lecture d&apos;écran par IA)</translation>
     </message>
     <message>
         <source>Only for Android and iOS: QZ will read the inclination in real time from the Zwift app and will adjust the inclination on your treadmill. It doesn&apos;t work on workout</source>
