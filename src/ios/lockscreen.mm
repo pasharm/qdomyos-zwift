@@ -7,6 +7,7 @@
 #import <WebKit/WKWebsiteDataStore.h>
 #import <AVFoundation/AVFoundation.h>
 #import <objc/runtime.h>
+#include <sys/utsname.h>
 #import <ConnectIQ/ConnectIQ.h>
 #import "qdomyoszwift-Swift2.h"
 #import "swiftDebug.h"
@@ -997,6 +998,71 @@ void lockscreen::safeAreaInsets(double *top, double *bottom, double *left, doubl
         *height = window.bounds.size.height;
         return;
     }
+}
+
+// The Dynamic Island of each model, in points on its screen at the standard display zoom: the width
+// of the screen, the top and the size of the island, which is centred. iOS gives no frame for it:
+// measured on screenshots of the simulator with the device mask (xcrun simctl io screenshot
+// --mask black), the model identifier from the profile of the simulated device (T-894). A model
+// not in the table gets no logo: a guess would show the logo around the island on the screen
+struct QzDynamicIsland {
+    const char *model;
+    double screenWidth;
+    double top;
+    double width;
+    double height;
+};
+static const QzDynamicIsland qzDynamicIslands[] = {
+    // TODO: T-894 – table from the simulator masks of every iPhone with a Dynamic Island
+    {"iPhone18,1", 402, 14, 125.33, 36.67},
+};
+
+static NSString *qzModelIdentifier() {
+    // the simulator answers its own machine (arm64), the simulated model is in the environment
+    NSString *simulated = NSProcessInfo.processInfo.environment[@"SIMULATOR_MODEL_IDENTIFIER"];
+    if (simulated.length > 0) {
+        return simulated;
+    }
+    struct utsname info;
+    uname(&info);
+    return [NSString stringWithCString:info.machine encoding:NSUTF8StringEncoding];
+}
+
+bool lockscreen::dynamicIsland(double *x, double *y, double *width, double *height) {
+    *x = *y = *width = *height = 0;
+    NSString *model = qzModelIdentifier();
+    const QzDynamicIsland *island = nullptr;
+    for (const QzDynamicIsland &entry : qzDynamicIslands) {
+        if ([model isEqualToString:@(entry.model)]) {
+            island = &entry;
+            break;
+        }
+    }
+    if (!island) {
+        return false;
+    }
+    for (UIWindow *window in qzAppWindows()) {
+        if (![window.rootViewController isKindOfClass:NSClassFromString(@"QIOSViewController")]) {
+            continue;
+        }
+        // Held upright only: sideways the island is on a side
+        if (window.windowScene.interfaceOrientation != UIInterfaceOrientationPortrait) {
+            return false;
+        }
+        // The window on the whole screen, which the display zoom scales as a whole: the island of
+        // the table scaled by the same factor
+        const CGSize screen = window.screen.bounds.size;
+        if (window.bounds.size.width != screen.width || window.bounds.size.height != screen.height) {
+            return false;
+        }
+        const double scale = screen.width / island->screenWidth;
+        *width = island->width * scale;
+        *height = island->height * scale;
+        *x = (screen.width - *width) / 2;
+        *y = island->top * scale;
+        return true;
+    }
+    return false;
 }
 
 // The view of a Qt window (QUIView) gets safeAreaInsetsDidChange from UIKit and hands it to

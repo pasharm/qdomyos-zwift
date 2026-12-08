@@ -32,6 +32,9 @@ import android.view.Window;
 import android.view.WindowInsetsController;
 import android.view.DisplayCutout;
 import android.graphics.Insets;
+import android.graphics.Path;
+import android.graphics.Rect;
+import android.graphics.Region;
 import org.qtproject.qt5.android.QtActivityDelegate;
 import org.qtproject.qt5.android.QtNative;
 import org.qtproject.qt5.android.bindings.QtActivity;
@@ -60,6 +63,11 @@ public class CustomQtActivity extends QtActivity {
     // Left and right system bar insets without the display cutout, so QML can let the
     // content go under the cutout when the user turns the cutout margin off.
     private static native void onSystemBarSideInsetsChanged(int left, int right);
+    // The cutout at the top edge of the window, for the QZ logo drawn under it (modern look): its
+    // outline as x0, y0, x1, y1, ... and the centre and diameter of the logo, all in dp of the
+    // window. An empty outline: no logo (no cutout at the top, API below 31, window not at the
+    // top left corner of the screen).
+    private static native void onCutoutLogoChanged(float[] outline, float logoX, float logoY, float logoSize);
     private static native void nativeOnOAuthCallback(String callbackUrl);
     private static native void nativeOnDocumentPicked(int requestCode, int resultCode, String localPath);
     // a workout import starts copying: the history page shows that it is running
@@ -1013,6 +1021,9 @@ public class CustomQtActivity extends QtActivity {
                 } catch (UnsatisfiedLinkError ignored) {
                     // Qt not ready yet; insets will be re-applied once Qt initializes.
                 }
+                // After the layout pass: the window position is read from the screen
+                final WindowInsets fInsets = insets;
+                v.post(() -> sendCutoutLogo(v, fInsets, density));
 
                 // Deferred correction: Qt 5.15 on some emulator configurations internally
                 // shifts its rendering viewport by the top inset in landscape mode even
@@ -1040,6 +1051,90 @@ public class CustomQtActivity extends QtActivity {
                 return v.onApplyWindowInsets(insets);
             }
         });
+    }
+
+    // The QZ logo under the cutout at the top edge (modern look, UiCutoutLogo.qml). Only from API
+    // 31: below it the window stays out of the status bar and the cutout (onCreate above), and only
+    // there the system gives the outline of the cutout (getCutoutPath()); the bounding rectangle is
+    // not enough, a drop-shaped notch is much narrower than it. The logo is a circle on the middle
+    // of the cutout, as large as fits inside the outline CUTOUT_LOGO_MARGIN_DP clear of it: on the
+    // screen the cutout hides it, a screenshot or a screen recording, which has no cutout, shows
+    // it. Held sideways the cutout is on a side and the top edge has none: no logo.
+    private static final float CUTOUT_LOGO_MARGIN_DP = 2f;
+    // A logo smaller than this is a dot, not a logo: none then
+    private static final float CUTOUT_LOGO_MIN_DP = 12f;
+
+    private static void sendCutoutLogo(View v, WindowInsets insets, float density) {
+        float[] outline = new float[0];
+        float logoX = 0, logoY = 0, logoSize = 0;
+        DisplayCutout cutout = Build.VERSION.SDK_INT >= 31 && density > 0 ? insets.getDisplayCutout() : null;
+        Rect topRect = cutout != null ? cutout.getBoundingRectTop() : null;
+        Path path = topRect != null && !topRect.isEmpty() ? cutout.getCutoutPath() : null;
+        int[] onScreen = new int[2];
+        v.getLocationOnScreen(onScreen);
+        // The outline is in the coordinates of the window and the logo has to sit on the cutout
+        // of the screen: only a window at the top left corner (not in split screen or a pop-up view)
+        if (path != null && onScreen[0] == 0 && onScreen[1] == 0) {
+            // approximate(): fraction, x, y for each point. The path may hold the cutouts of the
+            // other edges too: only the points of the top one
+            float[] approx = path.approximate(0.5f);
+            List<Float> points = new ArrayList<>();
+            for (int i = 0; i + 2 < approx.length; i += 3) {
+                float x = approx[i + 1], y = approx[i + 2];
+                if (x >= topRect.left - 1 && x <= topRect.right + 1 && y >= topRect.top - 1 && y <= topRect.bottom + 1) {
+                    points.add(x);
+                    points.add(y);
+                }
+            }
+            Region region = new Region();
+            region.setPath(path, new Region(topRect));
+            float cx = topRect.exactCenterX();
+            float best = 0, bestY = 0;
+            if (points.size() >= 6) {
+                for (int y = topRect.top; y <= topRect.bottom; y++) {
+                    if (!region.contains(Math.round(cx), y))
+                        continue;
+                    float d = distanceToOutline(points, cx, y);
+                    if (d > best) {
+                        best = d;
+                        bestY = y;
+                    }
+                }
+            }
+            float size = 2 * (best - CUTOUT_LOGO_MARGIN_DP * density);
+            if (size >= CUTOUT_LOGO_MIN_DP * density) {
+                outline = new float[points.size()];
+                for (int i = 0; i < outline.length; i++)
+                    outline[i] = points.get(i) / density;
+                logoX = cx / density;
+                logoY = bestY / density;
+                logoSize = size / density;
+            }
+        }
+        Log.d(TAG, "cutout logo: " + (outline.length / 2) + " points, centre " + logoX + "," + logoY + " size " + logoSize + " dp");
+        try {
+            onCutoutLogoChanged(outline, logoX, logoY, logoSize);
+        } catch (UnsatisfiedLinkError ignored) {
+            // Qt not ready yet: the insets come again once it is
+        }
+    }
+
+    // Distance from the point to the closed outline x0, y0, x1, y1, ...
+    private static float distanceToOutline(List<Float> points, float px, float py) {
+        int n = points.size() / 2;
+        float best = Float.MAX_VALUE;
+        for (int i = 0; i < n; i++) {
+            float ax = points.get(2 * i), ay = points.get(2 * i + 1);
+            int j = (i + 1) % n;
+            float bx = points.get(2 * j), by = points.get(2 * j + 1);
+            float dx = bx - ax, dy = by - ay;
+            float len2 = dx * dx + dy * dy;
+            float t = len2 > 0 ? ((px - ax) * dx + (py - ay) * dy) / len2 : 0;
+            t = Math.max(0, Math.min(1, t));
+            float ex = ax + t * dx - px, ey = ay + t * dy - py;
+            best = Math.min(best, (float) Math.sqrt(ex * ex + ey * ey));
+        }
+        return best;
     }
 
     @Override

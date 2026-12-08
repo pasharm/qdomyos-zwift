@@ -198,6 +198,50 @@ QString AndroidStatusBar::systemAccentColor(bool dark) const
 #endif
 }
 
+QVariantMap AndroidStatusBar::cutoutLogo() const
+{
+    QString shape;
+    QVariantList outline;
+    double x = 0, y = 0, width = 0, height = 0, logoX = 0, logoY = 0, logoSize = 0;
+#if defined(Q_OS_IOS) && !defined(IO_UNDER_QT)
+    if (lockscreen::dynamicIsland(&x, &y, &width, &height)) {
+        shape = QStringLiteral("pill");
+        // The logo: a circle in the middle of the island, 2 points clear of its edge, as on Android
+        logoSize = height - 4;
+        logoX = x + width / 2;
+        logoY = y + height / 2;
+    }
+#else
+    if (m_cutoutOutline.size() >= 6 && m_cutoutLogoSize > 0) {
+        shape = QStringLiteral("outline");
+        outline = m_cutoutOutline;
+        logoX = m_cutoutLogoX;
+        logoY = m_cutoutLogoY;
+        logoSize = m_cutoutLogoSize;
+    }
+#endif
+    return QVariantMap{{QStringLiteral("shape"), shape},     {QStringLiteral("outline"), outline},
+                       {QStringLiteral("x"), x},             {QStringLiteral("y"), y},
+                       {QStringLiteral("width"), width},     {QStringLiteral("height"), height},
+                       {QStringLiteral("logoX"), logoX},     {QStringLiteral("logoY"), logoY},
+                       {QStringLiteral("logoSize"), logoSize}};
+}
+
+void AndroidStatusBar::onCutoutLogoChanged(const QVariantList &outline, double logoX, double logoY,
+                                           double logoSize)
+{
+    if (m_cutoutOutline != outline || m_cutoutLogoX != logoX || m_cutoutLogoY != logoY ||
+        m_cutoutLogoSize != logoSize) {
+        m_cutoutOutline = outline;
+        m_cutoutLogoX = logoX;
+        m_cutoutLogoY = logoY;
+        m_cutoutLogoSize = logoSize;
+        qDebug() << "Cutout logo changed - points:" << outline.size() / 2 << "centre:" << logoX << logoY
+                 << "size:" << logoSize;
+        emit cutoutLogoChanged();
+    }
+}
+
 void AndroidStatusBar::onInsetsChanged(int top, int bottom, int left, int right, int waterfallTop,
                                         int waterfallBottom, int waterfallLeft, int waterfallRight)
 {
@@ -273,6 +317,32 @@ Java_org_cagnulen_qdomyoszwift_CustomQtActivity_onSystemBarSideInsetsChanged(JNI
     if (AndroidStatusBar::instance()) {
         QMetaObject::invokeMethod(AndroidStatusBar::instance(), "onSystemBarSideInsetsChanged", Qt::QueuedConnection,
                                   Q_ARG(int, left), Q_ARG(int, right));
+    }
+}
+
+extern "C" JNIEXPORT void JNICALL
+Java_org_cagnulen_qdomyoszwift_CustomQtActivity_onCutoutLogoChanged(JNIEnv *env, jclass clazz,
+                                                                    jfloatArray outline, jfloat logoX,
+                                                                    jfloat logoY, jfloat logoSize)
+{
+    Q_UNUSED(clazz);
+    // Copied here, on the UI thread: the Java array is not valid after the call returns
+    QVariantList points;
+    const jsize count = outline ? env->GetArrayLength(outline) : 0;
+    if (count > 0) {
+        jfloat *values = env->GetFloatArrayElements(outline, nullptr);
+        if (values) {
+            points.reserve(count);
+            for (jsize i = 0; i < count; ++i)
+                points.append(static_cast<double>(values[i]));
+            env->ReleaseFloatArrayElements(outline, values, JNI_ABORT);
+        }
+    }
+    QMutexLocker locker(&instanceMutex);
+    if (AndroidStatusBar::instance()) {
+        QMetaObject::invokeMethod(AndroidStatusBar::instance(), "onCutoutLogoChanged", Qt::QueuedConnection,
+                                  Q_ARG(QVariantList, points), Q_ARG(double, logoX), Q_ARG(double, logoY),
+                                  Q_ARG(double, logoSize));
     }
 }
 #endif

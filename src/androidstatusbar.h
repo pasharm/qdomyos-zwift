@@ -72,11 +72,19 @@ public:
     // "#rrggbb": the Material 3 primary for a dark page (dark = true) or a light one. Empty
     // below API 31 and off Android. Read on demand: QML asks again on return to the foreground.
     Q_INVOKABLE QString systemAccentColor(bool dark) const;
+    // The cutout at the top of the screen and the QZ logo drawn under it (UiCutoutLogo.qml), in dp
+    // (Android) or points (iOS) of the screen: { shape, outline, x, y, width, height, logoX, logoY,
+    // logoSize }. shape "outline" (Android 12+, API 31): the outline of the cutout as
+    // [x0, y0, x1, y1, ...]; "pill" (iOS, iPhone with a Dynamic Island): the rounded rectangle x, y,
+    // width, height; "" – no logo (no cutout at the top, sideways, an iPhone not in the table). Read
+    // again on cutoutLogoChanged() (Android) and safeAreaChanged() (iOS, the phone turned).
+    Q_INVOKABLE QVariantMap cutoutLogo() const;
 
 public slots:
     void onInsetsChanged(int top, int bottom, int left, int right, int waterfallTop, int waterfallBottom,
                          int waterfallLeft, int waterfallRight);
     void onSystemBarSideInsetsChanged(int left, int right);
+    void onCutoutLogoChanged(const QVariantList &outline, double logoX, double logoY, double logoSize);
 
 signals:
     void insetsChanged();
@@ -88,8 +96,14 @@ signals:
     // (the status bar shown or hidden, the phone turned, the app window resized on an iPad). Neither
     // Qt 5.15 nor the Screen object of QML reports it
     void safeAreaChanged();
+    // Android: the cutout at the top or the logo under it changed, cutoutLogo() answers differently
+    void cutoutLogoChanged();
 
 private:
+    QVariantList m_cutoutOutline;
+    double m_cutoutLogoX = 0;
+    double m_cutoutLogoY = 0;
+    double m_cutoutLogoSize = 0;
     int m_top = 0;
     int m_bottom = 0;
     int m_left = 0;

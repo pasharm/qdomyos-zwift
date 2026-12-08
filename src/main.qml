@@ -3203,6 +3203,21 @@ ApplicationWindow {
     // touch on the bar reached the tile or the support button under it. Anything else with buttons drawn
     // over the pages and not in a Popup goes here too (the toasts and the lap prompt above have none).
     HeartRateSuggestion {}
+
+    // The QZ logo under the cutout of the screen, for screenshots (T-894). Over everything that is not
+    // a Popup: only the cutout covers it. No input and no accessible node, so its place among the
+    // items does not matter to TalkBack (above)
+    Loader {
+        anchors.fill: parent
+        z: 1000
+        active: ui.modern && (Qt.platform.os === "android" || Qt.platform.os === "ios")
+        sourceComponent: Component {
+            UiCutoutLogo {
+                windowX: Qt.platform.os === "ios" ? window.x : 0
+                windowY: Qt.platform.os === "ios" ? window.y : 0
+            }
+        }
+    }
 }
 
 /*##^##

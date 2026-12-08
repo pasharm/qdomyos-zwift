@@ -149,6 +149,12 @@ class lockscreen {
     static void safeAreaInsets(double *top, double *bottom, double *left, double *right, double *width,
                                double *height);
 
+    // the Dynamic Island of the iPhone in points of the screen, held upright: true and its rectangle
+    // (its corners are rounded to half the height) for a model in the table of lockscreen.mm and a
+    // window of the app on the whole screen. iOS has no API for it: the table is measured on the
+    // masks of the simulator (T-894). False for other models, an iPhone held sideways, an iPad
+    static bool dynamicIsland(double *x, double *y, double *width, double *height);
+
     // callback on the main thread each time UIKit changes the safe area of the view of a Qt window
     // (status bar shown or hidden, the phone turned, the app window resized on an iPad)
     static void setSafeAreaChangedCallback(void (*callback)());
