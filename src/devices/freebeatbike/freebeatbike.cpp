@@ -20,6 +20,9 @@
 #include <QDateTime>
 #include <QFile>
 #include <QMetaEnum>
+#ifdef Q_OS_ANDROID
+#include <QProcess>
+#endif
 #include <QSettings>
 #include <QThread>
 #include <chrono>
@@ -47,8 +50,25 @@ freebeatbike::freebeatbike(bool noWriteResistance, bool noHeartService, int8_t b
     connect(refresh, &QTimer::timeout, this, &freebeatbike::update);
     refresh->start(200ms);
 
-    // The setting enables Freebeat support; the bike hardware is always on this UART.
-    QString freebeatSerialPort = QStringLiteral("/dev/ttyS4");
+    // The setting enables Freebeat support. The UART and the bike model come from
+    // the tablet firmware id, as in the official app (freebeatpower.h).
+    QString productId;
+    QString buildId;
+#ifdef Q_OS_ANDROID
+    QProcess getprop;
+    getprop.start(QStringLiteral("getprop"), QStringList() << QStringLiteral("ro.product.id"));
+    if (getprop.waitForFinished(2000))
+        productId = QString::fromLatin1(getprop.readAllStandardOutput());
+    getprop.start(QStringLiteral("getprop"), QStringList() << QStringLiteral("ro.build.id"));
+    if (getprop.waitForFinished(2000))
+        buildId = QString::fromLatin1(getprop.readAllStandardOutput());
+#endif
+    const QString tabletId = freebeat::tabletId(productId, buildId);
+    model = freebeat::modelFromTabletId(tabletId);
+    QString freebeatSerialPort = freebeat::uartPort(
+        tabletId, settings.value(QZSettings::freebeat_serialport, QZSettings::default_freebeat_serialport).toString());
+    qDebug() << "freebeatbike: tablet id" << tabletId << "model"
+             << (model == freebeat::Model::Boom ? "Boom Bike" : "Lit Bike") << "port" << freebeatSerialPort;
 
     myFreebeat = new FreebeatUSB(this, freebeatSerialPort, FREEBEAT_BAUD);
     myFreebeat->start();
@@ -91,14 +111,10 @@ freebeatbike::freebeatbike(bool noWriteResistance, bool noHeartService, int8_t b
 resistance_t freebeatbike::resistanceFromPowerRequest(uint16_t power) {
     qDebug() << QStringLiteral("resistanceFromPowerRequest") << power;
 
-    // Freebeat resistance is 1–100; power ≈ rpm * 4.56 * resistance/100
-    // Without live RPM we do a simple linear mapping from power to resistance
-    // assuming a cadence near 80 RPM: resistance ≈ power / (80 * 4.56 / 100)
-    // Clamp to 1–100.
-    double res = (double)power / (80.0 * 4.56 / 100.0);
-    if (res < 1) res = 1;
-    if (res > max_resistance) res = max_resistance;
-    return (resistance_t)qRound(res);
+    // Freebeat resistance is 1–100; power comes from the official app tables
+    // (freebeatpower.h). Use the live cadence, or 80 RPM when not pedalling.
+    const int rpm = Cadence.value() > 0 ? (int)Cadence.value() : 80;
+    return (resistance_t)freebeat::resistanceForPower(model, rpm, power);
 }
 
 void freebeatbike::forceResistance(resistance_t requestResistance) {
@@ -148,15 +164,14 @@ void freebeatbike::update() {
         settings.value(QZSettings::heart_ignore_builtin, QZSettings::default_heart_ignore_builtin).toBool();
 
     int rpm = 0, res = 0;
-    double speed = 0.0, watt = 0.0;
     bool valid = false;
 
-    myFreebeat->getTelemetry(rpm, res, speed, watt, valid);
+    myFreebeat->getTelemetry(rpm, res, valid);
 
     if (valid) {
-        Speed = speed;
+        Speed = freebeat::speedKmh(model, rpm);
         Cadence = rpm;
-        m_watt = watt;
+        m_watt = freebeat::power(model, rpm, res);
         Resistance = res;
         m_pelotonResistance = res;
 

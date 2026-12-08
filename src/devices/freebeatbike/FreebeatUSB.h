@@ -41,7 +41,7 @@
 #include <stdlib.h>
 #include <sys/types.h>
 
-// Freebeat internal UART: 9600 8N1 on /dev/ttyS4
+// Freebeat internal UART: 9600 8N1 on /dev/ttyS4 (/dev/ttyS0 on NHG49K tablets)
 #define FREEBEAT_BAUD 9600
 
 // Protocol byte constants
@@ -83,7 +83,7 @@ class FreebeatUSB : public QThread {
     void sendReset();
 
     // Telemetry getters (thread-safe)
-    void getTelemetry(int &rpm, int &resistance, double &speed, double &watt, bool &valid);
+    void getTelemetry(int &rpm, int &resistance, bool &valid);
 
   private:
     void run() override;
@@ -113,8 +113,6 @@ class FreebeatUSB : public QThread {
     // Inbound telemetry
     volatile int devRpm;
     volatile int devResistance;
-    volatile double devSpeed;
-    volatile double devWatt;
     volatile bool devValid;
 
     QString deviceFilename;

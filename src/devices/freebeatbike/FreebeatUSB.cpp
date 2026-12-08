@@ -33,8 +33,6 @@ FreebeatUSB::FreebeatUSB(QObject *parent, QString deviceFilename, int baudrate) 
     doQuery = true;
     devRpm = 0;
     devResistance = 0;
-    devSpeed = 0.0;
-    devWatt = 0.0;
     devValid = false;
 #ifdef WIN32
     devicePort = INVALID_HANDLE_VALUE;
@@ -87,12 +85,10 @@ void FreebeatUSB::sendReset() {
     pvars.unlock();
 }
 
-void FreebeatUSB::getTelemetry(int &rpm, int &resistance, double &speed, double &watt, bool &valid) {
+void FreebeatUSB::getTelemetry(int &rpm, int &resistance, bool &valid) {
     pvars.lock();
     rpm = devRpm;
     resistance = devResistance;
-    speed = devSpeed;
-    watt = devWatt;
     valid = devValid;
     pvars.unlock();
 }
@@ -123,7 +119,7 @@ QByteArray FreebeatUSB::buildLedQuery() {
 
 // Parse incoming data packet and update telemetry
 // Data packet: byte[0]=0x55, byte[1]=type(0x15/0x03/0x25),
-//   bytes[4-5]=speed(16-bit LE), byte[7]=resistance(1-100),
+//   bytes[4-5]=brake position(16-bit LE), byte[7]=resistance(1-100),
 //   bytes[8-9]=RPM(16-bit LE), byte[11]=checksum=sum(bytes[1..10])&0xFF, byte[12]=0x3F
 bool FreebeatUSB::parsePacket(const QByteArray &pkt) {
     if (pkt.size() < 13)
@@ -150,25 +146,23 @@ bool FreebeatUSB::parsePacket(const QByteArray &pkt) {
     if ((uint8_t)pkt[12] != FREEBEAT_VERIFY_BYTE)
         return false;
 
-    uint16_t rawSpeed = ((uint8_t)pkt[4]) | (((uint8_t)pkt[5]) << 8);
+    // bytes[4-5] are the brake position reported by the controller, not speed:
+    // the official app only uses them for its brake check. Speed and power are
+    // computed by freebeatbike from cadence and resistance (freebeatpower.h).
+    uint16_t brakeLevel = ((uint8_t)pkt[4]) | (((uint8_t)pkt[5]) << 8);
     uint8_t rawRes    = (uint8_t)pkt[7];
     uint16_t rawRpm   = ((uint8_t)pkt[8]) | (((uint8_t)pkt[9]) << 8);
 
-    double speed = rawSpeed * 0.1; // km/h
     int rpm = rawRpm;
-    int res = rawRes;
-    // Power estimate using Freebeat's 4.56 coefficient (standard wheel)
-    double watt = rpm * 4.56 * res / 100.0;
+    int res = qBound(1, (int)rawRes, 100);
 
     pvars.lock();
-    devSpeed = speed;
     devRpm = rpm;
     devResistance = res;
-    devWatt = watt;
     devValid = true;
     pvars.unlock();
 
-    qDebug() << "Freebeat RX: speed=" << speed << "rpm=" << rpm << "res=" << res << "watt=" << watt;
+    qDebug() << "Freebeat RX: rpm=" << rpm << "res=" << res << "brake=" << brakeLevel;
     return true;
 }
 

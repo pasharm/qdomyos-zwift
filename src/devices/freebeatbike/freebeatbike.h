@@ -37,6 +37,7 @@
 #include <QString>
 
 #include "FreebeatUSB.h"
+#include "freebeatpower.h"
 #include "devices/bike.h"
 #include "virtualdevices/virtualbike.h"
 
@@ -78,6 +79,7 @@ class freebeatbike : public bike {
     bool noHeartService = false;
 
     FreebeatUSB *myFreebeat = nullptr;
+    freebeat::Model model = freebeat::Model::Lit;
 
 #ifdef Q_OS_IOS
     lockscreen *h = 0;

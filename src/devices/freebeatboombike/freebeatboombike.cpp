@@ -1,5 +1,6 @@
 #include "freebeatboombike.h"
 
+#include "../freebeatbike/freebeatpower.h"
 #include "keepawakehelper.h"
 #include "virtualdevices/virtualbike.h"
 #include <QMetaEnum>
@@ -48,7 +49,16 @@ bool freebeatboombike::parseTelemetry(const QByteArray &packet, Telemetry *telem
         return false;
     }
 
-    telemetry->resistance = static_cast<uint8_t>(packet.at(7));
+    // Byte 11 is the sum of bytes 1-10, as checked by the official app and by FreebeatUSB.
+    uint8_t checksum = 0;
+    for (int i = 1; i <= 10; i++) {
+        checksum += static_cast<uint8_t>(packet.at(i));
+    }
+    if (checksum != static_cast<uint8_t>(packet.at(11))) {
+        return false;
+    }
+
+    telemetry->resistance = qBound(1, static_cast<int>(static_cast<uint8_t>(packet.at(7))), 100);
     telemetry->rpm = static_cast<uint16_t>(static_cast<uint8_t>(packet.at(8))) |
                      (static_cast<uint16_t>(static_cast<uint8_t>(packet.at(9))) << 8);
     // The APK computes metres per second; QZ stores/display speed in km/h.
@@ -160,7 +170,7 @@ void freebeatboombike::updateTelemetry(const Telemetry &telemetry) {
     Cadence = telemetry.rpm;
     Resistance = telemetry.resistance;
     m_pelotonResistance = telemetry.resistance;
-    m_watt = telemetry.rpm * powerMultiplier * telemetry.resistance / 100.0;
+    m_watt = freebeat::power(freebeat::Model::Boom, telemetry.rpm, telemetry.resistance);
 
     if (telemetry.rpm > 0) {
         CrankRevs++;
@@ -248,8 +258,9 @@ resistance_t freebeatboombike::pelotonToBikeResistance(int pelotonResistance) {
 }
 
 resistance_t freebeatboombike::resistanceFromPowerRequest(uint16_t power) {
-    const double resistance = power / (80.0 * powerMultiplier / 100.0);
-    return qBound<resistance_t>(1, qRound(resistance), maxResistance);
+    // Use the live cadence, or 80 RPM when not pedalling.
+    const int rpm = Cadence.value() > 0 ? static_cast<int>(Cadence.value()) : 80;
+    return qBound<resistance_t>(1, freebeat::resistanceForPower(freebeat::Model::Boom, rpm, power), maxResistance);
 }
 
 void freebeatboombike::serviceDiscovered(const QBluetoothUuid &gatt) {

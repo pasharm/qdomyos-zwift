@@ -4,7 +4,8 @@
 #include <QByteArray>
 
 TEST(FreebeatBoomBikeParser, DecodesBoomBikeTelemetry) {
-    const QByteArray packet = QByteArray::fromHex("550300000000000a500000003f");
+    // Byte 11 = sum of bytes 1-10 (0x03 + 0x0a + 0x50).
+    const QByteArray packet = QByteArray::fromHex("550300000000000a5000005d3f");
     freebeatboombike::Telemetry telemetry;
 
     ASSERT_TRUE(freebeatboombike::parseTelemetry(packet, &telemetry));
@@ -17,9 +18,26 @@ TEST(FreebeatBoomBikeParser, RejectsInvalidBoomBikeTelemetry) {
     freebeatboombike::Telemetry telemetry;
 
     EXPECT_FALSE(freebeatboombike::parseTelemetry(QByteArray::fromHex("5503"), &telemetry));
-    EXPECT_FALSE(freebeatboombike::parseTelemetry(QByteArray::fromHex("550400000000000a500000003f"), &telemetry));
-    EXPECT_FALSE(freebeatboombike::parseTelemetry(QByteArray::fromHex("550300000000000a500000003e"), &telemetry));
-    EXPECT_FALSE(freebeatboombike::parseTelemetry(QByteArray::fromHex("550300000000000a500000003f"), nullptr));
+    EXPECT_FALSE(freebeatboombike::parseTelemetry(QByteArray::fromHex("550400000000000a5000005e3f"), &telemetry));
+    EXPECT_FALSE(freebeatboombike::parseTelemetry(QByteArray::fromHex("550300000000000a5000005d3e"), &telemetry));
+    EXPECT_FALSE(freebeatboombike::parseTelemetry(QByteArray::fromHex("550300000000000a5000005d3f"), nullptr));
+}
+
+TEST(FreebeatBoomBikeParser, RejectsWrongChecksum) {
+    freebeatboombike::Telemetry telemetry;
+
+    EXPECT_FALSE(freebeatboombike::parseTelemetry(QByteArray::fromHex("550300000000000a500000003f"), &telemetry));
+    EXPECT_FALSE(freebeatboombike::parseTelemetry(QByteArray::fromHex("550300000000000a5000005e3f"), &telemetry));
+}
+
+TEST(FreebeatBoomBikeParser, ClampsResistanceToOneToHundred) {
+    freebeatboombike::Telemetry telemetry;
+
+    ASSERT_TRUE(freebeatboombike::parseTelemetry(QByteArray::fromHex("5503000000000000500000533f"), &telemetry));
+    EXPECT_EQ(telemetry.resistance, 1);
+    // resistance 0xc8 (200): sum 0x03 + 0xc8 + 0x50 = 0x11b -> 0x1b
+    ASSERT_TRUE(freebeatboombike::parseTelemetry(QByteArray::fromHex("55030000000000c85000001b3f"), &telemetry));
+    EXPECT_EQ(telemetry.resistance, 100);
 }
 
 TEST(FreebeatBoomBikeParser, BuildsProtocolCommandsFromDocumentedLayout) {

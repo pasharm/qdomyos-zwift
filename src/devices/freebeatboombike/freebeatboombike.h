@@ -39,7 +39,6 @@ class freebeatboombike : public bike {
   private:
     static constexpr double wheelDiameter = 0.129;
     static constexpr double wheelMultiplier = 7.39;
-    static constexpr double powerMultiplier = 4.56;
     static constexpr resistance_t maxResistance = 100;
 
     void btinit();

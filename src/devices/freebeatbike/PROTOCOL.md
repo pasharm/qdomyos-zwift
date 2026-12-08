@@ -7,7 +7,7 @@ Key smali files: `UsbParseData.smali`, `UsbParseData$ParseAction.smali`, `Serial
 
 | Parameter | Value |
 |-----------|-------|
-| Interface | Internal UART (`/dev/ttyS4` on the bike's Android tablet) |
+| Interface | Internal UART on the bike's Android tablet: `/dev/ttyS4` (firmware `ro.build.id` NHG50K Lit Bike, NHG51K Boom Bike), `/dev/ttyS0` (`ro.product.id` NHG49K Lit Bike) |
 | Baud rate | 9600 bps |
 | Frame | 8N1 |
 | Library | `libserial_port.so` (JNI wrapper of `android-serialport-api`) |
@@ -59,8 +59,8 @@ byte[0]  = 0x55          sync byte
 byte[1]  = type          0x15 | 0x03 | 0x25
 byte[2]  = 0x00
 byte[3]  = 0x00
-byte[4]  = speed_lo      speed (km/h × 10) little-endian
-byte[5]  = speed_hi
+byte[4]  = brake_lo      brake position little-endian (not speed; the app only uses it for its brake check)
+byte[5]  = brake_hi
 byte[6]  = 0x00
 byte[7]  = resistance    1–100
 byte[8]  = rpm_lo        RPM little-endian
@@ -72,9 +72,16 @@ byte[12] = 0x3F          verify byte
 
 **Parsing:**
 ```
-speed (km/h)  = ((byte[5] << 8) | byte[4]) * 0.1
-resistance    = byte[7]          (1–100)
+resistance    = byte[7]          (clamped to 1–100)
 rpm           = (byte[9] << 8) | byte[8]
+```
+
+Speed is computed from cadence, as in the original app:
+
+```
+speed (m/s) = rpm * pi * r * 2 / 60 * k
+Lit Bike:  r = 0.21,  k = 4.56
+Boom Bike: r = 0.129, k = 7.39
 ```
 
 ### LED status packet — 20 bytes
@@ -88,24 +95,17 @@ byte[0] = 0xE5           sync byte for LED packets
 
 ## Power Calculation
 
-The original app uses two coefficients depending on wheel circumference:
-
-```
-watt = rpm * coefficient * resistance / 100.0
-```
-
-| Variant      | Coefficient |
-|--------------|-------------|
-| Standard     | 4.56        |
-| Alternative  | 7.39        |
-
-QZ uses the standard coefficient (4.56).
+The original app does not compute power with a formula: it looks it up in a table indexed by
+resistance (1–100) and RPM – `lit_watt.json` for the Lit Bike, `boombike_watt.json` for the
+Boom Bike (4.56 and 7.39 are the wheel multipliers of the speed formula above, not power
+coefficients). QZ samples both tables on a grid and interpolates (`freebeatpower.h`), within
+2.5% of every table value.
 
 ---
 
 ## Initialization Sequence
 
-1. Open `/dev/ttyS4` at 9600 baud 8N1
+1. Open the UART (see Physical Layer) at 9600 baud 8N1
 2. Send `MACHINE_QUERY` (`[0x25, 0x08, 0x00, 0x08, 0xA0]`)
 3. Wait 500 ms
 4. Enter polling loop (200 ms interval):
