@@ -45,7 +45,8 @@ for n in root.iter('node'):
     cls = n.get('class') or ''
     text = (n.get('text') or '').strip()
     desc = (n.get('content-desc') or '').strip()
-    words = (text + ' ' + desc).split()
+    # aria-valuetext reads "min: 5" (the wheel of the settings): the colon off the word
+    words = [w.rstrip(':') for w in (text + ' ' + desc).split()]
     if 'SeekBar' in cls or any(w in ('hours', 'min', 'sec') for w in words):
         b = (n.get('bounds') or '').replace('][', ' ').strip('[]').replace(',', ' ')
         print('%s|%s|%s|%s' % (cls, text, desc, b))
@@ -107,10 +108,15 @@ wheels_open() {
   return 1
 }
 
-# value_of <shot> <label>: the two digits the wheel <label> shows in the dump (its text or description), empty -
-# not readable
+# wheel_of <shot> <label>: the line of wheels_of for the wheel <label> ("min" in "min" or "min: 5")
+wheel_of() {
+  wheels_of "$1" | awk -F'|' -v l="$2" '{ s = " " $2 " " $3 " "; gsub(/:/, " ", s); if (index(s, " " l " ")) { print; exit } }'
+}
+
+# value_of <shot> <label>: the value of the wheel <label> in the dump (its text or description: "min: 5",
+# "05"), two digits as in the field; empty - not readable
 value_of() {
-  wheels_of "$1" | awk -F'|' -v l="$2" '{ s = $2 " " $3; if (index(" " s " ", " " l " ")) { if (match(s, /[0-9][0-9]/)) { print substr(s, RSTART, 2); exit } } }'
+  wheel_of "$1" "$2" | awk -F'|' '{ s = $2 " " $3; if (match(s, /[0-9]+/)) { printf "%02d\n", substr(s, RSTART, RLENGTH) + 0; exit } }'
 }
 
 # want_field <shot> <regex> <what>: the field shows the value
@@ -142,7 +148,7 @@ duration() {
   editor "$c" "$look" || return 1
   open_field "$c" "${DUR}00:05:00\$" || return 1
   wheels_open "$side" "$c-2-open" "$look" || { back_to "$HOME_RX" 20; return 0; }
-  w=$(wheels_of "$c-2-open" | awk -F'|' 'index(" " $2 " " $3 " ", " min ") { print; exit }')
+  w=$(wheel_of "$c-2-open" min)
   if [ -z "$w" ]; then
     fail "$c: the minutes wheel not in the dump"
     back_to "$HOME_RX" 20
@@ -165,7 +171,8 @@ duration() {
   if [ -n "$m" ]; then
     [ "$m" = 05 ] && fail "check $c-3-turned: the swipe did not turn the minutes (05)"
     want_field "$c-4-ok" "${DUR}00:$m:00\$" "Duration 00:$m:00 in the field"
-    want_field "$c-4-ok" "Duration ${m#0}:00 " "the line of the workout says ${m#0}:00"
+    # the whole line: "Treadmill • Duration 7:00 • 1 intervals" (uifind matches the label whole)
+    want_field "$c-4-ok" ".* Duration ${m#0}:00 .*" "the line of the workout says ${m#0}:00"
   elif find_ui "${DUR}00:05:00\$" --first; then
     fail "check $c-4-ok: the field still 00:05:00 (the minutes not readable in the dump)"
   else
@@ -180,8 +187,15 @@ pace() {
   editor "$c" l || return 1
   open_field "$c" "${PACE}6:19\$" || return 1
   wheels_open h "$c-2-open" l || { back_to "$HOME_RX" 20; return 0; }
-  [ "$(value_of "$c-2-open" min)" = 06 ] && [ "$(value_of "$c-2-open" sec)" = 19 ] &&
-    say "check $c-2-open: the wheels at 06:19: OK" || near wheels "$c-2-open: 06 and 19 not read from the dump"
+  local mm ss
+  mm=$(value_of "$c-2-open" min); ss=$(value_of "$c-2-open" sec)
+  if [ "$mm:$ss" = 06:19 ]; then
+    say "check $c-2-open: the wheels at 06:19: OK"
+  elif [ -n "$mm" ] && [ -n "$ss" ]; then
+    fail "check $c-2-open: the wheels at $mm:$ss, 06:19 expected"
+  else
+    near wheels "$c-2-open: the values not read from the dump ('$mm' '$ss')"
+  fi
   tap_at '^Cancel$' || return 1
   shot "$c-3-cancel"
   find_ui '^OK$' --first && fail "check $c-3-cancel: the wheels still open after Cancel"
@@ -218,9 +232,9 @@ zoom() {
     while IFS= read -r line; do
       read -r b <<< "${line##*|}"
       set -- $b
-      if [ "$1" -lt 0 ] || [ "$3" -gt "$W" ] || [ "$1" = "$3" ]; then
+      if [ "$1" -lt 0 ] || [ "$3" -gt "$W" ] || [ "$1" = "$3" ] || [ "$2" -lt 0 ] || [ "$4" -gt "$H" ] || [ "$2" = "$4" ]; then
         bad=1
-        say "$c: out of the screen (width $W): $line"
+        say "$c: out of the screen ($W x $H): $line"
       fi
     done <<< "$(wheels_of "$c-2-open")"
     [ -z "$(wheels_of "$c-2-open")" ] && { bad=1; say "$c: no wheels in the dump"; }
@@ -237,25 +251,32 @@ zoom() {
   adb shell settings put system font_scale 1.0 < /dev/null > /dev/null 2>&1
 }
 
-# a11y <case>: two ACTION_SCROLL_FORWARD on the slider "min" (what TalkBack sends on its adjust gesture) - the
-# minutes 05 -> 07, OK writes 00:07:00
+# a11y <case>: two ACTION_SCROLL_FORWARD on the minutes wheel (what TalkBack sends on its adjust gesture) - the
+# minutes 05 -> 07, OK writes 00:07:00. By the point of the wheel (fwd@): the driver finds names by content
+# description, and Chrome puts the name of a WebView node into its text (dumps of notes/emu, review of the scenario).
+# Whether Chrome turns a scroll action on an ARIA slider into the arrow keys is what the case finds out:
+# drv/<case>-fwd.txt says if the action was taken
 a11y() {
-  local c=$1 m
+  local c=$1 m w x1 y1 x2 y2
   editor "$c" l || return 1
+  a11y_build || { fail "$c: no A11yDriver"; return 1; }
   open_field "$c" "${DUR}00:05:00\$" || return 1
   wheels_open h "$c-2-open" l || { back_to "$HOME_RX" 20; return 0; }
-  drv "$c-fwd" list 'fwd:min' 'sleep:800' 'fwd:min' 'sleep:800' 'focused'
+  w=$(wheel_of "$c-2-open" min)
+  if [ -z "$w" ]; then
+    fail "$c: the minutes wheel not in the dump"
+    back_to "$HOME_RX" 20
+    return 1
+  fi
+  read -r x1 y1 x2 y2 <<< "${w##*|}"
+  drv "$c-fwd" list "fwd@$(((x1 + x2) / 2)),$(((y1 + y2) / 2))" 'sleep:800' "fwd@$(((x1 + x2) / 2)),$(((y1 + y2) / 2))" 'sleep:800'
   still
   shot "$c-3-fwd"
   m=$(value_of "$c-3-fwd" min)
-  if [ "$m" = 07 ]; then
-    say "check $c-3-fwd: two scroll-forward actions turned the minutes to 07: OK"
-  else
-    fail "check $c-3-fwd: the minutes '${m:-not readable}' after two scroll-forward actions, 07 expected"
-  fi
+  say "$c: minutes after two scroll-forward actions '${m:-not readable}'"
   tap_at '^OK$' || return 1
   shot "$c-4-ok"
-  want_field "$c-4-ok" "${DUR}00:07:00\$" 'Duration 00:07:00 in the field'
+  want_field "$c-4-ok" "${DUR}00:07:00\$" 'two scroll-forward actions on the minutes: Duration 00:07:00 in the field'
   back_to "$HOME_RX" 20
 }
 
@@ -263,22 +284,34 @@ a11y() {
 # text field only focuses it, no click: the reason of the button); then what it says on the minutes and what its
 # swipes up and down do there (told)
 talkback() {
-  local c=$1
+  local c=$1 bx by w mx my x1 y1 x2 y2
+  case_on "$c" talkback || { say "== $c: skipped (talkback; cases: $EMU_CASES)"; return 1; }
   [ "${EMU_API:-0}" -ge 33 ] || { say "== $c: skipped (TalkBack only on API 33+)"; return 1; }
   editor "$c" l || return 1
+  a11y_build || { fail "$c: no A11yDriver"; return 1; }
+  # the button by its point (touchat): the driver finds names by content description, Chrome gives the name as text
+  find_ui "${DUR}00:05:00\$" --first || { fail "$c: the Duration field not on the screen ($EMU_WHY)"; return 1; }
+  read -r bx by _ <<< "$EMU_AT"
   # adb root of tb_on restarts adbd and the logcat with it, and logcat_start writes the file anew: the log so
   # far is kept aside and put in front of the new one at the end (this case is the last one of the run)
   logcat_stop
   mv full_logcat.txt full_logcat-0.txt
   tb_on
   logcat_start
-  drv "$c-tb-open" --keep 'focus:Duration, 00:05:00' 'sleep:2000' 'focused' 'dtap:Duration, 00:05:00' 'sleep:3000' 'find:min'
-  # opened: OK of the dialog in the dump (the name the slider gets from Chrome is read from find:min, told)
-  dump
+  drv "$c-tb-open" --keep "touchat:$bx,$by" 'sleep:2000' 'focused' 'dtap' 'sleep:3000'
+  # opened: OK of the dialog in the dump; what TalkBack says on the field - "said:" in drv/<case>-tb-open.txt
   shot "$c-2-tb-open"
   if find_ui '^OK$' --first; then
     say "check $c-2-tb-open: the double tap of TalkBack on Duration opened the wheels: OK"
-    drv "$c-tb" --keep 'focus:min' 'sleep:2000' 'focused' 'swipe:up' 'sleep:2000' 'focused' 'swipe:down' 'sleep:2000'
+    wheels_of "$c-2-tb-open" >> "$STEPLOG"
+    w=$(wheel_of "$c-2-tb-open" min)
+    if [ -n "$w" ]; then
+      read -r x1 y1 x2 y2 <<< "${w##*|}"
+      mx=$(((x1 + x2) / 2)); my=$(((y1 + y2) / 2))
+      drv "$c-tb" --keep "touchat:$mx,$my" 'sleep:2000' 'focused' 'swipe:up' 'sleep:2000' 'focused' 'swipe:down' 'sleep:2000'
+    else
+      near wheels "$c-2-tb-open: the minutes wheel not in the dump - its gestures not tried"
+    fi
   else
     fail "check $c-2-tb-open: the double tap of TalkBack on Duration did not open the wheels (no OK)"
   fi
