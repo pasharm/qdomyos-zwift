@@ -6,6 +6,8 @@
 #   head (apk-head): feat/cutout-logo on feat/modern-ui
 #   base (apk-base): feat/modern-ui without it - no logo anywhere
 # The cutout - the emulation overlay "tall" (centred on the top edge in portrait), switched on before QZ starts.
+# The question "Camera Cutout" (main.qml, 5 s after a turn to landscape on API 31+) is marked as shown: its dim
+# would darken the logo below the thresholds of the check (review of the scenario, finding 1).
 # Cases <side><look>: mp - modern light, portrait; ml - modern light, landscape; cp - classic, portrait.
 # Check: t894_logo.py on the raw frame - "logo": logo pixels inside the top cutout rectangle of dumpsys and none in
 # the top strip outside it; "none": no logo pixels in the top strip.
@@ -30,7 +32,9 @@ logo_check() {
   else
     fail "check $n: not $want on API $EMU_API ($out)"
   fi
-  rm -f "$n.raw"
+  # kept on a failure: the frame the check read
+  [ $rc = 0 ] && rm -f "$n.raw"
+  return 0
 }
 
 # the logo of the head on API 31+, none below
@@ -56,7 +60,7 @@ for side in b h; do
   install_apk "$apk"
 
   c="${side}mp"
-  if start_case "$c" fakedevice_treadmill=true ui_modern=true ui_theme_mode=light; then
+  if start_case "$c" fakedevice_treadmill=true android_landscape_cutout_prompt_shown=true ui_modern=true ui_theme_mode=light; then
     emu_sleep 3
     shot "$c"
     logo_check "$side" "$c" "$(head_want)"
@@ -64,7 +68,7 @@ for side in b h; do
   fi
 
   c="${side}ml"
-  if start_case "$c" fakedevice_treadmill=true ui_modern=true ui_theme_mode=light; then
+  if start_case "$c" fakedevice_treadmill=true android_landscape_cutout_prompt_shown=true ui_modern=true ui_theme_mode=light; then
     if rotate land "$c"; then
       emu_sleep 3
       shot "$c"
@@ -74,6 +78,7 @@ for side in b h; do
         emu_sleep 3
         shot "$c-back"
         logo_check "$side" "$c-back" "$(head_want)"
+        grep -a 'cutout logo:' full_logcat.txt | tail -n 1 >> "$STEPLOG"
       fi
     else
       rotate port "$c"
@@ -81,7 +86,7 @@ for side in b h; do
   fi
 
   c="${side}cp"
-  if start_case "$c" fakedevice_treadmill=true ui_modern=false; then
+  if start_case "$c" fakedevice_treadmill=true android_landscape_cutout_prompt_shown=true ui_modern=false; then
     emu_sleep 3
     shot "$c"
     logo_check "$side" "$c" none

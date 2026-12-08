@@ -7,7 +7,10 @@ t894_logo.py <frame.raw> <displays.txt> <logo|none>
 
 logo - logo pixels inside the cutout rectangle (at least MIN_INSIDE) and none in the top strip outside it (the
        rectangle grown by 4 px): drawn under the cutout and nowhere else;
-none - no logo pixels in the top strip (the top 15 % of the frame) at all.
+       Besides, the middle column of the rectangle from its top down to the first logo pixel must be black (the
+       fill of the cutout under the logo).
+none - no logo pixels in the top strip (the top 10 % of the frame; below it the edge of the Stop button of the
+       modern home page passes the pink threshold) at all.
 Prints one line; exit 0 - ok, 1 - wrong, 2 - not measured (no frame, no cutout rectangle for "logo").
 """
 import re
@@ -69,8 +72,9 @@ def main(argv):
     if argv[2] == "logo" and rect is None:
         print("no top cutout rectangle in %s" % argv[1])
         return 2
-    strip = int(h * 0.15)
+    strip = int(h * 0.10)
     inside = outside = 0
+    logo_top = None
     for y in range(strip):
         row = head + y * w * 4
         for x in range(w):
@@ -79,14 +83,32 @@ def main(argv):
                 continue
             if rect and rect[0] - GROW <= x < rect[2] + GROW and rect[1] - GROW <= y < rect[3] + GROW:
                 inside += 1
+                if logo_top is None:
+                    logo_top = y
             else:
                 outside += 1
+    fill = ""
     if argv[2] == "logo":
         ok = inside >= MIN_INSIDE and outside == 0
+        # the black fill: the middle column of the rectangle from its top to 4 px above the logo colours.
+        # Dark, not only black: the circle of the icon is #1C1C1E with a soft edge; the page (F4F5F7) or a
+        # missing fill is light
+        cx = (rect[0] + rect[2]) // 2
+        black = other = 0
+        end = min(rect[3], h) if logo_top is None else logo_top - 4
+        for y in range(max(rect[1], 0), end):
+            i = head + (y * w + cx) * 4
+            r, g, b = data[i], data[i + 1], data[i + 2]
+            if max(r, g, b) <= 48:
+                black += 1
+            else:
+                other += 1
+        fill = " fill column: black %d other %d" % (black, other)
+        ok = ok and black >= 1 and other == 0
     else:
         ok = inside + outside == 0
-    print("logo pixels: inside %d outside %d (rect %s, strip %d of %dx%d) want %s result %s"
-          % (inside, outside, rect, strip, w, h, argv[2], "ok" if ok else "wrong"))
+    print("logo pixels: inside %d outside %d (rect %s, strip %d of %dx%d) want %s%s result %s"
+          % (inside, outside, rect, strip, w, h, argv[2], fill, "ok" if ok else "wrong"))
     return 0 if ok else 1
 
 
