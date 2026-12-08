@@ -3159,7 +3159,7 @@ Các câu hỏi sau sẽ giúp tùy chỉnh QZ theo thiết bị và mục tiêu
     </message>
     <message>
         <source>Delete Workout</source>
-        <translation>Xóa bài tập</translation>
+        <translation>Xóa buổi tập</translation>
     </message>
     <message>
         <source>Are you sure you want to delete &apos;%1&apos;?</source>
