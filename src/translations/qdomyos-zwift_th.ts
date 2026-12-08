@@ -104,11 +104,11 @@
     <name>HeartRateSuggestion</name>
     <message>
         <source>Heart rate sensor found: %1</source>
-        <translation>พบเซ็นเซอร์​วัดชีพจร: %1</translation>
+        <translation>พบ​เซ็นเซอร์วัดชีพจร: %1</translation>
     </message>
     <message>
         <source>Heart rate sensors found: %1</source>
-        <translation>พบเซ็นเซอร์​วัดชีพจร: %1</translation>
+        <translation>พบ​เซ็นเซอร์วัดชีพจร: %1</translation>
     </message>
     <message>
         <source>Connect</source>
@@ -128,7 +128,7 @@
     </message>
     <message>
         <source>Choose a heart rate sensor</source>
-        <translation>เลือกเซ็นเซอร์​วัดชีพจร</translation>
+        <translation>เลือก​เซ็นเซอร์วัดชีพจร</translation>
     </message>
     <message>
         <source>Strong signal</source>
@@ -155,7 +155,7 @@
     </message>
     <message>
         <source>Do you want to follow the resistance? </source>
-        <translation>ต้องการทำตามแรง​ต้านหรือไม่? </translation>
+        <translation>ต้องการทำตาม​แรงต้านหรือไม่? </translation>
     </message>
     <message>
         <source>New lap started!</source>
@@ -184,7 +184,7 @@
     <message>
         <source>To apply the changes, you need to restart the app.
 Would you like to do that now?</source>
-        <translation>ต้องเริ่มแอปใหม่​เพื่อใช้​การเปลี่ยนแปลง
+        <translation>ต้องเริ่มแอปใหม่​เพื่อ​ใช้การเปลี่ยนแปลง
 ต้องการเริ่มใหม่​ตอนนี้หรือไม่?</translation>
     </message>
     <message>
@@ -321,7 +321,7 @@ Would you like to enable the required services?</source>
     </message>
     <message>
         <source>Give load control back to the app</source>
-        <translation>คืนการควบคุมแรง​ต้านให้แอป</translation>
+        <translation>คืนการควบคุม​แรงต้านให้แอป</translation>
     </message>
     <message>
         <source>Auto Resistance is off</source>
@@ -329,7 +329,7 @@ Would you like to enable the required services?</source>
     </message>
     <message>
         <source>QZ is not changing the resistance now. Apply: levels from the Resistance, Target R. and preset tiles take effect while Auto Resistance stays off. Commands from apps (for example Zwift) are still ignored.</source>
-        <translation>ขณะนี้ QZ ไม่ได้เปลี่ยนแรง​ต้าน ใช้: ระดับจากไทล์ “แรงต้าน” “แรงต้านเป้า” และไทล์ค่าที่ตั้งไว้​จะมีผล โดยแรงต้าน​อัตโนมัติยังปิดอยู่ คำสั่งจากแอปอื่น (เช่น Zwift) จะยังถูกละเว้น</translation>
+        <translation>ขณะนี้ QZ ไม่ได้เปลี่ยน​แรงต้าน ใช้: ระดับจากไทล์ “แรงต้าน” “แรงต้านเป้า” และไทล์ค่าที่ตั้งไว้​จะมีผล โดย​แรงต้านอัตโนมัติยัง​ปิดอยู่ คำสั่งจากแอปอื่น (เช่น Zwift) จะยังถูกละเว้น</translation>
     </message>
     <message>
         <source>Apply</source>
@@ -337,7 +337,7 @@ Would you like to enable the required services?</source>
     </message>
     <message>
         <source>Enable Auto Resistance</source>
-        <translation>เปิดแรงต้าน​อัตโนมัติ</translation>
+        <translation>เปิด​แรงต้านอัตโนมัติ</translation>
     </message>
     <message>
         <source>Try the new interface?</source>
@@ -416,7 +416,7 @@ Would you like to enable the required services?</source>
     </message>
     <message>
         <source>This app should automatically connect to your bike/treadmill/rower. &lt;b&gt;If it doesn&apos;t, please check&lt;/b&gt;:&lt;br&gt;1) your Echelon/Domyos App MUST be closed while qdomyos-zwift is running;&lt;br&gt;2) both Bluetooth and Bluetooth permissions MUST be enabled&lt;br&gt;3) your bike/treadmill/rower should be turned on BEFORE starting this app&lt;br&gt;4) try to restart your device&lt;br&gt;&lt;br&gt;If your bike/treadmill disconnects every 30 seconds try to disable the &apos;virtual device&apos; setting on the left bar.&lt;br&gt;&lt;br&gt;In case of issues, please feel free to contact me at roberto.viola83@gmail.com.&lt;br&gt;&lt;br&gt;&lt;b&gt;Have a nice ride!&lt;/b&gt;&lt;br/ &gt;&lt;i&gt;QZ specifically disclaims liability for&lt;br&gt;incidental or consequential damages and assumes&lt;br&gt;no responsibility or liability for any loss&lt;br&gt;or damage suffered by any person as a result of&lt;br&gt;the use or misuse of the app.&lt;/i&gt;&lt;br&gt;&lt;br&gt;Roberto Viola</source>
-        <translation>แอปนี้ควรเชื่อมต่อ​กับจักรยาน/ลู่วิ่ง/เครื่องกรรเชียงบก​ของคุณโดยอัตโนมัติ &lt;b&gt;หากไม่เชื่อมต่อ โปรดตรวจสอบ&lt;/b&gt;:&lt;br&gt;1) ต้องปิดแอป Echelon/Domyos ขณะที่ qdomyos-zwift ทำงานอยู่&lt;br&gt;2) ต้องเปิดทั้ง Bluetooth และสิทธิ์ Bluetooth&lt;br&gt;3) ควรเปิดจักรยาน/ลู่วิ่ง/เครื่องกรรเชียงบก​ก่อนเริ่มแอปนี้&lt;br&gt;4) ลองเริ่มอุปกรณ์ของ​คุณใหม่&lt;br&gt;&lt;br&gt;หากจักรยาน/ลู่วิ่งตัดการเชื่อมต่อ​ทุก 30 วินาที ให้ลองปิดการตั้งค่า “อุปกรณ์เสมือน” ในแถบด้านซ้าย&lt;br&gt;&lt;br&gt;หากมีปัญหา ติดต่อฉันได้ที่ roberto.viola83@gmail.com&lt;br&gt;&lt;br&gt;&lt;b&gt;ขอให้สนุกกับการปั่น!&lt;/b&gt;&lt;br/ &gt;&lt;i&gt;QZ ขอปฏิเสธ​ความรับผิดชอบต่อ&lt;br&gt;ความเสียหาย​โดยบังเอิญหรือ​ความเสียหาย​สืบเนื่อง และไม่รับผิดชอบ&lt;br&gt;หรือรับผิดใดๆ ต่อการสูญเสีย&lt;br&gt;หรือความเสียหายที่​บุคคลใดได้รับอัน​เป็นผลจาก&lt;br&gt;การใช้หรือการใช้​แอปอย่างไม่ถูกต้อง&lt;/i&gt;&lt;br&gt;&lt;br&gt;Roberto Viola</translation>
+        <translation>แอปนี้ควรเชื่อมต่อ​กับจักรยาน/ลู่วิ่ง/เครื่องกรรเชียงบก​ของคุณโดยอัตโนมัติ &lt;b&gt;หากไม่เชื่อมต่อ โปรดตรวจสอบ&lt;/b&gt;:&lt;br&gt;1) ต้องปิดแอป Echelon/Domyos ขณะที่ qdomyos-zwift ทำงานอยู่&lt;br&gt;2) ต้องเปิดทั้ง Bluetooth และสิทธิ์ Bluetooth&lt;br&gt;3) ควรเปิดจักรยาน/ลู่วิ่ง/เครื่องกรรเชียงบก​ก่อนเริ่มแอปนี้&lt;br&gt;4) ลองเริ่มอุปกรณ์ของ​คุณใหม่&lt;br&gt;&lt;br&gt;หากจักรยาน/ลู่วิ่งตัดการเชื่อมต่อ​ทุก 30 วินาที ให้ลองปิดการตั้งค่า “อุปกรณ์เสมือน” ในแถบด้านซ้าย&lt;br&gt;&lt;br&gt;หากมีปัญหา ติดต่อฉันได้ที่ roberto.viola83@gmail.com&lt;br&gt;&lt;br&gt;&lt;b&gt;ขอให้สนุกกับการปั่น!&lt;/b&gt;&lt;br/ &gt;&lt;i&gt;QZ ขอปฏิเสธ​ความรับผิดชอบต่อ&lt;br&gt;ความเสียหาย​โดยบังเอิญหรือ​ความเสียหาย​สืบเนื่อง และไม่รับผิดชอบ&lt;br&gt;หรือรับผิดใดๆ ต่อการสูญเสีย&lt;br&gt;หรือความเสียหายที่​บุคคลใดได้รับ​อันเป็นผลจาก&lt;br&gt;การใช้หรือการใช้​แอปอย่างไม่ถูกต้อง&lt;/i&gt;&lt;br&gt;&lt;br&gt;Roberto Viola</translation>
     </message>
     <message>
         <source>Looking for your equipment…</source>
@@ -424,7 +424,7 @@ Would you like to enable the required services?</source>
     </message>
     <message>
         <source>Turn on your bike, treadmill or rower: QZ connects to it automatically.</source>
-        <translation>เปิดจักรยาน ลู่วิ่ง หรือเครื่อง​กรรเชียงบก: QZ จะเชื่อมต่อ​โดยอัตโนมัติ</translation>
+        <translation>เปิดจักรยาน ลู่วิ่ง หรือ​เครื่องกรรเชียงบก: QZ จะเชื่อมต่อ​โดยอัตโนมัติ</translation>
     </message>
     <message>
         <source>Not connecting?</source>
@@ -436,7 +436,7 @@ Would you like to enable the required services?</source>
     </message>
     <message>
         <source>Turn on your bike, treadmill or rower, then tap the Bluetooth icon at the top to search again.</source>
-        <translation>เปิดจักรยาน ลู่วิ่ง หรือเครื่อง​กรรเชียงบก แล้วแตะไอคอน Bluetooth ด้านบนเพื่อค้นหา​อีกครั้ง</translation>
+        <translation>เปิดจักรยาน ลู่วิ่ง หรือ​เครื่องกรรเชียงบก แล้วแตะไอคอน Bluetooth ด้านบนเพื่อค้นหา​อีกครั้ง</translation>
     </message>
 </context>
 <context>
@@ -710,11 +710,11 @@ Would you like to enable the required services?</source>
     </message>
     <message>
         <source>Manual resistance power adjustment enabled: power now scales with the Resistance tile value.</source>
-        <translation>เปิดใช้การปรับ​กำลังตามแรงต้าน​ด้วยตนเองแล้ว: ตอนนี้ค่ากำลัง​เปลี่ยนตามค่าในไท​ล์ “แรงต้าน”</translation>
+        <translation>เปิดใช้การปรับ​กำลังตามแรงต้าน​ด้วยตนเองแล้ว: ตอนนี้ค่ากำลัง​เปลี่ยนตามค่าใน​ไทล์ “แรงต้าน”</translation>
     </message>
     <message>
         <source>Custom CSC power table enabled: power now follows the configured resistance/watt points.</source>
-        <translation>เปิดใช้ตารางกำลัง CSC แบบกำหนดเองแล้ว: ตอนนี้ค่ากำลัง​เป็นไปตามจุดแรง​ต้าน/วัตต์ที่ตั้งไว้</translation>
+        <translation>เปิดใช้ตารางกำลัง CSC แบบกำหนดเองแล้ว: ตอนนี้ค่ากำลัง​เป็นไปตามจุด​แรงต้าน/วัตต์ที่ตั้งไว้</translation>
     </message>
     <message>
         <source>%1 Battery Level %2 %</source>
@@ -722,7 +722,7 @@ Would you like to enable the required services?</source>
     </message>
     <message>
         <source>FTMS bike found, restart the app to apply the change</source>
-        <translation>พบจักรยาน FTMS โปรดเริ่มแอปใหม่​เพื่อใช้​การเปลี่ยนแปลง</translation>
+        <translation>พบจักรยาน FTMS โปรดเริ่มแอปใหม่​เพื่อ​ใช้การเปลี่ยนแปลง</translation>
     </message>
     <message>
         <source>Domyos Elliptial it&apos;s a FTMS. Restart QZ to apply the fix, thanks.</source>
@@ -730,7 +730,7 @@ Would you like to enable the required services?</source>
     </message>
     <message>
         <source>FTMS rower found, restart the app to apply the change</source>
-        <translation>พบเครื่องกรรเชียง​บก FTMS โปรดเริ่มแอปใหม่​เพื่อใช้​การเปลี่ยนแปลง</translation>
+        <translation>พบ​เครื่องกรรเชียงบก FTMS โปรดเริ่มแอปใหม่​เพื่อ​ใช้การเปลี่ยนแปลง</translation>
     </message>
     <message>
         <source>Bluetooth Service Error! Restart the bike!</source>
@@ -746,7 +746,7 @@ Would you like to enable the required services?</source>
     </message>
     <message>
         <source>FTMS treadmill found, restart the app to apply the change</source>
-        <translation>พบลู่วิ่ง FTMS โปรดเริ่มแอปใหม่​เพื่อใช้​การเปลี่ยนแปลง</translation>
+        <translation>พบลู่วิ่ง FTMS โปรดเริ่มแอปใหม่​เพื่อ​ใช้การเปลี่ยนแปลง</translation>
     </message>
     <message>
         <source>Init completed, you can use the treadmill now!</source>
@@ -758,11 +758,11 @@ Would you like to enable the required services?</source>
     </message>
     <message>
         <source>FTMS bike found, restart the app to apply the change!</source>
-        <translation>พบจักรยาน FTMS โปรดเริ่มแอปใหม่​เพื่อใช้​การเปลี่ยนแปลง!</translation>
+        <translation>พบจักรยาน FTMS โปรดเริ่มแอปใหม่​เพื่อ​ใช้การเปลี่ยนแปลง!</translation>
     </message>
     <message>
         <source>FTMS rower found, restart the app to apply the change!</source>
-        <translation>พบเครื่องกรรเชียง​บก FTMS โปรดเริ่มแอปใหม่​เพื่อใช้​การเปลี่ยนแปลง!</translation>
+        <translation>พบ​เครื่องกรรเชียงบก FTMS โปรดเริ่มแอปใหม่​เพื่อ​ใช้การเปลี่ยนแปลง!</translation>
     </message>
     <message>
         <source>Domyos bike presents itself like a FTMS but it&apos;s not. Restart QZ to apply the fix, thanks.</source>
@@ -770,7 +770,7 @@ Would you like to enable the required services?</source>
     </message>
     <message>
         <source>PM5 rower found. Restart QZ to apply the fix, thanks.</source>
-        <translation>พบเครื่องกรรเชียง​บก PM5 โปรดเริ่ม QZ ใหม่เพื่อใช้การ​แก้ไข ขอบคุณ</translation>
+        <translation>พบ​เครื่องกรรเชียงบก PM5 โปรดเริ่ม QZ ใหม่เพื่อใช้การ​แก้ไข ขอบคุณ</translation>
     </message>
     <message>
         <source>Treadmill initialization in progress...%1%</source>
@@ -838,7 +838,7 @@ Would you like to enable the required services?</source>
     </message>
     <message>
         <source>Bluetooth name too long, change it to a 4 letters one in the android settings and use only A-Z or 0-9 characters</source>
-        <translation>ชื่อ Bluetooth ยาวเกินไป โปรดเปลี่ยนเป็นชื่อ 4 ตัวอักษรในการ​ตั้งค่า Android และใช้เฉพาะ A-Z หรือ 0-9</translation>
+        <translation>ชื่อ Bluetooth ยาวเกินไป โปรดเปลี่ยนเป็นชื่อ 4 ตัวอักษรใน​การตั้งค่า Android และใช้เฉพาะ A-Z หรือ 0-9</translation>
     </message>
     <message>
         <source>Peloton Login Error!</source>
@@ -898,7 +898,7 @@ Would you like to enable the required services?</source>
     </message>
     <message>
         <source>Garmin credentials not configured. Please set email and password in settings.</source>
-        <translation>ยังไม่ได้ตั้งค่าข้อมูล​บัญชี Garmin โปรดใส่อีเมลและ​รหัสผ่านในการ​ตั้งค่า</translation>
+        <translation>ยังไม่ได้ตั้งค่าข้อมูล​บัญชี Garmin โปรดใส่อีเมลและ​รหัสผ่านใน​การตั้งค่า</translation>
     </message>
     <message>
         <source>Garmin Connect: Authentication successful!</source>
@@ -970,7 +970,7 @@ Do you want to update QZ settings?</source>
 
 %1
 
-ต้องการอัปเดตการ​ตั้งค่า QZ หรือไม่?</translation>
+ต้องการอัปเดต​การตั้งค่า QZ หรือไม่?</translation>
     </message>
     <message>
         <source>cycling FTP</source>
@@ -1002,7 +1002,7 @@ Do you want to update QZ settings?</source>
     </message>
     <message>
         <source>Android notification enabled</source>
-        <translation>เปิดใช้การแจ้ง​เตือน Android แล้ว</translation>
+        <translation>เปิด​ใช้การแจ้งเตือน Android แล้ว</translation>
     </message>
     <message>
         <source>Strava: unable to open FIT file</source>
@@ -1198,7 +1198,7 @@ Do you want to update QZ settings?</source>
     </message>
     <message>
         <source>No heart rate sensor found nearby. Make sure it is on and broadcasting heart rate.</source>
-        <translation>ไม่พบเซ็นเซอร์​วัดชีพจรในบริเวณ​ใกล้เคียง ตรวจสอบว่าเปิดอยู่​และกำลังส่งข้อมูล</translation>
+        <translation>ไม่พบ​เซ็นเซอร์วัดชีพจร​ในบริเวณใกล้เคียง ตรวจสอบว่าเปิดอยู่​และกำลังส่งข้อมูล</translation>
     </message>
     <message>
         <source>Coach S connected!</source>
@@ -1451,11 +1451,11 @@ Do you want to update QZ settings?</source>
     <name>SwagBagView</name>
     <message>
         <source>Hi! Do you know that QZ is just an Open Source Indie App?&lt;br&gt;&lt;br&gt;No Big Companies are running this!&lt;br&gt;The &quot;Swag Bag&quot; is a way to support the ongoing development, maintenance and support of QZ Fitness!</source>
-        <translation>สวัสดี! รู้หรือไม่ว่า QZ เป็นเพียงแอปอิส​ระแบบโอเพนซอร์ส&lt;br&gt;&lt;br&gt;ไม่มีบริษัทใหญ่อยู่​เบื้องหลัง!&lt;br&gt;“Swag Bag” คือช่องทางสนับสนุน​การพัฒนา การดูแลรักษา และการให้​ความช่วยเหลือของ QZ Fitness อย่างต่อเนื่อง!</translation>
+        <translation>สวัสดี! รู้หรือไม่ว่า QZ เป็นเพียงแอป​อิสระแบบ​โอเพนซอร์ส&lt;br&gt;&lt;br&gt;ไม่มีบริษัทใหญ่อยู่​เบื้องหลัง!&lt;br&gt;“Swag Bag” คือช่องทางสนับสนุน​การพัฒนา การดูแลรักษา และการให้​ความช่วยเหลือของ QZ Fitness อย่างต่อเนื่อง!</translation>
     </message>
     <message>
         <source>&lt;html&gt;&lt;style type=&apos;text/css&apos;&gt;&lt;/style&gt;Swag bag feature:&lt;br&gt;• an auto-renewable subscription&lt;br&gt;• 1 month ($1.99)&lt;br&gt;• Your subscription will be charged to your iTunes account at confirmation of purchase and will automatically renew (at the duration selected) unless auto-renew is turned off at least 24 hours before the end of the current period.&lt;br&gt;• Current subscription may not be cancelled during the active subscription period; however, you can manage your subscription and/or turn off auto-renewal by visiting your iTunes Account Settings after purchase.&lt;br&gt;• Privacy policy: &lt;a href=&apos;https://robertoviola.cloud/privacy-policy-qdomyos-zwift/&apos;&gt;https://robertoviola.cloud/privacy-policy-qdomyos-zwift/&lt;/a&gt;&lt;br&gt;• Licensed Application end user license agreement: &lt;a href=&apos;https://www.apple.com/legal/internet-services/itunes/dev/stdeula/&apos;&gt;https://www.apple.com/legal/internet-services/itunes/dev/stdeula/&lt;/a&gt;&lt;br&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;style type=&apos;text/css&apos;&gt;&lt;/style&gt;ฟีเจอร์ Swag Bag:&lt;br&gt;• การสมัครสมาชิก​แบบต่ออายุอัตโนมัติ&lt;br&gt;• 1 เดือน ($1.99)&lt;br&gt;• ระบบจะเรียกเก็บ​ค่าสมาชิกจากบัญชี iTunes เมื่อยืนยันการซื้อ และจะต่ออายุ​โดยอัตโนมัติ (ตามระยะเวลาที่​เลือก) เว้นแต่จะปิดการ​ต่ออายุอัตโนมัติ​อย่างน้อย 24 ชั่วโมงก่อนสิ้นสุด​รอบปัจจุบัน&lt;br&gt;• ไม่สามารถยกเลิก​การสมัครสมาชิก​ปัจจุบันระหว่างรอบ​ที่ใช้งานอยู่ได้ แต่สามารถจัดการ​การสมัครสมาชิก​และ/หรือปิดการต่ออายุ​อัตโนมัติได้ในการ​ตั้งค่าบัญชี iTunes หลังการซื้อ&lt;br&gt;• นโยบาย​ความเป็นส่วนตัว: &lt;a href=&apos;https://robertoviola.cloud/privacy-policy-qdomyos-zwift/&apos;&gt;https://robertoviola.cloud/privacy-policy-qdomyos-zwift/&lt;/a&gt;&lt;br&gt;• ข้อตกลงสิทธิ์​การใช้งานสำหรับ​ผู้ใช้ปลายทางของ​แอปพลิเคชันที่​ได้รับอนุญาต: &lt;a href=&apos;https://www.apple.com/legal/internet-services/itunes/dev/stdeula/&apos;&gt;https://www.apple.com/legal/internet-services/itunes/dev/stdeula/&lt;/a&gt;&lt;br&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;style type=&apos;text/css&apos;&gt;&lt;/style&gt;ฟีเจอร์ Swag Bag:&lt;br&gt;• การ​สมัครสมาชิกแบบ​ต่ออายุอัตโนมัติ&lt;br&gt;• 1 เดือน ($1.99)&lt;br&gt;• ระบบจะเรียกเก็บ​ค่าสมาชิกจากบัญชี iTunes เมื่อยืนยันการซื้อ และจะต่ออายุ​โดยอัตโนมัติ (ตามระยะเวลาที่​เลือก) เว้นแต่จะปิดการ​ต่ออายุอัตโนมัติ​อย่างน้อย 24 ชั่วโมงก่อนสิ้นสุด​รอบปัจจุบัน&lt;br&gt;• ไม่สามารถยกเลิก​การ​สมัครสมาชิกปัจจุบัน​ระหว่างรอบที่​ใช้งานอยู่ได้ แต่สามารถจัดการ​การ​สมัครสมาชิกและ/หรือปิดการต่ออายุ​อัตโนมัติได้ใน​การตั้งค่าบัญชี iTunes หลังการซื้อ&lt;br&gt;• นโยบาย​ความเป็นส่วนตัว: &lt;a href=&apos;https://robertoviola.cloud/privacy-policy-qdomyos-zwift/&apos;&gt;https://robertoviola.cloud/privacy-policy-qdomyos-zwift/&lt;/a&gt;&lt;br&gt;• ข้อตกลงสิทธิ์​การใช้งานสำหรับ​ผู้ใช้ปลายทางของ​แอปพลิเคชันที่​ได้รับอนุญาต: &lt;a href=&apos;https://www.apple.com/legal/internet-services/itunes/dev/stdeula/&apos;&gt;https://www.apple.com/legal/internet-services/itunes/dev/stdeula/&lt;/a&gt;&lt;br&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <source>Restore Purchases</source>
@@ -2108,7 +2108,7 @@ Do you want to update QZ settings?</source>
     </message>
     <message>
         <source>Enter a number greater than 1</source>
-        <translation>ป้อนตัวเลขที่​มากกว่า 1</translation>
+        <translation>ป้อน​ตัวเลขที่มากกว่า 1</translation>
     </message>
     <message>
         <source>Error repeating selection: {message}</source>
@@ -2263,7 +2263,7 @@ Do you want to update QZ settings?</source>
     </message>
     <message>
         <source>Do you want to follow the resistance?</source>
-        <translation>ต้องการทำตามแรง​ต้านที่กำหนดหรือไม่?</translation>
+        <translation>ต้องการทำตาม​แรงต้านที่กำหนด​หรือไม่?</translation>
     </message>
     <message>
         <source>SPEED</source>
@@ -2395,7 +2395,7 @@ Do you want to update QZ settings?</source>
     </message>
     <message>
         <source>Cadence vs Target Cadence</source>
-        <translation>แคเดนซ์เทียบกับแค​เดนซ์เป้าหมาย</translation>
+        <translation>แคเดนซ์เทียบกับ​แคเดนซ์เป้าหมาย</translation>
     </message>
     <message>
         <source>Power Distribution</source>
@@ -2688,7 +2688,7 @@ Do you want to update QZ settings?</source>
         <source>QZ is designed to maximize your workout experience on a range of fitness equipment, including indoor bikes, treadmills, ellipticals, and rower. By connecting seamlessly with your devices, QZ provides realtime data, personalized workout plans, and interactive elements to keep you motivated.
 
 The following questions will customize QZ for your equipment and goals.</source>
-        <translation>QZ ออกแบบมาเพื่อให้​การออกกำลังกาย​บนอุปกรณ์ฟิตเนส​หลากหลายประเภท​ได้ผลดีที่สุด ทั้งจักรยาน​ออกกำลังกาย ลู่วิ่ง เครื่องเดินวงรี และเครื่อง​กรรเชียงบก ด้วยการเชื่อมต่อกับ​อุปกรณ์ของคุณอย่าง​ราบรื่น QZ แสดงข้อมูลแบบ​เรียลไทม์ แผน​การออกกำลังกาย​เฉพาะบุคคล และองค์ประกอบ​แบบโต้ตอบที่ช่วย​สร้างแรงจูงใจ
+        <translation>QZ ออกแบบมาเพื่อให้​การออกกำลังกาย​บนอุปกรณ์ฟิตเนส​หลากหลายประเภท​ได้ผลดีที่สุด ทั้งจักรยาน​ออกกำลังกาย ลู่วิ่ง เครื่องเดินวงรี และ​เครื่องกรรเชียงบก ด้วยการเชื่อมต่อกับ​อุปกรณ์ของคุณอย่าง​ราบรื่น QZ แสดงข้อมูล​แบบเรียลไทม์ แผน​การออกกำลังกาย​เฉพาะบุคคล และองค์ประกอบ​แบบโต้ตอบที่ช่วย​สร้างแรงจูงใจ
 
 คำถามต่อไปนี้จะ​ช่วยปรับ QZ ให้เหมาะกับอุปกรณ์​และเป้าหมายของ​คุณ</translation>
     </message>
@@ -2742,7 +2742,7 @@ The following questions will customize QZ for your equipment and goals.</source>
     </message>
     <message>
         <source>Typically, Peloton coaches call out a range for target incline, resistance and/or speed. Use this setting to choose the difficulty of the target QZ communicates. Difficulty level can be set to lower, upper or average</source>
-        <translation>โดยทั่วไป โค้ชของ Peloton จะบอกช่วงของ​ความชัน แรงต้าน และ/หรือความเร็ว​เป้าหมาย ใช้การตั้งค่านี้เพื่อ​เลือกระดับความ​ยากของเป้าหมายที่ QZ ส่ง โดยตั้งเป็นขอบล่าง ขอบบน หรือค่าเฉลี่ยได้</translation>
+        <translation>โดยทั่วไป โค้ชของ Peloton จะบอกช่วงของ​ความชัน แรงต้าน และ/หรือความเร็ว​เป้าหมาย ใช้การตั้งค่านี้เพื่อ​เลือกระดับ​ความยากของ​เป้าหมายที่ QZ ส่ง โดยตั้งเป็นขอบล่าง ขอบบน หรือค่าเฉลี่ยได้</translation>
     </message>
     <message>
         <source>Difficulty</source>
@@ -2758,7 +2758,7 @@ The following questions will customize QZ for your equipment and goals.</source>
     </message>
     <message>
         <source>What resistance level feels like a flat road on your bike?</source>
-        <translation>ระดับแรงต้านใดบน​จักรยานของคุณที่ให้​ความรู้สึกเหมือน​ถนนเรียบ?</translation>
+        <translation>ระดับแรงต้านใดบน​จักรยานของคุณที่​ให้ความรู้สึกเหมือน​ถนนเรียบ?</translation>
     </message>
     <message>
         <source>Next</source>
@@ -2770,7 +2770,7 @@ The following questions will customize QZ for your equipment and goals.</source>
     </message>
     <message>
         <source>Here you will see custom configurations based on your previous choices.</source>
-        <translation>ที่นี่จะแสดงการ​กำหนดค่าตาม​คำตอบก่อนหน้าของ​คุณ</translation>
+        <translation>ที่นี่จะแสดง​การกำหนดค่าตาม​คำตอบก่อนหน้าของ​คุณ</translation>
     </message>
     <message>
         <source>Select a feature</source>
@@ -2790,7 +2790,7 @@ The following questions will customize QZ for your equipment and goals.</source>
     </message>
     <message>
         <source>Virtual Shifting</source>
-        <translation>การเปลี่ยนเกียร์​เสมือน</translation>
+        <translation>การ​เปลี่ยนเกียร์เสมือน</translation>
     </message>
     <message>
         <source>Zwift Credentials</source>
@@ -2798,7 +2798,7 @@ The following questions will customize QZ for your equipment and goals.</source>
     </message>
     <message>
         <source>QZ will read the inclination in real time from the Zwift app and will adjust the inclination on your treadmill. It doesn&apos;t work on workout</source>
-        <translation>QZ จะอ่านความชันแบบ​เรียลไทม์จากแอป Zwift และปรับความชัน​ของลู่วิ่งให้ ใช้ไม่ได้กับ​การออกกำลังกาย​แบบมีโครงสร้าง​ของ Zwift</translation>
+        <translation>QZ จะอ่านความชัน​แบบเรียลไทม์จาก​แอป Zwift และปรับความชัน​ของลู่วิ่งให้ ใช้ไม่ได้กับ​การออกกำลังกาย​แบบมีโครงสร้าง​ของ Zwift</translation>
     </message>
     <message>
         <source>Username</source>
@@ -2886,7 +2886,7 @@ The following questions will customize QZ for your equipment and goals.</source>
     </message>
     <message>
         <source>Select Your Heart Rate Device</source>
-        <translation>เลือกเซ็นเซอร์​วัดชีพจรของคุณ</translation>
+        <translation>เลือก​เซ็นเซอร์วัดชีพจร​ของคุณ</translation>
     </message>
     <message>
         <source>Choose your heart rate belt or select a smartwatch option:</source>
@@ -2986,7 +2986,7 @@ The following questions will customize QZ for your equipment and goals.</source>
     </message>
     <message>
         <source>Your equipment, units and profile, step by step</source>
-        <translation>ตั้งค่าอุปกรณ์ หน่วย และโปรไฟล์ทีละ​ขั้นตอน</translation>
+        <translation>ตั้งค่าอุปกรณ์ หน่วย และโปรไฟล์​ทีละขั้นตอน</translation>
     </message>
     <message>
         <source>Pick a topic and go straight to its settings</source>
@@ -3111,7 +3111,7 @@ The following questions will customize QZ for your equipment and goals.</source>
     </message>
     <message>
         <source>Training program loaded successfully!</source>
-        <translation>โหลดโปรแกรมการ​ฝึกสำเร็จแล้ว!</translation>
+        <translation>โหลด​โปรแกรมการฝึก​สำเร็จแล้ว!</translation>
     </message>
     <message>
         <source>Error</source>
@@ -3119,7 +3119,7 @@ The following questions will customize QZ for your equipment and goals.</source>
     </message>
     <message>
         <source>Failed to load training program. Please check if the file exists.</source>
-        <translation>โหลดโปรแกรมการ​ฝึกไม่สำเร็จ โปรดตรวจสอบว่ามี​ไฟล์อยู่</translation>
+        <translation>โหลด​โปรแกรมการฝึกไม่​สำเร็จ โปรดตรวจสอบว่ามี​ไฟล์อยู่</translation>
     </message>
     <message>
         <source>Import FIT File...</source>
@@ -3243,7 +3243,7 @@ The following questions will customize QZ for your equipment and goals.</source>
     </message>
     <message>
         <source>Load training program</source>
-        <translation>โหลดโปรแกรมการ​ฝึก</translation>
+        <translation>โหลด​โปรแกรมการฝึก</translation>
     </message>
     <message>
         <source>mi</source>
@@ -3333,11 +3333,11 @@ The following questions will customize QZ for your equipment and goals.</source>
     </message>
     <message>
         <source>Each gear uses the offset below instead of the raw gear value. QZ applies it automatically to resistance, inclination, or slope depending on the trainer path. Default is linear.</source>
-        <translation>แต่ละเกียร์ใช้ออฟ​เซ็ตด้านล่างแทนค่า​เกียร์ดิบ QZ ใช้ค่านี้กับแรงต้าน ความชัน หรือความลาดชัน​โดยอัตโนมัติ ตามวิธีควบคุม​เทรนเนอร์ ค่าเริ่มต้นคือแบบ​เชิงเส้น</translation>
+        <translation>แต่ละเกียร์ใช้​ออฟเซ็ตด้านล่าง​แทนค่าเกียร์ดิบ QZ ใช้ค่านี้กับแรงต้าน ความชัน หรือความลาดชัน​โดยอัตโนมัติ ตามวิธีควบคุม​เทรนเนอร์ ค่าเริ่มต้นคือแบบ​เชิงเส้น</translation>
     </message>
     <message>
         <source>Reset to Linear Defaults</source>
-        <translation>รีเซ็ตเป็นค่าเริ่ม​ต้นแบบเชิงเส้น</translation>
+        <translation>รีเซ็ตเป็นค่า​เริ่มต้นแบบเชิงเส้น</translation>
     </message>
     <message>
         <source>Gear</source>
@@ -3360,11 +3360,11 @@ The following questions will customize QZ for your equipment and goals.</source>
     <name>custominclinationresistance</name>
     <message>
         <source>Enable Custom Inclination to Resistance Table</source>
-        <translation>เปิดใช้ตารางแปลง​ความชันเป็นแรง​ต้านแบบกำหนดเอง</translation>
+        <translation>เปิดใช้ตารางแปลง​ความชันเป็น​แรงต้านแบบกำหนด​เอง</translation>
     </message>
     <message>
         <source>Set the resistance QZ should target at each incline. QZ interpolates automatically between points and uses the nearest endpoint outside the configured range. Changes are saved automatically.</source>
-        <translation>กำหนดแรงต้านที่ QZ ควรตั้งที่แต่ละระดับ​ความชัน QZ คำนวณค่าระหว่าง​จุดให้โดยอัตโนมัติ และใช้จุดปลายที่​ใกล้ที่สุดเมื่ออยู่นอก​ช่วงที่กำหนด การเปลี่ยนแปลงจะ​บันทึกโดยอัตโนมัติ</translation>
+        <translation>กำหนดแรงต้านที่ QZ ควรตั้งที่แต่ละระดับ​ความชัน QZ คำนวณค่าระหว่าง​จุดให้โดยอัตโนมัติ และใช้จุดปลายที่​ใกล้ที่สุดเมื่ออยู่นอก​ช่วงที่กำหนด การเปลี่ยนแปลง​จะบันทึก​โดยอัตโนมัติ</translation>
     </message>
     <message>
         <source>Inclination (%)</source>
@@ -3415,7 +3415,7 @@ The following questions will customize QZ for your equipment and goals.</source>
     </message>
     <message>
         <source>Tooth count of your chainring on the bike you are currently riding on your trainer - enter 42 for Zwift Ride</source>
-        <translation>จำนวนฟันของใบ​จานบนจักรยานที่คุณ​ใช้กับเทรนเนอร์อยู่​ตอนนี้ - ใส่ 42 สำหรับ Zwift Ride</translation>
+        <translation>จำนวนฟันของ​ใบจานบนจักรยานที่​คุณใช้กับเทรนเนอร์​อยู่ตอนนี้ - ใส่ 42 สำหรับ Zwift Ride</translation>
     </message>
     <message>
         <source>Cog Size</source>
@@ -3423,7 +3423,7 @@ The following questions will customize QZ for your equipment and goals.</source>
     </message>
     <message>
         <source>Tooth count of your rear cog on your trainer - enter 14 if you have the Zwift Cog</source>
-        <translation>จำนวนฟันของเฟือง​หลังบนเทรนเนอร์ - ใส่ 14 หากใช้ Zwift Cog</translation>
+        <translation>จำนวนฟันของ​เฟืองหลังบน​เทรนเนอร์ - ใส่ 14 หากใช้ Zwift Cog</translation>
     </message>
     <message>
         <source>Virtual Wheel Size</source>
@@ -3474,7 +3474,7 @@ The following questions will customize QZ for your equipment and goals.</source>
     <name>homeform</name>
     <message>
         <source>No enabled metrics</source>
-        <translation>ไม่มีตัวชี้วัดที่เปิด​ใช้งาน</translation>
+        <translation>ไม่มีตัวชี้วัดที่​เปิดใช้งาน</translation>
     </message>
     <message>
         <source>Speed (%1/h)</source>
@@ -3643,7 +3643,7 @@ The following questions will customize QZ for your equipment and goals.</source>
     </message>
     <message>
         <source>Strokes Length</source>
-        <translation>ความยาวจังหวะ​พาย</translation>
+        <translation>ความยาว​จังหวะพาย</translation>
     </message>
     <message>
         <source>Gears</source>
@@ -4375,7 +4375,7 @@ The following questions will customize QZ for your equipment and goals.</source>
     </message>
     <message>
         <source>Average Strokes Length: %1</source>
-        <translation>ความยาวจังหวะ​พายเฉลี่ย: %1</translation>
+        <translation>ความยาว​จังหวะพายเฉลี่ย: %1</translation>
     </message>
     <message>
         <source>QZ target power is overriding the app&apos;s commands. Pause QZ and resume it to give control back to the app.</source>
@@ -4467,11 +4467,11 @@ The following questions will customize QZ for your equipment and goals.</source>
     </message>
     <message>
         <source>Debug log not requested.</source>
-        <translation>ไม่ได้เลือกบันทึกกา​รดีบัก</translation>
+        <translation>ไม่ได้เลือก​บันทึกการดีบัก</translation>
     </message>
     <message>
         <source>Debug log disabled. Enable debug logging and restart QZ before reproducing.</source>
-        <translation>ปิดการบันทึกการดี​บักอยู่ โปรดเปิดการบันทึก​และเริ่ม QZ ใหม่ก่อนทำซ้ำปัญหา</translation>
+        <translation>ปิดการ​บันทึกการดีบักอยู่ โปรดเปิดการบันทึก​และเริ่ม QZ ใหม่ก่อนทำซ้ำปัญหา</translation>
     </message>
     <message>
         <source>Debug log not found.</source>
@@ -4487,7 +4487,7 @@ The following questions will customize QZ for your equipment and goals.</source>
     </message>
     <message>
         <source>Could not write debug log attachment.</source>
-        <translation>เขียนไฟล์แนบบันทึก​การดีบักไม่ได้</translation>
+        <translation>เขียนไฟล์แนบ​บันทึกการดีบักไม่ได้</translation>
     </message>
     <message>
         <source>Could not compress debug log or attachment exceeds 10 MB.</source>
@@ -4495,7 +4495,7 @@ The following questions will customize QZ for your equipment and goals.</source>
     </message>
     <message>
         <source>Please attach the generated debug log manually</source>
-        <translation>โปรดแนบบันทึกกา​รดีบักที่สร้างขึ้นด้วย​ตนเอง</translation>
+        <translation>โปรดแนบ​บันทึกการดีบักที่​สร้างขึ้นด้วยตนเอง</translation>
     </message>
     <message>
         <source>No device detected</source>
@@ -4560,9 +4560,9 @@ choose a nickname in the general settings
 and enable the QZ Classifica setting in the
 experimental settings section and
 restart the app.</source>
-        <translation>QZ Classifica คือการแสดงผลแบบ​เรียลไทม์
+        <translation>QZ Classifica คือการแสดงผล​แบบเรียลไทม์
 ของความพยายาม​ของผู้ใช้ QZ ทุกคน! หากต้องการ​เข้าร่วม
-ให้ตั้งชื่อเล่นในการ​ตั้งค่าทั่วไป
+ให้ตั้งชื่อเล่นใน​การตั้งค่าทั่วไป
 และเปิดใช้ QZ Classifica ในส่วน
 การตั้งค่าทดลอง แล้ว
 เริ่มแอปใหม่</translation>
@@ -4601,11 +4601,11 @@ restart the app.</source>
     </message>
     <message>
         <source>Your Peloton account is now connected!&lt;br&gt;&lt;br&gt;Restart the app to apply this change!</source>
-        <translation>เชื่อมต่อบัญชี Peloton แล้ว!&lt;br&gt;&lt;br&gt;เริ่มแอปใหม่เพื่อใช้​การเปลี่ยนแปลงนี้!</translation>
+        <translation>เชื่อมต่อบัญชี Peloton แล้ว!&lt;br&gt;&lt;br&gt;เริ่มแอปใหม่เพื่อ​ใช้การเปลี่ยนแปลง​นี้!</translation>
     </message>
     <message>
         <source>Trial time expired!&lt;br&gt;&lt;br&gt;Please join the QZ Patreon Membership to unlock the full license!&lt;br&gt;https://www.patreon.com/bePatron?u=45290147&lt;br&gt;&lt;br&gt;Then add your patreon email in the email field in the general settings.&lt;br&gt;The App will now close.</source>
-        <translation>หมดช่วงทดลอง​ใช้แล้ว!&lt;br&gt;&lt;br&gt;โปรดสมัครสมาชิก QZ บน Patreon เพื่อปลดล็อกสิทธิ์​การใช้งานเต็ม​รูปแบบ!&lt;br&gt;https://www.patreon.com/bePatron?u=45290147&lt;br&gt;&lt;br&gt;จากนั้นใส่อีเมล Patreon ในช่องอีเมลในการ​ตั้งค่าทั่วไป&lt;br&gt;แอปจะปิดตัวลง​ตอนนี้</translation>
+        <translation>หมดช่วง​ทดลองใช้แล้ว!&lt;br&gt;&lt;br&gt;โปรดสมัครสมาชิก QZ บน Patreon เพื่อปลดล็อกสิทธิ์​การใช้งานเต็ม​รูปแบบ!&lt;br&gt;https://www.patreon.com/bePatron?u=45290147&lt;br&gt;&lt;br&gt;จากนั้นใส่อีเมล Patreon ในช่องอีเมลใน​การตั้งค่าทั่วไป&lt;br&gt;แอปจะปิดตัวลง​ตอนนี้</translation>
     </message>
     <message>
         <source>Settings changed</source>
@@ -4614,7 +4614,7 @@ restart the app.</source>
     <message>
         <source>In order to apply the changes you need to restart the app.
 Do you want to do it now?</source>
-        <translation>ต้องเริ่มแอปใหม่​เพื่อใช้​การเปลี่ยนแปลง
+        <translation>ต้องเริ่มแอปใหม่​เพื่อ​ใช้การเปลี่ยนแปลง
 ต้องการเริ่มใหม่​ตอนนี้หรือไม่?</translation>
     </message>
     <message>
@@ -4735,7 +4735,7 @@ No: QZ keeps it as a treadmill and won&apos;t ask again (a bike can still be set
     </message>
     <message>
         <source>Open Train Program</source>
-        <translation>เปิดโปรแกรมการ​ฝึก</translation>
+        <translation>เปิด​โปรแกรมการฝึก</translation>
     </message>
     <message>
         <source>Workout Editor</source>
@@ -4790,8 +4790,8 @@ No: QZ keeps it as a treadmill and won&apos;t ask again (a bike can still be set
 Do you want to use the full screen width instead?
 
 You can change it later in Settings &gt; General UI Options &gt; Keep Content Clear of the Camera Cutout.</source>
-        <translation>ในแนวนอน QZ จะเว้นขอบด้าน​กล้องไว้เพื่อไม่ให้รู​กล้องบังเนื้อหา
-ต้องการใช้ความ​กว้างเต็มหน้าจอ​แทนหรือไม่?
+        <translation>ในแนวนอน QZ จะเว้นขอบด้าน​กล้องไว้เพื่อไม่ให้​รูกล้องบังเนื้อหา
+ต้องการใช้​ความกว้างเต็ม​หน้าจอแทนหรือไม่?
 
 เปลี่ยนได้ภายหลังที่ การตั้งค่า &gt; ตัวเลือก UI ทั่วไป &gt; ไม่ให้รอยบากกล้อง​บังเนื้อหา</translation>
     </message>
@@ -4829,7 +4829,7 @@ Do you want to open the workout preview?</source>
         <translation>พบ​การออกกำลังกาย​ในคลิปบอร์ด:
 %1
 
-ต้องการเปิดดู​ตัวอย่าง​การออกกำลังกาย​หรือไม่?</translation>
+ต้องการเปิด​ดูตัวอย่าง​การออกกำลังกาย​หรือไม่?</translation>
     </message>
     <message>
         <source>The clipboard workout has ended.
@@ -4847,7 +4847,7 @@ Do you want to delete the file?</source>
         <source>The bike has been unlocked and cadence is flowing.
 
 Do you want to switch to the classic Bluetooth bridge for this session?</source>
-        <translation>ปลดล็อกจักรยาน​แล้ว และได้รับค่าแค​เดนซ์แล้ว
+        <translation>ปลดล็อกจักรยาน​แล้ว และได้รับค่า​แคเดนซ์แล้ว
 
 ต้องการเปลี่ยนไป​ใช้บริดจ์ Bluetooth แบบคลาสสิกสำหรับ​เซสชันนี้หรือไม่?</translation>
     </message>
@@ -4881,7 +4881,7 @@ Do you want to switch to the classic Bluetooth bridge for this session?</source>
     </message>
     <message>
         <source>You have to repeat this for each session, would you like to enable the Virtual Echelon setting now for this?</source>
-        <translation>ต้องทำขั้นตอนนี้ซ้ำ​ทุกเซสชัน ต้องการเปิดใช้การ​ตั้งค่า “Echelon เสมือน” ตอนนี้หรือไม่?</translation>
+        <translation>ต้องทำขั้นตอนนี้ซ้ำ​ทุกเซสชัน ต้องการเปิด​ใช้การตั้งค่า “Echelon เสมือน” ตอนนี้หรือไม่?</translation>
     </message>
     <message>
         <source>Yes</source>
@@ -4921,11 +4921,11 @@ Do you want to switch to the classic Bluetooth bridge for this session?</source>
     </message>
     <message>
         <source>Auto Resistance enabled</source>
-        <translation>เปิดใช้งานแรงต้าน​อัตโนมัติแล้ว</translation>
+        <translation>เปิดใช้งาน​แรงต้านอัตโนมัติ​แล้ว</translation>
     </message>
     <message>
         <source>Auto Resistance disabled</source>
-        <translation>ปิดใช้งานแรงต้าน​อัตโนมัติแล้ว</translation>
+        <translation>ปิดใช้งาน​แรงต้านอัตโนมัติ​แล้ว</translation>
     </message>
     <message>
         <source>Please choose a file</source>
@@ -4949,7 +4949,7 @@ Do you want to switch to the classic Bluetooth bridge for this session?</source>
 Allow QZ to change it?
 
 No: QZ turns on Without Wheel Diameter Protocol (Settings &gt; Bike Options &gt; Wahoo Options), and virtual gears work through the grade. With Yes you can undo it later there: turn on that option and, with the trainer connected, tap Restore Default Setting to the Trainer.</source>
-        <translation>เพื่อจำลองเกียร์​เสมือน QZ จะเปลี่ยนค่า​เส้นรอบวงล้อที่​บันทึกไว้ใน​เทรนเนอร์ของคุณ ค่านี้อาจยังคงอยู่​หลังจากปิด QZ และส่งผลต่อ​การใช้งานร่วมกับ​แอปอื่น
+        <translation>เพื่อจำลอง​เกียร์เสมือน QZ จะเปลี่ยนค่า​เส้นรอบวงล้อที่​บันทึกไว้ใน​เทรนเนอร์ของคุณ ค่านี้อาจยังคงอยู่​หลังจากปิด QZ และส่งผลต่อ​การใช้งานร่วมกับ​แอปอื่น
 
 อนุญาตให้ QZ เปลี่ยนค่านี้หรือไม่?
 
@@ -5001,7 +5001,7 @@ No: QZ turns on Without Wheel Diameter Protocol (Settings &gt; Bike Options &gt;
     </message>
     <message>
         <source>Enable auto resistance</source>
-        <translation>เปิดแรงต้าน​อัตโนมัติ</translation>
+        <translation>เปิด​แรงต้านอัตโนมัติ</translation>
     </message>
     <message>
         <source>Disconnect from Strava</source>
@@ -5045,7 +5045,7 @@ No: QZ turns on Without Wheel Diameter Protocol (Settings &gt; Bike Options &gt;
     </message>
     <message>
         <source>Fake device (%1) is active. If this was unintentional, disable it in Settings.</source>
-        <translation>อุปกรณ์จำลอง (%1) เปิดใช้งานอยู่ หากไม่ได้ตั้งใจ ให้ปิดใช้งานในการ​ตั้งค่า</translation>
+        <translation>อุปกรณ์จำลอง (%1) เปิดใช้งานอยู่ หากไม่ได้ตั้งใจ ให้ปิดใช้งานใน​การตั้งค่า</translation>
     </message>
     <message>
         <source>Bike</source>
@@ -5095,7 +5095,7 @@ No: QZ turns on Without Wheel Diameter Protocol (Settings &gt; Bike Options &gt;
     </message>
     <message>
         <source>Would you like to quit?</source>
-        <translation>ต้องการออกจากแอ​ปหรือไม่?</translation>
+        <translation>ต้องการออกจาก​แอปหรือไม่?</translation>
     </message>
     <message>
         <source>You must quit and restart for changes to take effect.</source>
@@ -5329,7 +5329,7 @@ No: QZ turns on Without Wheel Diameter Protocol (Settings &gt; Bike Options &gt;
     </message>
     <message>
         <source>Loading settings...</source>
-        <translation>กำลังโหลดการ​ตั้งค่า...</translation>
+        <translation>กำลังโหลด​การตั้งค่า...</translation>
     </message>
     <message>
         <source>Searching...</source>
@@ -5381,7 +5381,7 @@ No: QZ turns on Without Wheel Diameter Protocol (Settings &gt; Bike Options &gt;
     </message>
     <message>
         <source>Heart Rate Distribution Chart Position</source>
-        <translation>ตำแหน่งกราฟการ​กระจายอัตราการ​เต้นของหัวใจ</translation>
+        <translation>ตำแหน่งกราฟ​การกระจายอัตรา​การเต้นของหัวใจ</translation>
     </message>
     <message>
         <source>Power Curve Chart Position</source>
@@ -5593,7 +5593,7 @@ No: QZ turns on Without Wheel Diameter Protocol (Settings &gt; Bike Options &gt;
     </message>
     <message>
         <source>Turn this on for: - Peloton Bootcamp classes or other workouts that are on and off the bike or treadmill. QZ will continue to track your workout even when you step away from your equipment. - Capturing non-equipment-based workouts, such as yoga or strength training. NOTE: All such workouts are labeled as “Rides” in Strava, but you can edit the label in Strava.</source>
-        <translation>เปิดใช้สำหรับ: - คลาส Peloton Bootcamp หรือ​การออกกำลังกาย​อื่นที่สลับขึ้นลง​จักรยานหรือลู่วิ่ง QZ จะติดตาม​การออกกำลังกาย​ต่อแม้คุณจะลงจาก​อุปกรณ์ - การบันทึก​การออกกำลังกายที่​ไม่ใช้อุปกรณ์ เช่น โยคะหรือเวทเทรน​นิ่ง หมายเหตุ: การออกกำลังกาย​เหล่านี้ทั้งหมดจะถูก​ระบุเป็น “Rides” ใน Strava แต่แก้ไขประเภทได้​ใน Strava</translation>
+        <translation>เปิดใช้สำหรับ: - คลาส Peloton Bootcamp หรือ​การออกกำลังกาย​อื่นที่สลับขึ้นลง​จักรยานหรือลู่วิ่ง QZ จะติดตาม​การออกกำลังกาย​ต่อแม้คุณจะลงจาก​อุปกรณ์ - การบันทึก​การออกกำลังกายที่​ไม่ใช้อุปกรณ์ เช่น โยคะหรือ​เวทเทรนนิ่ง หมายเหตุ: การออกกำลังกาย​เหล่านี้ทั้งหมดจะถูก​ระบุเป็น “Rides” ใน Strava แต่แก้ไขประเภทได้​ใน Strava</translation>
     </message>
     <message>
         <source>Heart Rate Options</source>
@@ -5609,7 +5609,7 @@ No: QZ turns on Without Wheel Diameter Protocol (Settings &gt; Bike Options &gt;
     </message>
     <message>
         <source>Disable HRM from Machinery</source>
-        <translation>ปิดเซ็นเซอร์​วัดชีพจรของเครื่อง</translation>
+        <translation>ปิด​เซ็นเซอร์วัดชีพจร​ของเครื่อง</translation>
     </message>
     <message>
         <source>Turn this on to prevent a built-in heart rate monitor (HRM) on your exercise equipment from sending that data to QZ. This allows QZ to connect to your external HRM, such as a chest band or Apple Watch.</source>
@@ -5621,7 +5621,7 @@ No: QZ turns on Without Wheel Diameter Protocol (Settings &gt; Bike Options &gt;
     </message>
     <message>
         <source>This prevents your bike or treadmill from sending its calories-burned calculation to QZ and defaults to QZ&apos;s more accurate calculation.</source>
-        <translation>ไม่ให้จักรยานหรือลู่​วิ่งส่งค่าแคลอรี่ที่​คำนวณเองไปยัง QZ และใช้การคำนวณ​ของ QZ ที่แม่นยำกว่าแทน</translation>
+        <translation>ไม่ให้จักรยานหรือ​ลู่วิ่งส่งค่าแคลอรี่ที่​คำนวณเองไปยัง QZ และใช้การคำนวณ​ของ QZ ที่แม่นยำกว่าแทน</translation>
     </message>
     <message>
         <source>Calculate Active Calories Only</source>
@@ -5641,7 +5641,7 @@ No: QZ turns on Without Wheel Diameter Protocol (Settings &gt; Bike Options &gt;
     </message>
     <message>
         <source>Heart Belt Name:</source>
-        <translation>ชื่อเซ็นเซอร์​วัดชีพจร:</translation>
+        <translation>ชื่อ​เซ็นเซอร์วัดชีพจร:</translation>
     </message>
     <message>
         <source>Apple Watch users: leave it disabled! Just open the app on your watch</source>
@@ -5693,7 +5693,7 @@ No: QZ turns on Without Wheel Diameter Protocol (Settings &gt; Bike Options &gt;
     </message>
     <message>
         <source>QZ uses a standard age-based calculation for maximum heart rate and then sets the heart rate zones based on that max heart rate. If you know your actual max heart rate (the highest your heart rate is known to reach), turn this option on and enter your actual max heart rate. Then click OK.</source>
-        <translation>QZ คำนวณชีพจรสูงสุด​ด้วยสูตรมาตรฐาน​ตามอายุ แล้วกำหนดโซน​ชีพจรจากค่านั้น หากทราบชีพจร​สูงสุดจริง (ค่าสูงสุดที่ชีพจรของ​คุณเคยขึ้นถึง) ให้เปิดตัวเลือกนี้​แล้วใส่ค่าชีพจร​สูงสุดจริง จากนั้นกด “ตกลง”</translation>
+        <translation>QZ คำนวณชีพจรสูงสุด​ด้วยสูตรมาตรฐาน​ตามอายุ แล้วกำหนด​โซนชีพจรจากค่านั้น หากทราบชีพจร​สูงสุดจริง (ค่าสูงสุดที่ชีพจรของ​คุณเคยขึ้นถึง) ให้เปิดตัวเลือกนี้​แล้วใส่ค่าชีพจร​สูงสุดจริง จากนั้นกด “ตกลง”</translation>
     </message>
     <message>
         <source>Resting Heart Rate</source>
@@ -5761,7 +5761,7 @@ No: QZ turns on Without Wheel Diameter Protocol (Settings &gt; Bike Options &gt;
     </message>
     <message>
         <source>Rolling Resistance Factor</source>
-        <translation>ค่าสัมประสิทธิ์แรง​ต้านการหมุน</translation>
+        <translation>ค่าสัมประสิทธิ์​แรงต้านการหมุน</translation>
     </message>
     <message>
         <source>0.005 = Clinchers
@@ -5789,7 +5789,7 @@ No: QZ turns on Without Wheel Diameter Protocol (Settings &gt; Bike Options &gt;
     </message>
     <message>
         <source>Enable this setting ONLY when using Zwift in ERG (workout) Mode. QZ will communicate the target resistance (or automatically adjust your resistance if your bike has this capability) to match the target watts based on your cadence (RPM). In ERG Mode, the changes in road slope will not affect target resistance, as is the case in Simulation Mode. Default is off.</source>
-        <translation>เปิดการตั้งค่านี้​เฉพาะเมื่อใช้ Zwift ในโหมด ERG (การออกกำลังกาย) เท่านั้น QZ จะส่งแรงต้าน​เป้าหมาย (หรือปรับแรงต้าน​อัตโนมัติหาก​จักรยานรองรับ) เพื่อให้ได้กำลัง​เป้าหมายตามแค​เดนซ์ (rpm) ของคุณ ในโหมด ERG การเปลี่ยนความชัน​ของถนนจะไม่​มีผลต่อแรงต้าน​เป้าหมาย ต่างจากโหมด​จำลอง ค่าเริ่มต้นคือปิด</translation>
+        <translation>เปิดการตั้งค่านี้​เฉพาะเมื่อใช้ Zwift ในโหมด ERG (การออกกำลังกาย) เท่านั้น QZ จะส่งแรงต้าน​เป้าหมาย (หรือปรับ​แรงต้านอัตโนมัติ​หากจักรยานรองรับ) เพื่อให้ได้กำลัง​เป้าหมายตาม​แคเดนซ์ (rpm) ของคุณ ในโหมด ERG การเปลี่ยนความชัน​ของถนนจะไม่​มีผลต่อแรงต้าน​เป้าหมาย ต่างจากโหมด​จำลอง ค่าเริ่มต้นคือปิด</translation>
     </message>
     <message>
         <source>Zwift Resistance Offset:</source>
@@ -5805,7 +5805,7 @@ No: QZ turns on Without Wheel Diameter Protocol (Settings &gt; Bike Options &gt;
     </message>
     <message>
         <source>Add an offset in watts to the requested power from apps like Zwift. Positive values increase power, negative values decrease it. Default is 0.</source>
-        <translation>เพิ่มค่าชดเชยเป็น​วัตต์ให้กับกำลังที่แอ​ปอย่าง Zwift ร้องขอ ค่าบวกเพิ่มกำลัง ค่าลบลดกำลัง ค่าเริ่มต้นคือ 0</translation>
+        <translation>เพิ่มค่าชดเชยเป็น​วัตต์ให้กับกำลังที่​แอปอย่าง Zwift ร้องขอ ค่าบวกเพิ่มกำลัง ค่าลบลดกำลัง ค่าเริ่มต้นคือ 0</translation>
     </message>
     <message>
         <source>Zwift Resistance Gain:</source>
@@ -5813,7 +5813,7 @@ No: QZ turns on Without Wheel Diameter Protocol (Settings &gt; Bike Options &gt;
     </message>
     <message>
         <source>(for bikes and treadmills when using “treadmill as a bike” setting). This setting scales the resistance from your bike or the speed from your treadmill before sending it to Zwift. Default is 1.</source>
-        <translation>(สำหรับจักรยาน และลู่วิ่งเมื่อใช้การ​ตั้งค่า “ใช้ลู่วิ่งเป็นจักรยาน”) การตั้งค่านี้ปรับ​สเกลแรงต้านจาก​จักรยานหรือ​ความเร็วจากลู่วิ่ง​ก่อนส่งไปยัง Zwift ค่าเริ่มต้นคือ 1</translation>
+        <translation>(สำหรับจักรยาน และลู่วิ่งเมื่อ​ใช้การตั้งค่า “ใช้ลู่วิ่งเป็นจักรยาน”) การตั้งค่านี้ปรับ​สเกลแรงต้านจาก​จักรยานหรือ​ความเร็วจากลู่วิ่ง​ก่อนส่งไปยัง Zwift ค่าเริ่มต้นคือ 1</translation>
     </message>
     <message>
         <source>Zwift ERG Watt Up Filter:</source>
@@ -5821,7 +5821,7 @@ No: QZ turns on Without Wheel Diameter Protocol (Settings &gt; Bike Options &gt;
     </message>
     <message>
         <source>In ERG Mode or during a Power Zone workout on Peloton, the app sends a “target output” request. If the output requested doesn’t match your current output (calculated using cadence and resistance level), your target resistance will change to help you get closer to the target output. If the filter is set to higher values, you will get less adjustment of the target resistance and you will have to increase your cadence to match the target output. The Up and Down Watt Filter settings are the upper and lower margin before the adjustment of resistance is communicated. Example: if the up and down filters are set to 10 and the target output is 100 watts, a change of your resistance will only be communicated if your bike produces less than 90 watts or more than 110 watts. Default is 10.</source>
-        <translation>ในโหมด ERG หรือระหว่าง​การออกกำลังกาย Power Zone บน Peloton แอปจะส่งคำขอ “กำลังเป้าหมาย” หากกำลังที่ร้องขอ​ไม่ตรงกับกำลัง​ปัจจุบัน (คำนวณจากแคเดนซ์​และระดับแรงต้าน) แรงต้านเป้าหมาย​จะเปลี่ยนเพื่อช่วย​ให้เข้าใกล้กำลัง​เป้าหมาย หากตั้งตัวกรองไว้​สูง แรงต้านเป้าหมาย​จะถูกปรับน้อยลง และคุณต้องเพิ่มแค​เดนซ์เพื่อให้ได้​กำลังเป้าหมาย ตัวกรองกำลังขาขึ้น​และขาลงคือช่วง​เผื่อด้านบนและ​ด้านล่างก่อนจะส่ง​การปรับแรงต้าน ตัวอย่าง: หากตั้งตัวกรอง​ทั้งสองเป็น 10 และกำลังเป้าหมาย​คือ 100 W การเปลี่ยนแรงต้าน​จะถูกส่งเมื่อ​จักรยานให้กำลัง​น้อยกว่า 90 W หรือมากกว่า 110 W เท่านั้น ค่าเริ่มต้นคือ 10</translation>
+        <translation>ในโหมด ERG หรือระหว่าง​การออกกำลังกาย Power Zone บน Peloton แอปจะส่งคำขอ “กำลังเป้าหมาย” หากกำลังที่ร้องขอ​ไม่ตรงกับกำลัง​ปัจจุบัน (คำนวณจากแคเดนซ์​และระดับแรงต้าน) แรงต้านเป้าหมาย​จะเปลี่ยนเพื่อช่วย​ให้เข้าใกล้กำลัง​เป้าหมาย หากตั้งตัวกรองไว้​สูง แรงต้านเป้าหมาย​จะถูกปรับน้อยลง และคุณต้องเพิ่ม​แคเดนซ์เพื่อให้ได้​กำลังเป้าหมาย ตัวกรองกำลังขาขึ้น​และขาลงคือช่วง​เผื่อด้านบนและ​ด้านล่างก่อนจะส่ง​การปรับแรงต้าน ตัวอย่าง: หากตั้งตัวกรอง​ทั้งสองเป็น 10 และกำลังเป้าหมาย​คือ 100 W การเปลี่ยนแรงต้าน​จะถูกส่งเมื่อ​จักรยานให้กำลัง​น้อยกว่า 90 W หรือมากกว่า 110 W เท่านั้น ค่าเริ่มต้นคือ 10</translation>
     </message>
     <message>
         <source>Zwift ERG Watt Down Filter:</source>
@@ -5849,7 +5849,7 @@ No: QZ turns on Without Wheel Diameter Protocol (Settings &gt; Bike Options &gt;
     </message>
     <message>
         <source>Resistance at Startup:</source>
-        <translation>แรงต้านเมื่อเริ่มแอ​ป:</translation>
+        <translation>แรงต้านเมื่อเริ่ม​แอป:</translation>
     </message>
     <message>
         <source>(only for bikes with electronically-controlled resistance): Enter the resistance level you want QZ to set at startup. Default is 1.</source>
@@ -5961,7 +5961,7 @@ No: QZ turns on Without Wheel Diameter Protocol (Settings &gt; Bike Options &gt;
     </message>
     <message>
         <source>Expand the bars to the right to display the options under this setting. Select your specific model (if it is listed) and leave all other settings on default. If you encounter problems or have a question about the QZ settings for your equipment, open a support ticket on GitHub or ask the QZ community on the QZ Facebook Group.</source>
-        <translation>ขยายแถบทางขวา​เพื่อแสดงตัวเลือก​ของการตั้งค่านี้ เลือกรุ่นของคุณ (หากมีในรายการ) และปล่อยการตั้งค่า​อื่นเป็นค่าเริ่มต้น หากพบปัญหาหรือมี​คำถามเกี่ยวกับการ​ตั้งค่า QZ สำหรับอุปกรณ์ของ​คุณ ให้เปิดคำ​ขอความช่วยเหลือ​บน GitHub หรือสอบถามชุมชน QZ ในกลุ่ม QZ บน Facebook</translation>
+        <translation>ขยายแถบทางขวา​เพื่อแสดงตัวเลือก​ของการตั้งค่านี้ เลือกรุ่นของคุณ (หากมีในรายการ) และปล่อยการตั้งค่า​อื่นเป็นค่าเริ่มต้น หากพบปัญหาหรือมี​คำถามเกี่ยวกับ​การตั้งค่า QZ สำหรับอุปกรณ์ของ​คุณ ให้เปิด​คำขอ​ความช่วยเหลือบน GitHub หรือสอบถามชุมชน QZ ในกลุ่ม QZ บน Facebook</translation>
     </message>
     <message>
         <source>Wahoo Options</source>
@@ -5989,7 +5989,7 @@ No: QZ turns on Without Wheel Diameter Protocol (Settings &gt; Bike Options &gt;
     </message>
     <message>
         <source>Since this bike doesn&apos;t send resistance over Bluetooth, QZ is calculating it using cadence and wattage. The result could be a little &apos;jumpy&apos; and so, with this setting, you can filter the resistance tile value. The unit is a pure resistance level, so putting 5 means that you will see a resistance changes only when the resistance is changing by 5 levels.</source>
-        <translation>จักรยานนี้ไม่ส่ง​ค่าแรงต้านผ่าน Bluetooth QZ จึงคำนวณจากแค​เดนซ์และกำลัง ผลลัพธ์อาจกระโดด​ไปมาเล็กน้อย การตั้งค่านี้ใช้กรอง​ค่าบนไทล์แรงต้าน หน่วยคือระดับแรง​ต้าน เช่น ใส่ 5 ค่าแรงต้านบน​หน้าจอจะเปลี่ยน​เมื่อแรงต้าน​เปลี่ยนไป 5 ระดับเท่านั้น</translation>
+        <translation>จักรยานนี้ไม่ส่ง​ค่าแรงต้านผ่าน Bluetooth QZ จึงคำนวณจาก​แคเดนซ์และกำลัง ผลลัพธ์อาจกระโดด​ไปมาเล็กน้อย การตั้งค่านี้ใช้กรอง​ค่าบนไทล์แรงต้าน หน่วยคือระดับ​แรงต้าน เช่น ใส่ 5 ค่าแรงต้านบน​หน้าจอจะเปลี่ยน​เมื่อแรงต้าน​เปลี่ยนไป 5 ระดับเท่านั้น</translation>
     </message>
     <message>
         <source>Horizon Bike Options</source>
@@ -6017,7 +6017,7 @@ No: QZ turns on Without Wheel Diameter Protocol (Settings &gt; Bike Options &gt;
     </message>
     <message>
         <source>Change gears using knob (Experimental)</source>
-        <translation>เปลี่ยนเกียร์ด้วยปุ่ม​หมุน (ทดลอง)</translation>
+        <translation>เปลี่ยนเกียร์ด้วย​ปุ่มหมุน (ทดลอง)</translation>
     </message>
     <message>
         <source>Inspire Bike Options</source>
@@ -6286,7 +6286,7 @@ No: QZ turns on Without Wheel Diameter Protocol (Settings &gt; Bike Options &gt;
     </message>
     <message>
         <source>You can increase/decrease your speed output sent over ANT+. For example, to use a rower to cycle in Zwift, you could double your speed output to better match your cycling speed. The number you enter is a multiplier applied to your actual speed.</source>
-        <translation>เพิ่มหรือลด​ความเร็วที่ส่งผ่าน ANT+ ได้ เช่น หากใช้เครื่อง​กรรเชียงบกปั่นใน Zwift อาจเพิ่มความเร็ว​เป็นสองเท่าเพื่อให้​ใกล้กับความเร็วปั่น​จักรยาน ค่าที่ใส่คือตัวคูณของ​ความเร็วจริง</translation>
+        <translation>เพิ่มหรือลด​ความเร็วที่ส่งผ่าน ANT+ ได้ เช่น หากใช้​เครื่องกรรเชียงบก​ปั่นใน Zwift อาจเพิ่มความเร็ว​เป็นสองเท่าเพื่อให้​ใกล้กับความเร็วปั่น​จักรยาน ค่าที่ใส่คือตัวคูณของ​ความเร็วจริง</translation>
     </message>
     <message>
         <source>Ant+ Heart</source>
@@ -6294,7 +6294,7 @@ No: QZ turns on Without Wheel Diameter Protocol (Settings &gt; Bike Options &gt;
     </message>
     <message>
         <source>ANT+ Heart Device Number (0=Auto):</source>
-        <translation>หมายเลขอุปกรณ์ ANT+ ของเซ็นเซอร์​วัดชีพจร (0=อัตโนมัติ):</translation>
+        <translation>หมายเลขอุปกรณ์ ANT+ ของ​เซ็นเซอร์วัดชีพจร (0=อัตโนมัติ):</translation>
     </message>
     <message>
         <source>This setting enables receiving the heart rate from an external HRM over ANT+ instead of from QZ.</source>
@@ -6322,7 +6322,7 @@ No: QZ turns on Without Wheel Diameter Protocol (Settings &gt; Bike Options &gt;
     </message>
     <message>
         <source>Floating Window Type:</source>
-        <translation>ประเภทหน้าต่าง​ลอย:</translation>
+        <translation>ประเภท​หน้าต่างลอย:</translation>
     </message>
     <message>
         <source>Choose the floating window layout type. Classic uses the standard floating.htm file, while Horizontal uses the hfloating.htm file for horizontal layout.</source>
@@ -6334,7 +6334,7 @@ No: QZ turns on Without Wheel Diameter Protocol (Settings &gt; Bike Options &gt;
     </message>
     <message>
         <source>Floating Window Width:</source>
-        <translation>ความกว้างหน้าต่าง​ลอย:</translation>
+        <translation>ความกว้าง​หน้าต่างลอย:</translation>
     </message>
     <message>
         <source>Android Only: width of the floating window.</source>
@@ -6342,7 +6342,7 @@ No: QZ turns on Without Wheel Diameter Protocol (Settings &gt; Bike Options &gt;
     </message>
     <message>
         <source>Floating Window Height:</source>
-        <translation>ความสูงหน้าต่าง​ลอย:</translation>
+        <translation>ความสูง​หน้าต่างลอย:</translation>
     </message>
     <message>
         <source>Android Only: height of the floating window.</source>
@@ -6406,7 +6406,7 @@ No: QZ turns on Without Wheel Diameter Protocol (Settings &gt; Bike Options &gt;
     </message>
     <message>
         <source>Android 16 and newer: the metric shown in the status bar chip of the QZ notification during a workout. Without a value (for example no heart rate sensor) the chip shows the workout time. Default is Heart Rate.</source>
-        <translation>Android 16 ขึ้นไป: ค่าที่แสดงในชิปของ​การแจ้งเตือน QZ บนแถบสถานะ​ระหว่าง​การออกกำลังกาย หากไม่มีค่า (เช่น ไม่มีเซ็นเซอร์​วัดชีพจร) ชิปจะแสดงเวลา​ออกกำลังกาย ค่าเริ่มต้นคืออัตรา​การเต้นของหัวใจ</translation>
+        <translation>Android 16 ขึ้นไป: ค่าที่แสดงในชิปของ​การแจ้งเตือน QZ บนแถบสถานะ​ระหว่าง​การออกกำลังกาย หากไม่มีค่า (เช่น ไม่มี​เซ็นเซอร์วัดชีพจร) ชิปจะแสดงเวลา​ออกกำลังกาย ค่าเริ่มต้นคืออัตรา​การเต้นของหัวใจ</translation>
     </message>
     <message>
         <source>UI Themes</source>
@@ -6466,7 +6466,7 @@ No: QZ turns on Without Wheel Diameter Protocol (Settings &gt; Bike Options &gt;
     </message>
     <message>
         <source>Treadmill Walk Level:</source>
-        <translation>ระดับการเดินบนลู่​วิ่ง:</translation>
+        <translation>ระดับการเดินบน​ลู่วิ่ง:</translation>
     </message>
     <message>
         <source>Difficulty level for Peloton treadmill walking classes. 1 is easy 10 is hard.</source>
@@ -6490,11 +6490,11 @@ No: QZ turns on Without Wheel Diameter Protocol (Settings &gt; Bike Options &gt;
     </message>
     <message>
         <source>Rower Level:</source>
-        <translation>ระดับเครื่อง​กรรเชียงบก:</translation>
+        <translation>ระดับ​เครื่องกรรเชียงบก:</translation>
     </message>
     <message>
         <source>Difficulty level for Peloton rower classes. 1 is easy 10 is hard.</source>
-        <translation>ระดับความยากของ​คลาส Peloton บนเครื่องกรรเชียง​บก 1 คือง่าย 10 คือยาก</translation>
+        <translation>ระดับความยากของ​คลาส Peloton บน​เครื่องกรรเชียงบก 1 คือง่าย 10 คือยาก</translation>
     </message>
     <message>
         <source>PZP Username:</source>
@@ -6526,7 +6526,7 @@ No: QZ turns on Without Wheel Diameter Protocol (Settings &gt; Bike Options &gt;
     </message>
     <message>
         <source>Increases the resistance that QZ displays in the Peloton Resistance tile. If QZ’s calculated conversion from your bike’s resistance scale to Peloton’s seems too low, the number you enter here will be added to the calculated resistance without increasing your effort or actual resistance. (Example: If QZ displays Peloton resistance of 30 and you enter 5, QZ will display 35.)</source>
-        <translation>เพิ่มค่าแรงต้านที่ QZ แสดงบนไทล์แรง​ต้าน Peloton หากค่าที่ QZ แปลงจากสเกลแรง​ต้านของจักรยานคุณ​เป็นสเกล Peloton ดูต่ำเกินไป ตัวเลขที่ใส่ที่นี่จะ​บวกเข้ากับแรงต้าน​ที่คำนวณได้ โดยไม่เพิ่มแรงที่คุณ​ออกหรือแรงต้าน​จริง (ตัวอย่าง: หาก QZ แสดงแรงต้าน Peloton เป็น 30 และคุณใส่ 5 QZ จะแสดง 35)</translation>
+        <translation>เพิ่มค่าแรงต้านที่ QZ แสดงบนไทล์​แรงต้าน Peloton หากค่าที่ QZ แปลงจากสเกล​แรงต้านของ​จักรยานคุณเป็น​สเกล Peloton ดูต่ำเกินไป ตัวเลขที่ใส่ที่นี่จะ​บวกเข้ากับแรงต้าน​ที่คำนวณได้ โดยไม่เพิ่มแรงที่คุณ​ออกหรือแรงต้าน​จริง (ตัวอย่าง: หาก QZ แสดงแรงต้าน Peloton เป็น 30 และคุณใส่ 5 QZ จะแสดง 35)</translation>
     </message>
     <message>
         <source>Cycling/Running Sensor (Peloton compatibility)</source>
@@ -6586,7 +6586,7 @@ No: QZ turns on Without Wheel Diameter Protocol (Settings &gt; Bike Options &gt;
     </message>
     <message>
         <source>By default, QZ treats Spin-UPS in Power Zone rides as an increasing ramp to warm you up. You can disable this, to leave the resistance up to you.</source>
-        <translation>โดยค่าเริ่มต้น QZ ถือว่า Spin-Ups ในการปั่น Power Zone เป็นการเพิ่มแรง​ต้านทีละขั้นเพื่อ​อบอุ่นร่างกาย ปิดตัวเลือกนี้ได้หาก​ต้องการปรับแรง​ต้านเอง</translation>
+        <translation>โดยค่าเริ่มต้น QZ ถือว่า Spin-Ups ในการปั่น Power Zone เป็นการเพิ่ม​แรงต้านทีละขั้นเพื่อ​อบอุ่นร่างกาย ปิดตัวเลือกนี้ได้หาก​ต้องการปรับ​แรงต้านเอง</translation>
     </message>
     <message>
         <source>Peloton Auto Sync (Experimental)</source>
@@ -6594,7 +6594,7 @@ No: QZ turns on Without Wheel Diameter Protocol (Settings &gt; Bike Options &gt;
     </message>
     <message>
         <source>Only for Android where QZ is running on the same Peloton device. This setting enables the AI (Artificial Intelligence) on QZ that will read the Peloton workout screen and will adjust the Peloton offset in order to stay in sync in realtime with your Peloton workout. A popup about screen recording will appear in order to notify this.</source>
-        <translation>เฉพาะ Android เมื่อ QZ ทำงานบนอุปกรณ์ Peloton เครื่องเดียวกัน การตั้งค่านี้เปิดใช้ AI (ปัญญาประดิษฐ์) ใน QZ ซึ่งจะอ่านหน้าจอ​การออกกำลังกาย​ของ Peloton และปรับการ​เลื่อนเวลา Peloton เพื่อให้ซิงค์กับ​การออกกำลังกาย Peloton ของคุณแบบ​เรียลไทม์ จะมีหน้าต่างป๊อปอัป​เกี่ยวกับการบันทึก​หน้าจอแจ้งให้ทราบ</translation>
+        <translation>เฉพาะ Android เมื่อ QZ ทำงานบนอุปกรณ์ Peloton เครื่องเดียวกัน การตั้งค่านี้เปิดใช้ AI (ปัญญาประดิษฐ์) ใน QZ ซึ่งจะอ่านหน้าจอ​การออกกำลังกาย​ของ Peloton และปรับการ​เลื่อนเวลา Peloton เพื่อให้ซิงค์กับ​การออกกำลังกาย Peloton ของคุณ​แบบเรียลไทม์ จะมีหน้าต่างป๊อปอัป​เกี่ยวกับการบันทึก​หน้าจอแจ้งให้ทราบ</translation>
     </message>
     <message>
         <source>Peloton Auto Sync Companion (Exp.)</source>
@@ -6602,7 +6602,7 @@ No: QZ turns on Without Wheel Diameter Protocol (Settings &gt; Bike Options &gt;
     </message>
     <message>
         <source>This setting enables the AI (Artificial Intelligence) on the QZ Companion AI app that will read the Peloton workout screen and will adjust the Peloton offset in order to stay in sync in realtime with your Peloton workout.</source>
-        <translation>การตั้งค่านี้เปิดใช้ AI (ปัญญาประดิษฐ์) ในแอป QZ Companion AI ซึ่งจะอ่านหน้าจอ​การออกกำลังกาย​ของ Peloton และปรับการ​เลื่อนเวลา Peloton เพื่อให้ซิงค์กับ​การออกกำลังกาย Peloton ของคุณแบบ​เรียลไทม์</translation>
+        <translation>การตั้งค่านี้เปิดใช้ AI (ปัญญาประดิษฐ์) ในแอป QZ Companion AI ซึ่งจะอ่านหน้าจอ​การออกกำลังกาย​ของ Peloton และปรับการ​เลื่อนเวลา Peloton เพื่อให้ซิงค์กับ​การออกกำลังกาย Peloton ของคุณ​แบบเรียลไทม์</translation>
     </message>
     <message>
         <source>Zwift Options</source>
@@ -6630,7 +6630,7 @@ No: QZ turns on Without Wheel Diameter Protocol (Settings &gt; Bike Options &gt;
     </message>
     <message>
         <source>Would you like to disable Zwift Play and Zwift Click settings? Having them enabled together with &apos;Get gears from Zwift&apos; may cause conflicts.</source>
-        <translation>ต้องการปิดการ​ตั้งค่า Zwift Play และ Zwift Click หรือไม่? หากเปิดไว้พร้อมกับ “รับเกียร์จาก Zwift” อาจเกิดการทำงาน​ขัดกัน</translation>
+        <translation>ต้องการปิด​การตั้งค่า Zwift Play และ Zwift Click หรือไม่? หากเปิดไว้พร้อมกับ “รับเกียร์จาก Zwift” อาจเกิดการทำงาน​ขัดกัน</translation>
     </message>
     <message>
         <source>Get Gears from Zwift</source>
@@ -6638,7 +6638,7 @@ No: QZ turns on Without Wheel Diameter Protocol (Settings &gt; Bike Options &gt;
     </message>
     <message>
         <source>This setting bring virtual gearing from zwift to all the bikes directly from the Zwift interface. You have to configure Zwift: Wahoo virtual device from QZ as for power and cadence, and your QZ device as resistance. MUST be disabled for Mywhoosh app. Default: disabled.</source>
-        <translation>การตั้งค่านี้นำเกียร์​เสมือนของ Zwift มาใช้กับจักรยานทุ​กรุ่นได้โดยตรงจาก​หน้าจอ Zwift ต้องตั้งค่าใน Zwift ให้ใช้อุปกรณ์เสมือน Wahoo จาก QZ สำหรับกำลังและแค​เดนซ์ และใช้อุปกรณ์ QZ ของคุณสำหรับแรง​ต้าน ต้องปิดเมื่อใช้แอป MyWhoosh ค่าเริ่มต้น: ปิด</translation>
+        <translation>การตั้งค่านี้นำ​เกียร์เสมือนของ Zwift มาใช้กับจักรยาน​ทุกรุ่นได้โดยตรง​จากหน้าจอ Zwift ต้องตั้งค่าใน Zwift ให้ใช้อุปกรณ์เสมือน Wahoo จาก QZ สำหรับกำลังและ​แคเดนซ์ และใช้อุปกรณ์ QZ ของคุณสำหรับ​แรงต้าน ต้องปิดเมื่อใช้แอป MyWhoosh ค่าเริ่มต้น: ปิด</translation>
     </message>
     <message>
         <source>Align Gear Value on Both Zwift and QZ</source>
@@ -6662,7 +6662,7 @@ No: QZ turns on Without Wheel Diameter Protocol (Settings &gt; Bike Options &gt;
     </message>
     <message>
         <source>Only for Android and iOS: QZ will read the inclination in real time from the Zwift app and will adjust the inclination on your treadmill. It doesn&apos;t work on workout</source>
-        <translation>เฉพาะ Android และ iOS: QZ จะอ่านความชันแบบ​เรียลไทม์จากแอป Zwift และปรับความชัน​ของลู่วิ่ง ใช้ไม่ได้ใน​การออกกำลังกาย​แบบมีโครงสร้าง (workout)</translation>
+        <translation>เฉพาะ Android และ iOS: QZ จะอ่านความชัน​แบบเรียลไทม์จาก​แอป Zwift และปรับความชัน​ของลู่วิ่ง ใช้ไม่ได้ใน​การออกกำลังกาย​แบบมีโครงสร้าง (workout)</translation>
     </message>
     <message>
         <source>Only for PC where QZ is running on the same Zwift device. This setting enables the AI (Artificial Intelligence) on QZ that will read the Zwift inclination from the Zwift app and will adjust the inclination on your treadmill. A popup about screen recording will appear in order to notify this.</source>
@@ -6678,7 +6678,7 @@ No: QZ turns on Without Wheel Diameter Protocol (Settings &gt; Bike Options &gt;
     </message>
     <message>
         <source>Only for PC where QZ is running on the same Zwift device. This setting enables the AI (Artificial Intelligence) on QZ that will read the Zwift inclination and speed from the Zwift app during a workout and will adjust the inclination and the speed on your treadmill. A popup about screen recording will appear in order to notify this.</source>
-        <translation>เฉพาะ PC เมื่อ QZ ทำงานบนอุปกรณ์​เดียวกับ Zwift การตั้งค่านี้เปิดใช้ AI (ปัญญาประดิษฐ์) ใน QZ ซึ่งจะอ่านความชัน​และความเร็วจาก​แอป Zwift ระหว่าง​การออกกำลังกาย และปรับความชัน​และความเร็วของลู่​วิ่ง จะมีหน้าต่างป๊อปอัป​เกี่ยวกับการบันทึก​หน้าจอแจ้งให้ทราบ</translation>
+        <translation>เฉพาะ PC เมื่อ QZ ทำงานบนอุปกรณ์​เดียวกับ Zwift การตั้งค่านี้เปิดใช้ AI (ปัญญาประดิษฐ์) ใน QZ ซึ่งจะอ่านความชัน​และความเร็วจาก​แอป Zwift ระหว่าง​การออกกำลังกาย และปรับความชัน​และความเร็วของ​ลู่วิ่ง จะมีหน้าต่างป๊อปอัป​เกี่ยวกับการบันทึก​หน้าจอแจ้งให้ทราบ</translation>
     </message>
     <message>
         <source>Rouvy Options</source>
@@ -6702,7 +6702,7 @@ No: QZ turns on Without Wheel Diameter Protocol (Settings &gt; Bike Options &gt;
     </message>
     <message>
         <source>Lets your Garmin or another sports watch use QZ as a Bluetooth sensor: a foot pod with a treadmill, a power meter with a bike (on Android, also turn on Bike Power Sensor). The watch needs a Bluetooth pairing with the phone or tablet that runs QZ: if it does not find QZ, pair them once, then add the sensor on the watch and accept the pairing request. If Garmin Connect on the same phone is linked to the watch, force stop it two or three times while the watch is connecting; a separate phone or tablet without Garmin Connect is easier. While QZ works as a sensor for the watch, Zwift over Bluetooth sees it only as a foot pod or a power meter, not as a machine it can control.</source>
-        <translation>ให้นาฬิกา Garmin หรือนาฬิกากีฬาอื่น​ใช้ QZ เป็นเซ็นเซอร์ Bluetooth: เป็นฟุตพอดเมื่อใช้ลู่​วิ่ง และเป็นเซ็นเซอร์​วัดกำลังเมื่อใช้​จักรยาน (บน Android ให้เปิด “เซ็นเซอร์กำลัง​จักรยาน” ด้วย) นาฬิกาต้องจับคู่ Bluetooth กับโทรศัพท์หรือ​แท็บเล็ตที่ใช้ QZ: หากนาฬิกาไม่พบ QZ ให้จับคู่หนึ่งครั้ง จากนั้นเพิ่ม​เซ็นเซอร์บนนาฬิกา​และยอมรับคำขอ​จับคู่ หาก Garmin Connect ในโทรศัพท์เครื่อง​เดียวกันเชื่อมโยง​กับนาฬิกาอยู่ ให้บังคับหยุดแอปนั้น 2-3 ครั้งระหว่างที่​นาฬิกากำลัง​เชื่อมต่อ ใช้โทรศัพท์หรือ​แท็บเล็ตเครื่องอื่นที่​ไม่มี Garmin Connect จะง่ายกว่า ขณะที่ QZ ทำงานเป็น​เซ็นเซอร์ให้นาฬิกา Zwift ผ่าน Bluetooth จะเห็น QZ เป็นเพียงฟุตพอด​หรือเซ็นเซอร์วัด​กำลัง ไม่ใช่เครื่องที่​ควบคุมได้</translation>
+        <translation>ให้นาฬิกา Garmin หรือนาฬิกากีฬาอื่น​ใช้ QZ เป็นเซ็นเซอร์ Bluetooth: เป็นฟุตพอดเมื่อใช้​ลู่วิ่ง และเป็นเซ็นเซอร์​วัดกำลังเมื่อใช้​จักรยาน (บน Android ให้เปิด “เซ็นเซอร์กำลัง​จักรยาน” ด้วย) นาฬิกาต้องจับคู่ Bluetooth กับโทรศัพท์หรือ​แท็บเล็ตที่ใช้ QZ: หากนาฬิกาไม่พบ QZ ให้จับคู่หนึ่งครั้ง จากนั้นเพิ่ม​เซ็นเซอร์บนนาฬิกา​และยอมรับคำขอ​จับคู่ หาก Garmin Connect ในโทรศัพท์เครื่อง​เดียวกันเชื่อมโยง​กับนาฬิกาอยู่ ให้บังคับหยุดแอปนั้น 2-3 ครั้งระหว่างที่​นาฬิกากำลัง​เชื่อมต่อ ใช้โทรศัพท์หรือ​แท็บเล็ตเครื่องอื่นที่​ไม่มี Garmin Connect จะง่ายกว่า ขณะที่ QZ ทำงานเป็น​เซ็นเซอร์ให้นาฬิกา Zwift ผ่าน Bluetooth จะเห็น QZ เป็นเพียงฟุตพอด​หรือเซ็นเซอร์วัด​กำลัง ไม่ใช่เครื่องที่​ควบคุมได้</translation>
     </message>
     <message>
         <source>Enable Companion App</source>
@@ -6742,7 +6742,7 @@ No: QZ turns on Without Wheel Diameter Protocol (Settings &gt; Bike Options &gt;
     </message>
     <message>
         <source>Test Garmin Login</source>
-        <translation>ทดสอบการ​เข้าสู่ระบบ Garmin</translation>
+        <translation>ทดสอบ​การเข้าสู่ระบบ Garmin</translation>
     </message>
     <message>
         <source>Garmin MFA Required</source>
@@ -6792,11 +6792,11 @@ Please enter it below:</source>
     </message>
     <message>
         <source>IMPORTANT: You must set your real Garmin device UNIT ID here to see your actual device in Garmin Connect. You can find your device UNIT ID in the Garmin Connect app. The default value (3313379353) is just a placeholder. If you want to see also the Acute load in Garmin Connect leave the default Unit ID here.</source>
-        <translation>สำคัญ: ต้องใส่ UNIT ID จริงของอุปกรณ์ Garmin ที่นี่ เพื่อให้ Garmin Connect แสดงอุปกรณ์จริง​ของคุณ ดู UNIT ID ของอุปกรณ์ได้ในแอ​ป Garmin Connect ค่าเริ่มต้น (3313379353) เป็นเพียงค่า​ตัวอย่าง หากต้องการเห็น​ภาระระยะสั้น (Acute Load) ใน Garmin Connect ด้วย ให้คง Unit ID เริ่มต้นไว้</translation>
+        <translation>สำคัญ: ต้องใส่ UNIT ID จริงของอุปกรณ์ Garmin ที่นี่ เพื่อให้ Garmin Connect แสดงอุปกรณ์จริง​ของคุณ ดู UNIT ID ของอุปกรณ์ได้ใน​แอป Garmin Connect ค่าเริ่มต้น (3313379353) เป็นเพียง​ค่าตัวอย่าง หากต้องการเห็น​ภาระระยะสั้น (Acute Load) ใน Garmin Connect ด้วย ให้คง Unit ID เริ่มต้นไว้</translation>
     </message>
     <message>
         <source>Training Program Options</source>
-        <translation>ตัวเลือกโปรแกรม​การฝึก</translation>
+        <translation>ตัวเลือก​โปรแกรมการฝึก</translation>
     </message>
     <message>
         <source>Stop Treadmill at the End</source>
@@ -6808,11 +6808,11 @@ Please enter it below:</source>
     </message>
     <message>
         <source>Enable Clipboard Workouts</source>
-        <translation>เปิดใช้​การออกกำลังกาย​จากคลิปบอร์ด</translation>
+        <translation>เปิด​ใช้​การออกกำลังกาย​จากคลิปบอร์ด</translation>
     </message>
     <message>
         <source>Enable detection of ZWO/XML workouts copied to the clipboard. Default: disabled.</source>
-        <translation>ตรวจจับ​การออกกำลังกาย ZWO/XML ที่คัดลอกไว้ในคลิป​บอร์ด ค่าเริ่มต้น: ปิด</translation>
+        <translation>ตรวจจับ​การออกกำลังกาย ZWO/XML ที่คัดลอกไว้ใน​คลิปบอร์ด ค่าเริ่มต้น: ปิด</translation>
     </message>
     <message>
         <source>Auto Lap on Segment</source>
@@ -6820,7 +6820,7 @@ Please enter it below:</source>
     </message>
     <message>
         <source>Automatically trigger a lap when completing each workout segment/row. For ramp segments, lap is triggered only at the end of the ramp to avoid creating a lap every second.</source>
-        <translation>บันทึกรอบอัตโนมัติ​เมื่อจบแต่ละช่วง​ของ​การออกกำลังกาย สำหรับช่วงที่ค่า​ค่อยๆ เพิ่มขึ้น จะบันทึกรอบเฉพาะ​ตอนจบช่วงเท่านั้น เพื่อไม่ให้เกิดรอบ​ใหม่ทุกวินาที</translation>
+        <translation>บันทึกรอบอัตโนมัติ​เมื่อจบแต่ละช่วง​ของ​การออกกำลังกาย สำหรับช่วงที่ค่า​ค่อยๆ เพิ่มขึ้น จะบันทึกรอบ​เฉพาะตอนจบช่วง​เท่านั้น เพื่อไม่ให้เกิดรอบ​ใหม่ทุกวินาที</translation>
     </message>
     <message>
         <source>Treadmill Auto-adjust speed by power</source>
@@ -6844,7 +6844,7 @@ Please enter it below:</source>
     </message>
     <message>
         <source>Alternatively to &apos;PID on Heart Zone&apos; setting you can use this couple of settings in order to specify a HR range.</source>
-        <translation>แทนการตั้งค่า “PID ตามโซนชีพจร” สามารถใช้การ​ตั้งค่าคู่นี้เพื่อกำหนด​ช่วงชีพจรได้</translation>
+        <translation>แทนการตั้งค่า “PID ตามโซนชีพจร” สามารถ​ใช้การตั้งค่าคู่นี้เพื่อ​กำหนดช่วงชีพจรได้</translation>
     </message>
     <message>
         <source>PID &apos;Pushy&apos;</source>
@@ -6868,7 +6868,7 @@ Please enter it below:</source>
     </message>
     <message>
         <source>Enter your 1 mile time goal, click OK. This setting will be used when you’re following a training program with the speed control. These settings should also match the Zwift app settings. More info: https://github.com/cagnulein/qdomyos-zwift/issues/609.</source>
-        <translation>ใส่เวลาเป้าหมาย​สำหรับ 1 ไมล์ แล้วแตะ ตกลง การตั้งค่านี้ใช้เมื่อ​คุณทำตามโปรแกรม​การฝึกที่ควบคุม​ความเร็ว ค่าเหล่านี้ควรตรง​กับการตั้งค่าในแอป Zwift ด้วย ข้อมูลเพิ่มเติม: https://github.com/cagnulein/qdomyos-zwift/issues/609</translation>
+        <translation>ใส่เวลาเป้าหมาย​สำหรับ 1 ไมล์ แล้วแตะ ตกลง การตั้งค่านี้ใช้เมื่อ​คุณทำตาม​โปรแกรมการฝึกที่​ควบคุมความเร็ว ค่าเหล่านี้ควรตรง​กับการตั้งค่าในแอป Zwift ด้วย ข้อมูลเพิ่มเติม: https://github.com/cagnulein/qdomyos-zwift/issues/609</translation>
     </message>
     <message>
         <source>5 km pace (total time):</source>
@@ -6892,7 +6892,7 @@ Please enter it below:</source>
     </message>
     <message>
         <source>See 1 Mile Pace above; same except half marathon distance instead of 1 mile.</source>
-        <translation>ดูเพซ 1 ไมล์ด้านบน เหมือนกันแต่ใช้​ระยะฮาล์ฟ​มาราธอนแทน 1 ไมล์</translation>
+        <translation>ดูเพซ 1 ไมล์ด้านบน เหมือนกันแต่ใช้​ระยะ​ฮาล์ฟมาราธอนแทน 1 ไมล์</translation>
     </message>
     <message>
         <source>Marathon pace (total time):</source>
@@ -6956,7 +6956,7 @@ Please enter it below:</source>
     </message>
     <message>
         <source>Turn on and enter your choices for workout time (in minutes and seconds) and the maximum and minimum speed, incline (treadmill), and resistance (bike) and QZ will randomly change your speed and resistance or incline accordingly for the period of time you have selected.</source>
-        <translation>เปิดใช้และกำหนด​ระยะเวลา​การออกกำลังกาย (เป็นนาทีและวินาที) พร้อมความเร็ว ความชัน (ลู่วิ่ง) และแรงต้าน (จักรยาน) สูงสุดและต่ำสุด แล้ว QZ จะสุ่มเปลี่ยน​ความเร็วและแรง​ต้านหรือความชัน​ตามช่วงเวลาที่​เลือก</translation>
+        <translation>เปิดใช้และกำหนด​ระยะเวลา​การออกกำลังกาย (เป็นนาทีและวินาที) พร้อมความเร็ว ความชัน (ลู่วิ่ง) และแรงต้าน (จักรยาน) สูงสุดและต่ำสุด แล้ว QZ จะสุ่มเปลี่ยน​ความเร็วและ​แรงต้านหรือ​ความชันตาม​ช่วงเวลาที่เลือก</translation>
     </message>
     <message>
         <source>Treadmill Options</source>
@@ -6972,7 +6972,7 @@ Please enter it below:</source>
     </message>
     <message>
         <source>Treadmill Speed Forcing</source>
-        <translation>ควบคุมความเร็วลู่​วิ่ง</translation>
+        <translation>ควบคุมความเร็ว​ลู่วิ่ง</translation>
     </message>
     <message>
         <source>Turn this on to have QZ control the speed of your treadmill during, for example, Peloton classes based on the coach’s speed callouts. Your speed will be in the low, upper or average range based on your Peloton Options &gt; Difficulty setting. Default is off.</source>
@@ -7073,7 +7073,7 @@ Please enter it below:</source>
     </message>
     <message>
         <source>Expand the bars to the right to display the options under this setting. Select your specific model (if it is listed) and leave all other settings on default. If you encounter problems or have a question about settings for your specific equipment with QZ, click here to open a support ticket on GitHub or ask the QZ community on the QZ Facebook Group.</source>
-        <translation>ขยายแถบทางขวา​เพื่อแสดงตัวเลือก​ของการตั้งค่านี้ เลือกรุ่นของคุณ (หากมีในรายการ) และคงการตั้งค่าอื่น​ทั้งหมดไว้เป็นค่า​เริ่มต้น หากพบปัญหาหรือมี​คำถามเกี่ยวกับการ​ตั้งค่าอุปกรณ์ของคุณ​ใน QZ ให้แตะที่นี่เพื่อเปิด​คำ​ขอความช่วยเหลือ​บน GitHub หรือถามชุมชน QZ ในกลุ่ม Facebook ของ QZ</translation>
+        <translation>ขยายแถบทางขวา​เพื่อแสดงตัวเลือก​ของการตั้งค่านี้ เลือกรุ่นของคุณ (หากมีในรายการ) และคงการตั้งค่าอื่น​ทั้งหมดไว้เป็นค่า​เริ่มต้น หากพบปัญหาหรือมี​คำถามเกี่ยวกับ​การตั้งค่าอุปกรณ์​ของคุณใน QZ ให้แตะที่นี่เพื่อเปิด​คำขอ​ความช่วยเหลือบน GitHub หรือถามชุมชน QZ ในกลุ่ม Facebook ของ QZ</translation>
     </message>
     <message>
         <source>Proform/Nordictrack Options</source>
@@ -7337,7 +7337,7 @@ Please enter it below:</source>
     </message>
     <message>
         <source>Rower Options</source>
-        <translation>ตัวเลือกเครื่อง​กรรเชียงบก</translation>
+        <translation>ตัวเลือก​เครื่องกรรเชียงบก</translation>
     </message>
     <message>
         <source>PM3, PM4 Options</source>
@@ -7349,23 +7349,23 @@ Please enter it below:</source>
     </message>
     <message>
         <source>Allows you to force QZ to connect to your FTMS Rower. If you are in doubt, leave this Disabled and send an email to the QZ support. Default is “Disabled.”</source>
-        <translation>ใช้บังคับให้ QZ เชื่อมต่อกับเครื่อง​กรรเชียงบก FTMS ของคุณ หากไม่แน่ใจ ให้ปล่อยไว้เป็นปิด​ใช้งานและส่งอีเมล​ถึงฝ่ายสนับสนุน QZ ค่าเริ่มต้นคือ “ปิดใช้งาน”</translation>
+        <translation>ใช้บังคับให้ QZ เชื่อมต่อกับ​เครื่องกรรเชียงบก FTMS ของคุณ หากไม่แน่ใจ ให้ปล่อยไว้เป็นปิด​ใช้งานและส่งอีเมล​ถึงฝ่ายสนับสนุน QZ ค่าเริ่มต้นคือ “ปิดใช้งาน”</translation>
     </message>
     <message>
         <source>Proform/Nordictrack Rower Options</source>
-        <translation>ตัวเลือกเครื่อง​กรรเชียงบก Proform/Nordictrack</translation>
+        <translation>ตัวเลือก​เครื่องกรรเชียงบก Proform/Nordictrack</translation>
     </message>
     <message>
         <source>ProForm Rower IP:</source>
-        <translation>IP ของเครื่อง​กรรเชียงบก ProForm:</translation>
+        <translation>IP ของ​เครื่องกรรเชียงบก ProForm:</translation>
     </message>
     <message>
         <source>Elliptical Options</source>
-        <translation>ตัวเลือกเครื่องเดิน​วงรี</translation>
+        <translation>ตัวเลือก​เครื่องเดินวงรี</translation>
     </message>
     <message>
         <source>Domyos Elliptical Options</source>
-        <translation>ตัวเลือกเครื่องเดิน​วงรี Domyos</translation>
+        <translation>ตัวเลือก​เครื่องเดินวงรี Domyos</translation>
     </message>
     <message>
         <source>Speed Ratio:</source>
@@ -7381,11 +7381,11 @@ Please enter it below:</source>
     </message>
     <message>
         <source>Allows you to force QZ to connect to your FTMS Elliptical. If you are in doubt, leave this Disabled and send an email to the QZ support. Default is Disabled.</source>
-        <translation>ใช้บังคับให้ QZ เชื่อมต่อกับเครื่อง​เดินวงรี FTMS ของคุณ หากไม่แน่ใจ ให้ปล่อยไว้เป็นปิด​ใช้งานและส่งอีเมล​ถึงฝ่ายสนับสนุน QZ ค่าเริ่มต้นคือปิด​ใช้งาน</translation>
+        <translation>ใช้บังคับให้ QZ เชื่อมต่อกับ​เครื่องเดินวงรี FTMS ของคุณ หากไม่แน่ใจ ให้ปล่อยไว้เป็นปิด​ใช้งานและส่งอีเมล​ถึงฝ่ายสนับสนุน QZ ค่าเริ่มต้นคือปิด​ใช้งาน</translation>
     </message>
     <message>
         <source>Proform/Nordictrack Elliptical Options</source>
-        <translation>ตัวเลือกเครื่องเดิน​วงรี Proform/Nordictrack</translation>
+        <translation>ตัวเลือก​เครื่องเดินวงรี Proform/Nordictrack</translation>
     </message>
     <message>
         <source>Proform Hybrid Trainer PFEL03815</source>
@@ -7397,7 +7397,7 @@ Please enter it below:</source>
     </message>
     <message>
         <source>Sole Elliptical Options</source>
-        <translation>ตัวเลือกเครื่องเดิน​วงรี Sole</translation>
+        <translation>ตัวเลือก​เครื่องเดินวงรี Sole</translation>
     </message>
     <message>
         <source>E55 elliptical</source>
@@ -7405,7 +7405,7 @@ Please enter it below:</source>
     </message>
     <message>
         <source>iConcept Elliptical Options</source>
-        <translation>ตัวเลือกเครื่องเดิน​วงรี iConcept</translation>
+        <translation>ตัวเลือก​เครื่องเดินวงรี iConcept</translation>
     </message>
     <message>
         <source>iConcept elliptical</source>
@@ -7445,7 +7445,7 @@ Please enter it below:</source>
     </message>
     <message>
         <source>You can increase/decrease your watt output for moving your avatar faster/slower in Zwift or other similar apps as a way of calibrating your equipment. For example, to use a rower to cycle in Zwift, you could double your watt output to better match your cycling speed by entering 2. The number you enter is a multiplier applied to your actual watts.</source>
-        <translation>เพิ่มหรือลดกำลังที่​ส่งออกได้ เพื่อให้อวาตาร์​เคลื่อนที่เร็วขึ้นหรือ​ช้าลงใน Zwift หรือแอปที่คล้ายกัน เป็นวิธีปรับเทียบ​อุปกรณ์ ตัวอย่างเช่น หากใช้เครื่อง​กรรเชียงบกปั่น​จักรยานใน Zwift สามารถเพิ่มกำลัง​เป็นสองเท่าโดย​ป้อน 2 เพื่อให้ใกล้เคียง​ความเร็วการปั่น​จักรยานมากขึ้น ตัวเลขที่ป้อนคือ​ตัวคูณที่ใช้กับกำลัง​จริงของคุณ</translation>
+        <translation>เพิ่มหรือลดกำลังที่​ส่งออกได้ เพื่อให้อวาตาร์​เคลื่อนที่เร็วขึ้นหรือ​ช้าลงใน Zwift หรือแอปที่คล้ายกัน เป็นวิธีปรับเทียบ​อุปกรณ์ ตัวอย่างเช่น หากใช้​เครื่องกรรเชียงบก​ปั่นจักรยานใน Zwift สามารถเพิ่มกำลัง​เป็นสองเท่าโดย​ป้อน 2 เพื่อให้ใกล้เคียง​ความเร็วการปั่น​จักรยานมากขึ้น ตัวเลขที่ป้อนคือ​ตัวคูณที่ใช้กับกำลัง​จริงของคุณ</translation>
     </message>
     <message>
         <source>Speed Offset</source>
@@ -7461,7 +7461,7 @@ Please enter it below:</source>
     </message>
     <message>
         <source>You can increase/decrease your speed output for moving your avatar faster/slower in Zwift or other apps as a way of calibrating your equipment if your equipment outputs speed but not watts. For example, to use a rower to cycle in Zwift, you could double your speed output to better match your cycling speed. The number you enter is a multiplier applied to your actual speed.</source>
-        <translation>เพิ่มหรือลด​ความเร็วที่ส่งออก​ได้ เพื่อให้อวาตาร์​เคลื่อนที่เร็วขึ้นหรือ​ช้าลงใน Zwift หรือแอปอื่น เป็นวิธีปรับเทียบ​อุปกรณ์ที่ส่งค่า​ความเร็วแต่ไม่ส่ง​กำลัง ตัวอย่างเช่น หากใช้เครื่อง​กรรเชียงบกปั่น​จักรยานใน Zwift สามารถเพิ่ม​ความเร็วเป็น​สองเท่าเพื่อให้​ใกล้เคียงความเร็ว​การปั่นจักรยาน​มากขึ้น ตัวเลขที่ป้อนคือ​ตัวคูณที่ใช้กับ​ความเร็วจริงของ​คุณ</translation>
+        <translation>เพิ่มหรือลด​ความเร็วที่ส่งออก​ได้ เพื่อให้อวาตาร์​เคลื่อนที่เร็วขึ้นหรือ​ช้าลงใน Zwift หรือแอปอื่น เป็นวิธีปรับเทียบ​อุปกรณ์ที่ส่งค่า​ความเร็วแต่ไม่ส่ง​กำลัง ตัวอย่างเช่น หากใช้​เครื่องกรรเชียงบก​ปั่นจักรยานใน Zwift สามารถเพิ่ม​ความเร็วเป็น​สองเท่าเพื่อให้​ใกล้เคียงความเร็ว​การปั่นจักรยาน​มากขึ้น ตัวเลขที่ป้อนคือ​ตัวคูณที่ใช้กับ​ความเร็วจริงของ​คุณ</translation>
     </message>
     <message>
         <source>Cadence Offset</source>
@@ -7469,7 +7469,7 @@ Please enter it below:</source>
     </message>
     <message>
         <source>You can increase/decrease your cadence output. The number you enter as an Offset adds that amount to your cadence.</source>
-        <translation>เพิ่มหรือลดแคเดนซ์​ที่ส่งออกได้ ค่าชดเชยที่ป้อนจะ​ถูกบวกเข้ากับแค​เดนซ์ของคุณ</translation>
+        <translation>เพิ่มหรือลดแคเดนซ์​ที่ส่งออกได้ ค่าชดเชยที่ป้อนจะ​ถูกบวกเข้ากับ​แคเดนซ์ของคุณ</translation>
     </message>
     <message>
         <source>Cadence Gain:</source>
@@ -7477,7 +7477,7 @@ Please enter it below:</source>
     </message>
     <message>
         <source>You can increase/decrease your cadence output as a way of calibrating your equipment if your equipment outputs cadence but not watts. The number you enter is a multiplier applied to your actual cadence.</source>
-        <translation>เพิ่มหรือลดแคเดนซ์​ที่ส่งออกได้ เป็นวิธีปรับเทียบ​อุปกรณ์ที่ส่งค่าแค​เดนซ์แต่ไม่ส่งกำลัง ตัวเลขที่ป้อนคือ​ตัวคูณที่ใช้กับแค​เดนซ์จริงของคุณ</translation>
+        <translation>เพิ่มหรือลดแคเดนซ์​ที่ส่งออกได้ เป็นวิธีปรับเทียบ​อุปกรณ์ที่ส่งค่า​แคเดนซ์แต่ไม่ส่ง​กำลัง ตัวเลขที่ป้อนคือ​ตัวคูณที่ใช้กับ​แคเดนซ์จริงของคุณ</translation>
     </message>
     <message>
         <source>Strava</source>
@@ -7513,7 +7513,7 @@ Please enter it below:</source>
     </message>
     <message>
         <source>Write a synthetic GPS track to virtual activities without GPS. Strava may then show elevation, but the route is not real.</source>
-        <translation>เพิ่มเส้นทาง GPS จำลองให้กิจกรรม​เสมือนที่ไม่มี GPS Strava อาจแสดงความสูง​สะสมได้ แต่เส้นทางนี้ไม่ใช่​เส้นทางจริง</translation>
+        <translation>เพิ่มเส้นทาง GPS จำลองให้กิจกรรม​เสมือนที่ไม่มี GPS Strava อาจแสดง​ความสูงสะสมได้ แต่เส้นทางนี้ไม่ใช่​เส้นทางจริง</translation>
     </message>
     <message>
         <source>Append the Virtual Tag to the Strava Activity</source>
@@ -7566,7 +7566,7 @@ IMPORTANT NOTES:
         <translation>หากกำลังที่อุปกรณ์​ส่งให้ QZ แกว่งมาก การตั้งค่านี้จะทำให้​กราฟโซนกำลัง​เรียบขึ้น และยังช่วยเมื่อใช้​บันไดวัดกำลัง ใช้การเฉลี่ยแบบ​ฮาร์มอนิกซึ่งลดค่า​กระโดดของกำลัง​ได้ดีกว่าการเฉลี่ย​แบบเลขคณิต หากค่าที่อ่านได้ค่า​ใดเป็น 0 กำลังจะเป็น 0 ทันที ค่าเริ่มต้น: ปิด
 
 หมายเหตุสำคัญ:
-- ไม่ต้องเปิดการ​เฉลี่ย/ปรับให้เรียบในการ​ตั้งค่าเทรนเนอร์​ทั่วไปที่ทำงานที่ 1 Hz (ไม่มีโหมดแข่ง)
+- ไม่ต้องเปิดการ​เฉลี่ย/ปรับให้เรียบใน​การตั้งค่า​เทรนเนอร์ทั่วไป​ที่ทำงานที่ 1 Hz (ไม่มีโหมดแข่ง)
 - ปิดการเฉลี่ยในแอป​อื่น (Rouvy/Zwift/MyWhoosh ฯลฯ) หรือเลือก 1 วินาทีในแอป
 - ต้องใช้ QZ ในโหมดบริดจ์
 - สำหรับเทรนเนอร์ Elite หรือรุ่นที่มีโหมดแข่ง (10 Hz) หากยังไม่พอสำหรับ​ผู้ใช้บางคน การเปิดการปรับให้​เรียบของ Elite/เทรนเนอร์ร่วมกับ​การปรับให้เรียบ​ของ QZ จะช่วยได้ดีขึ้น</translation>
@@ -7593,7 +7593,7 @@ IMPORTANT NOTES:
     </message>
     <message>
         <source>Inclination Offset and Gain are used to adjust the incline set by Zwift instead of, or in addition to, using the QZ Zwift Gain setting. For example, when Zwift changes the incline to 1%, you can have your treadmill change to 2%. The number you enter as an offset adds to the inclination sent from Zwift or any other 3rd party app. Default is 0.</source>
-        <translation>ค่าชดเชยและตัวคูณ​ความชันใช้ปรับ​ความชันที่ Zwift กำหนด แทนหรือร่วมกับการ​ตั้งค่าตัวคูณ Zwift ของ QZ ตัวอย่างเช่น เมื่อ Zwift เปลี่ยนความชันเป็น 1% ลู่วิ่งเปลี่ยนเป็น 2% ได้ ค่าชดเชยที่ป้อนจะ​ถูกบวกเข้ากับ​ความชันที่ส่งมาจาก Zwift หรือแอปอื่น ค่าเริ่มต้น: 0</translation>
+        <translation>ค่าชดเชยและตัวคูณ​ความชันใช้ปรับ​ความชันที่ Zwift กำหนด แทนหรือร่วมกับ​การตั้งค่าตัวคูณ Zwift ของ QZ ตัวอย่างเช่น เมื่อ Zwift เปลี่ยนความชันเป็น 1% ลู่วิ่งเปลี่ยนเป็น 2% ได้ ค่าชดเชยที่ป้อนจะ​ถูกบวกเข้ากับ​ความชันที่ส่งมาจาก Zwift หรือแอปอื่น ค่าเริ่มต้น: 0</translation>
     </message>
     <message>
         <source>Zwift Inclination Gain:</source>
@@ -7625,7 +7625,7 @@ IMPORTANT NOTES:
     </message>
     <message>
         <source>By default QZ sends to the virtual Bluetooth/DIRCON bridge the current inclination of the treadmill. Enabling this, it will send instead the one wihtout considering inclination gain or offset. Default: False.</source>
-        <translation>โดยค่าเริ่มต้น QZ จะส่งความชัน​ปัจจุบันของลู่วิ่งไป​ยังบริดจ์เสมือน Bluetooth/DIRCON หากเปิด จะส่งค่าที่ไม่รวม​ตัวคูณหรือค่าชดเชย​ความชันแทน ค่าเริ่มต้น: ปิด</translation>
+        <translation>โดยค่าเริ่มต้น QZ จะส่งความชัน​ปัจจุบันของลู่วิ่งไป​ยังบริดจ์เสมือน Bluetooth/DIRCON หากเปิด จะส่งค่าที่ไม่​รวมตัวคูณหรือ​ค่าชดเชยความชัน​แทน ค่าเริ่มต้น: ปิด</translation>
     </message>
     <message>
         <source>Disable wattage from machinery</source>
@@ -7645,7 +7645,7 @@ IMPORTANT NOTES:
     </message>
     <message>
         <source>Resistance Compatibility</source>
-        <translation>โหมดความ​เข้ากันได้ของแรง​ต้าน</translation>
+        <translation>โหมด​ความเข้ากันได้ของ​แรงต้าน</translation>
     </message>
     <message>
         <source>Enable this if changing resistance in QZ only sets the bike to level 1 or maximum. Sends FTMS resistance multiplied by 10. Default: disabled.</source>
@@ -7677,15 +7677,15 @@ IMPORTANT NOTES:
     </message>
     <message>
         <source>Cadence Sensor as a Bike</source>
-        <translation>ใช้เซ็นเซอร์แค​เดนซ์เป็นจักรยาน</translation>
+        <translation>ใช้เซ็นเซอร์​แคเดนซ์เป็น​จักรยาน</translation>
     </message>
     <message>
         <source>Cadence Sensor as a Treadmill</source>
-        <translation>ใช้เซ็นเซอร์แค​เดนซ์เป็นลู่วิ่ง</translation>
+        <translation>ใช้เซ็นเซอร์​แคเดนซ์เป็นลู่วิ่ง</translation>
     </message>
     <message>
         <source>If your equipment doesn’t have Bluetooth, these settings allow you to use a cadence sensor so it will work with QZ as a bike or treadmill. Default is off.</source>
-        <translation>หากอุปกรณ์ไม่มี Bluetooth การตั้งค่าเหล่านี้​ช่วยให้ใช้เซ็นเซอร์​แคเดนซ์ เพื่อให้ QZ ทำงานกับอุปกรณ์​เป็นจักรยานหรือลู่​วิ่งได้ ค่าเริ่มต้น: ปิด</translation>
+        <translation>หากอุปกรณ์ไม่มี Bluetooth การตั้งค่าเหล่านี้​ช่วยให้ใช้เซ็นเซอร์​แคเดนซ์ เพื่อให้ QZ ทำงานกับอุปกรณ์​เป็นจักรยานหรือ​ลู่วิ่งได้ ค่าเริ่มต้น: ปิด</translation>
     </message>
     <message>
         <source>Cadence Sensor:</source>
@@ -7693,7 +7693,7 @@ IMPORTANT NOTES:
     </message>
     <message>
         <source>Use this setting to connect QZ to your cadence sensor. Default is Disabled.</source>
-        <translation>ใช้เชื่อมต่อ QZ กับเซ็นเซอร์แค​เดนซ์ ค่าเริ่มต้น: ปิดใช้งาน</translation>
+        <translation>ใช้เชื่อมต่อ QZ กับเซ็นเซอร์​แคเดนซ์ ค่าเริ่มต้น: ปิดใช้งาน</translation>
     </message>
     <message>
         <source>Wheel ratio is the multiplier used by QZ to calculate your speed based on your cadence. For example, if you enter 1 for your wheel ratio and you are riding at a cadence of 30, QZ will display your speed as 30 km/h. The default of 0.33 is correct for most bikes.</source>
@@ -7709,7 +7709,7 @@ IMPORTANT NOTES:
     </message>
     <message>
         <source>Enable a custom linear resistance/watt table for CSC bikes. Joroto bikes keep using their dedicated resistance power profile. Resistance is clamped using the existing Min. Resistance and Max. Resistance settings.</source>
-        <translation>เปิดใช้ตารางแรง​ต้าน/กำลังเชิงเส้นแบบ​กำหนดเองสำหรับ​จักรยาน CSC จักรยาน Joroto ยังคงใช้โปรไฟล์​กำลังตามแรงต้าน​เฉพาะของตัวเอง แรงต้านจะถูกจำกัด​ด้วยการตั้งค่าแรง​ต้านต่ำสุดและแรง​ต้านสูงสุดที่มีอยู่</translation>
+        <translation>เปิดใช้ตาราง​แรงต้าน/กำลังเชิงเส้นแบบ​กำหนดเองสำหรับ​จักรยาน CSC จักรยาน Joroto ยังคงใช้โปรไฟล์​กำลังตามแรงต้าน​เฉพาะของตัวเอง แรงต้านจะถูกจำกัด​ด้วยการตั้งค่า​แรงต้านต่ำสุดและ​แรงต้านสูงสุดที่มีอยู่</translation>
     </message>
     <message>
         <source>Resistance Level 1:</source>
@@ -7729,7 +7729,7 @@ IMPORTANT NOTES:
     </message>
     <message>
         <source>QZ will build a linear equation from the two resistance/watt points and clamp the effective resistance using the existing Min. Resistance and Max. Resistance settings.</source>
-        <translation>QZ จะสร้างสมการ​เชิงเส้นจากจุดแรง​ต้าน/กำลังสองจุด และจำกัดแรงต้านที่​ใช้จริงด้วยการตั้ง​ค่าแรงต้านต่ำสุด​และแรงต้านสูงสุดที่​มีอยู่</translation>
+        <translation>QZ จะสร้างสมการ​เชิงเส้นจากจุด​แรงต้าน/กำลังสองจุด และจำกัดแรงต้านที่​ใช้จริงด้วย​การตั้งค่าแรงต้าน​ต่ำสุดและแรงต้าน​สูงสุดที่มีอยู่</translation>
     </message>
     <message>
         <source>Power Sensor Options</source>
@@ -7773,7 +7773,7 @@ IMPORTANT NOTES:
     </message>
     <message>
         <source>If you have a Bluetooth treadmill and also a Stryd device connected to QZ and you want to use the speed from the stryd instead of the speed of the treadmill, enable this. Default: disabled.</source>
-        <translation>หากมีลู่วิ่ง Bluetooth และอุปกรณ์ Stryd เชื่อมต่อกับ QZ และต้องการใช้​ความเร็วจาก Stryd แทนความเร็วของลู่​วิ่ง ให้เปิดตัวเลือกนี้ ค่าเริ่มต้น: ปิด</translation>
+        <translation>หากมีลู่วิ่ง Bluetooth และอุปกรณ์ Stryd เชื่อมต่อกับ QZ และต้องการใช้​ความเร็วจาก Stryd แทนความเร็วของ​ลู่วิ่ง ให้เปิดตัวเลือกนี้ ค่าเริ่มต้น: ปิด</translation>
     </message>
     <message>
         <source>Use inclination from the power sensor</source>
@@ -7781,7 +7781,7 @@ IMPORTANT NOTES:
     </message>
     <message>
         <source>If you have a Bluetooth treadmill and also a Runn device connected to QZ and you want to use the inclination from the RUNN instead of the inclination of the treadmill, enable this. Default: disabled.</source>
-        <translation>หากมีลู่วิ่ง Bluetooth และอุปกรณ์ Runn เชื่อมต่อกับ QZ และต้องการใช้​ความชันจาก RUNN แทนความชันของลู่​วิ่ง ให้เปิดตัวเลือกนี้ ค่าเริ่มต้น: ปิด</translation>
+        <translation>หากมีลู่วิ่ง Bluetooth และอุปกรณ์ Runn เชื่อมต่อกับ QZ และต้องการใช้​ความชันจาก RUNN แทนความชันของ​ลู่วิ่ง ให้เปิดตัวเลือกนี้ ค่าเริ่มต้น: ปิด</translation>
     </message>
     <message>
         <source>Use cadence from the power sensor</source>
@@ -7789,7 +7789,7 @@ IMPORTANT NOTES:
     </message>
     <message>
         <source>If you have a Bluetooth treadmill and also a power sensor (like Stryd) connected to QZ and you want to use the cadence from the power sensor instead of the cadence of the treadmill, enable this. This is useful when the treadmill cadence sensor is unreliable at low speeds (walking/jogging). Default: disabled.</source>
-        <translation>หากมีลู่วิ่ง Bluetooth และเซ็นเซอร์กำลัง (เช่น Stryd) เชื่อมต่อกับ QZ และต้องการใช้แค​เดนซ์จากเซ็นเซอร์​กำลังแทนแคเดนซ์​ของลู่วิ่ง ให้เปิดตัวเลือกนี้ ซึ่งมีประโยชน์เมื่อ​เซ็นเซอร์แคเดนซ์​ของลู่วิ่งไม่แม่นยำที่​ความเร็วต่ำ (เดิน/วิ่งเหยาะ) ค่าเริ่มต้น: ปิด</translation>
+        <translation>หากมีลู่วิ่ง Bluetooth และเซ็นเซอร์กำลัง (เช่น Stryd) เชื่อมต่อกับ QZ และต้องการใช้​แคเดนซ์จาก​เซ็นเซอร์กำลังแทน​แคเดนซ์ของลู่วิ่ง ให้เปิดตัวเลือกนี้ ซึ่งมีประโยชน์เมื่อ​เซ็นเซอร์แคเดนซ์​ของลู่วิ่งไม่แม่นยำที่​ความเร็วต่ำ (เดิน/วิ่งเหยาะ) ค่าเริ่มต้น: ปิด</translation>
     </message>
     <message>
         <source>Add inclination gain factor to the power</source>
@@ -8101,7 +8101,7 @@ Default: A = -0.96, B = 1.33</source>
     </message>
     <message>
         <source>Enables QZ to send a rower Bluetooth profile instead of a bike profile to third party apps that support rowing (examples: Kinomap and BitGym). This should be off for Zwift. Default is off.</source>
-        <translation>ให้ QZ ส่งโปรไฟล์ Bluetooth ของเครื่อง​กรรเชียงบกแทน​โปรไฟล์จักรยานไป​ยังแอปภายนอกที่​รองรับการพาย (เช่น Kinomap และ BitGym) ควรปิดไว้เมื่อใช้ Zwift ค่าเริ่มต้น: ปิด</translation>
+        <translation>ให้ QZ ส่งโปรไฟล์ Bluetooth ของ​เครื่องกรรเชียงบก​แทนโปรไฟล์​จักรยานไปยังแอป​ภายนอกที่รองรับ​การพาย (เช่น Kinomap และ BitGym) ควรปิดไว้เมื่อใช้ Zwift ค่าเริ่มต้น: ปิด</translation>
     </message>
     <message>
         <source>Virtual Rower as PM5</source>
@@ -8109,7 +8109,7 @@ Default: A = -0.96, B = 1.33</source>
     </message>
     <message>
         <source>When enabled, the virtual rower will use the Concept2 PM5 protocol instead of FTMS. This provides compatibility with apps like Mywhoosh that only support PM5 rowers. Default is off.</source>
-        <translation>เมื่อเปิดใช้ เครื่องกรรเชียงบก​เสมือนจะใช้​โปรโตคอล Concept2 PM5 แทน FTMS เพื่อให้ใช้ได้กับแอ​ปอย่าง MyWhoosh ที่รองรับเฉพาะ​เครื่องกรรเชียงบก PM5 ค่าเริ่มต้น: ปิด</translation>
+        <translation>เมื่อเปิดใช้ เครื่องกรรเชียงบก​เสมือนจะใช้​โปรโตคอล Concept2 PM5 แทน FTMS เพื่อให้ใช้ได้กับแอป​อย่าง MyWhoosh ที่รองรับเฉพาะ​เครื่องกรรเชียงบก PM5 ค่าเริ่มต้น: ปิด</translation>
     </message>
     <message>
         <source>Force Virtual Treadmill</source>
@@ -8153,7 +8153,7 @@ Default: A = -0.96, B = 1.33</source>
     </message>
     <message>
         <source>Enables the compatibility of the Wahoo KICKR protocol to MyWhoosh app. Leave the MyWhoosh compatibility disabled in order to use Zwift.</source>
-        <translation>ทำให้โปรโตคอล Wahoo KICKR ใช้ได้กับแอป MyWhoosh หากต้องการใช้ Zwift ให้ปิดความ​เข้ากันได้กับ MyWhoosh ไว้</translation>
+        <translation>ทำให้โปรโตคอล Wahoo KICKR ใช้ได้กับแอป MyWhoosh หากต้องการใช้ Zwift ให้​ปิดความเข้ากันได้​กับ MyWhoosh ไว้</translation>
     </message>
     <message>
         <source>ID:</source>
@@ -8241,7 +8241,7 @@ Default: A = -0.96, B = 1.33</source>
     </message>
     <message>
         <source>Forces Android devices to remain awake while QZ is running. Default is on.</source>
-        <translation>บังคับให้อุปกรณ์ Android ไม่เข้าสู่โหมดสลีป​ขณะที่ QZ ทำงาน ค่าเริ่มต้น: เปิด</translation>
+        <translation>บังคับให้อุปกรณ์ Android ไม่เข้าสู่​โหมดสลีปขณะที่ QZ ทำงาน ค่าเริ่มต้น: เปิด</translation>
     </message>
     <message>
         <source>iOS Peloton Workaround</source>
@@ -8277,11 +8277,11 @@ Default: A = -0.96, B = 1.33</source>
     </message>
     <message>
         <source>Use Apple Watch Cadence for Fake Treadmill Speed</source>
-        <translation>ใช้แคเดนซ์จาก Apple Watch เป็นความเร็วของลู่​วิ่งจำลอง</translation>
+        <translation>ใช้แคเดนซ์จาก Apple Watch เป็นความเร็วของ​ลู่วิ่งจำลอง</translation>
     </message>
     <message>
         <source>iOS only. For Fake Treadmill mode: when no physical treadmill is connected, derives Speed from Apple Watch step cadence using the Wheel Ratio under Accessories &gt; Cadence Sensor Options. The cycling default is far too high for running - try 0.04-0.15 depending on pace, from walking to running, and tune to taste. Useful with apps like Kinomap or Zwift. Default is off.</source>
-        <translation>เฉพาะ iOS สำหรับโหมด “ลู่วิ่งจำลอง”: เมื่อไม่ได้เชื่อมต่อลู่​วิ่งจริง QZ จะคำนวณความเร็ว​จากแคเดนซ์ก้าว​ของ Apple Watch โดยใช้อัตราส่วนล้อ​ใน อุปกรณ์เสริม &gt; ตัวเลือกเซ็นเซอร์​แคเดนซ์ ค่าเริ่มต้นสำหรับ​การปั่นสูงเกินไป​สำหรับการวิ่ง ลองใช้ 0.04-0.15 ตามเพซ ตั้งแต่เดินจนถึงวิ่ง แล้วปรับตาม​ความเหมาะสม มีประโยชน์กับแอปอ​ย่าง Kinomap หรือ Zwift ค่าเริ่มต้น: ปิด</translation>
+        <translation>เฉพาะ iOS สำหรับโหมด “ลู่วิ่งจำลอง”: เมื่อไม่ได้เชื่อมต่อ​ลู่วิ่งจริง QZ จะคำนวณความเร็ว​จากแคเดนซ์ก้าว​ของ Apple Watch โดยใช้อัตราส่วนล้อ​ใน อุปกรณ์เสริม &gt; ตัวเลือกเซ็นเซอร์​แคเดนซ์ ค่าเริ่มต้นสำหรับ​การปั่นสูงเกินไป​สำหรับการวิ่ง ลองใช้ 0.04-0.15 ตามเพซ ตั้งแต่เดินจนถึงวิ่ง แล้วปรับตาม​ความเหมาะสม มีประโยชน์กับแอป​อย่าง Kinomap หรือ Zwift ค่าเริ่มต้น: ปิด</translation>
     </message>
     <message>
         <source>Fake Elliptical</source>
@@ -8289,7 +8289,7 @@ Default: A = -0.96, B = 1.33</source>
     </message>
     <message>
         <source>Same as Fake Device but instead of simulating a bike it simulates an elliptical.</source>
-        <translation>เหมือนกับ “อุปกรณ์จำลอง” แต่จำลองเครื่อง​เดินวงรีแทน​จักรยาน</translation>
+        <translation>เหมือนกับ “อุปกรณ์จำลอง” แต่จำลอง​เครื่องเดินวงรีแทน​จักรยาน</translation>
     </message>
     <message>
         <source>Fake Rower</source>
@@ -8297,7 +8297,7 @@ Default: A = -0.96, B = 1.33</source>
     </message>
     <message>
         <source>Same as Fake Device but instead of simulating a bike it simulates a rower.</source>
-        <translation>เหมือนกับ “อุปกรณ์จำลอง” แต่จำลองเครื่อง​กรรเชียงบกแทน​จักรยาน</translation>
+        <translation>เหมือนกับ “อุปกรณ์จำลอง” แต่จำลอง​เครื่องกรรเชียงบก​แทนจักรยาน</translation>
     </message>
     <message>
         <source>iOS Heart Caching</source>
@@ -8321,7 +8321,7 @@ Default: A = -0.96, B = 1.33</source>
     </message>
     <message>
         <source>Android Only: force QZ to use the /Documents/QZ folder for debug log and fit files</source>
-        <translation>เฉพาะ Android: บังคับให้ QZ ใช้โฟลเดอร์ /Documents/QZ สำหรับบันทึกการดี​บักและไฟล์ fit</translation>
+        <translation>เฉพาะ Android: บังคับให้ QZ ใช้โฟลเดอร์ /Documents/QZ สำหรับ​บันทึกการดีบักและ​ไฟล์ fit</translation>
     </message>
     <message>
         <source>Debug Log</source>
@@ -8329,7 +8329,7 @@ Default: A = -0.96, B = 1.33</source>
     </message>
     <message>
         <source>Turn this on to save a debug log to your device for use when requesting help with a bug.</source>
-        <translation>เปิดเพื่อบันทึกการดี​บักลงในอุปกรณ์ ไว้ใช้เมื่อ​ขอความช่วยเหลือ​เกี่ยวกับข้อบกพร่อง</translation>
+        <translation>เปิดเพื่อ​บันทึกการดีบักลงใน​อุปกรณ์ ไว้ใช้เมื่อ​ขอความช่วยเหลือ​เกี่ยวกับข้อบกพร่อง</translation>
     </message>
     <message>
         <source>Clear History</source>
@@ -8341,7 +8341,7 @@ Default: A = -0.96, B = 1.33</source>
     </message>
     <message>
         <source>Clears all the QZ logs, QZ .fit files and QZ images (these files are saved by QZ for every session) from your device while maintaining your saved Profiles and Settings.</source>
-        <translation>ล้างบันทึกของ QZ ไฟล์ .fit และรูปภาพของ QZ ทั้งหมด (QZ บันทึกไฟล์เหล่านี้​ทุกครั้งที่​ออกกำลังกาย) ออกจากอุปกรณ์ โดยยังคงเก็บ​โปรไฟล์และการตั้ง​ค่าที่บันทึกไว้</translation>
+        <translation>ล้างบันทึกของ QZ ไฟล์ .fit และรูปภาพของ QZ ทั้งหมด (QZ บันทึกไฟล์เหล่านี้​ทุกครั้งที่​ออกกำลังกาย) ออกจากอุปกรณ์ โดยยังคงเก็บ​โปรไฟล์และ​การตั้งค่าที่บันทึกไว้</translation>
     </message>
     <message>
         <source>On</source>
@@ -8353,7 +8353,7 @@ Default: A = -0.96, B = 1.33</source>
     </message>
     <message>
         <source>Turn on “%1” to change this setting</source>
-        <translation>เปิด “%1” เพื่อเปลี่ยนการ​ตั้งค่านี้</translation>
+        <translation>เปิด “%1” เพื่อเปลี่ยน​การตั้งค่านี้</translation>
     </message>
     <message>
         <source>Male</source>
@@ -8521,7 +8521,7 @@ Default: A = -0.96, B = 1.33</source>
     </message>
     <message>
         <source>Custom Inclination to Resistance Table</source>
-        <translation>ตารางแปลง​ความชันเป็นแรง​ต้านแบบกำหนดเอง</translation>
+        <translation>ตารางแปลง​ความชันเป็น​แรงต้านแบบกำหนด​เอง</translation>
     </message>
     <message>
         <source>Cruise</source>
@@ -8625,7 +8625,7 @@ Default: A = -0.96, B = 1.33</source>
     </message>
     <message>
         <source>Play a short sound when a training program starts a new row. Default: disabled.</source>
-        <translation>เล่นเสียงสั้นๆ เมื่อโปรแกรมการ​ฝึกเริ่มช่วงใหม่ ค่าเริ่มต้น: ปิด</translation>
+        <translation>เล่นเสียงสั้นๆ เมื่อ​โปรแกรมการฝึก​เริ่มช่วงใหม่ ค่าเริ่มต้น: ปิด</translation>
     </message>
     <message>
         <source>PID Recovery Zone Lower Limit (%):</source>
@@ -8669,11 +8669,11 @@ Default: A = -0.96, B = 1.33</source>
     </message>
     <message>
         <source>Force Running Activity</source>
-        <translation>บังคับเป็นกิจ​กรรมการวิ่ง</translation>
+        <translation>บังคับเป็น​กิจกรรมการวิ่ง</translation>
     </message>
     <message>
         <source>Turn this on to write treadmill FIT files as running activities even when the average speed is below 6.5 km/h. This can help Garmin calculate Training Effect for high-incline treadmill workouts. Default is off.</source>
-        <translation>เปิดเพื่อบันทึกไฟล์ FIT ของลู่วิ่งเป็นกิจ​กรรมการวิ่ง แม้ความเร็วเฉลี่ย​ต่ำกว่า 6.5 km/h ช่วยให้ Garmin คำนวณ Training Effect สำหรับ​การออกกำลังกาย​บนลู่วิ่งที่มีความชัน​สูงได้ ค่าเริ่มต้น: ปิด</translation>
+        <translation>เปิดเพื่อบันทึกไฟล์ FIT ของลู่วิ่งเป็น​กิจกรรมการวิ่ง แม้ความเร็วเฉลี่ย​ต่ำกว่า 6.5 km/h ช่วยให้ Garmin คำนวณ Training Effect สำหรับ​การออกกำลังกาย​บนลู่วิ่งที่มีความชัน​สูงได้ ค่าเริ่มต้น: ปิด</translation>
     </message>
     <message>
         <source>Pafers Rower</source>
@@ -8689,7 +8689,7 @@ Default: A = -0.96, B = 1.33</source>
     </message>
     <message>
         <source>Use the proprietary FitShow rower protocol for devices whose name starts with FS-. This takes precedence over other FS- device options.</source>
-        <translation>ใช้โปรโตคอล​เฉพาะของเครื่อง​กรรเชียงบก FitShow กับอุปกรณ์ที่ชื่อขึ้นต้น​ด้วย FS- การตั้งค่านี้มี​ลำดับความสำคัญสูง​กว่าตัวเลือกอื่น​สำหรับอุปกรณ์ FS-</translation>
+        <translation>ใช้โปรโตคอล​เฉพาะของ​เครื่องกรรเชียงบก FitShow กับอุปกรณ์ที่ชื่อขึ้นต้น​ด้วย FS- การตั้งค่านี้มี​ลำดับความสำคัญสูง​กว่าตัวเลือกอื่น​สำหรับอุปกรณ์ FS-</translation>
     </message>
     <message>
         <source>WaterRower USB</source>
@@ -8829,7 +8829,7 @@ Default: A = -0.96, B = 1.33</source>
     </message>
     <message>
         <source>QZ controls your treadmill or bike to keep you within a chosen Heart Rate Zone. The global PID HR actuator setting selects speed or inclination for treadmills; a workout interval can override it in the Workout Editor. The PID HR tile changes only the target HR zone.</source>
-        <translation>QZ ควบคุมลู่วิ่งหรือ​จักรยานเพื่อรักษา​ให้อยู่ในโซนชีพจรที่​เลือก การตั้งค่า “ค่าที่ PID ชีพจรควบคุม” แบบทั่วไปใช้เลือก​ความเร็วหรือ​ความชันสำหรับลู่วิ่ง แต่ละช่วงของ​การออกกำลังกาย​กำหนดแทนได้ในตัว​แก้ไข​การออกกำลังกาย ไทล์โซนชีพจร PID เปลี่ยนเฉพาะโซน​ชีพจรเป้าหมาย</translation>
+        <translation>QZ ควบคุมลู่วิ่งหรือ​จักรยานเพื่อรักษา​ให้อยู่ในโซนชีพจรที่​เลือก การตั้งค่า “ค่าที่ PID ชีพจรควบคุม” แบบทั่วไปใช้เลือก​ความเร็วหรือ​ความชันสำหรับลู่วิ่ง แต่ละช่วงของ​การออกกำลังกาย​กำหนดแทนได้ในตัว​แก้ไข​การออกกำลังกาย ไทล์โซนชีพจร PID เปลี่ยนเฉพาะ​โซนชีพจรเป้าหมาย</translation>
     </message>
     <message>
         <source>5 km</source>
@@ -8849,7 +8849,7 @@ Default: A = -0.96, B = 1.33</source>
     </message>
     <message>
         <source>Runn/Stryd closed-loop treadmill speed correction</source>
-        <translation>แก้ความเร็วลู่วิ่งแบ​บวงปิดด้วย Runn/Stryd</translation>
+        <translation>แก้ความเร็วลู่วิ่ง​แบบวงปิดด้วย Runn/Stryd</translation>
     </message>
     <message>
         <source>Experimental: gradually correct QZ-controlled treadmill speed using Runn/Stryd feedback, when the driver provides independent machine speed measurements. Requires &apos;Use speed from the power sensor&apos;. Disabled by default.</source>
@@ -8861,7 +8861,7 @@ Default: A = -0.96, B = 1.33</source>
     </message>
     <message>
         <source>This changes the size of the tiles that display your metrics. The default is 100%. To fit more tiles on your screen, choose a smaller percentage. To make them larger, choose a percentage over 100%. Do not enter the percent symbol. Formerly named “UI Zoom”.</source>
-        <translation>เปลี่ยนขนาดของไท​ล์ที่แสดงค่า​การออกกำลังกาย ค่าเริ่มต้นคือ 100% หากต้องการให้​หน้าจอแสดงไทล์ได้​มากขึ้น ให้เลือกเปอร์เซ็นต์​ที่น้อยลง หากต้องการให้ไทล์​ใหญ่ขึ้น ให้เลือกเปอร์เซ็นต์​ที่มากกว่า 100% ไม่ต้องใส่​เครื่องหมาย​เปอร์เซ็นต์ ชื่อเดิมคือ “UI Zoom”</translation>
+        <translation>เปลี่ยนขนาดของ​ไทล์ที่แสดงค่า​การออกกำลังกาย ค่าเริ่มต้นคือ 100% หากต้องการ​ให้หน้าจอแสดงไทล์​ได้มากขึ้น ให้เลือกเปอร์เซ็นต์​ที่น้อยลง หากต้องการให้ไทล์​ใหญ่ขึ้น ให้เลือกเปอร์เซ็นต์​ที่มากกว่า 100% ไม่ต้องใส่​เครื่องหมาย​เปอร์เซ็นต์ ชื่อเดิมคือ “UI Zoom”</translation>
     </message>
     <message>
         <source>Use System Text Size</source>
@@ -8869,7 +8869,7 @@ Default: A = -0.96, B = 1.33</source>
     </message>
     <message>
         <source>The text of the app follows the text size of the phone or tablet settings, up to 150%. Turn off to choose the size below, for example for a screen you read from a distance during a workout. Default is on.</source>
-        <translation>ขนาดข้อความของ​แอปเป็นไปตามการ​ตั้งค่าขนาดข้อความ​ของโทรศัพท์หรือ​แท็บเล็ต สูงสุด 150% ปิดเพื่อเลือกขนาด​ด้านล่าง เช่น สำหรับหน้าจอที่อ่าน​จากระยะไกล​ระหว่าง​ออกกำลังกาย ค่าเริ่มต้นคือเปิด</translation>
+        <translation>ขนาดข้อความของ​แอปเป็นไปตาม​การตั้งค่าขนาด​ข้อความของ​โทรศัพท์หรือ​แท็บเล็ต สูงสุด 150% ปิดเพื่อเลือกขนาด​ด้านล่าง เช่น สำหรับหน้าจอที่อ่าน​จากระยะไกล​ระหว่าง​ออกกำลังกาย ค่าเริ่มต้นคือเปิด</translation>
     </message>
     <message>
         <source>Text size:</source>
@@ -8893,15 +8893,15 @@ Default: A = -0.96, B = 1.33</source>
     </message>
     <message>
         <source>Life Fitness guest login (experimental)</source>
-        <translation>เข้าสู่ระบบแบบผู้​เยี่ยมชม Life Fitness (ทดลอง)</translation>
+        <translation>เข้าสู่ระบบแบบ​ผู้เยี่ยมชม Life Fitness (ทดลอง)</translation>
     </message>
     <message>
         <source>Uses an account-free synthetic Life Fitness profile. When enabled, username, password and cached account data are ignored; use only for supported guest-login testing.</source>
-        <translation>ใช้โปรไฟล์ Life Fitness จำลองที่ไม่ต้องมี​บัญชี เมื่อเปิดใช้งาน ระบบจะไม่ใช้ชื่อ​ผู้ใช้ รหัสผ่าน และข้อมูลบัญชีที่แคช​ไว้ ใช้เฉพาะเพื่อ​ทดสอบการ​เข้าสู่ระบบแบบผู้​เยี่ยมชมที่รองรับ​เท่านั้น</translation>
+        <translation>ใช้โปรไฟล์ Life Fitness จำลองที่ไม่ต้องมี​บัญชี เมื่อเปิดใช้งาน ระบบจะไม่ใช้ชื่อ​ผู้ใช้ รหัสผ่าน และข้อมูลบัญชีที่แคช​ไว้ ใช้เฉพาะเพื่อ​ทดสอบ​การเข้าสู่ระบบแบบ​ผู้เยี่ยมชมที่รองรับ​เท่านั้น</translation>
     </message>
     <message>
         <source>Workout History Charts</source>
-        <translation>กราฟในประวัติ​การออกกำลังกาย</translation>
+        <translation>กราฟใน​ประวัติ​การออกกำลังกาย</translation>
     </message>
     <message>
         <source>Heart Rate</source>
@@ -8929,7 +8929,7 @@ Default: A = -0.96, B = 1.33</source>
     </message>
     <message>
         <source>Move the charts up or down to choose their order in Workout History. Changes are saved automatically.</source>
-        <translation>เลื่อนกราฟขึ้นหรือ​ลงเพื่อเลือกลำดับ​ในประวัติ​การออกกำลังกาย การเปลี่ยนแปลงจะ​บันทึกโดยอัตโนมัติ</translation>
+        <translation>เลื่อนกราฟขึ้นหรือ​ลงเพื่อเลือกลำดับ​ใน​ประวัติ​การออกกำลังกาย การเปลี่ยนแปลง​จะบันทึก​โดยอัตโนมัติ</translation>
     </message>
     <message>
         <source>Move up</source>
@@ -8961,7 +8961,7 @@ Default: A = -0.96, B = 1.33</source>
     </message>
     <message>
         <source>Enable the standard FTMS Request Control command for Moovio Lynx Konect 2.0 treadmills. Default is off.</source>
-        <translation>เปิดใช้คำสั่ง FTMS Request Control มาตรฐานสำหรับลู่​วิ่ง Moovio Lynx Konect 2.0 ค่าเริ่มต้นคือปิด</translation>
+        <translation>เปิดใช้คำสั่ง FTMS Request Control มาตรฐานสำหรับ​ลู่วิ่ง Moovio Lynx Konect 2.0 ค่าเริ่มต้นคือปิด</translation>
     </message>
     <message>
         <source>Cadence Gain</source>
@@ -8981,7 +8981,7 @@ Default: A = -0.96, B = 1.33</source>
     </message>
     <message>
         <source>iOS only. Keeps QZ running when the screen is off or QZ is in background, so that the Bluetooth connections and the session timers don&apos;t freeze. It uses a silent audio track mixed with your music, so nothing you&apos;re listening to is interrupted. Enable it if you need to train with the screen locked or with QZ in background. Default is off.</source>
-        <translation>เฉพาะ iOS ให้ QZ ทำงานต่อเมื่อปิด​หน้าจอหรือเมื่อ QZ อยู่เบื้องหลัง เพื่อไม่ให้การ​เชื่อมต่อ Bluetooth และตัวจับเวลาเซส​ชันหยุดค้าง โดยใช้แทร็ก​เสียงเงียบที่ผสมกับ​เพลงของคุณ จึงไม่ขัดจังหวะสิ่งที่​กำลังฟังอยู่ เปิดใช้หากต้อง​ออกกำลังกายขณะ​ล็อกหน้าจอหรือขณะ QZ อยู่เบื้องหลัง ค่าเริ่มต้นคือปิด</translation>
+        <translation>เฉพาะ iOS ให้ QZ ทำงานต่อเมื่อ​ปิดหน้าจอหรือเมื่อ QZ อยู่เบื้องหลัง เพื่อไม่ให้การ​เชื่อมต่อ Bluetooth และตัวจับเวลา​เซสชันหยุดค้าง โดยใช้แทร็ก​เสียงเงียบที่ผสมกับ​เพลงของคุณ จึงไม่ขัดจังหวะสิ่งที่​กำลังฟังอยู่ เปิดใช้หากต้อง​ออกกำลังกายขณะ​ล็อกหน้าจอหรือขณะ QZ อยู่เบื้องหลัง ค่าเริ่มต้นคือปิด</translation>
     </message>
     <message>
         <source>Configure how virtual-app inclination maps to bike resistance.</source>
@@ -8989,11 +8989,11 @@ Default: A = -0.96, B = 1.33</source>
     </message>
     <message>
         <source>Use a custom mapping when QZ converts virtual-app inclination into resistance.</source>
-        <translation>ใช้การจับคู่แบบ​กำหนดเองเมื่อ QZ แปลงความชันจาก​แอปเสมือนเป็นแรง​ต้าน</translation>
+        <translation>ใช้การจับคู่แบบ​กำหนดเองเมื่อ QZ แปลงความชันจาก​แอปเสมือนเป็น​แรงต้าน</translation>
     </message>
     <message>
         <source>One inclination|resistance pair per line. QZ interpolates between points and clamps outside the configured range.</source>
-        <translation>ระบุคู่ ความชัน|แรงต้าน หนึ่งคู่ต่อบรรทัด QZ จะคำนวณค่า​ระหว่างจุดและจำ​กัดค่าให้อยู่ในช่วง​ที่ตั้งไว้</translation>
+        <translation>ระบุคู่ ความชัน|แรงต้าน หนึ่งคู่ต่อบรรทัด QZ จะคำนวณค่า​ระหว่างจุดและ​จำกัดค่าให้อยู่ใน​ช่วงที่ตั้งไว้</translation>
     </message>
     <message>
         <source>Life Fitness account username used for the service sign-in. Stored locally and never written to debug logs.</source>
@@ -9009,7 +9009,7 @@ Default: A = -0.96, B = 1.33</source>
     </message>
     <message>
         <source>Emote Action</source>
-        <translation>การทำงานของอีโม​ต</translation>
+        <translation>การทำงานของ​อีโมต</translation>
     </message>
     <message>
         <source>Wattbike Emulator</source>
@@ -9025,19 +9025,19 @@ Default: A = -0.96, B = 1.33</source>
     </message>
     <message>
         <source>Resistance vs Target Resistance Chart Position</source>
-        <translation>ตำแหน่งกราฟแรง​ต้านเทียบกับแรง​ต้านเป้าหมาย</translation>
+        <translation>ตำแหน่งกราฟ​แรงต้านเทียบกับ​แรงต้านเป้าหมาย</translation>
     </message>
     <message>
         <source>Peloton Resistance Chart Position</source>
-        <translation>ตำแหน่งกราฟแรง​ต้าน Peloton</translation>
+        <translation>ตำแหน่งกราฟ​แรงต้าน Peloton</translation>
     </message>
     <message>
         <source>Cadence Chart Position</source>
-        <translation>ตำแหน่งกราฟแค​เดนซ์</translation>
+        <translation>ตำแหน่งกราฟ​แคเดนซ์</translation>
     </message>
     <message>
         <source>Power Distribution Chart Position</source>
-        <translation>ตำแหน่งกราฟการ​กระจายกำลัง</translation>
+        <translation>ตำแหน่งกราฟ​การกระจายกำลัง</translation>
     </message>
     <message>
         <source>Speed and Inclination Chart Position</source>
@@ -9045,15 +9045,15 @@ Default: A = -0.96, B = 1.33</source>
     </message>
     <message>
         <source>Numeric position of this chart in Workout History. Reorder using the up and down buttons in General UI Options.</source>
-        <translation>ลำดับตัวเลขของ​กราฟนี้ในประวัติ​การออกกำลังกาย เปลี่ยนลำดับด้วยปุ่ม​ขึ้นและลงใน​ตัวเลือก UI ทั่วไป</translation>
+        <translation>ลำดับตัวเลขของ​กราฟนี้ใน​ประวัติ​การออกกำลังกาย เปลี่ยนลำดับด้วยปุ่ม​ขึ้นและลงใน​ตัวเลือก UI ทั่วไป</translation>
     </message>
     <message>
         <source>Search for a Heart Rate Sensor at Start</source>
-        <translation>ค้นหาเซ็นเซอร์​วัดชีพจรเมื่อเริ่มต้น</translation>
+        <translation>ค้นหา​เซ็นเซอร์วัดชีพจร​เมื่อเริ่มต้น</translation>
     </message>
     <message>
         <source>During the first 5 minutes after the fitness machine connects, while no heart rate comes, QZ searches for a heart rate sensor once a minute: it connects the chosen heart belt as soon as it is found or, with none chosen, offers one found nearby. A tap on the heart rate tile or the Bluetooth icon on the home page searches at any time.</source>
-        <translation>ใน 5 นาทีแรกหลัง​เชื่อมต่อเครื่อง​ออกกำลังกาย หากยังไม่ได้รับ​ข้อมูลชีพจร QZ จะค้นหาเซ็นเซอร์​ทุกนาที โดยเชื่อมต่อสายคา​ดอกที่เลือกทันทีเมื่อ​พบ หรือเสนอเซ็นเซอร์​ใกล้เคียงหากยังไม่​ได้เลือก สามารถแตะไทล์​อัตราการเต้นหัวใจ​หรือไอคอน Bluetooth บนหน้าหลักเพื่อ​ค้นหาได้ทุกเมื่อ</translation>
+        <translation>ใน 5 นาทีแรกหลัง​เชื่อมต่อเครื่อง​ออกกำลังกาย หากยังไม่ได้รับ​ข้อมูลชีพจร QZ จะค้นหาเซ็นเซอร์​ทุกนาที โดยเชื่อมต่อ​สายคาดอกที่เลือก​ทันทีเมื่อพบ หรือเสนอเซ็นเซอร์​ใกล้เคียงหากยังไม่​ได้เลือก สามารถแตะไทล์​อัตราการเต้นหัวใจ​หรือไอคอน Bluetooth บนหน้าหลักเพื่อ​ค้นหาได้ทุกเมื่อ</translation>
     </message>
     <message>
         <source>Daum Bike Options</source>
@@ -9069,7 +9069,7 @@ Default: A = -0.96, B = 1.33</source>
     </message>
     <message>
         <source>Uses the Inclination Delay setting to limit how often QZ sends Daum resistance and power updates. Default: 0 seconds.</source>
-        <translation>ใช้การตั้งค่าหน่วง​ความชันเพื่อจำกัด​ความถี่ที่ QZ ส่งการอัปเดตแรง​ต้านและกำลังไปยัง Daum ค่าเริ่มต้น: 0 วินาที</translation>
+        <translation>ใช้การตั้งค่าหน่วง​ความชันเพื่อ​จำกัดความถี่ที่ QZ ส่งการอัปเดต​แรงต้านและกำลัง​ไปยัง Daum ค่าเริ่มต้น: 0 วินาที</translation>
     </message>
     <message>
         <source>Inclination Filter (%):</source>
@@ -9145,11 +9145,11 @@ Default: A = -0.96, B = 1.33</source>
     </message>
     <message>
         <source>Use this to enable or disable steering.</source>
-        <translation>เปิดหรือปิดการ​บังคับเลี้ยว</translation>
+        <translation>เปิดหรือปิด​การบังคับเลี้ยว</translation>
     </message>
     <message>
         <source>Steering Calibration (Use values from Steering Tile with default calibration)</source>
-        <translation>การปรับเทียบการ​บังคับเลี้ยว (ใช้ค่าจากไทล์ “มุมบังคับเลี้ยว” เมื่อใช้การปรับ​เทียบเริ่มต้น)</translation>
+        <translation>การปรับเทียบ​การบังคับเลี้ยว (ใช้ค่าจากไทล์ “มุมบังคับเลี้ยว” เมื่อใช้การปรับ​เทียบเริ่มต้น)</translation>
     </message>
     <message>
         <source>Unadjusted steering angle that is 100% left.</source>
@@ -9270,7 +9270,7 @@ Default: A = -0.96, B = 1.33</source>
     </message>
     <message>
         <source>Virtual Gearing Profile</source>
-        <translation>โปรไฟล์เกียร์​เสมือน</translation>
+        <translation>โปรไฟล์​เกียร์เสมือน</translation>
     </message>
     <message>
         <source>Mixed Terrain (1×24)</source>
@@ -9334,7 +9334,7 @@ Default: A = -0.96, B = 1.33</source>
     </message>
     <message>
         <source>Experimental BLE protocol. Restart QZ. For first testing stand beside the belt, attach the safety key and use the physical STOP button if communication fails.</source>
-        <translation>โปรโตคอล BLE แบบทดลอง เริ่ม QZ ใหม่ เมื่อทดสอบครั้งแรก ให้ยืนข้างสายพานลู่​วิ่ง ติดตั้งกุญแจนิรภัย และใช้ปุ่ม STOP ที่ตัวเครื่องหาก​การสื่อสารล้มเหลว</translation>
+        <translation>โปรโตคอล BLE แบบทดลอง เริ่ม QZ ใหม่ เมื่อทดสอบครั้งแรก ให้ยืนข้างสายพาน​ลู่วิ่ง ติดตั้งกุญแจนิรภัย และใช้ปุ่ม STOP ที่ตัวเครื่องหาก​การสื่อสารล้มเหลว</translation>
     </message>
 </context>
 <context>
@@ -9345,7 +9345,7 @@ Default: A = -0.96, B = 1.33</source>
     </message>
     <message>
         <source>Enable Keyboard Shortcuts</source>
-        <translation>เปิดใช้งานแป้นพิมพ์​ลัด</translation>
+        <translation>เปิดใช้งาน​แป้นพิมพ์ลัด</translation>
     </message>
     <message>
         <source>Click on a field and press a key to assign a shortcut. Press Backspace to clear. Preset fields follow the same left-to-right order as the preset buttons.</source>
@@ -9461,7 +9461,7 @@ Default: A = -0.96, B = 1.33</source>
     </message>
     <message>
         <source>Auto-Resistance Toggle</source>
-        <translation>สลับแรงต้าน​อัตโนมัติ</translation>
+        <translation>สลับ​แรงต้านอัตโนมัติ</translation>
     </message>
     <message>
         <source>AVS Cruise / Climb / Sprint</source>
@@ -9520,15 +9520,15 @@ Default: A = -0.96, B = 1.33</source>
     </message>
     <message>
         <source>Enable Cadence color</source>
-        <translation>เปิดใช้งานสีแค​เดนซ์</translation>
+        <translation>เปิดใช้งานสี​แคเดนซ์</translation>
     </message>
     <message>
         <source>Bike pedal cadence changes color to indicate how your cadence compares to the cadence called out in Peloton classes. The tile displays the following colors: white if there is no target cadence in the program, red if your cadence is lower than the target, green if your cadence matches the target, and orange if your cadence is higher than the target.</source>
-        <translation>สีของแคเดนซ์การ​ปั่นจะเปลี่ยนเพื่อบอ​กว่าแคเดนซ์ของคุณ​เทียบกับแคเดนซ์ที่​ครูฝึกบอกในคลาส Peloton เป็นอย่างไร ไทล์แสดงสีดังนี้: ขาว – ไม่มีแคเดนซ์​เป้าหมายใน​โปรแกรม แดง – แคเดนซ์ต่ำกว่า​เป้าหมาย เขียว – แคเดนซ์ตรงกับ​เป้าหมาย และส้ม – แคเดนซ์สูงกว่า​เป้าหมาย</translation>
+        <translation>สีของแคเดนซ์การ​ปั่นจะเปลี่ยนเพื่อ​บอกว่าแคเดนซ์ของ​คุณเทียบกับแคเดนซ์​ที่ครูฝึกบอกในคลาส Peloton เป็นอย่างไร ไทล์แสดงสีดังนี้: ขาว – ไม่มีแคเดนซ์​เป้าหมายใน​โปรแกรม แดง – แคเดนซ์ต่ำกว่า​เป้าหมาย เขียว – แคเดนซ์ตรงกับ​เป้าหมาย และส้ม – แคเดนซ์สูงกว่า​เป้าหมาย</translation>
     </message>
     <message>
         <source>Bike pedal cadence in rotations per minute (RPM) or Treadmill cadence if a shoe-mounted cadence sensor or Apple Watch QZ app is used.</source>
-        <translation>แคเดนซ์การปั่นเป็น​รอบต่อนาที (RPM) หรือแคเดนซ์บนลู่วิ่ง หากใช้เซ็นเซอร์แค​เดนซ์ที่ติดรองเท้า​หรือแอป QZ บน Apple Watch</translation>
+        <translation>แคเดนซ์การปั่นเป็น​รอบต่อนาที (RPM) หรือแคเดนซ์บนลู่วิ่ง หากใช้เซ็นเซอร์​แคเดนซ์ที่ติด​รองเท้าหรือแอป QZ บน Apple Watch</translation>
     </message>
     <message>
         <source>Elevation Gain</source>
@@ -9572,11 +9572,11 @@ Default: A = -0.96, B = 1.33</source>
     </message>
     <message>
         <source>Current pace per mile or kilometer (Treadmill, Elliptical and Rower)</source>
-        <translation>เพซปัจจุบันต่อไมล์​หรือกิโลเมตร (ลู่วิ่ง เครื่องเดินวงรี และเครื่อง​กรรเชียงบก)</translation>
+        <translation>เพซปัจจุบันต่อไมล์​หรือกิโลเมตร (ลู่วิ่ง เครื่องเดินวงรี และ​เครื่องกรรเชียงบก)</translation>
     </message>
     <message>
         <source>Flat-equivalent pace computed from treadmill incline using the Minetti cost model.</source>
-        <translation>เพซเทียบเท่าทาง​ราบ คำนวณจากความชัน​ของลู่วิ่งด้วย​แบบจำลองการใช้​พลังงานของ Minetti</translation>
+        <translation>เพซเทียบเท่า​ทางราบ คำนวณจากความชัน​ของลู่วิ่งด้วย​แบบจำลองการใช้​พลังงานของ Minetti</translation>
     </message>
     <message>
         <source>Resistance</source>
@@ -9592,7 +9592,7 @@ Default: A = -0.96, B = 1.33</source>
     </message>
     <message>
         <source>Displays the watts generated by your current effort. Watt is also referred to as output (for example, in Peloton). If your equipment does not communicate watts, QZ will calculate watts using resistance and cadence.</source>
-        <translation>แสดงกำลังเป็นวัตต์​ที่คุณสร้างได้ใน​ขณะนี้ บางบริการ (เช่น Peloton) เรียกค่านี้ว่า output หากอุปกรณ์ไม่ส่งค่า​กำลัง QZ จะคำนวณกำลังจาก​แรงต้านและแค​เดนซ์</translation>
+        <translation>แสดงกำลังเป็นวัตต์​ที่คุณสร้างได้ใน​ขณะนี้ บางบริการ (เช่น Peloton) เรียกค่านี้ว่า output หากอุปกรณ์ไม่ส่งค่า​กำลัง QZ จะคำนวณกำลังจาก​แรงต้านและ​แคเดนซ์</translation>
     </message>
     <message>
         <source>Weight loss</source>
@@ -9668,7 +9668,7 @@ Default: A = -0.96, B = 1.33</source>
     </message>
     <message>
         <source>Allows you to sync resistance and cadence target changes with the Peloton coach’s callouts. If the targets are changing in QZ after the coach’s callouts, use the ‘+’ button to add seconds (essentially speeding QZ up). Use the ‘-’ button to slow QZ down. Use this tile in conjunction with the Remaining Time/Row tile (see below).</source>
-        <translation>ซิงค์การเปลี่ยนแรง​ต้านและแคเดนซ์​เป้าหมายให้ตรงกับ​คำบอกของครูฝึก Peloton หากเป้าหมายใน QZ เปลี่ยนช้ากว่าคำ​บอกของครูฝึก ให้ใช้ปุ่ม ‘+’ เพื่อเพิ่มวินาที (เท่ากับเร่ง QZ ให้เร็วขึ้น) ใช้ปุ่ม ‘-’ เพื่อทำให้ QZ ช้าลง ใช้ไทล์นี้ร่วมกับไทล์ “เวลาที่เหลือของ​ช่วง” (ดูด้านล่าง)</translation>
+        <translation>ซิงค์การเปลี่ยน​แรงต้านและ​แคเดนซ์เป้าหมาย​ให้ตรงกับคำบอก​ของครูฝึก Peloton หากเป้าหมายใน QZ เปลี่ยนช้ากว่าคำ​บอกของครูฝึก ให้ใช้ปุ่ม ‘+’ เพื่อเพิ่มวินาที (เท่ากับเร่ง QZ ให้เร็วขึ้น) ใช้ปุ่ม ‘-’ เพื่อทำให้ QZ ช้าลง ใช้ไทล์นี้ร่วมกับไทล์ “เวลาที่เหลือของ​ช่วง” (ดูด้านล่าง)</translation>
     </message>
     <message>
         <source>Peloton Remaining</source>
@@ -9688,7 +9688,7 @@ Default: A = -0.96, B = 1.33</source>
     </message>
     <message>
         <source>Enable Peloton Resistance color</source>
-        <translation>เปิดใช้งานสีแรง​ต้าน Peloton</translation>
+        <translation>เปิดใช้งานสี​แรงต้าน Peloton</translation>
     </message>
     <message>
         <source>Resistance of your bike converted to the Peloton bike scale of 1 to 100.</source>
@@ -9814,11 +9814,11 @@ Default: A = -0.96, B = 1.33</source>
     </message>
     <message>
         <source>(Rower only) Displays the number of strokes rowed.</source>
-        <translation>(เฉพาะเครื่อง​กรรเชียงบก) แสดงจำนวนจังหวะ​พาย</translation>
+        <translation>(เฉพาะ​เครื่องกรรเชียงบก) แสดงจำนวน​จังหวะพาย</translation>
     </message>
     <message>
         <source>(Rower only) Displays the stroke length.</source>
-        <translation>(เฉพาะเครื่อง​กรรเชียงบก) แสดงความยาว​จังหวะพาย</translation>
+        <translation>(เฉพาะ​เครื่องกรรเชียงบก) แสดงความยาว​จังหวะพาย</translation>
     </message>
     <message>
         <source>Steering Angle</source>
@@ -9834,7 +9834,7 @@ Default: A = -0.96, B = 1.33</source>
     </message>
     <message>
         <source>Use this tile to display the target heart rate zone in which you’ve chosen to work out in Settings &gt; Training Program Options.</source>
-        <translation>ใช้ไทล์นี้แสดงโซน​ชีพจรเป้าหมายที่​เลือกไว้สำหรับ​การออกกำลังกาย​ใน “การตั้งค่า &gt; ตัวเลือกโปรแกรม​การฝึก”</translation>
+        <translation>ใช้ไทล์นี้แสดง​โซนชีพจรเป้าหมาย​ที่เลือกไว้สำหรับ​การออกกำลังกาย​ใน “การตั้งค่า &gt; ตัวเลือก​โปรแกรมการฝึก”</translation>
     </message>
     <message>
         <source>External Incline</source>
@@ -9994,7 +9994,7 @@ Default: A = -0.96, B = 1.33</source>
     </message>
     <message>
         <source>Power zone presets allow quick access to specific training zones with customizable labels and values.</source>
-        <translation>โซนกำลังที่ตั้งไว้​ช่วยให้เข้าถึงโซน​การฝึกที่ต้องการได้​อย่างรวดเร็ว โดยกำหนดป้าย​กำกับและค่าได้เอง</translation>
+        <translation>โซนกำลังที่ตั้งไว้​ช่วยให้เข้าถึงโซน​การฝึกที่ต้องการได้​อย่างรวดเร็ว โดยกำหนด​ป้ายกำกับและค่าได้​เอง</translation>
     </message>
     <message>
         <source>Heart Rate Time in Zone 1+</source>
@@ -10050,7 +10050,7 @@ Default: A = -0.96, B = 1.33</source>
     </message>
     <message>
         <source>Shows Core, Body Temperature and Heat Strain Index from a Core Temperature sensor.</source>
-        <translation>แสดงอุณหภูมิแกน​กาย อุณหภูมิร่างกาย และดัชนี​ความเครียดจาก​ความร้อน จากเซ็นเซอร์​วัดอุณหภูมิแกนกาย</translation>
+        <translation>แสดงอุณหภูมิ​แกนกาย อุณหภูมิร่างกาย และดัชนี​ความเครียดจาก​ความร้อน จากเซ็นเซอร์​วัดอุณหภูมิแกนกาย</translation>
     </message>
     <message>
         <source>Heat Time in Zone 1</source>
@@ -10122,7 +10122,7 @@ Default: A = -0.96, B = 1.33</source>
     </message>
     <message>
         <source>Shows Heart Rate Variability (HRV) from a compatible heart rate belt. Displays RMSSD value in milliseconds.</source>
-        <translation>แสดงความ​แปรปรวนของอัตรา​การเต้นของหัวใจ (HRV) จากสายคาดอก​วัดชีพจรที่รองรับ แสดงค่า RMSSD เป็นมิลลิวินาที</translation>
+        <translation>แสดง​ความแปรปรวนของ​อัตราการเต้นของ​หัวใจ (HRV) จากสายคาดอก​วัดชีพจรที่รองรับ แสดงค่า RMSSD เป็นมิลลิวินาที</translation>
     </message>
     <message>
         <source>Enable Pace color</source>
@@ -10138,7 +10138,7 @@ Default: A = -0.96, B = 1.33</source>
     </message>
     <message>
         <source>Stroke Length</source>
-        <translation>ความยาวจังหวะ​พาย</translation>
+        <translation>ความยาว​จังหวะพาย</translation>
     </message>
     <message>
         <source>mph</source>
