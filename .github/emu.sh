@@ -1,32 +1,31 @@
 #!/bin/bash
-# Test only (T-879): the Finnish UI (app_language=fi) on the emulator - the length of the labels. Finnish compound
-# words do not break (no hyphenation in Qt Text): the frames show the tiles of the home page, the menu, the
-# settings page and the wizard, where a long word could be cut or shrunk by fontSizeMode.
-#   head (apk-head): master 6c018fb55 + the full Finnish .ts (test/t879)
-#   base (apk-base): master itself - the same screens with 361 Finnish strings of the author (may be absent)
+# Test only (T-877): the Romanian UI (app_language=ro) on the emulator, before and after the full Romanian .ts -
+# the frames and videos for "Visual validation" of the PR (docs/android-testing/visual-pr-validation.md of master,
+# translations are a user-visible change).
+#   head (apk-head): master 6c018fb55 + the full Romanian .ts (i18n/romanian-translation)
+#   base (apk-base): master 6c018fb55 itself - 361 Romanian strings of the author, the rest in English
 # Fake bike (applewatch_fakedevice) for the tiles: API 30 and 35 (no Bluetooth below 30 - no tiles there).
-# Cases <side><look>: c - classic, m - modern, mz - modern at tile size 170 (narrow tiles), w - the wizard (modern).
-# The checks are on the dumps: Finnish text on the screen; the frames are read by eye (survey-* of each page).
+# Cases <side><look>: c - classic, m - modern, mz - modern at tile size 170 (narrow tiles).
+# The checks are on the dumps:
+#   - the menu entry Settings and the first section of the settings page: on master they have no Romanian
+#     ("Settings", "General Options": <translation type="unfinished"/> without text in
+#     src/translations/qdomyos-zwift_ro.ts of master, contexts main and settings), in the PR "Setări",
+#     "Opțiuni generale" - head: the Romanian one is there and the English one is not, base: the English one;
+#   - Romanian letters (ă â î ș ț) on the home page, the menu and the settings page: head - expect, base - counted.
+# The frames themselves are read by eye (survey-* of each page).
 # emu-split: sides
 . .github/lib.sh
 . .github/qz.sh
 
-# The home page and the menu in Finnish or English (master has no Finnish for Start/Pause/Settings yet);
-# words from localization-fi/chunks (head) and src/translations/qdomyos-zwift_fi.ts of master
-HOME_RX='^(Start|Stop|Pause|Aloita|Pysäytä|Tauko)$'
-HOME_READY_RX='^(Contact QZ support|Ota yhteyttä QZ-tukeen)$'
-SET_ENTRY_RX='^(Settings|Asetukset)$'
-SET_PAGE_RX='^(General Options|Yleiset asetukset)$'
-WIZ_ENTRY_RX='^(Wizard|Ohjattu toiminto)$'
-# a Finnish word on the screen: a letter ä or ö, or one of the words above
-FI_RX='.*([äöÄÖ]|Asetukset|Aloita|Tauko).*'
+# words from src/translations/qdomyos-zwift_ro.ts of the PR branch (head) and of master (base)
+HOME_RX='^(Start|Stop|Pause|Pornește|Oprește|Pauză)$'
+HOME_READY_RX='^(Contact QZ support|Contactează asistența QZ|Contactați asistența QZ)$'
+SET_ENTRY_RX='^(Settings|Setări)$'
+SET_PAGE_RX='^(General Options|Opțiuni generale)$'
+RO_RX='.*[ăâîșțĂÂÎȘȚ].*'
 
-fi_check() {
-  expect "$1" "$FI_RX" 'Finnish text on the screen'
-}
-
-# Video for the PR "Visual validation" (docs/android-testing/visual-pr-validation.md of master): one recording per
-# part of a case, under 180 s (the limit of screenrecord); saved in dumps/video/ - a folder the workflow uploads.
+# Video for the PR "Visual validation": one recording per part of a case, under 180 s (the limit of
+# screenrecord); saved in dumps/video/ - a folder the workflow uploads (from test/t879-emu, f098b79dc).
 REC_NAME=""
 rec_start() {
   rec_stop
@@ -49,44 +48,49 @@ rec_stop() {
   REC_NAME=""
 }
 
-fi_case() {
+# ro_seen <shot> <what>: Romanian letters in the dump of the frame - head must have them, base: the count only
+# (master has 361 strings, some of them on these screens)
+ro_seen() {
+  local n
+  if [ "$side" = h ]; then
+    expect "$1" "$RO_RX" "$2: Romanian text"
+  else
+    app_frame "$1" "$2" || return 1
+    n=$(uifind "dumps/$1.xml" --count "$RO_RX")
+    say "-- $1: $2: ${n:-0} nodes with Romanian letters (master)"
+  fi
+}
+
+# ro_word <shot> <english regex> <romanian regex> <what>: head shows the Romanian word and not the English one,
+# base the English one (master has no translation for it - see the header)
+ro_word() {
+  if [ "$side" = h ]; then
+    expect "$1" "$3" "$4: Romanian"
+    expect_not "$1" "$2" "$4: no English"
+  else
+    expect "$1" "$2" "$4: English on master"
+  fi
+}
+
+# survey_page numbers the screens with seq -w: 6 or 8 screens - survey-<name>-1, not -01
+ro_case() {
   local c=$1 zoom=$2
   shift 2
-  start_case "$c" "$@" app_language=fi applewatch_fakedevice=true || return 1
+  start_case "$c" "$@" app_language=ro applewatch_fakedevice=true || return 1
   rec_start "$c-1-home"
   survey_page "$c-home" 6
-  fi_check "survey-$c-home-01"
+  ro_seen "survey-$c-home-1" home
   if [ -n "$zoom" ]; then rec_stop; return 0; fi
   rec_start "$c-2-menu-settings"
   open_drawer "$SET_ENTRY_RX" || { rec_stop; return 1; }
   settle
   shot "$c-menu"
-  fi_check "$c-menu"
+  ro_seen "$c-menu" menu
+  ro_word "$c-menu" '^Settings$' '^Setări$' 'menu entry Settings'
   tap_ui "$SET_ENTRY_RX" "$SET_PAGE_RX" || { rec_stop; return 1; }
   survey_page "$c-settings" 8
-  fi_check "survey-$c-settings-01"
-  rec_stop
-}
-
-# the wizard from the menu (Wizard.qml of master): Welcome -> Start -> How can I help -> First-time setup ->
-# the device type page - the big buttons and titles of the wizard
-wiz_case() {
-  local c=$1
-  shift
-  start_case "$c" "$@" app_language=fi applewatch_fakedevice=true || return 1
-  rec_start "$c-1-wizard"
-  open_drawer "$WIZ_ENTRY_RX" || { rec_stop; return 1; }
-  tap_ui "$WIZ_ENTRY_RX" '^(Welcome to QZ|Tervetuloa QZ:aan)$' || { rec_stop; return 1; }
-  settle
-  survey_page "$c-wiz-welcome" 2
-  fi_check "survey-$c-wiz-welcome-01"
-  tap_ui '^(Start|Aloita)$' '^(How can I help you\?|Miten voin auttaa\?)$' --first || { rec_stop; return 1; }
-  settle
-  shot "$c-wiz-help"
-  tap_ui '^(First-time setup|Ensimmäinen määritys)$' "^(What's your fitness device\\?|Mikä kuntolaite sinulla on\\?)$" || { rec_stop; return 1; }
-  settle
-  survey_page "$c-wiz-device" 2
-  fi_check "survey-$c-wiz-device-01"
+  ro_seen "survey-$c-settings-1" settings
+  ro_word "survey-$c-settings-1" '^General Options$' '^Opțiuni generale$' 'section General Options'
   rec_stop
 }
 
@@ -98,10 +102,9 @@ for side in b h; do
   side_on "$side" "$apk" || continue
   say "== $side: start"
   install_apk "$apk"
-  fi_case "${side}c" "" ui_modern=false
-  fi_case "${side}m" "" ui_modern=true
-  fi_case "${side}mz" z ui_modern=true ui_zoom=170
-  wiz_case "${side}w" ui_modern=true
+  ro_case "${side}c" "" ui_modern=false
+  ro_case "${side}m" "" ui_modern=true
+  ro_case "${side}mz" z ui_modern=true ui_zoom=170
   adb shell am force-stop "$PKG" < /dev/null > /dev/null 2>&1
 done
 
