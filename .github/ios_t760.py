@@ -18,7 +18,7 @@ import time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from iosnav import (init, shot, wait_for, tap, tap_point, page, summary, dismiss_alerts, tree, say,  # noqa: E402
-                    find_in, middle, keyboard_top)
+                    find_in, middle, keyboard_top, place, screen, swipe)
 
 init(*sys.argv[1:5])
 CASE = sys.argv[5] if len(sys.argv) > 5 else "offset"
@@ -27,6 +27,50 @@ if CASE == "offset":
 else:
     SECTION, LABEL, WANT_MINUS = "General Options", "Player Age:", False
 MINUS = ("-", "−", "minus", "hyphen", "dash", "hyphen-minus")
+
+
+SWIPE_COL = 100  # the column of the row labels: x 200 lies on the fields (x 196-316), which may take the drag
+
+
+def bring_up(label, tries=8):
+    """Swipe the page until the row label is on the screen in its upper half (the keyboard covers the lower one).
+    The tree holds rows off the screen too: in run 47001677005 the row of Conversion Offset was found at y 1450 of
+    874, the tap went below the screen and no keyboard came (T-760)."""
+    for i in range(tries + 1):
+        t = tree()
+        lab = find_in(t, label, exact=True)
+        if lab is None:
+            say(f"bring_up: {label!r} not in the tree")
+            return False
+        _, h = screen(t)
+        y = middle(lab)[1]
+        if place(lab, t) == "on" and 120 <= y <= h / 2:
+            say(f"bring_up: {label!r} at y {y:.0f} of {h:.0f}")
+            return True
+        if i == tries:
+            break
+        if y > h / 2:
+            swipe("up", x=SWIPE_COL, dist=min(300, max(80, y - h * 0.35)))
+        else:
+            swipe("down", x=SWIPE_COL, dist=min(300, max(80, h * 0.35 - y)))
+    say(f"bring_up: {label!r} not brought to the upper half in {tries} swipes (y {y:.0f})")
+    return False
+
+
+def keyboard_keys(t, top):
+    """The keys: the run of elements at the end of the tree from top - 60 down (the keyboard comes last in the tree,
+    with its full-width holder a little above the keys). Rows of the page under the keyboard come earlier in the tree
+    and stay out (run 47001677005: Gender, FTP value and their OK buttons were listed as keys)."""
+    _, h = screen(t)
+    run = []
+    for e in reversed(t[1:]):
+        if not isinstance(e, dict) or "frame" not in e:
+            continue
+        if top - 60 <= e["frame"]["y"] < h:
+            run.append(e)
+        else:
+            break
+    return run[::-1]
 
 
 def field_of(t, label):
@@ -90,6 +134,8 @@ if ok and find_in(tree(), LABEL, exact=True) is None:
 elif ok:
     ok = tap(LABEL, LABEL, scrolls=12)
 page(f"{CASE}: row {LABEL}", ok)
+ok = ok and bring_up(LABEL)
+page(f"{CASE}: row on the screen", ok)
 field = field_of(tree(), LABEL) if ok else None
 if ok:
     say(f"field: {field and {k: field.get(k) for k in ('type', 'AXLabel', 'AXValue', 'frame')}}")
@@ -110,7 +156,7 @@ if ok:
         say("keyboard gone in the frame")
         page(f"{CASE}: keys listed", False)
         sys.exit(summary())
-    keys = [e for e in t[1:] if isinstance(e, dict) and "frame" in e and middle(e)[1] >= top]
+    keys = keyboard_keys(t, top)
     has_minus = False
     for e in keys:
         lab, uid = e.get("AXLabel") or "", e.get("AXUniqueId") or ""
