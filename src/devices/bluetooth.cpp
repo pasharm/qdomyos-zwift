@@ -2284,21 +2284,21 @@ void bluetooth::deviceDiscovered(const QBluetoothDeviceInfo &device) {
                         (b.name().toUpper().startsWith(QStringLiteral("TT8")) && deviceHasService(b, QBluetoothUuid((quint16)0x1826))) ||
                         (b.name().toUpper().startsWith(QStringLiteral("ST90")) && deviceHasService(b, QBluetoothUuid((quint16)0x1826))) ||
                         (b.name().toUpper().startsWith(QStringLiteral("XT485"))  && deviceHasService(b, QBluetoothUuid((quint16)0x1826))) ||
-                        // Sportstech walking pads and treadmills (names from the Sportstech Live app), only when FTMS is advertised
-                        (deviceHasService(b, QBluetoothUuid((quint16)0x1826)) &&
-                         (b.name().toUpper().startsWith(QStringLiteral("SWALK-")) ||
-                          b.name().toUpper().startsWith(QStringLiteral("SWALK PLUS-")) ||
-                          b.name().toUpper().startsWith(QStringLiteral("SWALK LITE PLUS-")) ||
-                          b.name().toUpper().startsWith(QStringLiteral("SWALK FOLD-")) ||
-                          b.name().toUpper().startsWith(QStringLiteral("SPAD500-")) ||
-                          b.name().toUpper().startsWith(QStringLiteral("SPAD1000-")) ||
-                          b.name().toUpper().startsWith(QStringLiteral("SPRORUN-")) ||
-                          b.name().toUpper().startsWith(QStringLiteral("STREAD FOLD PRO-")) ||
-                          b.name().toUpper().startsWith(QStringLiteral("WALKMATE-")) ||
-                          b.name().toUpper().startsWith(QStringLiteral("WOODPAD-")) ||
-                          b.name().toUpper().startsWith(QStringLiteral("F10-")) ||
-                          b.name().toUpper().startsWith(QStringLiteral("F31S-")) ||
-                          b.name().toUpper().startsWith(QStringLiteral("F37S-")))) ||
+                        // Sportstech walking pads and treadmills (names from the Sportstech Live app), FTMS like FIT- above;
+                        // some advertise only 0xFFF0 and expose FTMS after connecting (sWalk-845)
+                        b.name().toUpper().startsWith(QStringLiteral("SWALK-")) ||
+                        b.name().toUpper().startsWith(QStringLiteral("SWALK PLUS-")) ||
+                        b.name().toUpper().startsWith(QStringLiteral("SWALK LITE PLUS-")) ||
+                        b.name().toUpper().startsWith(QStringLiteral("SWALK FOLD-")) ||
+                        b.name().toUpper().startsWith(QStringLiteral("SPAD500-")) ||
+                        b.name().toUpper().startsWith(QStringLiteral("SPAD1000-")) ||
+                        b.name().toUpper().startsWith(QStringLiteral("SPRORUN-")) ||
+                        b.name().toUpper().startsWith(QStringLiteral("STREAD FOLD PRO-")) ||
+                        b.name().toUpper().startsWith(QStringLiteral("WALKMATE-")) ||
+                        b.name().toUpper().startsWith(QStringLiteral("WOODPAD-")) ||
+                        b.name().toUpper().startsWith(QStringLiteral("F10-")) ||
+                        b.name().toUpper().startsWith(QStringLiteral("F31S-")) ||
+                        b.name().toUpper().startsWith(QStringLiteral("F37S-")) ||
                         b.name().toUpper().startsWith(QStringLiteral("MOBVOI TM")) ||                        // FTMS
                         b.name().toUpper().startsWith(QStringLiteral("MOBVOI WMTP")) ||                        // FTMS
                         b.name().toUpper().startsWith(QStringLiteral("TM4800-")) ||                        // FTMS

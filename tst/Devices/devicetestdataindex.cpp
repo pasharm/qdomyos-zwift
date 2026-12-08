@@ -780,13 +780,12 @@ void DeviceTestDataIndex::Initialize() {
         })
         ->excluding<trxappgateusbtreadmill>();
 
-    // Sportstech walking pads and treadmills: FTMS only when the service is advertised.
+    // Sportstech walking pads and treadmills (FTMS, recognized by name like FIT-).
     RegisterNewDeviceTestData(DeviceIndex::HorizonTreadmill_Sportstech)
         ->expectDevice<horizontreadmill>()
         ->acceptDeviceNames({"SWALK-", "SWALK PLUS-", "SWALK LITE PLUS-", "SWALK FOLD-", "SPAD500-", "SPAD1000-",
                              "SPRORUN-", "STREAD FOLD PRO-", "WALKMATE-", "WOODPAD-", "F10-", "F31S-", "F37S-"},
-                            DeviceNameComparison::StartsWithIgnoreCase)
-        ->configureSettingsWith(QBluetoothUuid((quint16)0x1826), true);
+                            DeviceNameComparison::StartsWithIgnoreCase);
 
     // Horizon Treadmill (Toorx)
     RegisterNewDeviceTestData(DeviceIndex::HorizonTreadmill_Toorx)

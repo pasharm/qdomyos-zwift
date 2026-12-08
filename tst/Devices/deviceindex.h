@@ -100,7 +100,7 @@ public:
     DEFINE_DEVICE(HorizonTreadmill_AdidasFTMS, "Horizon Treadmill (Adidas FTMS)");
     DEFINE_DEVICE(HorizonTreadmill_Bodytone, "Horizon Treadmill (Bodytone)");
     DEFINE_DEVICE(HorizonTreadmill_DomyosTC, "Horizon Treadmill (Domyos TC)");
-    DEFINE_DEVICE(HorizonTreadmill_Sportstech, "Horizon Treadmill (Sportstech FTMS)");
+    DEFINE_DEVICE(HorizonTreadmill_Sportstech, "Horizon Treadmill (Sportstech)");
     DEFINE_DEVICE(HorizonTreadmill_Toorx, "Horizon Treadmill (Toorx)");
     DEFINE_DEVICE(HorizonTreadmill, "Horizon Treadmill");
     DEFINE_DEVICE(InspireBike, "Inspire Bike");
