@@ -5321,7 +5321,7 @@ No: QZ turns on Without Wheel Diameter Protocol (Settings &gt; Bike Options &gt;
     </message>
     <message>
         <source>Search settings</source>
-        <translation>Αναζήτηση ρυθμίσεων</translation>
+        <translation>Αναζήτηση</translation>
     </message>
     <message>
         <source>Clear</source>
