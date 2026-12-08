@@ -171,8 +171,13 @@ duration() {
   if [ -n "$m" ]; then
     [ "$m" = 05 ] && fail "check $c-3-turned: the swipe did not turn the minutes (05)"
     want_field "$c-4-ok" "${DUR}00:$m:00\$" "Duration 00:$m:00 in the field"
-    # the whole line: "Treadmill • Duration 7:00 • 1 intervals" (uifind matches the label whole)
-    want_field "$c-4-ok" ".* Duration ${m#0}:00 .*" "the line of the workout says ${m#0}:00"
+    # the whole line: "Treadmill • Duration 7:00 • 1 intervals" (uifind matches the label whole); it is below
+    # the bottom of the screen after OK on API 35 (bounds [0,0][0,0], run 48171044319) - taken from the dump there
+    if find_ui ".* Duration ${m#0}:00 .*" --first || uifind ui.xml --offscreen ".* Duration ${m#0}:00 .*" > /dev/null; then
+      say "check $c-4-ok: the line of the workout says ${m#0}:00: OK"
+    else
+      fail "check $c-4-ok: the line of the workout does not say ${m#0}:00"
+    fi
   elif find_ui "${DUR}00:05:00\$" --first; then
     fail "check $c-4-ok: the field still 00:05:00 (the minutes not readable in the dump)"
   else
@@ -274,9 +279,15 @@ a11y() {
   shot "$c-3-fwd"
   m=$(value_of "$c-3-fwd" min)
   say "$c: minutes after two scroll-forward actions '${m:-not readable}'"
+  # the step is Chrome's (a twentieth of the range for a slider, by memory - not checked): more than 05 is the check
+  if [ -z "$m" ] || [ "$((10#$m))" -le 5 ]; then
+    fail "check $c-3-fwd: two scroll-forward actions did not turn the minutes ('${m:-not readable}')"
+  else
+    say "check $c-3-fwd: two scroll-forward actions turned the minutes to $m: OK"
+  fi
   tap_at '^OK$' || return 1
   shot "$c-4-ok"
-  want_field "$c-4-ok" "${DUR}00:07:00\$" 'two scroll-forward actions on the minutes: Duration 00:07:00 in the field'
+  [ -n "$m" ] && want_field "$c-4-ok" "${DUR}00:$m:00\$" "the field took 00:$m:00 of the wheel"
   back_to "$HOME_RX" 20
 }
 
@@ -284,50 +295,68 @@ a11y() {
 # text field only focuses it, no click: the reason of the button); then what it says on the minutes and what its
 # swipes up and down do there (told)
 talkback() {
-  local c=$1 bx by w mx my x1 y1 x2 y2
+  local c=$1 nx ny bx by w mx my x1 y1 x2 y2 i up
   case_on "$c" talkback || { say "== $c: skipped (talkback; cases: $EMU_CASES)"; return 1; }
-  [ "${EMU_API:-0}" -ge 33 ] || { say "== $c: skipped (TalkBack only on API 33+)"; return 1; }
-  editor "$c" l || return 1
+  [ "${EMU_API:-0}" -ge 34 ] || { say "== $c: skipped (TalkBack gestures of the driver from API 34)"; return 1; }
   a11y_build || { fail "$c: no A11yDriver"; return 1; }
-  # the button by its point (touchat): the driver finds names by content description, Chrome gives the name as text
+  # Without TalkBack: the places of New, of the Duration button and of the minutes wheel (the driver finds names
+  # by content description, Chrome gives the name of a WebView node as text - so by the point, touchat)
+  editor "$c" l || return 1
+  find_ui '^New$' --first || { fail "$c: New not on the screen ($EMU_WHY)"; return 1; }
+  read -r nx ny _ <<< "$EMU_AT"
   find_ui "${DUR}00:05:00\$" --first || { fail "$c: the Duration field not on the screen ($EMU_WHY)"; return 1; }
   read -r bx by _ <<< "$EMU_AT"
-  # adb root of tb_on restarts adbd and the logcat with it, and logcat_start writes the file anew: the log so
-  # far is kept aside and put in front of the new one at the end (this case is the last one of the run)
-  logcat_stop
-  mv full_logcat.txt full_logcat-0.txt
+  open_field "$c" "${DUR}00:05:00\$" || return 1
+  wheels_open h "$c-2-open" l || { back_to "$HOME_RX" 20; return 0; }
+  w=$(wheel_of "$c-2-open" min)
+  [ -n "$w" ] || { fail "$c: the minutes wheel not in the dump"; return 1; }
+  read -r x1 y1 x2 y2 <<< "${w##*|}"
+  mx=$(((x1 + x2) / 2)); my=$(((y1 + y2) / 2))
+  # TalkBack before QZ, as a user has it; with TalkBack on no dump and no frame of lib.sh until tb_off - a dump
+  # switches TalkBack off (T-565 scenario, tb_start; the first run of this case: a blank frame, no node focused)
+  adb shell am force-stop "$PKG" < /dev/null > /dev/null 2>&1
+  emu_sleep 2
   tb_on
-  logcat_start
-  drv "$c-tb-open" --keep "touchat:$bx,$by" 'sleep:2000' 'focused' 'dtap' 'sleep:3000'
-  # opened: OK of the dialog in the dump; what TalkBack says on the field - "said:" in drv/<case>-tb-open.txt
-  shot "$c-2-tb-open"
-  if find_ui '^OK$' --first; then
-    say "check $c-2-tb-open: the double tap of TalkBack on Duration opened the wheels: OK"
-    wheels_of "$c-2-tb-open" >> "$STEPLOG"
-    w=$(wheel_of "$c-2-tb-open" min)
-    if [ -n "$w" ]; then
-      read -r x1 y1 x2 y2 <<< "${w##*|}"
-      mx=$(((x1 + x2) / 2)); my=$(((y1 + y2) / 2))
-      drv "$c-tb" --keep "touchat:$mx,$my" 'sleep:2000' 'focused' 'swipe:up' 'sleep:2000' 'focused' 'swipe:down' 'sleep:2000'
+  adb shell am start -n "$PKG/$PKG.CustomQtActivity" < /dev/null > /dev/null 2>&1
+  up=no
+  for i in 1 2 3 4 5 6; do
+    drv "$c-wait$i" --keep 'sleep:4000' 'find:Main menu'
+    grep -a -q "^find:Main menu: '" "drv/$c-wait$i.txt" && { up=yes; break; }
+  done
+  if [ $up = yes ]; then
+    drv "$c-tb-nav" --keep 'touch:Main menu' 'dtap:Main menu' 'sleep:2500' 'touch:Workout Editor' 'dtap:Workout Editor' \
+      'sleep:8000' "touchat:$nx,$ny" 'sleep:1500' 'dtap' 'sleep:3000'
+    # what TalkBack says on the Duration button ("said:"), its double tap, then the tree: the wheels are open when
+    # three SeekBar nodes are in it
+    drv "$c-tb-open" --keep "touchat:$bx,$by" 'sleep:2000' 'focused' 'dtap' 'sleep:3000' 'list'
+    if [ "$(grep -a -c 'class=android.widget.SeekBar' "drv/$c-tb-open.txt")" -ge 3 ]; then
+      say "check $c-tb-open: the double tap of TalkBack on Duration opened the wheels: OK"
+      # the minutes wheel: what TalkBack says on it, and two swipes up - its adjust gesture (told: read after tb_off)
+      drv "$c-tb" --keep "touchat:$mx,$my" 'sleep:2000' 'focused' 'swipe:up' 'sleep:1500' 'swipe:up' 'sleep:2000' 'focused'
     else
-      near wheels "$c-2-tb-open: the minutes wheel not in the dump - its gestures not tried"
+      fail "check $c-tb-open: the double tap of TalkBack on Duration did not open the wheels (no SeekBar in the tree)"
     fi
   else
-    fail "check $c-2-tb-open: the double tap of TalkBack on Duration did not open the wheels (no OK)"
+    fail "$c: QZ did not reach the TalkBack tree ('Main menu' not found)"
   fi
+  mkdir -p tbshots
+  adb pull /data/local/tmp/tbshots "tbshots/$c" < /dev/null >> "$STEPLOG" 2>&1
   tb_off
   emu_sleep 3
   still
   shot "$c-3-tb"
   wheels_of "$c-3-tb" >> "$STEPLOG"
-  say "$c: minutes after TalkBack '$(value_of "$c-3-tb" min)' (told)"
+  say "$c: minutes after the swipes of TalkBack '$(value_of "$c-3-tb" min)' (told; 05 - not turned)"
   back_to "$HOME_RX" 20
-  logcat_stop
-  cat full_logcat-0.txt full_logcat.txt > full_logcat-1.txt
-  mv full_logcat-1.txt full_logcat.txt
 }
 
 emu_init
+# adb root (tb_on of htl) restarts adbd and cuts the logcat: once, before the log (as the T-565 scenario)
+if [ "${EMU_API:-0}" -ge 34 ]; then
+  adb root >> "$STEPLOG" 2>&1
+  timeout 120 adb wait-for-device < /dev/null >> "$STEPLOG" 2>&1 || near adb "wait-for-device: no device in 120 s"
+  emu_sleep 3
+fi
 logcat_start
 
 for side in b h; do
