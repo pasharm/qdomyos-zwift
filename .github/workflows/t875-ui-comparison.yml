@@ -1,10 +1,10 @@
-# Test only (T-876): the author's before/after comparison for the Vietnamese translation PR -
-# master 6c018fb55 (run 47946680170) against the PR branch (run 47947400473), 100 % and 170 % text.
-name: T-876 UI comparison
+# Test only (T-875): the author's before/after comparison for the Indonesian translation PR -
+# master 6c018fb55 (run 47946680170) against the PR branch (run 47949784787), 100 % and 170 % text.
+name: T-875 UI comparison
 on:
   push:
     branches:
-      - 'test/t876-uicmp'
+      - 'test/t875-uicmp'
 permissions:
   contents: read
   actions: read
@@ -16,12 +16,12 @@ jobs:
         font_scale: [1.0, 1.7]
     uses: ./.github/workflows/ui-comparison.yml
     with:
-      scenario: translation_vi
+      scenario: translation_id
       before_run: '47946680170'
       before_sha: 'bdcfd569989433132124f222d4af64b072958133'
       before_source_sha: 'bdcfd569989433132124f222d4af64b072958133'
-      after_run: '47947400473'
-      after_sha: 'c7cbb3b811ab48a6a1d24d34a31c2c548e66be3d'
-      after_source_sha: 'c7cbb3b811ab48a6a1d24d34a31c2c548e66be3d'
+      after_run: '47949784787'
+      after_sha: 'a8c31b5cf4069bbbf55d7693661aadc66f449343'
+      after_source_sha: 'a8c31b5cf4069bbbf55d7693661aadc66f449343'
       api_level: 36
       font_scale: ${{ matrix.font_scale }}
