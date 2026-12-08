@@ -1300,6 +1300,87 @@ void DeviceTestDataIndex::Initialize() {
         ->acceptDeviceNames({"F85","F89","F80"}, DeviceNameComparison::StartsWithIgnoreCase)
         ->configureSettingsWith(QZSettings::sole_treadmill_inclination);
 
+    // Sole/Spirit treadmills advertising FTMS go to the FTMS treadmill driver, as the vendor app drives them
+    RegisterNewDeviceTestData(DeviceIndex::SoleFTMSTreadmill)
+        ->expectDevice<horizontreadmill>()
+        ->acceptDeviceNames({"F63","F65","TRX7.5","XT385","XT800 HRC","XT900 HRC"}, DeviceNameComparison::StartsWithIgnoreCase)
+        ->configureSettingsWith(QBluetoothUuid((quint16)0x1826));
+
+    // Sole/Spirit/Xterra FTMS treadmills: "<model>" or "<model> - XXXX"
+    RegisterNewDeviceTestData(DeviceIndex::SoleFTMSTreadmillModels)
+        ->expectDevice<horizontreadmill>()
+        ->acceptDeviceNames({"TRX1000","TRX2500","TRX5500","XT7.8","XT78","XTERRA 3000","XT96","XT98","CT850",
+                             "CT850ENT","XT185","F60","TD80","TT9","IPOWER","TR75","F60 - 1A2B","TT9-0F3C"},
+                            DeviceNameComparison::IgnoreCase)
+        ->rejectDeviceName("F60 - 1A2", DeviceNameComparison::IgnoreCase)
+        ->rejectDeviceName("TT9X", DeviceNameComparison::IgnoreCase)
+        ->configureSettingsWith([](const DeviceDiscoveryInfo &info, bool enable,
+                                   std::vector<DeviceDiscoveryInfo> &configurations) {
+            if (enable)
+                configurations.push_back(info);
+        });
+
+    // Sole/Spirit ellipticals advertising FTMS go to the FTMS elliptical driver, as the vendor app drives them
+    RegisterNewDeviceTestData(DeviceIndex::SoleFTMSElliptical)
+        ->expectDevice<ypooelliptical>()
+        ->acceptDeviceNames({"E55","E95","E95S","E98","XG400"}, DeviceNameComparison::StartsWithIgnoreCase)
+        ->configureSettingsWith(QBluetoothUuid((quint16)0x1826));
+
+    // Sole/Spirit/Xterra FTMS ellipticals: "<model>" or "<model> - XXXX"
+    RegisterNewDeviceTestData(DeviceIndex::SoleFTMSEllipticalModels)
+        ->expectDevice<ypooelliptical>()
+        ->acceptDeviceNames({"CE800","CE800ENT","CE850","XS895","XE195","XE295","CS800","E20","XE395ENT","XE795",
+                             "FSX3500","E20 - 1A2B"},
+                            DeviceNameComparison::IgnoreCase)
+        ->rejectDeviceName("E200", DeviceNameComparison::IgnoreCase)
+        ->configureSettingsWith([](const DeviceDiscoveryInfo &info, bool enable,
+                                   std::vector<DeviceDiscoveryInfo> &configurations) {
+            if (enable)
+                configurations.push_back(info);
+        });
+
+    // XE395/XE895 are also consoles without FTMS: FTMS elliptical driver only when FTMS is advertised
+    RegisterNewDeviceTestData(DeviceIndex::SoleFTMSEllipticalLegacyNames)
+        ->expectDevice<ypooelliptical>()
+        ->acceptDeviceNames({"XE395","XE895","XE895 - 1A2B"}, DeviceNameComparison::IgnoreCase)
+        ->configureSettingsWith(QBluetoothUuid((quint16)0x1826));
+
+    // Sole bikes advertising FTMS go to the FTMS bike driver, as the vendor app drives them
+    RegisterNewDeviceTestData(DeviceIndex::SoleFTMSBike)
+        ->expectDevice<ftmsbike>()
+        ->acceptDeviceNames({"LCB","LCR","R92"}, DeviceNameComparison::StartsWithIgnoreCase)
+        ->configureSettingsWith(QBluetoothUuid((quint16)0x1826));
+
+    // Sole/Spirit/Xterra FTMS bikes: "<model>" or "<model> - XXXX"
+    RegisterNewDeviceTestData(DeviceIndex::SoleFTMSBikeModels)
+        ->expectDevice<ftmsbike>()
+        ->acceptDeviceNames({"XBU55ENT","XBR25","CR800","CR800ENT","CU800","CU800ENT","CRS800S","SB4500","R52",
+                             "B54","B74","SB900","SB1200","CIC850","XBR95","XBU75","XIC600","R52 - 1A2B"},
+                            DeviceNameComparison::IgnoreCase)
+        ->rejectDeviceName("R520", DeviceNameComparison::IgnoreCase)
+        ->configureSettingsWith([](const DeviceDiscoveryInfo &info, bool enable,
+                                   std::vector<DeviceDiscoveryInfo> &configurations) {
+            if (enable)
+                configurations.push_back(info);
+        });
+
+    // XBU55 is also a console without FTMS: FTMS bike driver only when FTMS is advertised
+    RegisterNewDeviceTestData(DeviceIndex::SoleFTMSBikeLegacyNames)
+        ->expectDevice<ftmsbike>()
+        ->acceptDeviceNames({"XBU55","XBU55 - 1A2B"}, DeviceNameComparison::IgnoreCase)
+        ->configureSettingsWith(QBluetoothUuid((quint16)0x1826));
+
+    // Sole/Spirit/Xterra FTMS rowers: "<model>" or "<model> - XXXX"
+    RegisterNewDeviceTestData(DeviceIndex::SoleFTMSRower)
+        ->expectDevice<ftmsrower>()
+        ->acceptDeviceNames({"SR550","SR500","CSC980","CSC880","CSC900","CVC800","SR550 - 1A2B"},
+                            DeviceNameComparison::IgnoreCase)
+        ->configureSettingsWith([](const DeviceDiscoveryInfo &info, bool enable,
+                                   std::vector<DeviceDiscoveryInfo> &configurations) {
+            if (enable)
+                configurations.push_back(info);
+        });
+
     // Spirit Treadmill
     RegisterNewDeviceTestData(DeviceIndex::SpiritTreadmill)
         ->expectDevice<spirittreadmill>()

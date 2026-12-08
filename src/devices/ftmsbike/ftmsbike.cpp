@@ -1,5 +1,6 @@
 #include "ftmsbike.h"
 #include "devices/cscbike/cscbike.h"
+#include "devices/dyacomodels.h"
 #include "horizon5r_defaults.h"
 #include "speedracex_defaults.h"
 #include "homeform.h"
@@ -931,6 +932,15 @@ void ftmsbike::forceResistance(resistance_t requestResistance) {
             write[1] = ((uint16_t)requestResistance * 10) & 0xFF;
             write[2] = ((uint16_t)requestResistance * 10) >> 8;
             writeCharacteristic(write, sizeof(write),
+                                QStringLiteral("forceResistance ") + QString::number(requestResistance));
+        } else if (DYACO_BIKE) {
+            // as the vendor app: level x 10 as one byte (capped at 255), then the same value as two bytes
+            const uint16_t level = (uint16_t)requestResistance * 10;
+            uint8_t write8[] = {FTMS_SET_TARGET_RESISTANCE_LEVEL, (uint8_t)qMin<uint16_t>(level, 255)};
+            writeCharacteristic(write8, sizeof(write8),
+                                QStringLiteral("forceResistance ") + QString::number(requestResistance));
+            uint8_t write16[] = {FTMS_SET_TARGET_RESISTANCE_LEVEL, (uint8_t)(level & 0xFF), (uint8_t)(level >> 8)};
+            writeCharacteristic(write16, sizeof(write16),
                                 QStringLiteral("forceResistance ") + QString::number(requestResistance));
         } else {
             uint8_t write[] = {FTMS_SET_TARGET_RESISTANCE_LEVEL, 0x00};
@@ -3383,6 +3393,13 @@ void ftmsbike::deviceDiscovered(const QBluetoothDeviceInfo &device) {
             resistance_lvl_mode = true;
             ergModeSupported = false;
             max_resistance = 20;
+        } else if (isDyacoLegacyBikePrefix(device.name()) || isDyacoModelName(device.name(), dyacoFtmsBikes()) ||
+                   isDyacoModelName(device.name(), dyacoFtmsBikesAlsoLegacy())) {
+            // The vendor app sends Set Target Resistance Level as level x 10 (0.1 units, as in the FTMS spec)
+            qDebug() << QStringLiteral("Dyaco FTMS bike found - sending resistance level in 0.1 units");
+            DYACO_BIKE = true;
+            resistance_lvl_mode = true;
+            ergModeSupported = false; // the app never sends target power or simulation parameters
         } else if (device.name().toUpper().startsWith(QStringLiteral("VIFHTR"))) {
             qDebug() << QStringLiteral("VIFHTR found - using 32-level resistance control in 0.1 units");
             VIFHTR = true;
