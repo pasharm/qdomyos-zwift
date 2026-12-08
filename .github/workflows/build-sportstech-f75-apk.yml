@@ -82,7 +82,13 @@ jobs:
       - name: Install Android SDK and NDK
         run: |
           SDKMANAGER="/usr/local/lib/android/sdk/cmdline-tools/latest/bin/sdkmanager"
-          echo "y" | "$SDKMANAGER" "ndk;21.1.6352462" "platforms;android-35" "build-tools;35.0.0"
+          # configChanges in the manifest (assetsPaths) needs compileSdk 36 or later; the same platform as main.yml
+          echo "y" | "$SDKMANAGER" "ndk;21.1.6352462" "platforms;android-37.0" "build-tools;36.0.0" --channel=3
+          # API 37 is published under android-37.0; some tools still resolve android-37.
+          SDK_ROOT=/usr/local/lib/android/sdk
+          if [ -d "$SDK_ROOT/platforms/android-37.0" ] && [ ! -e "$SDK_ROOT/platforms/android-37" ]; then
+            ln -s android-37.0 "$SDK_ROOT/platforms/android-37"
+          fi
           NDK_PATH=/usr/local/lib/android/sdk/ndk/21.1.6352462
           ln -sfn "$NDK_PATH" /usr/local/lib/android/sdk/ndk-bundle
           echo "ANDROID_NDK=$NDK_PATH" >> "$GITHUB_ENV"
@@ -116,7 +122,7 @@ jobs:
           cd src
           mkdir -p ${{ github.workspace }}/output/android
           rsync -a --exclude build --exclude .gradle android/ ${{ github.workspace }}/output/android/
-          androiddeployqt --input android-qdomyos-zwift-deployment-settings.json --output ${{ github.workspace }}/output/android/ --android-platform android-35 --gradle --aux-mode
+          androiddeployqt --input android-qdomyos-zwift-deployment-settings.json --output ${{ github.workspace }}/output/android/ --android-platform android-37.0 --gradle --aux-mode
           export GRADLE_USER_HOME="${{ github.workspace }}/.gradle-android"
           export GRADLE_DIST_DIR="${{ github.workspace }}/gradle-8.13"
           export QT_ANDROID_DIR="${{ github.workspace }}/output/android/Qt/5.15.0/android"
