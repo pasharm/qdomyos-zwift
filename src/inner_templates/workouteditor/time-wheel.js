@@ -29,17 +29,24 @@
     }
 
     // One wheel: a list scrolled with snapping to a row; the row in the middle is the value.
-    // A slider for an accessibility service: the value is read out, and an increment arrives as
-    // the arrow keys
+    // For a screen reader and a keyboard a range input lies over it, clear: Chrome gives a
+    // native range the "set progress" of TalkBack and the arrow keys, an ARIA slider of a div
+    // gets neither (T-622 emulator run 48171044319, API 35). The scrolled list is out of the tree
     function makeWheel(label, from, to, value) {
+        var cell = document.createElement('div');
+        cell.className = 'time-wheel-cell';
         var box = document.createElement('div');
         box.className = 'time-wheel';
-        box.tabIndex = 0;
-        box.setAttribute('role', 'slider');
-        box.setAttribute('aria-orientation', 'vertical');
-        box.setAttribute('aria-label', label);
-        box.setAttribute('aria-valuemin', from);
-        box.setAttribute('aria-valuemax', to);
+        box.setAttribute('aria-hidden', 'true');
+        var range = document.createElement('input');
+        range.type = 'range';
+        range.className = 'time-wheel-range';
+        range.min = from;
+        range.max = to;
+        range.step = 1;
+        range.setAttribute('aria-label', label);
+        cell.appendChild(range);
+        cell.appendChild(box);
         var list = document.createElement('div');
         list.className = 'time-wheel-list';
         list.setAttribute('aria-hidden', 'true');
@@ -52,7 +59,7 @@
         }
         box.appendChild(list);
 
-        var wheel = { box: box, value: value };
+        var wheel = { cell: cell, box: box, range: range, value: value };
 
         // 40 at the text size of 100 %, and it grows with the text (workout-editor.css, in em).
         // From the layout, not getBoundingClientRect: the dialog opens scaled from 0.95
@@ -74,9 +81,11 @@
                 items[i].classList.toggle('current', i === current);
             }
             wheel.value = Math.min(to, Math.max(from, from + current));
-            box.setAttribute('aria-valuenow', wheel.value);
+            if (String(range.value) !== String(wheel.value)) {
+                range.value = wheel.value;
+            }
             // as the wheel of the settings reads ("hours: 5", UiTextField.qml)
-            box.setAttribute('aria-valuetext', label + ': ' + wheel.value);
+            range.setAttribute('aria-valuetext', label + ': ' + wheel.value);
         }
 
         wheel.set = function (v, smooth) {
@@ -106,17 +115,11 @@
                 wheel.set(parseInt(item.dataset.value, 10), true);
             }
         });
-        // a key turns the wheel at once: a smooth scroll left the value behind until it ended, and
-        // the next key of a quick run counted from the old one
-        box.addEventListener('keydown', function (e) {
-            var steps = { ArrowUp: 1, ArrowRight: 1, ArrowDown: -1, ArrowLeft: -1, PageUp: 5, PageDown: -5 };
-            if (steps[e.key]) {
-                e.preventDefault();
-                wheel.set(wheel.value + steps[e.key], false);
-            } else if (e.key === 'Home' || e.key === 'End') {
-                e.preventDefault();
-                wheel.set(e.key === 'Home' ? from : to, false);
-            }
+        // the range moved by a screen reader or the arrow keys turns the wheel at once: a smooth
+        // scroll left the value behind until it ended, and the next key of a quick run counted
+        // from the old one
+        range.addEventListener('input', function () {
+            wheel.set(parseInt(range.value, 10), false);
         });
         return wheel;
     }
@@ -247,7 +250,7 @@
             heads.appendChild(head);
             var wheel = makeWheel(s.label, s.from, s.to, s.value);
             wheels.push(wheel);
-            row.appendChild(wheel.box);
+            row.appendChild(wheel.cell);
         });
         var frame = document.createElement('div');
         frame.className = 'time-wheel-frame';
@@ -297,7 +300,7 @@
             wheel.set(wheel.value, false);
         });
         open = { root: root, input: input, content: content };
-        wheels[0].box.focus();
+        wheels[0].range.focus();
     }
 
     // A keyboard stays in the open dialog: Escape closes it wherever the focus went (a tap on the
@@ -310,7 +313,7 @@
             e.preventDefault();
             close();
         } else if (e.key === 'Tab') {
-            var items = open.content.querySelectorAll('.time-wheel, button');
+            var items = open.content.querySelectorAll('.time-wheel-range, button');
             var first = items[0];
             var last = items[items.length - 1];
             var inside = open.content.contains(document.activeElement);
@@ -328,22 +331,32 @@
         return document.querySelectorAll('input[data-type="duration"], input[data-type="pace"]');
     }
 
-    // The name a screen reader says on the button: the field and its value ("Duration, 00:05:00");
-    // the value also changes by -/+ and by typing in the classic look, so it is set again then
+    // The button shows the value of the field, and a screen reader says the field with it
+    // ("Duration, 00:05:00"). -/+ write the field without an event and the editor normalizes it
+    // on change, so it is set again after those. The text only when it differs: a new text is a
+    // change of the list the observer of mark() sees
     function relabel() {
         timeFields().forEach(function (el) {
             var button = el.parentNode ? el.parentNode.querySelector('button.time-wheel-open') : null;
             if (button) {
-                button.setAttribute('aria-label', fieldTitle(el) + ', ' + (el.value || el.placeholder));
+                var text = el.value || el.placeholder;
+                if (button.textContent !== text) {
+                    button.textContent = text;
+                }
+                button.setAttribute('aria-label', fieldTitle(el) + ', ' + text);
+                button.classList.toggle('invalid', el.classList.contains('invalid'));
+                var error = el.getAttribute('aria-describedby');
+                if (error) {
+                    button.setAttribute('aria-describedby', error);
+                }
                 button.disabled = !usable(el);
             }
         });
     }
 
-    // The fields are built again on every drawing of the intervals: the read-only flag and the
-    // button follow the list, and go when the modern look is switched off. The button stands
-    // between -/+ in the order of the page, so a screen reader reaches them as they are shown;
-    // the field itself is out of that order (its text is the name of the button)
+    // The fields are built again on every drawing of the intervals: the button in the place of
+    // the field follows the list, and goes when the modern look is switched off (the field is
+    // shown again). It stands between -/+, so a screen reader reaches them as they are shown
     function mark() {
         var on = modern();
         timeFields().forEach(function (el) {
@@ -362,7 +375,6 @@
                     button = document.createElement('button');
                     button.type = 'button';
                     button.className = 'time-wheel-open';
-                    button.setAttribute('aria-haspopup', 'dialog');
                     button.addEventListener('click', function () {
                         if (modern() && usable(el)) {
                             openFor(el);
@@ -384,13 +396,15 @@
         }
     }
 
-    // -/+ write the field without an event
+    // after the handlers of the editor: -/+ write the field without an event, change normalizes it
     document.addEventListener('click', function (e) {
         if (e.target instanceof Element && e.target.closest('.time-wheel-box')) {
             setTimeout(relabel, 0);
         }
     }, true);
-    document.addEventListener('change', relabel, true);
+    document.addEventListener('change', function () {
+        setTimeout(relabel, 0);
+    }, true);
 
     // Back of the app (WorkoutEditor.qml, handleBack) closes the wheels first, then an open menu
     // (qz-modern-select.js, loaded before this file)

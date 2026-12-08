@@ -1120,32 +1120,62 @@ html.modern input.time-wheel-field {
     caret-color: transparent;
 }
 
-/* A clear button over the text of the field, between -/+ (40 each and the gap of 4): it takes the
-   tap, and it is what a screen reader activates - a double tap of TalkBack on a text field only
-   focuses it, no click comes (Blink AXObject::OnNativeClickAction) */
-html.modern .field-with-buttons.time-wheel-box {
-    position: relative;
+/* The value as a button in the place of the field, between -/+, in the look of the field text
+   (html.modern .field-with-buttons input): it takes the tap, and it is what a screen reader
+   activates - a double tap of TalkBack on a text field only focuses it, no click comes (Blink
+   AXObject::OnNativeClickAction). The field stays in the page for the editor code, not shown.
+   In the row, not laid over the field: an absolute button got no bounds in the tree of the
+   WebView of Android 11 (T-622 emulator run 48171044319, API 30) */
+html.modern .field-with-buttons.time-wheel-box input.time-wheel-field {
+    display: none;
 }
 
 html.modern .field-with-buttons button.time-wheel-open {
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    left: 44px;
-    right: 44px;
+    flex: 1 1 auto;
+    min-width: 0;
     width: auto;
-    height: auto;
-    min-height: 0;
-    margin: 0;
-    border: none;
+    height: 40px;
+    min-height: 40px;
+    padding: 0 2px;
     border-radius: 0;
     background: transparent;
+    color: inherit;
+    font-size: 16px;
+    font-weight: normal;
+    white-space: nowrap;
+    overflow: hidden;
     cursor: pointer;
 }
 
 html.modern .field-with-buttons button.time-wheel-open:not(:disabled):active {
     background: transparent;
 }
+
+/* a value the editor did not take (Pace typed before in the classic look): red as the border of
+   the field (html.modern .field input.invalid) */
+html.modern .field-with-buttons button.time-wheel-open.invalid {
+    color: var(--danger-color);
+}
+
+/* the screen reader and the keyboard turn a wheel through a range input over it: the ARIA slider
+   of a div gets only "set progress" from Chrome, and Chrome does nothing with it (T-622 emulator
+   run 48171044319, API 35: no scroll actions on the node) */
+html.modern .time-wheel-cell {
+    position: relative;
+}
+
+html.modern .time-wheel-cell input.time-wheel-range {
+    position: absolute;
+    z-index: 1;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    pointer-events: none;
+}
+
 
 html.modern .time-wheel-dialog .custom-dialog-content {
     width: auto;
@@ -1220,9 +1250,10 @@ html.modern .time-wheel::-webkit-scrollbar {
     display: none;
 }
 
-/* the first wheel takes the focus when the dialog opens: a ring only for a keyboard */
+/* the range of the first wheel takes the focus when the dialog opens: a ring on its wheel only
+   for a keyboard (the range is before the wheel in the cell) */
 /* qz-webview: ok - Chrome 86; an older WebView drops this rule: no ring there, as after a tap */
-html.modern .time-wheel:focus-visible {
+html.modern .time-wheel-range:focus-visible + .time-wheel {
     box-shadow: inset 0 0 0 2px var(--accent-color);
 }
 
