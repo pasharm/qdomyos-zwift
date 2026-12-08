@@ -1,96 +1,52 @@
 #!/bin/bash
-# Test only (T-879): the Finnish UI (app_language=fi) on the emulator - the length of the labels. Finnish compound
-# words do not break (no hyphenation in Qt Text): the frames show the tiles of the home page, the menu, the
-# settings page and the wizard, where a long word could be cut or shrunk by fontSizeMode.
-#   head (apk-head): master 6c018fb55 + the full Finnish .ts (test/t879)
-#   base (apk-base): master itself - the same screens with 361 Finnish strings of the author (may be absent)
-# Fake bike (applewatch_fakedevice) for the tiles: API 30 and 35 (no Bluetooth below 30 - no tiles there).
-# Cases <side><look>: c - classic, m - modern, mz - modern at tile size 170 (narrow tiles), w - the wizard (modern).
-# The checks are on the dumps: Finnish text on the screen; the frames are read by eye (survey-* of each page).
-# emu-split: sides
+# Test only (T-894): the QZ logo under the display cutout (modern look). Android 12+ (API 31): the window goes
+# under the cutout, UiCutoutLogo.qml fills the outline of the cutout black (CustomQtActivity.sendCutoutLogo(),
+# getCutoutPath()) with the round app icon in it. A screencap has no cutout, so the frame shows the logo; on a
+# phone the cutout hides it. Below API 31 the window does not reach the cutout: no logo.
+#   head (apk-head): feat/cutout-logo on feat/modern-ui
+#   base (apk-base): feat/modern-ui without it - no logo anywhere
+# The cutout - the emulation overlay "tall" (centred on the top edge in portrait), switched on before QZ starts.
+# Cases <side><look>: mp - modern light, portrait; ml - modern light, landscape; cp - classic, portrait.
+# Check: t894_logo.py on the raw frame - "logo": logo pixels inside the top cutout rectangle of dumpsys and none in
+# the top strip outside it; "none": no logo pixels in the top strip.
 . .github/lib.sh
 . .github/qz.sh
 
-# The home page and the menu in Finnish or English (master has no Finnish for Start/Pause/Settings yet);
-# words from localization-fi/chunks (head) and src/translations/qdomyos-zwift_fi.ts of master
-HOME_RX='^(Start|Stop|Pause|Aloita|Pysäytä|Tauko)$'
-HOME_READY_RX='^(Contact QZ support|Ota yhteyttä QZ-tukeen)$'
-SET_ENTRY_RX='^(Settings|Asetukset)$'
-SET_PAGE_RX='^(General Options|Yleiset asetukset)$'
-WIZ_ENTRY_RX='^(Wizard|Ohjattu toiminto)$'
-# a Finnish word on the screen: a letter ä or ö, or one of the words above
-FI_RX='.*([äöÄÖ]|Asetukset|Aloita|Tauko).*'
+CUTOUT=com.android.internal.display.cutout.emulation.tall
 
-fi_check() {
-  expect "$1" "$FI_RX" 'Finnish text on the screen'
-}
-
-# Video for the PR "Visual validation" (docs/android-testing/visual-pr-validation.md of master): one recording per
-# part of a case, under 180 s (the limit of screenrecord); saved in dumps/video/ - a folder the workflow uploads.
-REC_NAME=""
-rec_start() {
-  rec_stop
-  REC_NAME=$1
-  adb shell "rm -f /sdcard/rec.mp4" < /dev/null > /dev/null 2>&1
-  adb shell "screenrecord --time-limit 175 /sdcard/rec.mp4" < /dev/null > /dev/null 2>&1 &
-  sleep 1
-}
-rec_stop() {
-  [ -n "$REC_NAME" ] || return 0
-  adb shell "pkill -INT screenrecord" < /dev/null > /dev/null 2>&1
-  sleep 3
-  mkdir -p dumps/video
-  adb pull /sdcard/rec.mp4 "dumps/video/$REC_NAME.mp4" < /dev/null > /dev/null 2>&1
-  if [ -s "dumps/video/$REC_NAME.mp4" ]; then
-    say "-- video $REC_NAME: $(wc -c < "dumps/video/$REC_NAME.mp4") bytes"
+# logo_check <side> <frame name> <logo|none>: the head must give the wanted result, the base only "none"
+logo_check() {
+  local side=$1 n=$2 want=$3 out rc
+  adb exec-out screencap < /dev/null > "$n.raw" 2>/dev/null
+  adb shell dumpsys window displays < /dev/null > "dumps/$n.displays.txt" 2>/dev/null
+  [ "$side" = b ] && want=none
+  out=$("$EMU_PY" .github/t894_logo.py "$n.raw" "dumps/$n.displays.txt" "$want" 2>&1)
+  rc=$?
+  say "logo $n: $out"
+  if [ $rc = 2 ]; then
+    proves_nothing "$n: the logo not measured ($out)"
+  elif [ $rc = 0 ]; then
+    say "check $n: $want on API $EMU_API: OK"
   else
-    near video "$REC_NAME: no recording"
+    fail "check $n: not $want on API $EMU_API ($out)"
   fi
-  REC_NAME=""
+  rm -f "$n.raw"
 }
 
-fi_case() {
-  local c=$1 zoom=$2
-  shift 2
-  start_case "$c" "$@" app_language=fi applewatch_fakedevice=true || return 1
-  rec_start "$c-1-home"
-  survey_page "$c-home" 6
-  fi_check "survey-$c-home-1"
-  if [ -n "$zoom" ]; then rec_stop; return 0; fi
-  rec_start "$c-2-menu-settings"
-  open_drawer "$SET_ENTRY_RX" || { rec_stop; return 1; }
-  settle
-  shot "$c-menu"
-  fi_check "$c-menu"
-  tap_ui "$SET_ENTRY_RX" "$SET_PAGE_RX" || { rec_stop; return 1; }
-  survey_page "$c-settings" 8
-  fi_check "survey-$c-settings-1"
-  rec_stop
-}
-
-# the wizard from the menu (Wizard.qml of master): Welcome -> Start -> How can I help -> First-time setup ->
-# the device type page - the big buttons and titles of the wizard
-wiz_case() {
-  local c=$1
-  shift
-  start_case "$c" "$@" app_language=fi applewatch_fakedevice=true || return 1
-  rec_start "$c-1-wizard"
-  open_drawer "$WIZ_ENTRY_RX" || { rec_stop; return 1; }
-  tap_ui "$WIZ_ENTRY_RX" '^(Welcome to QZ|Tervetuloa QZ:aan)$' || { rec_stop; return 1; }
-  settle
-  survey_page "$c-wiz-welcome" 2
-  fi_check "survey-$c-wiz-welcome-1"
-  tap_ui '^(Start|Aloita)$' '^(How can I help you\?|Miten voin auttaa\?)$' --first || { rec_stop; return 1; }
-  settle
-  shot "$c-wiz-help"
-  tap_ui '^(First-time setup|Ensimmäinen määritys)$' "^(What's your fitness device\\?|Mikä kuntolaite sinulla on\\?)$" || { rec_stop; return 1; }
-  settle
-  survey_page "$c-wiz-device" 2
-  fi_check "survey-$c-wiz-device-1"
-  rec_stop
+# the logo of the head on API 31+, none below
+head_want() {
+  if [ "${EMU_API:-0}" -ge 31 ]; then echo logo; else echo none; fi
 }
 
 emu_init
+say "== the QZ logo under the display cutout (T-894)"
+
+# the cutout before anything starts: an overlay switched mid-run restarts SystemUI (check_emu_script)
+adb shell cmd overlay list < /dev/null 2>/dev/null | grep -i cutout >> "$STEPLOG"
+adb shell cmd overlay enable "$CUTOUT" < /dev/null >> "$STEPLOG" 2>&1
+emu_sleep 10
+adb shell cmd overlay list < /dev/null 2>/dev/null | grep -q -F "[x] $CUTOUT" ||
+  proves_nothing "the cutout overlay $CUTOUT not enabled"
 logcat_start
 
 for side in b h; do
@@ -98,12 +54,38 @@ for side in b h; do
   side_on "$side" "$apk" || continue
   say "== $side: start"
   install_apk "$apk"
-  fi_case "${side}c" "" ui_modern=false
-  fi_case "${side}m" "" ui_modern=true
-  fi_case "${side}mz" z ui_modern=true ui_zoom=170
-  wiz_case "${side}w" ui_modern=true
-  adb shell am force-stop "$PKG" < /dev/null > /dev/null 2>&1
+
+  c="${side}mp"
+  if start_case "$c" fakedevice_treadmill=true ui_modern=true ui_theme_mode=light; then
+    emu_sleep 3
+    shot "$c"
+    logo_check "$side" "$c" "$(head_want)"
+    grep -a 'cutout logo:' full_logcat.txt | tail -n 1 >> "$STEPLOG"
+  fi
+
+  c="${side}ml"
+  if start_case "$c" fakedevice_treadmill=true ui_modern=true ui_theme_mode=light; then
+    if rotate land "$c"; then
+      emu_sleep 3
+      shot "$c"
+      logo_check "$side" "$c" none
+      # back upright: the logo again (the outline sent anew on the turn)
+      if rotate port "$c"; then
+        emu_sleep 3
+        shot "$c-back"
+        logo_check "$side" "$c-back" "$(head_want)"
+      fi
+    else
+      rotate port "$c"
+    fi
+  fi
+
+  c="${side}cp"
+  if start_case "$c" fakedevice_treadmill=true ui_modern=false; then
+    emu_sleep 3
+    shot "$c"
+    logo_check "$side" "$c" none
+  fi
 done
 
-logcat_stop
 finish
