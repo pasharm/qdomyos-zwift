@@ -2084,7 +2084,7 @@ void bluetooth::deviceDiscovered(const QBluetoothDeviceInfo &device) {
                         (b.name().toUpper().startsWith(QStringLiteral("TT8")) && !deviceHasService(b, QBluetoothUuid((quint16)0x1826))) ||
                         (b.name().toUpper().startsWith(QStringLiteral("F63")) && !deviceHasService(b, QBluetoothUuid((quint16)0x1826))) ||
                         (b.name().toUpper().startsWith(QStringLiteral("ST90")) && !deviceHasService(b, QBluetoothUuid((quint16)0x1826))) ||
-                        (b.name().toUpper().startsWith(QStringLiteral("TRX7.5")) && !deviceHasService(b, QBluetoothUuid((quint16)0x1826))) ||
+                        b.name().toUpper().startsWith(QStringLiteral("TRX7.5")) ||
                         (b.name().toUpper().startsWith(QStringLiteral("S77")) && sole_inclination) ||
                         (b.name().toUpper().startsWith(QStringLiteral("F85")) && sole_inclination) ||
                         // Dyaco (Sole/Spirit/Xterra) treadmills on the same 5B ... 5D protocol, exact names
@@ -2308,8 +2308,9 @@ void bluetooth::deviceDiscovered(const QBluetoothDeviceInfo &device) {
                         (b.name().toUpper().startsWith(QStringLiteral("F89")) && !sole_inclination) ||       // FMTS
                         (b.name().toUpper().startsWith(QStringLiteral("F80")) && !sole_inclination) ||       // FMTS
                         // Dyaco (Sole/Spirit/Xterra) treadmills with FTMS, as the vendor app drives them
+                        // (TRX7.5 stays on solef80treadmill, which turns on its own workaround for it)
                         ((b.name().toUpper().startsWith(QStringLiteral("F63")) || b.name().toUpper().startsWith(QStringLiteral("F65")) ||
-                          b.name().toUpper().startsWith(QStringLiteral("TRX7.5")) || b.name().toUpper().startsWith(QStringLiteral("XT385")) ||
+                          b.name().toUpper().startsWith(QStringLiteral("XT385")) ||
                           b.name().toUpper().startsWith(QStringLiteral("XT800 HRC")) || b.name().toUpper().startsWith(QStringLiteral("XT900 HRC"))) &&
                          deviceHasService(b, QBluetoothUuid((quint16)0x1826))) ||
                         isDyacoModelName(b.name(), dyacoFtmsTreadmills()) ||

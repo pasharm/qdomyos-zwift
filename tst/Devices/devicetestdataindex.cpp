@@ -1303,7 +1303,7 @@ void DeviceTestDataIndex::Initialize() {
     // Sole/Spirit treadmills advertising FTMS go to the FTMS treadmill driver, as the vendor app drives them
     RegisterNewDeviceTestData(DeviceIndex::SoleFTMSTreadmill)
         ->expectDevice<horizontreadmill>()
-        ->acceptDeviceNames({"F63","F65","TRX7.5","XT385","XT800 HRC","XT900 HRC"}, DeviceNameComparison::StartsWithIgnoreCase)
+        ->acceptDeviceNames({"F63","F65","XT385","XT800 HRC","XT900 HRC"}, DeviceNameComparison::StartsWithIgnoreCase)
         ->configureSettingsWith(QBluetoothUuid((quint16)0x1826));
 
     // Sole/Spirit/Xterra FTMS treadmills: "<model>" or "<model> - XXXX"
