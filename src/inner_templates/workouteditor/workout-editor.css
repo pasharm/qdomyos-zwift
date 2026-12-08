@@ -1120,6 +1120,33 @@ html.modern input.time-wheel-field {
     caret-color: transparent;
 }
 
+/* A clear button over the text of the field, between -/+ (40 each and the gap of 4): it takes the
+   tap, and it is what a screen reader activates - a double tap of TalkBack on a text field only
+   focuses it, no click comes (Blink AXObject::OnNativeClickAction) */
+html.modern .field-with-buttons.time-wheel-box {
+    position: relative;
+}
+
+html.modern .field-with-buttons button.time-wheel-open {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 44px;
+    right: 44px;
+    width: auto;
+    height: auto;
+    min-height: 0;
+    margin: 0;
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    cursor: pointer;
+}
+
+html.modern .field-with-buttons button.time-wheel-open:not(:disabled):active {
+    background: transparent;
+}
+
 html.modern .time-wheel-dialog .custom-dialog-content {
     width: auto;
     max-width: calc(100% - 32px);

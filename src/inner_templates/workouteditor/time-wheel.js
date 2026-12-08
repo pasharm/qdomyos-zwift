@@ -1,17 +1,19 @@
 // Modern look of the app: the time fields of the workout editor (Duration hh:mm:ss, Pace mm:ss)
 // are picked on wheels instead of typed, like the time fields of the settings (UiTextField.qml,
 // a Tumbler per part in a popup). The text keyboard of a phone has no digit row and the digit one
-// no colon. Under html.modern the field is read-only and a tap on it opens the wheels; OK writes
-// the text into the field with input and change events, the way typed text goes in, so the editor
-// code does not change. The -/+ buttons of the field stay. The classic look keeps the text field.
+// no colon. Under html.modern the field is read-only with a clear button over its text: a tap on
+// it opens the wheels; OK writes the text into the field with input and change events, the way
+// typed text goes in, so the editor code does not change. The -/+ buttons of the field stay. The
+// classic look keeps the text field.
 (function () {
     'use strict';
 
     // 5 rows a wheel, like the Tumbler (visibleItemCount 5)
     var VISIBLE = 5;
 
+    // i18n.js, as workout-editor.js does
     function tr(key, fallback) {
-        return typeof window.t === 'function' ? window.t(key, fallback) : fallback;
+        return window.qzTranslate ? window.qzTranslate(key, fallback) : fallback;
     }
 
     function modern() {
@@ -20,11 +22,6 @@
 
     function pad(n) {
         return n < 10 ? '0' + n : '' + n;
-    }
-
-    function isTimeField(el) {
-        return el instanceof HTMLInputElement
-            && (el.dataset.type === 'duration' || el.dataset.type === 'pace');
     }
 
     function usable(el) {
@@ -78,7 +75,8 @@
             }
             wheel.value = Math.min(to, Math.max(from, from + current));
             box.setAttribute('aria-valuenow', wheel.value);
-            box.setAttribute('aria-valuetext', pad(wheel.value) + ' ' + label);
+            // as the wheel of the settings reads ("hours: 5", UiTextField.qml)
+            box.setAttribute('aria-valuetext', label + ': ' + wheel.value);
         }
 
         wheel.set = function (v, smooth) {
@@ -108,14 +106,16 @@
                 wheel.set(parseInt(item.dataset.value, 10), true);
             }
         });
+        // a key turns the wheel at once: a smooth scroll left the value behind until it ended, and
+        // the next key of a quick run counted from the old one
         box.addEventListener('keydown', function (e) {
             var steps = { ArrowUp: 1, ArrowRight: 1, ArrowDown: -1, ArrowLeft: -1, PageUp: 5, PageDown: -5 };
             if (steps[e.key]) {
                 e.preventDefault();
-                wheel.set(wheel.value + steps[e.key], true);
+                wheel.set(wheel.value + steps[e.key], false);
             } else if (e.key === 'Home' || e.key === 'End') {
                 e.preventDefault();
-                wheel.set(e.key === 'Home' ? from : to, true);
+                wheel.set(e.key === 'Home' ? from : to, false);
             }
         });
         return wheel;
@@ -123,15 +123,25 @@
 
     var open = null;
 
+    // The button over the field (mark), or the field itself in the classic look
+    function opener(input) {
+        var button = input && input.parentNode ? input.parentNode.querySelector('button.time-wheel-open') : null;
+        return button || input;
+    }
+
+    // The focus goes back to the button of the field - of the field drawn again after a change,
+    // not to the top of the page
     function close() {
         if (!open) {
             return;
         }
+        var input = open.input;
         open.root.remove();
-        if (open.input.isConnected) {
-            open.input.focus();
-        }
         open = null;
+        var shown = fieldLike(input);
+        if (shown) {
+            opener(shown).focus();
+        }
     }
 
     // The field of the same interval and key on the page now (null when it is gone)
@@ -269,68 +279,118 @@
             var text = pace
                 ? wheels[0].value + ':' + pad(wheels[1].value)
                 : pad(wheels[0].value) + ':' + pad(wheels[1].value) + ':' + pad(wheels[2].value);
-            close();
             // The intervals may have been drawn again while the wheels were open (a theme sent by
-            // the app): the value goes into the field of the same interval as it is now
+            // the app): the value goes into the field of the same interval as it is now. The same
+            // text is not written again: Pace goes back to a speed rounded twice (25.3 -> 2:22 ->
+            // 25.4)
             var target = fieldLike(input) || input;
-            target.value = text;
-            target.dispatchEvent(new Event('input', { bubbles: true }));
-            target.dispatchEvent(new Event('change', { bubbles: true }));
-            // the change draws the intervals again: the focus goes to the new field, not to the
-            // top of the page
-            var shown = fieldLike(input);
-            if (shown) {
-                shown.focus();
+            if (target.value !== text) {
+                target.value = text;
+                target.dispatchEvent(new Event('input', { bubbles: true }));
+                target.dispatchEvent(new Event('change', { bubbles: true }));
             }
-        });
-        root.addEventListener('keydown', function (e) {
-            if (e.key === 'Escape') {
-                e.preventDefault();
-                close();
-            }
+            close();
         });
 
         document.body.appendChild(root);
         wheels.forEach(function (wheel) {
             wheel.set(wheel.value, false);
         });
-        open = { root: root, input: input };
+        open = { root: root, input: input, content: content };
         wheels[0].box.focus();
     }
 
-    // The fields are built again on every drawing of the intervals: the read-only flag follows
-    // the list, and goes when the modern look is switched off
-    function mark() {
-        var on = modern();
-        document.querySelectorAll('input[data-type="duration"], input[data-type="pace"]').forEach(function (el) {
-            el.readOnly = on;
-            el.classList.toggle('time-wheel-field', on);
-            if (on) {
-                el.setAttribute('aria-haspopup', 'dialog');
-            } else {
-                el.removeAttribute('aria-haspopup');
+    // A keyboard stays in the open dialog: Escape closes it wherever the focus went (a tap on the
+    // title leaves it on the body), Tab goes round its wheels and buttons, not to the page below
+    document.addEventListener('keydown', function (e) {
+        if (!open) {
+            return;
+        }
+        if (e.key === 'Escape') {
+            e.preventDefault();
+            close();
+        } else if (e.key === 'Tab') {
+            var items = open.content.querySelectorAll('.time-wheel, button');
+            var first = items[0];
+            var last = items[items.length - 1];
+            var inside = open.content.contains(document.activeElement);
+            if (e.shiftKey && (!inside || document.activeElement === first)) {
+                e.preventDefault();
+                last.focus();
+            } else if (!e.shiftKey && (!inside || document.activeElement === last)) {
+                e.preventDefault();
+                first.focus();
+            }
+        }
+    }, true);
+
+    function timeFields() {
+        return document.querySelectorAll('input[data-type="duration"], input[data-type="pace"]');
+    }
+
+    // The name a screen reader says on the button: the field and its value ("Duration, 00:05:00");
+    // the value also changes by -/+ and by typing in the classic look, so it is set again then
+    function relabel() {
+        timeFields().forEach(function (el) {
+            var button = el.parentNode ? el.parentNode.querySelector('button.time-wheel-open') : null;
+            if (button) {
+                button.setAttribute('aria-label', fieldTitle(el) + ', ' + (el.value || el.placeholder));
+                button.disabled = !usable(el);
             }
         });
+    }
+
+    // The fields are built again on every drawing of the intervals: the read-only flag and the
+    // button follow the list, and go when the modern look is switched off. The button stands
+    // between -/+ in the order of the page, so a screen reader reaches them as they are shown;
+    // the field itself is out of that order (its text is the name of the button)
+    function mark() {
+        var on = modern();
+        timeFields().forEach(function (el) {
+            var box = el.parentNode;
+            if (!box || !box.classList.contains('field-with-buttons')) {
+                return;
+            }
+            var button = box.querySelector('button.time-wheel-open');
+            el.readOnly = on;
+            el.classList.toggle('time-wheel-field', on);
+            box.classList.toggle('time-wheel-box', on);
+            if (on) {
+                el.tabIndex = -1;
+                el.setAttribute('aria-hidden', 'true');
+                if (!button) {
+                    button = document.createElement('button');
+                    button.type = 'button';
+                    button.className = 'time-wheel-open';
+                    button.setAttribute('aria-haspopup', 'dialog');
+                    button.addEventListener('click', function () {
+                        if (modern() && usable(el)) {
+                            openFor(el);
+                        }
+                    });
+                    box.insertBefore(button, el.nextSibling);
+                }
+            } else {
+                el.removeAttribute('tabindex');
+                el.removeAttribute('aria-hidden');
+                if (button) {
+                    button.remove();
+                }
+            }
+        });
+        relabel();
         if (!on) {
             close();
         }
     }
 
+    // -/+ write the field without an event
     document.addEventListener('click', function (e) {
-        var el = e.target;
-        if (modern() && isTimeField(el) && usable(el)) {
-            e.preventDefault();
-            openFor(el);
+        if (e.target instanceof Element && e.target.closest('.time-wheel-box')) {
+            setTimeout(relabel, 0);
         }
     }, true);
-    // Enter or Space on the focused field (a keyboard, switch access)
-    document.addEventListener('keydown', function (e) {
-        var el = e.target;
-        if (modern() && isTimeField(el) && usable(el) && (e.key === 'Enter' || e.key === ' ')) {
-            e.preventDefault();
-            openFor(el);
-        }
-    }, true);
+    document.addEventListener('change', relabel, true);
 
     // Back of the app (WorkoutEditor.qml, handleBack) closes the wheels first, then an open menu
     // (qz-modern-select.js, loaded before this file)
