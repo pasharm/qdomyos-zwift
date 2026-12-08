@@ -1625,6 +1625,35 @@ void DeviceTestDataIndex::Initialize() {
         ->expectDevice<xcxbike>()
         ->acceptDeviceName("XCX-001048", DeviceNameComparison::StartsWithIgnoreCase);
 
+    // No setting is needed to detect these: one configuration when enabled, none when disabled,
+    // so the name tests actually run.
+    auto noSettingsNeeded = [](const DeviceDiscoveryInfo& info, bool enable, std::vector<DeviceDiscoveryInfo>& configurations)->void {
+        if(enable)
+            configurations.push_back(DeviceDiscoveryInfo(info));
+    };
+
+    // Volava Bike (proprietary protocol; XQ01 is the Volava treadmill)
+    RegisterNewDeviceTestData(DeviceIndex::VolavaBike)
+        ->expectDevice<volavabike>()
+        ->acceptDeviceName("XQ0203D67441", DeviceNameComparison::IgnoreCase) // OVICX 200B
+        ->rejectDeviceName("XQ0103D67441", DeviceNameComparison::IgnoreCase)
+        ->rejectDeviceName("XQ0203D6744", DeviceNameComparison::IgnoreCase)
+        ->configureSettingsWith(noSettingsNeeded);
+
+    // Volava Bike with a numeric name (FTMS); XQ01 is the Volava treadmill
+    RegisterNewDeviceTestData(DeviceIndex::VolavaFTMSBike)
+        ->expectDevice<ftmsbike>()
+        ->acceptDeviceName("XQ0201118141", DeviceNameComparison::IgnoreCase)
+        ->rejectDeviceName("XQ0101118141", DeviceNameComparison::IgnoreCase)
+        ->configureSettingsWith(noSettingsNeeded);
+
+    // Bodytone Active Bike 350/400 (FTMS)
+    RegisterNewDeviceTestData(DeviceIndex::BodytoneActiveBike)
+        ->expectDevice<ftmsbike>()
+        ->acceptDeviceName("AB350S-", DeviceNameComparison::StartsWithIgnoreCase)
+        ->acceptDeviceName("AB400S-", DeviceNameComparison::StartsWithIgnoreCase)
+        ->configureSettingsWith(noSettingsNeeded);
+
 
     // Wahoo KICKR CORE
     RegisterNewDeviceTestData(DeviceIndex::WahooKickrSnapBike_KICKRCORE)
