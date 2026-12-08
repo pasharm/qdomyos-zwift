@@ -1,5 +1,4 @@
 import QtQuick 2.15
-import QtQuick.Shapes 1.15
 import AndroidStatusBar 1.0
 
 // The QZ logo under the cutout at the top of the screen (modern look; T-894): the cutout filled black
@@ -13,24 +12,29 @@ import AndroidStatusBar 1.0
 Item {
     id: root
 
-    // Position of the window on the screen: the cutout is in screen coordinates
-    property real windowX: 0
-    property real windowY: 0
+    // Position of this item on the screen: the cutout is in screen coordinates. In main.qml the item
+    // is in the contentItem of the window, below the header (its height is the status bar)
+    property real screenX: 0
+    property real screenY: 0
 
     property var cutout: ({ shape: "" })
     function refresh() {
         cutout = AndroidStatusBar.cutoutLogo()
     }
 
-    // [x0, y0, x1, y1, ...] as points of a closed polyline
-    readonly property var outlinePoints: {
-        var points = []
-        var outline = cutout.shape === "outline" ? cutout.outline : []
-        for (var i = 0; i + 1 < outline.length; i += 2)
-            points.push(Qt.point(outline[i], outline[i + 1]))
-        if (points.length > 0)
-            points.push(points[0])
-        return points
+    // The outline [x0, y0, x1, y1, ...] and its bounding box
+    readonly property var outline: cutout.shape === "outline" && cutout.outline ? cutout.outline : []
+    readonly property rect outlineBox: {
+        if (outline.length < 2)
+            return Qt.rect(0, 0, 0, 0)
+        var x0 = outline[0], y0 = outline[1], x1 = x0, y1 = y0
+        for (var i = 2; i + 1 < outline.length; i += 2) {
+            x0 = Math.min(x0, outline[i])
+            x1 = Math.max(x1, outline[i])
+            y0 = Math.min(y0, outline[i + 1])
+            y1 = Math.max(y1, outline[i + 1])
+        }
+        return Qt.rect(Math.floor(x0), Math.floor(y0), Math.ceil(x1) - Math.floor(x0), Math.ceil(y1) - Math.floor(y0))
     }
 
     enabled: false
@@ -48,17 +52,39 @@ Item {
     onHeightChanged: refresh()
 
     Item {
-        x: -root.windowX
-        y: -root.windowY
+        x: -root.screenX
+        y: -root.screenY
         visible: root.cutout.shape !== ""
 
-        Shape {
+        // Canvas, not QtQuick.Shapes: the iOS Xcode project does not link the Shapes plugin
+        // (UiIcon.qml left Shapes for that, commit 29dcc5e36)
+        Canvas {
+            id: outlineCanvas
             visible: root.cutout.shape === "outline"
-            ShapePath {
-                fillColor: "black"
-                strokeWidth: -1
-                PathPolyline { path: root.outlinePoints }
+            x: root.outlineBox.x
+            y: root.outlineBox.y
+            width: root.outlineBox.width
+            height: root.outlineBox.height
+            onPaint: {
+                var ctx = getContext("2d")
+                ctx.reset()
+                var o = root.outline
+                if (o.length < 6)
+                    return
+                ctx.fillStyle = "black"
+                ctx.beginPath()
+                ctx.moveTo(o[0] - x, o[1] - y)
+                for (var i = 2; i + 1 < o.length; i += 2)
+                    ctx.lineTo(o[i] - x, o[i + 1] - y)
+                ctx.closePath()
+                ctx.fill()
             }
+            Connections {
+                target: root
+                function onOutlineChanged() { outlineCanvas.requestPaint() }
+            }
+            onWidthChanged: requestPaint()
+            onHeightChanged: requestPaint()
         }
 
         Rectangle {

@@ -3206,15 +3206,17 @@ ApplicationWindow {
 
     // The QZ logo under the cutout of the screen, for screenshots (T-894). Over everything that is not
     // a Popup: only the cutout covers it. No input and no accessible node, so its place among the
-    // items does not matter to TalkBack (above)
+    // items does not matter to TalkBack (above). It is in the contentItem of the window, which starts
+    // below the header (the header stays visible, its height the status bar: getTopPadding()), and
+    // on iOS the window itself may not start at the top of the screen: both offsets go to screenX/Y
     Loader {
         anchors.fill: parent
         z: 1000
         active: ui.modern && (Qt.platform.os === "android" || Qt.platform.os === "ios")
         sourceComponent: Component {
             UiCutoutLogo {
-                windowX: Qt.platform.os === "ios" ? window.x : 0
-                windowY: Qt.platform.os === "ios" ? window.y : 0
+                screenX: window.contentItem.x + (Qt.platform.os === "ios" ? window.x : 0)
+                screenY: window.contentItem.y + (Qt.platform.os === "ios" ? window.y : 0)
             }
         }
     }
