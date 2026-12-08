@@ -32,10 +32,16 @@ MINUS = ("-", "−", "minus", "hyphen", "dash", "hyphen-minus")
 SWIPE_COL = 100  # the column of the row labels: x 200 lies on the fields (x 196-316), which may take the drag
 
 
+ROW_LOW = 0.62  # the lowest row middle, share of the screen: in run 47001677005 the keyboard of Player Age began at
+# y 583 of 874 (0.667); in run 47964506774 Player Age stopped at y 506 (0.58) - the page end, no swipe moves it
+
+
 def bring_up(label, tries=8):
-    """Swipe the page until the row label is on the screen in its upper half (the keyboard covers the lower one).
+    """Swipe the page until the row label is on the screen above the place of the keyboard (ROW_LOW).
     The tree holds rows off the screen too: in run 47001677005 the row of Conversion Offset was found at y 1450 of
-    874, the tap went below the screen and no keyboard came (T-760)."""
+    874, the tap went below the screen and no keyboard came (T-760). A swipe that does not move the row means the
+    page end: stop there, the row is then judged where it stands."""
+    prev = None
     for i in range(tries + 1):
         t = tree()
         lab = find_in(t, label, exact=True)
@@ -44,16 +50,17 @@ def bring_up(label, tries=8):
             return False
         _, h = screen(t)
         y = middle(lab)[1]
-        if place(lab, t) == "on" and 120 <= y <= h / 2:
+        if place(lab, t) == "on" and 120 <= y <= h * ROW_LOW:
             say(f"bring_up: {label!r} at y {y:.0f} of {h:.0f}")
             return True
-        if i == tries:
+        if i == tries or (prev is not None and abs(y - prev) < 2):
             break
-        if y > h / 2:
+        prev = y
+        if y > h * 0.35:
             swipe("up", x=SWIPE_COL, dist=min(300, max(80, y - h * 0.35)))
         else:
             swipe("down", x=SWIPE_COL, dist=min(300, max(80, h * 0.35 - y)))
-    say(f"bring_up: {label!r} not brought to the upper half in {tries} swipes (y {y:.0f})")
+    say(f"bring_up: {label!r} not brought above y {h * ROW_LOW:.0f} in {i} swipes (y {y:.0f}; page end if unmoved)")
     return False
 
 
