@@ -1,4 +1,4 @@
-# emu-lib: tools/emu/qz.sh sha eba9b691bb9b - edit there, then tools/emu/sync.py (T-505)
+# emu-lib: tools/emu/qz.sh sha 184ba9ae6eac - edit there, then tools/emu/sync.py (T-505)
 # Test only (T-505): QZ screens and settings for the emulator scenarios, on top of lib.sh (source lib.sh
 # first). One source: tools/emu/qz.sh of the work folder, copied into .github/ by tools/emu/sync.py.
 # Base: the T-498 scenario (test/t498-emu, c4c75732f); defects of the old copies - notes/emu-lib-2026-11-10.md.
@@ -89,8 +89,10 @@ rm_app_file() {
 # qz_dialogs: the hook of ensure_app for the app's own boxes - 0 when it closed one
 qz_dialogs() {
   # "Permissions Required" (Bluetooth and location services off, images below API 30), then
-  # "Reminder Preference": No (T-318, T-441)
-  if grep -q -E "Permissions Required|Reminder Preference" ui.xml && find_ui '^No$'; then
+  # "Reminder Preference": No (T-318, T-441). A scenario in another language adds its titles and its No:
+  # QZ_BOX_EXTRA='Απαιτούνται άδειες|Υπενθύμιση' QZ_NO_EXTRA='Όχι' (T-878: run 48012167189 stayed on the Greek box)
+  local box="Permissions Required|Reminder Preference${QZ_BOX_EXTRA:+|$QZ_BOX_EXTRA}"
+  if grep -q -E "$box" ui.xml && find_ui "^(No${QZ_NO_EXTRA:+|$QZ_NO_EXTRA})\$"; then
     near dialog "QZ permission box: No"
     set -- $EMU_AT
     adb shell input tap "$1" "$2" < /dev/null > /dev/null 2>&1

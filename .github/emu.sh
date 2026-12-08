@@ -13,11 +13,16 @@
 
 # The home page and the menu in Greek or English (master has no Greek for Start/Pause/Settings yet);
 # words from localization-el/chunks (head) and src/translations/qdomyos-zwift_el.ts of master
-HOME_RX='^(Start|Stop|Pause|Έναρξη|Διακοπή|Παύση)$'
+HOME_RX='^(Start|Stop|Pause|Έναρξη|Διακοπή|Στοπ|Παύση)$'
 HOME_READY_RX='^(Contact QZ support|Επικοινωνία με την υποστήριξη QZ)$'
 SET_ENTRY_RX='^(Settings|Ρυθμίσεις)$'
 SET_PAGE_RX='^(General Options|Γενικές επιλογές)$'
 EL_RX='.*[Α-Ωα-ωΆ-ώ].*'
+
+# The permission box of QZ in Greek (qz_dialogs of qz.sh): run 48012167189 (API 35, head, classic) stayed on
+# "Απαιτούνται άδειες" - the head translates it, master does not
+QZ_BOX_EXTRA='Απαιτούνται άδειες|Υπενθύμιση'
+QZ_NO_EXTRA='Όχι'
 
 # el_check <shot>: the dump of the shot has Greek text
 el_check() {
