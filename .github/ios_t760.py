@@ -3,9 +3,12 @@
 usage: ios_t760.py <idb> <udid> <out_dir> <prefix> <case>
   case offset - Settings, Peloton Options, Conversion Offset (SettingsNumberField, signed: true): the minus is needed
        age    - Settings, General Options, Player Age (no sign): the decimal pad stays
-Qt 5.15.2 maps Qt.ImhFormattedNumbersOnly to UIKeyboardTypeDecimalPad (qiostextresponder.mm v5.15.2:229-230, no
-minus) and Qt.ImhPreferNumbers to UIKeyboardTypeNumbersAndPunctuation (:235-236). Base (master): offset - the
-decimal pad, no minus; head (the PR): offset - the numbers and punctuation keys with the minus; age - the decimal
+       incl   - Settings, Advanced Settings, Zwift Inclination Offset (signed, set Qt.ImhDigitsOnly itself on master):
+                the minus is needed
+Qt 5.15.2 maps Qt.ImhDigitsOnly to UIKeyboardTypeNumberPad (qiostextresponder.mm v5.15.2:228-229, no minus, no
+point), Qt.ImhFormattedNumbersOnly to UIKeyboardTypeDecimalPad (:230-231, no minus) and Qt.ImhPreferNumbers to
+UIKeyboardTypeNumbersAndPunctuation (:236-237). Base (master): offset - the decimal pad, incl - the number pad, no
+minus in both; head (the PR): offset and incl - the numbers and punctuation keys with the minus; age - the decimal
 pad on both sides.
 No idb ui key in this scenario: it switches the simulator to the hardware keyboard for the rest of the run
 (tools/ios/iosnav.py hide_keyboard, T-701 lesson 2). Every key of the keyboard is printed (KEY lines) - the labels
@@ -24,6 +27,8 @@ init(*sys.argv[1:5])
 CASE = sys.argv[5] if len(sys.argv) > 5 else "offset"
 if CASE == "offset":
     SECTION, LABEL, WANT_MINUS = "Peloton Options", "Conversion Offset:", True
+elif CASE == "incl":
+    SECTION, LABEL, WANT_MINUS = "Advanced Settings", "Zwift Inclination Offset:", True
 else:
     SECTION, LABEL, WANT_MINUS = "General Options", "Player Age:", False
 MINUS = ("-", "−", "minus", "hyphen", "dash", "hyphen-minus")

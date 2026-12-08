@@ -4,7 +4,8 @@
 # sim-no-limit of check_emu_script.py), the .app kept at once, app_run - stays as it is.
 # Base: tools/ios/workflow.yml of the work folder (T-791). Case of T-760: the on-screen keyboard of a number
 # field - a signed field (Peloton Conversion Offset) needs the minus key, an unsigned one (Player Age) keeps the
-# decimal pad; two passes in the classic look (offset, age), .github/ios_t760.py lists the keys (KEY lines).
+# decimal pad, a signed field that set Qt.ImhDigitsOnly on master (Zwift Inclination Offset) needs the minus too;
+# three passes in the classic look (offset, age, incl), .github/ios_t760.py lists the keys (KEY lines).
 # With app_run the build is skipped and the .app comes from the ios-cloud-sim artifact of that run. Which commit
 # the .app is (T-781 lesson 7: the master side took a .app of an old build, ~1.5 h to build both sides again):
 # the run name carries side and app_run, the build keeps app-rev.txt (git rev-parse HEAD) next to app.zip, and
@@ -210,8 +211,8 @@ jobs:
           QSD=com.robertoviola-cloud.qDomyos-Zwift
           FAIL=0
           xcrun simctl ui "$UDID" appearance light
-          # the case of T-760: two passes of the classic look, one field each (LOOK - the case of ios_t760.py)
-          for LOOK in offset age; do
+          # the case of T-760: three passes of the classic look, one field each (LOOK - the case of ios_t760.py)
+          for LOOK in offset age incl; do
             MODERN=false
             xcrun simctl uninstall "$UDID" "$BID" || true
             xcrun simctl install "$UDID" "$APP"
@@ -248,7 +249,7 @@ jobs:
           xcrun simctl spawn "$UDID" log show --last 30m --style compact --predicate "process CONTAINS[c] 'qdomyos'" > out/syslog.txt 2>&1 || true
           ls ~/Library/Logs/DiagnosticReports/ > out/crash-list.txt 2>&1 || true
           cp ~/Library/Logs/DiagnosticReports/*qdomyos* out/ 2>/dev/null || true
-          for LOOK in offset age; do
+          for LOOK in offset age incl; do
             cat out/logs-$LOOK/debug-*.log 2>/dev/null | grep -a -i -E "qml|ReferenceError|TypeError|Unable to assign" | head -600 > "out/qml-log-$LOOK.txt" || true
             # warnings and JS errors - not Debug: console.log of a page writes "Debug: qrc:/<file>.qml"
             # (notes/ios-simulator-ci-2026-10-22.md, T-610 lesson 3). The case of T-760: the PR changes the hints of
