@@ -3,6 +3,8 @@ name: Sportstech F75 Android APK
 on:
   workflow_call:
   workflow_dispatch:
+  push:
+    branches: [ test/t754-sportstech ]
 
 jobs:
   android-build:
@@ -17,12 +19,10 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          sha=$(gh api "repos/$GITHUB_REPOSITORY/pulls/5324" --jq '
-            select(.state == "open" and .head.repo.full_name == .base.repo.full_name and
-              .head.ref == "feat/sportstech-f75-android-serial") | .head.sha')
-          [[ "$sha" =~ ^[0-9a-f]{40}$ ]]
+          # TEST ONLY (T-754): build this branch, PR 5324 is not in the fork
+          sha=${{ github.sha }}
           echo "sha=$sha" >> "$GITHUB_OUTPUT"
-          echo "Built from PR #5324 at $sha." >> "$GITHUB_STEP_SUMMARY"
+          echo "Built from $sha." >> "$GITHUB_STEP_SUMMARY"
 
       - name: Checkout repository
         uses: actions/checkout@v4
