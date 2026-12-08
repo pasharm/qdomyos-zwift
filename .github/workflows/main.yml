@@ -47,6 +47,7 @@ jobs:
       - name: Checkout PR code
         uses: actions/checkout@v3
         with:
+          repository: cagnulein/qdomyos-zwift
           ref: refs/pull/3478/head
           token: ${{ secrets.GITHUB_TOKEN }}
           submodules: 'false'  # Prima disattiva il checkout automatico dei submodule
