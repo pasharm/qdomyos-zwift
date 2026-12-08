@@ -134,6 +134,20 @@
         open = null;
     }
 
+    // The field of the same interval and key on the page now (null when it is gone)
+    function fieldLike(input) {
+        if (input.isConnected) {
+            return input;
+        }
+        var fields = document.querySelectorAll('input[data-type="' + input.dataset.type + '"]');
+        for (var i = 0; i < fields.length; i++) {
+            if (fields[i].dataset.index === input.dataset.index && fields[i].dataset.key === input.dataset.key) {
+                return fields[i];
+            }
+        }
+        return null;
+    }
+
     function fieldTitle(input) {
         var field = input.closest('.field');
         var label = field ? field.querySelector('label') : null;
@@ -255,19 +269,18 @@
             var text = pace
                 ? wheels[0].value + ':' + pad(wheels[1].value)
                 : pad(wheels[0].value) + ':' + pad(wheels[1].value) + ':' + pad(wheels[2].value);
-            var index = input.dataset.index;
-            var key = input.dataset.key;
             close();
-            input.value = text;
-            input.dispatchEvent(new Event('input', { bubbles: true }));
-            input.dispatchEvent(new Event('change', { bubbles: true }));
+            // The intervals may have been drawn again while the wheels were open (a theme sent by
+            // the app): the value goes into the field of the same interval as it is now
+            var target = fieldLike(input) || input;
+            target.value = text;
+            target.dispatchEvent(new Event('input', { bubbles: true }));
+            target.dispatchEvent(new Event('change', { bubbles: true }));
             // the change draws the intervals again: the focus goes to the new field, not to the
             // top of the page
-            if (!input.isConnected) {
-                var again = document.querySelector('input[data-index="' + index + '"][data-key="' + key + '"]');
-                if (again) {
-                    again.focus();
-                }
+            var shown = fieldLike(input);
+            if (shown) {
+                shown.focus();
             }
         });
         root.addEventListener('keydown', function (e) {
