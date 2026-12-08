@@ -3,12 +3,12 @@
 usage: ios_t760.py <idb> <udid> <out_dir> <prefix> <case>
   case offset - Settings, Peloton Options, Conversion Offset (SettingsNumberField, signed: true): the minus is needed
        age    - Settings, General Options, Player Age (no sign): the decimal pad stays
-       incl   - Settings, Advanced Settings, Zwift Inclination Offset (signed, set Qt.ImhDigitsOnly itself on master):
-                the minus is needed
+       ant    - Settings, Ant+ Options, ANT+ Speed Offset (signed, set Qt.ImhDigitsOnly itself on master, like four
+                more fields): the minus is needed
 Qt 5.15.2 maps Qt.ImhDigitsOnly to UIKeyboardTypeNumberPad (qiostextresponder.mm v5.15.2:228-229, no minus, no
 point), Qt.ImhFormattedNumbersOnly to UIKeyboardTypeDecimalPad (:230-231, no minus) and Qt.ImhPreferNumbers to
-UIKeyboardTypeNumbersAndPunctuation (:236-237). Base (master): offset - the decimal pad, incl - the number pad, no
-minus in both; head (the PR): offset and incl - the numbers and punctuation keys with the minus; age - the decimal
+UIKeyboardTypeNumbersAndPunctuation (:236-237). Base (master): offset - the decimal pad, ant - the number pad, no
+minus in both; head (the PR): offset and ant - the numbers and punctuation keys with the minus; age - the decimal
 pad on both sides.
 No idb ui key in this scenario: it switches the simulator to the hardware keyboard for the rest of the run
 (tools/ios/iosnav.py hide_keyboard, T-701 lesson 2). Every key of the keyboard is printed (KEY lines) - the labels
@@ -27,8 +27,10 @@ init(*sys.argv[1:5])
 CASE = sys.argv[5] if len(sys.argv) > 5 else "offset"
 if CASE == "offset":
     SECTION, LABEL, WANT_MINUS = "Peloton Options", "Conversion Offset:", True
-elif CASE == "incl":
-    SECTION, LABEL, WANT_MINUS = "Advanced Settings", "Zwift Inclination Offset:", True
+elif CASE == "ant":
+    # not Zwift Inclination Offset of Advanced Settings: in run 48029316761 its row stayed at y 1220 in the tree
+    # while the page moved; the Ant+ section is short, the row is on the screen when it opens (6T: y 949 of 2340)
+    SECTION, LABEL, WANT_MINUS = "Ant+ Options (only for some Android)", "ANT+ Speed Offset", True
 else:
     SECTION, LABEL, WANT_MINUS = "General Options", "Player Age:", False
 MINUS = ("-", "−", "minus", "hyphen", "dash", "hyphen-minus")
