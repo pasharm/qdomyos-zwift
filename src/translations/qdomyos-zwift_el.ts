@@ -3752,7 +3752,7 @@ The following questions will customize QZ for your equipment and goals.</source>
     </message>
     <message>
         <source>Stop</source>
-        <translation>Διακοπή</translation>
+        <translation>Στοπ</translation>
     </message>
     <message>
         <source>Start</source>
