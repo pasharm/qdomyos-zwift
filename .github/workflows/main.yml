@@ -343,9 +343,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           REF: 'test/t398-emu'
           WHAT: 'emulator'
-          BASE: '47907756595'
-          IN1: '47907756595'
-          IN2: '[24,30,35]'
+          BASE: '47950750949'
+          IN1: '47950750949'
+          IN2: '[24,30,36]'
         run: |
           for i in $(seq 1 80); do
             names=$(gh api "repos/${BASE_REPO:-$GITHUB_REPOSITORY}/actions/runs/$BASE/artifacts" --jq '.artifacts[].name') || names=""

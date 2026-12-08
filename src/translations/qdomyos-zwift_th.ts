@@ -329,7 +329,7 @@ Would you like to enable the required services?</source>
     </message>
     <message>
         <source>QZ is not changing the resistance now. Apply: levels from the Resistance, Target R. and preset tiles take effect while Auto Resistance stays off. Commands from apps (for example Zwift) are still ignored.</source>
-        <translation>ขณะนี้ QZ ไม่ได้เปลี่ยนแรง​ต้าน ใช้: ระดับจากไทล์ “แรงต้าน” “แรงต้านเป้าหมาย” และไทล์ค่าที่ตั้งไว้​จะมีผล โดยแรงต้าน​อัตโนมัติยังปิดอยู่ คำสั่งจากแอปอื่น (เช่น Zwift) จะยังถูกละเว้น</translation>
+        <translation>ขณะนี้ QZ ไม่ได้เปลี่ยนแรง​ต้าน ใช้: ระดับจากไทล์ “แรงต้าน” “แรงต้านเป้า” และไทล์ค่าที่ตั้งไว้​จะมีผล โดยแรงต้าน​อัตโนมัติยังปิดอยู่ คำสั่งจากแอปอื่น (เช่น Zwift) จะยังถูกละเว้น</translation>
     </message>
     <message>
         <source>Apply</source>
@@ -1811,7 +1811,7 @@ Do you want to update QZ settings?</source>
     </message>
     <message>
         <source>Select consecutive rows to repeat them quickly.</source>
-        <translation>เลือกแถวที่ต่อเนื่อง​กันเพื่อทำซ้ำอย่าง​รวดเร็ว</translation>
+        <translation>เลือกช่วงที่ต่อเนื่อง​กันเพื่อทำซ้ำอย่าง​รวดเร็ว</translation>
     </message>
     <message>
         <source>Workout Preview</source>
@@ -2224,7 +2224,7 @@ Do you want to update QZ settings?</source>
     </message>
     <message>
         <source>Target C.</source>
-        <translation>แคเดนซ์เป้าหมาย</translation>
+        <translation>แคเดนซ์เป้า</translation>
     </message>
     <message>
         <source>Target Speed (km/h)</source>
@@ -2250,7 +2250,7 @@ Do you want to update QZ settings?</source>
     <message>
         <source>{value} s</source>
         <extracomment>Duration on the power curve axis, for example &quot;15 s&quot;. Keep {value}.</extracomment>
-        <translation>{value} s</translation>
+        <translation>{value} วิ</translation>
     </message>
     <message>
         <source>{value} min</source>
@@ -2854,7 +2854,7 @@ The following questions will customize QZ for your equipment and goals.</source>
     </message>
     <message>
         <source>If you have any questions or need further assistance, feel free to write to me at roberto.viola83@gmail.com. You can also restart this wizard from the left side bar menu. To apply some changes, you may need to restart the app.</source>
-        <translation>หากมีคำถามหรือ​ต้องการ​ความช่วยเหลือ​เพิ่มเติม เขียนถึงฉันได้ที่ roberto.viola83@gmail.com นอกจากนี้ยังเปิดตัว​ช่วยตั้งค่านี้อีกครั้ง​ได้จากเมนูแถบด้าน​ซ้าย การเปลี่ยนแปลง​บางอย่างอาจต้องรี​สตาร์ทแอปจึงจะ​มีผล</translation>
+        <translation>หากมีคำถามหรือ​ต้องการ​ความช่วยเหลือ​เพิ่มเติม เขียนถึงฉันได้ที่ roberto.viola83@gmail.com นอกจากนี้ยังเปิดตัว​ช่วยตั้งค่านี้อีกครั้ง​ได้จากเมนูแถบด้าน​ซ้าย การเปลี่ยนแปลง​บางอย่างอาจต้อง​เริ่มแอปใหม่จึงจะ​มีผล</translation>
     </message>
     <message>
         <source>Close</source>
@@ -3586,7 +3586,7 @@ The following questions will customize QZ for your equipment and goals.</source>
     </message>
     <message>
         <source>KJouls</source>
-        <translation>งาน (kJ)</translation>
+        <translation>พลังงาน (kJ)</translation>
     </message>
     <message>
         <source>Elapsed</source>
@@ -4565,7 +4565,7 @@ restart the app.</source>
 ให้ตั้งชื่อเล่นในการ​ตั้งค่าทั่วไป
 และเปิดใช้ QZ Classifica ในส่วน
 การตั้งค่าทดลอง แล้ว
-รีสตาร์ทแอป</translation>
+เริ่มแอปใหม่</translation>
     </message>
     <message>
         <source>Select Your Gym Device</source>
@@ -4673,7 +4673,7 @@ In the next window, allow access to the QZ folder.</source>
     </message>
     <message>
         <source>This FitShow device looks like a bike. Is it a bike?</source>
-        <translation>อุปกรณ์ FitShow นี้ดูเหมือนจะเป็น​จักรยาน ใช่จักรยานหรือไม่</translation>
+        <translation>อุปกรณ์ FitShow นี้ดูเหมือนจะเป็น​จักรยาน ใช่จักรยานหรือไม่?</translation>
     </message>
     <message>
         <source>Yes: QZ enables &quot;Fit Plus Bike&quot; and closes, open it again to connect to it as a bike.
@@ -6454,7 +6454,7 @@ No: QZ turns on Without Wheel Diameter Protocol (Settings &gt; Bike Options &gt;
     </message>
     <message>
         <source>Typically, Peloton coaches call out a range for target incline, resistance and/or speed. Use this setting to choose the difficulty of the target QZ communicates. Difficulty level can be set to lower, upper or average. Click OK.</source>
-        <translation>โดยทั่วไปโค้ช Peloton จะบอกช่วงของ​ความชัน แรงต้าน และ/หรือความเร็ว​เป้าหมาย การตั้งค่านี้ใช้เลือก​ความยากของ​เป้าหมายที่ QZ ส่ง ตั้งระดับความยาก​ได้เป็นขอบล่าง ขอบบน หรือค่าเฉลี่ย แล้วแตะ ตกลง</translation>
+        <translation>โดยทั่วไปโค้ช Peloton จะบอกช่วงของ​ความชัน แรงต้าน และ/หรือความเร็ว​เป้าหมาย การตั้งค่านี้ใช้เลือก​ความยากของ​เป้าหมายที่ QZ ส่ง ตั้งระดับความยาก​ได้เป็นขอบล่าง ขอบบน หรือค่าเฉลี่ย แล้วแตะ “ตกลง”</translation>
     </message>
     <message>
         <source>Treadmill Level:</source>
@@ -6820,7 +6820,7 @@ Please enter it below:</source>
     </message>
     <message>
         <source>Automatically trigger a lap when completing each workout segment/row. For ramp segments, lap is triggered only at the end of the ramp to avoid creating a lap every second.</source>
-        <translation>บันทึกรอบอัตโนมัติ​เมื่อจบแต่ละช่วง (แถว) ของ​การออกกำลังกาย สำหรับช่วงที่ค่า​ค่อยๆ เพิ่มขึ้น จะบันทึกรอบเฉพาะ​ตอนจบช่วงเท่านั้น เพื่อไม่ให้เกิดรอบ​ใหม่ทุกวินาที</translation>
+        <translation>บันทึกรอบอัตโนมัติ​เมื่อจบแต่ละช่วง​ของ​การออกกำลังกาย สำหรับช่วงที่ค่า​ค่อยๆ เพิ่มขึ้น จะบันทึกรอบเฉพาะ​ตอนจบช่วงเท่านั้น เพื่อไม่ให้เกิดรอบ​ใหม่ทุกวินาที</translation>
     </message>
     <message>
         <source>Treadmill Auto-adjust speed by power</source>
@@ -8021,7 +8021,7 @@ Default: A = -0.96, B = 1.33</source>
     </message>
     <message>
         <source>TTS (Text to Speech) Settings 🔊</source>
-        <translation>การตั้งค่า TTS (แปลงข้อความเป็น​เสียงพูด) 🔊</translation>
+        <translation>การตั้งค่า TTS (อ่านออกเสียง​ข้อความ) 🔊</translation>
     </message>
     <message>
         <source>Maps 🗺️</source>
@@ -8241,7 +8241,7 @@ Default: A = -0.96, B = 1.33</source>
     </message>
     <message>
         <source>Forces Android devices to remain awake while QZ is running. Default is on.</source>
-        <translation>บังคับให้อุปกรณ์ Android ไม่เข้าสู่โหมดพัก​ขณะที่ QZ ทำงาน ค่าเริ่มต้น: เปิด</translation>
+        <translation>บังคับให้อุปกรณ์ Android ไม่เข้าสู่โหมดสลีป​ขณะที่ QZ ทำงาน ค่าเริ่มต้น: เปิด</translation>
     </message>
     <message>
         <source>iOS Peloton Workaround</source>
@@ -9149,7 +9149,7 @@ Default: A = -0.96, B = 1.33</source>
     </message>
     <message>
         <source>Steering Calibration (Use values from Steering Tile with default calibration)</source>
-        <translation>การปรับเทียบการ​บังคับเลี้ยว (ใช้ค่าจากไทล์ “มุมบังคับเลี้ยว”เมื่อใช้การปรับ​เทียบเริ่มต้น)</translation>
+        <translation>การปรับเทียบการ​บังคับเลี้ยว (ใช้ค่าจากไทล์ “มุมบังคับเลี้ยว” เมื่อใช้การปรับ​เทียบเริ่มต้น)</translation>
     </message>
     <message>
         <source>Unadjusted steering angle that is 100% left.</source>
@@ -10050,7 +10050,7 @@ Default: A = -0.96, B = 1.33</source>
     </message>
     <message>
         <source>Shows Core, Body Temperature and Heat Strain Index from a Core Temperature sensor.</source>
-        <translation>แสดงอุณหภูมิ​แกนกลาง อุณหภูมิร่างกาย และดัชนี​ความเครียดจาก​ความร้อน จากเซ็นเซอร์​วัดอุณหภูมิแกนกลาง​ร่างกาย</translation>
+        <translation>แสดงอุณหภูมิแกน​กาย อุณหภูมิร่างกาย และดัชนี​ความเครียดจาก​ความร้อน จากเซ็นเซอร์​วัดอุณหภูมิแกนกาย</translation>
     </message>
     <message>
         <source>Heat Time in Zone 1</source>
