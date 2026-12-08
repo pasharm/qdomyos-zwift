@@ -21,12 +21,14 @@ Parts, in both looks (the look of the tester is not known):
 "MEASURE <prefix> <part> ..." lines are the results (no pass or fail: this is a measurement). The pages of the walk
 (could it get there) give the SUMMARY line and the exit code (tools/ios/iosnav.py).
 """
+import json
 import os
 import re
 import sys
 import time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import iosnav  # noqa: E402
 from iosnav import (init, shot, wait_for, tap, page, summary, say, tree, middle, place, press,  # noqa: E402
                     keyboard_top, home, qt_dialog, tap_point, screen, swipe, _press)
 
@@ -211,6 +213,21 @@ def summary_page():
             f"wkwebview_views={len(web)}", "labels=" + "|".join(str(x) for x in labels[:30]))
     for x in web[:6]:
         say("  web view:", x)
+    # describe-all does not show the content of a WKWebView (WebContent process): what VoiceOver finds at a point
+    # of the page (hit test, as a touch with VoiceOver) - a text of chart.htm or nothing
+    found = []
+    for y in (150, 250, 350, 450, 600):
+        code, out, err = iosnav.idb("ui", "describe-point", "200", str(y), "--json")
+        try:
+            e = json.loads(out) if code == 0 and out.strip() else {}
+        except ValueError:
+            e = {}
+        lab = e.get("AXLabel") if isinstance(e, dict) else None
+        val = e.get("AXValue") if isinstance(e, dict) else None
+        typ = e.get("type") if isinstance(e, dict) else None
+        say(f"  point 200,{y}: code={code} type={typ} label={lab!r} value={val!r}")
+        found.append(f"{y}:{typ}:{lab}")
+    measure("summary points", "|".join(found))
     ok = home(BACK)
     page("home after the summary", ok)
 
