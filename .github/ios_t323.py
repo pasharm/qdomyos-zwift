@@ -15,12 +15,14 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from iosnav import init, shot, wait_for, tap, page, summary, dismiss_alerts, tree, say  # noqa: E402
+from iosnav import init, shot, wait_for, tap, page, summary, dismiss_alerts, tree, say, find  # noqa: E402
 
 init(*sys.argv[1:5])
 CASE = sys.argv[5] if len(sys.argv) > 5 else "classic"
-# the menu button of the toolbar: "Main menu" in the modern look, its text "◄" in the classic one (ios_t785.py)
-MENU = "◄" if CASE == "classic" else "Main menu"
+# the menu button of the toolbar: "Main menu" in the modern look; in the classic one it depends on the build -
+# "◄" (run 46989057716 on 30dec68d0, ios_t785.py), "Main menu" with master merged (ios_t851.py; run 48020355042:
+# "not found: '◄'") - so the one in the tree, looked up once the home page is there (below)
+MENU = "Main menu"
 # as the workflow writes it into the plist; a part of it is enough (the bridge cuts the last character)
 SECRET = "T323SECRETXY"
 PART = SECRET[:8]
@@ -41,6 +43,9 @@ def leaks(t):
 dismiss_alerts()
 ok = wait_for("Lap", exact=True)
 page("home", ok)
+if ok and CASE == "classic" and find(MENU, exact=True) is None and find("◄", exact=True) is not None:
+    MENU = "◄"
+say(f"menu button: {MENU!r}")
 ok = ok and tap(MENU, "Settings") and tap("Settings", "General Options")
 page("settings", ok)
 # the accordion opens; its fields are in the tree at once (on the screen or below it)
