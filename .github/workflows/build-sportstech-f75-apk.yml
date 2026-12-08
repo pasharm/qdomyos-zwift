@@ -27,7 +27,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          sha=$(gh api "repos/$GITHUB_REPOSITORY/pulls/5324" --jq '
+          sha=$(gh api "repos/cagnulein/qdomyos-zwift/pulls/5324" --jq '
             select(.state == "open" and .head.repo.full_name == .base.repo.full_name and
               .head.ref == "feat/sportstech-f75-android-serial") | .head.sha')
           [[ "$sha" =~ ^[0-9a-f]{40}$ ]]
@@ -37,6 +37,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
+          repository: cagnulein/qdomyos-zwift
           ref: ${{ steps.source.outputs.sha }}
           persist-credentials: false
           submodules: false
