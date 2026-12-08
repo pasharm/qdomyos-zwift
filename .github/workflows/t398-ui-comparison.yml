@@ -1,5 +1,5 @@
 # Test only (T-398): the author's before/after comparison for the Thai translation PR -
-# master 6c018fb55 (run 47950750949 of test/t398-base) against the PR translation (run 47974500025 of test/t398),
+# master 6c018fb55 (run 47950750949 of test/t398-base) against the PR translation (run 47974733819 of test/t398),
 # 100 % and 170 % text.
 name: T-398 UI comparison
 on:
@@ -21,8 +21,8 @@ jobs:
       before_run: '47950750949'
       before_sha: '759409f0d8cec7cae3aaf23fab75b86ae83cc502'
       before_source_sha: '759409f0d8cec7cae3aaf23fab75b86ae83cc502'
-      after_run: '47974500025'
-      after_sha: '254ba9da174c0e095690f7cfba44b9057922b785'
-      after_source_sha: '254ba9da174c0e095690f7cfba44b9057922b785'
+      after_run: '47974733819'
+      after_sha: 'e091ead92f7947ac23c0041a34d9849f67abee1b'
+      after_source_sha: 'e091ead92f7947ac23c0041a34d9849f67abee1b'
       api_level: 36
       font_scale: ${{ matrix.font_scale }}
