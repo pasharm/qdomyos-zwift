@@ -3760,7 +3760,7 @@ Các câu hỏi sau sẽ giúp tùy chỉnh QZ theo thiết bị và mục tiêu
     </message>
     <message>
         <source>Pause</source>
-        <translation>Tạm dừng</translation>
+        <translation>Nghỉ</translation>
     </message>
     <message>
         <source>Rec.</source>
@@ -4179,7 +4179,7 @@ Các câu hỏi sau sẽ giúp tùy chỉnh QZ theo thiết bị và mục tiêu
     <message>
         <source>Paused</source>
         <extracomment>Android 16 Live Update: the status bar chip while the workout is paused. At most 7 characters, else the chip shows only the icon</extracomment>
-        <translation>Đã tạm dừng</translation>
+        <translation>Nghỉ</translation>
     </message>
     <message>
         <source>Odometer (m)</source>
