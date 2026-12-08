@@ -32,12 +32,20 @@ rec_start() {
   REC_NAME=$1
   adb shell "rm -f /sdcard/rec.mp4" < /dev/null > /dev/null 2>&1
   adb shell "screenrecord --time-limit 175 /sdcard/rec.mp4" < /dev/null > /dev/null 2>&1 &
+  REC_PID=$!
   sleep 1
 }
 rec_stop() {
+  local i
   [ -n "$REC_NAME" ] || return 0
   adb shell "pkill -INT screenrecord" < /dev/null > /dev/null 2>&1
-  sleep 3
+  # the mp4 is finished only when screenrecord exits: wait for the adb shell that runs it (up to 20 s)
+  for i in $(seq 1 20); do
+    kill -0 "$REC_PID" 2> /dev/null || break
+    sleep 1
+  done
+  kill -0 "$REC_PID" 2> /dev/null && near video "$REC_NAME: screenrecord still running after 20 s"
+  sleep 1
   mkdir -p dumps/video
   adb pull /sdcard/rec.mp4 "dumps/video/$REC_NAME.mp4" < /dev/null > /dev/null 2>&1
   if [ -s "dumps/video/$REC_NAME.mp4" ]; then
@@ -80,14 +88,19 @@ ro_case() {
   rec_start "$c-1-home"
   survey_page "$c-home" 6
   ro_seen "survey-$c-home-1" home
+  # Start and Pause have no Romanian on master (homeform, unfinished without text); Pause - if the fake bike
+  # starts a workout
+  ro_word "survey-$c-home-1" '^(Start|Pause)$' '^(Pornește|Pauză)$' 'Start on the home page'
   if [ -n "$zoom" ]; then rec_stop; return 0; fi
-  rec_start "$c-2-menu-settings"
+  rec_start "$c-2-menu"
   open_drawer "$SET_ENTRY_RX" || { rec_stop; return 1; }
   settle
   shot "$c-menu"
   ro_seen "$c-menu" menu
   ro_word "$c-menu" '^Settings$' '^Setări$' 'menu entry Settings'
   tap_ui "$SET_ENTRY_RX" "$SET_PAGE_RX" || { rec_stop; return 1; }
+  # the survey of 8 screens takes ~2-3 min: its own recording, under the 175 s of screenrecord
+  rec_start "$c-3-settings"
   survey_page "$c-settings" 8
   ro_seen "survey-$c-settings-1" settings
   ro_word "survey-$c-settings-1" '^General Options$' '^Opțiuni generale$' 'section General Options'
