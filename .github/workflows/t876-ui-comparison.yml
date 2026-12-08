@@ -1,0 +1,27 @@
+# Test only (T-876): the author's before/after comparison for the Vietnamese translation PR -
+# master 6c018fb55 (run 47946680170) against the PR branch (run 47947400473), 100 % and 170 % text.
+name: T-876 UI comparison
+on:
+  push:
+    branches:
+      - 'test/t876-uicmp'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  compare:
+    strategy:
+      fail-fast: false
+      matrix:
+        font_scale: [1.0, 1.7]
+    uses: ./.github/workflows/ui-comparison.yml
+    with:
+      scenario: translation_vi
+      before_run: '47946680170'
+      before_sha: 'bdcfd569989433132124f222d4af64b072958133'
+      before_source_sha: 'bdcfd569989433132124f222d4af64b072958133'
+      after_run: '47947400473'
+      after_sha: 'c7cbb3b811ab48a6a1d24d34a31c2c548e66be3d'
+      after_source_sha: 'c7cbb3b811ab48a6a1d24d34a31c2c548e66be3d'
+      api_level: 36
+      font_scale: ${{ matrix.font_scale }}
