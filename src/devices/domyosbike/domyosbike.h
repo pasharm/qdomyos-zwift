@@ -99,6 +99,23 @@ class domyosbike : public bike {
     QDateTime lastRefreshCharacteristicChanged = QDateTime::currentDateTime();
     bool firstCharacteristicChanged = true;
 
+    // power reported by the console in bytes 4-5 of the F0 BC frame; consoles without a power
+    // reading always send 0 there, so the resistance/cadence formula is used until one is non-zero
+    uint16_t consolePower = 0;
+    bool consolePowerAvailable = false;
+    // ERG with the console power (resistanceFromPowerRequest): F0 BC frames received and since the console level
+    // changed; the last step (request, level, frame) and the level it left with its power, cadence and frame
+    int consoleFrames = 0;
+    int consoleLevelFrames = 0;
+    double consoleLastLevel = -1;
+    resistance_t ergStepRequest = -1;
+    double ergStepLevel = -1;
+    int ergStepFrame = 0;
+    double ergPreviousLevel = -1;
+    uint16_t ergPreviousPower = 0;
+    double ergPreviousCadence = 0;
+    int ergPreviousFrame = 0;
+
     enum _BIKE_TYPE {
         CHANG_YOW,
         TELINK,

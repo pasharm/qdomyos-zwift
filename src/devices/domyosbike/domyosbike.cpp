@@ -446,6 +446,15 @@ void domyosbike::characteristicChanged(const QLowEnergyCharacteristic &character
 
     double distance = GetDistanceFromPacket(value);
 
+    // EB900B consoles report their own power here; Domyos 500 and older consoles always send 0
+    if ((uint8_t)value.at(4) != 0xFF) { // same startup 0xFFFF guard as the calories
+        consolePower = (((uint8_t)value.at(4)) << 8) | ((uint8_t)value.at(5));
+        if (consolePower > 0 && !consolePowerAvailable) {
+            consolePowerAvailable = true;
+            qDebug() << QStringLiteral("console power available, using it instead of the resistance formula");
+        }
+    }
+
     double ucadence = ((uint8_t)value.at(9));
     double cadenceFilter =
         settings.value(QZSettings::domyos_bike_cadence_filter, QZSettings::default_domyos_bike_cadence_filter)
@@ -468,6 +477,13 @@ void domyosbike::characteristicChanged(const QLowEnergyCharacteristic &character
     }
     emit resistanceRead(Resistance.value());
     m_pelotonResistance = (Resistance.value() * 100) / max_resistance;
+
+    if (Resistance.value() != consoleLastLevel) {
+        consoleLastLevel = Resistance.value();
+        consoleLevelFrames = 0;
+    }
+    consoleLevelFrames++;
+    consoleFrames++;
 
     bool disable_hr_frommachinery =
         settings.value(QZSettings::heart_ignore_builtin, QZSettings::default_heart_ignore_builtin).toBool();
@@ -845,6 +861,89 @@ resistance_t domyosbike::pelotonToBikeResistance(int pelotonResistance) {
 resistance_t domyosbike::resistanceFromPowerRequest(uint16_t power) {
     qDebug() << QStringLiteral("resistanceFromPowerRequest") << currentCadence().value();
 
+    // The formula below does not match the power the console reports, and how the console power grows from level
+    // to level is not known, so with the console power move one console level at a time towards the target.
+    // bike::changePower() calls this only outside the ERG filter, and often (every 50-250 ms), so:
+    // - a step is repeated until the console shows the new level (or 10 frames pass);
+    // - the next step comes after 5 frames (~1.5 s) at the same level: the console refreshes its power about
+    //   every third frame and 1-3 frames after a level change (EB900B logs in the upstream issues);
+    // - do not go back to the level just left unless its power, at about the same cadence, was closer to the
+    //   target: otherwise a target between two levels would toggle the resistance every step;
+    // - otherwise, and while the pedals stand still, keep the level the console shows (also one set with its
+    //   buttons).
+    // The value returned is a request for bike::changeResistance(), which applies difficulty, gears and the ERG
+    // limits: ergLevelFromRequest repeats that and update()'s 1..max_resistance bound, so the steps are counted in
+    // console levels.
+    const double level = currentResistance().value();
+    if (consolePowerAvailable && level >= 1) {
+        QSettings settings;
+        const double ergUp =
+            settings.value(QZSettings::zwift_erg_resistance_up, QZSettings::default_zwift_erg_resistance_up).toDouble();
+        const double ergDown = settings
+                                   .value(QZSettings::zwift_erg_resistance_down,
+                                          QZSettings::default_zwift_erg_resistance_down)
+                                   .toDouble();
+        const double gearModifier = applyGearModifier() ? gearsModifier() : 0.0;
+        auto ergLevelFromRequest = [&](resistance_t r) -> double {
+            double v = (r * m_difficult) + gearModifier;
+            if (v > ergUp) {
+                v = (resistance_t)ergUp;
+            } else if (v < ergDown) {
+                v = (resistance_t)ergDown;
+            }
+            return qBound((resistance_t)1, (resistance_t)v, max_resistance);
+        };
+        // requests up to this give every level even with a low difficulty gain
+        const resistance_t ergMaxRequest = 200;
+        // the console still shows the level the last step left (a button press cancels the step)
+        if (ergStepRequest >= 1 && level == ergPreviousLevel && consoleFrames - ergStepFrame < 10) {
+            return ergStepRequest;
+        }
+        // the request that keeps the current level: the last one if it gives this level, otherwise the one giving
+        // the closest level (with a difficulty gain some levels cannot be requested)
+        resistance_t keep = -1;
+        double keepLevel = 0;
+        if (lastRawRequestedResistanceValue >= 1 && ergLevelFromRequest(lastRawRequestedResistanceValue) == level) {
+            keep = lastRawRequestedResistanceValue;
+            keepLevel = level;
+        }
+        resistance_t step = -1;
+        double stepLevel = level;
+        const int direction = consolePower < power ? 1 : -1;
+        for (resistance_t r = 1; r <= ergMaxRequest; r++) {
+            const double l = ergLevelFromRequest(r);
+            if (keep < 1 || qAbs(l - level) < qAbs(keepLevel - level)) {
+                keep = r;
+                keepLevel = l;
+            }
+            if ((l - level) * direction > 0 && (step < 1 || qAbs(l - level) < qAbs(stepLevel - level))) {
+                step = r;
+                stepLevel = l;
+            }
+        }
+        if (consolePower == 0 || currentCadence().value() <= 0 || consoleLevelFrames < 5 || consolePower == power ||
+            step < 1) { // step < 1: max_resistance, 1 or an ERG limit in the way
+            return keep;
+        }
+        if (stepLevel == ergPreviousLevel && consoleFrames - ergPreviousFrame < 100 &&
+            qAbs(currentCadence().value() - ergPreviousCadence) <= 5 &&
+            qAbs((double)ergPreviousPower - power) >= qAbs((double)consolePower - power)) {
+            qDebug() << QStringLiteral("ERG: level") << level << consolePower << QStringLiteral("W is closer to")
+                     << power << QStringLiteral("than level") << stepLevel << ergPreviousPower << QStringLiteral("W");
+            return keep;
+        }
+        ergPreviousLevel = level;
+        ergPreviousPower = consolePower;
+        ergPreviousCadence = currentCadence().value();
+        ergPreviousFrame = consoleFrames;
+        ergStepRequest = step;
+        ergStepLevel = stepLevel;
+        ergStepFrame = consoleFrames;
+        qDebug() << QStringLiteral("ERG: console power") << consolePower << QStringLiteral("target") << power
+                 << QStringLiteral("level") << level << QStringLiteral("->") << stepLevel;
+        return step;
+    }
+
     for (resistance_t i = 1; i < max_resistance; i++) {
         if (wattsFromResistance(i) <= power && wattsFromResistance(i + 1) >= power) {
             return i;
@@ -924,6 +1023,10 @@ uint16_t domyosbike::watts() {
     // const resistance_t max_resistance = 15;
     // ref
     // https://translate.google.com/translate?hl=it&sl=en&u=https://support.wattbike.com/hc/en-us/articles/115001881825-Power-Resistance-and-Cadence-Tables&prev=search&pto=aue
+
+    if (consolePowerAvailable) {
+        return consolePower;
+    }
 
     if (currentCadence().value() <= 0) {
         return 0;
