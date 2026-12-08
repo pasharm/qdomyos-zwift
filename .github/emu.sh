@@ -9,7 +9,10 @@
 # (font_scale 1.7, the textZoom of the WebView): the wheels and the buttons inside the screen; hal - the
 # accessibility action of a screen reader (ACTION_SCROLL_FORWARD on the slider "min") turns the minutes;
 # htl (API 33+) - the real TalkBack on the wheel, told (what it says).
-# Not here (the phone): the gesture of TalkBack that adjusts a slider, iOS (the simulator of the iOS job).
+# Not here (the phone): iOS (the simulator of the iOS job).
+# The sides do not look at each other: each on its own emulator (the editor cases took 2-4 min in the T-595 run
+# 44731988328; 10 cases of both sides in one job would come near the limit of 48 min)
+# emu-split: sides
 
 . .github/lib.sh
 . .github/qz.sh
