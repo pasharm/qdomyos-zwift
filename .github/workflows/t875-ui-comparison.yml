@@ -1,5 +1,5 @@
 # Test only (T-875): the author's before/after comparison for the Indonesian translation PR -
-# master 6c018fb55 (run 47946680170) against the PR branch (run 47949784787), 100 % and 170 % text.
+# master 6c018fb55 (run 47946680170) against the PR branch (run 47961701626), 100 % and 170 % text.
 name: T-875 UI comparison
 on:
   push:
@@ -20,8 +20,8 @@ jobs:
       before_run: '47946680170'
       before_sha: 'bdcfd569989433132124f222d4af64b072958133'
       before_source_sha: 'bdcfd569989433132124f222d4af64b072958133'
-      after_run: '47949784787'
-      after_sha: 'a8c31b5cf4069bbbf55d7693661aadc66f449343'
-      after_source_sha: 'a8c31b5cf4069bbbf55d7693661aadc66f449343'
+      after_run: '47961701626'
+      after_sha: '019ad31c8a2fcbe1be24b50b76812e7f7e78802c'
+      after_source_sha: '019ad31c8a2fcbe1be24b50b76812e7f7e78802c'
       api_level: 36
       font_scale: ${{ matrix.font_scale }}
