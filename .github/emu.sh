@@ -26,21 +26,48 @@ thai_check() {
   expect "$1" "$THAI_RX" 'Thai text on the screen'
 }
 
+# rec_start <name> / rec_stop: screenrecord into rec/<name>.mp4 for the before/after video of the PR (Visual
+# validation, docs/android-testing/visual-pr-validation.md of master). screenrecord stops by itself at 180 s and a
+# case takes up to ~250 s (T-398 run 47939860850), so a case is two recordings: start, home and menu; settings
+REC_PID=
+REC_NAME=
+rec_start() {
+  mkdir -p rec
+  REC_NAME=$1
+  adb shell rm -f "/sdcard/$1.mp4" < /dev/null > /dev/null 2>&1
+  adb shell screenrecord --time-limit 175 "/sdcard/$1.mp4" < /dev/null > /dev/null 2>&1 &
+  REC_PID=$!
+  emu_sleep 1
+}
+rec_stop() {
+  [ -n "$REC_PID" ] || return 0
+  adb shell pkill -INT screenrecord < /dev/null > /dev/null 2>&1
+  wait "$REC_PID" 2>/dev/null
+  emu_sleep 2
+  adb pull "/sdcard/$REC_NAME.mp4" "rec/$REC_NAME.mp4" < /dev/null > /dev/null 2>&1 \
+    && say "rec $REC_NAME: $(wc -c < "rec/$REC_NAME.mp4") bytes" || near rec "$REC_NAME: no recording"
+  REC_PID=
+}
+
 th_case() {
   local c=$1 zoom=$2
   shift 2
-  start_case "$c" "$@" app_language=th applewatch_fakedevice=true || return 1
+  rec_start "$c-1"
+  start_case "$c" "$@" app_language=th applewatch_fakedevice=true || { rec_stop; return 1; }
   survey_page "$c-home" 6
   # survey frames are numbered by seq -w: no leading zero below 10 frames
   thai_check "survey-$c-home-1"
-  [ -n "$zoom" ] && return 0
-  open_drawer "$SET_ENTRY_RX" || return 1
+  if [ -n "$zoom" ]; then rec_stop; return 0; fi
+  open_drawer "$SET_ENTRY_RX" || { rec_stop; return 1; }
   settle
   shot "$c-menu"
   thai_check "$c-menu"
-  tap_ui "$SET_ENTRY_RX" "$SET_PAGE_RX" || return 1
+  rec_stop
+  rec_start "$c-2"
+  tap_ui "$SET_ENTRY_RX" "$SET_PAGE_RX" || { rec_stop; return 1; }
   survey_page "$c-settings" 8
   thai_check "survey-$c-settings-1"
+  rec_stop
 }
 
 emu_init
