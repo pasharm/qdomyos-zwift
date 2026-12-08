@@ -1,5 +1,5 @@
 # Test only (T-876): the author's before/after comparison for the Vietnamese translation PR -
-# master f912a17db (run 48012981159) against the PR branch (run 48012986851), 100 % and 170 % text.
+# master f912a17db (run 48012981159) against the PR branch (run 48022675885), 100 % and 170 % text.
 name: T-876 UI comparison
 on:
   push:
@@ -20,8 +20,8 @@ jobs:
       before_run: '48012981159'
       before_sha: '5ed4ca723e12163efc9c781fd6360ee8fc81b163'
       before_source_sha: '5ed4ca723e12163efc9c781fd6360ee8fc81b163'
-      after_run: '48012986851'
-      after_sha: '3d2bc33823d08aeaedd5fa65deb78b5a3e911851'
-      after_source_sha: '3d2bc33823d08aeaedd5fa65deb78b5a3e911851'
+      after_run: '48022675885'
+      after_sha: '3365d3e73919bcf3f42eb06c42686b7dca9a4ecd'
+      after_source_sha: '3365d3e73919bcf3f42eb06c42686b7dca9a4ecd'
       api_level: 36
       font_scale: ${{ matrix.font_scale }}
