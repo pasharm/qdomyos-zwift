@@ -101,6 +101,9 @@ inline double power(Model model, int rpm, int resistance) {
     if (rpm <= 0) {
         return 0.0;
     }
+    if (model == Model::Lit && rpm < 10) {
+        rpm = 10; // the app reads the 10 RPM column of lit_watt.json for 1-9 RPM
+    }
     const double(*table)[16] = model == Model::Boom ? detail::boomPower : detail::litPower;
     double resistanceFraction = 0.0;
     double rpmFraction = 0.0;

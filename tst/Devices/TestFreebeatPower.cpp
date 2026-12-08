@@ -24,6 +24,8 @@ TEST(FreebeatPower, InterpolatesBetweenGridNodes) {
 TEST(FreebeatPower, HandlesLimits) {
     EXPECT_EQ(freebeat::power(freebeat::Model::Lit, 0, 50), 0.0);
     EXPECT_EQ(freebeat::power(freebeat::Model::Boom, -5, 50), 0.0);
+    // Lit: the app uses the 10 RPM value for 1-9 RPM.
+    EXPECT_NEAR(freebeat::power(freebeat::Model::Lit, 1, 100), freebeat::power(freebeat::Model::Lit, 10, 100), 0.001);
     EXPECT_NEAR(freebeat::power(freebeat::Model::Boom, 80, 0), freebeat::power(freebeat::Model::Boom, 80, 1), 0.001);
     EXPECT_NEAR(freebeat::power(freebeat::Model::Boom, 80, 150), freebeat::power(freebeat::Model::Boom, 80, 100),
                 0.001);
