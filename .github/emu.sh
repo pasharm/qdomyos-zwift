@@ -55,7 +55,7 @@ fi_case() {
   start_case "$c" "$@" app_language=fi applewatch_fakedevice=true || return 1
   rec_start "$c-1-home"
   survey_page "$c-home" 6
-  fi_check "survey-$c-home-01"
+  fi_check "survey-$c-home-1"
   if [ -n "$zoom" ]; then rec_stop; return 0; fi
   rec_start "$c-2-menu-settings"
   open_drawer "$SET_ENTRY_RX" || { rec_stop; return 1; }
@@ -64,7 +64,7 @@ fi_case() {
   fi_check "$c-menu"
   tap_ui "$SET_ENTRY_RX" "$SET_PAGE_RX" || { rec_stop; return 1; }
   survey_page "$c-settings" 8
-  fi_check "survey-$c-settings-01"
+  fi_check "survey-$c-settings-1"
   rec_stop
 }
 
@@ -79,14 +79,14 @@ wiz_case() {
   tap_ui "$WIZ_ENTRY_RX" '^(Welcome to QZ|Tervetuloa QZ:aan)$' || { rec_stop; return 1; }
   settle
   survey_page "$c-wiz-welcome" 2
-  fi_check "survey-$c-wiz-welcome-01"
+  fi_check "survey-$c-wiz-welcome-1"
   tap_ui '^(Start|Aloita)$' '^(How can I help you\?|Miten voin auttaa\?)$' --first || { rec_stop; return 1; }
   settle
   shot "$c-wiz-help"
   tap_ui '^(First-time setup|Ensimmäinen määritys)$' "^(What's your fitness device\\?|Mikä kuntolaite sinulla on\\?)$" || { rec_stop; return 1; }
   settle
   survey_page "$c-wiz-device" 2
-  fi_check "survey-$c-wiz-device-01"
+  fi_check "survey-$c-wiz-device-1"
   rec_stop
 }
 
