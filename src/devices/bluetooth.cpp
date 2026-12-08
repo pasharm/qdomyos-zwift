@@ -2735,12 +2735,15 @@ void bluetooth::deviceDiscovered(const QBluetoothDeviceInfo &device) {
 						(b.name().toUpper().startsWith("RCR-")) || // Van Rysel RCR (Decathlon)
 						(b.name().toUpper().startsWith(QStringLiteral("S-30"))) || // Salter S-30
 						!b.name().compare(ftms_bike, Qt::CaseInsensitive) || (b.name().toUpper().startsWith("SMB1")) ||
+                        (b.name().toUpper().startsWith("AB350S-")) || (b.name().toUpper().startsWith("AB400S-")) || // Bodytone Active Bike 350/400
+                        (b.name().toUpper().startsWith("AB500SMS-")) || !b.name().compare(QStringLiteral("AB500SMS"), Qt::CaseInsensitive) || // Bodytone Active Bike 500, as in ftmsbike.cpp
                         (b.name().toUpper().startsWith("UBIKE FTMS")) || (b.name().toUpper().startsWith("INRIDE")) ||
                         (b.name().toUpper().startsWith("INCONDI")) || // inCondi S150i
                         (b.name().toUpper().startsWith("YPBM") && b.name().length() == 10) ||
-                        QRegularExpression(QStringLiteral("^XQ\\d{10}$"), QRegularExpression::CaseInsensitiveOption)
-                            .match(b.name())
-                            .hasMatch()) &&
+                        (QRegularExpression(QStringLiteral("^XQ\\d{10}$"), QRegularExpression::CaseInsensitiveOption)
+                             .match(b.name())
+                             .hasMatch() &&
+                         !b.name().toUpper().startsWith(QStringLiteral("XQ01")))) && // XQ01: Volava treadmill, not a bike
                         !QRegularExpression(QStringLiteral("^ADIDAS\\d{4,}$"), QRegularExpression::CaseInsensitiveOption)
                             .match(b.name())
                             .hasMatch() &&
@@ -2885,6 +2888,7 @@ void bluetooth::deviceDiscovered(const QBluetoothDeviceInfo &device) {
                         (b.name().toUpper().startsWith("MISURO B+")) ||
                         (b.name().toUpper().startsWith("TOUR 600")) ||
                         (b.name().toUpper().startsWith("SMART+ #")) ||
+                        (b.name().toUpper().startsWith("PHANTOM+ #")) || // BODY BIKE Phantom+, same module as SMART+
                         (b.name().toUpper().startsWith(QStringLiteral("QD")) && b.name().length() == 2) ||
                         (b.name().toUpper().startsWith(QStringLiteral("RM")) && b.name().length() == 2) ||
                         (b.name().toUpper().startsWith(QStringLiteral("DR")) && b.name().length() == 2) ||
@@ -3178,6 +3182,7 @@ void bluetooth::deviceDiscovered(const QBluetoothDeviceInfo &device) {
                 apexBike->deviceDiscovered(b);
                 this->signalBluetoothDeviceConnected(apexBike);
             } else if (b.name().toUpper().startsWith(QStringLiteral("XQ")) && b.name().length() == 12 &&
+                       !b.name().toUpper().startsWith(QStringLiteral("XQ01")) && // XQ01: Volava treadmill, not a bike
                        !volavaBike && filter) {
                 this->setLastBluetoothDevice(b);
                 this->stopDiscovery();
