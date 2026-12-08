@@ -7563,7 +7563,7 @@ IMPORTANT NOTES:
 - Disable Average on 3rd party apps (Rouvy/Zwift/MyWhoosh etc) or select 1sec in the app!
 - Need to use QZ in bridge mode!
 - For Elite home trainers or those who have a race mode (10hz), if it&apos;s not sufficient for some users, using Elite/Hometrainer smoothing in addition to QZ smoothing will improve it.</source>
-        <translation>Jika daya/watt yang dikirim alat latihan ke QZ sangat berfluktuasi, pengaturan ini membuat grafik zona daya lebih halus. Juga berguna untuk pedal power meter. Menggunakan rata-rata harmonik yang meredam lonjakan daya lebih baik daripada rata-rata aritmetika. Jika ada pembacaan bernilai 0, daya langsung menjadi 0. Bawaan: Nonaktif.
+        <translation>Jika daya/watt yang dikirim alat latihan ke QZ sangat berfluktuasi, pengaturan ini membuat grafik zona daya lebih halus. Juga berguna untuk pedal power meter. Menggunakan rata-rata harmonik yang meredam lonjakan daya lebih baik daripada rata-rata aritmetika. Jika ada pembacaan bernilai 0, daya langsung menjadi 0. Bawaan: nonaktif.
 
 CATATAN PENTING:
 - Jangan aktifkan rata-rata/penghalusan di konfigurasi home trainer untuk home trainer standar yang bekerja pada 1 Hz (tanpa mode balapan)
@@ -9266,7 +9266,7 @@ Bawaan: A = -0.96, B = 1.33</translation>
     </message>
     <message>
         <source>On the Charts page, on the live chart of the main screen and in the charts of the workout email, draw the power, cadence and speed lines as a moving average over the chosen window instead of the raw second-by-second values. On the live chart it is the average of the last seconds up to each point. Auto: 3 seconds during the workout; after Stop 3 seconds plus 2 for every full 30 minutes of the workout, up to 15. Averages, maximums, zones, the power distribution and the FIT file still use the raw values. Default is Off.</source>
-        <translation>Pada halaman Grafik, grafik langsung di layar utama, dan grafik dalam email latihan, tampilkan garis daya, kadens, dan kecepatan sebagai rata-rata bergerak selama jendela waktu yang dipilih, bukan nilai mentah per detik. Grafik langsung menggunakan rata-rata beberapa detik terakhir hingga tiap titik. Otomatis: 3 detik selama latihan; setelah Berhenti, 3 detik ditambah 2 untuk setiap 30 menit penuh latihan, hingga 15. Rata-rata, maksimum, zona, distribusi daya, dan berkas FIT tetap memakai nilai mentah. Bawaan: Nonaktif.</translation>
+        <translation>Pada halaman Grafik, grafik langsung di layar utama, dan grafik dalam email latihan, tampilkan garis daya, kadens, dan kecepatan sebagai rata-rata bergerak selama jendela waktu yang dipilih, bukan nilai mentah per detik. Grafik langsung menggunakan rata-rata beberapa detik terakhir hingga tiap titik. Otomatis: 3 detik selama latihan; setelah Berhenti, 3 detik ditambah 2 untuk setiap 30 menit penuh latihan, hingga 15. Rata-rata, maksimum, zona, distribusi daya, dan berkas FIT tetap memakai nilai mentah. Bawaan: nonaktif.</translation>
     </message>
     <message>
         <source>Virtual Gearing Profile</source>
