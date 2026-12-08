@@ -238,6 +238,9 @@ jobs:
             /usr/libexec/PlistBuddy -c 'Add :log_debug bool true' "$PREFS"
             /usr/libexec/PlistBuddy -c "Add :ui_modern bool $MODERN" "$PREFS"
             /usr/libexec/PlistBuddy -c 'Add :ui_theme_mode string light' "$PREFS"
+            # the case of T-323: a saved password of the Garmin Password field (echoMode Password) - ios_t323.py
+            # looks for it in the tree
+            /usr/libexec/PlistBuddy -c 'Add :garmin_password string T323SECRETXY' "$PREFS"
             plutil -p "$PREFS" > "out/defaults-$LOOK.txt" 2>&1 || true
             grep -q '"applewatch_fakedevice" => 1' "out/defaults-$LOOK.txt" || { echo "!! $LOOK: applewatch_fakedevice not in the plist"; FAIL=1; }
             grep -q "\"ui_modern\" => $([ "$MODERN" = true ] && echo 1 || echo 0)" "out/defaults-$LOOK.txt" || { echo "!! $LOOK: ui_modern not in the plist"; FAIL=1; }
@@ -265,6 +268,15 @@ jobs:
             python .github/ios_t851.py "$IDB" "$UDID" out "$SIDE-$LOOK" "$LOOK" "$DATA" "$PWD/out/$LOOK.stderr.txt" > "out/$LOOK.walk.txt" 2>&1 || RC=$?
             cat "out/$LOOK.walk.txt"
             [ "$RC" = 0 ] || { echo "!! $LOOK walk: code $RC (see $LOOK.walk.txt)"; FAIL=1; }
+            # the case of T-323: the app afresh (the walk of T-851 ends anywhere), then the password scenario
+            perl -e 'alarm shift; exec @ARGV' 120 \
+              xcrun simctl launch --terminate-running-process "$UDID" "$BID" || echo "pw launch failed: $?"
+            sleep 20
+            RC=0
+            python .github/ios_t323.py "$IDB" "$UDID" out "$SIDE-$LOOK-pw" "$LOOK" > "out/$LOOK.pw.txt" 2>&1 || RC=$?
+            cat "out/$LOOK.pw.txt"
+            [ "$RC" = 0 ] || { echo "!! $LOOK password walk: code $RC (see $LOOK.pw.txt)"; FAIL=1; }
+            grep -a -E "^(SUMMARY|.* LEAK |.* ROW )" "out/$LOOK.pw.txt" | tee -a "$GITHUB_STEP_SUMMARY" || true
             mkdir -p "out/logs-$LOOK"
             find "$DATA" -name "debug-*.log" -exec cp {} "out/logs-$LOOK/" \; || true
             grep -a -E "^A11Y" "out/$LOOK.stderr.txt" > "out/a11y-$LOOK.txt" || true
