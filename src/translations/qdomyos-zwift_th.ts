@@ -7044,7 +7044,7 @@ Please enter it below:</source>
     </message>
     <message>
         <source>Multiplier applied to the step count calculated from cadence for calibration. Increase above 1.0 to count more steps, decrease below 1.0 to count fewer steps. Default is 1.0.</source>
-        <translation>ตัวคูณสำหรับปรับ​เทียบจำนวนก้าวที่​คำนวณจากแคเดนซ์ ตั้งมากกว่า 1.0 เพื่อนับก้าวมากขึ้น ตั้งน้อยกว่า 1.0 เพื่อนับก้าวน้อยลง ค่าเริ่มต้น: 1.0</translation>
+        <translation>ตัวคูณสำหรับ​ปรับเทียบจำนวน​ก้าวที่คำนวณจาก​แคเดนซ์ ตั้งมากกว่า 1.0 เพื่อนับก้าวมากขึ้น ตั้งน้อยกว่า 1.0 เพื่อนับก้าวน้อยลง ค่าเริ่มต้น: 1.0</translation>
     </message>
     <message>
         <source>Inclination Overrides</source>
@@ -9149,7 +9149,7 @@ Default: A = -0.96, B = 1.33</source>
     </message>
     <message>
         <source>Steering Calibration (Use values from Steering Tile with default calibration)</source>
-        <translation>การปรับเทียบ​การบังคับเลี้ยว (ใช้ค่าจากไทล์ “มุมบังคับเลี้ยว” เมื่อใช้การปรับ​เทียบเริ่มต้น)</translation>
+        <translation>การปรับเทียบ​การบังคับเลี้ยว (ใช้ค่าจากไทล์ “มุมบังคับเลี้ยว” เมื่อใช้การ​ปรับเทียบเริ่มต้น)</translation>
     </message>
     <message>
         <source>Unadjusted steering angle that is 100% left.</source>
@@ -9668,7 +9668,7 @@ Default: A = -0.96, B = 1.33</source>
     </message>
     <message>
         <source>Allows you to sync resistance and cadence target changes with the Peloton coach’s callouts. If the targets are changing in QZ after the coach’s callouts, use the ‘+’ button to add seconds (essentially speeding QZ up). Use the ‘-’ button to slow QZ down. Use this tile in conjunction with the Remaining Time/Row tile (see below).</source>
-        <translation>ซิงค์การเปลี่ยน​แรงต้านและ​แคเดนซ์เป้าหมาย​ให้ตรงกับคำบอก​ของครูฝึก Peloton หากเป้าหมายใน QZ เปลี่ยนช้ากว่าคำ​บอกของครูฝึก ให้ใช้ปุ่ม ‘+’ เพื่อเพิ่มวินาที (เท่ากับเร่ง QZ ให้เร็วขึ้น) ใช้ปุ่ม ‘-’ เพื่อทำให้ QZ ช้าลง ใช้ไทล์นี้ร่วมกับไทล์ “เวลาที่เหลือของ​ช่วง” (ดูด้านล่าง)</translation>
+        <translation>ซิงค์การเปลี่ยน​แรงต้านและ​แคเดนซ์เป้าหมาย​ให้ตรงกับคำบอก​ของครูฝึก Peloton หากเป้าหมายใน QZ เปลี่ยนช้ากว่า​คำบอกของครูฝึก ให้ใช้ปุ่ม ‘+’ เพื่อเพิ่มวินาที (เท่ากับเร่ง QZ ให้เร็วขึ้น) ใช้ปุ่ม ‘-’ เพื่อทำให้ QZ ช้าลง ใช้ไทล์นี้ร่วมกับไทล์ “เวลาที่เหลือของ​ช่วง” (ดูด้านล่าง)</translation>
     </message>
     <message>
         <source>Peloton Remaining</source>
