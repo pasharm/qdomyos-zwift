@@ -25,20 +25,47 @@ fi_check() {
   expect "$1" "$FI_RX" 'Finnish text on the screen'
 }
 
+# Video for the PR "Visual validation" (docs/android-testing/visual-pr-validation.md of master): one recording per
+# part of a case, under 180 s (the limit of screenrecord); saved in dumps/video/ - a folder the workflow uploads.
+REC_NAME=""
+rec_start() {
+  rec_stop
+  REC_NAME=$1
+  adb shell "rm -f /sdcard/rec.mp4" < /dev/null > /dev/null 2>&1
+  adb shell "screenrecord --time-limit 175 /sdcard/rec.mp4" < /dev/null > /dev/null 2>&1 &
+  sleep 1
+}
+rec_stop() {
+  [ -n "$REC_NAME" ] || return 0
+  adb shell "pkill -INT screenrecord" < /dev/null > /dev/null 2>&1
+  sleep 3
+  mkdir -p dumps/video
+  adb pull /sdcard/rec.mp4 "dumps/video/$REC_NAME.mp4" < /dev/null > /dev/null 2>&1
+  if [ -s "dumps/video/$REC_NAME.mp4" ]; then
+    say "-- video $REC_NAME: $(wc -c < "dumps/video/$REC_NAME.mp4") bytes"
+  else
+    near video "$REC_NAME: no recording"
+  fi
+  REC_NAME=""
+}
+
 fi_case() {
   local c=$1 zoom=$2
   shift 2
   start_case "$c" "$@" app_language=fi applewatch_fakedevice=true || return 1
+  rec_start "$c-1-home"
   survey_page "$c-home" 6
   fi_check "survey-$c-home-01"
-  [ -n "$zoom" ] && return 0
-  open_drawer "$SET_ENTRY_RX" || return 1
+  if [ -n "$zoom" ]; then rec_stop; return 0; fi
+  rec_start "$c-2-menu-settings"
+  open_drawer "$SET_ENTRY_RX" || { rec_stop; return 1; }
   settle
   shot "$c-menu"
   fi_check "$c-menu"
-  tap_ui "$SET_ENTRY_RX" "$SET_PAGE_RX" || return 1
+  tap_ui "$SET_ENTRY_RX" "$SET_PAGE_RX" || { rec_stop; return 1; }
   survey_page "$c-settings" 8
   fi_check "survey-$c-settings-01"
+  rec_stop
 }
 
 # the wizard from the menu (Wizard.qml of master): Welcome -> Start -> How can I help -> First-time setup ->
@@ -47,18 +74,20 @@ wiz_case() {
   local c=$1
   shift
   start_case "$c" "$@" app_language=fi applewatch_fakedevice=true || return 1
-  open_drawer "$WIZ_ENTRY_RX" || return 1
-  tap_ui "$WIZ_ENTRY_RX" '^(Welcome to QZ|Tervetuloa QZ:aan)$' || return 1
+  rec_start "$c-1-wizard"
+  open_drawer "$WIZ_ENTRY_RX" || { rec_stop; return 1; }
+  tap_ui "$WIZ_ENTRY_RX" '^(Welcome to QZ|Tervetuloa QZ:aan)$' || { rec_stop; return 1; }
   settle
   survey_page "$c-wiz-welcome" 2
   fi_check "survey-$c-wiz-welcome-01"
-  tap_ui '^(Start|Aloita)$' '^(How can I help you\?|Miten voin auttaa\?)$' --first || return 1
+  tap_ui '^(Start|Aloita)$' '^(How can I help you\?|Miten voin auttaa\?)$' --first || { rec_stop; return 1; }
   settle
   shot "$c-wiz-help"
-  tap_ui '^(First-time setup|Ensimmäinen määritys)$' "^(What's your fitness device\\?|Mikä kuntolaite sinulla on\\?)$" || return 1
+  tap_ui '^(First-time setup|Ensimmäinen määritys)$' "^(What's your fitness device\\?|Mikä kuntolaite sinulla on\\?)$" || { rec_stop; return 1; }
   settle
   survey_page "$c-wiz-device" 2
   fi_check "survey-$c-wiz-device-01"
+  rec_stop
 }
 
 emu_init
