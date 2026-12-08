@@ -222,6 +222,11 @@ def summary_page():
             e = json.loads(out) if code == 0 and out.strip() else {}
         except ValueError:
             e = {}
+        # run 47952723235: code 0 and every field None in both looks - the answer is not one dict as read; a list
+        # (as describe-all) gives its first element, and the raw answer goes to the log either way
+        say(f"  point 200,{y} raw: {out.strip()[:400]!r} err={(err or '').strip()[-200:]!r}")
+        if isinstance(e, list):
+            e = e[0] if e else {}
         lab = e.get("AXLabel") if isinstance(e, dict) else None
         val = e.get("AXValue") if isinstance(e, dict) else None
         typ = e.get("type") if isinstance(e, dict) else None
