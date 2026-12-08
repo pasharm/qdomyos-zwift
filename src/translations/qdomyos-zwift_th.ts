@@ -9053,7 +9053,7 @@ Default: A = -0.96, B = 1.33</source>
     </message>
     <message>
         <source>During the first 5 minutes after the fitness machine connects, while no heart rate comes, QZ searches for a heart rate sensor once a minute: it connects the chosen heart belt as soon as it is found or, with none chosen, offers one found nearby. A tap on the heart rate tile or the Bluetooth icon on the home page searches at any time.</source>
-        <translation>ใน 5 นาทีแรกหลัง​เชื่อมต่อเครื่อง​ออกกำลังกาย หากยังไม่ได้รับ​ข้อมูลชีพจร QZ จะค้นหาเซ็นเซอร์​ทุกนาที โดยเชื่อมต่อ​สายคาดอกที่เลือก​ทันทีเมื่อพบ หรือเสนอเซ็นเซอร์​ใกล้เคียงหากยังไม่​ได้เลือก สามารถแตะไทล์​อัตราการเต้นหัวใจ​หรือไอคอน Bluetooth บนหน้าหลักเพื่อ​ค้นหาได้ทุกเมื่อ</translation>
+        <translation>ใน 5 นาทีแรกหลัง​เชื่อมต่อเครื่อง​ออกกำลังกาย หากยังไม่ได้รับ​ข้อมูลชีพจร QZ จะค้นหาเซ็นเซอร์​ทุกนาที โดยเชื่อมต่อ​สายคาดอกที่เลือก​ทันทีเมื่อพบ หรือเสนอเซ็นเซอร์​ใกล้เคียงหากยังไม่​ได้เลือก สามารถแตะไทล์ “ชีพจร” หรือไอคอน Bluetooth บนหน้าหลักเพื่อ​ค้นหาได้ทุกเมื่อ</translation>
     </message>
     <message>
         <source>Daum Bike Options</source>
