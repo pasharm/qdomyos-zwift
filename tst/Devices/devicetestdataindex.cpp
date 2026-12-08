@@ -785,7 +785,12 @@ void DeviceTestDataIndex::Initialize() {
         ->expectDevice<horizontreadmill>()
         ->acceptDeviceNames({"SWALK-", "SWALK PLUS-", "SWALK LITE PLUS-", "SWALK FOLD-", "SPAD500-", "SPAD1000-",
                              "SPRORUN-", "STREAD FOLD PRO-", "WALKMATE-", "WOODPAD-", "F10-", "F31S-", "F37S-"},
-                            DeviceNameComparison::StartsWithIgnoreCase);
+                            DeviceNameComparison::StartsWithIgnoreCase)
+        ->configureSettingsWith([](const DeviceDiscoveryInfo &info, bool enable,
+                                   std::vector<DeviceDiscoveryInfo> &configurations) {
+            if (enable)
+                configurations.push_back(info);
+        });
 
     // Horizon Treadmill (Toorx)
     RegisterNewDeviceTestData(DeviceIndex::HorizonTreadmill_Toorx)
