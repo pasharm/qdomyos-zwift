@@ -2499,6 +2499,26 @@ Do you want to update QZ settings?</source>
         <translation>Reemplazar</translation>
     </message>
     <message>
+        <source>duration {value}</source>
+        <extracomment>Spoken by VoiceOver and TalkBack after the chart title: the length of the workout, for example &quot;duration 32:10&quot;. Keep {value}.</extracomment>
+        <translation>duración {value}</translation>
+    </message>
+    <message>
+        <source>average {avg}, max {max}</source>
+        <extracomment>Spoken by VoiceOver and TalkBack for a line of a chart, for example &quot;average 150, max 310&quot;. Keep {avg} and {max}.</extracomment>
+        <translation>media {avg}, máximo {max}</translation>
+    </message>
+    <message>
+        <source>average {avg}, best {best}</source>
+        <extracomment>Spoken by VoiceOver and TalkBack for the pace chart, where a lower value is better: &quot;average 5:30 min/km, best 4:50 min/km&quot;. Keep {avg} and {best}.</extracomment>
+        <translation>media {avg}, mejor {best}</translation>
+    </message>
+    <message>
+        <source>no data</source>
+        <extracomment>Spoken by VoiceOver and TalkBack for a chart without any values, for example resistance on a treadmill.</extracomment>
+        <translation>sin datos</translation>
+    </message>
+    <message>
         <source>Peloton Workout in progress!</source>
         <translation>¡Entrenamiento de Peloton en curso!</translation>
     </message>
