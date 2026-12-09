@@ -3114,6 +3114,8 @@ import QtQuick 2.12 as Quick212
             property int history_chart_power_curve_order: 8
             property int history_chart_pace_order: 9
             property string android_live_update_chip_metric: "Heart Rate"
+            property int floating_width_v2: 370
+            property int floating_height_v2: 210
 
         }
 
@@ -9098,11 +9100,11 @@ import QtQuick 2.12 as Quick212
                             id: floatingWidthField
                             minimum: 1
                             decimals: 0
-                            savedText: settings.floating_width
+                            savedText: settings.floating_width_v2
                             horizontalAlignment: Text.AlignRight
                             Layout.fillHeight: false
                             Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
-                            onAccepted: if (valid) settings.floating_width = value
+                            onAccepted: if (valid) settings.floating_width_v2 = value
                             onActiveFocusChanged: if(this.focus) this.cursorPosition = this.text.length
                         }
                         UiButton {
@@ -9110,12 +9112,12 @@ import QtQuick 2.12 as Quick212
                             text: qsTr("OK")
                             enabled: floatingWidthField.valid && floatingWidthField.dirty
                             Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
-                            onClicked: { settings.floating_width = floatingWidthField.value; toast.show(qsTr("Setting saved!")); }
+                            onClicked: { settings.floating_width_v2 = floatingWidthField.value; toast.show(qsTr("Setting saved!")); }
                         }
                     }
 
                     Label {
-                        text: qsTr("Android Only: width of the floating window.")
+                        text: qsTr("Android Only: width of the floating window in dp (density-independent pixels). Default is 370.")
                         font.bold: !window.ui.modern
                         font.italic: !window.ui.modern
                         font.pixelSize: window.fontHint
@@ -9142,11 +9144,11 @@ import QtQuick 2.12 as Quick212
                             id: floatingHeightField
                             minimum: 1
                             decimals: 0
-                            savedText: settings.floating_height
+                            savedText: settings.floating_height_v2
                             horizontalAlignment: Text.AlignRight
                             Layout.fillHeight: false
                             Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
-                            onAccepted: if (valid) settings.floating_height = value
+                            onAccepted: if (valid) settings.floating_height_v2 = value
                             onActiveFocusChanged: if(this.focus) this.cursorPosition = this.text.length
                         }
                         UiButton {
@@ -9154,12 +9156,12 @@ import QtQuick 2.12 as Quick212
                             text: qsTr("OK")
                             enabled: floatingHeightField.valid && floatingHeightField.dirty
                             Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
-                            onClicked: { settings.floating_height = floatingHeightField.value; toast.show(qsTr("Setting saved!")); }
+                            onClicked: { settings.floating_height_v2 = floatingHeightField.value; toast.show(qsTr("Setting saved!")); }
                         }
                     }
 
                     Label {
-                        text: qsTr("Android Only: height of the floating window.")
+                        text: qsTr("Android Only: height of the floating window in dp (density-independent pixels). Default is 210.")
                         visible: settings.floatingwindow_type === 0
                         font.bold: !window.ui.modern
                         font.italic: !window.ui.modern

@@ -1398,7 +1398,10 @@ const QString QZSettings::history_chart_heart_distribution_order = QStringLitera
 const QString QZSettings::history_chart_power_curve_order = QStringLiteral("history_chart_power_curve_order");
 const QString QZSettings::history_chart_pace_order = QStringLiteral("history_chart_pace_order");
 
-const uint32_t allSettingsCount = 1088;
+const QString QZSettings::floating_width_v2 = QStringLiteral("floating_width_v2");
+const QString QZSettings::floating_height_v2 = QStringLiteral("floating_height_v2");
+
+const uint32_t allSettingsCount = 1090;
 
 QVariant allSettings[allSettingsCount][2] = {
     {QZSettings::cryptoKeySettingsProfiles, QZSettings::default_cryptoKeySettingsProfiles},
@@ -2514,6 +2517,8 @@ QVariant allSettings[allSettingsCount][2] = {
     {QZSettings::history_chart_power_curve_order, QZSettings::default_history_chart_power_curve_order},
     {QZSettings::history_chart_pace_order, QZSettings::default_history_chart_pace_order},
     {QZSettings::android_live_update_chip_metric, QZSettings::default_android_live_update_chip_metric},
+    {QZSettings::floating_width_v2, QZSettings::default_floating_width_v2},
+    {QZSettings::floating_height_v2, QZSettings::default_floating_height_v2},
 };
 
 void QZSettings::qDebugAllSettings(bool showDefaults) {
