@@ -6623,7 +6623,7 @@ Open the permission screen?</source>
     </message>
     <message>
         <source>Android Only: width of the floating window.</source>
-        <translation>Android 전용: 플로팅 창의 너비입니다.</translation>
+        <translation type="vanished">Android 전용: 플로팅 창의 너비입니다.</translation>
     </message>
     <message>
         <source>Floating Window Height:</source>
@@ -6631,7 +6631,7 @@ Open the permission screen?</source>
     </message>
     <message>
         <source>Android Only: height of the floating window.</source>
-        <translation>Android 전용: 플로팅 창의 높이입니다.</translation>
+        <translation type="vanished">Android 전용: 플로팅 창의 높이입니다.</translation>
     </message>
     <message>
         <source>Floating Window % Transparency:</source>
@@ -7827,6 +7827,14 @@ Please enter it below:</source>
     <message>
         <source>Append the Virtual Tag to the Strava Activity</source>
         <translation>Strava 활동에 가상 태그 추가</translation>
+    </message>
+    <message>
+        <source>Android Only: width of the floating window in dp (density-independent pixels). Default is 370.</source>
+        <translation>Android 전용: 플로팅 창의 너비(dp, 밀도 독립 픽셀)입니다. 기본값: 370.</translation>
+    </message>
+    <message>
+        <source>Android Only: height of the floating window in dp (density-independent pixels). Default is 210.</source>
+        <translation>Android 전용: 플로팅 창의 높이(dp, 밀도 독립 픽셀)입니다. 기본값: 210.</translation>
     </message>
     <message>
         <source>Strava Treadmill Tag</source>
