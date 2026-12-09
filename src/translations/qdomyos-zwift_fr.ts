@@ -6265,7 +6265,7 @@ Autoriser QZ à modifier cette valeur ?
     </message>
     <message>
         <source>Android Only: width of the floating window.</source>
-        <translation>Android uniquement : largeur de la fenêtre flottante.</translation>
+        <translation type="vanished">Android uniquement : largeur de la fenêtre flottante.</translation>
     </message>
     <message>
         <source>Floating Window Height:</source>
@@ -6273,7 +6273,7 @@ Autoriser QZ à modifier cette valeur ?
     </message>
     <message>
         <source>Android Only: height of the floating window.</source>
-        <translation>Android uniquement : hauteur de la fenêtre flottante.</translation>
+        <translation type="vanished">Android uniquement : hauteur de la fenêtre flottante.</translation>
     </message>
     <message>
         <source>Floating Window % Transparency:</source>
@@ -6946,6 +6946,14 @@ Autoriser QZ à modifier cette valeur ?
     <message>
         <source>Reset section</source>
         <translation>Réinitialiser la section</translation>
+    </message>
+    <message>
+        <source>Android Only: width of the floating window in dp (density-independent pixels). Default is 370.</source>
+        <translation>Android uniquement : largeur de la fenêtre flottante en dp (pixels indépendants de la densité). La valeur par défaut est 370.</translation>
+    </message>
+    <message>
+        <source>Android Only: height of the floating window in dp (density-independent pixels). Default is 210.</source>
+        <translation>Android uniquement : hauteur de la fenêtre flottante en dp (pixels indépendants de la densité). La valeur par défaut est 210.</translation>
     </message>
     <message>
         <source>Minimum speed for Peloton walking sessions. Set to 0 to disable. Applied to all speed targets in walking workouts.</source>
