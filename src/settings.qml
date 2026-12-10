@@ -21187,7 +21187,7 @@ import QtQuick 2.12 as Quick212
 
                     IndicatorOnlySwitch {
                         id: appleWatchFakeDeviceDelegate
-                        text: qsTr("Fake Device")
+                        text: qsTr("Fake Device (Bike)")
                         spacing: 0
                         bottomPadding: 0
                         topPadding: 0
@@ -21201,7 +21201,7 @@ import QtQuick 2.12 as Quick212
                     }
 
                     Label {
-                        text: qsTr("Simulates QZ being connected to a bike. When this is turned on QZ will calculate KCal based on your heart rate. Examples of when to use this setting: ○ To capture Peloton class data for classes without connected equipment (e.g., a strength or yoga workout).. ○ To arrange tiles on the QZ dashboard without connecting to your equipment. ○ To use the QZ Apple Watch app without connecting to your equipment.")
+                        text: qsTr("Simulates QZ being connected to a bike. When this is turned on QZ will calculate KCal based on your heart rate. Examples of when to use this setting: ○ To capture Peloton class data for classes without connected equipment (e.g., a strength or yoga workout).. ○ To arrange tiles on the QZ dashboard without connecting to your equipment. ○ To use the QZ Apple Watch app without connecting to your equipment.") + " " + qsTr("To ride, turn on the Target Power tile in Tiles Options and press + on the T.Power(W) tile on the main screen.")
                         font.bold: !window.ui.modern
                         font.italic: !window.ui.modern
                         font.pixelSize: window.fontHint
@@ -21230,7 +21230,7 @@ import QtQuick 2.12 as Quick212
                     }
 
                     Label {
-                        text: qsTr("Same as Fake Device but instead of simulating a bike it simulates a treadmill.")
+                        text: qsTr("Same as Fake Device but instead of simulating a bike it simulates a treadmill.") + " " + qsTr("To move, press + on the Speed tile on the main screen.")
                         font.bold: !window.ui.modern
                         font.italic: !window.ui.modern
                         font.pixelSize: window.fontHint
@@ -21288,7 +21288,7 @@ import QtQuick 2.12 as Quick212
                     }
 
                     Label {
-                        text: qsTr("Same as Fake Device but instead of simulating a bike it simulates an elliptical.")
+                        text: qsTr("Same as Fake Device but instead of simulating a bike it simulates an elliptical.") + " " + qsTr("It does not move by itself.")
                         font.bold: !window.ui.modern
                         font.italic: !window.ui.modern
                         font.pixelSize: window.fontHint
@@ -21316,7 +21316,7 @@ import QtQuick 2.12 as Quick212
                     }
 
                     Label {
-                        text: qsTr("Same as Fake Device but instead of simulating a bike it simulates a rower.")
+                        text: qsTr("Same as Fake Device but instead of simulating a bike it simulates a rower.") + " " + qsTr("To row, turn on the Target Power tile in Tiles Options and press + on the T.Power(W) tile on the main screen.")
                         font.bold: !window.ui.modern
                         font.italic: !window.ui.modern
                         font.pixelSize: window.fontHint
