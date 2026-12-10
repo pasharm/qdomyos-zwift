@@ -209,7 +209,7 @@ void pitpatbike::characteristicChanged(const QLowEnergyCharacteristic &character
     lastPacket = newValue;
 
     // PitPat's current three-in-one protocol uses the legacy 0x6a framing.
-    // The startup frame is 34 bytes and advertises the actual bike layout.
+    // The startup frame (33 bytes on the S01, 34 with the model byte) advertises the actual bike layout.
     if (newValue.size() >= 4 && static_cast<uint8_t>(newValue.at(0)) == 0x6a &&
         static_cast<uint8_t>(newValue.at(3)) == 0x2c) {
         legacyProtocol = true;
@@ -299,13 +299,6 @@ void pitpatbike::characteristicChanged(const QLowEnergyCharacteristic &character
             Distance = static_cast<double>(pitpatReadBE16(newValue, 10)) / 1000.0;
         }
         KCal = static_cast<double>(pitpatReadBE16(newValue, 12)) / 10.0;
-#ifdef Q_OS_ANDROID
-        if (settings.value(QZSettings::ant_heart, QZSettings::default_ant_heart).toBool())
-            Heart = (uint8_t)KeepAwakeHelper::heart();
-        else
-#endif
-            // The bike heart rate (0 without a sensor) must not overwrite a selected heart rate belt
-            updateHeartFromDeviceOrExternal(static_cast<uint8_t>(newValue.at(18)));
         CrankRevs = pitpatReadBE16(newValue, 16);
         LastCrankEventTime += cadence > 0 ? static_cast<uint16_t>(1024.0 / (static_cast<double>(cadence) / 60.0)) : 0;
 
@@ -317,6 +310,13 @@ void pitpatbike::characteristicChanged(const QLowEnergyCharacteristic &character
                 .startsWith(QStringLiteral("Disabled"))) {
             m_watt = PitPatErg::estimatedWatts(Cadence.value(), Resistance.value());
         }
+#ifdef Q_OS_ANDROID
+        if (settings.value(QZSettings::ant_heart, QZSettings::default_ant_heart).toBool())
+            Heart = (uint8_t)KeepAwakeHelper::heart();
+        else
+#endif
+            // The bike heart rate (0 without a sensor) must not overwrite a selected heart rate belt
+            updateHeartFromDeviceOrExternal(static_cast<uint8_t>(newValue.at(18)));
         lastRefreshCharacteristicChanged = QDateTime::currentDateTime();
 
         qDebug() << QStringLiteral("PitPat legacy metrics: resistance ") + QString::number(Resistance.value()) +
