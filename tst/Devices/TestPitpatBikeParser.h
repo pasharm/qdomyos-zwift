@@ -12,6 +12,8 @@ class PitpatBikeTestAccess {
     static void feed(pitpatbike &bike, const QByteArray &packet) {
         bike.characteristicChanged(QLowEnergyCharacteristic(), packet);
     }
+    // QZ polls the bike (and sends resistance) only after initDone
+    static bool polling(const pitpatbike &bike) { return bike.initDone; }
 };
 
 namespace {
@@ -43,6 +45,18 @@ class PitpatBikeParserTest : public ::testing::Test {
 };
 
 } // namespace
+
+TEST_F(PitpatBikeParserTest, S01IsPolledRightAfterItsStartupFrame) {
+    feed(pitpatS01Startup);
+    EXPECT_TRUE(PitpatBikeTestAccess::polling(bike));
+}
+
+TEST_F(PitpatBikeParserTest, S01ProWaitsForTheHandshake) {
+    feed(pitpatS01ProStartup);
+    EXPECT_FALSE(PitpatBikeTestAccess::polling(bike));
+    feed(QByteArray::fromHex("6a06b01b0100ac43"));
+    EXPECT_TRUE(PitpatBikeTestAccess::polling(bike));
+}
 
 TEST_F(PitpatBikeParserTest, S01WithoutModelByteUsesTheModelOneVelocityScale) {
     feed(pitpatS01Startup);
