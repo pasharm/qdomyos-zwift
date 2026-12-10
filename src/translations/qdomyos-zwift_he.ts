@@ -8278,7 +8278,11 @@ Default: A = -0.96, B = 1.33</source>
     </message>
     <message>
         <source>To ride, turn on the Target Power tile in Tiles Options and press + on the T.Power(W) tile on the main screen.</source>
-        <translation>כדי לרכוב, הפעילו את האריח Target Power באפשרויות אריחים ולחצו + על האריח T.Power(W) במסך הראשי.</translation>
+        <translation>כדי לרכוב, יש להפעיל את האריח Target Power באפשרויות אריחים וללחוץ + על האריח T.Power(W) במסך הראשי.</translation>
+    </message>
+    <message>
+        <source>If the workout is paused or stopped, press Start first.</source>
+        <translation>אם האימון מושהה או נעצר, יש ללחוץ קודם על Start.</translation>
     </message>
     <message>
         <source>Fake Treadmill</source>
@@ -8290,7 +8294,7 @@ Default: A = -0.96, B = 1.33</source>
     </message>
     <message>
         <source>To move, press + on the Speed tile on the main screen.</source>
-        <translation>כדי לזוז, לחצו + על האריח Speed במסך הראשי.</translation>
+        <translation>כדי לזוז, יש ללחוץ + על האריח Speed במסך הראשי.</translation>
     </message>
     <message>
         <source>Use Apple Watch Cadence for Fake Treadmill Speed</source>
@@ -8322,7 +8326,7 @@ Default: A = -0.96, B = 1.33</source>
     </message>
     <message>
         <source>To row, turn on the Target Power tile in Tiles Options and press + on the T.Power(W) tile on the main screen.</source>
-        <translation>כדי לחתור, הפעילו את האריח Target Power באפשרויות אריחים ולחצו + על האריח T.Power(W) במסך הראשי.</translation>
+        <translation>כדי לחתור, יש להפעיל את האריח Target Power באפשרויות אריחים וללחוץ + על האריח T.Power(W) במסך הראשי.</translation>
     </message>
     <message>
         <source>iOS Heart Caching</source>
