@@ -389,6 +389,10 @@ EOF
       walk_retry "$L-gwalk" '{"from":"current","direction":"next","max":80}'
       xcrun simctl io "$UDID" screenshot "$OUT/vo-$L-gwalk.png" > /dev/null 2>&1 < /dev/null || true
       python3 "$(dirname "$0")/t963_walk.py" "$OUT/vo-$L-gwalk.json" "general $L"
+      # T-971: the page title (main.qml toolbarTitle, Heading in this test branch) - "Heading" with Qt 5c4766ce2d
+      vo "$L-title" POST /vo/focus 60 '{"element":{"label":"QZ Fitness","timeout":10}}'
+      grep -o '"[^"]*Heading[^"]*"' "$OUT/vo-$L-title.json" "$OUT/vo-$L-gwalk.json" 2>/dev/null | head -3 | sed "s/^/RESULT heading $L: /"
+      grep -qs 'Heading' "$OUT/vo-$L-title.json" "$OUT/vo-$L-gwalk.json" || echo "RESULT heading $L: no Heading"
       # T-971: the Gender list open - its item of the shown value has Accessible.selected (UiComboBox, PR 6206),
       # with Qt 5c4766ce2d in libqios VoiceOver should say "Selected" on it (the dialog-focus patch starts there).
       # The box is found by its shown value; the walk goes from the focus VoiceOver got in the list

@@ -2185,7 +2185,8 @@ ApplicationWindow {
             text: homeTitle && !fitsCentred && !fitsFree ? shortTitleMetrics.text : stackView.currentItem.title
             visible: !homeTitle || fitsCentred || fitsFree || fitsShort
             // Expose page title to VoiceOver while retaining Dynamic Type layout.
-            Accessible.role: Accessible.StaticText
+            // TEMP-TEST (T-971, test branch only): Heading - with Qt 5c4766ce2d VoiceOver gets the Header trait
+            Accessible.role: Accessible.Heading
             // A page without a title gives undefined: as "", or the empty title would take the focus
             Accessible.name: stackView.currentItem && stackView.currentItem.title ? stackView.currentItem.title : ""
             Accessible.focusable: !!(stackView.currentItem && stackView.currentItem.title) && !drawer.opened
