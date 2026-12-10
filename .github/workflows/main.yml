@@ -40,7 +40,8 @@ on:
       apis:
         description: API levels, a JSON list ([30] for an intermediate run)
         required: false
-        default: '[30, 35]'
+        # T-969: the Live Update chip needs Android 16 QPR1+ - the image "37.0" (trim_ci.py --apis takes only integers)
+        default: '["37.0"]'
       log_debug:
         description: log_debug for the run
         required: false
