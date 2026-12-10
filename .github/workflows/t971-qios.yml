@@ -1,0 +1,139 @@
+# T-971: rebuild qt-patches/ios/5.15.2/binary/libqios*.a with one more Qt commit, 5c4766ce2d
+# (iOS A11Y: Set more accessibilityTraits - Selected, Header, Image, Link, StaticText).
+# Same recipe as T-782 (t782-qios.yml, 214af50db): the author's Xcode 27.0, Qt package and paths,
+# deployment target 15.0. Two variants with the same compiler:
+#   base - qios-uiscene.patch + the nine patches already in binary/ (README order; must match binary/ in code)
+#   a11y - base + qtbase-5c4766ce2d-a11y-more-traits.patch
+# Pushed to test/t971-qios2 to run (a workflow_dispatch file outside the default branch may not be found).
+# Test branch only, never for a PR.
+name: T-971 libqios rebuild
+
+on:
+  # its own branch, so the VoiceOver probes on test/t971-vo do not start a rebuild
+  push:
+    branches: ['test/t971-qios2']
+  workflow_dispatch:
+
+jobs:
+  rebuild:
+    runs-on: xcode-27
+    timeout-minutes: 90
+    env:
+      XCODE_APP: /Applications/Xcode_27.app
+      QT_ASSET_ID: '567674009'
+      QT_ASSET_SHA256: 2d85fdb3cd64b8520ddaed3b4916bfc96da0e11d5d9716e447ee072c54ccce1a
+      QTBASE_SRC: /tmp/qtbase-source-5.15.2-qz-backport
+      PROJ: /Users/cagnulein/qdomyos-zwift
+      FIXED_BUILD_DIR: /tmp/qz-qios-build.1YQVVq
+      DEPLOY: '15.0'
+      OUT: /tmp/t971-out
+      BASE_PATCHES: >-
+        qt-patches/ios/5.15.2/qtbase-743f4c7ca3-a11y-editable-text-traits.patch
+        qt-patches/ios/5.15.2/qtbase-c5d381a592-a11y-text-last-character.patch
+        qt-patches/ios/5.15.2/qtbase-b006d6d9de-a11y-layout-changed.patch
+        qt-patches/ios/5.15.2/qtbase-qz-a11y-no-role-on-show.patch
+        qt-patches/ios/5.15.2/qtbase-9a6c32bed1-a11y-stable-elements.patch
+        qt-patches/ios/5.15.2/qtbase-7a512d1267-a11y-focus.patch
+        qt-patches/ios/5.15.2/qtbase-qz-a11y-dialog-focus.patch
+        qt-patches/ios/5.15.2/qtbase-qz-a11y-native-subviews.patch
+        qt-patches/ios/5.15.2/qtbase-qz-a11y-password-value.patch
+      NEW_PATCHES: >-
+        qt-patches/ios/5.15.2/qtbase-5c4766ce2d-a11y-more-traits.patch
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Xcode 27.0 as /Applications/Xcode.app
+        run: |
+          ls -ld /Applications/Xcode*.app
+          if [ -L /Applications/Xcode.app ]; then sudo rm /Applications/Xcode.app; fi
+          if [ -e /Applications/Xcode.app ]; then echo "/Applications/Xcode.app is a real folder" >&2; exit 1; fi
+          sudo mv "$XCODE_APP" /Applications/Xcode.app
+          sudo xcode-select -s /Applications/Xcode.app/Contents/Developer
+          mkdir -p "$OUT"
+          { xcodebuild -version; xcrun clang --version | head -1; xcrun --sdk iphoneos --show-sdk-version; sw_vers -productVersion; uname -m; echo "deployment $DEPLOY"; } | tee "$OUT/toolchain.txt"
+
+      - name: Author's Qt package at /Users/cagnulein/Qt
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          curl -fsSL --retry 3 --retry-all-errors -H "Accept: application/octet-stream" \
+            -H "Authorization: Bearer $GH_TOKEN" -o /tmp/qt.tar.xz \
+            "https://api.github.com/repos/cagnulein/qt5.15.2/releases/assets/$QT_ASSET_ID"
+          printf '%s  %s\n' "$QT_ASSET_SHA256" /tmp/qt.tar.xz | shasum -a 256 -c -
+          sudo mkdir -p /Users/cagnulein/Qt
+          sudo chown -R "$(whoami)" /Users/cagnulein
+          tar -xf /tmp/qt.tar.xz -C /Users/cagnulein/Qt
+          rm /tmp/qt.tar.xz
+          /Users/cagnulein/Qt/5.15.2/ios/bin/qmake -v
+
+      - name: Debug Qt libraries the package does not ship (make dependencies of the debug build)
+        run: |
+          python3 -m pip install --quiet --break-system-packages aqtinstall
+          python3 -m aqt install-qt mac ios 5.15.2 -O /tmp/aqt > /tmp/aqt.log 2>&1 || { tail -20 /tmp/aqt.log; exit 1; }
+          cp -n /tmp/aqt/5.15.2/ios/lib/*_debug.* /Users/cagnulein/Qt/5.15.2/ios/lib/ 2>/dev/null || true
+          rm -rf /tmp/aqt
+
+      - name: qtbase v5.15.2
+        run: |
+          git clone --depth 1 --branch v5.15.2 --filter=blob:none --sparse https://github.com/qt/qtbase.git "$QTBASE_SRC"
+          git -C "$QTBASE_SRC" sparse-checkout set src/plugins/platforms/ios
+
+      - name: Project copy at /Users/cagnulein/qdomyos-zwift
+        run: |
+          mkdir -p "$PROJ/tools" "$PROJ/qt-patches/ios"
+          cp -R "$GITHUB_WORKSPACE/qt-patches/ios/5.15.2" "$PROJ/qt-patches/ios/"
+          sed -e 's|^BUILD_DIR="$(mktemp -d /tmp/qz-qios-build.XXXXXX)"$|BUILD_DIR="$FIXED_BUILD_DIR"; mkdir -p "$BUILD_DIR"|' \
+              -e 's|"QMAKE_IOS_DEPLOYMENT_TARGET=15.0"|"QMAKE_IOS_DEPLOYMENT_TARGET=$DEPLOY"|' \
+            "$GITHUB_WORKSPACE/tools/build_qios_uiscene.sh" > "$PROJ/tools/build_qios_uiscene.sh"
+          chmod +x "$PROJ/tools/build_qios_uiscene.sh"
+          grep -q '^BUILD_DIR="$FIXED_BUILD_DIR"' "$PROJ/tools/build_qios_uiscene.sh"
+          grep -q 'QMAKE_IOS_DEPLOYMENT_TARGET=$DEPLOY' "$PROJ/tools/build_qios_uiscene.sh"
+
+      - name: Build base and a11y, release and debug
+        run: |
+          for variant in base a11y; do
+            git -C "$QTBASE_SRC" checkout -- .
+            git -C "$QTBASE_SRC" apply -p1 "$GITHUB_WORKSPACE/qt-patches/ios/5.15.2/qios-uiscene.patch"
+            list="$BASE_PATCHES"
+            if [ "$variant" = a11y ]; then list="$BASE_PATCHES $NEW_PATCHES"; fi
+            for p in $list; do echo "applying $p"; git -C "$QTBASE_SRC" apply -p1 "$GITHUB_WORKSPACE/$p"; done
+            git -C "$QTBASE_SRC" diff --stat | tail -1
+            mkdir -p "$OUT/$variant"
+            for cfg in release debug; do
+              rm -rf "$FIXED_BUILD_DIR"
+              ( cd "$PROJ" && BUILD_CONFIG=$cfg OUTPUT_DIR="$OUT/$variant" QTBASE_SOURCE_DIR="$QTBASE_SRC" \
+                  QT_IOS_DIR=/Users/cagnulein/Qt/5.15.2/ios ./tools/build_qios_uiscene.sh ) > "$OUT/$variant/build-$cfg.log" 2>&1 \
+                || { tail -50 "$OUT/$variant/build-$cfg.log"; exit 1; }
+              tail -1 "$OUT/$variant/build-$cfg.log"
+            done
+          done
+          ls -lR "$OUT"
+
+      - name: Compare
+        run: |
+          B="$GITHUB_WORKSPACE/qt-patches/ios/5.15.2/binary"
+          C=.github/t782/compare_qios.py
+          {
+            echo "# T-971 libqios rebuild"
+            echo
+            echo '```'; cat "$OUT/toolchain.txt"; echo '```'
+            echo
+            for lib in libqios.a libqios_debug.a; do
+              cmp -s "$B/$lib" "$OUT/base/$lib" && echo "cmp binary/$lib vs base: identical" || echo "cmp binary/$lib vs base: differs (whole file)"
+              echo
+              python3 $C "$B/$lib" "$OUT/base/$lib" --summary --title "binary/$lib vs base (rebuilt here)" || true
+              echo
+              python3 $C "$OUT/base/$lib" "$OUT/a11y/$lib" --summary --title "base vs a11y ($lib, same compiler)" || true
+              echo
+            done
+          } > "$OUT/report.md"
+          cat "$OUT/report.md"
+          cat "$OUT/report.md" >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: t971-qios
+          path: /tmp/t971-out/
+          retention-days: 30
