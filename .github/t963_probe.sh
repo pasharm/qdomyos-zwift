@@ -393,6 +393,11 @@ EOF
       vo "$L-title" POST /vo/focus 60 '{"element":{"label":"QZ Fitness","timeout":10}}'
       grep -o '"[^"]*Heading[^"]*"' "$OUT/vo-$L-title.json" "$OUT/vo-$L-gwalk.json" 2>/dev/null | head -3 | sed "s/^/RESULT heading $L: /"
       grep -qs 'Heading' "$OUT/vo-$L-title.json" "$OUT/vo-$L-gwalk.json" || echo "RESULT heading $L: no Heading"
+      # T-974: the OK buttons of weight, height and age are disabled until the field is edited (settings.qml,
+      # okAgeButton: enabled: valid && dirty) - "OK Button" without the patch, "Dimmed" in the stop with the
+      # NotEnabled patch; an enabled button (the other stops with Button) has no "Dimmed"
+      grep -io '"[^"]*dimmed[^"]*"' "$OUT/vo-$L-gwalk.json" | head -3 | sed "s/^/RESULT dimmed $L: /"
+      grep -qi 'dimmed' "$OUT/vo-$L-gwalk.json" || echo "RESULT dimmed $L: no Dimmed in the walk"
       # T-971: the Gender list open - its item of the shown value has Accessible.selected (UiComboBox, PR 6206),
       # with Qt 5c4766ce2d in libqios VoiceOver should say "Selected" on it (the dialog-focus patch starts there).
       # The box is found by its shown value; the walk goes from the focus VoiceOver got in the list
