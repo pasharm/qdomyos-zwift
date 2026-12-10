@@ -23,6 +23,8 @@ HOME_READY_RX=
 PLUS='^Increase Speed \((km|mi)/h\)$'
 CONF_T="fakedevice_treadmill=true miles_unit=false app_language=en"
 CONF_K="applewatch_fakedevice=true miles_unit=false app_language=en"
+# the old card of the search: the title, then nothing, ": <value>" or a line break - not " (treadmill)"
+OLD_CARD='^Android Live Update Metric(:.*|\n.*)?$'
 mkdir -p notif
 
 # notif_read <case-step>: the QZ records of "Notification List" into notif/<case-step>.txt; sets N_COUNT, N_TITLE,
@@ -181,11 +183,12 @@ search_case() {
   # shellcheck disable=SC2086
   start_case "$c" $CONF_T || return 1
   wait_ui "$PLUS" 60 --first || { fail "$c: no home page: $EMU_WHY"; return 1; }
-  # the old card only - one node on both sides (on h the treadmill card would match a wider pattern too)
-  settings_search "$c" "Live Update" '^Android Live Update Metric(\n.*)?$'
+  # the old card only - one node on both sides (on h the treadmill card would match a wider pattern too); the card
+  # is named "<title>: <value>" (settings.qml of master, resultArea: plainTitle(titleText) + ": " + valueText)
+  settings_search "$c" "Live Update" "$OLD_CARD"
   rc=$?
   [ "$rc" = 0 ] || { fail "check $c-1: the search found nothing (rc $rc)"; return 1; }
-  expect "$c-1-results" '^Android Live Update Metric(\n.*)?$' "the old setting in the search"
+  expect "$c-1-results" "$OLD_CARD" "the old setting in the search"
   if [ "$side" = b ]; then
     expect_not "$c-1-results" '^Android Live Update Metric \(treadmill\).*' "master: no treadmill setting"
     return 0

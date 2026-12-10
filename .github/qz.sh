@@ -1,4 +1,4 @@
-# emu-lib: tools/emu/qz.sh sha 184ba9ae6eac - edit there, then tools/emu/sync.py (T-505)
+# emu-lib: tools/emu/qz.sh sha 8a3cd9087c7a - edit there, then tools/emu/sync.py (T-505)
 # Test only (T-505): QZ screens and settings for the emulator scenarios, on top of lib.sh (source lib.sh
 # first). One source: tools/emu/qz.sh of the work folder, copied into .github/ by tools/emu/sync.py.
 # Base: the T-498 scenario (test/t498-emu, c4c75732f); defects of the old copies - notes/emu-lib-2026-11-10.md.
@@ -287,20 +287,23 @@ menu_drag() {
 
 # The texts of the settings page and its search (main.qml :1750 "Search settings", settings.qml "Changed",
 # "Searching...", "Search results (N)", "No settings found"), English; search_lang de - the German ones of
-# src/translations/qdomyos-zwift_de.ts (master a5104927e, seen on the screen in T-693 run 45100197234, case hg)
+# src/translations/qdomyos-zwift_de.ts (master a5104927e, seen on the screen in T-693 run 45100197234, case hg).
+# SET_PAGE_RX: since master bc15563b4 a section header tells TalkBack its state - "General Options, Collapsed"
+# (AccordionElement.qml, qsTranslate("UiSectionHeader", "Collapsed")); before it - the title alone (T-969, run
+# 48611263407: settings "not opened" on both sides)
 search_lang() {
   case $1 in
-    en) SET_ENTRY_RX='^Settings$'; SET_PAGE_RX='^General Options$'; SEARCH_RX='^Search settings$'
+    en) SET_ENTRY_RX='^Settings$'; SET_PAGE_RX='^General Options(, [^,]+)?$'; SEARCH_RX='^Search settings$'
         SEARCH_BAR_RX='^Changed$'; SEARCH_BUSY_RX='^Searching\.\.\.$'; SEARCH_RESULTS_RX='^Search results \([0-9]+\)$'
         SEARCH_NONE_RX='^No settings found$' ;;
-    de) SET_ENTRY_RX='^Einstellungen$'; SET_PAGE_RX='^Allgemeine Optionen$'
+    de) SET_ENTRY_RX='^Einstellungen$'; SET_PAGE_RX='^Allgemeine Optionen(, [^,]+)?$'
         SEARCH_RX='^Einstellungen (durchsuchen|suchen)$'; SEARCH_BAR_RX='^Geändert$'; SEARCH_BUSY_RX='^Suche\.\.\.$'
         SEARCH_RESULTS_RX='^Suchergebnisse \([0-9]+\)$'; SEARCH_NONE_RX='^Keine Einstellungen gefunden$' ;;
     *) fail "search_lang '$1': en or de (other languages - set SET_*_RX and SEARCH_*_RX yourself)"; return 1 ;;
   esac
 }
 SET_ENTRY_RX=${SET_ENTRY_RX:-'^Settings$'}
-SET_PAGE_RX=${SET_PAGE_RX:-'^General Options$'}
+SET_PAGE_RX=${SET_PAGE_RX:-'^General Options(, [^,]+)?$'}
 SEARCH_RX=${SEARCH_RX:-'^Search settings$'}
 SEARCH_BAR_RX=${SEARCH_BAR_RX:-'^Changed$'}
 SEARCH_BUSY_RX=${SEARCH_BUSY_RX:-'^Searching\.\.\.$'}
