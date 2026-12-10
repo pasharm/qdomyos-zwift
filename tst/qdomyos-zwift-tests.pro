@@ -117,6 +117,7 @@ SOURCES += \
         Devices/TestTargetZoneStart.cpp \
         Devices/TestTargetZoneStep.cpp \
         Devices/TestConcept2SkiErgDistance.cpp \
+        Devices/TestPitpatBikeParser.cpp \
         VirtualRowerCadenceTest.cpp \
         main.cpp
 
@@ -171,6 +172,7 @@ HEADERS += \
     Devices/TestFtmsBikeParser.h \
     Devices/TestOctaneTreadmillZR8.h \
     Devices/TestSunnyfitStepper.h \
+    Devices/TestPitpatBikeParser.h \
     Erg/ergtabletestsuite.h \
     GarminConnect/garminconnecttestsuite.h \
     TrainingProgram/trainprogramtestsuite.h \

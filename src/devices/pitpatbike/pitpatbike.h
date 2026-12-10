@@ -74,6 +74,8 @@ class pitpatbike : public bike {
     bool initDone = false;
     bool initRequest = false;
     bool legacyProtocol = false;
+    // Model byte of the 0x2c startup frame; -1 when the frame has none (S01), as in the PitPat app
+    int legacyModel = -1;
 
     bool noWriteResistance = false;
     bool noHeartService = false;
@@ -81,6 +83,9 @@ class pitpatbike : public bike {
 #ifdef Q_OS_IOS
     lockscreen *h = 0;
 #endif
+
+    friend class PitpatBikeTestAccess;
+    friend class TreadmillHeartRateTestAccess;
 
   Q_SIGNALS:
     void disconnected();
