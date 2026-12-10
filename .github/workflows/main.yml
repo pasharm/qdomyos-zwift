@@ -150,7 +150,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: emulator-logcat-${{ inputs.head }}-api${{ matrix.api }}${{ matrix.side != 'both' && format('-{0}', matrix.side) || '' }}${{ (inputs.cases != '' || inputs.base == '' || inputs.apis != '[30, 35]') && '-part' || '' }}
+          name: emulator-logcat-${{ inputs.head }}-api${{ matrix.api }}${{ matrix.side != 'both' && format('-{0}', matrix.side) || '' }}${{ (inputs.cases != '' || inputs.base == '' || inputs.apis != '["37.0"]') && '-part' || '' }}
           path: |
             *.png
             raw-?c-*

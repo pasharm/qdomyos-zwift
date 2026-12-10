@@ -97,6 +97,7 @@ run_treadmill() {
 # clock_check <case-step> <text>: the chip text is the clock of the emulator (HH:mm, this or the last minute)
 clock_check() {
   local now before secs
+  [ -n "$2" ] || { fail "check $1: empty chip text, want the clock (Date Time of android_live_update_chip_metric)"; return 1; }
   now=$(adb shell date +%H:%M < /dev/null | tr -d '\r')
   secs=$(adb shell date +%s < /dev/null | tr -d '\r')
   case "$secs" in
