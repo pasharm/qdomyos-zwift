@@ -3,7 +3,7 @@
 # Same recipe as T-782 (t782-qios.yml, 214af50db): the author's Xcode 27.0, Qt package and paths,
 # deployment target 15.0. Two variants with the same compiler:
 #   base - qios-uiscene.patch + the nine patches already in binary/ (README order; must match binary/ in code)
-#   a11y - base + qtbase-5c4766ce2d-a11y-more-traits.patch
+#   a11y - base + qtbase-5c4766ce2d-a11y-more-traits.patch + qtbase-qz-a11y-not-enabled.patch (T-974)
 # Pushed to test/t971-qios2 to run (a workflow_dispatch file outside the default branch may not be found).
 # Test branch only, never for a PR.
 name: T-971 libqios rebuild

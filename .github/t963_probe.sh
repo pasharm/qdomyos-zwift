@@ -400,8 +400,10 @@ EOF
       grep -qi 'dimmed' "$OUT/vo-$L-gwalk.json" || echo "RESULT dimmed $L: no Dimmed in the walk"
       # T-971: the Gender list open - its item of the shown value has Accessible.selected (UiComboBox, PR 6206),
       # with Qt 5c4766ce2d in libqios VoiceOver should say "Selected" on it (the dialog-focus patch starts there).
-      # The box is found by its shown value; the walk goes from the focus VoiceOver got in the list
-      if vo_try "$L-gender" "Male" "Gender:"; then
+      # The box is found by its name: "Gender: " + shown value (settings.qml sexTextField, Accessible.name on
+      # the voiceover branch; "Male" alone - a base without that name). Not the label "Gender:": activating it
+      # opens no list, and the walk would report "no Selected" falsely. The walk goes from the focus in the list
+      if vo_try "$L-gender" "Gender: Male" "Male"; then
         sleep 6
         curl -s -m 60 -H "$AUTH" localhost:8740/tree > "$OUT/vo-$L-gender-tree.json" 2>&1
         xcrun simctl io "$UDID" screenshot "$OUT/vo-$L-gender.png" > /dev/null 2>&1 < /dev/null || true
