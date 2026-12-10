@@ -16,11 +16,14 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from iosnav import (init, shot, wait_for, tap, tap_at, page, summary, dismiss_alerts, tree, place, middle,  # noqa: E402
-                    swipe, say)
+                    swipe, say, _signature)
 
 init(*sys.argv[1:5])
 LOOK = sys.argv[5] if len(sys.argv) > 5 else "classic"
 SIDE = sys.argv[6] if len(sys.argv) > 6 else "head"
+if SIDE not in ("base", "head"):
+    say(f"side {SIDE!r}: base or head")
+    sys.exit(2)
 # the menu button of the toolbar: "Main menu" in the modern look, its text "◄" in the classic one
 MENU = "◄" if LOOK == "classic" else "Main menu"
 OLD = "Android Live Update Metric"
@@ -45,10 +48,6 @@ def is_card(text, title):
     return text == title or text == title + ":" or text.startswith(title + ": ") or text.startswith(title + ":: ")
 
 
-def labels(t):
-    return [e.get("AXLabel") or "" for e in t if isinstance(e, dict)]
-
-
 dismiss_alerts()
 ok = wait_for("Lap", exact=True)
 page("home", ok)
@@ -60,31 +59,41 @@ if ok:
     ok = ok and press_exact("Changed", "Changed settings (")
     page("changed", ok)
 
-# the whole list, top to bottom: the labels of the two cards wherever they are, a frame with each on the screen
+# the whole list, top to bottom: the labels of the two cards, a frame with each on the screen. The tree of Qt on
+# iOS has the elements off the screen too (iosnav place(): "below"), so a card anywhere in any tree counts for
+# "it is there" (any_new), and the end of the list is the signature with the positions (iosnav survey()), not
+# the labels alone; an empty tree is no end
 seen = {OLD: None, NEW: None}
+any_new = None
+ended = False
 if ok:
-    last = None
-    for _ in range(12):
+    prev = None
+    for _ in range(25):
         t = tree()
         for e in t:
             if not isinstance(e, dict):
                 continue
             text = e.get("AXLabel") or ""
+            if any_new is None and is_card(text, NEW):
+                any_new = text
             for title in (OLD, NEW):
                 if seen[title] is None and is_card(text, title) and place(e, t) == "on":
                     seen[title] = text
                     shot("changed-" + ("new" if title == NEW else "old"))
-        if all(seen.values()):
+        if SIDE != "base" and all(seen.values()):
             break
-        sig = labels(t)
-        if sig == last:
-            break  # the end of the list: a swipe moved nothing
-        last = sig
+        sig = _signature(t) if isinstance(t, list) and len(t) > 1 else None
+        if prev and sig == prev:
+            ended = True  # the end of the list: a swipe moved nothing
+            break
+        prev = sig
         swipe("up")
-    say(f"the card of {OLD!r}: {seen[OLD]!r}; the card of {NEW!r}: {seen[NEW]!r}")
+    say(f"the card of {OLD!r}: {seen[OLD]!r}; the card of {NEW!r}: {seen[NEW]!r}; in a tree at all: {any_new!r};"
+        f" the end of the list reached: {ended}")
     page("old card: Date Time", seen[OLD] is not None and seen[OLD].endswith(": Date Time"))
     if SIDE == "base":
-        page("master: no treadmill card", seen[NEW] is None)
+        # an absence counts only with the old card seen and the list scrolled to its end (iosnav page, needs)
+        page("master: no treadmill card", ended and any_new is None, needs="old card: Date Time")
     else:
         page("treadmill card: Speed", seen[NEW] is not None and seen[NEW].endswith(": Speed"))
 
