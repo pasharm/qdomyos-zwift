@@ -3147,6 +3147,15 @@ import QtQuick 2.12 as Quick212
             function onWahooWheelAnswered(withoutWheelDiameter) { settings.wahoo_without_wheel_diameter = withoutWheelDiameter }
         }
 
+        // The same for the size of the Android floating window, resized by its corner handle
+        Connections {
+            target: rootItem
+            function onFloatingSizeSaved(widthDp, heightDp) {
+                settings.floating_width_v2 = widthDp
+                settings.floating_height_v2 = heightDp
+            }
+        }
+
 
         function paddingZeros(text, limit) {
           if (text.length < limit) {
