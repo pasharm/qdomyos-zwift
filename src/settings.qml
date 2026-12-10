@@ -9893,7 +9893,7 @@ import QtQuick 2.12 as Quick212
                             echoMode: TextInput.PasswordEchoOnEdit
                             onAccepted: { settings.peloton_password = text; window.settings_restart_to_apply = true; }
                             onActiveFocusChanged: if(this.focus) this.cursorPosition = this.text.length
-                            passwordName: qsTr("Password")
+                            passwordName: qsTr("Password:")
                         }
                         UiButton {
                             id: okPelotonPasswordButton
@@ -10808,7 +10808,7 @@ import QtQuick 2.12 as Quick212
                             echoMode: TextInput.PasswordEchoOnEdit
                             onAccepted: { settings.zwift_password = text; window.settings_restart_to_apply = true; }
                             onActiveFocusChanged: if(this.focus) this.cursorPosition = this.text.length
-                            passwordName: qsTr("Password")
+                            passwordName: qsTr("Password:")
                         }
                         UiButton {
                             id: okZwiftPasswordButton
@@ -20735,7 +20735,7 @@ import QtQuick 2.12 as Quick212
                                     echoMode: TextInput.Password
                                     onAccepted: settings.mqtt_password = text
                                     onActiveFocusChanged: if(this.focus) this.cursorPosition = this.text.length
-                                    passwordName: qsTr("Password")
+                                    passwordName: qsTr("Password:")
                                 }
                                 UiButton {
                                     text: qsTr("OK")
