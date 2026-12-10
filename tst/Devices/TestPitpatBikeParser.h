@@ -32,6 +32,8 @@ const QByteArray pitpatS01Telemetry39Rpm =
 const QByteArray pitpatS01ProStartup =
     QByteArray::fromHex("6a20b02c1a0001020300010020743843393139664b6d6468717a363736200002eb43");
 
+} // namespace
+
 class PitpatBikeParserTest : public ::testing::Test {
   protected:
     TestSettings settings{QStringLiteral("QZTests"), QStringLiteral("PitpatBikeParser")};
@@ -43,8 +45,6 @@ class PitpatBikeParserTest : public ::testing::Test {
     }
     void feed(const QByteArray &packet) { PitpatBikeTestAccess::feed(bike, packet); }
 };
-
-} // namespace
 
 TEST_F(PitpatBikeParserTest, S01IsPolledRightAfterItsStartupFrame) {
     feed(pitpatS01Startup);
