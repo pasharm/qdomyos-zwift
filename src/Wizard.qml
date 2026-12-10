@@ -1289,6 +1289,7 @@ Page {
                         echoMode: TextInput.PasswordEchoOnEdit
                         onAccepted: settings.zwift_password = text
                         onActiveFocusChanged: if(this.focus) this.cursorPosition = this.text.length
+                        passwordName: qsTr("Password")
                     }
 
                     Item {

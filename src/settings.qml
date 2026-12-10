@@ -9893,6 +9893,7 @@ import QtQuick 2.12 as Quick212
                             echoMode: TextInput.PasswordEchoOnEdit
                             onAccepted: { settings.peloton_password = text; window.settings_restart_to_apply = true; }
                             onActiveFocusChanged: if(this.focus) this.cursorPosition = this.text.length
+                            passwordName: qsTr("Password")
                         }
                         UiButton {
                             id: okPelotonPasswordButton
@@ -10245,6 +10246,7 @@ import QtQuick 2.12 as Quick212
                             echoMode: TextInput.PasswordEchoOnEdit
                             onAccepted: settings.pzp_password = text
                             onActiveFocusChanged: if(this.focus) this.cursorPosition = this.text.length
+                            passwordName: qsTr("PZP Password:")
                         }
                         UiButton {
                             id: okPZPPasswordButton
@@ -10806,6 +10808,7 @@ import QtQuick 2.12 as Quick212
                             echoMode: TextInput.PasswordEchoOnEdit
                             onAccepted: { settings.zwift_password = text; window.settings_restart_to_apply = true; }
                             onActiveFocusChanged: if(this.focus) this.cursorPosition = this.text.length
+                            passwordName: qsTr("Password")
                         }
                         UiButton {
                             id: okZwiftPasswordButton
@@ -11390,6 +11393,7 @@ import QtQuick 2.12 as Quick212
                             Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
                             onAccepted: { rootItem.garmin_connect_logout(); settings.garmin_password = text; }
                             onActiveFocusChanged: if(this.focus) this.cursorPosition = this.text.length
+                            passwordName: qsTr("Garmin Password:")
                         }
                         UiButton {
                             text: qsTr("OK")
@@ -14777,6 +14781,7 @@ import QtQuick 2.12 as Quick212
                                 Label { Layout.columnSpan: parent.stackedRow ? parent.columns : 1; text: qsTr("Life Fitness password:"); wrapMode: window.ui.modern ? Text.WordWrap : window.labelWrap; Layout.fillWidth: true }
                                 SettingsTextField {
                                     id: lifeFitnessPasswordTextField
+                                    passwordName: qsTr("Life Fitness password:")
                                     savedText: settings.life_fitness_password
                                     echoMode: TextInput.Password
                                     // the name only: the screen reader must not read the password out
@@ -20730,6 +20735,7 @@ import QtQuick 2.12 as Quick212
                                     echoMode: TextInput.Password
                                     onAccepted: settings.mqtt_password = text
                                     onActiveFocusChanged: if(this.focus) this.cursorPosition = this.text.length
+                                    passwordName: qsTr("Password")
                                 }
                                 UiButton {
                                     text: qsTr("OK")
