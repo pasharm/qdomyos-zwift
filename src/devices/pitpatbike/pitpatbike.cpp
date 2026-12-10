@@ -218,6 +218,12 @@ void pitpatbike::characteristicChanged(const QLowEnergyCharacteristic &character
         if (newValue.size() < 34) {
             legacyModel = -1;
             qDebug() << QStringLiteral("PitPat startup frame without model byte (model <= 1)") << newValue.size();
+            // The app sends no handshake to this bike and polls it right after the startup frame
+            // (HCI snoop of the PitPat app with a PitPat-S01, issue 2932): start polling now.
+            if (!initDone) {
+                initDone = true;
+                sec1Update = 0;
+            }
             return;
         }
         legacyModel = static_cast<uint8_t>(newValue.at(31));
