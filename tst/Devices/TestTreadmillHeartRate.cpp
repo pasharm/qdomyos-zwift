@@ -10,6 +10,7 @@
 #include "devices/cycleopsphantombike/cycleopsphantombike.h"
 #include "devices/ftmsbike/ftmsbike.h"
 #include "devices/lifefitnesstreadmill/lifefitnesstreadmill.h"
+#include "devices/pitpatbike/pitpatbike.h"
 #include "devices/shuaa5treadmill/shuaa5treadmill.h"
 #include "devices/solef80treadmill/solef80treadmill.h"
 #include "devices/tacxneo2/tacxneo2.h"
@@ -33,6 +34,10 @@ class TreadmillHeartRateTestAccess {
     template <class Device> static void feed(Device &device, const QBluetoothUuid &uuid, const QByteArray &packet) {
         device.processCharacteristic(uuid, packet);
     }
+    // PitPat parses its notifications in the characteristicChanged slot.
+    static void feed(pitpatbike &device, const QBluetoothUuid &, const QByteArray &packet) {
+        device.characteristicChanged(QLowEnergyCharacteristic(), packet);
+    }
     // As when the device name matches the FTMS elliptical setting: 0x2ACE packets are parsed one by one.
     static void selectFtmsElliptical(ypooelliptical &device) { device.FTMS = true; }
 };
@@ -50,6 +55,10 @@ template <class Device> class ConstructedDevice : public Device {
 template <> class ConstructedDevice<ftmsbike> : public ftmsbike {
   public:
     ConstructedDevice() : ftmsbike(false, false, 0, 1.0) {}
+};
+template <> class ConstructedDevice<pitpatbike> : public pitpatbike {
+  public:
+    ConstructedDevice() : pitpatbike(false, false, 0, 1.0) {}
 };
 
 template <class Device> class HeartRateTestTreadmill : public ConstructedDevice<Device> {
@@ -247,9 +256,36 @@ struct YpooElliptical {
     static Packet noHeart() { return ypooCrossTrainerNoHeart(); }
 };
 
-// Device setup before the first packet; only the Ypoo elliptical needs one.
+const QBluetoothUuid PitpatNotify(QStringLiteral("0000fbb2-0000-1000-8000-00805f9b34fb"));
+
+// PitPat-S01 legacy telemetry (HCI snoop of the PitPat app, issue 2932) with the heart rate in byte 18. The bike
+// sends the field in every frame, 0 without a heart rate.
+Packet pitpatLegacyHeart(uint8_t bpm) {
+    QByteArray value = QByteArray::fromHex("6a1cb0021601000000060000000000000004000000000000833300000b43");
+    value[18] = char(bpm);
+    uint8_t crc = 0;
+    for (int i = 1; i < value.size() - 2; ++i)
+        crc ^= static_cast<uint8_t>(value.at(i));
+    value[value.size() - 2] = char(crc);
+    return {PitpatNotify, value};
+}
+
+struct PitpatBike {
+    using Device = pitpatbike;
+    static const char *name() { return "PitpatBike"; }
+    static std::vector<HeartChannel> channels() { return {{"LegacyTelemetry", pitpatLegacyHeart, nullptr}}; }
+    static Packet noHeart() { return pitpatLegacyHeart(0); }
+};
+
+// Device setup before the first packet: the Ypoo elliptical, and PitPat, which parses the telemetry above only
+// after its 33-byte startup frame (PitPat-S01, same capture).
 template <class Device> void prepareDevice(Device &) {}
 void prepareDevice(ypooelliptical &device) { TreadmillHeartRateTestAccess::selectFtmsElliptical(device); }
+void prepareDevice(pitpatbike &device) {
+    TreadmillHeartRateTestAccess::feed(
+        device, PitpatNotify,
+        QByteArray::fromHex("6a1fb02c1a0001020300010020747348463136726f4c327354583232352001be43"));
+}
 
 template <class Traits> class TreadmillHeartRateTest : public ::testing::Test {
   protected:
@@ -268,7 +304,9 @@ template <class Traits> class TreadmillHeartRateTest : public ::testing::Test {
         prepareDevice(static_cast<typename Traits::Device &>(*device));
     }
 
-    void feed(const Packet &packet) { TreadmillHeartRateTestAccess::feed(*device, packet.uuid, packet.value); }
+    void feed(const Packet &packet) {
+        TreadmillHeartRateTestAccess::feed(static_cast<typename Traits::Device &>(*device), packet.uuid, packet.value);
+    }
     void feedNoHeart() { feed(Traits::noHeart()); }
     void feedHeart(uint8_t bpm) { feed(Traits::channels().front().packet(bpm)); }
     void expire() { device->ageDeviceHeart(3001); }
@@ -282,7 +320,7 @@ class TreadmillNames {
 };
 
 using Treadmills = ::testing::Types<LifeFitness, TechnogymMyRun, SoleF80, ShuaA5, CycleOpsPhantom, TacxNeo2,
-                                    YpooElliptical, FtmsBike>;
+                                    YpooElliptical, FtmsBike, PitpatBike>;
 TYPED_TEST_SUITE(TreadmillHeartRateTest, Treadmills, TreadmillNames);
 
 using YpooHeartRateTest = TreadmillHeartRateTest<YpooElliptical>;

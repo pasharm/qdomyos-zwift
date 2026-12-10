@@ -213,10 +213,14 @@ void pitpatbike::characteristicChanged(const QLowEnergyCharacteristic &character
     if (newValue.size() >= 4 && static_cast<uint8_t>(newValue.at(0)) == 0x6a &&
         static_cast<uint8_t>(newValue.at(3)) == 0x2c) {
         legacyProtocol = true;
+        // The PitPat app reads the model byte only from a startup frame longer than 33 bytes. The S01 sends a
+        // 33-byte frame without it, and the app then handles it as model <= 1.
         if (newValue.size() < 34) {
-            qDebug() << QStringLiteral("PitPat startup frame is too short") << newValue.size();
+            legacyModel = -1;
+            qDebug() << QStringLiteral("PitPat startup frame without model byte (model <= 1)") << newValue.size();
             return;
         }
+        legacyModel = static_cast<uint8_t>(newValue.at(31));
 
         qDebug() << QStringLiteral("PitPat startup: min resistance ") +
                         QString::number(pitpatReadBE16(newValue, 9)) + QStringLiteral(", max resistance ") +
@@ -278,11 +282,24 @@ void pitpatbike::characteristicChanged(const QLowEnergyCharacteristic &character
             Cadence = cadence;
         }
 
-        // Model 2 reports velocity in mm/s; QZ speed is expressed in km/h.
-        Speed = static_cast<double>(rawSpeed) / 1000.0;
-        Distance = static_cast<double>(pitpatReadBE16(newValue, 10)) / 1000.0;
+        // Model 2 (S01PRO) reports the velocity in m/h and the distance in m; QZ speed is expressed in km/h.
+        // For model <= 1 (S01) the PitPat app multiplies the velocity by 100 and computes the distance from the
+        // crank revolutions, 4.3 m each (its distance field counts hundreds of meters).
+        if (legacyModel <= 1) {
+            Speed = static_cast<double>(rawSpeed) * 100.0 / 1000.0;
+            Distance = static_cast<double>(pitpatReadBE16(newValue, 16)) * 4.3 / 1000.0;
+        } else {
+            Speed = static_cast<double>(rawSpeed) / 1000.0;
+            Distance = static_cast<double>(pitpatReadBE16(newValue, 10)) / 1000.0;
+        }
         KCal = static_cast<double>(pitpatReadBE16(newValue, 12)) / 10.0;
-        Heart = static_cast<uint8_t>(newValue.at(18));
+#ifdef Q_OS_ANDROID
+        if (settings.value(QZSettings::ant_heart, QZSettings::default_ant_heart).toBool())
+            Heart = (uint8_t)KeepAwakeHelper::heart();
+        else
+#endif
+            // The bike heart rate (0 without a sensor) must not overwrite a selected heart rate belt
+            updateHeartFromDeviceOrExternal(static_cast<uint8_t>(newValue.at(18)));
         CrankRevs = pitpatReadBE16(newValue, 16);
         LastCrankEventTime += cadence > 0 ? static_cast<uint16_t>(1024.0 / (static_cast<double>(cadence) / 60.0)) : 0;
 
@@ -610,6 +627,7 @@ void pitpatbike::controllerStateChanged(QLowEnergyController::ControllerState st
         qDebug() << QStringLiteral("trying to connect back again...");
         initDone = false;
         legacyProtocol = false;
+        legacyModel = -1;
         sec1Update = 0;
         connectBackLater();
     }
