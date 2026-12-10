@@ -90,14 +90,19 @@ run_treadmill() {
   start_case "$c" "$@" || return 1
   wait_ui "$PLUS" 60 --first || { fail "$c: no '+' of the speed tile: $EMU_WHY"; shot "$c-0-no-plus" now; return 1; }
   for i in 1 2 3 4 5 6; do plus "$c" || return 1; done
-  wait_ui '^Pause$' 20 --first || { fail "$c: no Pause - the workout did not start: $EMU_WHY"; return 1; }
+  # Pause is there from the start (homeform::startText); the speed above 0 shows in the chip numbers only
+  wait_ui '^Pause$' 20 --first || { fail "$c: no Pause on the home page: $EMU_WHY"; return 1; }
 }
 
 # clock_check <case-step> <text>: the chip text is the clock of the emulator (HH:mm, this or the last minute)
 clock_check() {
-  local now before
+  local now before secs
   now=$(adb shell date +%H:%M < /dev/null | tr -d '\r')
-  before=$(adb shell date -d @$(( $(adb shell date +%s < /dev/null | tr -d '\r') - 60 )) +%H:%M < /dev/null | tr -d '\r')
+  secs=$(adb shell date +%s < /dev/null | tr -d '\r')
+  case "$secs" in
+    '' | *[!0-9]*) before= ; near clock "$1: no epoch seconds from the emulator ('$secs') - only this minute" ;;
+    *) before=$(adb shell date -d "@$((secs - 60))" +%H:%M < /dev/null | tr -d '\r') ;;
+  esac
   if [ "$2" = "$now" ] || [ "$2" = "$before" ]; then
     say "check $1: chip text the clock '$2' (now $now): OK"
   else
@@ -158,8 +163,9 @@ bike_case() {
   # shellcheck disable=SC2086
   start_case "$c" $CONF_K "android_live_update_chip_metric=Date Time" android_live_update_chip_metric_treadmill=Speed \
     || return 1
-  wait_ui '^Start$' 60 --first || { fail "$c: no Start on the home page: $EMU_WHY"; shot "$c-0-no-start" now; return 1; }
-  tap_ui '^Start$' '^Pause$' || { fail "$c: Start did not take"; return 1; }
+  # the workout runs from the start: Pause on the home page (homeform::startText - Start only if paused or
+  # stopped; pause_on_start is false by default)
+  wait_ui '^Pause$' 60 --first || { fail "$c: no Pause on the home page: $EMU_WHY"; shot "$c-0-no-pause" now; return 1; }
   emu_sleep 6
   notif_read "$c-1-running"
   status_bar "$c-1-statusbar"
@@ -174,7 +180,8 @@ search_case() {
   # shellcheck disable=SC2086
   start_case "$c" $CONF_T || return 1
   wait_ui "$PLUS" 60 --first || { fail "$c: no home page: $EMU_WHY"; return 1; }
-  settings_search "$c" "Live Update" '^Android Live Update Metric.*'
+  # the old card only - one node on both sides (on h the treadmill card would match a wider pattern too)
+  settings_search "$c" "Live Update" '^Android Live Update Metric(\n.*)?$'
   rc=$?
   [ "$rc" = 0 ] || { fail "check $c-1: the search found nothing (rc $rc)"; return 1; }
   expect "$c-1-results" '^Android Live Update Metric(\n.*)?$' "the old setting in the search"
