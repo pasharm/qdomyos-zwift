@@ -9672,7 +9672,7 @@ import QtQuick 2.12 as Quick212
                     }
 
                     Label {
-                        text: qsTr("Android 16 and newer: on a treadmill, this metric is shown in the status bar chip instead of the one above. Default is Odometer.")
+                        text: qsTr("Android 16 and newer: on a treadmill, this metric is shown in the status bar chip instead of Android Live Update Metric. Default is Odometer.")
                         font.bold: !window.ui.modern
                         font.italic: !window.ui.modern
                         font.pixelSize: window.fontHint
