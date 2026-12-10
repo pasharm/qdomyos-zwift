@@ -39,6 +39,7 @@ jobs:
         qt-patches/ios/5.15.2/qtbase-qz-a11y-password-value.patch
       NEW_PATCHES: >-
         qt-patches/ios/5.15.2/qtbase-5c4766ce2d-a11y-more-traits.patch
+        qt-patches/ios/5.15.2/qtbase-qz-a11y-not-enabled.patch
 
     steps:
       - uses: actions/checkout@v4
