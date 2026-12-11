@@ -311,7 +311,14 @@ public class CustomQtActivity extends QtActivity {
 
         @Override
         public AccessibilityNodeInfo createAccessibilityNodeInfo(int virtualViewId) {
+            // TEMP-LOG: T-990 how long Qt takes for a node, and the children of the window
+            long t990start = SystemClock.uptimeMillis();
             AccessibilityNodeInfo node = qt.createAccessibilityNodeInfo(virtualViewId);
+            long t990took = SystemClock.uptimeMillis() - t990start;
+            if (virtualViewId == View.NO_ID || t990took > 200) {
+                Log.d("T990J", "node " + virtualViewId + " at " + t990start + " took " + t990took + " ms, children "
+                        + (node == null ? -1 : node.getChildCount()));
+            }
             if (node != null && virtualViewId != View.NO_ID && node.isScrollable() && node.getChildCount() == 0) {
                 node.setClassName("android.widget.SeekBar");
             }
@@ -462,12 +469,26 @@ public class CustomQtActivity extends QtActivity {
         }
 
         // A modal popup opened (main.cpp, popupsOpened): the focus to first, its title or its first stop
-        void popupOpened(int popup, final int first) {
+        void popupOpened(final int popup, final int first) {
+            // TEMP-LOG: T-990 the call from Qt, and the presses it waits for
+            Log.d("T990J", "popupOpened in " + popup + " clicksWaiting " + clicksWaiting + " at "
+                    + SystemClock.uptimeMillis());
             afterTheClicks(new Runnable() {
                 @Override
                 public void run() {
-                    if (onScreen(first)) {
-                        performAction(first, AccessibilityNodeInfo.ACTION_ACCESSIBILITY_FOCUS, null);
+                    // TEMP-LOG: T-990 the focus into an opened popup (onScreen() written out to time it)
+                    long t990start = SystemClock.uptimeMillis();
+                    AccessibilityNodeInfo t990node = delayedNode(first);
+                    long t990took = SystemClock.uptimeMillis() - t990start;
+                    boolean t990shown = t990node != null && t990node.isVisibleToUser();
+                    if (t990node != null) {
+                        t990node.recycle();
+                    }
+                    Log.d("T990J", "popupOpened " + popup + " first " + first + " null " + (t990node == null)
+                            + " onScreen " + t990shown + " took " + t990took + " at " + t990start);
+                    if (t990shown) {
+                        boolean t990focused = performAction(first, AccessibilityNodeInfo.ACTION_ACCESSIBILITY_FOCUS, null);
+                        Log.d("T990J", "popupOpened focus " + first + " -> " + t990focused);
                     }
                 }
             });
