@@ -20,6 +20,9 @@
 #   x: modern at 170 % text - the menu open (frame: the items whole)
 #   t: head, modern, API 34+: TalkBack - "More options" by touch, a double tap opens the menu, its items in the
 #      tree; Unlock tiles by double tap -> Done, no "More options"; Done -> "More options" again
+#   d: modern, API 34+, TalkBack, both sides - the Drawer (Main menu) opened 3 times: at which look after the
+#      double tap its Settings comes to the tree (tb_time_case); tm / tc (head, modern / classic) - the same for
+#      the "⋮" menu and its Floating window
 # Not here: the map item (only a GPX with coordinates loads it, gpx_open_clicked) - the phone.
 . .github/lib.sh
 . .github/qz.sh
@@ -362,6 +365,63 @@ talkback_case() {
   shot "$c-9-end"
 }
 
+# tb_time_case <case> <modern true|false> <opener> <item> (API 34+, TalkBack): how soon a popup's item comes to
+# the TalkBack tree after a double tap on its opener, 3 times, each the first popup after a start of QZ. One drv per time: <opener> by touch, a double tap
+# (the dtap step listens 2.5 s itself), then 20 x (find:<item>, sleep:500) - look n is ~2.5 + 0.5 (n - 1) s after
+# the double tap plus the finds before it. The same steps for the Drawer of master (side b), the same Drawer on
+# the head and the new "⋮" menu (classic Menu, modern UiPopup) - run 48789189029: 4.5 s after the double tap on
+# "⋮" the window of QZ had no node at all, ~8 s later the items were there; is that any Qt popup or the change?
+# Measures: the looks are said ("measure ..."); only a missing opener, a refused double tap or an item that never
+# came fail
+tb_time_case() {
+  local c=$1 modern=$2 opener=$3 item=$4 r i k f
+  if [ "${EMU_API:-35}" -lt 34 ]; then
+    say "$c: skipped on API ${EMU_API}: the driver injects TalkBack gestures from API 34"
+    return 0
+  fi
+  # shellcheck disable=SC2086
+  start_case "$c" $CONF_D "ui_modern=$modern" || return 1
+  wait_ui "^$opener\$" 30 || { fail "$c: no '$opener' on the bar: $EMU_WHY"; shot "$c-0-no-opener" now; return 1; }
+  settle
+  shot "$c-0-home"
+  a11y_build || { fail "$c: no A11yDriver"; return 1; }
+  mkdir -p tbshots
+  tb_on
+  for r in 1 2 3; do
+    f="$c-r$r"
+    if [ "$r" -gt 1 ]; then
+      # each time the first popup after a start: not Back to close it (on the home page Back may leave the app,
+      # T-424), no uiautomator dump under TalkBack - so QZ again, and its opener waited for by the driver
+      adb shell am force-stop "$PKG" < /dev/null > /dev/null 2>&1
+      emu_sleep 2
+      adb shell am start -W -n "$PKG/$PKG.CustomQtActivity" < /dev/null >> "$STEPLOG" 2>&1
+    fi
+    for i in 1 2 3 4 5 6; do
+      drv "$f-wait$i" --keep 'sleep:3000' "find:$opener"
+      grep -a -q "^find:$opener: '" "drv/$f-wait$i.txt" && break
+      near tree "$f: '$opener' not in the TalkBack tree, look $i"
+    done
+    set -- "touch:$opener" "dtap:$opener"
+    for i in $(seq 1 20); do set -- "$@" "find:$item" 'sleep:500'; done
+    drv "$f" --keep "$@"
+    if grep -a -q "^dtap:$opener: NOT FOCUSED" "drv/$f.txt" || ! grep -a -q "^dtap:$opener: said" "drv/$f.txt"; then
+      fail "$f: no double tap on '$opener' (drv/$f.txt)"
+      continue
+    fi
+    # the result lines of the finds only (a NOT FOUND adds "active window" and "windows" lines)
+    k=$(grep -a -E "^find:$item: ('|NOT FOUND)" "drv/$f.txt" | grep -a -n -m1 "^find:$item: '" | cut -d: -f1)
+    if [ -z "$k" ]; then
+      fail "$f: '$item' not in the TalkBack tree in 20 looks (~12.5 s after the double tap)"
+    else
+      say "measure $f: '$item' in the TalkBack tree at look $k of 20 (~$(( 2500 + 500 * (k - 1) )) ms after the double tap)"
+    fi
+  done
+  adb pull /data/local/tmp/tbshots "tbshots/$c" < /dev/null >> "$STEPLOG" 2>&1
+  tb_off
+  emu_sleep 3
+  shot "$c-9-end"
+}
+
 emu_init
 # adbd as root before the log on the API of the TalkBack case: adb root in tb_on restarts adbd and the logcat
 # would die with it; when adbd is root already, tb_on's adb root restarts nothing (as t800)
@@ -384,6 +444,14 @@ for side in b h; do
   adb shell am force-stop "$PKG" < /dev/null > /dev/null 2>&1
   [ "$side" = h ] && talkback_case ht
   adb shell am force-stop "$PKG" < /dev/null > /dev/null 2>&1
+  tb_time_case "${side}d" true 'Main menu' Settings
+  adb shell am force-stop "$PKG" < /dev/null > /dev/null 2>&1
+  if [ "$side" = h ]; then
+    tb_time_case htm true 'More options' 'Floating window'
+    adb shell am force-stop "$PKG" < /dev/null > /dev/null 2>&1
+    tb_time_case htc false 'More options' 'Floating window'
+    adb shell am force-stop "$PKG" < /dev/null > /dev/null 2>&1
+  fi
 done
 logcat_stop
 finish
