@@ -421,6 +421,11 @@ EOF
         echo "RESULT gender item $L Male: $(tr -d '\n' < "$OUT/vo-$L-male.json" | cut -c1-200)"
         vo "$L-female" POST /vo/focus 60 '{"element":{"label":"Female","timeout":10}}'
         echo "RESULT gender item $L Female: $(tr -d '\n' < "$OUT/vo-$L-female.json" | cut -c1-200)"
+        # run 48682898187: the tap of /vo/focus on "Male" (the item over the box) gave the box, "Gender: Male";
+        # from "Female" one swipe back reaches the item "Male" without a tap
+        walk_retry "$L-male-back" '{"from":"current","direction":"previous","max":2}'
+        python3 "$(dirname "$0")/t963_walk.py" "$OUT/vo-$L-male-back.json" "gender back $L"
+        grep -q 'Selected' "$OUT/vo-$L-male-back.json" && echo "RESULT gender back $L: Selected" || echo "RESULT gender back $L: no Selected"
       fi
     else
       curl -s -m 60 -H "$AUTH" localhost:8740/tree > "$OUT/vo-$L-stuck-tree.json" 2>&1
