@@ -697,6 +697,13 @@ static void runClick(QAccessibleInterface *iface, ClickKind kind) {
 static QAtomicInt accessiblePressedId(-1);
 static QAtomicInt accessiblePressedUntil(0);
 
+// TEMP-LOG: T-990 steady ms
+static long long t990ms() {
+    return (long long)std::chrono::duration_cast<std::chrono::milliseconds>(
+               std::chrono::steady_clock::now().time_since_epoch())
+        .count();
+}
+
 static int steadySecs() {
     return int(std::chrono::duration_cast<std::chrono::seconds>(
                    std::chrono::steady_clock::now().time_since_epoch())
@@ -1331,6 +1338,8 @@ static QTimer *accessibilityRefreshTimer() {
         QObject::connect(timer, &QTimer::timeout, [] {
             if (!QAccessible::isActive())
                 return;
+            // TEMP-LOG: T-990 refresh timer
+            qDebug() << "T990A refresh" << t990ms();
             QAndroidJniObject::callStaticMethod<void>("org/cagnulen/qdomyoszwift/CustomQtActivity",
                                                       "accessibilityTreeChanged", "()V");
             popupsOpened();
@@ -1413,6 +1422,9 @@ static void popupsOpened() {
             continue;
         PopupFocus found;
         findPopupFocus(iface, found);
+        // TEMP-LOG: T-990 a modal popup opened - where the focus goes
+        qDebug() << "T990A opened" << t990ms() << (popup ? popup->objectName() : QString()) << "children"
+                 << iface->childCount() << "first" << found.first << "hasStop" << found.hasStop;
         if (found.hasStop && found.first != -1)
             QAndroidJniObject::callStaticMethod<void>("org/cagnulen/qdomyoszwift/CustomQtActivity",
                                                       "accessibilityPopupOpened", "(II)V",
@@ -1449,6 +1461,11 @@ static void androidAccessibilityUpdate(QAccessibleEvent *event) {
         const jint key = jint(QAccessible::uniqueId(event->accessibleInterface()));
         // the popup and the list of popups opening are read and changed on the Qt thread only
         const bool onQtThread = QThread::currentThread() == timer->thread();
+        // TEMP-LOG: T-990 a popup shows or hides
+        qDebug() << "T990A popup" << (event->type() == QAccessible::ObjectShow ? "show" : "hide") << t990ms()
+                 << "key" << key << "qt" << onQtThread
+                 << "modal" << (onQtThread && popupItem->parent() ? popupItem->parent()->property("modal").toBool() : false)
+                 << "opened" << (onQtThread && popupItem->parent() ? popupItem->parent()->property("opened").toBool() : false);
         if (event->type() == QAccessible::ObjectShow) {
             QAndroidJniObject::callStaticMethod<void>("org/cagnulen/qdomyoszwift/CustomQtActivity",
                                                       "accessibilityPopupShown", "(I)V", key);
