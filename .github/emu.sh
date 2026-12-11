@@ -8,7 +8,7 @@
 # Cases <side><x>:
 #   c: classic, home page (fake treadmill) - the bar, the menu open (head: Floating window, Unlock tiles), Unlock
 #      tiles from the menu turns the edit mode on (its notice), the menu again - the item in the accent (frame),
-#      off again
+#      off again (head: no grey row left on it); head: no "⋮" on an inner page (the program list)
 #   m: modern, home page - head: "More options" on the bar, no Floating window / Unlock tiles buttons; the menu
 #      items; Unlock tiles -> only Done on the bar (no "More options"); Done -> back; Unlock tiles again and
 #      Android Back -> the edit mode off. Base: the buttons of master on the bar, Unlock tiles -> Done
@@ -186,6 +186,12 @@ classic_case() {
     emu_sleep 4
     shot "$c-5-locked"
     more_tap "$c-6-menu-off" && { checked_told "$c-6-menu-off" 'Unlock tiles' false; menu_close; }
+    # an inner page (the program list is a WebView page): no "⋮" - its menu would open under the native WebView
+    if open_drawer '^Open Train Program$' && tap_ui '^Open Train Program$' '^Other folders$'; then
+      emu_sleep 2
+      shot "$c-7-inner"
+      expect_not "$c-7-inner" "$MORE_RX" "no '⋮' on an inner page"
+    fi
   else
     say "before $c: the classic bar of master (buttons without names) - frame $c-1-bar"
   fi
