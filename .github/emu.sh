@@ -59,14 +59,15 @@ bar_shown() {
   say "check $1-1-bar: the bar shown: OK"
 }
 
-# inside <shot> <rx> <what>: the control wholly on the screen (x 0..W, y 0..H) in the dump of that frame. --any: its
-# own bounds; without it uifind gives the part already clipped by the screen, and a cut control would pass
+# inside <shot> <rx> <what>: the control wholly on the screen in the dump of that frame. --any: its own bounds, not
+# the part uifind clips by the header; uiautomator itself clips bounds by the display, so a control cut by the edge
+# comes with x2 = W or y2 = H: the controls of the bar sit inside its padding, touching an edge means cut
 inside() {
   local at W H
   read -r W H <<< "$(frame_wh)"
-  at=$(uifind "dumps/$1.xml" "$2" --any --first 2>/dev/null) || { fail "check $1: $3 not in the dump"; return 1; }
+  at=$(uifind "dumps/$1.xml" "$2" --any 2>/dev/null) || { fail "check $1: $3 not in the dump (or twice)"; return 1; }
   set -- $at "$1" "$3"
-  if [ "$5" -ge 0 ] && [ "$6" -ge 0 ] && [ "$7" -le "$W" ] && [ "$8" -le "$H" ] && [ "$7" -gt "$5" ]; then
+  if [ "$5" -gt 0 ] && [ "$6" -ge 0 ] && [ "$7" -lt "$W" ] && [ "$8" -lt "$H" ] && [ "$7" -gt "$5" ]; then
     say "check $9: ${10} inside the screen ($5 $6 $7 $8 of ${W}x$H): OK"
   else
     fail "check $9: ${10} at $5 $6 $7 $8, the screen ${W}x$H"
