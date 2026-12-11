@@ -263,6 +263,11 @@ workout_case() {
       fi
     else
       say "before $c: the classic bar of master with the chart and video icons - frame $c-1-bar"
+      # the chart icon by place (no name in the classic bar of master): the third button from the right,
+      # [935,84][1102,251] in bk-1-bar.xml of run 48775896722 (auto resistance, lock, chart) - the before
+      # half of the video, as the head taps Chart in the menu
+      say "tap the classic chart icon at 1018 167"
+      adb shell input tap 1018 167 < /dev/null > /dev/null 2>&1
     fi
     emu_sleep 3
     shot "$c-3-chart"
