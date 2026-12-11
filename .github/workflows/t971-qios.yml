@@ -1,9 +1,10 @@
 # T-971: rebuild qt-patches/ios/5.15.2/binary/libqios*.a with one more Qt commit, 5c4766ce2d
 # (iOS A11Y: Set more accessibilityTraits - Selected, Header, Image, Link, StaticText).
 # Same recipe as T-782 (t782-qios.yml, 214af50db): the author's Xcode 27.0, Qt package and paths,
-# deployment target 15.0. Two variants with the same compiler:
-#   base - qios-uiscene.patch + the nine patches already in binary/ (README order; must match binary/ in code)
-#   a11y - base + qtbase-5c4766ce2d-a11y-more-traits.patch
+# deployment target 15.0. Three variants with the same compiler:
+#   base   - qios-uiscene.patch + the nine patches already in binary/ (README order; must match binary/ in code)
+#   traits - base + qtbase-5c4766ce2d-a11y-more-traits.patch (the first PR)
+#   a11y   - traits + qtbase-qz-a11y-not-enabled.patch (T-974, the second PR on top of the first)
 # Pushed to test/t971-qios2 to run (a workflow_dispatch file outside the default branch may not be found).
 # Test branch only, never for a PR.
 name: T-971 libqios rebuild
@@ -37,9 +38,8 @@ jobs:
         qt-patches/ios/5.15.2/qtbase-qz-a11y-dialog-focus.patch
         qt-patches/ios/5.15.2/qtbase-qz-a11y-native-subviews.patch
         qt-patches/ios/5.15.2/qtbase-qz-a11y-password-value.patch
-      NEW_PATCHES: >-
-        qt-patches/ios/5.15.2/qtbase-5c4766ce2d-a11y-more-traits.patch
-        qt-patches/ios/5.15.2/qtbase-qz-a11y-not-enabled.patch
+      TRAITS_PATCH: qt-patches/ios/5.15.2/qtbase-5c4766ce2d-a11y-more-traits.patch
+      NOT_ENABLED_PATCH: qt-patches/ios/5.15.2/qtbase-qz-a11y-not-enabled.patch
 
     steps:
       - uses: actions/checkout@v4
@@ -91,13 +91,14 @@ jobs:
           grep -q '^BUILD_DIR="$FIXED_BUILD_DIR"' "$PROJ/tools/build_qios_uiscene.sh"
           grep -q 'QMAKE_IOS_DEPLOYMENT_TARGET=$DEPLOY' "$PROJ/tools/build_qios_uiscene.sh"
 
-      - name: Build base and a11y, release and debug
+      - name: Build base, traits and a11y, release and debug
         run: |
-          for variant in base a11y; do
+          for variant in base traits a11y; do
             git -C "$QTBASE_SRC" checkout -- .
             git -C "$QTBASE_SRC" apply -p1 "$GITHUB_WORKSPACE/qt-patches/ios/5.15.2/qios-uiscene.patch"
             list="$BASE_PATCHES"
-            if [ "$variant" = a11y ]; then list="$BASE_PATCHES $NEW_PATCHES"; fi
+            if [ "$variant" = traits ]; then list="$BASE_PATCHES $TRAITS_PATCH"; fi
+            if [ "$variant" = a11y ]; then list="$BASE_PATCHES $TRAITS_PATCH $NOT_ENABLED_PATCH"; fi
             for p in $list; do echo "applying $p"; git -C "$QTBASE_SRC" apply -p1 "$GITHUB_WORKSPACE/$p"; done
             git -C "$QTBASE_SRC" diff --stat | tail -1
             mkdir -p "$OUT/$variant"
@@ -125,7 +126,9 @@ jobs:
               echo
               python3 $C "$B/$lib" "$OUT/base/$lib" --summary --title "binary/$lib vs base (rebuilt here)" || true
               echo
-              python3 $C "$OUT/base/$lib" "$OUT/a11y/$lib" --summary --title "base vs a11y ($lib, same compiler)" || true
+              python3 $C "$OUT/base/$lib" "$OUT/traits/$lib" --summary --title "base vs traits ($lib, same compiler)" || true
+              echo
+              python3 $C "$OUT/traits/$lib" "$OUT/a11y/$lib" --summary --title "traits vs a11y ($lib, same compiler)" || true
               echo
             done
           } > "$OUT/report.md"
