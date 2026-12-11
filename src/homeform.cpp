@@ -971,6 +971,21 @@ homeform::homeform(QQmlApplicationEngine *engine, bluetooth *bl) {
     });
     connect(bluetoothManager, &bluetooth::deviceConnected, this, &homeform::deviceConnected);
     connect(bluetoothManager, &bluetooth::heartRateSensorFound, this, &homeform::heartRateSensorFound);
+    // TEST ONLY (T-979): the emulator and the simulator have no iConsole console; t979_fake_hint=<kind> in qz.conf
+    // brings its answer (1 - meter 01, bike or elliptical; 2 - meter C8, bike) for t979_fake_hint_name 15 s after
+    // the start, as trxappgateusbtreadmill::consoleTypeHintFound would
+    {
+        QSettings t979;
+        const int t979Kind = t979.value(QStringLiteral("t979_fake_hint"), 0).toInt();
+        const QString t979Name =
+            t979.value(QStringLiteral("t979_fake_hint_name"), QStringLiteral("TOORX-1234")).toString();
+        if (t979Kind > 0) {
+            QTimer::singleShot(15000, this, [this, t979Kind, t979Name]() {
+                qDebug() << "T-979 test: fake console answer" << t979Kind << t979Name;
+                consoleTypeHintFound(t979Kind, t979Name);
+            });
+        }
+    }
     connect(bluetoothManager, &bluetooth::ftmsAccessoryConnected, this, &homeform::ftmsAccessoryConnected);
     connect(bluetoothManager, &bluetooth::deviceConnected, this, &homeform::trainProgramSignals);
     connect(this, &homeform::workoutNameChanged, this->userTemplateManager,
