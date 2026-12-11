@@ -130,8 +130,8 @@ item_tap() {
 }
 
 # checked_told <shot> <label> <want>: the checked state of a menu item in the dump; modern - a check (AbstractButton
-# checkable, checked: modelData.active), classic - told only (whether the MenuItem gives Accessible.checked to the
-# dump is not known), the frame shows the accent
+# checkable: modelData.toggle, checked: modelData.active - its own, Qt 5.15 writes them over Accessible.*),
+# classic - told only (the items of a classic Menu were not in the dumps, T-182, T-550), the frame shows the accent
 checked_told() {
   local s=$1 got
   got=$(checked_of "dumps/$s.xml" "^$2\$")
@@ -284,7 +284,7 @@ workout_case() {
   more_tap "$c-4-menu-on" && checked_told "$c-4-menu-on" 'Chart' true
   menu_close
   shot "$c-5-closed"
-  [ "$modern" = true ] && expect_not "$c-5-closed" '^Unlock tiles$' "Back closed the menu"
+  [ "$modern" = true ] && expect_not "$c-5-closed" '^Unlock tiles$' "a tap outside closed the menu"
   rec_stop "$c"
 }
 
@@ -343,6 +343,13 @@ talkback_case() {
 }
 
 emu_init
+# adbd as root before the log on the API of the TalkBack case: adb root in tb_on restarts adbd and the logcat
+# would die with it; when adbd is root already, tb_on's adb root restarts nothing (as t800)
+if [ "${EMU_API:-35}" -ge 34 ]; then
+  adb root >> "$STEPLOG" 2>&1
+  timeout 120 adb wait-for-device < /dev/null >> "$STEPLOG" 2>&1 || near adb "wait-for-device after adb root: no device in 120 s"
+  emu_sleep 3
+fi
 logcat_start
 for side in b h; do
   if [ "$side" = b ]; then apk=apk-base/android-debug.apk; else apk=apk-head/android-debug.apk; fi
