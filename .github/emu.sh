@@ -326,19 +326,26 @@ talkback_case() {
     grep -a -q "^find:More options: '" "drv/$c-wait$i.txt" && break
     near tree "$c: 'More options' not in the TalkBack tree, look $i"
   done
+  local t0 f="$c-open" look=0
+  t0=$(date +%s)
   drv "$c-open" --keep 'touch:More options' 'dtap:More options' 'sleep:2000' 'find:Floating window' 'find:Unlock tiles' \
     'find:More options'
   tb_check "^touch:More options: focused 'More options'" "$c-open" "the '⋮' button found by touch and named"
   # Run 48782625532: 3 s after the double tap neither the items nor '⋮' were in the TalkBack tree, ~8 s later
-  # they were - how long it takes: a look each 2 s, the look of the items to the log
-  local f="$c-open" look=0
+  # they were - how long it takes: looks again (each drv ends with emu_sleep 2), seconds by the clock from the
+  # start of the drv with the double tap (its touch included)
   while ! grep -a -q "^find:Floating window: '" "drv/$f.txt" && [ "$look" -lt 6 ]; do
     look=$((look + 1))
     f="$c-menu$look"
     drv "$f" --keep 'sleep:2000' 'find:Floating window' 'find:Unlock tiles' 'find:More options'
   done
-  say "$c: the menu items in the TalkBack tree at $((2 + 2 * look)) s after the double tap (look $look)"
-  [ "$look" -eq 0 ] || fail "$c: the menu items came to the TalkBack tree only $((2 + 2 * look)) s after the double tap"
+  if ! grep -a -q "^find:Floating window: '" "drv/$f.txt"; then
+    fail "$c: the menu items not in the TalkBack tree $(( $(date +%s) - t0 )) s after the double tap ($look looks more)"
+  elif [ "$look" -eq 0 ]; then
+    say "check $c: the menu items in the TalkBack tree at the first look: OK"
+  else
+    fail "$c: the menu items came to the TalkBack tree only at look $look more, by $(( $(date +%s) - t0 )) s from the double tap"
+  fi
   tb_check "^find:Floating window: 'Floating window'" "$f" 'a double tap opened the menu: Floating window'
   tb_check "^find:Unlock tiles: 'Unlock tiles'" "$f" 'the menu: Unlock tiles'
   drv "$c-lock" --keep 'touch:Unlock tiles' 'dtap:Unlock tiles' 'sleep:3000' 'find:Done' 'find:More options'
