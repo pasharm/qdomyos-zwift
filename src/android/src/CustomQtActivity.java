@@ -823,6 +823,13 @@ public class CustomQtActivity extends QtActivity {
         }
     }
 
+    // TEMP-LOG: T-990 the focus of the activity window (Qt makes the application inactive without it)
+    @Override
+    public void onWindowFocusChanged(boolean hasFocus) {
+        Log.d("T990J", "windowFocus " + hasFocus + " at " + SystemClock.uptimeMillis());
+        super.onWindowFocusChanged(hasFocus);
+    }
+
     @Override
     protected void onPause() {
         super.onPause();
