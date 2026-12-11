@@ -4999,6 +4999,10 @@ No: QZ keeps it as a treadmill and won&apos;t ask again (a rower can still be se
         <translation>Включить автосопротивление</translation>
     </message>
     <message>
+        <source>More options</source>
+        <translation>Другие параметры</translation>
+    </message>
+    <message>
         <source>Profile: </source>
         <translation>Профиль: </translation>
     </message>

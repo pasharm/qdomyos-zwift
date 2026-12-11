@@ -5007,6 +5007,10 @@ Non : QZ le garde comme tapis de course et ne redemandera plus (un rameur peut t
         <translation>Activer la résistance auto</translation>
     </message>
     <message>
+        <source>More options</source>
+        <translation>Plus d&apos;options</translation>
+    </message>
+    <message>
         <source>Profile: </source>
         <translation>Profil : </translation>
     </message>

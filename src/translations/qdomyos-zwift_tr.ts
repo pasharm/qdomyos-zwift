@@ -4897,6 +4897,10 @@ Hayır: QZ cihazı koşu bandı olarak tutar ve bir daha sormaz (kürek makinesi
         <translation>Otomatik direnci aç</translation>
     </message>
     <message>
+        <source>More options</source>
+        <translation>Diğer seçenekler</translation>
+    </message>
+    <message>
         <source>Profile: </source>
         <translation>Profil: </translation>
     </message>

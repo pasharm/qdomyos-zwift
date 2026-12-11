@@ -5030,6 +5030,10 @@ Dacă alegi Nu, QZ activează Without Wheel Diameter Protocol (Setări &gt; Opț
         <translation>Activează rezistența automată</translation>
     </message>
     <message>
+        <source>More options</source>
+        <translation>Mai multe opțiuni</translation>
+    </message>
+    <message>
         <source>Disconnect from Strava</source>
         <translation>Deconectează de la Strava</translation>
     </message>

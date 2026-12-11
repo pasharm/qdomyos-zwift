@@ -5007,6 +5007,10 @@ Nein: QZ behandelt es weiter als Laufband und fragt nicht erneut (ein Rudergerä
         <translation>Auto-Widerstand aktivieren</translation>
     </message>
     <message>
+        <source>More options</source>
+        <translation>Weitere Optionen</translation>
+    </message>
+    <message>
         <source>Profile: </source>
         <translation>Profil: </translation>
     </message>

@@ -1765,6 +1765,85 @@ ApplicationWindow {
         // The map, video and chart buttons: everywhere in the classic look, on the home page only
         // in the modern one, and not in its edit mode of the tiles (Done only)
         readonly property bool workoutButtonsShown: !window.ui.modern || (stackView.depth === 1 && !window.lockTiles)
+        // The "⋮" menu at the right edge holds what were buttons of the bar: the floating window,
+        // the chart, the map, the video and the tile lock. Each item is shown where its button was:
+        // the iOS PiP on the home page only; chart, map and video not where load and save are
+        // shown (settings, profiles), and in the modern look on the home page only - elsewhere
+        // chart and video toggled what is under the tiles, out of sight
+        readonly property bool floatingShown: OS_VERSION === "Android" ? (!window.ui.modern || stackView.depth === 1)
+            : OS_VERSION === "iOS" && window.rootReady && stackView.depth === 1 && rootItem.floatingMetricsSupported()
+        readonly property bool chartShown: rootItem.chartIconVisible && workoutButtonsShown && !toolButtonSaveSettings.visible
+        readonly property bool mapsShown: rootItem.mapsVisible && workoutButtonsShown && !toolButtonSaveSettings.visible
+        readonly property bool videoShown: rootItem.videoIconVisible && workoutButtonsShown && !toolButtonSaveSettings.visible
+        // Modern look: the tiles are on the home page only, so is their lock; while the equipment
+        // is being searched (rootItem.labelHelp) there are no tiles yet. In their edit mode Done
+        // (toolButtonLockTiles) is the only button of the bar, the menu goes with the rest
+        readonly property bool lockShown: window.ui.modern
+            ? stackView.depth === 1 && typeof rootItem !== "undefined" && !rootItem.labelHelp && !window.lockTiles
+            : !toolButtonSaveSettings.visible
+        readonly property bool moreShown: (floatingShown || chartShown || mapsShown || videoShown || lockShown)
+                                          && !(window.ui.modern && window.lockTiles)
+
+        function toggleFloating() {
+            if (OS_VERSION === "iOS") {
+                console.log("Floating metrics: toolbar activated")
+                rootItem.toggleFloatingMetrics();
+            }
+            else { console.log("floating!"); floatingOpen(); }
+        }
+        function loadMaps() {
+            if(rootItem.currentCoordinateValid) {
+                console.log("coordinate is valid for map");
+                if(googleMapUI.status === Loader.Ready)
+                    stackView.push(googleMapUI.item);
+                else
+                    googleMapUI.active = true;
+
+            } else {
+                console.log("coordinate is NOT valid for map");
+            }
+        }
+        function loadVideo() {
+            if(rootItem.currentCoordinateValid || rootItem.trainProgramLoadedWithVideo) {
+                console.log("coordinate is valid for map");
+                //stackView.push("videoPlayback.qml");
+                rootItem.videoVisible = !rootItem.videoVisible
+            } else {
+                console.log("coordinate is NOT valid for map");
+            }
+        }
+        function toggleLockTiles() {
+            window.lockTiles = !window.lockTiles
+            console.log("lock tiles toggled " + window.lockTiles)
+            // Modern look: the edit mode explains itself (the Done button, the size row)
+            if (!window.ui.modern) {
+                popuplockTiles.open()
+                popuplockTilesAutoClose.running = true
+            }
+        }
+        function moreAction(key) {
+            if (key === "floating") toggleFloating()
+            else if (key === "chart") rootItem.chartFooterVisible = !rootItem.chartFooterVisible
+            else if (key === "maps") loadMaps()
+            else if (key === "video") loadVideo()
+            else if (key === "lock") toggleLockTiles()
+        }
+        // The items of the menu as it opens, in this order. toggle: the item turns a view on or
+        // off; active: that view is on now (drawn in the accent, as the chosen item of a list)
+        function moreItems() {
+            var list = []
+            if (floatingShown)
+                list.push({ key: "floating", label: OS_VERSION === "iOS" ? qsTr("Floating Metrics (Picture in Picture)") : qsTr("Floating window"), toggle: false, active: false })
+            if (chartShown)
+                list.push({ key: "chart", label: qsTr("Chart"), toggle: true, active: rootItem.chartFooterVisible })
+            if (mapsShown)
+                list.push({ key: "maps", label: qsTr("Map"), toggle: false, active: false })
+            if (videoShown)
+                list.push({ key: "video", label: qsTr("Video"), toggle: true, active: rootItem.videoVisible })
+            if (lockShown)
+                list.push({ key: "lock", label: qsTr("Unlock tiles"), toggle: true, active: window.lockTiles })
+            return list
+        }
         // Modern look: load and save belong to the settings page itself. The pages opened from
         // it (the settings files of the load button among them) kept both, and load could open
         // the list again and again. The profiles page has its own buttons and none of these.
@@ -1845,30 +1924,6 @@ ApplicationWindow {
                     drawer.open()
                 }
             }
-        }
-
-        ToolButton {
-            id: toolButtonFloating
-            Accessible.name: OS_VERSION === "iOS" ? qsTr("Floating Metrics (Picture in Picture)") : (window.ui.modern ? qsTr("Floating window") : text)
-            icon.source: window.ui.modern ? "" : "icons/icons/mini-display.png"
-            UiIcon { anchors.centerIn: parent; width: 24; height: 24; name: "picture_in_picture_alt"; color: window.ui.textMain; visible: window.ui.modern }
-            function toggleFloating() {
-                if (OS_VERSION === "iOS") {
-                    console.log("Floating metrics: toolbar activated")
-                    rootItem.toggleFloatingMetrics();
-                }
-                else { console.log("floating!"); floatingOpen(); }
-            }
-            onClicked: toggleFloating()
-            Accessible.onPressAction: toggleFloating()
-            anchors.left: toolButton.right
-            // The header is as tall as the back arrow, which grows with the text size (iOS):
-            // the icon buttons stay in its middle, in line with the arrow and the title
-            anchors.verticalCenter: parent.verticalCenter
-            // The iOS PiP displays workout metrics and is available on the home page.
-            // Keep the existing Android visibility in both looks.
-            visible: OS_VERSION === "Android" ? (!window.ui.modern || stackView.depth === 1)
-                     : OS_VERSION === "iOS" && window.rootReady && stackView.depth === 1 && rootItem.floatingMetricsSupported()
         }
 
         UiNotice {
@@ -1990,71 +2045,6 @@ ApplicationWindow {
             anchors.right: toolButtonAutoResistance.left
         }*/
 
-        ToolButton {
-            function loadMaps() {
-                if(rootItem.currentCoordinateValid) {
-                    console.log("coordinate is valid for map");
-                    if(googleMapUI.status === Loader.Ready)
-                        stackView.push(googleMapUI.item);
-                    else
-                        googleMapUI.active = true;
-
-                } else {
-                    console.log("coordinate is NOT valid for map");
-                }
-            }
-            id: toolButtonMaps
-            Accessible.name: window.ui.modern ? qsTr("Map") : text
-            icon.source: window.ui.modern ? "" : ( "icons/icons/maps-icon-16.png" )
-            UiIcon { anchors.centerIn: parent; width: 24; height: 24; name: "map"; color: window.ui.textMain; visible: window.ui.modern }
-            onClicked: { loadMaps(); }
-            anchors.right: toolButtonChart.left
-            anchors.verticalCenter: parent.verticalCenter
-            // Hidden where load and save are shown (settings, profiles), as the tile lock: there the
-            // map, video and chart buttons lie over search, load and the title.
-            // Modern look: the map, video and chart buttons belong to the workout of the home page,
-            // as the lock and the auto resistance. Elsewhere video and chart toggled what is under
-            // the tiles, out of sight, and the map pushed itself again. Hidden, they leave
-            // no gap
-            visible: rootItem.mapsVisible && headerToolbar.workoutButtonsShown && !toolButtonSaveSettings.visible
-            width: window.ui.modern && !visible ? 0 : implicitWidth
-        }      
-
-        ToolButton {
-            function loadVideo() {
-                if(rootItem.currentCoordinateValid || rootItem.trainProgramLoadedWithVideo) {
-                    console.log("coordinate is valid for map");
-                    //stackView.push("videoPlayback.qml");
-                    rootItem.videoVisible = !rootItem.videoVisible
-                } else {
-                    console.log("coordinate is NOT valid for map");
-                }
-            }
-            id: toolButtonVideo
-            Accessible.name: window.ui.modern ? qsTr("Video") : text
-            icon.source: window.ui.modern ? "" : ( "icons/icons/video.png" )
-            UiIcon { anchors.centerIn: parent; width: 24; height: 24; name: "videocam"; color: window.ui.textMain; visible: window.ui.modern }
-            onClicked: { loadVideo(); }
-            anchors.right: toolButtonMaps.left
-            anchors.verticalCenter: parent.verticalCenter
-            // Modern look: on the home page only, as the map (above)
-            visible: rootItem.videoIconVisible && headerToolbar.workoutButtonsShown && !toolButtonSaveSettings.visible
-            width: window.ui.modern && !visible ? 0 : implicitWidth
-        }
-
-        ToolButton {
-            id: toolButtonChart
-            Accessible.name: window.ui.modern ? qsTr("Chart") : text
-            icon.source: window.ui.modern ? "" : ( "icons/icons/chart.png" )
-            UiIcon { anchors.centerIn: parent; width: 24; height: 24; name: "show_chart"; color: window.ui.textMain; visible: window.ui.modern }
-            onClicked: { rootItem.chartFooterVisible = !rootItem.chartFooterVisible }
-            anchors.right: toolButtonLockTiles.left
-            anchors.verticalCenter: parent.verticalCenter
-            // Modern look: on the home page only, as the map (above)
-            visible: rootItem.chartIconVisible && headerToolbar.workoutButtonsShown && !toolButtonSaveSettings.visible
-            width: window.ui.modern && !visible ? 0 : implicitWidth
-        }
-
         // Share the workout file of the page (PreviewChart.qml opened from the workout history)
         ToolButton {
             id: toolButtonShareFit
@@ -2091,10 +2081,8 @@ ApplicationWindow {
                 }
             }
             onClicked: rootItem.shareWorkoutFile(filePath)
-            // left of the leftmost shown button of the chain video - maps - chart - lock
-            anchors.right: toolButtonVideo.visible ? toolButtonVideo.left :
-                           toolButtonMaps.visible ? toolButtonMaps.left :
-                           toolButtonChart.visible ? toolButtonChart.left : toolButtonLockTiles.left
+            // left of the chain Done - auto resistance - "⋮" (each 0 wide when hidden)
+            anchors.right: toolButtonLockTiles.left
             anchors.verticalCenter: parent.verticalCenter
             visible: filePath !== ""
             ToolTip.visible: hovered
@@ -2103,14 +2091,11 @@ ApplicationWindow {
 
         ToolButton {
             id: toolButtonLockTiles
-            // Modern look, edit mode of the home page: the lock is a small filled "Done"
-            // button (Material 3, 32 high), the only one on the right, so the way out is in sight
+            // Modern look, edit mode of the home page: a small filled "Done" button (Material 3, 32
+            // high), the only one on the right, so the way out is in sight. The tiles are unlocked
+            // from the "⋮" menu ("Unlock tiles"), in the classic look locked there again as well
             readonly property bool editDone: window.ui.modern && window.lockTiles
-            // the name says what a tap does, like auto resistance: lockTiles is the move mode
-            // ("You can move the tiles!"), so the fixed tiles of the default get "Unlock tiles"
-            Accessible.name: window.ui.modern ? (window.lockTiles ? qsTr("Done") : qsTr("Unlock tiles")) : text
-            icon.source: window.ui.modern ? "" : ( window.lockTiles ? "icons/icons/unlock.png" : "icons/icons/lock.png")
-            UiIcon { anchors.centerIn: parent; width: 24; height: 24; name: (window.lockTiles ? "lock_open" : "lock"); color: window.ui.textMain; visible: window.ui.modern && !toolButtonLockTiles.editDone }
+            Accessible.name: qsTr("Done")
             // the ripple circle of the tool button does not fit the pill: the pill shows the press
             Binding { target: toolButtonLockTiles.background; property: "visible"; value: !toolButtonLockTiles.editDone }
             Rectangle {
@@ -2142,24 +2127,15 @@ ApplicationWindow {
                     Accessible.ignored: true
                 }
             }
-            onClicked: {
-                window.lockTiles = !window.lockTiles
-                console.log("lock tiles toggled " + window.lockTiles)
-                // Modern look: the edit mode explains itself (the Done button, the size row)
-                if (!window.ui.modern) {
-                    popuplockTiles.open()
-                    popuplockTilesAutoClose.running = true
-                }
-            }
+            // also Android back in the edit mode (onClosing)
+            onClicked: headerToolbar.toggleLockTiles()
             anchors.right: toolButtonAutoResistance.left
             anchors.verticalCenter: parent.verticalCenter
-            // Modern look: the tiles are on the home page only, so is their lock; while the
-            // equipment is being searched (rootItem.labelHelp) there are no tiles yet
-            visible: window.ui.modern ? stackView.depth === 1 && typeof rootItem !== "undefined" && !rootItem.labelHelp : !toolButtonSaveSettings.visible
-            // Modern look: hidden, it leaves no gap. The classic bar keeps the gap: the chart,
-            // maps and video buttons are anchored to it and stay where they always were.
-            // Done: the pill and 12 to the screen edge
-            width: editDone ? lockDonePill.width + 12 : window.ui.modern && !visible ? 0 : implicitWidth
+            // As the edit mode began on the home page: on the home page only, not while the
+            // equipment is being searched
+            visible: editDone && stackView.depth === 1 && typeof rootItem !== "undefined" && !rootItem.labelHelp
+            // the pill and 12 to the screen edge; hidden, no gap
+            width: visible ? lockDonePill.width + 12 : 0
         }
 
         ToolButton {
@@ -2168,7 +2144,7 @@ ApplicationWindow {
             icon.source: window.ui.modern ? "" : ( rootItem.autoResistance ? "icons/icons/resistance.png" : "icons/icons/pause.png")
             UiIcon { anchors.centerIn: parent; width: 24; height: 24; name: (window.ui.modern && rootItem.autoResistance ? "motion_mode" : "pause_circle"); color: window.ui.textMain; visible: window.ui.modern }
             onClicked: { rootItem.autoResistance = !rootItem.autoResistance; console.log("auto resistance toggled " + rootItem.autoResistance); popupAutoResistance.open(); popupAutoResistanceAutoClose.running = true; }
-            anchors.right: parent.right
+            anchors.right: toolButtonMore.left
             anchors.verticalCenter: parent.verticalCenter
             // Modern look: a workout control, on the home page only and while the equipment is
             // connected (before that there is no resistance to follow)
@@ -2176,6 +2152,37 @@ ApplicationWindow {
             visible: window.ui.modern ? stackView.depth === 1 && typeof rootItem !== "undefined" && !rootItem.labelHelp && window.equipmentConnected
                                         && !window.lockTiles
                                       : !headerToolbar.settingsPageActive
+            width: visible ? implicitWidth : 0
+        }
+
+        // "⋮": the menu of the floating window, chart, map, video and tile lock (headerToolbar.moreItems)
+        ToolButton {
+            id: toolButtonMore
+            Accessible.name: qsTr("More options")
+            // Three dots of 4 every 6, as the Material "more_vert" icon: drawn, the icon font of the
+            // modern look has no such glyph and "⋮" is blank on devices without one
+            Column {
+                anchors.centerIn: parent
+                spacing: 2
+                Repeater {
+                    model: 3
+                    Rectangle {
+                        width: 4
+                        height: 4
+                        radius: 2
+                        color: window.ui.modern ? window.ui.textMain : toolButtonMore.Material.foreground
+                    }
+                }
+            }
+            onClicked: {
+                if (window.ui.modern)
+                    moreMenuModern.openUnder(toolButtonMore)
+                else
+                    moreMenuClassic.openUnder(toolButtonMore)
+            }
+            anchors.right: parent.right
+            anchors.verticalCenter: parent.verticalCenter
+            visible: headerToolbar.moreShown
             width: visible ? implicitWidth : 0
         }
 
@@ -2303,9 +2310,9 @@ ApplicationWindow {
             // nearest shown buttons on the left and on the right
             readonly property var titleSpan: {
                 var c = parent.width / 2, room = c
-                var left = [toolButton, toolButtonFloating]
-                var right = [toolButtonSettingsSearch, toolButtonLoadSettings, toolButtonSaveSettings, toolButtonMaps,
-                             toolButtonVideo, toolButtonChart, toolButtonShareFit, toolButtonLockTiles, toolButtonAutoResistance,
+                var left = [toolButton]
+                var right = [toolButtonSettingsSearch, toolButtonLoadSettings, toolButtonSaveSettings,
+                             toolButtonShareFit, toolButtonLockTiles, toolButtonAutoResistance, toolButtonMore,
                              mapsTypeSwitch]
                 for (var i = 0; i < left.length; i++)
                     if (left[i].visible && left[i].opacity > 0 && left[i].width > 0)
@@ -2327,6 +2334,160 @@ ApplicationWindow {
                         to = Math.min(to, right[n].x)
                 }
                 return { centred: Math.max(0, 2 * (room - 4)), from: from + 4, to: Math.max(from + 4, to - 4) }
+            }
+        }
+    }
+
+    // The "⋮" menu of the top bar (toolButtonMore), classic look: the Material menu, as the menus
+    // of the workout history. Under the button, its right edge on the button's. An item that
+    // turns a view on or off has its text in the accent while the view is on, as the chosen item
+    // of a list (UiComboBox), and tells a screen reader it is checked
+    Menu {
+        id: moreMenuClassic
+        parent: Overlay.overlay
+        // Modal without a dim, as the menus of the workout history: otherwise a screen reader
+        // touching an item got the tile under the menu
+        modal: true
+        dim: false
+
+        function openUnder(item) {
+            var p = item.mapToItem(parent, 0, item.height)
+            x = Math.max(8, Math.min(p.x + item.width - width, parent.width - width - 8))
+            y = p.y
+            open()
+        }
+
+        // A MenuItem has no press action for a screen reader in Qt 5 (its role is reset to
+        // MenuItem): it is read, but a double tap does nothing without the handler. The name is
+        // set as well: the one Qt takes from the text was empty for TalkBack on a phone. A hidden
+        // item has no height, or the list keeps an empty row for it
+        MenuItem {
+            text: OS_VERSION === "iOS" ? qsTr("Floating Metrics (Picture in Picture)") : qsTr("Floating window")
+            Accessible.name: text
+            Accessible.onPressAction: triggered()
+            visible: headerToolbar.floatingShown
+            height: visible ? implicitHeight : 0
+            onTriggered: headerToolbar.moreAction("floating")
+        }
+        MenuItem {
+            readonly property bool active: rootItem.chartFooterVisible
+            text: qsTr("Chart")
+            Accessible.name: text
+            Accessible.checkable: true
+            Accessible.checked: active
+            Accessible.onPressAction: triggered()
+            Material.foreground: active ? moreMenuClassic.Material.accent : moreMenuClassic.Material.foreground
+            visible: headerToolbar.chartShown
+            height: visible ? implicitHeight : 0
+            onTriggered: headerToolbar.moreAction("chart")
+        }
+        MenuItem {
+            text: qsTr("Map")
+            Accessible.name: text
+            Accessible.onPressAction: triggered()
+            visible: headerToolbar.mapsShown
+            height: visible ? implicitHeight : 0
+            onTriggered: headerToolbar.moreAction("maps")
+        }
+        MenuItem {
+            readonly property bool active: rootItem.videoVisible
+            text: qsTr("Video")
+            Accessible.name: text
+            Accessible.checkable: true
+            Accessible.checked: active
+            Accessible.onPressAction: triggered()
+            Material.foreground: active ? moreMenuClassic.Material.accent : moreMenuClassic.Material.foreground
+            visible: headerToolbar.videoShown
+            height: visible ? implicitHeight : 0
+            onTriggered: headerToolbar.moreAction("video")
+        }
+        MenuItem {
+            readonly property bool active: window.lockTiles
+            text: qsTr("Unlock tiles")
+            Accessible.name: text
+            Accessible.checkable: true
+            Accessible.checked: active
+            Accessible.onPressAction: triggered()
+            Material.foreground: active ? moreMenuClassic.Material.accent : moreMenuClassic.Material.foreground
+            visible: headerToolbar.lockShown
+            height: visible ? implicitHeight : 0
+            onTriggered: headerToolbar.moreAction("lock")
+        }
+    }
+
+    // The same menu in the modern look: a Material 3 menu under the button (UiMenuBackground), as
+    // the import menu of the workout history: as wide as the longest item, 112 to 280 with the
+    // padding of 8; the item of a view that is on is a block of the accent at 14 % with its text
+    // in the accent, as the chosen item of a UiComboBox list
+    UiPopup {
+        id: moreMenuModern
+        parent: Overlay.overlay
+        padding: 8
+        modal: true
+        dim: false
+        closePolicy: Popup.CloseOnEscape | Popup.CloseOnPressOutside
+
+        // headerToolbar.moreItems(), taken as the menu opens
+        property var items: []
+        // Measured when the menu opens, not in a binding (as the import menu)
+        property real itemWidth: 240
+        width: itemWidth + leftPadding + rightPadding
+        TextMetrics {
+            id: moreMenuMetrics
+            font.pixelSize: window.ui.fontBody
+        }
+
+        background: UiMenuBackground { }
+
+        function openUnder(item) {
+            items = headerToolbar.moreItems()
+            var widest = 0
+            for (var i = 0; i < items.length; ++i) {
+                moreMenuMetrics.text = items[i].label
+                widest = Math.max(widest, moreMenuMetrics.advanceWidth)
+            }
+            itemWidth = Math.min(Math.max(Math.ceil(widest) + 16, 112 - 16), 280 - 16, parent.width - 32)
+            var p = item.mapToItem(parent, 0, item.height)
+            x = Math.max(8, Math.min(p.x + item.width - width, parent.width - width - 8))
+            y = p.y + 4
+            open()
+        }
+
+        contentItem: Column {
+            width: moreMenuModern.itemWidth
+            Repeater {
+                model: moreMenuModern.items
+                delegate: AbstractButton {
+                    id: moreModernItem
+                    width: moreMenuModern.itemWidth
+                    height: Math.max(48, moreModernText.implicitHeight + 16)
+                    Accessible.role: Accessible.MenuItem
+                    Accessible.name: modelData.label
+                    Accessible.checkable: modelData.toggle
+                    Accessible.checked: modelData.active
+                    Accessible.onPressAction: clicked()
+                    // On: the accent at 14 %; pressed: the state layer of the text colour (10 %)
+                    background: Rectangle {
+                        radius: 12
+                        color: modelData.active ? window.ui.alpha(window.ui.accent, 0.14)
+                             : moreModernItem.down ? window.ui.alpha(window.ui.textMain, 0.10) : "transparent"
+                    }
+                    contentItem: Text {
+                        id: moreModernText
+                        leftPadding: 8
+                        rightPadding: 8
+                        text: modelData.label
+                        font.pixelSize: window.ui.fontBody
+                        color: modelData.active ? window.ui.accent : window.ui.textMain
+                        verticalAlignment: Text.AlignVCenter
+                        elide: Text.ElideRight
+                        Accessible.ignored: true
+                    }
+                    onClicked: {
+                        moreMenuModern.close()
+                        headerToolbar.moreAction(modelData.key)
+                    }
+                }
             }
         }
     }

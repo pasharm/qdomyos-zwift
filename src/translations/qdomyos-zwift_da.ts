@@ -4881,6 +4881,10 @@ Nej: QZ beholder den som løbebånd og spørger ikke igen (en romaskine kan stad
         <translation>Aktivér automatisk modstand</translation>
     </message>
     <message>
+        <source>More options</source>
+        <translation>Flere muligheder</translation>
+    </message>
+    <message>
         <source>Profile: </source>
         <translation>Profil: </translation>
     </message>

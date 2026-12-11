@@ -4897,6 +4897,10 @@ Ne: QZ ho ponechá jako běžecký pás a už se nezeptá (veslovací trenažér
         <translation>Zapnout automatický odpor</translation>
     </message>
     <message>
+        <source>More options</source>
+        <translation>Další možnosti</translation>
+    </message>
+    <message>
         <source>Profile: </source>
         <translation>Profil: </translation>
     </message>

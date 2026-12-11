@@ -5030,6 +5030,10 @@ No: QZ turns on Without Wheel Diameter Protocol (Settings &gt; Bike Options &gt;
         <translation>הפעל התנגדות אוטומטית</translation>
     </message>
     <message>
+        <source>More options</source>
+        <translation>אפשרויות נוספות</translation>
+    </message>
+    <message>
         <source>Disconnect from Strava</source>
         <translation>התנתק מ-Strava</translation>
     </message>

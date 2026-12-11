@@ -5030,6 +5030,10 @@ Não: o QZ ativa Without Wheel Diameter Protocol (Configurações &gt; Opções 
         <translation>Ativar resistência automática</translation>
     </message>
     <message>
+        <source>More options</source>
+        <translation>Mais opções</translation>
+    </message>
+    <message>
         <source>Disconnect from Strava</source>
         <translation>Desconectar do Strava</translation>
     </message>

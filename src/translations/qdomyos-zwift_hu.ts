@@ -4881,6 +4881,10 @@ Nem: a QZ futópadként kezeli tovább, és többé nem kérdez rá (az evezőg�
         <translation>Automatikus ellenállás bekapcsolása</translation>
     </message>
     <message>
+        <source>More options</source>
+        <translation>További lehetőségek</translation>
+    </message>
+    <message>
         <source>Profile: </source>
         <translation>Profil: </translation>
     </message>

@@ -4897,6 +4897,10 @@ Nee: QZ houdt het als loopband en vraagt het niet opnieuw (een roeitrainer kun j
         <translation>Automatische weerstand inschakelen</translation>
     </message>
     <message>
+        <source>More options</source>
+        <translation>Meer opties</translation>
+    </message>
+    <message>
         <source>Profile: </source>
         <translation>Profiel: </translation>
     </message>

@@ -5007,6 +5007,10 @@ No: QZ lo mantiene como cinta de correr y no volverá a preguntar (la máquina d
         <translation>Activar resistencia automática</translation>
     </message>
     <message>
+        <source>More options</source>
+        <translation>Más opciones</translation>
+    </message>
+    <message>
         <source>Profile: </source>
         <translation>Perfil: </translation>
     </message>

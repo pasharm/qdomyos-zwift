@@ -5030,6 +5030,10 @@ Jos valitset Ei, QZ ottaa käyttöön asetuksen Without Wheel Diameter Protocol 
         <translation>Ota automaattinen vastus käyttöön</translation>
     </message>
     <message>
+        <source>More options</source>
+        <translation>Lisää vaihtoehtoja</translation>
+    </message>
+    <message>
         <source>Disconnect from Strava</source>
         <translation>Katkaise Strava-yhteys</translation>
     </message>

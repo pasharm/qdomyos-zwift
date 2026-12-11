@@ -5030,6 +5030,10 @@ Jika memilih Tidak, QZ mengaktifkan Without Wheel Diameter Protocol (Pengaturan 
         <translation>Aktifkan resistansi otomatis</translation>
     </message>
     <message>
+        <source>More options</source>
+        <translation>Opsi lainnya</translation>
+    </message>
+    <message>
         <source>Disconnect from Strava</source>
         <translation>Putuskan sambungan dari Strava</translation>
     </message>

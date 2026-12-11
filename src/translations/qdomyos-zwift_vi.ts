@@ -5030,6 +5030,10 @@ Nếu chọn Không, QZ sẽ bật Without Wheel Diameter Protocol (Cài đặt 
         <translation>Bật lực cản tự động</translation>
     </message>
     <message>
+        <source>More options</source>
+        <translation>Tùy chọn khác</translation>
+    </message>
+    <message>
         <source>Disconnect from Strava</source>
         <translation>Ngắt kết nối Strava</translation>
     </message>

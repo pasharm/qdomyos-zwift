@@ -5007,6 +5007,10 @@ No: QZ keeps it as a treadmill and won&apos;t ask again (a rower can still be se
         <translation>自動負荷調整を有効にする</translation>
     </message>
     <message>
+        <source>More options</source>
+        <translation>その他のオプション</translation>
+    </message>
+    <message>
         <source>Profile: </source>
         <translation>プロファイル: </translation>
     </message>

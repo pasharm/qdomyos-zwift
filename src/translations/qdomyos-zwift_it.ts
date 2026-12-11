@@ -5003,6 +5003,10 @@ No: QZ lo mantiene come tapis roulant e non lo chiederà più (il vogatore si pu
         <translation>Attiva resistenza automatica</translation>
     </message>
     <message>
+        <source>More options</source>
+        <translation>Altre opzioni</translation>
+    </message>
+    <message>
         <source>Profile: </source>
         <translation>Profilo: </translation>
     </message>

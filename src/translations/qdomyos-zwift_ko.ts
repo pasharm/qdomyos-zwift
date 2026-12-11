@@ -4897,6 +4897,10 @@ No: QZ keeps it as a treadmill and won&apos;t ask again (a rower can still be se
         <translation>자동 저항 켜기</translation>
     </message>
     <message>
+        <source>More options</source>
+        <translation>옵션 더보기</translation>
+    </message>
+    <message>
         <source>Profile: </source>
         <translation>프로필: </translation>
     </message>

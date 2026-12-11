@@ -4881,6 +4881,10 @@ Nei: QZ beholder den som tredemølle og spør ikke igjen (du kan fortsatt velge 
         <translation>Slå på automatisk motstand</translation>
     </message>
     <message>
+        <source>More options</source>
+        <translation>Flere alternativer</translation>
+    </message>
+    <message>
         <source>Profile: </source>
         <translation>Profil: </translation>
     </message>

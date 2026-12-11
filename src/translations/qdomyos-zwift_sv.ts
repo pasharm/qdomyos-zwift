@@ -4881,6 +4881,10 @@ Nej: QZ behåller den som löpband och frågar inte igen (du kan fortfarande vä
         <translation>Slå på automatiskt motstånd</translation>
     </message>
     <message>
+        <source>More options</source>
+        <translation>Fler alternativ</translation>
+    </message>
+    <message>
         <source>Profile: </source>
         <translation>Profil: </translation>
     </message>
