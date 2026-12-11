@@ -376,6 +376,10 @@ EOF
   general() {  # look, label of the menu button (main.qml:1829 of 3dc36d0f3: "◄" classic, "Main menu" new look)
     local L=$1 MENU=$2
     curl -s -m 60 -H "$AUTH" localhost:8740/tree > "$OUT/vo-$L-home-tree.json" 2>&1
+    # T-971: the home page title (main.qml toolbarTitle, Heading in this test branch; on the settings page of the
+    # new look it has no name and is not in the tree, run 48670499857) - the utterance should have "Heading"
+    vo "$L-hometitle" POST /vo/focus 60 '{"element":{"label":"QZ Fitness","timeout":10}}'
+    echo "RESULT hometitle $L: $(tr -d '\n' < "$OUT/vo-$L-hometitle.json" | cut -c1-200)"
     # the section header: AccordionElement.qml:78 (classic) and UiSectionHeader - title + ", Collapsed"/", Expanded";
     # the bare title is a Label of the new look only (Text of Qt 5.15 is not accessible)
     if vo_try "$L-menu" "$MENU" && vo_try "$L-settings" "Settings" && vo_try "$L-general" "General Options, Collapsed" "General Options"; then
@@ -411,6 +415,12 @@ EOF
         python3 "$(dirname "$0")/t963_walk.py" "$OUT/vo-$L-gender-walk.json" "gender $L"
         grep -o '"[^"]*Selected[^"]*"' "$OUT/vo-$L-gender-walk.json" | head -3 | sed "s/^/RESULT gender $L: /"
         grep -q 'Selected' "$OUT/vo-$L-gender-walk.json" || echo "RESULT gender $L: no Selected in the walk"
+        # the walk of run 48670499857 started on the box itself, not on the item VoiceOver showed in the list:
+        # focus the items directly - the utterance of "Male" (shown value) should have "Selected", "Female" not
+        vo "$L-male" POST /vo/focus 60 '{"element":{"label":"Male","timeout":10}}'
+        echo "RESULT gender item $L Male: $(tr -d '\n' < "$OUT/vo-$L-male.json" | cut -c1-200)"
+        vo "$L-female" POST /vo/focus 60 '{"element":{"label":"Female","timeout":10}}'
+        echo "RESULT gender item $L Female: $(tr -d '\n' < "$OUT/vo-$L-female.json" | cut -c1-200)"
       fi
     else
       curl -s -m 60 -H "$AUTH" localhost:8740/tree > "$OUT/vo-$L-stuck-tree.json" 2>&1
