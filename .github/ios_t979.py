@@ -39,5 +39,11 @@ for label in CONTROLS:
     page(f"on the screen: {label}", where == "on", needs="bar")
 page("Bike opens Toorx/iConsole Bike", tap("Bike", "Toorx/iConsole Bike"), needs="bar")
 shot("settings")
+# the landing is found anywhere in the tree: the jump must bring the row onto the screen
+t = tree()
+e = find_in(t, "Toorx/iConsole Bike")
+where = place(e, t) if e else "none"
+say(f"'Toorx/iConsole Bike' after the jump: {where}")
+page("Toorx/iConsole Bike on the screen", where == "on", needs="Bike opens Toorx/iConsole Bike")
 page("the bar gone on the settings page", gone(TITLE, 10), needs="Bike opens Toorx/iConsole Bike")
 sys.exit(summary())
