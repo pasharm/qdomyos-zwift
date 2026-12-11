@@ -1,0 +1,362 @@
+#!/bin/bash
+# Test only (T-990): the top bar keeps the menu button on the left, auto resistance and a new "More options" (⋮)
+# button on the right; floating window, chart, map, video and the tile lock move into the "⋮" menu. A toggled item
+# is drawn in the accent while its view is on (the classic Menu and the modern UiPopup).
+#   head (apk-head): test/t990 = feat/topbar-more-menu (master + the change) + CI trim
+#   base (apk-base): test/t990-base = the same master + the same trim
+# One job for both sides on the first run (the split mark only after a green full run, qz-ci-build)
+# Cases <side><x>:
+#   c: classic, home page (fake treadmill) - the bar, the menu open (head: Floating window, Unlock tiles), Unlock
+#      tiles from the menu turns the edit mode on (its notice), the menu again - the item in the accent (frame),
+#      off again
+#   m: modern, home page - head: "More options" on the bar, no Floating window / Unlock tiles buttons; the menu
+#      items; Unlock tiles -> only Done on the bar (no "More options"); Done -> back; Unlock tiles again and
+#      Android Back -> the edit mode off. Base: the buttons of master on the bar, Unlock tiles -> Done
+#   w: modern, a program with speed and incline targets and an empty .mp4 next to it (chart and video icons of
+#      homeform::trainProgramSignals / trainprogram_open_clicked) - head: Chart and Video in the menu, Chart turns
+#      the chart on, the menu again: Chart checked. Base: the Chart and Video buttons of the bar
+#   k: the same program in the classic look (frames; the classic Menu items by label if the dump has them, else by
+#      place)
+#   x: modern at 170 % text - the menu open (frame: the items whole)
+#   t: head, modern, API 34+: TalkBack - "More options" by touch, a double tap opens the menu, its items in the
+#      tree; Unlock tiles by double tap -> Done, no "More options"; Done -> "More options" again
+# Not here: the map item (only a GPX with coordinates loads it, gpx_open_clicked) - the phone.
+. .github/lib.sh
+. .github/qz.sh
+
+CONF_D="app_language=en bluetooth_lastdevice_name=T990 fakedevice_treadmill=true android_documents_folder=true ui_zoom=100"
+QZDIR=/sdcard/Documents/QZ
+PROG=A1t990
+MORE_RX='^More options$'
+# the place of the "⋮" button of the last more_tap (right, bottom), for the classic items by place
+MORE_R=0
+MORE_B=0
+
+# rec_start <case> / rec_stop <case>: screenrecord of the case into rec/<case>.mp4 for the before/after video of
+# the PR (as t826 - one file per case, screenrecord stops by itself at 180 s)
+rec_start() {
+  mkdir -p rec
+  adb shell pkill -INT screenrecord < /dev/null > /dev/null 2>&1
+  adb shell rm -f "/sdcard/$1.mp4" < /dev/null > /dev/null 2>&1
+  adb shell screenrecord --time-limit 175 "/sdcard/$1.mp4" < /dev/null > /dev/null 2>&1 &
+  REC_PID=$!
+  emu_sleep 1
+}
+rec_stop() {
+  adb shell pkill -INT screenrecord < /dev/null > /dev/null 2>&1
+  wait "$REC_PID" 2>/dev/null
+  emu_sleep 2
+  adb pull "/sdcard/$1.mp4" "rec/$1.mp4" < /dev/null > /dev/null 2>&1 \
+    && say "rec $1: $(wc -c < "rec/$1.mp4") bytes" || near rec "$1: no recording"
+}
+
+# put_program: the program of the user in Documents/QZ/training (speed and incline rows - a treadmill chart) and
+# an empty <name>.mp4 next to it (trainprogram_open_clicked: the file name less 3 chars + "mp4" exists - the video
+# icon), written as the app (uid with the storage group 9997)
+put_program() {
+  local uid
+  uid=$(app_uid)
+  [ -n "$uid" ] || proves_nothing "put_program: $PKG not installed"
+  printf '%s\n' '<?xml version="1.0" encoding="UTF-8"?>' '<rows>' \
+    '<row duration="00:05:00" speed="9.5" inclination="1.5"/>' \
+    '<row duration="00:05:00" speed="11" inclination="3"/>' '</rows>' > "$PROG.xml"
+  : > "$PROG.mp4"
+  adb push "$PROG.xml" "/data/local/tmp/$PROG.xml" < /dev/null > /dev/null 2>&1
+  adb push "$PROG.mp4" "/data/local/tmp/$PROG.mp4" < /dev/null > /dev/null 2>&1
+  adb shell "su $uid,$uid,9997 sh -c 'mkdir -p $QZDIR/training && cp /data/local/tmp/$PROG.xml /data/local/tmp/$PROG.mp4 $QZDIR/training/'" \
+    < /dev/null >> "$STEPLOG" 2>&1
+  dev_exists "$QZDIR/training/$PROG.xml" || proves_nothing "$PROG.xml not in the training folder"
+  dev_exists "$QZDIR/training/$PROG.mp4" || proves_nothing "$PROG.mp4 not in the training folder"
+}
+
+# open_program <case> <modern>: the program from the list and Start Workout, back on the home page. Modern cards
+# are named; the classic rows have no name - row 1 170 px below the filter field (T-495, t187 open_program)
+open_program() {
+  local c=$1 x y
+  open_drawer '^Open Train Program$' && tap_ui '^Open Train Program$' '^Other folders$' || return 1
+  emu_sleep 3
+  dump
+  if [ "$2" = true ] && find_ui "^$PROG\$"; then
+    tap_ui "^$PROG\$" '^Start Workout$' 20 || return 1
+  else
+    find_ui '^Search \(recursive\)\.\.\.$' || { fail "$c: the filter field not on the screen ($EMU_WHY)"; return 1; }
+    set -- $EMU_AT
+    x=720
+    y=$(( $8 + 170 ))
+    say "tap the program row 1 ($PROG) at $x $y"
+    adb shell input tap "$x" "$y" < /dev/null > /dev/null 2>&1
+    wait_ui '^Start Workout$' 20 || { fail "$c: the preview of $PROG did not open"; shot "$c-0-no-preview" now; return 1; }
+  fi
+  tap_ui '^Start Workout$' "$HOME_RX" 30 --first || return 1
+  emu_sleep 4
+  still
+}
+
+# more_tap <shot>: the "⋮" button of the bar (head), its place kept; the menu open - frame <shot>
+more_tap() {
+  dump
+  find_ui "$MORE_RX" || { fail "$1: no 'More options' on the bar ($EMU_WHY)"; shot "$1-no-more" now; return 1; }
+  set -- "$1" $EMU_AT
+  MORE_R=$8
+  MORE_B=$9
+  say "tap 'More options' at $2 $3"
+  adb shell input tap "$2" "$3" < /dev/null > /dev/null 2>&1
+  emu_sleep 2
+  settle
+  shot "$1"
+}
+
+# item_tap <shot> <label> <n>: an item of the open menu - by label when the dump has it (modern: AbstractButton
+# with Accessible.name in a Popup - such items are in the dump: T-528 run 43714213077, xm-2-menu-1.xml
+# "Import from QZ Folder..." as a VirtualChild; check_emu_script menu-item-anchor warns by the classic MenuItem
+# of the same text; classic MenuItem: Accessible.name text, not seen in a dump before - T-182, T-550 had
+# none), else by place: the item <n> of the shown ones, 112 px + (n-1) * 168 px under the bottom of the button
+# (Material Menu: 8 dp padding, 48 dp items, 3.5 px per dp - as T-182 measured 283 px for the second), x 1000 (the
+# menu ends 8 dp from the right edge and is 200 dp wide at least)
+item_tap() {
+  local s=$1 label=$2 n=$3 x y
+  dump
+  if find_ui "^$label\$"; then
+    set -- $EMU_AT
+    x=$1; y=$2
+    say "tap item '$label' by label at $x $y"
+  else
+    x=1000
+    y=$(( MORE_B + 112 + (n - 1) * 168 ))
+    near menu "$s: no '$label' in the dump of the menu - by its place $x $y"
+  fi
+  adb shell input tap "$x" "$y" < /dev/null > /dev/null 2>&1
+  emu_sleep 3
+}
+
+# checked_told <shot> <label> <want>: the checked state of a menu item in the dump; modern - a check (AbstractButton
+# checkable, checked: modelData.active), classic - told only (whether the MenuItem gives Accessible.checked to the
+# dump is not known), the frame shows the accent
+checked_told() {
+  local s=$1 got
+  got=$(checked_of "dumps/$s.xml" "^$2\$")
+  case $s in
+    ?m*|?w*|?x*)
+      if [ "$got" = "$3" ]; then say "check $s: '$2' checked=$got: OK"
+      else fail "check $s: '$2' checked='$got', expected $3"; fi ;;
+    *) say "~~ $s: '$2' checked='${got:-not in the dump}' (classic: the frame shows the accent)" ;;
+  esac
+}
+
+# menu_close: a press outside closes the open menu (both are modal with CloseOnPressOutside, the press does not
+# reach the page) - not Back: on the home page Back may leave the app (T-424)
+menu_close() {
+  say "tap outside the menu at 200 2000"
+  adb shell input tap 200 2000 < /dev/null > /dev/null 2>&1
+  emu_sleep 2
+}
+
+# in_dump <shot> <label>: classic - the Menu item in the dump told, not checked (T-182, T-550: none in a dump);
+# a frame shows it
+in_dump() {
+  if uifind "dumps/$1.xml" "^$2\$" --any > /dev/null 2>&1; then
+    say "check $1: the menu item '$2' in the dump: OK"
+  else
+    near menu "$1: the menu item '$2' not in the dump (the classic Menu) - see the frame"
+  fi
+}
+
+# classic_case <case>: the classic look, home page
+classic_case() {
+  local c=$1 side=${1%?}
+  # shellcheck disable=SC2086
+  start_case "$c" $CONF_D ui_modern=false || return 1
+  rec_start "$c"
+  shot "$c-1-bar"
+  if [ "$side" = h ]; then
+    expect "$c-1-bar" "$MORE_RX" "the '⋮' button on the bar"
+    more_tap "$c-2-menu" || { rec_stop "$c"; return 1; }
+    in_dump "$c-2-menu" 'Floating window'
+    in_dump "$c-2-menu" 'Unlock tiles'
+    item_tap "$c-3" 'Unlock tiles' 2
+    shot "$c-3-unlocked"
+    # the notice of the classic lock (popuplockTiles) closes by itself
+    emu_sleep 4
+    more_tap "$c-4-menu-on" && { checked_told "$c-4-menu-on" 'Unlock tiles' true; item_tap "$c-5" 'Unlock tiles' 2; }
+    emu_sleep 4
+    shot "$c-5-locked"
+    more_tap "$c-6-menu-off" && { checked_told "$c-6-menu-off" 'Unlock tiles' false; menu_close; }
+  else
+    say "before $c: the classic bar of master (buttons without names) - frame $c-1-bar"
+  fi
+  rec_stop "$c"
+}
+
+# modern_case <case>: the modern look, home page, the edit mode of the tiles
+modern_case() {
+  local c=$1 side=${1%?}
+  # shellcheck disable=SC2086
+  start_case "$c" $CONF_D ui_modern=true || return 1
+  wait_ui '^(Unlock tiles|More options)$' 30 --first || { fail "$c: no tile lock or '⋮' on the bar: $EMU_WHY"; shot "$c-0-no-bar" now; return 1; }
+  settle
+  rec_start "$c"
+  shot "$c-1-bar"
+  if [ "$side" = b ]; then
+    expect "$c-1-bar" '^Floating window$' "master: the Floating window button on the bar"
+    expect "$c-1-bar" '^Unlock tiles$' "master: the Unlock tiles button on the bar"
+    tap_ui '^Unlock tiles$' '^Done$' 15 || { rec_stop "$c"; return 1; }
+    settle
+    shot "$c-3-unlocked"
+    tap_ui '^Done$' '^Unlock tiles$' 15
+    settle
+    shot "$c-5-locked"
+    rec_stop "$c"
+    return 0
+  fi
+  expect "$c-1-bar" "$MORE_RX" "the '⋮' button on the bar"
+  expect_not "$c-1-bar" '^Floating window$' "no Floating window button on the bar"
+  expect_not "$c-1-bar" '^Unlock tiles$' "no Unlock tiles button on the bar"
+  more_tap "$c-2-menu" || { rec_stop "$c"; return 1; }
+  expect "$c-2-menu" '^Floating window$' "the menu: Floating window"
+  expect "$c-2-menu" '^Unlock tiles$' "the menu: Unlock tiles"
+  expect_not "$c-2-menu" '^Chart$' "no Chart item without a program"
+  checked_told "$c-2-menu" 'Unlock tiles' false
+  item_tap "$c-3" 'Unlock tiles' 2
+  settle
+  shot "$c-3-unlocked"
+  expect "$c-3-unlocked" '^Done$' "the edit mode: Done on the bar"
+  expect_not "$c-3-unlocked" "$MORE_RX" "the edit mode: no '⋮' on the bar"
+  tap_ui '^Done$' "$MORE_RX" 15 || { rec_stop "$c"; return 1; }
+  settle
+  shot "$c-4-done"
+  expect_not "$c-4-done" '^Done$' "after Done: the edit mode off"
+  # once more, out by Android Back (main.qml: Back in the edit mode clicks toolButtonLockTiles)
+  more_tap "$c-5-menu" && item_tap "$c-5" 'Unlock tiles' 2
+  wait_ui '^Done$' 10 || { fail "$c: the edit mode not on the second time ($EMU_WHY)"; rec_stop "$c"; return 1; }
+  say "$c: Android Back in the edit mode"
+  adb shell input keyevent 4 < /dev/null > /dev/null 2>&1
+  emu_sleep 3
+  settle
+  shot "$c-6-back"
+  expect "$c-6-back" "$MORE_RX" "after Back: the '⋮' on the bar again"
+  expect_not "$c-6-back" '^Done$' "after Back: no Done"
+  rec_stop "$c"
+}
+
+# workout_case <case> <modern>: the program with chart and video
+workout_case() {
+  local c=$1 modern=$2 side=${1%?}
+  # shellcheck disable=SC2086
+  start_case "$c" $CONF_D "ui_modern=$modern" || return 1
+  put_program
+  open_program "$c" "$modern" || { shot "$c-0-no-program" now; return 1; }
+  rec_start "$c"
+  shot "$c-1-bar"
+  if [ "$side" = b ]; then
+    if [ "$modern" = true ]; then
+      expect "$c-1-bar" '^Chart$' "master: the Chart button on the bar"
+      expect "$c-1-bar" '^Video$' "master: the Video button on the bar"
+      if find_ui '^Chart$' --first; then
+        set -- $EMU_AT
+        say "tap the Chart button at $1 $2"
+        adb shell input tap "$1" "$2" < /dev/null > /dev/null 2>&1
+      fi
+    else
+      say "before $c: the classic bar of master with the chart and video icons - frame $c-1-bar"
+    fi
+    emu_sleep 3
+    shot "$c-3-chart"
+    rec_stop "$c"
+    return 0
+  fi
+  expect_not "$c-1-bar" '^Chart$' "no Chart button on the bar"
+  expect_not "$c-1-bar" '^Video$' "no Video button on the bar"
+  more_tap "$c-2-menu" || { rec_stop "$c"; return 1; }
+  if [ "$modern" = true ]; then
+    expect "$c-2-menu" '^Chart$' "the menu: Chart"
+    expect "$c-2-menu" '^Video$' "the menu: Video"
+    expect "$c-2-menu" '^Floating window$' "the menu: Floating window"
+    expect "$c-2-menu" '^Unlock tiles$' "the menu: Unlock tiles"
+    checked_told "$c-2-menu" 'Chart' false
+  else
+    in_dump "$c-2-menu" 'Chart'
+    in_dump "$c-2-menu" 'Video'
+  fi
+  # the items: Floating window 1, Chart 2, Video 3, Unlock tiles 4
+  item_tap "$c-3" 'Chart' 2
+  emu_sleep 3
+  shot "$c-3-chart"
+  more_tap "$c-4-menu-on" && checked_told "$c-4-menu-on" 'Chart' true
+  menu_close
+  shot "$c-5-closed"
+  [ "$modern" = true ] && expect_not "$c-5-closed" '^Unlock tiles$' "Back closed the menu"
+  rec_stop "$c"
+}
+
+# big_case <case>: the modern look at 170 % text, the menu open
+big_case() {
+  local c=$1 side=${1%?}
+  # shellcheck disable=SC2086
+  start_case "$c" $CONF_D ui_modern=true ui_text_scale=170 ui_text_scale_system=false || return 1
+  wait_ui '^(Unlock tiles|More options)$' 30 --first || { fail "$c: no tile lock or '⋮' on the bar: $EMU_WHY"; shot "$c-0-no-bar" now; return 1; }
+  settle
+  shot "$c-1-bar"
+  [ "$side" = h ] || return 0
+  more_tap "$c-2-menu" || return 1
+  expect "$c-2-menu" '^Floating window$' "170 %: the menu item Floating window on the screen"
+  expect "$c-2-menu" '^Unlock tiles$' "170 %: the menu item Unlock tiles on the screen"
+  menu_close
+}
+
+# talkback_case <case> (API 34+, the image with Google TalkBack): no uiautomator dump between tb_on and tb_off -
+# only the driver (as t800)
+talkback_case() {
+  local c=$1 i
+  if [ "${EMU_API:-35}" -lt 34 ]; then
+    say "$c: skipped on API ${EMU_API}: the driver injects TalkBack gestures from API 34"
+    return 0
+  fi
+  # shellcheck disable=SC2086
+  start_case "$c" $CONF_D ui_modern=true || return 1
+  wait_ui "$MORE_RX" 30 || { fail "$c: no '⋮' on the bar: $EMU_WHY"; shot "$c-0-no-more" now; return 1; }
+  settle
+  shot "$c-0-home"
+  a11y_build || { fail "$c: no A11yDriver"; return 1; }
+  mkdir -p tbshots
+  tb_on
+  for i in 1 2 3 4; do
+    drv "$c-wait$i" --keep 'sleep:3000' 'find:More options'
+    grep -a -q "^find:More options: '" "drv/$c-wait$i.txt" && break
+    near tree "$c: 'More options' not in the TalkBack tree, look $i"
+  done
+  drv "$c-open" --keep 'touch:More options' 'dtap:More options' 'sleep:3000' 'find:Floating window' 'find:Unlock tiles'
+  tb_check "^touch:More options: focused 'More options'" "$c-open" "the '⋮' button found by touch and named"
+  tb_check "^find:Floating window: 'Floating window'" "$c-open" 'a double tap opened the menu: Floating window'
+  tb_check "^find:Unlock tiles: 'Unlock tiles'" "$c-open" 'the menu: Unlock tiles'
+  drv "$c-lock" --keep 'touch:Unlock tiles' 'dtap:Unlock tiles' 'sleep:3000' 'find:Done' 'find:More options'
+  tb_check "^touch:Unlock tiles: focused 'Unlock tiles'" "$c-lock" 'the menu item found by touch'
+  tb_check "^find:Done: 'Done'" "$c-lock" 'a double tap on the item opened the edit mode: Done'
+  tb_check "^find:More options: NOT FOUND" "$c-lock" "the edit mode: no '⋮'"
+  drv "$c-done" --keep 'touch:Done' 'dtap:Done' 'sleep:3000' 'find:More options' 'find:Done'
+  tb_check "^touch:Done: focused 'Done'" "$c-done" 'Done found by touch'
+  tb_check "^find:More options: 'More options'" "$c-done" "a double tap on Done: the '⋮' back"
+  tb_check "^find:Done: NOT FOUND" "$c-done" 'no Done after it'
+  adb pull /data/local/tmp/tbshots "tbshots/$c" < /dev/null >> "$STEPLOG" 2>&1
+  tb_off
+  emu_sleep 3
+  shot "$c-9-end"
+}
+
+emu_init
+logcat_start
+for side in b h; do
+  if [ "$side" = b ]; then apk=apk-base/android-debug.apk; else apk=apk-head/android-debug.apk; fi
+  side_on "$side" "$apk" || continue
+  say "== $side: start"
+  install_apk "$apk"
+  classic_case "${side}c"
+  modern_case "${side}m"
+  workout_case "${side}w" true
+  workout_case "${side}k" false
+  big_case "${side}x"
+  adb shell am force-stop "$PKG" < /dev/null > /dev/null 2>&1
+  [ "$side" = h ] && talkback_case ht
+  adb shell am force-stop "$PKG" < /dev/null > /dev/null 2>&1
+done
+logcat_stop
+finish
