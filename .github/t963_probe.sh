@@ -413,8 +413,9 @@ EOF
         xcrun simctl io "$UDID" screenshot "$OUT/vo-$L-gender.png" > /dev/null 2>&1 < /dev/null || true
         walk_retry "$L-gender-walk" '{"from":"current","direction":"next","max":6}'
         python3 "$(dirname "$0")/t963_walk.py" "$OUT/vo-$L-gender-walk.json" "gender $L"
-        grep -o '"[^"]*Selected[^"]*"' "$OUT/vo-$L-gender-walk.json" | head -3 | sed "s/^/RESULT gender $L: /"
-        grep -q 'Selected' "$OUT/vo-$L-gender-walk.json" || echo "RESULT gender $L: no Selected in the walk"
+        # traits come in lower case in the utterances ("OK dimmed Button") - case-insensitive
+        grep -io '"[^"]*selected[^"]*"' "$OUT/vo-$L-gender-walk.json" | head -3 | sed "s/^/RESULT gender $L: /"
+        grep -qi 'selected' "$OUT/vo-$L-gender-walk.json" || echo "RESULT gender $L: no Selected in the walk"
         # the walk of run 48670499857 started on the box itself, not on the item VoiceOver showed in the list:
         # focus the items directly - the utterance of "Male" (shown value) should have "Selected", "Female" not
         vo "$L-male" POST /vo/focus 60 '{"element":{"label":"Male","timeout":10}}'
@@ -425,7 +426,7 @@ EOF
         # from "Female" one swipe back reaches the item "Male" without a tap
         walk_retry "$L-male-back" '{"from":"current","direction":"previous","max":2}'
         python3 "$(dirname "$0")/t963_walk.py" "$OUT/vo-$L-male-back.json" "gender back $L"
-        grep -q 'Selected' "$OUT/vo-$L-male-back.json" && echo "RESULT gender back $L: Selected" || echo "RESULT gender back $L: no Selected"
+        grep -qi 'selected' "$OUT/vo-$L-male-back.json" && echo "RESULT gender back $L: Selected" || echo "RESULT gender back $L: no Selected"
       fi
     else
       curl -s -m 60 -H "$AUTH" localhost:8740/tree > "$OUT/vo-$L-stuck-tree.json" 2>&1
