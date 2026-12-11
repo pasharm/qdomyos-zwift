@@ -14,7 +14,7 @@
 #   m2 - modern, I-CONSOLE+0023, kind 2: "Try JLL IC400 Bike." (no FTMS tip: Toorx FTMS Bike doesn't route
 #        I-CONSOLE+), Open settings opens JLL IC400 Bike
 #   c2 - classic, TOORX-1234, kind 2: the tip with FTMS; Not now closes the bar, the home page stays
-#   z1 - modern at 170 % (font_scale 1.7), kind 1: all buttons inside the screen
+#   z1 - modern at 170 % (ui_text_scale 170), kind 1: all buttons inside the screen
 #   y1 - classic at 170 %, kind 1: the same
 #   d  - modern, Don't ask again: the bar gone, console_type_hint_dismissed=TOORX-1234 in qz.conf; QZ started again
 #        with the same answer - no bar ("dismissed before true" in the log)
@@ -59,11 +59,12 @@ bar_shown() {
   say "check $1-1-bar: the bar shown: OK"
 }
 
-# inside <shot> <rx> <what>: the control wholly on the screen (x 0..W, y 0..H) in the dump of that frame
+# inside <shot> <rx> <what>: the control wholly on the screen (x 0..W, y 0..H) in the dump of that frame. --any: its
+# own bounds; without it uifind gives the part already clipped by the screen, and a cut control would pass
 inside() {
   local at W H
   read -r W H <<< "$(frame_wh)"
-  at=$(uifind "dumps/$1.xml" "$2" 2>/dev/null) || { fail "check $1: $3 not in the dump"; return 1; }
+  at=$(uifind "dumps/$1.xml" "$2" --any --first 2>/dev/null) || { fail "check $1: $3 not in the dump"; return 1; }
   set -- $at "$1" "$3"
   if [ "$5" -ge 0 ] && [ "$6" -ge 0 ] && [ "$7" -le "$W" ] && [ "$8" -le "$H" ] && [ "$7" -gt "$5" ]; then
     say "check $9: ${10} inside the screen ($5 $6 $7 $8 of ${W}x$H): OK"
@@ -155,7 +156,8 @@ zoom_case() {
   case_on "$c" zoom_case || { say "== $c: skipped (zoom_case; cases: $EMU_CASES)"; return 1; }
   adb shell settings put system font_scale 1.7 < /dev/null > /dev/null 2>&1
   say "$c: font_scale $(adb shell settings get system font_scale < /dev/null | tr -d '\r')"
-  if hinted "$c" "$look" 1 TOORX-1234 && bar_shown "$c" "$T1"; then
+  # the system scale is capped at 1.5 in main.qml (textScale), the app's own scale reaches 1.7
+  if hinted "$c" "$look" 1 TOORX-1234 ui_text_scale_system=false ui_text_scale=170 && bar_shown "$c" "$T1"; then
     inside "$c-1-bar" "$T1" "the title"
     inside "$c-1-bar" "$TIP1" "the tip"
     inside "$c-1-bar" '^Bike$' "Bike"
