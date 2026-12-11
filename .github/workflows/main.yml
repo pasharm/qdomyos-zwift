@@ -157,4 +157,5 @@ jobs:
             steps.log
             dumps/
             drv/
+            rec/
           if-no-files-found: warn
