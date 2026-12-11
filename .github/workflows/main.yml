@@ -39,7 +39,7 @@ jobs:
     runs-on: macos-15-intel
     # the build up to 111 min on macos-15-intel (T-782 lesson 3) + two walks (home, Settings, Changed, a scroll -
     # up to ~30 min each on x86_64: the tree of the home page comes in 188-1442 s) + 20 %: (111 + 60) * 1.2
-    timeout-minutes: 210
+    timeout-minutes: 240
     env:
       BUILD: ${{ inputs.app_run == '' }}
     steps:
@@ -164,7 +164,7 @@ jobs:
 
       - name: Run on a simulator
         # a step limit, so that "Keep the output" still runs: boot up to 2 x 10 min + two walks (~30 min each)
-        timeout-minutes: 90
+        timeout-minutes: 120
         env:
           APP: ${{ steps.app.outputs.app }}
           BID: ${{ steps.app.outputs.bid }}
