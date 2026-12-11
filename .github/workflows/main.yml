@@ -158,4 +158,5 @@ jobs:
             dumps/
             drv/
             rec/
+            tbshots/
           if-no-files-found: warn
