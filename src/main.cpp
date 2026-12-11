@@ -2064,6 +2064,18 @@ int main(int argc, char *argv[]) {
         QTimer::singleShot(0, [] { restoreLostAccessibility(); });
 #if QT_VERSION < QT_VERSION_CHECK(5, 15, 3)
         accessibilityRefreshTimer();
+        // TEMP-LOG: T-990 the focus window of Qt (the accessibility root, id -1) and the application state
+        QObject::connect(qobject_cast<QGuiApplication *>(app.data()), &QGuiApplication::focusWindowChanged,
+                         [](QWindow *w) {
+                             qDebug() << "T990A focusWindow" << t990ms() << w
+                                      << (w ? w->metaObject()->className() : "none")
+                                      << (w ? w->isVisible() : false)
+                                      << "windows" << QGuiApplication::allWindows().size();
+                         });
+        QObject::connect(qobject_cast<QGuiApplication *>(app.data()), &QGuiApplication::applicationStateChanged,
+                         [](Qt::ApplicationState s) { qDebug() << "T990A appState" << t990ms() << s; });
+        qDebug() << "T990A focusWindow start" << t990ms() << QGuiApplication::focusWindow()
+                 << "windows" << QGuiApplication::allWindows().size();
         QAccessible::installUpdateHandler(androidAccessibilityUpdate);
         if (!engine.rootObjects().isEmpty()) {
             if (QQuickWindow *window = qobject_cast<QQuickWindow *>(engine.rootObjects().constFirst()))
