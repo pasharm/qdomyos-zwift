@@ -8,13 +8,15 @@
 # Cases <side><x>:
 #   c: classic, home page (fake treadmill) - the bar, the menu open (head: Floating window, Unlock tiles), Unlock
 #      tiles from the menu turns the edit mode on (its notice), the menu again - the item in the accent (frame),
-#      off again (head: no grey row left on it); head: no "⋮" on an inner page (the program list)
+#      off again (head: no grey row left on it); Unlock tiles again and Android Back -> still in the app, the item
+#      not in the accent; head: no "⋮" on an inner page (the program list)
 #   m: modern, home page - head: "More options" on the bar, no Floating window / Unlock tiles buttons; the menu
 #      items; Unlock tiles -> only Done on the bar (no "More options"); Done -> back; Unlock tiles again and
 #      Android Back -> the edit mode off. Base: the buttons of master on the bar, Unlock tiles -> Done
 #   w: modern, a program with speed and incline targets and an empty .mp4 next to it (chart and video icons of
 #      homeform::trainProgramSignals / trainprogram_open_clicked) - head: Chart and Video in the menu, Chart turns
-#      the chart on, the menu again: Chart checked. Base: the Chart and Video buttons of the bar
+#      the chart on, the menu again: Chart checked and the chart WebView hidden (Q-135); a tap on the place of the
+#      chart closes the menu, the WebView back; the same in landscape. Base: the Chart and Video buttons of the bar
 #   k: the same program in the classic look (frames; the classic Menu items by label if the dump has them, else by
 #      place)
 #   x: modern at 170 % text - the menu open (frame: the items whole)
@@ -186,6 +188,17 @@ classic_case() {
     emu_sleep 4
     shot "$c-5-locked"
     more_tap "$c-6-menu-off" && { checked_told "$c-6-menu-off" 'Unlock tiles' false; menu_close; }
+    # Android Back in the classic edit mode: main.qml clicks toolButtonLockTiles, hidden in the classic look
+    # now (its action in headerToolbar.toggleLockTiles). Not consumed, Back on the home page would leave the app
+    more_tap "$c-8-menu" && item_tap "$c-8" 'Unlock tiles' 2
+    emu_sleep 4
+    say "$c: Android Back in the edit mode"
+    adb shell input keyevent 4 < /dev/null > /dev/null 2>&1
+    emu_sleep 3
+    shot "$c-9-back"
+    expect "$c-9-back" "$MORE_RX" "after Back: still in the app, the '⋮' on the bar"
+    # the frame: Unlock tiles not in the accent - the edit mode is off
+    more_tap "$c-10-menu-after-back" && { checked_told "$c-10-menu-after-back" 'Unlock tiles' false; menu_close; }
     # an inner page (the program list is a WebView page): no "⋮" - its menu would open under the native WebView
     if open_drawer '^Open Train Program$' && tap_ui '^Open Train Program$' '^Other folders$'; then
       emu_sleep 2
@@ -297,11 +310,44 @@ workout_case() {
   item_tap "$c-3" 'Chart' 2
   emu_sleep 3
   shot "$c-3-chart"
+  webview_n "$c-3-chart" 1 "the chart WebView shown"
   more_tap "$c-4-menu-on" && checked_told "$c-4-menu-on" 'Chart' true
-  menu_close
+  # Q-135: the chart WebView hidden while the menu is open (ChartFooterInnerJS, as for the drawer) - so a tap
+  # on the place of the chart reaches Qt and closes the menu (on 3c00d5187 it stayed: run 48782625532)
+  webview_n "$c-4-menu-on" 0 "the menu open: the chart WebView hidden"
+  say "tap on the place of the chart at 720 2200"
+  adb shell input tap 720 2200 < /dev/null > /dev/null 2>&1
+  emu_sleep 2
   shot "$c-5-closed"
-  [ "$modern" = true ] && expect_not "$c-5-closed" '^Unlock tiles$' "a tap outside closed the menu"
+  [ "$modern" = true ] && expect_not "$c-5-closed" '^Unlock tiles$' "a tap on the chart closed the menu"
+  webview_n "$c-5-closed" 1 "the menu closed: the chart WebView back"
+  # landscape: the menu is as tall as the chart starts - hidden, the chart cannot cover its items
+  if rotate land "$c"; then
+    more_tap "$c-6-land-menu" && {
+      webview_n "$c-6-land-menu" 0 "landscape, the menu open: the chart WebView hidden"
+      [ "$modern" = true ] && expect "$c-6-land-menu" '^Unlock tiles$' "landscape: the last item on the screen"
+      say "tap outside the menu at 200 700"
+      adb shell input tap 200 700 < /dev/null > /dev/null 2>&1
+      emu_sleep 2
+      shot "$c-7-land-closed"
+      webview_n "$c-7-land-closed" 1 "landscape, the menu closed: the chart WebView back"
+    }
+    rotate port "$c"
+  fi
   rec_stop "$c"
+}
+
+# webview_n <shot> <0|1> <what>: the native WebView of the chart footer in the dump of that frame (uiautomator
+# lists android.webkit.WebView while it is shown: hw-4-menu-on.xml of run 48881753090 had it under the open menu)
+webview_n() {
+  local n
+  n=$(grep -c 'class="android.webkit.WebView"' "dumps/$1.xml" 2>/dev/null)
+  n=${n:-0}
+  if { [ "$2" = 0 ] && [ "$n" = 0 ]; } || { [ "$2" = 1 ] && [ "$n" -ge 1 ]; }; then
+    say "check $1: $3: OK"
+  else
+    fail "check $1: $3: $n WebView nodes in the dump"
+  fi
 }
 
 # big_case <case>: the modern look at 170 % text, the menu open
