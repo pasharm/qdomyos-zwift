@@ -189,15 +189,23 @@ classic_case() {
     shot "$c-5-locked"
     more_tap "$c-6-menu-off" && { checked_told "$c-6-menu-off" 'Unlock tiles' false; menu_close; }
     # Android Back in the classic edit mode: main.qml clicks toolButtonLockTiles, hidden in the classic look
-    # now (its action in headerToolbar.toggleLockTiles). Not consumed, Back on the home page would leave the app
+    # now (its action in headerToolbar.toggleLockTiles, which logs "lock tiles toggled <state>"). Outside the edit
+    # mode the first Back only shows "Press back again to exit" (main.qml backToExitTimer), so the proof is the log
+    local t0
+    t0=$(dev_now)
     more_tap "$c-8-menu" && item_tap "$c-8" 'Unlock tiles' 2
+    if [ "$(lock_n true "$t0")" -ge 1 ]; then say "check $c-8: the edit mode on (log): OK"
+    else fail "check $c-8: no 'lock tiles toggled true' after Unlock tiles"; fi
     emu_sleep 4
+    t0=$(dev_now)
     say "$c: Android Back in the edit mode"
     adb shell input keyevent 4 < /dev/null > /dev/null 2>&1
     emu_sleep 3
     shot "$c-9-back"
     expect "$c-9-back" "$MORE_RX" "after Back: still in the app, the '⋮' on the bar"
-    # the frame: Unlock tiles not in the accent - the edit mode is off
+    if [ "$(lock_n false "$t0")" -ge 1 ]; then say "check $c-9-back: Back turned the edit mode off (log): OK"
+    else fail "check $c-9-back: no 'lock tiles toggled false' after Back"; fi
+    # the frame: Unlock tiles not in the accent
     more_tap "$c-10-menu-after-back" && { checked_told "$c-10-menu-after-back" 'Unlock tiles' false; menu_close; }
     # an inner page (the program list is a WebView page): no "⋮" - its menu would open under the native WebView
     if open_drawer '^Open Train Program$' && tap_ui '^Open Train Program$' '^Other folders$'; then
@@ -337,10 +345,22 @@ workout_case() {
   rec_stop "$c"
 }
 
+# dev_now: the time of the emulator in the form of logcat -T; lock_n <true|false> <since>: the "lock tiles toggled
+# <state>" lines of headerToolbar.toggleLockTiles in the log since then (not a count of the whole buffer: it
+# wraps in a long run and old lines drop out)
+dev_now() {
+  adb shell "date '+%m-%d %H:%M:%S.000'" < /dev/null 2>/dev/null | tr -d '\r'
+}
+lock_n() {
+  adb logcat -d -v threadtime -T "$2" < /dev/null 2>/dev/null | grep -c "lock tiles toggled $1"
+}
+
 # webview_n <shot> <0|1> <what>: the native WebView of the chart footer in the dump of that frame (uiautomator
 # lists android.webkit.WebView while it is shown: hw-4-menu-on.xml of run 48881753090 had it under the open menu)
 webview_n() {
   local n
+  # no dump or not the app on top (a crash, the launcher) has no WebView either: not a proof of 0
+  app_frame "$1" "$3" || return 1
   n=$(grep -c 'class="android.webkit.WebView"' "dumps/$1.xml" 2>/dev/null)
   n=${n:-0}
   if { [ "$2" = 0 ] && [ "$n" = 0 ]; } || { [ "$2" = 1 ] && [ "$n" -ge 1 ]; }; then
