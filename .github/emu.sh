@@ -419,7 +419,12 @@ tb_time_case() {
     emu_sleep 20
     # mark:<f>-look<n> - Log.i with the time in the logcat (dtap logs too): the real times, the find walk included
     set -- "touch:$opener" "dtap:$opener"
-    for i in $(seq 1 20); do set -- "$@" "mark:$f-look$i" "find:$item" 'sleep:500'; done
+    for i in $(seq 1 20); do
+      set -- "$@" "mark:$f-look$i" "find:$item"
+      # TEMP-LOG: T-990 the whole tree as the driver sees it (visible= of the menu items) at looks 1 and 20
+      { [ "$i" = 1 ] || [ "$i" = 20 ]; } && set -- "$@" 'list'
+      set -- "$@" 'sleep:500'
+    done
     drv "$f" --keep "$@"
     if grep -a -q "^dtap:$opener: NOT FOCUSED" "drv/$f.txt" || ! grep -a -q "^dtap:$opener: said" "drv/$f.txt"; then
       fail "$f: no double tap on '$opener' (drv/$f.txt)"
