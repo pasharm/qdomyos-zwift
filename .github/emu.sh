@@ -366,7 +366,7 @@ talkback_case() {
 }
 
 # tb_time_case <case> <modern true|false> <opener> <item> (API 34+, TalkBack): how soon a popup's item comes to
-# the TalkBack tree after a double tap on its opener, 3 times, each the first popup after a start of QZ. One drv per time: <opener> by touch, a double tap
+# the TalkBack tree after a double tap on its opener, 3 times, each the first popup after a start of QZ under TalkBack and 20 s. One drv per time: <opener> by touch, a double tap
 # (the dtap step listens 2.5 s itself), then 20 x (find:<item>, sleep:500) - look n is ~2.5 + 0.5 (n - 1) s after
 # the double tap plus the finds before it. The same steps for the Drawer of master (side b), the same Drawer on
 # the head and the new "⋮" menu (classic Menu, modern UiPopup) - run 48789189029: 4.5 s after the double tap on
@@ -389,31 +389,40 @@ tb_time_case() {
   tb_on
   for r in 1 2 3; do
     f="$c-r$r"
-    if [ "$r" -gt 1 ]; then
-      # each time the first popup after a start: not Back to close it (on the home page Back may leave the app,
-      # T-424), no uiautomator dump under TalkBack - so QZ again, and its opener waited for by the driver
-      adb shell am force-stop "$PKG" < /dev/null > /dev/null 2>&1
-      emu_sleep 2
-      adb shell am start -W -n "$PKG/$PKG.CustomQtActivity" < /dev/null >> "$STEPLOG" 2>&1
-    fi
+    # each time the first popup after a start under TalkBack (all 3 alike): not Back to close it (on the home page
+    # Back may leave the app, T-424), no uiautomator dump under TalkBack - so QZ again, its opener waited for by
+    # the driver, then 20 s for the home page to settle
+    adb shell am force-stop "$PKG" < /dev/null > /dev/null 2>&1
+    emu_sleep 2
+    adb shell am start -W -n "$PKG/$PKG.CustomQtActivity" < /dev/null >> "$STEPLOG" 2>&1
+    k=""
     for i in 1 2 3 4 5 6; do
       drv "$f-wait$i" --keep 'sleep:3000' "find:$opener"
-      grep -a -q "^find:$opener: '" "drv/$f-wait$i.txt" && break
+      grep -a -q "^find:$opener: '" "drv/$f-wait$i.txt" && { k=found; break; }
       near tree "$f: '$opener' not in the TalkBack tree, look $i"
     done
+    if [ -z "$k" ]; then
+      fail "$f: '$opener' not in the TalkBack tree after the start"
+      continue
+    fi
+    emu_sleep 20
+    # mark:<f>-look<n> - Log.i with the time in the logcat (dtap logs too): the real times, the find walk included
     set -- "touch:$opener" "dtap:$opener"
-    for i in $(seq 1 20); do set -- "$@" "find:$item" 'sleep:500'; done
+    for i in $(seq 1 20); do set -- "$@" "mark:$f-look$i" "find:$item" 'sleep:500'; done
     drv "$f" --keep "$@"
     if grep -a -q "^dtap:$opener: NOT FOCUSED" "drv/$f.txt" || ! grep -a -q "^dtap:$opener: said" "drv/$f.txt"; then
       fail "$f: no double tap on '$opener' (drv/$f.txt)"
       continue
     fi
     # the result lines of the finds only (a NOT FOUND adds "active window" and "windows" lines)
-    k=$(grep -a -E "^find:$item: ('|NOT FOUND)" "drv/$f.txt" | grep -a -n -m1 "^find:$item: '" | cut -d: -f1)
+    # (NO ROOT - no root of the active window at that look - is a look too)
+    k=$(grep -a -E "^find:$item: ('|NOT FOUND|NO ROOT)" "drv/$f.txt" | grep -a -n -m1 "^find:$item: '" | cut -d: -f1)
     if [ -z "$k" ]; then
-      fail "$f: '$item' not in the TalkBack tree in 20 looks (~12.5 s after the double tap)"
+      fail "$f: '$item' not in the TalkBack tree in 20 looks"
     else
-      say "measure $f: '$item' in the TalkBack tree at look $k of 20 (~$(( 2500 + 500 * (k - 1) )) ms after the double tap)"
+      # the look number compares; ms - a floor (the finds take time too), the real times - the marks in the logcat
+      say "measure $f: '$item' in the TalkBack tree at look $k of 20 (>= $(( 2500 + 500 * (k - 1) )) ms after the double tap)"
+      say "check $f: '$item' came to the TalkBack tree after the double tap on '$opener': OK"
     fi
   done
   adb pull /data/local/tmp/tbshots "tbshots/$c" < /dev/null >> "$STEPLOG" 2>&1
