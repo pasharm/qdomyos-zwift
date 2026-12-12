@@ -205,7 +205,6 @@ bool WorkoutReplay::load(const QString &filePath, Kind expected, QString *error)
     m_time = timeline(listener.timestamps, listener.pauses);
     m_posMs = 0;
     m_cursor = 0;
-    m_hasHeart = withHeart > 0;
     m_active = true;
     m_stopPending = false;
     m_usedInSession = true;
@@ -230,9 +229,11 @@ bool WorkoutReplay::load(const QString &filePath, Kind expected, QString *error)
 }
 
 WorkoutReplay::State WorkoutReplay::next(qint64 elapsedMs, bool paused, Sample *out) {
+    *out = Sample();
     if (!m_active) {
         if (m_stopPending) {
             m_stopPending = false;
+            endHeart(out);
             return STOPPED_NOW;
         }
         return INACTIVE;
@@ -243,11 +244,17 @@ WorkoutReplay::State WorkoutReplay::next(qint64 elapsedMs, bool paused, Sample *
     if (pos > m_time.last() + 1) {
         qDebug() << "WorkoutReplay: finished at" << pos;
         m_active = false;
+        endHeart(out);
         return FINISHED_NOW;
     }
     while (m_cursor + 1 < m_time.size() && m_time.at(m_cursor + 1) <= pos)
         m_cursor++;
     *out = m_samples.at(m_cursor);
+    // zero once when the pulse of the file goes off the screen, not on every tick: a belt writing
+    // meanwhile would flicker with zero
+    const bool fileHeart = !paused && out->heart > 0;
+    out->clearHeart = m_heartShown && !fileHeart;
+    m_heartShown = fileHeart;
     return RUNNING;
 }
 

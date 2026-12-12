@@ -19,6 +19,9 @@ class WorkoutReplay {
         double cadence = -1;
         double heart = -1;
         double speed = -1; // km/h
+        // the pulse of the file stops being shown (pause, a record without it, end, stop): the device sets
+        // it to zero once, after that the sensors give it
+        bool clearHeart = false;
     };
 
     // FINISHED_NOW – once, at the end of the file; STOPPED_NOW – once, after stop() of a running replay.
@@ -32,8 +35,9 @@ class WorkoutReplay {
     // so a running replay goes on. error – what to show the user on failure
     bool load(const QString &filePath, Kind expected, QString *error);
     bool active() const { return m_active; }
-    // the file has a pulse: sensors do not overwrite it while the replay runs
-    bool hasHeart() const { return m_active && m_hasHeart; }
+    // the pulse of the file is on the screen now: sensors do not overwrite it. Stays until the device has
+    // taken the end of the replay, so a belt value written in between is not zeroed by it
+    bool heartFromFile() const { return m_heartShown; }
     // replay time and length, seconds
     int durationSec() const;
     int positionSec() const { return int(m_posMs / 1000); }
@@ -65,7 +69,11 @@ class WorkoutReplay {
     int m_cursor = 0;
     bool m_active = false;
     bool m_stopPending = false;
-    bool m_hasHeart = false;
+    bool m_heartShown = false;
+    void endHeart(Sample *out) {
+        out->clearHeart = m_heartShown;
+        m_heartShown = false;
+    }
     bool m_usedInSession = false;
     QString m_summary;
 };

@@ -182,7 +182,7 @@ metric bluetoothdevice::elevationGain() { return elevationAcc; }
 metric bluetoothdevice::negativeElevationGain() { return negativeElevationAcc; }
 void bluetoothdevice::heartRate(uint8_t heart) {
     // personal (T-1009): a replayed FIT workout with a pulse keeps it, the BLE belt does not overwrite it
-    if (WorkoutReplay::instance()->hasHeart() && !paused)
+    if (WorkoutReplay::instance()->heartFromFile())
         return;
     Heart.setValue(heart);
     heartRateFromHealthKit = false;
