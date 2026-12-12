@@ -64,12 +64,14 @@ void fakebike::update() {
     WorkoutReplay::Sample replay;
     const WorkoutReplay::State replayState = WorkoutReplay::instance()->next(
         lastRefreshCharacteristicChanged.msecsTo(QDateTime::currentDateTime()), paused, &replay);
-    const bool replayHeart = replayState == WorkoutReplay::RUNNING && replay.heart > 0;
-    if (replayState == WorkoutReplay::FINISHED_NOW) {
+    // while paused the pulse goes back to the sensors
+    const bool replayHeart = replayState == WorkoutReplay::RUNNING && !paused && replay.heart > 0;
+    if (replayState == WorkoutReplay::FINISHED_NOW || replayState == WorkoutReplay::STOPPED_NOW) {
+        // the values of the file do not stay into the next workout
         m_watt = 0;
         Cadence = 0;
         Speed = 0;
-        if (homeform::singleton())
+        if (replayState == WorkoutReplay::FINISHED_NOW && homeform::singleton())
             homeform::singleton()->setToastRequested(QStringLiteral("Повтор тренировки окончен"));
     } else if (replayState == WorkoutReplay::RUNNING) {
         if (paused) {

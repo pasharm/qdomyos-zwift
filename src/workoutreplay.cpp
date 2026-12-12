@@ -12,11 +12,17 @@
 
 namespace {
 
-class ReplayListener : public fit::RecordMesgListener, public fit::SessionMesgListener, public fit::SportMesgListener {
+class ReplayListener : public fit::RecordMesgListener,
+                       public fit::SessionMesgListener,
+                       public fit::SportMesgListener,
+                       public fit::EventMesgListener {
   public:
     QVector<WorkoutReplay::Sample> samples;
     QVector<qint64> timestamps;
+    QVector<QPair<qint64, qint64>> pauses;
+    qint64 pauseStart = -1;
     FIT_SPORT sport = FIT_SPORT_INVALID;
+    FIT_SUB_SPORT subSport = FIT_SUB_SPORT_INVALID;
 
     void OnMesg(fit::RecordMesg &record) override {
         if (!record.IsTimestampValid())
@@ -45,10 +51,29 @@ class ReplayListener : public fit::RecordMesgListener, public fit::SessionMesgLi
     void OnMesg(fit::SessionMesg &mesg) override {
         if (mesg.IsSportValid() && sport == FIT_SPORT_INVALID)
             sport = mesg.GetSport();
+        if (mesg.IsSubSportValid() && subSport == FIT_SUB_SPORT_INVALID)
+            subSport = mesg.GetSubSport();
     }
     void OnMesg(fit::SportMesg &mesg) override {
         if (mesg.IsSportValid() && sport == FIT_SPORT_INVALID)
             sport = mesg.GetSport();
+        if (mesg.IsSubSportValid() && subSport == FIT_SUB_SPORT_INVALID)
+            subSport = mesg.GetSubSport();
+    }
+    // the timer of the watch: stop … start is a pause of the recording
+    void OnMesg(fit::EventMesg &mesg) override {
+        if (!mesg.IsTimestampValid() || !mesg.IsEventTypeValid() || mesg.GetEvent() != FIT_EVENT_TIMER)
+            return;
+        const FIT_EVENT_TYPE type = mesg.GetEventType();
+        const qint64 ts = mesg.GetTimestamp();
+        if (type == FIT_EVENT_TYPE_STOP || type == FIT_EVENT_TYPE_STOP_ALL || type == FIT_EVENT_TYPE_STOP_DISABLE_ALL) {
+            if (pauseStart < 0)
+                pauseStart = ts;
+        } else if (type == FIT_EVENT_TYPE_START) {
+            if (pauseStart >= 0)
+                pauses.append(qMakePair(pauseStart, ts));
+            pauseStart = -1;
+        }
     }
 };
 
@@ -76,7 +101,8 @@ double WorkoutReplay::rowerWattFromSpeed(double speed) {
     return 2.80 * v * v * v;
 }
 
-QVector<double> WorkoutReplay::timeline(const QVector<qint64> &timestamps, int maxGapSec) {
+QVector<double> WorkoutReplay::timeline(const QVector<qint64> &timestamps,
+                                        const QVector<QPair<qint64, qint64>> &pauses, int fallbackGapSec) {
     QVector<double> t;
     t.reserve(timestamps.size());
     for (int i = 0; i < timestamps.size(); i++) {
@@ -84,11 +110,26 @@ QVector<double> WorkoutReplay::timeline(const QVector<qint64> &timestamps, int m
             t.append(0);
             continue;
         }
-        qint64 gap = timestamps.at(i) - timestamps.at(i - 1);
+        const qint64 prev = timestamps.at(i - 1);
+        const qint64 cur = timestamps.at(i);
+        qint64 gap = cur - prev;
         if (gap < 0)
             gap = 0;
-        // a pause of the watch: the record after it follows in a second
-        if (gap > maxGapSec)
+        bool paused = false;
+        if (!pauses.isEmpty()) {
+            // the gap overlaps a timer pause of the file
+            for (const auto &p : pauses) {
+                if (p.first < cur && p.second > prev) {
+                    paused = true;
+                    break;
+                }
+            }
+        } else {
+            // no timer events: only a long gap is taken for a pause; smart recording of a watch
+            // writes a point every few seconds, that is kept
+            paused = gap > fallbackGapSec;
+        }
+        if (paused && gap > 1)
             gap = 1;
         t.append(t.last() + gap);
     }
@@ -97,7 +138,7 @@ QVector<double> WorkoutReplay::timeline(const QVector<qint64> &timestamps, int m
 
 int WorkoutReplay::durationSec() const { return m_time.isEmpty() ? 0 : int(m_time.last()) + 1; }
 
-bool WorkoutReplay::load(const QString &filePath, QString *error) {
+bool WorkoutReplay::load(const QString &filePath, Kind expected, QString *error) {
     std::fstream file;
 #ifdef _WIN32
     file.open(QString(filePath).toLocal8Bit().constData(), std::ios::in | std::ios::binary);
@@ -116,6 +157,7 @@ bool WorkoutReplay::load(const QString &filePath, QString *error) {
         broadcaster.AddListener((fit::RecordMesgListener &)listener);
         broadcaster.AddListener((fit::SessionMesgListener &)listener);
         broadcaster.AddListener((fit::SportMesgListener &)listener);
+        broadcaster.AddListener((fit::EventMesgListener &)listener);
         decode.Read(file, broadcaster);
     } catch (const fit::RuntimeException &e) {
         // a cut file: what was read before the damage is still replayed
@@ -128,27 +170,39 @@ bool WorkoutReplay::load(const QString &filePath, QString *error) {
         return false;
     }
 
-    const Kind kind = listener.sport == FIT_SPORT_ROWING ? KIND_ROWER : KIND_BIKE;
+    const Kind kind = (listener.sport == FIT_SPORT_ROWING || listener.subSport == FIT_SUB_SPORT_INDOOR_ROWING)
+                          ? KIND_ROWER
+                          : KIND_BIKE;
+    // checked before anything changes: a running replay goes on
+    if (expected != KIND_ANY && kind != expected) {
+        *error = kind == KIND_ROWER
+                     ? QStringLiteral("Это гребля: включите «Фиктивный гребной тренажёр» и перезапустите QZ")
+                     : QStringLiteral("Это не гребля: включите «Фиктивное устройство (велотренажёр)» и перезапустите QZ");
+        return false;
+    }
+
     int withWatt = 0, withSpeed = 0, withHeart = 0, withCadence = 0;
     for (auto &s : listener.samples) {
         if (kind == KIND_ROWER) {
-            if (s.watt < 0 && s.speed >= 0)
+            // a field written as zero is no data for the other one either
+            if (s.watt <= 0 && s.speed > 0)
                 s.watt = rowerWattFromSpeed(s.speed);
-            else if (s.speed < 0 && s.watt >= 0)
+            else if (s.speed <= 0 && s.watt > 0)
                 s.speed = rowerSpeedFromWatt(s.watt);
         }
-        withWatt += s.watt >= 0;
-        withSpeed += s.speed >= 0;
-        withHeart += s.heart >= 0;
-        withCadence += s.cadence >= 0;
+        withWatt += s.watt > 0;
+        withSpeed += s.speed > 0;
+        withHeart += s.heart > 0;
+        withCadence += s.cadence > 0;
     }
 
     m_samples = listener.samples;
-    m_time = timeline(listener.timestamps);
+    m_time = timeline(listener.timestamps, listener.pauses);
     m_posMs = 0;
     m_cursor = 0;
-    m_kind = kind;
+    m_hasHeart = withHeart > 0;
     m_active = true;
+    m_stopPending = false;
     m_usedInSession = true;
 
     QStringList has;
@@ -163,15 +217,21 @@ bool WorkoutReplay::load(const QString &filePath, QString *error) {
     m_summary = QFileInfo(filePath).completeBaseName() + QStringLiteral(", ") + mmss(durationSec()) +
                 QStringLiteral(" (") + (has.isEmpty() ? QStringLiteral("нет данных") : has.join(QStringLiteral(", "))) +
                 QStringLiteral(")");
-    qDebug() << "WorkoutReplay: loaded" << filePath << "sport" << listener.sport << "records" << m_samples.size()
-             << "duration" << durationSec() << "watt" << withWatt << "cadence" << withCadence << "heart" << withHeart
-             << "speed" << withSpeed;
+    qDebug() << "WorkoutReplay: loaded" << filePath << "sport" << listener.sport << "sub sport" << listener.subSport
+             << "records" << m_samples.size() << "timer pauses" << listener.pauses.size() << "duration"
+             << durationSec() << "watt" << withWatt << "cadence" << withCadence << "heart" << withHeart << "speed"
+             << withSpeed;
     return true;
 }
 
 WorkoutReplay::State WorkoutReplay::next(qint64 elapsedMs, bool paused, Sample *out) {
-    if (!m_active)
+    if (!m_active) {
+        if (m_stopPending) {
+            m_stopPending = false;
+            return STOPPED_NOW;
+        }
         return INACTIVE;
+    }
     if (!paused && elapsedMs > 0 && elapsedMs < 10000)
         m_posMs += elapsedMs;
     const double pos = m_posMs / 1000.0;
@@ -187,13 +247,9 @@ WorkoutReplay::State WorkoutReplay::next(qint64 elapsedMs, bool paused, Sample *
 }
 
 void WorkoutReplay::stop() {
-    if (m_active)
+    if (m_active) {
         qDebug() << "WorkoutReplay: stopped at" << positionSec();
+        m_stopPending = true;
+    }
     m_active = false;
-}
-
-bool WorkoutReplay::takeUsedInSession() {
-    const bool used = m_usedInSession;
-    m_usedInSession = false;
-    return used;
 }

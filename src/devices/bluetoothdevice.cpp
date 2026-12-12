@@ -1,4 +1,5 @@
 #include "devices/bluetoothdevice.h"
+#include "workoutreplay.h"
 
 #include <QFile>
 #include <QSettings>
@@ -180,6 +181,9 @@ bool bluetoothdevice::connected() { return false; }
 metric bluetoothdevice::elevationGain() { return elevationAcc; }
 metric bluetoothdevice::negativeElevationGain() { return negativeElevationAcc; }
 void bluetoothdevice::heartRate(uint8_t heart) {
+    // personal (T-1009): a replayed FIT workout with a pulse keeps it, the BLE belt does not overwrite it
+    if (WorkoutReplay::instance()->hasHeart() && !paused)
+        return;
     Heart.setValue(heart);
     heartRateFromHealthKit = false;
 #ifdef Q_OS_IOS

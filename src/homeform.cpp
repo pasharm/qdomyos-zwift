@@ -7359,6 +7359,8 @@ void homeform::Start_inner(bool send_event_to_device) {
                 bluetoothManager->device()->clearStats();
             }
             Session.clear();
+            // personal (T-1009): a new workout is a replay one only with an armed replay
+            WorkoutReplay::instance()->newSession();
             chartImagesFilenames.clear();
             mailSent = false;
 
@@ -7494,6 +7496,9 @@ void homeform::Stop() {
 
     qDebug() << QStringLiteral("Stop pressed - paused") << paused << QStringLiteral("stopped") << stopped;
 
+    // personal (T-1009): Stop ends a replay as well, also one armed while the workout is already stopped
+    WorkoutReplay::instance()->stop();
+
     const auto device = bluetoothManager ? bluetoothManager->device() : nullptr;
     auto treadmillDevice = device && device->deviceType() == TREADMILL
         ? static_cast<treadmill *>(device) : nullptr;
@@ -7528,8 +7533,6 @@ void homeform::Stop() {
     if (bluetoothManager->device()) {
         bluetoothManager->device()->stop(false);
     }
-    // personal (T-1009): Stop ends a replay as well
-    WorkoutReplay::instance()->stop();
 
     paused = false;
     stopped = true;
@@ -11533,7 +11536,8 @@ void homeform::fit_save_clicked() {
 
         // personal (T-1009): a workout with a replay is a copy of one already recorded: kept in the
         // history, not sent to Health Connect, Strava, Garmin or Intervals.icu
-        if (WorkoutReplay::instance()->active() || WorkoutReplay::instance()->takeUsedInSession()) {
+        // the flag lasts until the next workout starts (Start_inner): a manual save from the menu does not clear it
+        if (WorkoutReplay::instance()->usedInSession()) {
             qDebug() << "fit_save_clicked: workout with a replay, no uploads" << filename;
             return;
         }
@@ -12925,17 +12929,9 @@ void homeform::startFitReplay(const QString &filePath) {
 
     WorkoutReplay *replay = WorkoutReplay::instance();
     QString error;
-    if (!replay->load(filePath, &error)) {
+    // a file of another kind is refused inside load() before anything changes: a running replay goes on
+    if (!replay->load(filePath, isFakeRower ? WorkoutReplay::KIND_ROWER : WorkoutReplay::KIND_BIKE, &error)) {
         setToastRequested(error);
-        return;
-    }
-    const bool rowing = replay->kind() == WorkoutReplay::KIND_ROWER;
-    if (rowing != isFakeRower) {
-        replay->stop();
-        replay->takeUsedInSession();
-        setToastRequested(rowing ? QStringLiteral("Это гребля: включите «Фиктивный гребной тренажёр» и перезапустите QZ")
-                                 : QStringLiteral("Это не гребля: включите «Фиктивное устройство (велотренажёр)» "
-                                                  "и перезапустите QZ"));
         return;
     }
 
