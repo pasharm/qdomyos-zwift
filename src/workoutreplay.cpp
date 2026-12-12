@@ -41,9 +41,18 @@ class ReplayListener : public fit::RecordMesgListener,
         else if (record.IsSpeedValid())
             s.speed = record.GetSpeed() * 3.6;
         const qint64 ts = record.GetTimestamp();
-        // two records of the same second: the later one wins
+        // two records of the same second (a lap boundary): the later one adds its fields, a field it does
+        // not have stays from the first one – otherwise a pulse hole would appear out of nothing
         if (!timestamps.isEmpty() && timestamps.last() == ts) {
-            samples.last() = s;
+            WorkoutReplay::Sample &last = samples.last();
+            if (s.watt >= 0)
+                last.watt = s.watt;
+            if (s.cadence >= 0)
+                last.cadence = s.cadence;
+            if (s.heart >= 0)
+                last.heart = s.heart;
+            if (s.speed >= 0)
+                last.speed = s.speed;
             return;
         }
         samples.append(s);
@@ -184,6 +193,23 @@ bool WorkoutReplay::load(const QString &filePath, Kind expected, QString *error)
                      ? QStringLiteral("Это гребля: включите «Фиктивный гребной тренажёр» и перезапустите QZ")
                      : QStringLiteral("Это не гребля: включите «Фиктивное устройство (велотренажёр)» и перезапустите QZ");
         return false;
+    }
+
+    // a short dropout of the pulse sensor in the recording (up to 5 s) keeps the last pulse of the file:
+    // otherwise the pulse would flash to zero on the screen and in the app for every dropout
+    {
+        double lastHeart = -1;
+        qint64 lastHeartTs = 0;
+        for (int i = 0; i < listener.samples.size(); i++) {
+            WorkoutReplay::Sample &s = listener.samples[i];
+            const qint64 ts = listener.timestamps.at(i);
+            if (s.heart > 0) {
+                lastHeart = s.heart;
+                lastHeartTs = ts;
+            } else if (lastHeart > 0 && ts - lastHeartTs <= 5) {
+                s.heart = lastHeart;
+            }
+        }
     }
 
     int withWatt = 0, withSpeed = 0, withHeart = 0, withCadence = 0;
