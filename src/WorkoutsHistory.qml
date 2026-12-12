@@ -1255,7 +1255,7 @@ Page {
             if (Qt.platform.os === "ios" && workoutModel && workoutModel.canWriteAppleHealth(uploadMenu.workoutId))
                 list.push({ label: qsTr("Upload to Apple Health"), icon: "upload_file", action: "health" })
             // personal (T-1009): Russian only, a function of the user's beta
-            list.push({ label: "Повторить для Zwift / EXR", icon: "play_arrow", action: "replay" })
+            list.push({ label: "Воспроизвести тренировку", icon: "play_arrow", action: "replay" })
             items = list
             // the Column lays out the new rows only on the next frame: do it now,
             // so the placement uses the height of this list, not the previous one
@@ -1461,7 +1461,7 @@ Page {
         MenuItem {
             Accessible.onPressAction: triggered()
             Accessible.name: text
-            text: "Повторить для Zwift / EXR"
+            text: "Воспроизвести тренировку"
             onTriggered: rootItem.startFitReplay(uploadMenu.filePath)
         }
     }
