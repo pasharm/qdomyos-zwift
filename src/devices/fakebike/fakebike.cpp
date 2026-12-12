@@ -67,14 +67,19 @@ void fakebike::update() {
     // while paused the pulse goes back to the sensors
     const bool replayHeart = replayState == WorkoutReplay::RUNNING && !paused && replay.heart > 0;
     if (replayState == WorkoutReplay::FINISHED_NOW || replayState == WorkoutReplay::STOPPED_NOW) {
-        // the values of the file do not stay into the next workout
+        // the values of the file do not stay into the next workout; a belt writes the pulse again
         m_watt = 0;
+        Heart = 0;
         Cadence = 0;
         Speed = 0;
         if (replayState == WorkoutReplay::FINISHED_NOW && homeform::singleton())
             homeform::singleton()->setToastRequested(QStringLiteral("Повтор тренировки окончен"));
     } else if (replayState == WorkoutReplay::RUNNING) {
         if (paused) {
+            // the pulse of the file does not hang on the screen; only while it is still the value of the
+            // file, so a belt writing on pause does not flicker with zero
+            if (replay.heart > 0 && Heart.value() == replay.heart)
+                Heart = 0;
             m_watt = 0;
             Cadence = 0;
             Speed = 0;

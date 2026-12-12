@@ -4,6 +4,7 @@
 #include <QFileInfo>
 #include <cmath>
 #include <fstream>
+#include <limits>
 
 #include "fit_decode.hpp"
 #include "fit_mesg_broadcaster.hpp"
@@ -66,7 +67,8 @@ class ReplayListener : public fit::RecordMesgListener,
             return;
         const FIT_EVENT_TYPE type = mesg.GetEventType();
         const qint64 ts = mesg.GetTimestamp();
-        if (type == FIT_EVENT_TYPE_STOP || type == FIT_EVENT_TYPE_STOP_ALL || type == FIT_EVENT_TYPE_STOP_DISABLE_ALL) {
+        if (type == FIT_EVENT_TYPE_STOP || type == FIT_EVENT_TYPE_STOP_ALL || type == FIT_EVENT_TYPE_STOP_DISABLE ||
+            type == FIT_EVENT_TYPE_STOP_DISABLE_ALL) {
             if (pauseStart < 0)
                 pauseStart = ts;
         } else if (type == FIT_EVENT_TYPE_START) {
@@ -115,22 +117,22 @@ QVector<double> WorkoutReplay::timeline(const QVector<qint64> &timestamps,
         qint64 gap = cur - prev;
         if (gap < 0)
             gap = 0;
-        bool paused = false;
         if (!pauses.isEmpty()) {
-            // the gap overlaps a timer pause of the file
+            // only the part of the gap inside a timer pause of the file goes; the active part stays
+            qint64 overlap = 0;
             for (const auto &p : pauses) {
-                if (p.first < cur && p.second > prev) {
-                    paused = true;
-                    break;
-                }
+                const qint64 from = qMax(prev, p.first);
+                const qint64 to = qMin(cur, p.second);
+                if (to > from)
+                    overlap += to - from;
             }
-        } else {
+            if (overlap > 0)
+                gap = qMax<qint64>(1, gap - overlap);
+        } else if (gap > fallbackGapSec) {
             // no timer events: only a long gap is taken for a pause; smart recording of a watch
             // writes a point every few seconds, that is kept
-            paused = gap > fallbackGapSec;
-        }
-        if (paused && gap > 1)
             gap = 1;
+        }
         t.append(t.last() + gap);
     }
     return t;
@@ -164,6 +166,9 @@ bool WorkoutReplay::load(const QString &filePath, Kind expected, QString *error)
         qDebug() << "WorkoutReplay: FIT read stopped" << e.what() << "records" << listener.samples.size();
     }
     file.close();
+    // a stop of the timer without a start after it: a pause up to the end of the file
+    if (listener.pauseStart >= 0)
+        listener.pauses.append(qMakePair(listener.pauseStart, std::numeric_limits<qint64>::max()));
 
     if (listener.samples.size() < 2) {
         *error = QStringLiteral("В файле нет посекундных записей");
