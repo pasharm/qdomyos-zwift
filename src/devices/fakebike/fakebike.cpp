@@ -1,6 +1,7 @@
 #include "fakebike.h"
 #include "homeform.h"
 #include "virtualdevices/virtualbike.h"
+#include "workoutreplay.h"
 
 #include <QBluetoothLocalDevice>
 #include <QCoreApplication>
@@ -58,7 +59,36 @@ void fakebike::update() {
     Speed.value(),fabs(QDateTime::currentDateTime().msecsTo(Speed.lastChanged()) / 1000.0), speedLimit());
     */
 
-    if (paused && requestPower != -1) {
+    // personal (T-1009): a replayed FIT workout drives the bike; requests of the app on the virtual device
+    // (ERG power, grade) do not change it
+    WorkoutReplay::Sample replay;
+    const WorkoutReplay::State replayState = WorkoutReplay::instance()->next(
+        lastRefreshCharacteristicChanged.msecsTo(QDateTime::currentDateTime()), paused, &replay);
+    const bool replayHeart = replayState == WorkoutReplay::RUNNING && replay.heart > 0;
+    if (replayState == WorkoutReplay::FINISHED_NOW) {
+        m_watt = 0;
+        Cadence = 0;
+        Speed = 0;
+        if (homeform::singleton())
+            homeform::singleton()->setToastRequested(QStringLiteral("Повтор тренировки окончен"));
+    } else if (replayState == WorkoutReplay::RUNNING) {
+        if (paused) {
+            m_watt = 0;
+            Cadence = 0;
+            Speed = 0;
+        } else {
+            m_watt = replay.watt > 0 ? replay.watt : 0;
+            Cadence = replay.cadence > 0 ? replay.cadence : 0;
+            if (replay.speed >= 0)
+                Speed = replay.speed;
+            else
+                Speed = metric::calculateSpeedFromPower(
+                    m_watt.value(), 0, Speed.value(),
+                    fabs(QDateTime::currentDateTime().msecsTo(Speed.lastChanged()) / 1000.0), speedLimit());
+            if (replayHeart)
+                Heart = replay.heart;
+        }
+    } else if (paused && requestPower != -1) {
         // the rider stops pedalling while the workout is paused or stopped; on resume the requested
         // power drives the bike again. Without a request the values come from the sensors: kept
         m_watt = 0;
@@ -140,7 +170,8 @@ void fakebike::update() {
     firstStateChanged = 1;
     // ********************************************************************************************************
 
-    if (!noVirtualDevice) {
+    // personal (T-1009): the pulse of the replayed file is not overwritten by a sensor
+    if (!noVirtualDevice && !replayHeart) {
 #ifdef Q_OS_ANDROID
         if (settings.value(QZSettings::ant_heart, QZSettings::default_ant_heart).toBool()) {
             Heart = (uint8_t)KeepAwakeHelper::heart();

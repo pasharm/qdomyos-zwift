@@ -21,6 +21,9 @@
 #include <QSqlQuery>
 #include "material.h"
 #include "qfit.h"
+#include "workoutreplay.h"
+#include "devices/fakebike/fakebike.h"
+#include "devices/fakerower/fakerower.h"
 #include "simplecrypt.h"
 #include "templateinfosenderbuilder.h"
 #include "workoutmodel.h"
@@ -7525,6 +7528,8 @@ void homeform::Stop() {
     if (bluetoothManager->device()) {
         bluetoothManager->device()->stop(false);
     }
+    // personal (T-1009): Stop ends a replay as well
+    WorkoutReplay::instance()->stop();
 
     paused = false;
     stopped = true;
@@ -11526,6 +11531,13 @@ void homeform::fit_save_clicked() {
             workoutModel->refresh();
         }
 
+        // personal (T-1009): a workout with a replay is a copy of one already recorded: kept in the
+        // history, not sent to Health Connect, Strava, Garmin or Intervals.icu
+        if (WorkoutReplay::instance()->active() || WorkoutReplay::instance()->takeUsedInSession()) {
+            qDebug() << "fit_save_clicked: workout with a replay, no uploads" << filename;
+            return;
+        }
+
 #ifdef Q_OS_ANDROID
         healthConnectWriteWorkout(Session, dev, workoutName);
 #endif
@@ -12896,6 +12908,42 @@ void homeform::shareWorkoutFile(const QString &filePath) {
     QDesktopServices::openUrl(QUrl::fromLocalFile(QFileInfo(filePath).absolutePath()));
 #endif
 #endif
+}
+
+// personal (T-1009): the texts are Russian only – a function of the user's beta, not for upstream
+void homeform::startFitReplay(const QString &filePath) {
+    qDebug() << "startFitReplay" << filePath;
+    bluetoothdevice *dev = bluetoothManager ? bluetoothManager->device() : nullptr;
+    const bool isFakeBike = qobject_cast<fakebike *>(dev) != nullptr;
+    const bool isFakeRower = qobject_cast<fakerower *>(dev) != nullptr;
+    if (!isFakeBike && !isFakeRower) {
+        setToastRequested(QStringLiteral("Для повтора включите в настройках, раздел «Экспериментальные функции», "
+                                         "«Фиктивное устройство (велотренажёр)» или «Фиктивный гребной тренажёр» "
+                                         "и перезапустите QZ"));
+        return;
+    }
+
+    WorkoutReplay *replay = WorkoutReplay::instance();
+    QString error;
+    if (!replay->load(filePath, &error)) {
+        setToastRequested(error);
+        return;
+    }
+    const bool rowing = replay->kind() == WorkoutReplay::KIND_ROWER;
+    if (rowing != isFakeRower) {
+        replay->stop();
+        replay->takeUsedInSession();
+        setToastRequested(rowing ? QStringLiteral("Это гребля: включите «Фиктивный гребной тренажёр» и перезапустите QZ")
+                                 : QStringLiteral("Это не гребля: включите «Фиктивное устройство (велотренажёр)» "
+                                                  "и перезапустите QZ"));
+        return;
+    }
+
+    if (paused || stopped)
+        setToastRequested(QStringLiteral("Повтор готов: ") + replay->summary() +
+                          QStringLiteral(". Нажмите «Старт» на главном экране"));
+    else
+        setToastRequested(QStringLiteral("Повтор идёт: ") + replay->summary());
 }
 
 void homeform::uploadHistoricalWorkoutToStrava(const QString &filePath) {
