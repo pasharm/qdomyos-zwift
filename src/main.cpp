@@ -21,7 +21,10 @@
 #include "mainwindow.h"
 #include "qfit.h"
 #include "virtualdevices/virtualtreadmill.h"
+#include <QDateTime>
 #include <QDir>
+#include <QFile>
+#include <QFileInfo>
 #include <QGuiApplication>
 #include <QFileOpenEvent>
 #include <QEvent>
@@ -517,6 +520,53 @@ QCoreApplication *createApplication(int &argc, char *argv[]) {
         return a;
     }
 }
+
+// personal (beta): the beta writes the debug log by default, one file per start, and nothing removed the old
+// ones (5.4 GB in two months on a phone, T-1006). At the start: drop the debug logs older than 7 days, then,
+// newest first, all the logs after the first 1 GB; the log of this run is never touched. In a thread of its own:
+// the first start after an update may remove hundreds of files from the Documents folder
+class OldDebugLogsRemover : public QThread {
+  public:
+    OldDebugLogsRemover(const QString &dir, const QString &current) : dir(dir), current(current) {}
+
+  protected:
+    void run() override {
+        constexpr int maxAgeDays = 7;
+        constexpr qint64 maxTotalBytes = 1024LL * 1024 * 1024;
+        const QDateTime oldest = QDateTime::currentDateTime().addDays(-maxAgeDays);
+        // QDir::Time: the newest first
+        const QFileInfoList logs =
+            QDir(dir).entryInfoList(QStringList() << QStringLiteral("debug-*.log"), QDir::Files, QDir::Time);
+        qint64 kept = 0;
+        qint64 freed = 0;
+        int removed = 0;
+        bool full = false;
+        for (const QFileInfo &log : logs) {
+            if (log.fileName() == current) {
+                continue;
+            }
+            const qint64 size = log.size();
+            if (!full && log.lastModified() >= oldest && kept + size <= maxTotalBytes) {
+                kept += size;
+                continue;
+            }
+            // too old or over the limit: every older log goes too, a smaller one is not kept in place of a newer one
+            full = true;
+            if (QFile::remove(log.absoluteFilePath())) {
+                ++removed;
+                freed += size;
+            }
+        }
+        if (removed > 0) {
+            qDebug() << "old debug logs removed:" << removed << "files," << freed / (1024 * 1024) << "MB; kept"
+                     << kept / (1024 * 1024) << "MB";
+        }
+    }
+
+  private:
+    const QString dir;
+    const QString current;
+};
 
 // Global thread and writer instance
 static QThread *logThread = nullptr;
@@ -1715,6 +1765,15 @@ int main(int argc, char *argv[]) {
     logFilePath = homeform::getWritableAppDir() + logfilename;
     qInstallMessageHandler(myMessageOutput);
     qDebug() << QStringLiteral("version ") << app->applicationVersion();
+#if defined(Q_OS_ANDROID) || defined(Q_OS_IOS)
+    // personal (beta), T-1006: see OldDebugLogsRemover. Phones only: on a desktop the log folder is the current
+    // folder (Linux, Windows) or Downloads (macOS), where a debug-*.log may be someone else's
+    {
+        QThread *remover = new OldDebugLogsRemover(homeform::getWritableAppDir(), logfilename);
+        QObject::connect(remover, &QThread::finished, remover, &QObject::deleteLater);
+        remover->start(QThread::LowestPriority);
+    }
+#endif
     // Foreground/background switches: Android may throttle or kill QZ in the background, and without this the
     // log can't tell whether a lost connection to Zwift happened while QZ was on screen
     if (QGuiApplication *guiApp = qobject_cast<QGuiApplication *>(app.data())) {
