@@ -1404,8 +1404,10 @@ const QString QZSettings::floating_height_v2 = QStringLiteral("floating_height_v
 const QString QZSettings::android_live_update_chip_metric_treadmill =
     QStringLiteral("android_live_update_chip_metric_treadmill");
 const QString QZSettings::default_android_live_update_chip_metric_treadmill = QStringLiteral("Odometer");
+const QString QZSettings::console_type_hint_dismissed = QStringLiteral("console_type_hint_dismissed");
+const QString QZSettings::default_console_type_hint_dismissed = QStringLiteral("");
 
-const uint32_t allSettingsCount = 1091;
+const uint32_t allSettingsCount = 1092;
 
 QVariant allSettings[allSettingsCount][2] = {
     {QZSettings::cryptoKeySettingsProfiles, QZSettings::default_cryptoKeySettingsProfiles},
@@ -2525,6 +2527,7 @@ QVariant allSettings[allSettingsCount][2] = {
     {QZSettings::floating_height_v2, QZSettings::default_floating_height_v2},
     {QZSettings::android_live_update_chip_metric_treadmill,
      QZSettings::default_android_live_update_chip_metric_treadmill},
+    {QZSettings::console_type_hint_dismissed, QZSettings::default_console_type_hint_dismissed},
 };
 
 void QZSettings::qDebugAllSettings(bool showDefaults) {
