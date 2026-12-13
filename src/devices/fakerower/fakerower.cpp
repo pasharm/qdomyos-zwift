@@ -63,8 +63,16 @@ void fakerower::update() {
         m_watt = 0;
         Cadence = 0;
         Speed = 0;
-        if (replayState == WorkoutReplay::FINISHED_NOW && homeform::singleton())
-            homeform::singleton()->setToastRequested(QStringLiteral("Повтор тренировки окончен"));
+        if (replayState == WorkoutReplay::FINISHED_NOW && homeform::singleton()) {
+            homeform::singleton()->setToastRequested(
+                QStringLiteral("Повтор тренировки окончен – тренировка на паузе"));
+            // the end of the file pauses the workout, like the pause button of a console: the time does not
+            // run on at 0 W. PauseFromDevice toggles, so only when neither paused nor stopped by then
+            QTimer::singleShot(0, this, [this]() {
+                if (!paused && homeform::singleton())
+                    QMetaObject::invokeMethod(homeform::singleton(), "PauseFromDevice", Qt::DirectConnection);
+            });
+        }
     } else if (replayState == WorkoutReplay::RUNNING) {
         if (paused) {
             m_watt = 0;
