@@ -78,10 +78,14 @@ void fakebike::update() {
             homeform::singleton()->setToastRequested(
                 QStringLiteral("Повтор тренировки окончен – тренировка на паузе"));
             // the end of the file pauses the workout, like the pause button of a console: the time does not
-            // run on at 0 W. PauseFromDevice toggles, so only when neither paused nor stopped by then
+            // run on at 0 W. PauseFromDevice toggles, so only when neither paused nor stopped by then – by the
+            // state of homeform itself too: a recreated device starts with paused=false
             QTimer::singleShot(0, this, [this]() {
-                if (!paused && homeform::singleton())
-                    QMetaObject::invokeMethod(homeform::singleton(), "PauseFromDevice", Qt::DirectConnection);
+                homeform *h = homeform::singleton();
+                if (paused || !h || h->workoutStopped() || h->workoutPaused())
+                    return;
+                if (!QMetaObject::invokeMethod(h, "PauseFromDevice", Qt::DirectConnection))
+                    qWarning() << "WorkoutReplay: PauseFromDevice not found, the workout goes on";
             });
         }
     } else if (replayState == WorkoutReplay::RUNNING) {
