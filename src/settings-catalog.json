@@ -14978,7 +14978,10 @@
           "da",
           "sv",
           "hu",
-          "uk"
+          "uk",
+          "ro",
+          "fi",
+          "id"
         ],
         "labels": [
           "Auto (System)",
@@ -15001,7 +15004,10 @@
           "Danish",
           "Swedish",
           "Hungarian",
-          "Ukrainian"
+          "Ukrainian",
+          "Romanian",
+          "Finnish",
+          "Indonesian"
         ]
       },
       "restartRequired": false
