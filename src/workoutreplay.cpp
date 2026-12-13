@@ -2,6 +2,7 @@
 
 #include <QDebug>
 #include <QFileInfo>
+#include <algorithm>
 #include <cmath>
 #include <fstream>
 #include <limits>
@@ -20,6 +21,7 @@ class ReplayListener : public fit::RecordMesgListener,
   public:
     QVector<WorkoutReplay::Sample> samples;
     QVector<qint64> timestamps;
+    QVector<double> distances; // metres, -1 – not in the record
     QVector<QPair<qint64, qint64>> pauses;
     qint64 pauseStart = -1;
     FIT_SPORT sport = FIT_SPORT_INVALID;
@@ -41,10 +43,13 @@ class ReplayListener : public fit::RecordMesgListener,
         else if (record.IsSpeedValid())
             s.speed = record.GetSpeed() * 3.6;
         const qint64 ts = record.GetTimestamp();
+        const double distance = record.IsDistanceValid() ? record.GetDistance() : -1;
         // two records of the same second (a lap boundary): the later one adds its fields, a field it does
         // not have stays from the first one – otherwise a pulse hole would appear out of nothing
         if (!timestamps.isEmpty() && timestamps.last() == ts) {
             WorkoutReplay::Sample &last = samples.last();
+            if (distance >= 0)
+                distances.last() = distance;
             if (s.watt >= 0)
                 last.watt = s.watt;
             if (s.cadence >= 0)
@@ -57,6 +62,7 @@ class ReplayListener : public fit::RecordMesgListener,
         }
         samples.append(s);
         timestamps.append(ts);
+        distances.append(distance);
     }
     void OnMesg(fit::SessionMesg &mesg) override {
         if (mesg.IsSportValid() && sport == FIT_SPORT_INVALID)
@@ -147,6 +153,53 @@ QVector<double> WorkoutReplay::timeline(const QVector<qint64> &timestamps,
     return t;
 }
 
+int WorkoutReplay::markRowingRests(QVector<Sample> &samples, const QVector<qint64> &timestamps,
+                                   const QVector<double> &distances, int minRestSec) {
+    const int n = samples.size();
+    if (timestamps.size() != n || distances.size() != n)
+        return 0;
+    int rested = 0;
+    int i = 0;
+    while (i < n) {
+        if (distances.at(i) < 0) {
+            i++;
+            continue;
+        }
+        // the run of records with the same distance: the boat stands
+        int j = i;
+        while (j + 1 < n && distances.at(j + 1) >= 0 && distances.at(j + 1) <= distances.at(i))
+            j++;
+        if (timestamps.at(j) - timestamps.at(i) < minRestSec) {
+            i = j + 1;
+            continue;
+        }
+        // the watch keeps the last power, stroke rate and speed while the rower rests: the first record
+        // of the run is the last stroke, the rest is the rest
+        for (int k = i + 1; k <= j; k++) {
+            samples[k].watt = 0;
+            samples[k].cadence = 0;
+            samples[k].speed = 0;
+            rested++;
+        }
+        // the first strokes after the rest: the watch writes a stroke rate far above the usual one
+        // (55 instead of 20 at 19 W). Above 1.5 × the median of the 30 s before the rest it is the usual
+        // stroke rate
+        QVector<double> before;
+        for (int k = i; k >= 0 && before.size() < 30; k--)
+            if (samples.at(k).cadence > 0)
+                before.append(samples.at(k).cadence);
+        if (!before.isEmpty()) {
+            std::sort(before.begin(), before.end());
+            const double median = before.at(before.size() / 2);
+            for (int k = j + 1; k < n && timestamps.at(k) - timestamps.at(j) <= 10; k++)
+                if (samples.at(k).cadence > median * 1.5)
+                    samples[k].cadence = median;
+        }
+        i = j + 1;
+    }
+    return rested;
+}
+
 int WorkoutReplay::durationSec() const { return m_time.isEmpty() ? 0 : int(m_time.last()) + 1; }
 
 bool WorkoutReplay::load(const QString &filePath, Kind expected, QString *error) {
@@ -212,6 +265,11 @@ bool WorkoutReplay::load(const QString &filePath, Kind expected, QString *error)
         }
     }
 
+    // a rest without a stop of the timer: the distance stands, the watch keeps the last stroke
+    const int restSec = kind == KIND_ROWER
+                            ? markRowingRests(listener.samples, listener.timestamps, listener.distances, 5)
+                            : 0;
+
     int withWatt = 0, withSpeed = 0, withHeart = 0, withCadence = 0;
     for (auto &s : listener.samples) {
         if (kind == KIND_ROWER) {
@@ -248,7 +306,8 @@ bool WorkoutReplay::load(const QString &filePath, Kind expected, QString *error)
                 QStringLiteral(" (") + (has.isEmpty() ? QStringLiteral("нет данных") : has.join(QStringLiteral(", "))) +
                 QStringLiteral(")");
     qDebug() << "WorkoutReplay: loaded" << filePath << "sport" << listener.sport << "sub sport" << listener.subSport
-             << "records" << m_samples.size() << "timer pauses" << listener.pauses.size() << "duration"
+             << "records" << m_samples.size() << "timer pauses" << listener.pauses.size() << "rest records"
+             << restSec << "duration"
              << durationSec() << "watt" << withWatt << "cadence" << withCadence << "heart" << withHeart << "speed"
              << withSpeed;
     return true;
