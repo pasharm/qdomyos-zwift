@@ -1404,7 +1404,7 @@ const QString QZSettings::android_live_update_chip_metric_treadmill =
     QStringLiteral("android_live_update_chip_metric_treadmill");
 const QString QZSettings::default_android_live_update_chip_metric_treadmill = QStringLiteral("Odometer");
 
-const uint32_t allSettingsCount = 1090;
+const uint32_t allSettingsCount = 1091;
 
 QVariant allSettings[allSettingsCount][2] = {
     {QZSettings::cryptoKeySettingsProfiles, QZSettings::default_cryptoKeySettingsProfiles},
