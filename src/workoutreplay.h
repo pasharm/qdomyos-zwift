@@ -61,12 +61,12 @@ class WorkoutReplay {
     static QVector<double> timeline(const QVector<qint64> &timestamps, const QVector<QPair<qint64, qint64>> &pauses,
                                     int fallbackGapSec = 60);
 
-    // A rest of a rowing file without a stop of the timer: the distance does not grow for minRestSec or more,
-    // while the watch keeps writing the last power, stroke rate and speed. Those records get zero power,
-    // stroke rate and speed (the pulse stays); a stroke rate above 1.5 × the usual one in the first 10 s after
-    // the rest becomes the usual one. distances – metres, -1 where the record has none. Returns the records
-    // made a rest
-    static int markRowingRests(QVector<Sample> &samples, const QVector<qint64> &timestamps,
+    // A rest of a rowing file without a stop of the timer: the distance does not grow for minRestSec or more of
+    // the replay, while the watch keeps writing the same power and stroke rate. Those records get zero power,
+    // stroke rate and speed (the pulse stays); a stroke rate above 1.5 × the median of the 30 s before the
+    // rest in the first 10 s after it becomes that median. time – replay seconds of each record (timeline()),
+    // distances – metres, -1 where the record has none. Returns the records made a rest
+    static int markRowingRests(QVector<Sample> &samples, const QVector<double> &time,
                                const QVector<double> &distances, int minRestSec);
 
   private:

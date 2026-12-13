@@ -153,10 +153,10 @@ QVector<double> WorkoutReplay::timeline(const QVector<qint64> &timestamps,
     return t;
 }
 
-int WorkoutReplay::markRowingRests(QVector<Sample> &samples, const QVector<qint64> &timestamps,
+int WorkoutReplay::markRowingRests(QVector<Sample> &samples, const QVector<double> &time,
                                    const QVector<double> &distances, int minRestSec) {
     const int n = samples.size();
-    if (timestamps.size() != n || distances.size() != n)
+    if (time.size() != n || distances.size() != n)
         return 0;
     int rested = 0;
     int i = 0;
@@ -165,11 +165,26 @@ int WorkoutReplay::markRowingRests(QVector<Sample> &samples, const QVector<qint6
             i++;
             continue;
         }
-        // the run of records with the same distance: the boat stands
+        // the run of records with the same distance: the boat stands. A record without the distance does
+        // not break it; the run ends on the last record that has the distance
         int j = i;
-        while (j + 1 < n && distances.at(j + 1) >= 0 && distances.at(j + 1) <= distances.at(i))
-            j++;
-        if (timestamps.at(j) - timestamps.at(i) < minRestSec) {
+        for (int k = i + 1; k < n; k++) {
+            if (distances.at(k) < 0)
+                continue;
+            if (distances.at(k) != distances.at(i))
+                break;
+            j = k;
+        }
+        // the watch holds the values of the last stroke through the rest; a slow technique drill changes
+        // them every stroke and is not a rest
+        bool frozen = true;
+        for (int k = i + 1; k <= j && frozen; k++) {
+            const Sample &s = samples.at(k);
+            if ((s.watt >= 0 && s.watt != samples.at(i).watt) || (s.cadence >= 0 && s.cadence != samples.at(i).cadence))
+                frozen = false;
+        }
+        // replay seconds: a stop of the timer of the watch inside the run is 1 s, not its real length
+        if (!frozen || time.at(j) - time.at(i) < minRestSec) {
             i = j + 1;
             continue;
         }
@@ -185,13 +200,13 @@ int WorkoutReplay::markRowingRests(QVector<Sample> &samples, const QVector<qint6
         // (55 instead of 20 at 19 W). Above 1.5 × the median of the 30 s before the rest it is the usual
         // stroke rate
         QVector<double> before;
-        for (int k = i; k >= 0 && before.size() < 30; k--)
+        for (int k = i; k >= 0 && time.at(i) - time.at(k) <= 30; k--)
             if (samples.at(k).cadence > 0)
                 before.append(samples.at(k).cadence);
         if (!before.isEmpty()) {
             std::sort(before.begin(), before.end());
             const double median = before.at(before.size() / 2);
-            for (int k = j + 1; k < n && timestamps.at(k) - timestamps.at(j) <= 10; k++)
+            for (int k = j + 1; k < n && time.at(k) - time.at(j) <= 10; k++)
                 if (samples.at(k).cadence > median * 1.5)
                     samples[k].cadence = median;
         }
@@ -266,9 +281,9 @@ bool WorkoutReplay::load(const QString &filePath, Kind expected, QString *error)
     }
 
     // a rest without a stop of the timer: the distance stands, the watch keeps the last stroke
-    const int restSec = kind == KIND_ROWER
-                            ? markRowingRests(listener.samples, listener.timestamps, listener.distances, 5)
-                            : 0;
+    const QVector<double> replayTime = timeline(listener.timestamps, listener.pauses);
+    const int restRecords =
+        kind == KIND_ROWER ? markRowingRests(listener.samples, replayTime, listener.distances, 5) : 0;
 
     int withWatt = 0, withSpeed = 0, withHeart = 0, withCadence = 0;
     for (auto &s : listener.samples) {
@@ -286,7 +301,7 @@ bool WorkoutReplay::load(const QString &filePath, Kind expected, QString *error)
     }
 
     m_samples = listener.samples;
-    m_time = timeline(listener.timestamps, listener.pauses);
+    m_time = replayTime;
     m_posMs = 0;
     m_cursor = 0;
     m_active = true;
@@ -307,7 +322,7 @@ bool WorkoutReplay::load(const QString &filePath, Kind expected, QString *error)
                 QStringLiteral(")");
     qDebug() << "WorkoutReplay: loaded" << filePath << "sport" << listener.sport << "sub sport" << listener.subSport
              << "records" << m_samples.size() << "timer pauses" << listener.pauses.size() << "rest records"
-             << restSec << "duration"
+             << restRecords << "duration"
              << durationSec() << "watt" << withWatt << "cadence" << withCadence << "heart" << withHeart << "speed"
              << withSpeed;
     return true;
