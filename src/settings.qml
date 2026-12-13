@@ -353,7 +353,8 @@ import QtQuick 2.12 as Quick212
             settingsSearchActive = false
             settingsSearchPending = false
             dropTextFocus()
-            searchReturn = kept
+            // Opened from outside (openSetting): back leaves the page, there is no search to bring up
+            searchReturn = entry.fromOutside ? null : kept
 
             var chain = where ? where.chain : []
             var container = page.contentItem
@@ -409,9 +410,9 @@ import QtQuick 2.12 as Quick212
             if (!target && searchReturn && findItem(container, named)) {
                 for (var k = 0; k < opened.length; k++)
                     opened[k].isOpen = false
-                if (searchReturn.viaPush)
+                if (kept.viaPush)
                     stackView.pop()
-                else
+                else if (searchReturn)
                     restoreSearch()
                 toast.show(qsTr("Hidden on its page with the current settings"))
                 return
@@ -778,6 +779,27 @@ import QtQuick 2.12 as Quick212
             scrollTimer.start()
         }
 
+        // Opened from outside (the hint that an iConsole console is a bike or an elliptical): one setting by its
+        // key, as a search result opens it. The catalog comes in the background: the key waits for it
+        property string pendingSettingKey: ""
+        function openSetting(key) {
+            if (!settingsCatalogLoaded) {
+                pendingSettingKey = key
+                loadSettingsCatalog()
+                return
+            }
+            var list = settingsCatalog.settings || []
+            for (var i = 0; i < list.length; i++) {
+                if (list[i].key === key) {
+                    // A copy that says where it came from: the mark goes with the jump, also when the jump waits
+                    // for the index (pendingJump) and is dropped there
+                    jumpToSetting(Object.assign({}, list[i], { fromOutside: true }))
+                    return
+                }
+            }
+            toast.show(qsTr("This setting was not found on the settings pages"))
+        }
+
         // A section that opens by itself: the open state of a section with a switch
         // (AccordionCheckElement) is the value of its setting, which the new page reads anew
         function isPlainSection(item) {
@@ -918,6 +940,15 @@ import QtQuick 2.12 as Quick212
                         settingsCatalogError = "Unable to build the settings list"
                         console.log(settingsCatalogError + ": " + e)
                     }
+                    if (pendingSettingKey.length > 0) {
+                        var key = pendingSettingKey
+                        pendingSettingKey = ""
+                        openSetting(key)
+                    }
+                } else if (pendingSettingKey.length > 0) {
+                    // No catalog, no place of the setting: said, not a page opened at its top in silence
+                    pendingSettingKey = ""
+                    toast.show(qsTr("This setting was not found on the settings pages"))
                 }
             }
             xhr.send()
@@ -3157,6 +3188,7 @@ import QtQuick 2.12 as Quick212
             property int floating_width_v2: 370
             property int floating_height_v2: 210
             property string android_live_update_chip_metric_treadmill: "Odometer"
+            property string console_type_hint_dismissed: ""
 
         }
 
@@ -3180,6 +3212,8 @@ import QtQuick 2.12 as Quick212
             target: rootItem
             function onHeartRateSensorChosenFromOffer(name) { settings.heart_rate_belt_name = name }
             function onHeartRateSensorOfferTurnedOff() { settings.heart_rate_belt_suggest = false }
+            // the console type bar (ConsoleTypeHint.qml) is drawn over this page too: keep its Don't ask again
+            function onConsoleTypeHintDismissedSaved(dismissed) { settings.console_type_hint_dismissed = dismissed }
         }
 
         // The same for the Wahoo wheel circumference question (main.qml): No turns on the option from C++
@@ -3347,12 +3381,15 @@ import QtQuick 2.12 as Quick212
                     onTextEdited: {
                         settingsPane.searchReturn = null
                         settingsPane.pendingJump = null
+                        // nor the setting opened from outside before the catalog came
+                        settingsPane.pendingSettingKey = ""
                     }
                     // textEdited does not come for a word still being composed
                     onPreeditTextChanged: {
                         if (preeditText.length > 0) {
                             settingsPane.searchReturn = null
                             settingsPane.pendingJump = null
+                            settingsPane.pendingSettingKey = ""
                         }
                     }
                     // The text the search below was last started for
@@ -3409,6 +3446,7 @@ import QtQuick 2.12 as Quick212
                         function clear() {
                             settingsPane.searchReturn = null
                             settingsPane.pendingJump = null
+                            settingsPane.pendingSettingKey = ""
                             // clear(), not text = "": with only a word being composed text is already
                             // "", setting it does nothing and the word stays. clear() resets the input
                             // method first (on Android that commits the word into text) and then
