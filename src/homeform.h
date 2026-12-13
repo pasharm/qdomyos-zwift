@@ -893,6 +893,8 @@ class homeform : public QObject {
     Q_INVOKABLE void shareWorkoutFile(const QString &filePath);
     // personal (T-1009): replay a workout of the history through the fake bike or rower
     Q_INVOKABLE void startFitReplay(const QString &filePath);
+    // personal (T-1009): the fake bike or the fake rower is on – only then the history menu offers the replay
+    Q_INVOKABLE bool fitReplayAvailable() const;
     Q_INVOKABLE void strava_logout();
     Q_INVOKABLE void peloton_logout();
     Q_INVOKABLE void intervalsicu_logout();

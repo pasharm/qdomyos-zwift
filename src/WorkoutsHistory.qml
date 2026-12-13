@@ -1254,8 +1254,10 @@ Page {
                 list.push({ label: qsTr("Upload to Intervals.icu"), icon: "upload_file", action: "intervals" })
             if (Qt.platform.os === "ios" && workoutModel && workoutModel.canWriteAppleHealth(uploadMenu.workoutId))
                 list.push({ label: qsTr("Upload to Apple Health"), icon: "upload_file", action: "health" })
-            // personal (T-1009): Russian only, a function of the user's beta
-            list.push({ label: "Воспроизвести тренировку", icon: "play_arrow", action: "replay" })
+            // personal (T-1009): Russian only, a function of the user's beta; offered only with the fake bike
+            // or rower on (both need a restart, so the menu reads them when it opens)
+            if (rootItem && rootItem.fitReplayAvailable())
+                list.push({ label: "Воспроизвести тренировку", icon: "play_arrow", action: "replay" })
             items = list
             // the Column lays out the new rows only on the next frame: do it now,
             // so the placement uses the height of this list, not the previous one
@@ -1462,6 +1464,8 @@ Page {
             Accessible.onPressAction: triggered()
             Accessible.name: text
             text: "Воспроизвести тренировку"
+            visible: rootItem && rootItem.fitReplayAvailable()
+            height: visible ? implicitHeight : 0
             onTriggered: rootItem.startFitReplay(uploadMenu.filePath)
         }
     }

@@ -12915,6 +12915,12 @@ void homeform::shareWorkoutFile(const QString &filePath) {
 }
 
 // personal (T-1009): the texts are Russian only – a function of the user's beta, not for upstream
+bool homeform::fitReplayAvailable() const {
+    QSettings settings;
+    return settings.value(QZSettings::applewatch_fakedevice, QZSettings::default_applewatch_fakedevice).toBool() ||
+           settings.value(QZSettings::fakedevice_rower, QZSettings::default_fakedevice_rower).toBool();
+}
+
 void homeform::startFitReplay(const QString &filePath) {
     qDebug() << "startFitReplay" << filePath;
     bluetoothdevice *dev = bluetoothManager ? bluetoothManager->device() : nullptr;
