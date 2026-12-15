@@ -5284,10 +5284,10 @@ Nếu chọn Không, QZ sẽ bật Không dùng giao thức đường kính bán
 3. Tap the floating window button again.
 
 Open the permission screen?</source>
-        <translation>QZ được cài từ tệp APK, nên trên Android 15 trở lên có thể không bật được Hiển thị trên các ứng dụng khác.
+        <translation>QZ được cài từ tệp APK, nên trên Android 15 trở lên có thể không bật được Hiện trên các ứng dụng khác.
 
 1. Ở màn hình tiếp theo, mở qdomyos-zwift và bật công tắc.
-2. Nếu Android báo cài đặt này bị hạn chế: mở Cài đặt &gt; Ứng dụng &gt; qdomyos-zwift, chạm vào dấu ba chấm ở góc trên bên phải &gt; Cho phép chế độ cài đặt bị hạn chế, rồi bật lại công tắc.
+2. Nếu Android báo cài đặt này bị hạn chế: mở Cài đặt &gt; Ứng dụng &gt; qdomyos-zwift, chạm vào dấu ba chấm ở góc trên bên phải &gt; Cho phép các chế độ cài đặt bị hạn chế, rồi bật lại công tắc.
 3. Chạm lại vào nút cửa sổ nổi.
 
 Mở màn hình cấp quyền?</translation>
