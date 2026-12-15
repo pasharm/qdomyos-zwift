@@ -14981,7 +14981,11 @@
           "uk",
           "ro",
           "fi",
-          "id"
+          "id",
+          "zh_TW",
+          "vi",
+          "th",
+          "el"
         ],
         "labels": [
           "Auto (System)",
@@ -15007,7 +15011,11 @@
           "Ukrainian",
           "Romanian",
           "Finnish",
-          "Indonesian"
+          "Indonesian",
+          "Chinese (Traditional)",
+          "Vietnamese",
+          "Thai",
+          "Greek"
         ]
       },
       "restartRequired": false
