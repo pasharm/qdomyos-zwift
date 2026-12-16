@@ -26,7 +26,7 @@ int CharacteristicNotifier2AD2::notify(QByteArray &value) {
 
     // Heart rate is an optional field (flags bit 9). With no heart rate (sensor off or lost) leave it out
     // instead of reporting 0 bpm, so the app does not get a 0 reading on every frame.
-    const bool hasHeart = Bike->currentHeart().value() > 0;
+    const bool hasHeart = Bike->currentHeart().value() >= 1;
 
     if (dt == BIKE || rowerAsABike) {
         uint16_t normalizeSpeed = (uint16_t)qRound(Bike->currentSpeed().value() * 100);
