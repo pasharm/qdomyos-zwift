@@ -5050,7 +5050,8 @@ void bluetooth::reconnectHeartRateBelt(const QString &name, const QString &addre
     if (!this->device())
         return;
 
-    // (the one kept meanwhile: only a fresh scan, the list may still hold the one connected last from before)
+    // with another sensor kept meanwhile, not the list of seen devices: it may hold the one connected last from an
+    // earlier scan though that one is gone now
     if (!silentSameSensor && !keepOther) {
         const int i = chooseHeartRateBelt(devices, heartRateBeltName, address.isEmpty() ? lastAddress : address);
         // with an address given, only that sensor
