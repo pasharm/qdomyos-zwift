@@ -16,6 +16,7 @@ namespace {
 template <typename Device> class HeartRateDevice : public Device {
   public:
     void setHeart(double bpm) { this->Heart.setValue(bpm); }
+    void setElapsed(double seconds) { this->elapsed.setValue(seconds); }
 };
 
 // flags (2) + speed (2) + cadence (2) + resistance (2) + power (2)
@@ -61,6 +62,7 @@ namespace {
 // + ramp angle (2) + elapsed time (2)
 constexpr int kTreadmillFrameWithoutHeart = 15;
 constexpr int kTreadmillHeartIndex = 13; // after the ramp angle, before the elapsed time
+constexpr int kElapsedSeconds = 65;
 
 QByteArray treadmillData(double bpm) {
     TestSettings testSettings(QStringLiteral("qz-test-org"), QStringLiteral("qz-test-2acd-heart-rate"));
@@ -68,6 +70,7 @@ QByteArray treadmillData(double bpm) {
 
     HeartRateDevice<treadmill> device;
     device.setHeart(bpm);
+    device.setElapsed(kElapsedSeconds); // the last field: it must follow the heart rate, or take its place
     CharacteristicNotifier2ACD notifier(&device);
     QByteArray value;
     EXPECT_EQ(CN_OK, notifier.notify(value));
@@ -81,6 +84,8 @@ TEST(TreadmillDataHeartRate, WithHeartRate) {
     EXPECT_EQ(0x0E, (uint8_t)value.at(0));
     EXPECT_EQ(0x05, (uint8_t)value.at(1));
     EXPECT_EQ(140, (uint8_t)value.at(kTreadmillHeartIndex));
+    EXPECT_EQ(kElapsedSeconds, (uint8_t)value.at(kTreadmillHeartIndex + 1));
+    EXPECT_EQ(0, (uint8_t)value.at(kTreadmillHeartIndex + 2));
 }
 
 TEST(TreadmillDataHeartRate, WithoutHeartRate) {
@@ -88,4 +93,6 @@ TEST(TreadmillDataHeartRate, WithoutHeartRate) {
     ASSERT_EQ(kTreadmillFrameWithoutHeart, value.size());
     EXPECT_EQ(0x0E, (uint8_t)value.at(0));
     EXPECT_EQ(0x04, (uint8_t)value.at(1));
+    EXPECT_EQ(kElapsedSeconds, (uint8_t)value.at(kTreadmillHeartIndex)); // the elapsed time took its place
+    EXPECT_EQ(0, (uint8_t)value.at(kTreadmillHeartIndex + 1));
 }
