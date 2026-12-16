@@ -11,6 +11,9 @@ int CharacteristicNotifier2ACD::notify(QByteArray &value) {
     if (dt == TREADMILL || dt == ELLIPTICAL) {
         QSettings settings;
         bool bike_cadence_sensor = settings.value(QZSettings::bike_cadence_sensor, QZSettings::default_bike_cadence_sensor).toBool();
+        // Heart rate is an optional field (flags bit 8). With no heart rate (sensor off or lost) leave it out
+        // instead of reporting 0 bpm, as in Indoor Bike Data (CharacteristicNotifier2AD2).
+        const bool hasHeart = Bike->currentHeart().value() >= 1;
 
         if (bike_cadence_sensor) {
             value.append(0x0C);       // Inclination and distance available (old behavior)
@@ -18,7 +21,7 @@ int CharacteristicNotifier2ACD::notify(QByteArray &value) {
             value.append(0x0E);       // Inclination, distance and average speed available
         }
         //value.append((char)0x01); // heart rate available
-        value.append((char)0x05); // HeartRate(8) | ElapsedTime(10)
+        value.append(hasHeart ? (char)0x05 : (char)0x04); // HeartRate(8) when there is one | ElapsedTime(10)
 
         uint16_t normalizeSpeed = (uint16_t)qRound(Bike->currentSpeed().value() * 100);
         char a = (normalizeSpeed >> 8) & 0XFF;
@@ -111,7 +114,8 @@ int CharacteristicNotifier2ACD::notify(QByteArray &value) {
 
         value.append(rampBytes); // ramp angle
 
-        value.append(Bike->currentHeart().value()); // current heart rate
+        if (hasHeart)
+            value.append(Bike->currentHeart().value()); // current heart rate
 
         value.append(elapsedBytes); // Elapsed Time
 

@@ -3,6 +3,7 @@
 #include <QByteArray>
 
 #include "Tools/testsettings.h"
+#include "characteristics/characteristicnotifier2acd.h"
 #include "characteristics/characteristicnotifier2ad2.h"
 #include "devices/bike.h"
 #include "devices/treadmill.h"
@@ -53,3 +54,38 @@ TEST(IndoorBikeDataHeartRate, BikeWithHeartRate) { checkHeartRatePresent<bike>()
 TEST(IndoorBikeDataHeartRate, BikeWithoutHeartRate) { checkHeartRateAbsent<bike>(); }
 TEST(IndoorBikeDataHeartRate, TreadmillWithHeartRate) { checkHeartRatePresent<treadmill>(); }
 TEST(IndoorBikeDataHeartRate, TreadmillWithoutHeartRate) { checkHeartRateAbsent<treadmill>(); }
+
+// Treadmill Data (0x2ACD), the same rule: the heart rate byte (flags bit 8) only when there is a heart rate.
+namespace {
+// flags (2) + speed (2) + average speed (2, bike_cadence_sensor off by default) + distance (3) + inclination (2)
+// + ramp angle (2) + elapsed time (2)
+constexpr int kTreadmillFrameWithoutHeart = 15;
+constexpr int kTreadmillHeartIndex = 13; // after the ramp angle, before the elapsed time
+
+QByteArray treadmillData(double bpm) {
+    TestSettings testSettings(QStringLiteral("qz-test-org"), QStringLiteral("qz-test-2acd-heart-rate"));
+    testSettings.activate();
+
+    HeartRateDevice<treadmill> device;
+    device.setHeart(bpm);
+    CharacteristicNotifier2ACD notifier(&device);
+    QByteArray value;
+    EXPECT_EQ(CN_OK, notifier.notify(value));
+    return value;
+}
+} // namespace
+
+TEST(TreadmillDataHeartRate, WithHeartRate) {
+    const QByteArray value = treadmillData(140);
+    ASSERT_EQ(kTreadmillFrameWithoutHeart + 1, value.size());
+    EXPECT_EQ(0x0E, (uint8_t)value.at(0));
+    EXPECT_EQ(0x05, (uint8_t)value.at(1));
+    EXPECT_EQ(140, (uint8_t)value.at(kTreadmillHeartIndex));
+}
+
+TEST(TreadmillDataHeartRate, WithoutHeartRate) {
+    const QByteArray value = treadmillData(0);
+    ASSERT_EQ(kTreadmillFrameWithoutHeart, value.size());
+    EXPECT_EQ(0x0E, (uint8_t)value.at(0));
+    EXPECT_EQ(0x04, (uint8_t)value.at(1));
+}
