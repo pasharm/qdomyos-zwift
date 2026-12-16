@@ -69,9 +69,9 @@ TEST(HeartRateSensorOffer, UuidCaseAndOrderDoNotMatter) {
 // heart rate as "Forerunner"; the user's own was connected last
 
 namespace {
-const QBluetoothDeviceInfo otherWatch(QBluetoothAddress(QStringLiteral("0C:7E:24:33:A7:F0")),
+const QBluetoothDeviceInfo otherWatch(QBluetoothAddress(QStringLiteral("C0:FF:EE:00:12:02")),
                                       QStringLiteral("Forerunner"), 0);
-const QBluetoothDeviceInfo ownWatch(QBluetoothAddress(QStringLiteral("38:F9:F5:11:23:1D")),
+const QBluetoothDeviceInfo ownWatch(QBluetoothAddress(QStringLiteral("C0:FF:EE:00:12:01")),
                                     QStringLiteral("Forerunner"), 0);
 const QBluetoothDeviceInfo strap(QBluetoothAddress(QStringLiteral("C0:11:22:33:44:55")), QStringLiteral("Polar H10"),
                                  0);
@@ -80,16 +80,16 @@ const QBluetoothDeviceInfo strap(QBluetoothAddress(QStringLiteral("C0:11:22:33:4
 TEST(HeartRateSensorChoice, TheOneConnectedLastOfTwoWithTheSameName) {
     // found first or second, the own watch is taken
     EXPECT_EQ(bluetooth::chooseHeartRateBelt({otherWatch, ownWatch}, QStringLiteral("Forerunner"),
-                                             QStringLiteral("38:F9:F5:11:23:1D")),
+                                             QStringLiteral("C0:FF:EE:00:12:01")),
               1);
     EXPECT_EQ(bluetooth::chooseHeartRateBelt({ownWatch, otherWatch}, QStringLiteral("Forerunner"),
-                                             QStringLiteral("38:F9:F5:11:23:1D")),
+                                             QStringLiteral("C0:FF:EE:00:12:01")),
               0);
 }
 
 TEST(HeartRateSensorChoice, AnotherOneWhenTheOneConnectedLastIsNotSeen) {
     EXPECT_EQ(bluetooth::chooseHeartRateBelt({strap, otherWatch}, QStringLiteral("Forerunner"),
-                                             QStringLiteral("38:F9:F5:11:23:1D")),
+                                             QStringLiteral("C0:FF:EE:00:12:01")),
               1);
 }
 
@@ -100,7 +100,7 @@ TEST(HeartRateSensorChoice, TheFirstByNameWithNoneConnectedYet) {
 }
 
 TEST(HeartRateSensorChoice, NoneOfThatName) {
-    EXPECT_EQ(bluetooth::chooseHeartRateBelt({strap}, QStringLiteral("Forerunner"), QStringLiteral("38:F9:F5:11:23:1D")),
+    EXPECT_EQ(bluetooth::chooseHeartRateBelt({strap}, QStringLiteral("Forerunner"), QStringLiteral("C0:FF:EE:00:12:01")),
               -1);
     EXPECT_EQ(bluetooth::chooseHeartRateBelt({}, QStringLiteral("Forerunner"), QString()), -1);
     // the address of a sensor with another name does not count
@@ -120,31 +120,31 @@ TEST(HeartRateSensorChoice, AmbiguousOnlyWithTwoAddressesOfTheName) {
 
 TEST(HeartRateSensorChoice, ChosenInTheBarIsAlwaysSaved) {
     // the user picks the other watch on purpose, also with the own one saved and two of the name seen
-    EXPECT_TRUE(bluetooth::rememberHeartRateBelt(QStringLiteral("0C:7E:24:33:A7:F0"), QString(),
-                                                 QStringLiteral("0C:7E:24:33:A7:F0"), true));
+    EXPECT_TRUE(bluetooth::rememberHeartRateBelt(QStringLiteral("C0:FF:EE:00:12:02"), QString(),
+                                                 QStringLiteral("C0:FF:EE:00:12:02"), true));
 }
 
 TEST(HeartRateSensorChoice, AnotherOneTakenForWantOfTheSavedOneIsNotSaved) {
     // the own watch not broadcasting yet, the friend's is: the own one stays saved, even when the friend's is the
     // only one seen
-    EXPECT_FALSE(bluetooth::rememberHeartRateBelt(QString(), QStringLiteral("38:F9:F5:11:23:1D"),
-                                                  QStringLiteral("0C:7E:24:33:A7:F0"), false));
-    EXPECT_TRUE(bluetooth::rememberHeartRateBelt(QString(), QStringLiteral("38:F9:F5:11:23:1D"),
-                                                 QStringLiteral("38:F9:F5:11:23:1D"), true));
+    EXPECT_FALSE(bluetooth::rememberHeartRateBelt(QString(), QStringLiteral("C0:FF:EE:00:12:01"),
+                                                  QStringLiteral("C0:FF:EE:00:12:02"), false));
+    EXPECT_TRUE(bluetooth::rememberHeartRateBelt(QString(), QStringLiteral("C0:FF:EE:00:12:01"),
+                                                 QStringLiteral("C0:FF:EE:00:12:01"), true));
 }
 
 TEST(HeartRateSensorChoice, NoneSavedOnlyTheOnlyOneOfTheName) {
-    EXPECT_TRUE(bluetooth::rememberHeartRateBelt(QString(), QString(), QStringLiteral("38:F9:F5:11:23:1D"), false));
+    EXPECT_TRUE(bluetooth::rememberHeartRateBelt(QString(), QString(), QStringLiteral("C0:FF:EE:00:12:01"), false));
     // two of the name, none saved: which one is the user's is not known
-    EXPECT_FALSE(bluetooth::rememberHeartRateBelt(QString(), QString(), QStringLiteral("38:F9:F5:11:23:1D"), true));
+    EXPECT_FALSE(bluetooth::rememberHeartRateBelt(QString(), QString(), QStringLiteral("C0:FF:EE:00:12:01"), true));
 }
 
 // lastHeartRateBeltAddress(heartRateBeltName, hrm_lastdevice_name, hrm_lastdevice_address)
 
 TEST(HeartRateSensorChoice, TheSavedAddressWhileTheNameIsStillChosen) {
     EXPECT_EQ(bluetooth::lastHeartRateBeltAddress(QStringLiteral("Forerunner"), QStringLiteral("Forerunner"),
-                                                  QStringLiteral("38:F9:F5:11:23:1D")),
-              QStringLiteral("38:F9:F5:11:23:1D"));
+                                                  QStringLiteral("C0:FF:EE:00:12:01")),
+              QStringLiteral("C0:FF:EE:00:12:01"));
     // the saved name may be the start of the full name
     EXPECT_EQ(bluetooth::lastHeartRateBeltAddress(QStringLiteral("Polar"), QStringLiteral("Polar H10 1A2B3C4D"),
                                                   QStringLiteral("C0:11:22:33:44:55")),
@@ -157,10 +157,10 @@ TEST(HeartRateSensorChoice, NoSavedAddressForAnotherNameOrNone) {
                                                     QStringLiteral("C0:11:22:33:44:55"))
                     .isEmpty());
     EXPECT_TRUE(bluetooth::lastHeartRateBeltAddress(QStringLiteral("Disabled"), QStringLiteral("Forerunner"),
-                                                    QStringLiteral("38:F9:F5:11:23:1D"))
+                                                    QStringLiteral("C0:FF:EE:00:12:01"))
                     .isEmpty());
     EXPECT_TRUE(bluetooth::lastHeartRateBeltAddress(QString(), QStringLiteral("Forerunner"),
-                                                    QStringLiteral("38:F9:F5:11:23:1D"))
+                                                    QStringLiteral("C0:FF:EE:00:12:01"))
                     .isEmpty());
     EXPECT_TRUE(
         bluetooth::lastHeartRateBeltAddress(QStringLiteral("Forerunner"), QString(), QString()).isEmpty());
@@ -171,9 +171,9 @@ TEST(HeartRateSensorChoice, NoSavedAddressForAnotherNameOrNone) {
 }
 
 TEST(HeartRateSensorChoice, ADeviceUuidOnApplePlatforms) {
-    const QBluetoothDeviceInfo own(QBluetoothUuid(QStringLiteral("{8a1f0c2e-1111-4a5b-9c3d-38f9f511231d}")),
+    const QBluetoothDeviceInfo own(QBluetoothUuid(QStringLiteral("{8a1f0c2e-1111-4a5b-9c3d-c0ffee001201}")),
                                    QStringLiteral("Forerunner"), 0);
-    const QBluetoothDeviceInfo other(QBluetoothUuid(QStringLiteral("{0c7e2433-2222-4a5b-9c3d-0c7e2433a7f0}")),
+    const QBluetoothDeviceInfo other(QBluetoothUuid(QStringLiteral("{5b2e9d41-2222-4a5b-9c3d-c0ffee001202}")),
                                      QStringLiteral("Forerunner"), 0);
     EXPECT_EQ(bluetooth::chooseHeartRateBelt({other, own}, QStringLiteral("Forerunner"), own.deviceUuid().toString()),
               1);

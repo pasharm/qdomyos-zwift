@@ -180,7 +180,7 @@ UiFrame {
             return rssi >= -60 ? 4 : rssi >= -67 ? 3 : rssi >= -74 ? 2 : 1
         }
         // Two sensors of one name (two watches of the same model nearby): the end of the address tells them apart,
-        // "Forerunner · A7:F0"; Apple platforms give a device UUID instead, "{…-0c7e2433a7f0}": its last 4 digits.
+        // "Forerunner · 12:02"; Apple platforms give a device UUID instead, "{…-c0ffee001202}": its last 4 digits.
         // separator: " · " on the row, ", " for TalkBack. count: rows.count, so the rows show it again when a
         // sensor of the same name is added
         function rowName(name, address, count, separator) {

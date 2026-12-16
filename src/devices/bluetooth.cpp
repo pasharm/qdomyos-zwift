@@ -4191,8 +4191,8 @@ void bluetooth::connectedAndDiscovered() {
         }
 #endif
         // of two sensors with the chosen name, the one connected last. Only another one seen: the search for the
-        // machine stopped as soon as it found it, the own sensor may just not have been seen yet, so the 10 s scan of
-        // the background search looks for it and connects the other one at its end (startHeartRateSensorScan())
+        // machine stopped as soon as it found it, the own sensor may just not have been seen yet, so a 10 s scan
+        // (startHeartRateSensorScan()) looks for it and connects the other one at its end
         if (!heartRateBelt && !heartRateBeltName.startsWith(QStringLiteral("Disabled"))) {
             const QString lastAddress = lastHeartRateBeltAddress(heartRateBeltName);
             const int i = chooseHeartRateBelt(devices, heartRateBeltName, lastAddress);
