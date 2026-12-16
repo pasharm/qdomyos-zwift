@@ -812,6 +812,20 @@ QByteArray virtualrower::FtmsStrokeCount::field(metric strokes, uint32_t fallbac
     return field;
 }
 
+char virtualrower::ftmsRowerFlags1(double heart) {
+    // bit 8 expended energy, bit 9 heart rate (as in CharacteristicNotifier2AD2, only with a heart rate)
+    return heart >= 1 ? (char)0x03 : (char)0x01;
+}
+
+QByteArray virtualrower::ftmsHeartRateField(double heart) {
+    QByteArray field;
+    if (heart >= 1) {
+        field.append(char(heart)); // Actual value.
+        field.append((char)0);     // Bkool FTMS protocol HRM offset 1280 fix
+    }
+    return field;
+}
+
 void virtualrower::rowerProvider() {
 
     QSettings settings;
@@ -1011,7 +1025,7 @@ void virtualrower::rowerProvider() {
         } else {
             // FTMS protocol (original code)
             value.append((char)0x2C);
-            value.append((char)0x03);
+            value.append(ftmsRowerFlags1(Rower->currentHeart().value())); // expended energy, heart rate
 
             value.append((char)(virtualFtmsStrokeRate & 0xFF)); // Stroke Rate
 
@@ -1031,8 +1045,7 @@ void virtualrower::rowerProvider() {
             value.append((char)(((uint16_t)(Rower->calories().value()) >> 8) & 0xFF)); // calories
             value.append((char)((uint16_t)(Rower->calories().value()) & 0xFF));        // calories
 
-            value.append(char(Rower->currentHeart().value())); // Actual value.
-            value.append((char)0);                             // Bkool FTMS protocol HRM offset 1280 fix
+            value.append(ftmsHeartRateField(Rower->currentHeart().value()));
 
             if (!serviceFIT) {
                 qDebug() << QStringLiteral("serviceFIT not available");

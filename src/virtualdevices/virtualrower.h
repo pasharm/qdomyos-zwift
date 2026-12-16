@@ -52,6 +52,10 @@ class virtualrower : public virtualdevice {
         double lastRaw = 0.0;
         double total = 0.0;
     };
+    // FTMS Rower Data heart rate (flags bit 9): the second flags byte and the field. With no heart rate
+    // (below 1 bpm, sensor off or lost) the bit is clear and the field is left out instead of reporting 0 bpm.
+    static char ftmsRowerFlags1(double heart);
+    static QByteArray ftmsHeartRateField(double heart);
     void relayEchelonPacket(const QBluetoothUuid &sourceUuid, const QByteArray &value);
 
   private:

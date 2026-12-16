@@ -7,6 +7,7 @@
 #include "characteristics/characteristicnotifier2ad2.h"
 #include "devices/bike.h"
 #include "devices/treadmill.h"
+#include "virtualdevices/virtualrower.h"
 
 // Indoor Bike Data (0x2AD2) that QZ sends to apps over BLE and DirCon: the heart rate field (flags bit 9, plus the
 // extra 0 byte kept for Bkool) is present only when there is a heart rate. A 0 heart rate (sensor turned off or
@@ -95,4 +96,22 @@ TEST(TreadmillDataHeartRate, WithoutHeartRate) {
     EXPECT_EQ(0x04, (uint8_t)value.at(1));
     EXPECT_EQ(kElapsedSeconds, (uint8_t)value.at(kTreadmillHeartIndex)); // the elapsed time took its place
     EXPECT_EQ(0, (uint8_t)value.at(kTreadmillHeartIndex + 1));
+}
+
+// Rower Data (0x2AD1) of the virtual rower, the same rule: flags 0x032C with a heart rate (bit 9), 0x012C without;
+// the heart rate byte and the extra 0 byte for Bkool are the last two bytes of the frame.
+TEST(RowerDataHeartRate, WithHeartRate) {
+    EXPECT_EQ(0x03, (uint8_t)virtualrower::ftmsRowerFlags1(140));
+    const QByteArray field = virtualrower::ftmsHeartRateField(140);
+    ASSERT_EQ(2, field.size());
+    EXPECT_EQ(140, (uint8_t)field.at(0));
+    EXPECT_EQ(0, (uint8_t)field.at(1));
+}
+
+TEST(RowerDataHeartRate, WithoutHeartRate) {
+    EXPECT_EQ(0x01, (uint8_t)virtualrower::ftmsRowerFlags1(0));
+    EXPECT_TRUE(virtualrower::ftmsHeartRateField(0).isEmpty());
+    // below 1 bpm is no heart rate either, as in Indoor Bike Data
+    EXPECT_EQ(0x01, (uint8_t)virtualrower::ftmsRowerFlags1(0.5));
+    EXPECT_TRUE(virtualrower::ftmsHeartRateField(0.5).isEmpty());
 }
