@@ -57,6 +57,8 @@
 #include <QSettings>
 #include <QStandardPaths>
 #include <QSysInfo>
+#include <QTextDocument>
+#include <QTextDocumentFragment>
 #ifdef Q_OS_ANDROID
 #include <QtAndroid>
 #endif
@@ -2512,6 +2514,16 @@ void homeform::answerModernOffer() {
 
 bool homeform::hasConnectedDevice() const {
     return bluetoothManager && bluetoothManager->device();
+}
+
+// A notice has nothing to press, so no focus goes to it (main.cpp, findPopupFocus) and it is not read:
+// the text is announced instead. The classic texts break their lines with <br>: read as plain text
+void homeform::announceNotice(const QString &text) {
+    const QString plain = Qt::mightBeRichText(text) ? QTextDocumentFragment::fromHtml(text).toPlainText() : text;
+    if (plain.trimmed().isEmpty())
+        return;
+    // the same announcement as a toast (Android and iOS); nothing without a screen reader
+    announceForAccessibility(plain.simplified());
 }
 
 bool homeform::supportDeviceConnected() const {
