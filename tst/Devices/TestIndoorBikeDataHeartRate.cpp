@@ -9,8 +9,9 @@
 #include "devices/treadmill.h"
 #include "virtualdevices/virtualrower.h"
 
-// Indoor Bike Data (0x2AD2) that QZ sends to apps over BLE and DirCon: the heart rate field (flags bit 9, plus the
-// extra 0 byte kept for Bkool) is present only when there is a heart rate. A 0 heart rate (sensor turned off or
+// FTMS data frames that QZ sends to apps (Indoor Bike Data over BLE and DirCon, Treadmill Data, Rower Data): the heart
+// rate field (in Indoor Bike Data flags bit 9, plus the extra 0 byte kept for Bkool) is present only when there is a
+// heart rate. A 0 heart rate (sensor turned off or
 // lost) leaves the field out instead of reporting 0 bpm.
 
 namespace {
@@ -98,8 +99,9 @@ TEST(TreadmillDataHeartRate, WithoutHeartRate) {
     EXPECT_EQ(0, (uint8_t)value.at(kTreadmillHeartIndex + 1));
 }
 
-// Rower Data (0x2AD1) of the virtual rower, the same rule: flags 0x032C with a heart rate (bit 9), 0x012C without;
-// the heart rate byte and the extra 0 byte for Bkool are the last two bytes of the frame.
+// Rower Data (0x2AD1) of the virtual rower, the same rule: flags 0x032C with a heart rate (bit 9), 0x012C without.
+// These are the helpers that rowerProvider uses for the second flags byte and the last field of the frame (the frame
+// itself needs the BLE controller).
 TEST(RowerDataHeartRate, WithHeartRate) {
     EXPECT_EQ(0x03, (uint8_t)virtualrower::ftmsRowerFlags1(140));
     const QByteArray field = virtualrower::ftmsHeartRateField(140);
