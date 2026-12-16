@@ -4196,8 +4196,11 @@ void bluetooth::connectedAndDiscovered() {
         if (!heartRateBelt && !heartRateBeltName.startsWith(QStringLiteral("Disabled"))) {
             const QString lastAddress = lastHeartRateBeltAddress(heartRateBeltName);
             const int i = chooseHeartRateBelt(devices, heartRateBeltName, lastAddress);
-            if (i >= 0 && !lastAddress.isEmpty() && deviceAddress(devices.at(i)) != lastAddress)
-                startHeartRateSensorScan(heartRateBeltName, false);
+            if (i >= 0 && !lastAddress.isEmpty() && deviceAddress(devices.at(i)) != lastAddress) {
+                // already scanning (this is called again when the machine reconnects): that scan goes on
+                if (!hrmDiscoveryAgent)
+                    startHeartRateSensorScan(heartRateBeltName, false, devices.at(i));
+            }
             else if (i >= 0)
                 connectHeartRateBelt(devices.at(i),
                                      rememberHeartRateBelt(QString(), lastAddress, deviceAddress(devices.at(i)),
@@ -4954,11 +4957,9 @@ void bluetooth::reconnectHeartRateBelt(const QString &name, const QString &addre
     auto isLast = [lastAddress](const QBluetoothDeviceInfo &b) {
         return lastAddress.isEmpty() || deviceAddress(b) == lastAddress;
     };
-    // inScan: found by the scan below, which connects the first sensor of the name it finds, before a second one may
-    // come: with none saved, which one is the user's is not known
-    auto remember = [this, address, lastAddress, heartRateBeltName](const QBluetoothDeviceInfo &b, bool inScan) {
+    auto remember = [this, address, lastAddress, heartRateBeltName](const QBluetoothDeviceInfo &b) {
         return rememberHeartRateBelt(address, lastAddress, deviceAddress(b),
-                                     inScan || heartRateBeltsAmbiguous(devices, heartRateBeltName));
+                                     heartRateBeltsAmbiguous(devices, heartRateBeltName));
     };
 
     // Another tap while the search for a sensor to offer a tap started runs: that search goes on
@@ -5043,7 +5044,7 @@ void bluetooth::reconnectHeartRateBelt(const QString &name, const QString &addre
         const int i = chooseHeartRateBelt(devices, heartRateBeltName, address.isEmpty() ? lastAddress : address);
         // with an address given, only that sensor
         if (i >= 0 && isChosen(devices.at(i)) && isLast(devices.at(i))) {
-            connectHeartRateBelt(devices.at(i), remember(devices.at(i), false));
+            connectHeartRateBelt(devices.at(i), remember(devices.at(i)));
             return;
         }
         // the list of the machine search, which stopped as soon as it found the machine: the own sensor may come yet
@@ -5064,14 +5065,14 @@ void bluetooth::reconnectHeartRateBelt(const QString &name, const QString &addre
                     return;
                 }
                 stopHeartRateBeltDiscovery();
-                connectHeartRateBelt(b, remember(b, true));
+                connectHeartRateBelt(b, remember(b));
             });
     auto notFound = [this, heartRateBeltName, remember, other]() {
         stopHeartRateBeltDiscovery();
         if (!heartRateBelt && this->device() && other->isValid()) {
             qDebug() << "heart rate sensor connected last not found, connecting" << other->name()
                      << deviceAddress(*other);
-            connectHeartRateBelt(*other, remember(*other, true));
+            connectHeartRateBelt(*other, remember(*other));
             return;
         }
         if (!heartRateBelt && homeform::singleton())
@@ -5184,7 +5185,10 @@ void bluetooth::heartRateSensorSearch() {
 
 // One 10 s scan for the chosen sensor (heartRateBeltName) or, with Disabled, for one to offer.
 // onTap: started by a tap on the heart rate tile or the Bluetooth icon (heartRateSensorSearch()), not by the timer
-void bluetooth::startHeartRateSensorScan(const QString &heartRateBeltName, bool onTap) {
+// or the start (connectedAndDiscovered()).
+// fallback: another sensor of the name already seen, connected when the scan ends without the saved one
+void bluetooth::startHeartRateSensorScan(const QString &heartRateBeltName, bool onTap,
+                                         const QBluetoothDeviceInfo &fallback) {
     const bool noSensorChosen = heartRateBeltName.startsWith(QStringLiteral("Disabled"));
     const QString machineAddress = deviceAddress(this->device()->bluetoothDevice);
     hrmDiscoveryAgent = new QBluetoothDeviceDiscoveryAgent(this);
@@ -5196,7 +5200,7 @@ void bluetooth::startHeartRateSensorScan(const QString &heartRateBeltName, bool 
     // of two sensors with the chosen name, the one connected last; another one when the scan ends without it, not
     // saved as the last (rememberHeartRateBelt())
     const QString lastAddress = noSensorChosen ? QString() : lastHeartRateBeltAddress(heartRateBeltName);
-    auto other = std::make_shared<QBluetoothDeviceInfo>();
+    auto other = std::make_shared<QBluetoothDeviceInfo>(fallback);
     connect(hrmDiscoveryAgent, &QBluetoothDeviceDiscoveryAgent::deviceDiscovered, this,
             [this, heartRateBeltName, noSensorChosen, machineAddress, onTap, lastAddress,
              other](const QBluetoothDeviceInfo &b) {
@@ -5212,8 +5216,8 @@ void bluetooth::startHeartRateSensorScan(const QString &heartRateBeltName, bool 
                     }
                     qDebug() << "heart rate sensor scan: the chosen sensor found, connecting" << b.name();
                     stopHeartRateBeltDiscovery();
-                    // with none saved, not saved: the first one of the name found, a second one may come yet
-                    connectHeartRateBelt(b, rememberHeartRateBelt(QString(), lastAddress, deviceAddress(b), true));
+                    connectHeartRateBelt(b, rememberHeartRateBelt(QString(), lastAddress, deviceAddress(b),
+                                                                  heartRateBeltsAmbiguous(devices, heartRateBeltName)));
                     return;
                 }
                 if (!deviceHasService(b, QBluetoothUuid(QBluetoothUuid::HeartRate)))

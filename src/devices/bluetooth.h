@@ -264,9 +264,10 @@ class bluetooth : public QObject, public SignalHandler {
     // own is not known, so the one taken by name is not saved as the one connected last
     static bool heartRateBeltsAmbiguous(const QList<QBluetoothDeviceInfo> &devices, const QString &heartRateBeltName);
     // Whether the sensor at sensorAddress, about to be connected, is saved as the one connected last: chosen in the
-    // heart rate sensor bar (chosenAddress), or the one connected last again (lastAddress), or, none saved yet, the
-    // only one of the name seen (ambiguous false). Not another one taken while the saved one was not seen: only the
-    // bar changes the saved sensor, so the friend's watch broadcasting first does not become the own one
+    // heart rate sensor bar (chosenAddress), or the one connected last again (lastAddress), or, none saved yet, with
+    // no second one of the name in the list of seen devices (ambiguous false). Not another one taken while the saved
+    // one was not seen: only the bar changes the saved sensor, so the friend's watch broadcasting first does not
+    // become the own one
     static bool rememberHeartRateBelt(const QString &chosenAddress, const QString &lastAddress,
                                       const QString &sensorAddress, bool ambiguous) {
         if (!chosenAddress.isEmpty())
@@ -503,7 +504,8 @@ class bluetooth : public QObject, public SignalHandler {
     void startHeartRateBeltScan(QBluetoothDeviceDiscoveryAgent *agent);
     void heartRateSensorScan();
     void heartRateSensorSearch();
-    void startHeartRateSensorScan(const QString &heartRateBeltName, bool onTap);
+    void startHeartRateSensorScan(const QString &heartRateBeltName, bool onTap,
+                                  const QBluetoothDeviceInfo &fallback = QBluetoothDeviceInfo());
     // the Bluetooth address; Apple platforms give none, the device UUID instead
     static QString deviceAddress(const QBluetoothDeviceInfo &b);
 
