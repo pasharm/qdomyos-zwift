@@ -255,6 +255,11 @@ class bluetooth : public QObject, public SignalHandler {
                                        bool dismissed) {
         return !sensorChosen && !heartRateComes && !dismissed && (onTap || backgroundSearch);
     }
+    // The heart rate sensor to connect among devices: of those whose name starts with heartRateBeltName, the one at
+    // lastAddress (deviceAddress() of the sensor connected last, lastHeartRateBeltAddress()), else the first: of two
+    // watches of one model nearby, the user's own, not the other one; -1 if none
+    static int chooseHeartRateBelt(const QList<QBluetoothDeviceInfo> &devices, const QString &heartRateBeltName,
+                                   const QString &lastAddress);
 
   private:
     bool useDiscovery = false;
@@ -476,7 +481,8 @@ class bluetooth : public QObject, public SignalHandler {
     bool fitmetria_fanfit_isconnected(const QBluetoothDeviceInfo &device);
     bool gymModeEnabled() const;
     void handleControllerGearChange(bool increase, bool allowMyWhooshOverride);
-    void connectHeartRateBelt(const QBluetoothDeviceInfo &b);
+    void connectHeartRateBelt(const QBluetoothDeviceInfo &b, bool remember = true);
+    QString lastHeartRateBeltAddress(const QString &heartRateBeltName);
     void stopHeartRateBeltDiscovery();
     void startHeartRateBeltScan(QBluetoothDeviceDiscoveryAgent *agent);
     void heartRateSensorScan();

@@ -64,3 +64,55 @@ TEST(HeartRateSensorOffer, UuidCaseAndOrderDoNotMatter) {
     EXPECT_TRUE(bluetooth::advertisesFitnessMachine(
         {heartRate, runningSpeedAndCadence, QBluetoothUuid(QStringLiteral("{ce060000-43e5-11e4-916c-0800200c9a66}"))}));
 }
+
+// chooseHeartRateBelt(devices, heartRateBeltName, lastAddress): two Forerunner watches nearby, both broadcasting
+// heart rate as "Forerunner"; the user's own was connected last
+
+namespace {
+const QBluetoothDeviceInfo otherWatch(QBluetoothAddress(QStringLiteral("0C:7E:24:33:A7:F0")),
+                                      QStringLiteral("Forerunner"), 0);
+const QBluetoothDeviceInfo ownWatch(QBluetoothAddress(QStringLiteral("38:F9:F5:11:23:1D")),
+                                    QStringLiteral("Forerunner"), 0);
+const QBluetoothDeviceInfo strap(QBluetoothAddress(QStringLiteral("C0:11:22:33:44:55")), QStringLiteral("Polar H10"),
+                                 0);
+} // namespace
+
+TEST(HeartRateSensorChoice, TheOneConnectedLastOfTwoWithTheSameName) {
+    // found first or second, the own watch is taken
+    EXPECT_EQ(bluetooth::chooseHeartRateBelt({otherWatch, ownWatch}, QStringLiteral("Forerunner"),
+                                             QStringLiteral("38:F9:F5:11:23:1D")),
+              1);
+    EXPECT_EQ(bluetooth::chooseHeartRateBelt({ownWatch, otherWatch}, QStringLiteral("Forerunner"),
+                                             QStringLiteral("38:F9:F5:11:23:1D")),
+              0);
+}
+
+TEST(HeartRateSensorChoice, AnotherOneWhenTheOneConnectedLastIsNotSeen) {
+    EXPECT_EQ(bluetooth::chooseHeartRateBelt({strap, otherWatch}, QStringLiteral("Forerunner"),
+                                             QStringLiteral("38:F9:F5:11:23:1D")),
+              1);
+}
+
+TEST(HeartRateSensorChoice, TheFirstByNameWithNoneConnectedYet) {
+    EXPECT_EQ(bluetooth::chooseHeartRateBelt({strap, otherWatch, ownWatch}, QStringLiteral("Forerunner"), QString()), 1);
+    // the saved name may be the start of the full name
+    EXPECT_EQ(bluetooth::chooseHeartRateBelt({strap, otherWatch}, QStringLiteral("Polar"), QString()), 0);
+}
+
+TEST(HeartRateSensorChoice, NoneOfThatName) {
+    EXPECT_EQ(bluetooth::chooseHeartRateBelt({strap}, QStringLiteral("Forerunner"), QStringLiteral("38:F9:F5:11:23:1D")),
+              -1);
+    EXPECT_EQ(bluetooth::chooseHeartRateBelt({}, QStringLiteral("Forerunner"), QString()), -1);
+    // the address of a sensor with another name does not count
+    EXPECT_EQ(bluetooth::chooseHeartRateBelt({strap}, QStringLiteral("Forerunner"), QStringLiteral("C0:11:22:33:44:55")),
+              -1);
+}
+
+TEST(HeartRateSensorChoice, ADeviceUuidOnApplePlatforms) {
+    const QBluetoothDeviceInfo own(QBluetoothUuid(QStringLiteral("{8a1f0c2e-1111-4a5b-9c3d-38f9f511231d}")),
+                                   QStringLiteral("Forerunner"), 0);
+    const QBluetoothDeviceInfo other(QBluetoothUuid(QStringLiteral("{0c7e2433-2222-4a5b-9c3d-0c7e2433a7f0}")),
+                                     QStringLiteral("Forerunner"), 0);
+    EXPECT_EQ(bluetooth::chooseHeartRateBelt({other, own}, QStringLiteral("Forerunner"), own.deviceUuid().toString()),
+              1);
+}
