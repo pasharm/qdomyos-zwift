@@ -116,6 +116,29 @@ TEST(HeartRateSensorChoice, AmbiguousOnlyWithTwoAddressesOfTheName) {
     EXPECT_FALSE(bluetooth::heartRateBeltsAmbiguous({}, QStringLiteral("Forerunner")));
 }
 
+// rememberHeartRateBelt(chosenAddress, lastAddress, sensorAddress, ambiguous)
+
+TEST(HeartRateSensorChoice, ChosenInTheBarIsAlwaysSaved) {
+    // the user picks the other watch on purpose, also with the own one saved and two of the name seen
+    EXPECT_TRUE(bluetooth::rememberHeartRateBelt(QStringLiteral("0C:7E:24:33:A7:F0"), QString(),
+                                                 QStringLiteral("0C:7E:24:33:A7:F0"), true));
+}
+
+TEST(HeartRateSensorChoice, AnotherOneTakenForWantOfTheSavedOneIsNotSaved) {
+    // the own watch not broadcasting yet, the friend's is: the own one stays saved, even when the friend's is the
+    // only one seen
+    EXPECT_FALSE(bluetooth::rememberHeartRateBelt(QString(), QStringLiteral("38:F9:F5:11:23:1D"),
+                                                  QStringLiteral("0C:7E:24:33:A7:F0"), false));
+    EXPECT_TRUE(bluetooth::rememberHeartRateBelt(QString(), QStringLiteral("38:F9:F5:11:23:1D"),
+                                                 QStringLiteral("38:F9:F5:11:23:1D"), true));
+}
+
+TEST(HeartRateSensorChoice, NoneSavedOnlyTheOnlyOneOfTheName) {
+    EXPECT_TRUE(bluetooth::rememberHeartRateBelt(QString(), QString(), QStringLiteral("38:F9:F5:11:23:1D"), false));
+    // two of the name, none saved: which one is the user's is not known
+    EXPECT_FALSE(bluetooth::rememberHeartRateBelt(QString(), QString(), QStringLiteral("38:F9:F5:11:23:1D"), true));
+}
+
 // lastHeartRateBeltAddress(heartRateBeltName, hrm_lastdevice_name, hrm_lastdevice_address)
 
 TEST(HeartRateSensorChoice, TheSavedAddressWhileTheNameIsStillChosen) {
