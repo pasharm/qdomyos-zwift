@@ -4939,7 +4939,8 @@ void bluetooth::connectHeartRateBelt(const QBluetoothDeviceInfo &b, bool remembe
 // (heartRateSensorSearch()).
 // address: the one sensor meant (deviceAddress()), as the heart rate sensor bar shows it: of two sensors with the
 // same name the other one is not connected; empty means a sensor whose name starts with the name: the one connected
-// last (lastHeartRateBeltAddress()), another one only when a scan ends without it.
+// last (lastHeartRateBeltAddress()), another one only when a scan ends without it; another one connected that way
+// and still sending stays connected while the scan looks for the one connected last.
 void bluetooth::reconnectHeartRateBelt(const QString &name, const QString &address) {
     QSettings settings;
     QString heartRateBeltName =
@@ -4982,11 +4983,25 @@ void bluetooth::reconnectHeartRateBelt(const QString &name, const QString &addre
         return;
     }
 
+    // Drops the connected sensor and resets the heart rate: its last value would stay with nothing left to reset it
+    // (the dropped sensor no longer sends 0 when it goes silent)
+    auto dropHeartRateBelt = [this]() {
+        heartRateBelt->disconnect();
+        heartRateBelt->disconnectForGood();
+        heartRateBelt->deleteLater();
+        heartRateBelt = nullptr;
+        if (this->device())
+            this->device()->heartRate(0);
+    };
+
+    const bool live = heartRateBelt && heartRateBelt->connected() &&
+                      !heartRateBeltName.startsWith(QStringLiteral("Disabled")) &&
+                      isChosen(heartRateBelt->bluetoothDevice) && heartRateBelt->lastHeartRateTime.isValid() &&
+                      heartRateBelt->lastHeartRateTime.msecsTo(QDateTime::currentDateTime()) < 5000;
+
     // Already connected only while the heart rate still comes: a watch that stopped broadcasting keeps the
     // link up, so a silent sensor is dropped and searched for again below
-    if (heartRateBelt && heartRateBelt->connected() && !heartRateBeltName.startsWith(QStringLiteral("Disabled")) &&
-        isChosen(heartRateBelt->bluetoothDevice) && heartRateBelt->lastHeartRateTime.isValid() &&
-        heartRateBelt->lastHeartRateTime.msecsTo(QDateTime::currentDateTime()) < 5000) {
+    if (live && isLast(heartRateBelt->bluetoothDevice)) {
         qDebug() << "heart rate sensor already connected";
         if (homeform::singleton())
             homeform::singleton()->setToastRequested(
@@ -5004,9 +5019,12 @@ void bluetooth::reconnectHeartRateBelt(const QString &name, const QString &addre
     }
 
     // The same sensor gone silent: the list of seen devices still has it, so connect only after a fresh scan
-    // finds it advertising again (another sensor of the name taken for want of the saved one: at the scan end too)
+    // finds it advertising again (another sensor of the name taken for want of the saved one: at the scan end too).
+    // Such another sensor still sending is kept instead: the scan looks for the one connected last and drops it only
+    // when that one is found, so the heart rate goes on meanwhile
+    const bool keepOther = live;
     const bool silentSameSensor =
-        heartRateBelt && !heartRateBeltName.startsWith(QStringLiteral("Disabled")) &&
+        !keepOther && heartRateBelt && !heartRateBeltName.startsWith(QStringLiteral("Disabled")) &&
         isChosen(heartRateBelt->bluetoothDevice);
 
     // another sensor of the name, found while the one connected last is not: connected when the scan ends without
@@ -5016,16 +5034,8 @@ void bluetooth::reconnectHeartRateBelt(const QString &name, const QString &addre
         *other = heartRateBelt->bluetoothDevice;
 
     stopHeartRateBeltDiscovery();
-    if (heartRateBelt) {
-        heartRateBelt->disconnect();
-        heartRateBelt->disconnectForGood();
-        heartRateBelt->deleteLater();
-        heartRateBelt = nullptr;
-        // its last heart rate would stay with nothing left to reset it (the dropped sensor no longer sends 0
-        // when it goes silent)
-        if (this->device())
-            this->device()->heartRate(0);
-    }
+    if (heartRateBelt && !keepOther)
+        dropHeartRateBelt();
 
     if (heartRateBeltName.startsWith(QStringLiteral("Disabled"))) {
         settings.setValue(QZSettings::hrm_lastdevice_name, "");
@@ -5040,7 +5050,8 @@ void bluetooth::reconnectHeartRateBelt(const QString &name, const QString &addre
     if (!this->device())
         return;
 
-    if (!silentSameSensor) {
+    // (the one kept meanwhile: only a fresh scan, the list may still hold the one connected last from before)
+    if (!silentSameSensor && !keepOther) {
         const int i = chooseHeartRateBelt(devices, heartRateBeltName, address.isEmpty() ? lastAddress : address);
         // with an address given, only that sensor
         if (i >= 0 && isChosen(devices.at(i)) && isLast(devices.at(i))) {
@@ -5056,8 +5067,11 @@ void bluetooth::reconnectHeartRateBelt(const QString &name, const QString &addre
     hrmDiscoveryName = heartRateBeltName;
     hrmDiscoveryAddress = address;
     connect(hrmDiscoveryAgent, &QBluetoothDeviceDiscoveryAgent::deviceDiscovered, this,
-            [this, isChosen, isLast, remember, other](const QBluetoothDeviceInfo &b) {
-                if (heartRateBelt || !this->device() || !isChosen(b))
+            [this, isChosen, isLast, remember, other, keepOther, dropHeartRateBelt](const QBluetoothDeviceInfo &b) {
+                if (!this->device() || !isChosen(b))
+                    return;
+                // the one kept meanwhile gives way only to the one connected last
+                if (heartRateBelt && !(keepOther && isLast(b) && !isLast(heartRateBelt->bluetoothDevice)))
                     return;
                 if (!isLast(b)) {
                     if (!other->isValid())
@@ -5065,9 +5079,14 @@ void bluetooth::reconnectHeartRateBelt(const QString &name, const QString &addre
                     return;
                 }
                 stopHeartRateBeltDiscovery();
+                if (heartRateBelt) {
+                    qDebug() << "heart rate sensor connected last found, dropping"
+                             << deviceAddress(heartRateBelt->bluetoothDevice);
+                    dropHeartRateBelt();
+                }
                 connectHeartRateBelt(b, remember(b));
             });
-    auto notFound = [this, heartRateBeltName, remember, other]() {
+    auto notFound = [this, heartRateBeltName, remember, other, keepOther]() {
         stopHeartRateBeltDiscovery();
         if (!heartRateBelt && this->device() && other->isValid()) {
             qDebug() << "heart rate sensor connected last not found, connecting" << other->name()
@@ -5075,7 +5094,8 @@ void bluetooth::reconnectHeartRateBelt(const QString &name, const QString &addre
             connectHeartRateBelt(*other, remember(*other));
             return;
         }
-        if (!heartRateBelt && homeform::singleton())
+        // (the one kept meanwhile stays connected)
+        if ((!heartRateBelt || keepOther) && homeform::singleton())
             homeform::singleton()->setToastRequested(
                 QObject::tr("%1 (HR sensor) not found. Make sure it is on and broadcasting heart rate.")
                     .arg(heartRateBeltName));
