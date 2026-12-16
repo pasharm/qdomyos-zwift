@@ -874,11 +874,15 @@ class BLEPeripheralManagerZwift: NSObject, CBPeripheralManagerDelegate {
     
     func calculateIndoorBike() -> Data {
         let flags0:UInt8 = 0x64
-        let flags1:UInt8 = 0x02
+        // Heart rate field (flags bit 9) only when there is a heart rate, as in CharacteristicNotifier2AD2
+        let hasHeart = self.heartRate > 0
+        let flags1:UInt8 = hasHeart ? 0x02 : 0x00
       //self.delegate?.BLEPeripheralManagerCSCDidSendValue(flags, crankRevolutions: self.crankRevolutions, lastCrankEventTime: self.lastCrankEventTime)
-        var indoorBike: [UInt8] = [flags0, flags1, (UInt8)(self.NormalizeSpeed & 0xFF), (UInt8)((self.NormalizeSpeed >> 8) & 0xFF),  (UInt8)(self.CurrentCadence & 0xFF), (UInt8)((self.CurrentCadence >> 8) & 0xFF), self.CurrentResistance, 0x00, (UInt8)(self.CurrentWatt & 0xFF), (UInt8)((self.CurrentWatt >> 8) & 0xFF),
-                                   self.heartRate, 0x00]
-      let indoorBikeData = Data(bytes: &indoorBike, count: 12)
+        var indoorBike: [UInt8] = [flags0, flags1, (UInt8)(self.NormalizeSpeed & 0xFF), (UInt8)((self.NormalizeSpeed >> 8) & 0xFF),  (UInt8)(self.CurrentCadence & 0xFF), (UInt8)((self.CurrentCadence >> 8) & 0xFF), self.CurrentResistance, 0x00, (UInt8)(self.CurrentWatt & 0xFF), (UInt8)((self.CurrentWatt >> 8) & 0xFF)]
+        if hasHeart {
+            indoorBike += [self.heartRate, 0x00]
+        }
+      let indoorBikeData = Data(bytes: &indoorBike, count: indoorBike.count)
       return indoorBikeData
     }
   

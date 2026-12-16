@@ -24,10 +24,14 @@ int CharacteristicNotifier2AD2::notify(QByteArray &value) {
     if (normalizeWattage < 0)
         normalizeWattage = 0;
 
+    // Heart rate is an optional field (flags bit 9). With no heart rate (sensor off or lost) leave it out
+    // instead of reporting 0 bpm, so the app does not get a 0 reading on every frame.
+    const bool hasHeart = Bike->currentHeart().value() > 0;
+
     if (dt == BIKE || rowerAsABike) {
         uint16_t normalizeSpeed = (uint16_t)qRound(Bike->currentSpeed().value() * 100);
         value.append((char)0x64); // speed, inst. cadence, resistance lvl, instant power
-        value.append((char)0x02); // heart rate
+        value.append(hasHeart ? (char)0x02 : (char)0x00); // heart rate
 
         value.append((char)(normalizeSpeed & 0xFF));      // speed
         value.append((char)(normalizeSpeed >> 8) & 0xFF); // speed
@@ -41,13 +45,15 @@ int CharacteristicNotifier2AD2::notify(QByteArray &value) {
         value.append((char)(((uint16_t)normalizeWattage) & 0xFF));      // watts
         value.append((char)(((uint16_t)normalizeWattage) >> 8) & 0xFF); // watts
 
-        value.append(char(Bike->currentHeart().value())); // Actual value.
-        value.append((char)0);                            // Bkool FTMS protocol HRM offset 1280 fix
+        if (hasHeart) {
+            value.append(char(Bike->currentHeart().value())); // Actual value.
+            value.append((char)0);                            // Bkool FTMS protocol HRM offset 1280 fix
+        }
         return CN_OK;
     } else if (dt == TREADMILL || dt == ELLIPTICAL || dt == ROWING) {
         uint16_t normalizeSpeed = (uint16_t)qRound(Bike->currentSpeed().value() * 100);
         value.append((char)0x64); // speed, inst. cadence, resistance lvl, instant power
-        value.append((char)0x02); // heart rate
+        value.append(hasHeart ? (char)0x02 : (char)0x00); // heart rate
 
         value.append((char)(normalizeSpeed & 0xFF));      // speed
         value.append((char)(normalizeSpeed >> 8) & 0xFF); // speed
@@ -69,8 +75,10 @@ int CharacteristicNotifier2AD2::notify(QByteArray &value) {
         value.append((char)(((uint16_t)normalizeWattage) & 0xFF));      // watts
         value.append((char)(((uint16_t)normalizeWattage) >> 8) & 0xFF); // watts
 
-        value.append(char(Bike->currentHeart().value())); // Actual value.
-        value.append((char)0);
+        if (hasHeart) {
+            value.append(char(Bike->currentHeart().value())); // Actual value.
+            value.append((char)0);
+        }
         return CN_OK;
     } else
         return CN_INVALID;

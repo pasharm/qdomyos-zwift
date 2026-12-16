@@ -89,6 +89,7 @@ SOURCES += \
         Devices/TestExternalPowerErg.cpp \
         Devices/TestTargetPowerRelease.cpp \
         Devices/TestHeartZoneCounters.cpp \
+        Devices/TestIndoorBikeDataHeartRate.cpp \
         Devices/TestPausePower.cpp \
         Devices/TestRowerWorkoutCounters.cpp \
         VirtualRowerCadenceTest.cpp \
