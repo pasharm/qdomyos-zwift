@@ -258,7 +258,7 @@ double ultrasportbike::GetWattFromPacket(const QByteArray &packet) {
     if (packet.length() < 7) {
         return 0.0;
     }
-    uint16_t convertedData = ((uint8_t)packet.at(5) << 8) | (uint8_t)packet.at(6);
+    uint16_t convertedData = (packet.at(5) << 8) | packet.at(6);
     double data = ((double)convertedData);
     return data;
 }
