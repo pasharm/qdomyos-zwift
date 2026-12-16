@@ -4191,13 +4191,13 @@ void bluetooth::connectedAndDiscovered() {
         }
 #endif
         // of two sensors with the chosen name, the one connected last. Only another one seen: the search for the
-        // machine stopped as soon as it found it, the own sensor may just not have been seen yet, so a scan looks for
-        // it and connects the other one at its end (reconnectHeartRateBelt())
+        // machine stopped as soon as it found it, the own sensor may just not have been seen yet, so the 10 s scan of
+        // the background search looks for it and connects the other one at its end (startHeartRateSensorScan())
         if (!heartRateBelt && !heartRateBeltName.startsWith(QStringLiteral("Disabled"))) {
             const QString lastAddress = lastHeartRateBeltAddress(heartRateBeltName);
             const int i = chooseHeartRateBelt(devices, heartRateBeltName, lastAddress);
             if (i >= 0 && !lastAddress.isEmpty() && deviceAddress(devices.at(i)) != lastAddress)
-                reconnectHeartRateBelt();
+                startHeartRateSensorScan(heartRateBeltName, false);
             else if (i >= 0)
                 connectHeartRateBelt(devices.at(i),
                                      rememberHeartRateBelt(QString(), lastAddress, deviceAddress(devices.at(i)),
@@ -4935,8 +4935,8 @@ void bluetooth::connectHeartRateBelt(const QBluetoothDeviceInfo &b, bool remembe
 // Bluetooth icon) means take the saved value, and with Disabled saved, search for a sensor to offer
 // (heartRateSensorSearch()).
 // address: the one sensor meant (deviceAddress()), as the heart rate sensor bar shows it: of two sensors with the
-// same name the other one is not connected; empty means any sensor whose name starts with the name, the one connected
-// last first (lastHeartRateBeltAddress()).
+// same name the other one is not connected; empty means a sensor whose name starts with the name: the one connected
+// last (lastHeartRateBeltAddress()), another one only when a scan ends without it.
 void bluetooth::reconnectHeartRateBelt(const QString &name, const QString &address) {
     QSettings settings;
     QString heartRateBeltName =
@@ -4954,9 +4954,11 @@ void bluetooth::reconnectHeartRateBelt(const QString &name, const QString &addre
     auto isLast = [lastAddress](const QBluetoothDeviceInfo &b) {
         return lastAddress.isEmpty() || deviceAddress(b) == lastAddress;
     };
-    auto remember = [this, address, lastAddress, heartRateBeltName](const QBluetoothDeviceInfo &b) {
+    // inScan: found by the scan below, which connects the first sensor of the name it finds, before a second one may
+    // come: with none saved, which one is the user's is not known
+    auto remember = [this, address, lastAddress, heartRateBeltName](const QBluetoothDeviceInfo &b, bool inScan) {
         return rememberHeartRateBelt(address, lastAddress, deviceAddress(b),
-                                     heartRateBeltsAmbiguous(devices, heartRateBeltName));
+                                     inScan || heartRateBeltsAmbiguous(devices, heartRateBeltName));
     };
 
     // Another tap while the search for a sensor to offer a tap started runs: that search goes on
@@ -5001,13 +5003,13 @@ void bluetooth::reconnectHeartRateBelt(const QString &name, const QString &addre
     }
 
     // The same sensor gone silent: the list of seen devices still has it, so connect only after a fresh scan
-    // finds it advertising again
+    // finds it advertising again (another sensor of the name taken for want of the saved one: at the scan end too)
     const bool silentSameSensor =
         heartRateBelt && !heartRateBeltName.startsWith(QStringLiteral("Disabled")) &&
         isChosen(heartRateBelt->bluetoothDevice);
 
     // another sensor of the name, found while the one connected last is not: connected when the scan ends without
-    // it. Another one dropped here comes first: until the link is closed it may not advertise, and the scan miss it
+    // it. Another one dropped here comes first: until the link is closed it may not advertise, and the scan may miss it
     auto other = std::make_shared<QBluetoothDeviceInfo>();
     if (silentSameSensor && !isLast(heartRateBelt->bluetoothDevice))
         *other = heartRateBelt->bluetoothDevice;
@@ -5041,7 +5043,7 @@ void bluetooth::reconnectHeartRateBelt(const QString &name, const QString &addre
         const int i = chooseHeartRateBelt(devices, heartRateBeltName, address.isEmpty() ? lastAddress : address);
         // with an address given, only that sensor
         if (i >= 0 && isChosen(devices.at(i)) && isLast(devices.at(i))) {
-            connectHeartRateBelt(devices.at(i), remember(devices.at(i)));
+            connectHeartRateBelt(devices.at(i), remember(devices.at(i), false));
             return;
         }
         // the list of the machine search, which stopped as soon as it found the machine: the own sensor may come yet
@@ -5062,14 +5064,14 @@ void bluetooth::reconnectHeartRateBelt(const QString &name, const QString &addre
                     return;
                 }
                 stopHeartRateBeltDiscovery();
-                connectHeartRateBelt(b, remember(b));
+                connectHeartRateBelt(b, remember(b, true));
             });
     auto notFound = [this, heartRateBeltName, remember, other]() {
         stopHeartRateBeltDiscovery();
         if (!heartRateBelt && this->device() && other->isValid()) {
             qDebug() << "heart rate sensor connected last not found, connecting" << other->name()
                      << deviceAddress(*other);
-            connectHeartRateBelt(*other, remember(*other));
+            connectHeartRateBelt(*other, remember(*other, true));
             return;
         }
         if (!heartRateBelt && homeform::singleton())
@@ -5210,8 +5212,8 @@ void bluetooth::startHeartRateSensorScan(const QString &heartRateBeltName, bool 
                     }
                     qDebug() << "heart rate sensor scan: the chosen sensor found, connecting" << b.name();
                     stopHeartRateBeltDiscovery();
-                    connectHeartRateBelt(b, rememberHeartRateBelt(QString(), lastAddress, deviceAddress(b),
-                                                                  heartRateBeltsAmbiguous(devices, heartRateBeltName)));
+                    // with none saved, not saved: the first one of the name found, a second one may come yet
+                    connectHeartRateBelt(b, rememberHeartRateBelt(QString(), lastAddress, deviceAddress(b), true));
                     return;
                 }
                 if (!deviceHasService(b, QBluetoothUuid(QBluetoothUuid::HeartRate)))

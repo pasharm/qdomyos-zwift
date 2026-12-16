@@ -497,7 +497,7 @@ class bluetooth : public QObject, public SignalHandler {
     bool fitmetria_fanfit_isconnected(const QBluetoothDeviceInfo &device);
     bool gymModeEnabled() const;
     void handleControllerGearChange(bool increase, bool allowMyWhooshOverride);
-    void connectHeartRateBelt(const QBluetoothDeviceInfo &b, bool remember = true);
+    void connectHeartRateBelt(const QBluetoothDeviceInfo &b, bool remember);
     QString lastHeartRateBeltAddress(const QString &heartRateBeltName);
     void stopHeartRateBeltDiscovery();
     void startHeartRateBeltScan(QBluetoothDeviceDiscoveryAgent *agent);
