@@ -180,12 +180,15 @@ UiFrame {
             return rssi >= -60 ? 4 : rssi >= -67 ? 3 : rssi >= -74 ? 2 : 1
         }
         // Two sensors of one name (two watches of the same model nearby): the end of the address tells them apart,
-        // "Forerunner · A7:F0" (Apple platforms give a device UUID instead: its end). count: rows.count, so the
-        // rows show it again when a sensor of the same name is added
-        function rowName(name, address, count) {
+        // "Forerunner · A7:F0"; Apple platforms give a device UUID instead, "{…-0c7e2433a7f0}": its last 4 digits.
+        // separator: " · " on the row, ", " for TalkBack. count: rows.count, so the rows show it again when a
+        // sensor of the same name is added
+        function rowName(name, address, count, separator) {
             for (var i = 0; i < count; i++) {
-                if (rows.get(i).name === name && rows.get(i).address !== address)
-                    return name + " · " + address.split("}").join("").slice(-5).toUpperCase()
+                if (rows.get(i).name === name && rows.get(i).address !== address) {
+                    var uuid = address.indexOf("{") === 0
+                    return name + separator + address.split("}").join("").slice(uuid ? -4 : -5).toUpperCase()
+                }
             }
             return name
         }
@@ -239,7 +242,8 @@ UiFrame {
                 delegate: ItemDelegate {
                     id: sensorRow
                     readonly property int level: list.signalLevel(model.rssi)
-                    readonly property string shownName: list.rowName(model.name, model.address, rows.count)
+                    readonly property string shownName: list.rowName(model.name, model.address, rows.count, " · ")
+                    readonly property string spokenName: list.rowName(model.name, model.address, rows.count, ", ")
                     width: ListView.view.width
                     // Modern look: the name in line with the title, the signal as bars on the right, a divider
                     // between the rows, the text of the lists (fontBody, textMain), 56 high or more with a bigger
@@ -252,8 +256,8 @@ UiFrame {
                     // 0 or more: the platform did not give the signal
                     text: window.ui.modern ? shownName
                                            : shownName + (model.rssi < 0 ? "  (" + model.rssi + " dBm)" : "")
-                    Accessible.name: window.ui.modern && level > 0 ? shownName + ", " + list.signalText(level)
-                                                                    : shownName
+                    Accessible.name: window.ui.modern && level > 0 ? spokenName + ", " + list.signalText(level)
+                                                                    : spokenName
                     Accessible.onPressAction: clicked()
                     onClicked: {
                         list.close()

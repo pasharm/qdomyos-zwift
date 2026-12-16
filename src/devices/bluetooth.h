@@ -260,6 +260,12 @@ class bluetooth : public QObject, public SignalHandler {
     // watches of one model nearby, the user's own, not the other one; -1 if none
     static int chooseHeartRateBelt(const QList<QBluetoothDeviceInfo> &devices, const QString &heartRateBeltName,
                                    const QString &lastAddress);
+    // Two or more sensors at different addresses with a name starting with heartRateBeltName: which one is the user's
+    // own is not known, so the one taken by name is not saved as the one connected last
+    static bool heartRateBeltsAmbiguous(const QList<QBluetoothDeviceInfo> &devices, const QString &heartRateBeltName);
+    // lastAddress (hrm_lastdevice_address) while lastName (hrm_lastdevice_name) starts with the chosen name, else empty
+    static QString lastHeartRateBeltAddress(const QString &heartRateBeltName, const QString &lastName,
+                                            const QString &lastAddress);
 
   private:
     bool useDiscovery = false;

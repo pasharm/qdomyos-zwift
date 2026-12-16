@@ -108,6 +108,45 @@ TEST(HeartRateSensorChoice, NoneOfThatName) {
               -1);
 }
 
+TEST(HeartRateSensorChoice, AmbiguousOnlyWithTwoAddressesOfTheName) {
+    EXPECT_TRUE(bluetooth::heartRateBeltsAmbiguous({otherWatch, strap, ownWatch}, QStringLiteral("Forerunner")));
+    // the same sensor found twice (the list of a scan and the one of the machine search)
+    EXPECT_FALSE(bluetooth::heartRateBeltsAmbiguous({otherWatch, strap, otherWatch}, QStringLiteral("Forerunner")));
+    EXPECT_FALSE(bluetooth::heartRateBeltsAmbiguous({strap}, QStringLiteral("Forerunner")));
+    EXPECT_FALSE(bluetooth::heartRateBeltsAmbiguous({}, QStringLiteral("Forerunner")));
+}
+
+// lastHeartRateBeltAddress(heartRateBeltName, hrm_lastdevice_name, hrm_lastdevice_address)
+
+TEST(HeartRateSensorChoice, TheSavedAddressWhileTheNameIsStillChosen) {
+    EXPECT_EQ(bluetooth::lastHeartRateBeltAddress(QStringLiteral("Forerunner"), QStringLiteral("Forerunner"),
+                                                  QStringLiteral("38:F9:F5:11:23:1D")),
+              QStringLiteral("38:F9:F5:11:23:1D"));
+    // the saved name may be the start of the full name
+    EXPECT_EQ(bluetooth::lastHeartRateBeltAddress(QStringLiteral("Polar"), QStringLiteral("Polar H10 1A2B3C4D"),
+                                                  QStringLiteral("C0:11:22:33:44:55")),
+              QStringLiteral("C0:11:22:33:44:55"));
+}
+
+TEST(HeartRateSensorChoice, NoSavedAddressForAnotherNameOrNone) {
+    // another sensor chosen in the settings: the one connected last is not that one
+    EXPECT_TRUE(bluetooth::lastHeartRateBeltAddress(QStringLiteral("Forerunner"), QStringLiteral("Polar H10"),
+                                                    QStringLiteral("C0:11:22:33:44:55"))
+                    .isEmpty());
+    EXPECT_TRUE(bluetooth::lastHeartRateBeltAddress(QStringLiteral("Disabled"), QStringLiteral("Forerunner"),
+                                                    QStringLiteral("38:F9:F5:11:23:1D"))
+                    .isEmpty());
+    EXPECT_TRUE(bluetooth::lastHeartRateBeltAddress(QString(), QStringLiteral("Forerunner"),
+                                                    QStringLiteral("38:F9:F5:11:23:1D"))
+                    .isEmpty());
+    EXPECT_TRUE(
+        bluetooth::lastHeartRateBeltAddress(QStringLiteral("Forerunner"), QString(), QString()).isEmpty());
+    // saved on macOS before: no address there
+    EXPECT_TRUE(bluetooth::lastHeartRateBeltAddress(QStringLiteral("Forerunner"), QStringLiteral("Forerunner"),
+                                                    QStringLiteral("00:00:00:00:00:00"))
+                    .isEmpty());
+}
+
 TEST(HeartRateSensorChoice, ADeviceUuidOnApplePlatforms) {
     const QBluetoothDeviceInfo own(QBluetoothUuid(QStringLiteral("{8a1f0c2e-1111-4a5b-9c3d-38f9f511231d}")),
                                    QStringLiteral("Forerunner"), 0);
