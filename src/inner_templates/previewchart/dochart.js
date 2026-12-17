@@ -367,6 +367,10 @@ function process_arr(arr) {
     $('.summary_speed_avg').text((speed_avg * miles).toFixed(1) + ' ' + (miles === 1 ? t('unit.kmh', 'km/h') : t('unit.mph', 'mph')));
     $('.summary_speed_max').text((speed_max * miles).toFixed(1) + ' ' + (miles === 1 ? t('unit.kmh', 'km/h') : t('unit.mph', 'mph')));
 
+    // each value with its label for a screen reader (i18n.js): the values above replaced the labels
+    if (window.qzPairReaderLabels)
+        window.qzPairReaderLabels(document.querySelector('table[data-qz-reader-pairs]'));
+
     const backgroundFill = {
       id: 'custom_canvas_background_color',
       beforeDraw: (chart) => {
