@@ -2888,6 +2888,11 @@ Deseja atualizar as configurações do QZ?</translation>
         <extracomment>Spoken by a screen reader for &quot;{value} bpm&quot; (heart rate), plural category &quot;other&quot; of this language (CLDR: 0, 2, 5 in English; a fraction in Ukrainian). Full words.</extracomment>
         <translation>{value} batimentos por minuto</translation>
     </message>
+    <message>
+        <source>level {value}</source>
+        <extracomment>Spoken by a screen reader for &quot;{value} lvl&quot; (the average resistance level of a workout, for example &quot;level 12&quot;): the full word, no abbreviation. The word goes before the number, so it takes no plural form.</extracomment>
+        <translation>nível {value}</translation>
+    </message>
 </context>
 <context>
     <name>Wizard</name>

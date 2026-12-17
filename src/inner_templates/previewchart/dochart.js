@@ -339,7 +339,8 @@ function process_arr(arr) {
     $('.summary_distance').text((totalDistance * miles).toFixed(2) + ' ' + (miles === 1 ? t('unit.km', 'km') : t('unit.mi', 'mi')));
     $('.summary_cadence_avg').text(Math.floor(cadence_avg) + ' ' + t('unit.rpm', 'rpm'));
     $('.summary_cadence_max').text(Math.floor(cadence_max) + ' ' + t('unit.rpm', 'rpm'));
-    $('.summary_resistance_avg').text(avgResistance + ' ' + t('unit.level', 'lvl'));
+    setSpoken('.summary_resistance_avg', avgResistance + ' ' + t('unit.level', 'lvl'),
+              spokenText('unit.levelSpoken', avgResistance));
     // No resistance samples (e.g. a treadmill workout): hide the cell instead of "0 lvl"
     $('.summary_resistance_avg, td[data-i18n="chart.avgResistance"]').css('visibility', validResistance > 0 ? '' : 'hidden');
     // Same for the resistance charts: hide a chart without a single value above zero.
