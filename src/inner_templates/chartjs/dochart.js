@@ -1009,8 +1009,10 @@ function process_arr(arr) {
     };
 
     // no heart rate sensor: no empty heart chart and no zeros under it. Height 0, not display: none, so the
-    // chart still renders and sends its image for the end of workout mail, which waits for all of them
-    $('#heartBox').css({ height: heart.some(function (p) { return p.y > 0; }) ? '' : '0', overflow: 'hidden' });
+    // chart still renders and sends its image for the end of workout mail, which waits for all of them.
+    // A box of height 0 is still in the tree of a screen reader, with the text of its chart: aria-hidden too
+    var heartShown = heart.some(function (p) { return p.y > 0; });
+    $('#heartBox').css({ height: heartShown ? '' : '0', overflow: 'hidden' }).attr('aria-hidden', heartShown ? null : 'true');
     ctx = document.getElementById('canvasHeart').getContext('2d');
     var heartChart = makeChart(ctx, config);
 
@@ -1258,8 +1260,9 @@ function process_arr(arr) {
     };
 
     // a Peloton class only (instructor or Peloton targets): elsewhere it repeats the resistance in another scale;
-    // height 0 like the heart rate chart, its image still goes to the mail
-    $('#pelotonBox').css({ height: (instructorName || '').length > 0 || pelotonreqresistance.some(function (p) { return p.y > 0; }) ? '' : '0', overflow: 'hidden' });
+    // height 0 like the heart rate chart, its image still goes to the mail; hidden from a screen reader the same way
+    var pelotonShown = (instructorName || '').length > 0 || pelotonreqresistance.some(function (p) { return p.y > 0; });
+    $('#pelotonBox').css({ height: pelotonShown ? '' : '0', overflow: 'hidden' }).attr('aria-hidden', pelotonShown ? null : 'true');
     ctx = document.getElementById('canvasPelotonResistance').getContext('2d');
     var pelotonresistanceChart = makeChart(ctx, config);
 
@@ -1595,8 +1598,10 @@ function process_arr(arr) {
         }
     };
 
-    // a bike that sends no speed: an empty chart with a lone 0–5 scale; hidden by height (not display) like the heart box
-    $('#speedBox').css({ height: speed.some(function (p) { return p.y > 0; }) || inclination.some(function (p) { return !!p.y; }) ? '' : '0', overflow: 'hidden' });
+    // a bike that sends no speed: an empty chart with a lone 0–5 scale; hidden by height (not display) like the heart box,
+    // and from a screen reader the same way
+    var speedShown = speed.some(function (p) { return p.y > 0; }) || inclination.some(function (p) { return !!p.y; });
+    $('#speedBox').css({ height: speedShown ? '' : '0', overflow: 'hidden' }).attr('aria-hidden', speedShown ? null : 'true');
     if (drawnSmoothWindow > 1)
         config.data.datasets[0].cubicInterpolationMode = 'monotone'; // the smoothed speed line
     ctx = document.getElementById('canvasSpeedInclination').getContext('2d');
