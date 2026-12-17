@@ -1,4 +1,4 @@
-# emu-lib: tools/emu/lib.sh sha 7f324df91569 - edit there, then tools/emu/sync.py (T-505)
+# emu-lib: tools/emu/lib.sh sha c3bb471fa969 - edit there, then tools/emu/sync.py (T-505)
 # Test only (T-505): the common functions of the emulator scenarios (.github/emu.sh of the emu branches).
 # One source: tools/emu/lib.sh of the work folder; tools/emu/sync.py copies it with uifind.py, emu_frame.py
 # and A11yDriver.java into .github/ of a branch. The scenario does
@@ -191,6 +191,98 @@ app_alive() {
 app_pid() {
   { adb shell ps -A < /dev/null 2>/dev/null; adb shell ps < /dev/null 2>/dev/null; } | tr -d '\r' \
     | awk -v p="$PKG" '$NF == p { print $2; exit }'
+}
+
+# qt_ready [seconds, 90] [what]: wait until the main Qt thread of QZ (qtMainLoopThrea) runs. On the CI emulator (no
+# GPU: -gpu swiftshader_indirect of android-emulator-runner, GL on 2 CPU cores) the first frames of a page or a
+# window take 10-80 s: the render thread waits for the GL pipe, the main Qt thread waits for it in futex
+# (QSGThreadedRenderLoop::polishAndSync), and the accessibility layer of main.cpp answers each read with an empty
+# tree until it runs - TalkBack and the driver find nothing (T-1000: stacks of run 48888695500,
+# notes/t1000-qt-thread-stall-2026-12-12.md; the phone has no such stop). A look a second at
+# /proc/<pid>/task/<tid>/syscall: runs - the call is not futex (ppoll - waits for events, "running" - busy, "-1" -
+# in the kernel outside a call) at EMU_QT_QUIET looks in a row (3: 2 s). One look is not enough: while frames are
+# drawn the thread goes between ppoll and futex of polishAndSync, and a driver started at a look in ppoll met a stop
+# a second later (run 48897350343: ppoll at 12 s, "did not answer" at 13-15 s, find NOT FOUND). Not a detector
+# of every stop: a thread standing in another call (binder, a GL pipe of its own) counts as running.
+# Needs adbd as root (tb_on gives it, and turns the check on again): "Permission denied" - one line, no more looks
+# until tb_on; no process, no thread or an empty answer (the app restarts) - a line, no wait. At the end of the
+# time with QZ not in front (its dispatchers stop in the background, the thread waits in futex rightly) - a line,
+# not a stop. drv calls it before the driver; a step that opens a window and then looks for it in the same drv -
+# split it and call qt_ready between. 0 - runs; 1 - still stands after <seconds> ("~~ near qt-stall").
+# Under EMU_FAST (tests) emu_sleep does not sleep: a stuck thread with the default 90 s - 90 s of looks; tests give 0
+EMU_QT_FUTEX=""
+EMU_QT_PID=""
+EMU_QT_TID=""
+EMU_QT_QUIET=${EMU_QT_QUIET:-3}
+qt_ready() {
+  local secs=${1:-90} what=${2:-} pid tid out nr t0=$SECONDS looks=0 quiet=0 fg
+  [ "$EMU_QT_FUTEX" = off ] && return 0
+  pid=$(app_pid)
+  if [ -z "$pid" ]; then
+    say "qt${what:+ $what}: no QZ process - no wait"
+    return 0
+  fi
+  if [ -z "$EMU_QT_FUTEX" ]; then
+    # the number of futex by the ABI of the image (asm/unistd of the kernel)
+    case "$(adb shell getprop ro.product.cpu.abi < /dev/null 2>/dev/null | tr -d '\r')" in
+      x86_64) EMU_QT_FUTEX=202 ;;
+      arm64-v8a) EMU_QT_FUTEX=98 ;;
+      *) EMU_QT_FUTEX=240 ;;
+    esac
+  fi
+  if [ "$pid" = "$EMU_QT_PID" ] && [ -n "$EMU_QT_TID" ]; then
+    tid=$EMU_QT_TID
+  else
+    # comm is cut to 15 characters: qtMainLoopThread -> qtMainLoopThrea
+    tid=$(adb shell "grep -l -x qtMainLoopThrea /proc/$pid/task/*/comm" < /dev/null 2>/dev/null | tr -d '\r' \
+      | awk -F/ 'NF >= 5 { print $5; exit }')
+    if [ -z "$tid" ]; then
+      say "qt${what:+ $what}: no thread qtMainLoopThrea in pid $pid - no wait"
+      return 0
+    fi
+    EMU_QT_PID=$pid
+    EMU_QT_TID=$tid
+  fi
+  while :; do
+    looks=$((looks + 1))
+    # 2>&1 on the device: before API 24 adb shell has no stderr anyway
+    out=$(adb shell "cat /proc/$pid/task/$tid/syscall 2>&1" < /dev/null 2>&1 | tr -d '\r')
+    if printf '%s\n' "$out" | grep -q 'Permission denied'; then
+      say "qt${what:+ $what}: syscall of the Qt thread not readable (Permission denied: no root) - qt_ready off until tb_on"
+      EMU_QT_FUTEX=off
+      return 0
+    fi
+    nr=$(printf '%s\n' "$out" | awk 'NR == 1 { print $1 }')
+    case "$nr" in
+      ''|*[!0-9a-z-]*)
+        say "qt${what:+ $what}: syscall of the Qt thread not readable ('$(printf '%s' "$out" | head -n 1)') - no wait"
+        EMU_QT_TID=""
+        return 0 ;;
+    esac
+    if [ "$nr" != "$EMU_QT_FUTEX" ]; then
+      quiet=$((quiet + 1))
+      if [ "$quiet" -ge "$EMU_QT_QUIET" ]; then
+        # a line only when it waited: looks in futex were before the quiet ones
+        [ "$looks" -gt "$quiet" ] && say "qt${what:+ $what}: the Qt thread runs after $((SECONDS - t0)) s ($looks looks)"
+        return 0
+      fi
+    else
+      quiet=0
+    fi
+    # the time is up only at a look in futex: a thread out of it at the last second gets its looks in a row
+    if [ "$quiet" -eq 0 ] && [ $((SECONDS - t0)) -ge "$secs" ]; then
+      fg=$(adb shell dumpsys window < /dev/null 2>/dev/null | tr -d '\r' | grep -m 1 'mCurrentFocus')
+      case "$fg" in
+        *"$PKG"*) ;;
+        *)
+          say "qt${what:+ $what}: the Qt thread in futex after $secs s, QZ not in front ('${fg## }') - not a stop"
+          return 0 ;;
+      esac
+      near qt-stall "${what:+$what: }the Qt thread not out of futex $EMU_QT_QUIET looks in a row after $secs s ($looks looks)"
+      return 1
+    fi
+    emu_sleep 1
+  done
 }
 
 # EMU_ROWS: the rows of a frame compared by tap_ui and still - without the status bar (its clock turns
@@ -495,6 +587,126 @@ type_text() {
   say "type '$text': '$land' shown"
 }
 
+# The test keyboard (T-751): tools/emu/TestIme.java - a word still being composed (underlined, the preedit of Qt),
+# its commit, Enter, deletion, by adb broadcasts, the same on every API. adb "input text" gives committed keys
+# only, and Gboard underlines words only by its own choice (TalkBack on, the phone's settings). Also a way past
+# the settings search field of API 30, where "input text" never worked (T-693 lesson 3): commitText is no key.
+IME_ID=org.qz.testime/.TestIme
+# ime_build: the keyboard compiled (javac, d8), packed with its manifest (aapt, as the probes of .github/scripts/
+# build_android_support_mail_probe.sh), signed by a key of the run
+# (keytool, apksigner), installed and made the keyboard of the emulator (ime_register below); once. Gboard (google_apis 30/35) and LatinIME (24) stay installed. A failure is red:
+# the keyboard is ours, a compile error must show on the first run (no javac on the work PC)
+ime_build() {
+  [ -n "$EMU_IME" ] && { [ "$EMU_IME" = ok ]; return; }
+  local sdk jar bt
+  sdk=${ANDROID_SDK_ROOT:-$ANDROID_HOME}
+  jar=$(ls -d "$sdk"/platforms/android-*/android.jar 2>/dev/null | sort -V | tail -n 1)
+  bt=$(ls -d "$sdk"/build-tools/*/ 2>/dev/null | sort -V | tail -n 1)
+  rm -rf ime
+  mkdir -p ime/cls ime/res/xml
+  printf '%s\n' '<?xml version="1.0" encoding="utf-8"?>' \
+    '<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="org.qz.testime">' \
+    '  <uses-sdk android:minSdkVersion="21" android:targetSdkVersion="30"/>' \
+    '  <application android:label="QZ test keyboard">' \
+    '    <service android:name=".TestIme" android:label="QZ test keyboard" android:exported="true"' \
+    '             android:permission="android.permission.BIND_INPUT_METHOD">' \
+    '      <intent-filter><action android:name="android.view.InputMethod"/></intent-filter>' \
+    '      <meta-data android:name="android.view.im" android:resource="@xml/method"/>' \
+    '    </service>' \
+    '  </application>' \
+    '</manifest>' > ime/AndroidManifest.xml
+  printf '%s\n' '<input-method xmlns:android="http://schemas.android.com/apk/res/android"/>' > ime/res/xml/method.xml
+  say "== ime_build: android.jar ${jar:-none}, build-tools ${bt:-none}"
+  if [ -n "$jar" ] && [ -n "$bt" ] \
+     && javac -source 8 -target 8 -bootclasspath "$jar" -d ime/cls "$EMU_GH/TestIme.java" >> "$STEPLOG" 2>&1 \
+     && "${bt}d8" --lib "$jar" --min-api 21 --output ime ime/cls/org/qz/testime/*.class >> "$STEPLOG" 2>&1 \
+     && "${bt}aapt" package -f -M ime/AndroidManifest.xml -S ime/res -I "$jar" -F ime/unsigned.apk >> "$STEPLOG" 2>&1 \
+     && (cd ime && zip -q -j unsigned.apk classes.dex) >> "$STEPLOG" 2>&1 \
+     && "${bt}zipalign" -f -p 4 ime/unsigned.apk ime/aligned.apk >> "$STEPLOG" 2>&1 \
+     && keytool -genkeypair -keystore ime/key.jks -storepass android -keypass android -alias k -keyalg RSA \
+          -keysize 2048 -validity 3650 -dname CN=qztest -noprompt >> "$STEPLOG" 2>&1 \
+     && "${bt}apksigner" sign --ks ime/key.jks --ks-key-alias k --ks-pass pass:android --key-pass pass:android \
+          --out ime/testime.apk ime/aligned.apk >> "$STEPLOG" 2>&1 \
+     && "${bt}apksigner" verify ime/testime.apk >> "$STEPLOG" 2>&1 \
+     && adb install -r ime/testime.apk < /dev/null >> "$STEPLOG" 2>&1; then
+    if ime_register; then
+      EMU_IME=ok
+    else
+      EMU_IME=no
+      fail "ime_build: the test keyboard installed, but the keyboard is '$EMU_IME_CUR'"
+    fi
+  else
+    EMU_IME=no
+    fail "ime_build: the test keyboard not built or not installed (output above)"
+  fi
+  [ "$EMU_IME" = ok ]
+}
+
+# ime_register: the installed test keyboard made the keyboard of the emulator. The system takes the new package
+# a while after "Success" of adb install: "Unknown input method … cannot be enabled" right after it, and on API 30
+# `ime enable` still exits 0 (T-751, run 49346004384: API 30 both jobs, API 35 one of two). So: up to 20 s until
+# `ime list -a -s` names it, then ime enable + ime set up to 5 times until settings default_input_method is it.
+# 0 - it is; 1 - not, EMU_IME_CUR - the keyboard that is. The tries to steps.log
+ime_register() {
+  local i
+  for i in $(seq 1 20); do
+    if adb shell ime list -a -s < /dev/null 2>/dev/null | tr -d '\r' | grep -qxF "$IME_ID"; then
+      say "ime_register: $IME_ID known to the system at look $i"
+      break
+    fi
+    [ "$i" = 20 ] && say "ime_register: $IME_ID not in 'ime list -a -s' after 20 looks"
+    emu_sleep 1
+  done
+  for i in 1 2 3 4 5; do
+    adb shell ime enable "$IME_ID" < /dev/null >> "$STEPLOG" 2>&1
+    adb shell ime set "$IME_ID" < /dev/null >> "$STEPLOG" 2>&1
+    EMU_IME_CUR=$(adb shell settings get secure default_input_method < /dev/null 2>/dev/null | tr -d '\r')
+    if [ "$EMU_IME_CUR" = "$IME_ID" ]; then
+      say "ime_build: the test keyboard is the keyboard ($EMU_IME_CUR), try $i"
+      return 0
+    fi
+    emu_sleep 2
+  done
+  return 1
+}
+
+# ime_cmd <op> [text]: a command to the test keyboard (TestIme.java: type - added to the word the keyboard
+# composes, as a phone keyboard; compose - the underlined word replaced; commit, finish, enter, del, state)
+# and its answer - the line "QZTestIme: seq=<n> op=<op> ok=..." of logcat, waited for 10 s; the line goes to
+# steps.log. 0 - ok=true; 1 - ok=false, no answer or a text refused (a failure). seq - the pid of the scenario
+# and a counter: unique in the logcat of an emulator that ran other scenarios before. The text: letters, digits,
+# inner spaces and ". _ -", as type_text (adb shell gives it to sh of the device). Call after the sign that the
+# field is open and has the focus: with no field ok=false conn=no
+EMU_IME_N=0
+ime_cmd() {
+  local op=$1 text=$2 id line i arg=""
+  case $text in
+    *[!abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789\ ._-]*|' '*)
+      fail "ime $op '$text': not sent - only letters, digits, inner spaces and . _ - (adb shell gives the text to sh of the device)"
+      return 1 ;;
+  esac
+  ime_build || return 1
+  EMU_IME_N=$((EMU_IME_N + 1))
+  id="$$.$EMU_IME_N"
+  [ -n "$text" ] && arg="--es text ${text// /%s}"
+  adb shell am broadcast -p org.qz.testime -a org.qz.testime.CMD --es op "$op" $arg --es seq "$id" \
+    < /dev/null > /dev/null 2>&1
+  for i in $(seq 1 20); do
+    line=$(adb logcat -d -s QZTestIme:I < /dev/null 2>/dev/null | tr -d '\r' | grep -a -F "seq=$id op=" | tail -n 1)
+    [ -n "$line" ] && break
+    emu_sleep 0.5
+  done
+  if [ -z "$line" ]; then
+    fail "ime $op '$text': no answer of the test keyboard in 10 s (seq=$id)"
+    return 1
+  fi
+  say "ime $op '$text': ${line#*QZTestIme: }"
+  case $line in
+    *" ok=true "*) return 0 ;;
+    *) fail "ime $op '$text': refused - ${line#*QZTestIme: }"; return 1 ;;
+  esac
+}
+
 # ensure_app: the app on top. A box "… isn't responding": Wait first (the box of the app itself is
 # package android too - Close app would kill the app), Close app only for another app's box after Wait
 # was tried; any other window - back key; the app's process gone (app_alive) - a failure, no keys. The app's own boxes - the hook qz_dialogs (qz.sh), if defined:
@@ -638,16 +850,39 @@ a11y_build() {
   [ "$EMU_A11Y" = ok ]
 }
 
-# drv <name> <step...>: run the driver (output in drv/<name>.txt and steps.log). No dump while it runs
+# drv <name> <step...>: run the driver (output in drv/<name>.txt and steps.log). No dump while it runs.
+# An empty tree while the Qt thread stands is no answer of the app (T-1000): qt_ready before the step, and when QZ
+# logged "the Qt thread did not answer" since qt_ready began (full_logcat.txt of logcat_start: the app's own word,
+# exact - looks at /proc do not foretell a stop, run 48901502966: 2 s quiet, a stop 2 s later) and the driver
+# failed (NOT FOUND, NOT FOCUSED, AMBIGUOUS) - the step again after qt_ready, at most 3 tries; drv/<name>.txt is
+# the last try. A step that went through is not run again even with the line: TalkBack reads the window a press
+# opened, and that read meets the stop of its first frames (review of T-1000). Not caught: a stop that began
+# before qt_ready with the thread in a call other than futex (no new line, empty answers at once). Without
+# full_logcat.txt - one try
 drv() {
-  local name=$1 args="" a
+  local name=$1 args="" a try=1 n0
   shift
   for a in "$@"; do args="$args '$a'"; done
   mkdir -p drv
-  say "== drv $name:$args"
-  timeout 200 adb shell "CLASSPATH=/data/local/tmp/a11y.jar app_process / A11yDriver$args" < /dev/null > "drv/$name.txt" 2>&1
-  cat "drv/$name.txt" >> "$STEPLOG"
-  emu_sleep 2
+  while :; do
+    n0=""
+    [ -f full_logcat.txt ] && n0=$(wc -l < full_logcat.txt | tr -d ' ')
+    qt_ready 90 "$name"
+    if [ "$try" -gt 1 ]; then say "== drv $name:$args (try $try)"; else say "== drv $name:$args"; fi
+    timeout 200 adb shell "CLASSPATH=/data/local/tmp/a11y.jar app_process / A11yDriver$args" < /dev/null > "drv/$name.txt" 2>&1
+    cat "drv/$name.txt" >> "$STEPLOG"
+    # 2 s: the app writes the line 2 s after the read it gave up
+    emu_sleep 2
+    [ -n "$n0" ] || return 0
+    grep -a -q -E ': (NOT FOUND|NOT FOCUSED|AMBIGUOUS)' "drv/$name.txt" || return 0
+    tail -n +$((n0 + 1)) full_logcat.txt | grep -a -q -F 'accessibility: the Qt thread did not answer' || return 0
+    if [ "$try" -ge 3 ]; then
+      near qt-stall "drv $name: the Qt thread did not answer during each of 3 tries (logcat) - the answers were empty"
+      return 0
+    fi
+    say "drv $name: the Qt thread did not answer during the step (logcat) - again after qt_ready"
+    try=$((try + 1))
+  done
 }
 
 # tap_ui <regex> <landing regex> [seconds] [--a11y] [uifind options]: tap a control and see the next screen.
@@ -1262,6 +1497,8 @@ tb_on() {
   adb root >> "$STEPLOG" 2>&1
   # with a limit: without it a lost device held the job until the CI timeout (T-588, lesson 3: 40 min)
   timeout 120 adb wait-for-device < /dev/null >> "$STEPLOG" 2>&1 || near adb "wait-for-device: no device in 120 s"
+  # root now: qt_ready, turned off by a look without root, looks again
+  [ "$EMU_QT_FUTEX" = off ] && EMU_QT_FUTEX=""
   emu_sleep 3
   printf '%s\n' "<?xml version='1.0' encoding='utf-8' standalone='yes' ?>" '<map>' \
     '    <boolean name="pref_tts_overlay" value="true" />' \

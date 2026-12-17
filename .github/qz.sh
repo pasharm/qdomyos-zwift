@@ -1,4 +1,4 @@
-# emu-lib: tools/emu/qz.sh sha 8a3cd9087c7a - edit there, then tools/emu/sync.py (T-505)
+# emu-lib: tools/emu/qz.sh sha f576a0658e05 - edit there, then tools/emu/sync.py (T-505)
 # Test only (T-505): QZ screens and settings for the emulator scenarios, on top of lib.sh (source lib.sh
 # first). One source: tools/emu/qz.sh of the work folder, copied into .github/ by tools/emu/sync.py.
 # Base: the T-498 scenario (test/t498-emu, c4c75732f); defects of the old copies - notes/emu-lib-2026-11-10.md.
@@ -90,9 +90,12 @@ rm_app_file() {
 qz_dialogs() {
   # "Permissions Required" (Bluetooth and location services off, images below API 30), then
   # "Reminder Preference": No (T-318, T-441). A scenario in another language adds its titles and its No:
-  # QZ_BOX_EXTRA='Απαιτούνται άδειες|Υπενθύμιση' QZ_NO_EXTRA='Όχι' (T-878: run 48012167189 stayed on the Greek box)
-  local box="Permissions Required|Reminder Preference${QZ_BOX_EXTRA:+|$QZ_BOX_EXTRA}"
-  if grep -q -E "$box" ui.xml && find_ui "^(No${QZ_NO_EXTRA:+|$QZ_NO_EXTRA})\$"; then
+  # QZ_BOX_EXTRA='Απαιτούνται άδειες|Υπενθύμιση' QZ_NO_EXTRA='Όχι' (T-878: run 48012167189 stayed on the Greek box).
+  # The titles are qsTr of Home.qml - uk, ru, de of the scenarios are here (src/translations/*.ts of master); the
+  # buttons are of MessageDialog, the native box of Android - in the language of the system, its words too
+  local box="Permissions Required|Reminder Preference|Потрібні дозволи|Нагадування|Требуются разрешения|Напоминание"
+  box="$box|Berechtigungen erforderlich|Erinnerungseinstellung${QZ_BOX_EXTRA:+|$QZ_BOX_EXTRA}"
+  if grep -q -E "$box" ui.xml && find_ui "^(No|Ні|Нет|Nein${QZ_NO_EXTRA:+|$QZ_NO_EXTRA})\$"; then
     near dialog "QZ permission box: No"
     set -- $EMU_AT
     adb shell input tap "$1" "$2" < /dev/null > /dev/null 2>&1
