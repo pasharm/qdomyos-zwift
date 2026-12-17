@@ -12710,7 +12710,7 @@ import AndroidStatusBar 1.0
                         }
                         UiButton {
                             text: qsTr("OK")
-                            enabled: treadmillPidHRRangeTextField.valid && treadmillPidHRRangeTextField.dirty
+                            enabled: treadmillPidHRRangeTextField.valid && (treadmillPidHRRangeTextField.dirty || settings.treadmill_pid_heart_off)
                             Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
                             onClicked: { settings.treadmill_pid_heart_range = treadmillPidHRRangeTextField.value; settings.treadmill_pid_heart_off = false; toast.show(qsTr("Setting saved!")); }
                         }
@@ -12738,7 +12738,7 @@ import AndroidStatusBar 1.0
                                                      ? Math.max(1, hrMax - settings.treadmill_pid_heart_range)
                                                      : settings.treadmill_pid_heart_min
                         readonly property bool zoneSet: parseInt(settings.treadmill_pid_heart_zone) > 0
-                        text: settings.treadmill_pid_heart_off ? qsTr("Outside a workout now: HR control is off ('-' on the PID Heart tile below zone 1; '+' there or OK here turns it back on).")
+                        text: settings.treadmill_pid_heart_off ? qsTr("Outside a workout now: HR control is off ('-' on the PID Heart tile below zone 1; '+' on the HR tiles or OK here turns it back on).")
                               : zoneSet ? qsTr("Outside a workout now: 'PID on Heart Zone' is used instead of this range.")
                               : hrMin > 0 && hrMax > 0 ? qsTr("Outside a workout now: %1-%2 BPM.").arg(hrMin).arg(hrMax)
                               : qsTr("Outside a workout now: no HR range.")
