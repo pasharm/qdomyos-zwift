@@ -557,7 +557,9 @@ function process_arr(arr) {
         // the spoken key too: qzApplyTranslations rewrites the cell by both attributes
         summary_label.attr({'data-i18n': 'chart.avgResistance', 'data-i18n-spoken': 'chart.avgResistanceSpoken'});
         setSpoken(summary_label, t('chart.avgResistance', 'AVG Resistance'), spokenText('chart.avgResistanceSpoken', ''));
-        $('.summary_resistance_avg').text(Math.floor(summary_resistance_avg) + ' ' + t('unit.level', 'lvl'));
+        let resistanceAvg = Math.floor(summary_resistance_avg);
+        setSpoken('.summary_resistance_avg', resistanceAvg + ' ' + t('unit.level', 'lvl'),
+                  spokenText('unit.levelSpoken', resistanceAvg));
     } else {
         summary_label.attr({'data-i18n': 'chart.avgSpeed', 'data-i18n-spoken': 'chart.avgSpeedSpoken'});
         setSpoken(summary_label, t('chart.avgSpeed', 'AVG Speed'), spokenText('chart.avgSpeedSpoken', ''));
