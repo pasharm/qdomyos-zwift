@@ -70,6 +70,8 @@ class sportstechf75treadmill : public treadmill {
     int startCountdownTicks = 0;
     int stopRunningFrameTicks = 0;
     int idleCommandTicks = 0;
+    // When the last 0x48 Stop key came: a 0x6A right after it is the same press.
+    QDateTime lastStopKey;
     double lastCommandSpeed = -1.0;
     int lastCommandIncline = -100;
     bool stopRunningFramePending = false;

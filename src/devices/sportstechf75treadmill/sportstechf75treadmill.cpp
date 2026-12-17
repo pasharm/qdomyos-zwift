@@ -394,8 +394,18 @@ void sportstechf75treadmill::handlePhysicalKey(int key) {
         // normal-stop path.
         emit buttonHWEmergencyStop();
     } else if (key == kKeyEventStop || key == kKeyEventStop2) {
-        // The vendor app pauses first on 0x48 and stops without a pause on
-        // 0x6A (ControlerService, disposeKeyStop); QZ has one Stop.
+        // The vendor app delays 0x48 (pause) by 500 ms and drops it when 0x6A
+        // (stop without a pause) follows (ControlerService, keys 72 and 106),
+        // so one press may send both. QZ has one Stop: a 0x6A within 500 ms
+        // of a 0x48 is the same press and is not sent again.
+        const QDateTime now = QDateTime::currentDateTime();
+        if (key == kKeyEventStop2 && lastStopKey.isValid() && lastStopKey.msecsTo(now) < 500) {
+            qDebug() << "Sportstech F75 stop key 0x6A after 0x48: same press";
+            return;
+        }
+        if (key == kKeyEventStop) {
+            lastStopKey = now;
+        }
         emit buttonHWStop();
     } else if (key == kKeyEventInclineUp) {
         emit buttonHWInclineUp();
