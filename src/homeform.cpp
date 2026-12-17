@@ -1468,6 +1468,27 @@ homeform::homeform(QQmlApplicationEngine *engine, bluetooth *bl) {
         }
     });
 
+    // TEMP-T1062: test only (CI probe, never in a PR) - the key t1062_fake_garmin plays what a downloaded
+    // Garmin workout does at startup, without Garmin: at 15 s the "Downloading..." toast, then the
+    // workoutDownloaded handler's toast and the "Garmin Workout Planned" question
+    if (settings.value(QStringLiteral("t1062_fake_garmin"), false).toBool()) {
+        QTimer::singleShot(15000, this, [this]() {
+            qDebug() << "TEMP-T1062 fake Garmin: downloading toast";
+            setToastRequested(QObject::tr("Downloading Garmin daily workout..."));
+            QTimer::singleShot(2000, this, [this]() {
+                qDebug() << "TEMP-T1062 fake Garmin: workout downloaded, prompt";
+                setToastRequested(QObject::tr("Garmin workout saved: %1").arg(QStringLiteral("T1062 Test Ride")));
+                m_pendingGarminWorkoutPromptFiles.append(QString());
+                m_pendingGarminWorkoutPromptNames.append(QStringLiteral("T1062 Test Ride"));
+                m_pendingGarminWorkoutPromptDates.append(QStringLiteral("2026-12-17"));
+                showNextGarminWorkoutPrompt();
+            });
+        });
+    }
+    connect(this, &homeform::garminWorkoutPromptRequestedChanged, this, [](bool value) {
+        qDebug() << "TEMP-T1062 garminWorkoutPromptRequested" << value;
+    });
+
     // Auto-download today's Garmin workout at startup (after 15 seconds to allow auth to complete)
     QTimer::singleShot(15000, this, [this]() {
         QSettings settings;
