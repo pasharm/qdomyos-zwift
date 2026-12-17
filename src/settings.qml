@@ -3835,6 +3835,9 @@ import QtQuick 2.12 as Quick212
                                         font.pixelSize: window.ui.fontBody
                                         font.weight: Font.Medium
                                         wrapMode: Text.WordWrap
+                                        // The card's MouseArea carries the name: a tap of the
+                                        // screen reader on the text reaches the card
+                                        Accessible.ignored: true
                                     }
 
                                     // The full path, in the accent colour as the way to the setting;
@@ -3847,6 +3850,7 @@ import QtQuick 2.12 as Quick212
                                         font.pixelSize: window.fontHint
                                         bottomPadding: window.hintGap
                                         wrapMode: Text.WordWrap
+                                        Accessible.ignored: true
                                     }
                                 }
 
@@ -3912,6 +3916,7 @@ import QtQuick 2.12 as Quick212
                                 bottomPadding: window.hintGap
                                 textFormat: Text.PlainText
                                 wrapMode: Text.WordWrap
+                                Accessible.ignored: true
                             }
                         }
 
