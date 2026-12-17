@@ -30,6 +30,7 @@
 #include "zwiftworkout.h"
 #include "workoutimport.h"
 #include "authutils.h"
+#include "webtranslation.h"
 
 #include <QAbstractOAuth2>
 #include <QApplication>
@@ -2172,6 +2173,10 @@ bool homeform::workoutLong() {
     if (!bluetoothManager || !bluetoothManager->device())
         return false;
     return QTime(0, 0, 0).secsTo(bluetoothManager->device()->elapsedTime()) >= 5 * 60;
+}
+
+QString homeform::workoutStartDateSpoken() {
+    return Session.isEmpty() ? QString() : WebTranslation::spokenDateTime(Session.constFirst().time);
 }
 
 QString homeform::startColor() {

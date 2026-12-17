@@ -2824,6 +2824,21 @@ Do you want to update QZ settings?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Charts</source>
+        <extracomment>The title of the chart pages (after a workout, the history, the live charts): a screen reader says it as the name of the page. As the &quot;Charts&quot; item of the app menu.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Map</source>
+        <extracomment>The title of the map page: a screen reader says it as the name of the page.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Training Programs</source>
+        <extracomment>The title of the page with the list of training programs: a screen reader says it as the name of the page.</extracomment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>HR PID actuator</source>
         <extracomment>Workout editor field (treadmill): what the machine changes to keep the heart rate in the target zone during this interval.</extracomment>
         <translation>מפעיל PID לדופק</translation>
