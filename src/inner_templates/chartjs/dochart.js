@@ -554,10 +554,13 @@ function process_arr(arr) {
     // Not a "summary_" class: the modern look styles those cells as values
     let summary_label = $('.resistance_label');
     if (has_resistance_avg) {
-        summary_label.attr('data-i18n', 'chart.avgResistance').text(t('chart.avgResistance', 'AVG Resistance'));
+        // the spoken key too: qzApplyTranslations rewrites the cell by both attributes
+        summary_label.attr({'data-i18n': 'chart.avgResistance', 'data-i18n-spoken': 'chart.avgResistanceSpoken'});
+        setSpoken(summary_label, t('chart.avgResistance', 'AVG Resistance'), spokenText('chart.avgResistanceSpoken', ''));
         $('.summary_resistance_avg').text(Math.floor(summary_resistance_avg) + ' ' + t('unit.level', 'lvl'));
     } else {
-        summary_label.attr('data-i18n', 'chart.avgSpeed').text(t('chart.avgSpeed', 'AVG Speed'));
+        summary_label.attr({'data-i18n': 'chart.avgSpeed', 'data-i18n-spoken': 'chart.avgSpeedSpoken'});
+        setSpoken(summary_label, t('chart.avgSpeed', 'AVG Speed'), spokenText('chart.avgSpeedSpoken', ''));
         $('.summary_resistance_avg').text((Number(speed_avg) * miles).toFixed(1) + ' ' + (miles === 1 ? t('unit.kmh', 'km/h') : t('unit.mph', 'mph')));
     }
     // The card gets height 0 (it clips its overflow), not display: none: the chart keeps its
