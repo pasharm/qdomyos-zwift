@@ -541,6 +541,10 @@ function process_arr(arr) {
     setSpoken('.summary_resistance_avg', resistanceAvg + ' ' + t('unit.level', 'lvl'),
               spokenText('unit.levelSpoken', resistanceAvg));
 
+    // each value with its label for a screen reader (i18n.js): the values above replaced the labels
+    if (window.qzPairReaderLabels)
+        window.qzPairReaderLabels(document.querySelector('table[data-qz-reader-pairs]'));
+
     const backgroundFill = {
       id: 'custom_canvas_background_color',
       beforeDraw: (chart) => {
