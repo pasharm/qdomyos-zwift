@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# emu-lib: tools/emu/modal_bg.py sha de14b96655d8 - edit there, then tools/emu/sync.py (T-505)
+# emu-lib: tools/emu/modal_bg.py sha 5cc9c1d65a3d - edit there, then tools/emu/sync.py (T-505)
 # Test only (T-1074): what a screen reader can still reach under an open modal window.
 # Qt 5.15 leaves the items under a modal Popup in the accessibility tree (QTBUG-140200, fixed only
 # in Qt 6.11/6.12): TalkBack focuses them by touch and double tap presses them through the
@@ -21,6 +21,9 @@
 #       layer "header" but do not change the exit code - in master nothing hides the header under
 #       a window (PR 4645 adds window.modalOpen for it).
 #       --json - the same as a JSON list of {kind, layer, bounds, name}.
+#       The match in the ONLY top-level layer of the dump - exit 0: the tree holds the window alone (a
+#       build with the modality of T-265 in main.cpp), so nothing is under it. The regex must then name a
+#       control of the window only: a label of the page would pass too, when no window opened (T-265).
 # Not counted: Android containers around Qt's view, nodes of zero size, nodes of the window itself.
 # Limit: the window is ONE top-level layer, every other layer is "under" it - the dump does not tell the
 # drawing order (uifind.py). A window made of two layers (a card whose buttons come as a layer of their own,
@@ -53,6 +56,10 @@ def leaks(root, pattern):
     if len(tops) > 1:
         return None, "%r is in %d layers - the window is not known" % (pattern, len(tops)), []
     win = tops.pop()
+    if set(sc.top_of.values()) == {win}:
+        # the only top-level layer: the app's own modality (T-265, main.cpp reachableChildren) gives
+        # TalkBack the open window alone, nothing under it; uifind names that one layer "page"
+        return win, "", []
     if sc.layer.get(win) in ("page", "header"):
         return None, "%r is in the %s layer, not in a window over it" % (pattern, sc.layer[win]), []
     out = []
