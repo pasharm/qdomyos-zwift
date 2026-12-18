@@ -371,6 +371,16 @@ public class CustomQtActivity extends QtActivity {
                 }
                 return pressed;
             }
+            // TEMP: T-265 candidate 6 - no focus on a node that is not visible to the user (under an
+            // open modal popup, candidate 3): TalkBack's cache from before the popup still had the
+            // page's nodes as visible, and a swipe from the popup put the focus on the Back button
+            if (action == AccessibilityNodeInfo.ACTION_ACCESSIBILITY_FOCUS && virtualViewId != View.NO_ID) {
+                AccessibilityNodeInfo target = qt.createAccessibilityNodeInfo(virtualViewId);
+                if (target != null && !target.isVisibleToUser()) {
+                    Log.d("QZA11y", "focus refused id=" + virtualViewId);
+                    return false;
+                }
+            }
             boolean handled = qt.performAction(virtualViewId, action, arguments);
             if (action == AccessibilityNodeInfo.ACTION_ACCESSIBILITY_FOCUS) {
                 focusedId = virtualViewId;
