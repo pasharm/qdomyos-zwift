@@ -19,19 +19,29 @@
 #      chart closes the menu, the WebView back; the same in landscape. Base: the Chart and Video buttons of the bar
 #   k: the same program in the classic look (frames; the classic Menu items by label if the dump has them, else by
 #      place)
-#   x: modern at 170 % text - the menu open (frame: the items whole)
+#      Then (head) Video from the menu: the menu again - Video checked (modern), in the accent (classic frame)
+#   x: modern at 170 % text - the menu open (frame: the items whole); y: the same in the classic look
+#   g: head, modern, a GPX route (Open GPX, the card, Open - homeform::gpx_open_clicked loads it and starts the
+#      workout, setMapsVisible): Map in the menu; Map pushes the map page (log "coordinate is valid for map", a
+#      WebView, no "⋮" there); Back - the home page, "⋮" again
+#   n: head, modern, dark theme (ui_theme_mode=dark), the program: Chart from the menu, the menu again - Chart checked
+#      (frame: the accent on the dark menu)
+#   l / q: head, home page in landscape, modern / classic: the menu items, Edit tiles -> the edit mode, out again
+#   f / z: head, the Android font scale 1.3 (settings system font_scale, ui_text_scale_system=true), modern /
+#      classic: the menu open (frame: the items whole); the scale back to 1.0 after the case
 #   t: head, modern, API 34+: TalkBack - "More options" by touch, a double tap opens the menu, its items in the
 #      tree; Edit tiles by double tap -> Done, no "More options"; Done -> "More options" again
 #   d: modern, API 34+, TalkBack, both sides - the Drawer (Main menu) opened 3 times: at which look after the
 #      double tap its Settings comes to the tree (tb_time_case); tm / tc (head, modern / classic) - the same for
 #      the "⋮" menu and its Floating window
-# Not here: the map item (only a GPX with coordinates loads it, gpx_open_clicked) - the phone.
+# Not here: the map item in the classic look (the same headerToolbar.loadMaps; the classic GPX list has unnamed rows).
 . .github/lib.sh
 . .github/qz.sh
 
 CONF_D="app_language=en bluetooth_lastdevice_name=T990 fakedevice_treadmill=true android_documents_folder=true ui_zoom=100"
 QZDIR=/sdcard/Documents/QZ
 PROG=A1t990
+GPX=A1t990route
 MORE_RX='^More options$'
 # the place of the "⋮" button of the last more_tap (right, bottom), for the classic items by place
 MORE_R=0
@@ -72,6 +82,27 @@ put_program() {
     < /dev/null >> "$STEPLOG" 2>&1
   dev_exists "$QZDIR/training/$PROG.xml" || proves_nothing "$PROG.xml not in the training folder"
   dev_exists "$QZDIR/training/$PROG.mp4" || proves_nothing "$PROG.mp4 not in the training folder"
+}
+
+# put_gpx: a route of 12 track points (gpx.cpp reads trkpt lat/lon, ele, time) ~55 m apart, 20 s each, in
+# Documents/QZ/gpx (GPXList.qml: getWritableAppDir() + 'gpx'), written as the app
+put_gpx() {
+  local uid i
+  uid=$(app_uid)
+  [ -n "$uid" ] || proves_nothing "put_gpx: $PKG not installed"
+  {
+    printf '%s\n' '<?xml version="1.0" encoding="UTF-8"?>' \
+      '<gpx version="1.1" creator="t990" xmlns="http://www.topografix.com/GPX/1/1">' '<trk><name>t990</name><trkseg>'
+    for i in 0 1 2 3 4 5 6 7 8 9 10 11; do
+      printf '<trkpt lat="50.%04d" lon="30.5234"><ele>%d</ele><time>2026-01-01T10:%02d:%02dZ</time></trkpt>\n' \
+        $((4500 + i * 5)) $((100 + i)) $((i * 20 / 60)) $((i * 20 % 60))
+    done
+    printf '%s\n' '</trkseg></trk>' '</gpx>'
+  } > "$GPX.gpx"
+  adb push "$GPX.gpx" "/data/local/tmp/$GPX.gpx" < /dev/null > /dev/null 2>&1
+  adb shell "su $uid,$uid,9997 sh -c 'mkdir -p $QZDIR/gpx && cp /data/local/tmp/$GPX.gpx $QZDIR/gpx/'" \
+    < /dev/null >> "$STEPLOG" 2>&1
+  dev_exists "$QZDIR/gpx/$GPX.gpx" || proves_nothing "$GPX.gpx not in the gpx folder"
 }
 
 # open_program <case> <modern>: the program from the list and Start Workout, back on the home page. Modern cards
@@ -117,7 +148,8 @@ more_tap() {
 # of the same text; classic MenuItem: Accessible.name text, not seen in a dump before - T-182, T-550 had
 # none), else by place: the item <n> of the shown ones, 112 px + (n-1) * 168 px under the bottom of the button
 # (Material Menu: 8 dp padding, 48 dp items, 3.5 px per dp - as T-182 measured 283 px for the second), x 1000 (the
-# menu ends 8 dp from the right edge and is 200 dp wide at least)
+# menu ends 8 dp from the right edge and is 200 dp wide at least: 440 px left of the right of the button - 1000
+# upright, as before; in landscape the right edge is further)
 item_tap() {
   local s=$1 label=$2 n=$3 x y
   dump
@@ -127,6 +159,7 @@ item_tap() {
     say "tap item '$label' by label at $x $y"
   else
     x=1000
+    [ "$MORE_R" -gt 0 ] && x=$(( MORE_R - 440 ))
     y=$(( MORE_B + 112 + (n - 1) * 168 ))
     near menu "$s: no '$label' in the dump of the menu - by its place $x $y"
   fi
@@ -141,7 +174,7 @@ checked_told() {
   local s=$1 got
   got=$(checked_of "dumps/$s.xml" "^$2\$")
   case $s in
-    ?m*|?w*|?x*)
+    ?m*|?w*|?x*|?g*|?n*|?l*|?f*)
       if [ "$got" = "$3" ]; then say "check $s: '$2' checked=$got: OK"
       else fail "check $s: '$2' checked='$got', expected $3"; fi ;;
     *) say "~~ $s: '$2' checked='${got:-not in the dump}' (classic: the frame shows the accent)" ;;
@@ -152,9 +185,12 @@ checked_told() {
 # reach the page) - not Back: on the home page Back may leave the app (T-424). On the left tiles, not at the
 # bottom: the chart under the tiles is a native WebView, Qt does not see a press there and the menu stays open
 # (run 48782625532, hw-5-closed)
+# (landscape: 200 700, as in workout_case)
 menu_close() {
-  say "tap outside the menu at 200 1250"
-  adb shell input tap 200 1250 < /dev/null > /dev/null 2>&1
+  local y=1250
+  [ "$EMU_ROT" = land ] && y=700
+  say "tap outside the menu at 200 $y"
+  adb shell input tap 200 "$y" < /dev/null > /dev/null 2>&1
   emu_sleep 2
 }
 
@@ -343,6 +379,13 @@ workout_case() {
     rotate port "$c"
   fi
   rec_stop "$c"
+  # Video from the menu (headerToolbar.loadVideo: rootItem.videoVisible on - the empty .mp4 plays nothing, the item
+  # is checked); the items: Floating window 1, Chart 2, Video 3, Edit tiles 4
+  more_tap "$c-8-menu" || return 1
+  item_tap "$c-8" 'Video' 3
+  emu_sleep 3
+  shot "$c-8-video"
+  more_tap "$c-9-menu-video" && { checked_told "$c-9-menu-video" 'Video' true; menu_close; }
 }
 
 # dev_now: the time of the emulator in the form of logcat -T; lock_n <true|false> <since>: the "lock tiles toggled
@@ -370,19 +413,148 @@ webview_n() {
   fi
 }
 
-# big_case <case>: the modern look at 170 % text, the menu open
+# menu_items <shot> <modern> <what>: the two items of the home page menu - on the screen (modern), in the dump
+# (classic: told, the frame shows them)
+menu_items() {
+  if [ "$2" = true ]; then
+    expect "$1" '^Floating window$' "$3: the menu item Floating window on the screen"
+    expect "$1" '^Edit tiles$' "$3: the menu item Edit tiles on the screen"
+  else
+    in_dump "$1" 'Floating window'
+    in_dump "$1" 'Edit tiles'
+  fi
+}
+
+# big_case <case> [modern true|false]: 170 % text, the menu open
 big_case() {
-  local c=$1 side=${1%?}
+  local c=$1 modern=${2:-true} side=${1%?}
   # shellcheck disable=SC2086
-  start_case "$c" $CONF_D ui_modern=true ui_text_scale=170 ui_text_scale_system=false || return 1
+  start_case "$c" $CONF_D "ui_modern=$modern" ui_text_scale=170 ui_text_scale_system=false || return 1
   wait_ui '^(Unlock tiles|Edit tiles|More options)$' 30 --first || { fail "$c: no tile lock or '⋮' on the bar: $EMU_WHY"; shot "$c-0-no-bar" now; return 1; }
   settle
   shot "$c-1-bar"
   [ "$side" = h ] || return 0
   more_tap "$c-2-menu" || return 1
-  expect "$c-2-menu" '^Floating window$' "170 %: the menu item Floating window on the screen"
-  expect "$c-2-menu" '^Edit tiles$' "170 %: the menu item Edit tiles on the screen"
+  menu_items "$c-2-menu" "$modern" '170 %'
   menu_close
+}
+
+# font_case <case> <modern>: the Android font scale 1.3 (main.qml textScale follows the system text size with
+# ui_text_scale_system, capped at 1.5), the menu open; the scale back to 1.0 whatever the case did
+font_case() {
+  local rc
+  adb shell settings put system font_scale 1.3 < /dev/null > /dev/null 2>&1
+  say "font_scale: $(adb shell settings get system font_scale < /dev/null 2>/dev/null | tr -d '\r')"
+  font_case_run "$@"
+  rc=$?
+  adb shell settings put system font_scale 1.0 < /dev/null > /dev/null 2>&1
+  return $rc
+}
+font_case_run() {
+  local c=$1 modern=$2
+  # shellcheck disable=SC2086
+  start_case "$c" $CONF_D "ui_modern=$modern" ui_text_scale_system=true || return 1
+  wait_ui "$MORE_RX" 30 || { fail "$c: no '⋮' on the bar: $EMU_WHY"; shot "$c-0-no-more" now; return 1; }
+  settle
+  shot "$c-1-bar"
+  more_tap "$c-2-menu" || return 1
+  menu_items "$c-2-menu" "$modern" 'font scale 1.3'
+  menu_close
+}
+
+# land_case <case> <modern>: the home page in landscape - the menu items, Edit tiles -> the edit mode, out again
+land_case() {
+  local c=$1 modern=$2
+  # shellcheck disable=SC2086
+  start_case "$c" $CONF_D "ui_modern=$modern" || return 1
+  rotate land "$c" || return 1
+  wait_ui "$MORE_RX" 30 || { fail "$c: no '⋮' on the bar in landscape: $EMU_WHY"; shot "$c-0-no-more" now; rotate port "$c"; return 1; }
+  settle
+  shot "$c-1-bar"
+  more_tap "$c-2-menu" || { rotate port "$c"; return 1; }
+  menu_items "$c-2-menu" "$modern" landscape
+  item_tap "$c-3" 'Edit tiles' 2
+  settle
+  shot "$c-3-edit"
+  if [ "$modern" = true ]; then
+    expect "$c-3-edit" '^Done$' "landscape, the edit mode: Done on the bar"
+    expect_not "$c-3-edit" "$MORE_RX" "landscape, the edit mode: no '⋮' on the bar"
+    tap_ui '^Done$' "$MORE_RX" 15
+    settle
+    shot "$c-4-done"
+    expect_not "$c-4-done" '^Done$' "landscape, after Done: the edit mode off"
+  else
+    # the classic notice of the edit mode closes by itself; the item in the accent (frame), off again
+    emu_sleep 4
+    more_tap "$c-4-menu-on" && { checked_told "$c-4-menu-on" 'Edit tiles' true; item_tap "$c-5" 'Edit tiles' 2; }
+    emu_sleep 4
+    shot "$c-5-locked"
+  fi
+  rotate port "$c"
+}
+
+# night_case <case>: modern, dark theme, the program - Chart from the menu, the menu again (Chart checked, frame)
+night_case() {
+  local c=$1
+  # shellcheck disable=SC2086
+  start_case "$c" $CONF_D ui_modern=true ui_theme_mode=dark || return 1
+  put_program
+  open_program "$c" true || { shot "$c-0-no-program" now; return 1; }
+  shot "$c-1-bar"
+  more_tap "$c-2-menu" || return 1
+  expect "$c-2-menu" '^Chart$' "dark: the menu item Chart"
+  item_tap "$c-3" 'Chart' 2
+  emu_sleep 3
+  shot "$c-3-chart"
+  more_tap "$c-4-menu-on" && { checked_told "$c-4-menu-on" 'Chart' true; menu_close; }
+}
+
+# log_n <text> <since>: the log lines with that text since then (dev_now)
+log_n() {
+  adb logcat -d -v threadtime -T "$2" < /dev/null 2>/dev/null | grep -c -F "$1"
+}
+
+# gpx_case <case>: modern, a GPX route - Map in the menu, the map page from it, Back home
+gpx_case() {
+  local c=$1 t0 i
+  # shellcheck disable=SC2086
+  start_case "$c" $CONF_D ui_modern=true || return 1
+  put_gpx
+  open_drawer '^Open GPX$' && tap_ui '^Open GPX$' '^Other folders$' || { shot "$c-0-no-list" now; return 1; }
+  emu_sleep 3
+  # a tap on the card selects the route (its Open button shows), Open loads it (GPXList.qml gpxCard.activate)
+  tap_ui "^$GPX\$" '^Open$' 20 || { shot "$c-0-no-route" now; return 1; }
+  t0=$(dev_now)
+  find_ui '^Open$' || { fail "$c: no Open on the selected route ($EMU_WHY)"; return 1; }
+  set -- "$c" $EMU_AT
+  say "tap Open at $2 $3"
+  adb shell input tap "$2" "$3" < /dev/null > /dev/null 2>&1
+  emu_sleep 4
+  shot "$c-1-loaded"
+  if [ "$(log_n gpx_open_clicked "$t0")" -ge 1 ]; then say "check $c-1-loaded: the route loaded (log gpx_open_clicked): OK"
+  else fail "check $c-1-loaded: no gpx_open_clicked after Open"; return 1; fi
+  # back to the home page (the list is an inner page)
+  for i in 1 2; do
+    adb shell input keyevent 4 < /dev/null > /dev/null 2>&1
+    wait_ui "$MORE_RX" 10 && break
+  done
+  # the workout started by the route (trainprogram_autostart_requested): its first position comes with a tick
+  emu_sleep 8
+  shot "$c-2-home"
+  more_tap "$c-3-menu" || return 1
+  expect "$c-3-menu" '^Map$' "the route loaded: the menu item Map"
+  t0=$(dev_now)
+  item_tap "$c-4" 'Map' 3
+  emu_sleep 6
+  shot "$c-4-map"
+  if [ "$(log_n 'coordinate is valid for map' "$t0")" -ge 1 ]; then say "check $c-4-map: Map ran loadMaps with a position (log): OK"
+  else fail "check $c-4-map: no 'coordinate is valid for map' after Map ($(log_n 'coordinate is NOT valid' "$t0") NOT valid)"; fi
+  expect_not "$c-4-map" "$MORE_RX" "the map page: no '⋮' (an inner page)"
+  webview_n "$c-4-map" 1 "the map page: its WebView"
+  say "$c: Android Back from the map"
+  adb shell input keyevent 4 < /dev/null > /dev/null 2>&1
+  wait_ui "$MORE_RX" 20 || fail "$c: no '⋮' after Back from the map ($EMU_WHY)"
+  shot "$c-5-home"
 }
 
 # talkback_case <case> (API 34+, the image with Google TalkBack): no uiautomator dump between tb_on and tb_off -
@@ -532,6 +704,15 @@ for side in b h; do
   workout_case "${side}w" true
   workout_case "${side}k" false
   big_case "${side}x"
+  if [ "$side" = h ]; then
+    big_case hy false
+    gpx_case hg
+    night_case hn
+    land_case hl true
+    land_case hq false
+    font_case hf true
+    font_case hz false
+  fi
   adb shell am force-stop "$PKG" < /dev/null > /dev/null 2>&1
   [ "$side" = h ] && talkback_case ht
   adb shell am force-stop "$PKG" < /dev/null > /dev/null 2>&1
