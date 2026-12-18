@@ -1562,6 +1562,10 @@ Perbarui pengaturan QZ?</translation>
         <translation>Filter</translation>
     </message>
     <message>
+        <source>Parent folder</source>
+        <translation>Folder induk</translation>
+    </message>
+    <message>
         <source>Power</source>
         <translation>Daya</translation>
     </message>

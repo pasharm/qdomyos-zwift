@@ -147,6 +147,7 @@ ColumnLayout {
                          anchors.left: mainRect.right
                           anchors.leftMargin: 5
                           text: "←"
+                          Accessible.name: qsTr("Parent folder")
                           onClicked: folderModel.folder = folderModel.parentFolder
                         }
             }
@@ -222,7 +223,13 @@ ColumnLayout {
                         MouseArea {
                             anchors.fill: parent
                             z: 100
-                            onClicked: {
+                            // a screen reader presses the row as a finger does: the first press
+                            // chooses it, the second opens it
+                            Accessible.role: Accessible.Button
+                            Accessible.name: fileTextBox.text
+                            Accessible.onPressAction: activate()
+                            onClicked: activate()
+                            function activate() {
                                 console.log('onclicked ' + index+ " count "+list.count);
                                 if (index == list.currentIndex) {
                                     let fileUrl = folderModel.get(list.currentIndex, 'fileUrl') || folderModel.get(list.currentIndex, 'fileURL');

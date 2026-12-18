@@ -1562,6 +1562,10 @@ Szeretné frissíteni a QZ beállításait?</translation>
         <translation>Szűrő</translation>
     </message>
     <message>
+        <source>Parent folder</source>
+        <translation>Szülőmappa</translation>
+    </message>
+    <message>
         <source>Power</source>
         <translation>Teljesítmény</translation>
     </message>

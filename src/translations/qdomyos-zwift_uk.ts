@@ -1566,6 +1566,10 @@ Do you want to update QZ settings?</source>
         <translation>Фільтр</translation>
     </message>
     <message>
+        <source>Parent folder</source>
+        <translation>Тека вище</translation>
+    </message>
+    <message>
         <source>Power</source>
         <translation>Потужність</translation>
     </message>

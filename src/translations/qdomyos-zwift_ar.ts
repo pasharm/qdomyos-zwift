@@ -1519,6 +1519,10 @@ Do you want to update QZ settings?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Parent folder</source>
+        <translation>المجلد الأب</translation>
+    </message>
+    <message>
         <source>Power</source>
         <translation type="unfinished"></translation>
     </message>

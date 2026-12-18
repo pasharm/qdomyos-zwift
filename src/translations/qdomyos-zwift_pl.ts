@@ -1566,6 +1566,10 @@ Zaktualizować ustawienia QZ?</translation>
         <translation>Filtr</translation>
     </message>
     <message>
+        <source>Parent folder</source>
+        <translation>Folder nadrzędny</translation>
+    </message>
+    <message>
         <source>Power</source>
         <translation>Moc</translation>
     </message>
