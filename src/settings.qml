@@ -3172,6 +3172,7 @@ import AndroidStatusBar 1.0
             property bool ios_native_workout_session: false
             property bool tile_black_screen_enabled: false
             property int tile_black_screen_order: 85
+            property bool sole_elliptical_weight_kg: false
 
 
         }
@@ -16884,6 +16885,30 @@ import AndroidStatusBar 1.0
                                 Layout.alignment: Qt.AlignLeft | Qt.AlignTop
                                 Layout.fillWidth: true
                                 onClicked: { settings.sole_elliptical_e55 = checked; window.settings_restart_to_apply = true; }
+                            }
+                            IndicatorOnlySwitch {
+                                id: soleEllipticalWeightKgDelegate
+                                text: qsTr("Console weight in kg")
+                                spacing: 0
+                                bottomPadding: 0
+                                topPadding: 0
+                                rightPadding: 0
+                                leftPadding: 0
+                                clip: false
+                                checked: settings.sole_elliptical_weight_kg
+                                Layout.alignment: Qt.AlignLeft | Qt.AlignTop
+                                Layout.fillWidth: true
+                                onClicked: { settings.sole_elliptical_weight_kg = checked; }
+                            }
+                            Label {
+                                text: qsTr("Turn on if the console shows your weight in kg. QZ then sends your weight in kg instead of pounds when it connects.")
+                                font.bold: !window.ui.modern
+                                font.italic: !window.ui.modern
+                                font.pixelSize: window.fontHint
+                                bottomPadding: window.hintGap
+                                wrapMode: Text.WordWrap
+                                Layout.fillWidth: true
+                                color: window.ui.modern ? window.ui.textMuted : Material.color(Material.Lime)
                             }
                         }
                     }

@@ -7534,6 +7534,14 @@ Please enter it below:</source>
         <translation>E55 橢圓機</translation>
     </message>
     <message>
+        <source>Console weight in kg</source>
+        <translation>主控台體重單位為公斤</translation>
+    </message>
+    <message>
+        <source>Turn on if the console shows your weight in kg. QZ then sends your weight in kg instead of pounds when it connects.</source>
+        <translation>如果主控台以公斤顯示體重，請開啟。QZ 連線時會以公斤而非磅傳送體重。</translation>
+    </message>
+    <message>
         <source>iConcept Elliptical Options</source>
         <translation>iConcept 橢圓機選項</translation>
     </message>

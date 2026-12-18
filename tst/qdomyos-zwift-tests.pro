@@ -55,6 +55,7 @@ SOURCES += \
         Devices/TestShimanoDi2Controller.cpp \
         Devices/TestApexBikeParser.cpp \
         Devices/TestEchelonUnlock.cpp \
+        Devices/TestSoleEllipticalUserData.cpp \
         Devices/TestFitProProtocol.cpp \
         Devices/TestNautilusTreadmillParser.cpp \
         Devices/TestFtmsBikeResistance.cpp \
@@ -132,6 +133,7 @@ HEADERS += \
     Devices/TestKettlerUSBProtocol.h \
     Devices/TestApexBikeParser.h \
     Devices/TestEchelonUnlock.h \
+    Devices/TestSoleEllipticalUserData.h \
     Devices/TestNautilusTreadmillParser.h \
     Devices/TestFtmsBikeResistance.h \
     Devices/TestTrxAppGateUsBellipticalParser.h \

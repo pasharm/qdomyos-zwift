@@ -39,6 +39,9 @@ class soleelliptical : public elliptical {
     bool inclinationAvailableByHardware() override;
     double minStepInclination() override { return 1; }
 
+    // weight byte of the user data frame (5b 06 07 ...): the console shows it in its own unit, pounds or kg
+    static uint8_t userDataWeight(double weightKg, bool consoleKg);
+
   private:
     double GetSpeedFromPacket(const QByteArray &packet);
     double GetInclinationFromPacket(QByteArray packet);

@@ -7706,6 +7706,14 @@ Skriv den inn nedenfor:</translation>
         <translation>E55-ellipsemaskin</translation>
     </message>
     <message>
+        <source>Console weight in kg</source>
+        <translation>Konsollens vekt i kg</translation>
+    </message>
+    <message>
+        <source>Turn on if the console shows your weight in kg. QZ then sends your weight in kg instead of pounds when it connects.</source>
+        <translation>Slå på hvis konsollen viser vekten din i kg. QZ sender da vekten i kg i stedet for pund når den kobler til.</translation>
+    </message>
+    <message>
         <source>iConcept Elliptical Options</source>
         <translation>Alternativer for iConcept-ellipsemaskin</translation>
     </message>

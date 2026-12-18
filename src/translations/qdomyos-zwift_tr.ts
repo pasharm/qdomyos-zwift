@@ -7754,6 +7754,14 @@ Kodu aşağıya girin:</translation>
         <translation>E55 eliptik bisiklet</translation>
     </message>
     <message>
+        <source>Console weight in kg</source>
+        <translation>Konsol ağırlığı kg</translation>
+    </message>
+    <message>
+        <source>Turn on if the console shows your weight in kg. QZ then sends your weight in kg instead of pounds when it connects.</source>
+        <translation>Konsol ağırlığınızı kg olarak gösteriyorsa açın. QZ bağlanırken ağırlığınızı pound yerine kg olarak gönderir.</translation>
+    </message>
+    <message>
         <source>iConcept Elliptical Options</source>
         <translation>iConcept eliptik bisiklet seçenekleri</translation>
     </message>

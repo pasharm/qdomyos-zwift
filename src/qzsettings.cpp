@@ -1466,6 +1466,7 @@ const QString QZSettings::console_type_hint_dismissed = QStringLiteral("console_
 const QString QZSettings::default_console_type_hint_dismissed = QStringLiteral("");
 const QString QZSettings::tile_black_screen_enabled = QStringLiteral("tile_black_screen_enabled");
 const QString QZSettings::tile_black_screen_order = QStringLiteral("tile_black_screen_order");
+const QString QZSettings::sole_elliptical_weight_kg = QStringLiteral("sole_elliptical_weight_kg");
 
 QVariant allSettings[][2] = {
     {QZSettings::cryptoKeySettingsProfiles, QZSettings::default_cryptoKeySettingsProfiles},
@@ -2630,6 +2631,7 @@ QVariant allSettings[][2] = {
     {QZSettings::ios_native_workout_session, QZSettings::default_ios_native_workout_session},
     {QZSettings::tile_black_screen_enabled, QZSettings::default_tile_black_screen_enabled},
     {QZSettings::tile_black_screen_order, QZSettings::default_tile_black_screen_order},
+    {QZSettings::sole_elliptical_weight_kg, QZSettings::default_sole_elliptical_weight_kg},
 };
 
 // Keep the count in sync with the actual array entries when new settings are added.

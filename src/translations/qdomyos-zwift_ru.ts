@@ -8199,6 +8199,14 @@ Please enter it below:</source>
         <translation>Эллиптический тренажёр E55</translation>
     </message>
     <message>
+        <source>Console weight in kg</source>
+        <translation>Вес на консоли в кг</translation>
+    </message>
+    <message>
+        <source>Turn on if the console shows your weight in kg. QZ then sends your weight in kg instead of pounds when it connects.</source>
+        <translation>Включите, если консоль показывает вес в кг. Тогда при подключении QZ передаёт вес в кг, а не в фунтах.</translation>
+    </message>
+    <message>
         <source>iConcept Elliptical Options</source>
         <translation>Параметры эллиптического тренажёра iConcept</translation>
     </message>

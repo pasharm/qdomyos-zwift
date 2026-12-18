@@ -7534,6 +7534,14 @@ Introdu-l mai jos:</translation>
         <translation>Eliptică E55</translation>
     </message>
     <message>
+        <source>Console weight in kg</source>
+        <translation>Greutate pe consolă în kg</translation>
+    </message>
+    <message>
+        <source>Turn on if the console shows your weight in kg. QZ then sends your weight in kg instead of pounds when it connects.</source>
+        <translation>Activați dacă consola afișează greutatea în kg. QZ trimite atunci greutatea în kg în loc de livre la conectare.</translation>
+    </message>
+    <message>
         <source>iConcept Elliptical Options</source>
         <translation>Opțiuni eliptică iConcept</translation>
     </message>

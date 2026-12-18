@@ -7480,6 +7480,14 @@ Please enter it below:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Console weight in kg</source>
+        <translation>الوزن على وحدة التحكم بالكيلوغرام</translation>
+    </message>
+    <message>
+        <source>Turn on if the console shows your weight in kg. QZ then sends your weight in kg instead of pounds when it connects.</source>
+        <translation>فعّل هذا الخيار إذا كانت وحدة التحكم تعرض وزنك بالكيلوغرام. عندها يرسل QZ وزنك بالكيلوغرام بدلًا من الرطل عند الاتصال.</translation>
+    </message>
+    <message>
         <source>iConcept Elliptical Options</source>
         <translation type="unfinished"></translation>
     </message>

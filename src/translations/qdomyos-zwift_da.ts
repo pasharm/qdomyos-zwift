@@ -7706,6 +7706,14 @@ Indtast den herunder:</translation>
         <translation>E55-crosstrainer</translation>
     </message>
     <message>
+        <source>Console weight in kg</source>
+        <translation>Konsollens vægt i kg</translation>
+    </message>
+    <message>
+        <source>Turn on if the console shows your weight in kg. QZ then sends your weight in kg instead of pounds when it connects.</source>
+        <translation>Slå til, hvis konsollen viser din vægt i kg. QZ sender så din vægt i kg i stedet for pund, når den forbinder.</translation>
+    </message>
+    <message>
         <source>iConcept Elliptical Options</source>
         <translation>Indstillinger for iConcept-crosstrainer</translation>
     </message>

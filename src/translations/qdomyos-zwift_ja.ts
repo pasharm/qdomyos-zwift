@@ -8263,6 +8263,14 @@ Please enter it below:</source>
         <translation>E55 エリプティカル</translation>
     </message>
     <message>
+        <source>Console weight in kg</source>
+        <translation>コンソールの体重をkgで送信</translation>
+    </message>
+    <message>
+        <source>Turn on if the console shows your weight in kg. QZ then sends your weight in kg instead of pounds when it connects.</source>
+        <translation>コンソールが体重をkgで表示する場合はオンにします。接続時にQZは体重をポンドではなくkgで送信します。</translation>
+    </message>
+    <message>
         <source>iConcept Elliptical Options</source>
         <translation>iConcept エリプティカルオプション</translation>
     </message>

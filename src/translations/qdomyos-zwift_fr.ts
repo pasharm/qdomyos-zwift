@@ -8247,6 +8247,14 @@ Veuillez le saisir ci-dessous :</translation>
         <translation>E55 elliptique</translation>
     </message>
     <message>
+        <source>Console weight in kg</source>
+        <translation>Poids en kg sur la console</translation>
+    </message>
+    <message>
+        <source>Turn on if the console shows your weight in kg. QZ then sends your weight in kg instead of pounds when it connects.</source>
+        <translation>Activez si la console affiche votre poids en kg. QZ envoie alors votre poids en kg au lieu de livres lors de la connexion.</translation>
+    </message>
+    <message>
         <source>iConcept Elliptical Options</source>
         <translation>Options d&apos;elliptique iConcept</translation>
     </message>

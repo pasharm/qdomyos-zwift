@@ -7480,6 +7480,14 @@ Please enter it below:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Console weight in kg</source>
+        <translation>कंसोल पर वज़न kg में</translation>
+    </message>
+    <message>
+        <source>Turn on if the console shows your weight in kg. QZ then sends your weight in kg instead of pounds when it connects.</source>
+        <translation>अगर कंसोल आपका वज़न kg में दिखाता है तो इसे चालू करें। तब QZ कनेक्ट होने पर वज़न पाउंड के बजाय kg में भेजेगा।</translation>
+    </message>
+    <message>
         <source>iConcept Elliptical Options</source>
         <translation type="unfinished"></translation>
     </message>

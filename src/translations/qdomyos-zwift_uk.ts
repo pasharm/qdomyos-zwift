@@ -8199,6 +8199,14 @@ Please enter it below:</source>
         <translation>Орбітрек E55</translation>
     </message>
     <message>
+        <source>Console weight in kg</source>
+        <translation>Вага на консолі в кг</translation>
+    </message>
+    <message>
+        <source>Turn on if the console shows your weight in kg. QZ then sends your weight in kg instead of pounds when it connects.</source>
+        <translation>Увімкніть, якщо консоль показує вагу в кг. Тоді під час підключення QZ передає вагу в кг, а не у фунтах.</translation>
+    </message>
+    <message>
         <source>iConcept Elliptical Options</source>
         <translation>Параметри орбітрека iConcept</translation>
     </message>

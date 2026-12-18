@@ -3747,6 +3747,10 @@ class QZSettings {
     static const QString tile_black_screen_order;
     static constexpr int default_tile_black_screen_order = 85;
 
+    // Sole elliptical: the console shows the weight in kg, so the user data frame carries kg instead of pounds
+    static const QString sole_elliptical_weight_kg;
+    static constexpr bool default_sole_elliptical_weight_kg = false;
+
     /**
      * @brief Write the QSettings values using the constants from this namespace.
      * @param showDefaults Optionally indicates if the default should be shown with the key.

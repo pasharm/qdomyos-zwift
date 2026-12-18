@@ -7480,6 +7480,14 @@ Please enter it below:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Console weight in kg</source>
+        <translation>Peso do console em kg</translation>
+    </message>
+    <message>
+        <source>Turn on if the console shows your weight in kg. QZ then sends your weight in kg instead of pounds when it connects.</source>
+        <translation>Ative se o console mostrar seu peso em kg. O QZ passa a enviar seu peso em kg em vez de libras ao conectar.</translation>
+    </message>
+    <message>
         <source>iConcept Elliptical Options</source>
         <translation type="unfinished"></translation>
     </message>

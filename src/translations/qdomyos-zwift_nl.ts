@@ -7754,6 +7754,14 @@ Voer de code hieronder in:</translation>
         <translation>E55-crosstrainer</translation>
     </message>
     <message>
+        <source>Console weight in kg</source>
+        <translation>Gewicht op console in kg</translation>
+    </message>
+    <message>
+        <source>Turn on if the console shows your weight in kg. QZ then sends your weight in kg instead of pounds when it connects.</source>
+        <translation>Zet aan als de console je gewicht in kg toont. QZ stuurt je gewicht dan bij het verbinden in kg in plaats van in pond.</translation>
+    </message>
+    <message>
         <source>iConcept Elliptical Options</source>
         <translation>iConcept-crosstraineropties</translation>
     </message>

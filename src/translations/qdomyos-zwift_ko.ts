@@ -7754,6 +7754,14 @@ Please enter it below:</source>
         <translation>E55 일립티컬</translation>
     </message>
     <message>
+        <source>Console weight in kg</source>
+        <translation>콘솔 체중 단위 kg</translation>
+    </message>
+    <message>
+        <source>Turn on if the console shows your weight in kg. QZ then sends your weight in kg instead of pounds when it connects.</source>
+        <translation>콘솔이 체중을 kg로 표시하면 켜세요. 그러면 QZ가 연결할 때 체중을 파운드 대신 kg로 보냅니다.</translation>
+    </message>
+    <message>
         <source>iConcept Elliptical Options</source>
         <translation>iConcept 일립티컬 옵션</translation>
     </message>

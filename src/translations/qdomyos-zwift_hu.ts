@@ -7706,6 +7706,14 @@ Please enter it below:</source>
         <translation>E55 elliptikus tréner</translation>
     </message>
     <message>
+        <source>Console weight in kg</source>
+        <translation>Konzol testsúly kg-ban</translation>
+    </message>
+    <message>
+        <source>Turn on if the console shows your weight in kg. QZ then sends your weight in kg instead of pounds when it connects.</source>
+        <translation>Kapcsolja be, ha a konzol kg-ban mutatja a testsúlyt. A QZ ekkor csatlakozáskor kg-ban küldi a testsúlyt font helyett.</translation>
+    </message>
+    <message>
         <source>iConcept Elliptical Options</source>
         <translation>iConcept elliptikus tréner beállításai</translation>
     </message>

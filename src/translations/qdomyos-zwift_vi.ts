@@ -7534,6 +7534,14 @@ Vui lòng nhập mã bên dưới:</translation>
         <translation>Máy elip E55</translation>
     </message>
     <message>
+        <source>Console weight in kg</source>
+        <translation>Cân nặng trên bảng điều khiển theo kg</translation>
+    </message>
+    <message>
+        <source>Turn on if the console shows your weight in kg. QZ then sends your weight in kg instead of pounds when it connects.</source>
+        <translation>Bật nếu bảng điều khiển hiển thị cân nặng theo kg. Khi đó QZ gửi cân nặng theo kg thay vì pound lúc kết nối.</translation>
+    </message>
+    <message>
         <source>iConcept Elliptical Options</source>
         <translation>Tùy chọn máy elip iConcept</translation>
     </message>

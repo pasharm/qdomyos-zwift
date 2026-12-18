@@ -7534,6 +7534,14 @@ Syötä se alle:</translation>
         <translation>E55-crosstrainer</translation>
     </message>
     <message>
+        <source>Console weight in kg</source>
+        <translation>Konsolin paino kiloina</translation>
+    </message>
+    <message>
+        <source>Turn on if the console shows your weight in kg. QZ then sends your weight in kg instead of pounds when it connects.</source>
+        <translation>Ota käyttöön, jos konsoli näyttää painon kiloina. QZ lähettää silloin painon yhdistäessään kiloina eikä paunoina.</translation>
+    </message>
+    <message>
         <source>iConcept Elliptical Options</source>
         <translation>iConcept-crosstrainerin asetukset</translation>
     </message>

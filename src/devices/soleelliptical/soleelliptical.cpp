@@ -428,6 +428,15 @@ double soleelliptical::GetDistanceFromPacket(const QByteArray &packet) {
     return data;
 }
 
+uint8_t soleelliptical::userDataWeight(double weightKg, bool consoleKg) {
+    double weight = consoleKg ? weightKg : weightKg * 2.20462;
+    if (weight < 0)
+        weight = 0;
+    else if (weight > 255)
+        weight = 255;
+    return (uint8_t)weight;
+}
+
 void soleelliptical::btinit(bool startTape) {
 
     QSettings settings;
@@ -446,7 +455,10 @@ void soleelliptical::btinit(bool startTape) {
         uint8_t initData7[] = {0x5b, 0x02, 0x03, 0x04, 0x5d};
 
         initData3[4] = settings.value(QZSettings::age, QZSettings::default_age).toUInt();
-        initData3[6] = settings.value(QZSettings::weight, QZSettings::default_weight).toFloat() * 2.20462;
+        initData3[6] = userDataWeight(
+            settings.value(QZSettings::weight, QZSettings::default_weight).toFloat(),
+            settings.value(QZSettings::sole_elliptical_weight_kg, QZSettings::default_sole_elliptical_weight_kg)
+                .toBool());
 
         writeCharacteristic(initData1, sizeof(initData1), QStringLiteral("init"));
         writeCharacteristic(initData1, sizeof(initData1), QStringLiteral("init"));

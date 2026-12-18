@@ -7534,6 +7534,14 @@ Please enter it below:</source>
         <translation>เครื่องเดินวงรี E55</translation>
     </message>
     <message>
+        <source>Console weight in kg</source>
+        <translation>น้ำหนักบนคอนโซลเป็นกก.</translation>
+    </message>
+    <message>
+        <source>Turn on if the console shows your weight in kg. QZ then sends your weight in kg instead of pounds when it connects.</source>
+        <translation>เปิดหากคอนโซลแสดงน้ำหนักเป็นกก. จากนั้น QZ จะส่งน้ำหนักเป็นกก. แทนปอนด์เมื่อเชื่อมต่อ</translation>
+    </message>
+    <message>
         <source>iConcept Elliptical Options</source>
         <translation>ตัวเลือก​เครื่องเดินวงรี iConcept</translation>
     </message>

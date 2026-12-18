@@ -7754,6 +7754,14 @@ Wprowadź go poniżej:</translation>
         <translation>Orbitrek E55</translation>
     </message>
     <message>
+        <source>Console weight in kg</source>
+        <translation>Masa ciała na konsoli w kg</translation>
+    </message>
+    <message>
+        <source>Turn on if the console shows your weight in kg. QZ then sends your weight in kg instead of pounds when it connects.</source>
+        <translation>Włącz, jeśli konsola pokazuje masę ciała w kg. QZ wysyła wtedy przy połączeniu masę ciała w kg zamiast w funtach.</translation>
+    </message>
+    <message>
         <source>iConcept Elliptical Options</source>
         <translation>Opcje orbitreka iConcept</translation>
     </message>

@@ -8107,6 +8107,14 @@ Bitte geben Sie ihn unten ein:</translation>
         <translation>E55 Crosstrainer</translation>
     </message>
     <message>
+        <source>Console weight in kg</source>
+        <translation>Konsole zeigt Gewicht in kg</translation>
+    </message>
+    <message>
+        <source>Turn on if the console shows your weight in kg. QZ then sends your weight in kg instead of pounds when it connects.</source>
+        <translation>Aktivieren, wenn die Konsole das Gewicht in kg anzeigt. QZ sendet das Gewicht beim Verbinden dann in kg statt in Pfund.</translation>
+    </message>
+    <message>
         <source>iConcept Elliptical Options</source>
         <translation>iConcept Crosstrainer Optionen</translation>
     </message>

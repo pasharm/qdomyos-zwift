@@ -7534,6 +7534,14 @@ Masukkan kode di bawah:</translation>
         <translation>Eliptikal E55</translation>
     </message>
     <message>
+        <source>Console weight in kg</source>
+        <translation>Berat di konsol dalam kg</translation>
+    </message>
+    <message>
+        <source>Turn on if the console shows your weight in kg. QZ then sends your weight in kg instead of pounds when it connects.</source>
+        <translation>Aktifkan jika konsol menampilkan berat badan dalam kg. QZ lalu mengirim berat badan dalam kg, bukan pon, saat terhubung.</translation>
+    </message>
+    <message>
         <source>iConcept Elliptical Options</source>
         <translation>Opsi eliptikal iConcept</translation>
     </message>

@@ -7534,6 +7534,14 @@ Please enter it below:</source>
         <translation>Ελλειπτικό E55</translation>
     </message>
     <message>
+        <source>Console weight in kg</source>
+        <translation>Βάρος κονσόλας σε kg</translation>
+    </message>
+    <message>
+        <source>Turn on if the console shows your weight in kg. QZ then sends your weight in kg instead of pounds when it connects.</source>
+        <translation>Ενεργοποιήστε το αν η κονσόλα δείχνει το βάρος σας σε kg. Τότε το QZ στέλνει το βάρος σε kg αντί για λίβρες κατά τη σύνδεση.</translation>
+    </message>
+    <message>
         <source>iConcept Elliptical Options</source>
         <translation>Επιλογές ελλειπτικού iConcept</translation>
     </message>

@@ -7754,6 +7754,14 @@ Zadejte ho níže:</translation>
         <translation>Eliptický trenažér E55</translation>
     </message>
     <message>
+        <source>Console weight in kg</source>
+        <translation>Hmotnost na konzoli v kg</translation>
+    </message>
+    <message>
+        <source>Turn on if the console shows your weight in kg. QZ then sends your weight in kg instead of pounds when it connects.</source>
+        <translation>Zapněte, pokud konzole zobrazuje hmotnost v kg. QZ pak při připojení posílá hmotnost v kg místo v librách.</translation>
+    </message>
+    <message>
         <source>iConcept Elliptical Options</source>
         <translation>Možnosti eliptického trenažéru iConcept</translation>
     </message>
