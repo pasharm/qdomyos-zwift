@@ -1114,7 +1114,10 @@ static NodeData nodeData(jint objectId) {
     data.focusable = state.focusable || (iface->role() == QAccessible::StaticText && !data.description.isEmpty() &&
                                          !insideActionable(iface) && !coveredByActionable(iface, data.description));
     data.focused = state.focused;
-    data.visible = !state.invisible;
+    // Under an open modal popup nothing is visible to TalkBack either, as in Qt 6.12.1 (qtbase c33aab9c6b,
+    // QTBUG-140200): TalkBack reads its cached nodes again by id when the popup opens, Qt 5.15 gives the
+    // page's nodes under the popup as visible, and the next swipe from the popup went to one of them
+    data.visible = !state.invisible && reachable;
     QQuickItem *item = qobject_cast<QQuickItem *>(iface->object());
     data.editableText = iface->role() == QAccessible::EditableText && state.editable && !state.readOnly &&
                         (!item || item->isEnabled());

@@ -487,12 +487,6 @@ public class CustomQtActivity extends QtActivity {
                     if (!onScreen(first)) {
                         return;
                     }
-                    // The node TalkBack is on is under the popup now: its focus is cleared first, as Qt 6
-                    // does for a focused node that hides (qtbase f6ddb3e921). A focus on another node sends
-                    // Qt's focused event only (QtAccessibilityDelegate.java v5.15.0:365-369), the old node
-                    // is cleared by Android's view root, and with TalkBack on a node as large as the window
-                    // (its first touch after the start) it was not on Android 11: TalkBack's next swipes
-                    // went from the old node to the header under the open list
                     // TEMP-LOG: T-265 focus on the window and an open list
                     String rootFocus;
                     try {
@@ -506,9 +500,6 @@ public class CustomQtActivity extends QtActivity {
                     Log.d("QZA11y", "popupOpened popup=" + popup + " first=" + first + " focusedId=" + focusedId
                             + " hostFocused=" + host.isAccessibilityFocused() + " rootFocus=" + rootFocus);
                     logNodesUntil = SystemClock.uptimeMillis() + 8000;
-                    if (focusedId != NO_FOCUS && focusedId != first) {
-                        performAction(focusedId, AccessibilityNodeInfo.ACTION_CLEAR_ACCESSIBILITY_FOCUS, null);
-                    }
                     performAction(first, AccessibilityNodeInfo.ACTION_ACCESSIBILITY_FOCUS, null);
                 }
             });
