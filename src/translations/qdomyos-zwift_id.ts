@@ -5149,8 +5149,8 @@ Tidak: QZ tetap memperlakukannya sebagai treadmill dan tidak akan bertanya lagi 
         <translation>Bagikan file FIT</translation>
     </message>
     <message>
-        <source>Unlock tiles</source>
-        <translation>Buka kunci ubin</translation>
+        <source>Edit tiles</source>
+        <translation>Edit ubin</translation>
     </message>
     <message>
         <source>Lock tiles</source>
@@ -5231,6 +5231,10 @@ Tidak: QZ tetap memperlakukannya sebagai treadmill dan tidak akan bertanya lagi 
     <message>
         <source>Please choose a file</source>
         <translation>Pilih file</translation>
+    </message>
+    <message>
+        <source>More options</source>
+        <translation>Opsi lainnya</translation>
     </message>
     <message>
         <source>Disconnect from Strava</source>

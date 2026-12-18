@@ -5149,8 +5149,8 @@ No: QZ el manté com a cinta de córrer i no ho tornarà a preguntar (la bicicle
         <translation>Comparteix el fitxer FIT</translation>
     </message>
     <message>
-        <source>Unlock tiles</source>
-        <translation>Desbloca les rajoles</translation>
+        <source>Edit tiles</source>
+        <translation>Edita les rajoles</translation>
     </message>
     <message>
         <source>Lock tiles</source>
@@ -5231,6 +5231,10 @@ No: QZ el manté com a cinta de córrer i no ho tornarà a preguntar (la bicicle
     <message>
         <source>Please choose a file</source>
         <translation>Tria un fitxer</translation>
+    </message>
+    <message>
+        <source>More options</source>
+        <translation>Més opcions</translation>
     </message>
     <message>
         <source>Disconnect from Strava</source>

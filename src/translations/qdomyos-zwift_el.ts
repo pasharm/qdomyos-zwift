@@ -5149,8 +5149,8 @@ No: QZ keeps it as a treadmill and won&apos;t ask again (a bike can still be set
         <translation>Κοινοποίηση αρχείου FIT</translation>
     </message>
     <message>
-        <source>Unlock tiles</source>
-        <translation>Ξεκλείδωμα πλακιδίων</translation>
+        <source>Edit tiles</source>
+        <translation>Επεξεργασία πλακιδίων</translation>
     </message>
     <message>
         <source>Lock tiles</source>
@@ -5231,6 +5231,10 @@ No: QZ keeps it as a treadmill and won&apos;t ask again (a bike can still be set
     <message>
         <source>Please choose a file</source>
         <translation>Επιλέξτε ένα αρχείο</translation>
+    </message>
+    <message>
+        <source>More options</source>
+        <translation>Περισσότερες επιλογές</translation>
     </message>
     <message>
         <source>Disconnect from Strava</source>

@@ -5149,8 +5149,8 @@ Không: QZ giữ thiết bị là máy chạy bộ và sẽ không hỏi lại (
         <translation>Chia sẻ tệp FIT</translation>
     </message>
     <message>
-        <source>Unlock tiles</source>
-        <translation>Mở khóa các ô</translation>
+        <source>Edit tiles</source>
+        <translation>Chỉnh sửa các ô</translation>
     </message>
     <message>
         <source>Lock tiles</source>
@@ -5231,6 +5231,10 @@ Không: QZ giữ thiết bị là máy chạy bộ và sẽ không hỏi lại (
     <message>
         <source>Please choose a file</source>
         <translation>Vui lòng chọn tệp</translation>
+    </message>
+    <message>
+        <source>More options</source>
+        <translation>Tùy chọn khác</translation>
     </message>
     <message>
         <source>Disconnect from Strava</source>
