@@ -476,16 +476,26 @@ public class CustomQtActivity extends QtActivity {
                     if (!onScreen(first)) {
                         return;
                     }
-                    // TalkBack's focus on the whole window (the host view: a first touch soon after the
-                    // start lands there): the host keeps its own focus when a node inside it takes the
-                    // focus, as ViewRootImpl clears the focus of the host only for another view (Android 11
-                    // ViewRootImpl.java:4532-4536; Qt's delegate does not either, still so in qtbase dev of 12.2026),
-                    // and TalkBack's second swipe went from the open list to the header under it
+                    // The node TalkBack is on is under the popup now: its focus is cleared first, as Qt 6
+                    // does for a focused node that hides (qtbase f6ddb3e921). A focus on another node sends
+                    // Qt's focused event only (QtAccessibilityDelegate.java v5.15.0:365-369), the old node
+                    // is cleared by Android's view root, and with TalkBack on a node as large as the window
+                    // (its first touch after the start) it was not on Android 11: TalkBack's next swipes
+                    // went from the old node to the header under the open list
                     // TEMP-LOG: T-265 focus on the window and an open list
+                    String rootFocus;
+                    try {
+                        Object root = host.getRootView().getParent();
+                        Object node = root.getClass().getMethod("getAccessibilityFocusedVirtualView").invoke(root);
+                        rootFocus = node == null ? "null"
+                                : String.valueOf(((AccessibilityNodeInfo) node).getContentDescription());
+                    } catch (Throwable t) {
+                        rootFocus = "err " + t;
+                    }
                     Log.d("QZA11y", "popupOpened popup=" + popup + " first=" + first + " focusedId=" + focusedId
-                            + " hostFocused=" + host.isAccessibilityFocused());
-                    if (focusedId == NO_FOCUS && host.isAccessibilityFocused()) {
-                        host.performAccessibilityAction(AccessibilityNodeInfo.ACTION_CLEAR_ACCESSIBILITY_FOCUS, null);
+                            + " hostFocused=" + host.isAccessibilityFocused() + " rootFocus=" + rootFocus);
+                    if (focusedId != NO_FOCUS && focusedId != first) {
+                        performAction(focusedId, AccessibilityNodeInfo.ACTION_CLEAR_ACCESSIBILITY_FOCUS, null);
                     }
                     performAction(first, AccessibilityNodeInfo.ACTION_ACCESSIBILITY_FOCUS, null);
                 }
