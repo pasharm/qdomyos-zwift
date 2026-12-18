@@ -1205,7 +1205,10 @@ static jintArray childIdListForAccessibleObject(JNIEnv *env, jclass, jint object
     const QVector<jint> ids = runOnQtThread(QVector<jint>(), [objectId] {
         QVector<jint> ids;
         QAccessibleInterface *iface = interfaceFromId(objectId);
-        if (iface && iface->isValid()) {
+        // TEMP: T-265 candidate 5 - a node under an open modal popup has no children either: TalkBack
+        // walked the cached page under a popup (a page of 731 nodes) for seconds after the popup opened,
+        // and a swipe in that time went on from where the focus had been on the page
+        if (iface && iface->isValid() && isReachable(iface)) {
             const QVector<QAccessibleInterface *> children = reachableChildren(iface);
             for (QAccessibleInterface *child : children)
                 ids.append(jint(QAccessible::uniqueId(child)));
