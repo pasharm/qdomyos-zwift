@@ -314,6 +314,16 @@ public class CustomQtActivity extends QtActivity {
         @Override
         public AccessibilityNodeInfo createAccessibilityNodeInfo(int virtualViewId) {
             AccessibilityNodeInfo node = qt.createAccessibilityNodeInfo(virtualViewId);
+            // TEMP: T-265 candidate 7 - while a modal popup is open, a node outside it (not visible to
+            // the user, main.cpp nodeData) is not given at all: TalkBack's cached nodes of the page
+            // under the popup fail to refresh and drop out of its traversal
+            if (node != null && virtualViewId != View.NO_ID && !popupOpeners.isEmpty() && !node.isVisibleToUser()) {
+                if (SystemClock.uptimeMillis() < logNodesUntil) {
+                    Log.d("QZA11y", "node id=" + virtualViewId + " dropped cd=" + node.getContentDescription());
+                }
+                node.recycle();
+                return null;
+            }
             if (node != null && virtualViewId != View.NO_ID && node.isScrollable() && node.getChildCount() == 0) {
                 node.setClassName("android.widget.SeekBar");
             }
