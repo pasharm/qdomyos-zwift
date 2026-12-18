@@ -38,8 +38,9 @@ jobs:
   ios-cloud-sim:
     runs-on: macos-15-intel
     # the build up to 111 min on macos-15-intel (T-782 lesson 3) + two walks (home, Settings, Changed, a scroll -
-    # up to ~30 min each on x86_64: the tree of the home page comes in 188-1442 s) + 20 %: (111 + 60) * 1.2
-    timeout-minutes: 210
+    # up to ~30 min each on x86_64: the tree of the home page comes in 188-1442 s) + 20 %: (111 + 60) * 1.2;
+    # 18.12 the build alone took 91 + 118+ min, so 300 as on test/t1070-ios
+    timeout-minutes: 300
     env:
       BUILD: ${{ inputs.app_run == '' }}
     steps:
