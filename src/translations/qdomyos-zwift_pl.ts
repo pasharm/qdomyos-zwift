@@ -4822,6 +4822,11 @@ Przy pierwszym uruchomieniu może to chwilę potrwać.</translation>
         <source>Bluetooth is off</source>
         <translation>Bluetooth jest wyłączony</translation>
     </message>
+    <message>
+        <source>BLACK SCREEN</source>
+        <extracomment>Button tile on the home page: covers QZ with a black layer during a workout (OLED screens); press and hold anywhere to remove it</extracomment>
+        <translation>CZARNY EKRAN</translation>
+    </message>
 </context>
 <context>
     <name>main</name>
@@ -5432,6 +5437,10 @@ Otworzyć ekran uprawnienia?</translation>
     <message>
         <source>Done</source>
         <translation>Gotowe</translation>
+    </message>
+    <message>
+        <source>Black screen</source>
+        <translation>Czarny ekran</translation>
     </message>
 </context>
 <context>
@@ -10458,6 +10467,14 @@ Domyślnie: A = -0.96, B = 1.33</translation>
     <message>
         <source>km/h</source>
         <translation>km/h</translation>
+    </message>
+    <message>
+        <source>Black screen</source>
+        <translation>Czarny ekran</translation>
+    </message>
+    <message>
+        <source>A button tile that covers QZ with a black layer during a workout, for OLED screens. Press and hold anywhere for 1.5 seconds to remove it; it also goes away on Stop and at the end of a training program.</source>
+        <translation>Kafelek-przycisk, który podczas treningu zakrywa QZ czarną warstwą, do ekranów OLED. Przytrzymaj w dowolnym miejscu przez 1.5 sekundy, aby ją usunąć; znika też po naciśnięciu Stop i na końcu programu treningowego.</translation>
     </message>
 </context>
 <context>

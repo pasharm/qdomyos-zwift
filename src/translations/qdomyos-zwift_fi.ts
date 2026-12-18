@@ -4817,6 +4817,11 @@ This may take a few moments on first startup.</source>
         <source>Bluetooth is off</source>
         <translation>Bluetooth on pois päältä</translation>
     </message>
+    <message>
+        <source>BLACK SCREEN</source>
+        <extracomment>Button tile on the home page: covers QZ with a black layer during a workout (OLED screens); press and hold anywhere to remove it</extracomment>
+        <translation>MUSTA NÄYTTÖ</translation>
+    </message>
 </context>
 <context>
     <name>main</name>
@@ -5424,6 +5429,10 @@ Avataanko käyttöoikeusnäyttö?</translation>
     <message>
         <source>Done</source>
         <translation>Valmis</translation>
+    </message>
+    <message>
+        <source>Black screen</source>
+        <translation>Musta näyttö</translation>
     </message>
 </context>
 <context>
@@ -10462,6 +10471,14 @@ Oletus: A = -0.96, B = 1.33</translation>
     <message>
         <source>Shows Heart Rate Variability (HRV) from a compatible heart rate belt. Displays RMSSD value in milliseconds.</source>
         <translation>Näyttää sykevälivaihtelun (HRV) yhteensopivasta sykevyöstä. Arvo on RMSSD millisekunteina.</translation>
+    </message>
+    <message>
+        <source>Black screen</source>
+        <translation>Musta näyttö</translation>
+    </message>
+    <message>
+        <source>A button tile that covers QZ with a black layer during a workout, for OLED screens. Press and hold anywhere for 1.5 seconds to remove it; it also goes away on Stop and at the end of a training program.</source>
+        <translation>Painikeruutu, joka peittää QZ:n mustalla tasolla harjoituksen aikana, OLED-näyttöjä varten. Poista se painamalla mitä tahansa kohtaa pitkään 1.5 sekunnin ajan; se katoaa myös Pysäytä-painikkeesta ja harjoitusohjelman päättyessä.</translation>
     </message>
 </context>
 <context>

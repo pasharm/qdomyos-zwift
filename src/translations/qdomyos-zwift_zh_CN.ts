@@ -4834,6 +4834,11 @@ This may take a few moments on first startup.</source>
         <source>Bluetooth is off</source>
         <translation>蓝牙已关闭</translation>
     </message>
+    <message>
+        <source>BLACK SCREEN</source>
+        <extracomment>Button tile on the home page: covers QZ with a black layer during a workout (OLED screens); press and hold anywhere to remove it</extracomment>
+        <translation>黑屏</translation>
+    </message>
 </context>
 <context>
     <name>main</name>
@@ -5444,6 +5449,10 @@ Open the permission screen?</source>
     <message>
         <source>Done</source>
         <translation>完成</translation>
+    </message>
+    <message>
+        <source>Black screen</source>
+        <translation>黑屏</translation>
     </message>
 </context>
 <context>
@@ -10534,6 +10543,14 @@ Default: A = -0.96, B = 1.33</source>
     <message>
         <source>Shows Heart Rate Variability (HRV) from a compatible heart rate belt. Displays RMSSD value in milliseconds.</source>
         <translation>显示来自兼容心率带的心率变异性 (HRV)。显示 RMSSD 值（毫秒）。</translation>
+    </message>
+    <message>
+        <source>Black screen</source>
+        <translation>黑屏</translation>
+    </message>
+    <message>
+        <source>A button tile that covers QZ with a black layer during a workout, for OLED screens. Press and hold anywhere for 1.5 seconds to remove it; it also goes away on Stop and at the end of a training program.</source>
+        <translation>按钮卡片：训练时用黑色图层覆盖 QZ，适用于 OLED 屏幕。在任意位置长按 1.5 秒即可移除；按“停止”或训练计划结束时也会消失。</translation>
     </message>
 </context>
 <context>
