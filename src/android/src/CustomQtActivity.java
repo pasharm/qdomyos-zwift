@@ -330,11 +330,18 @@ public class CustomQtActivity extends QtActivity {
 
         @Override
         public AccessibilityNodeInfo findFocus(int focus) {
-            return qt.findFocus(focus);
+            AccessibilityNodeInfo found = qt.findFocus(focus);
+            // TEMP-LOG: T-265 focus on the window and an open list
+            Log.d("QZA11y", "findFocus " + focus + " -> " + (found == null ? "null" : found.getContentDescription())
+                    + " hostFocused=" + host.isAccessibilityFocused() + " focusedId=" + focusedId);
+            return found;
         }
 
         @Override
         public boolean performAction(int virtualViewId, int action, Bundle arguments) {
+            // TEMP-LOG: T-265 focus on the window and an open list
+            Log.d("QZA11y", "performAction id=" + virtualViewId + " action=" + action
+                    + " hostFocused=" + host.isAccessibilityFocused() + " focusedId=" + focusedId);
             if (action == AccessibilityNodeInfo.ACTION_CLICK && virtualViewId != View.NO_ID) {
                 boolean pressed;
                 // the name TalkBack has for the node, to tell one the press changes at once
@@ -474,6 +481,9 @@ public class CustomQtActivity extends QtActivity {
                     // focus, as ViewRootImpl clears the focus of the host only for another view (Android 11
                     // ViewRootImpl.java:4532-4536; Qt's delegate does not either, still so in qtbase dev of 12.2026),
                     // and TalkBack's second swipe went from the open list to the header under it
+                    // TEMP-LOG: T-265 focus on the window and an open list
+                    Log.d("QZA11y", "popupOpened popup=" + popup + " first=" + first + " focusedId=" + focusedId
+                            + " hostFocused=" + host.isAccessibilityFocused());
                     if (focusedId == NO_FOCUS && host.isAccessibilityFocused()) {
                         host.performAccessibilityAction(AccessibilityNodeInfo.ACTION_CLEAR_ACCESSIBILITY_FOCUS, null);
                     }
