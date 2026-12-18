@@ -516,28 +516,27 @@ log_n() {
 
 # gpx_case <case>: modern, a GPX route - Map in the menu, the map page from it, Back home
 gpx_case() {
-  local c=$1 t0 i
+  local c=$1 t0
   # shellcheck disable=SC2086
-  start_case "$c" $CONF_D ui_modern=true || return 1
+  # continuous_moving: the fake treadmill stands at 0 and trainprogram::scheduler returns before its first tick
+  # (the one that emits changeGeoPosition) at zero speed without it - no position, "coordinate is NOT valid"
+  # shellcheck disable=SC2086
+  start_case "$c" $CONF_D ui_modern=true continuous_moving=true || return 1
   put_gpx
   open_drawer '^Open GPX$' && tap_ui '^Open GPX$' '^Other folders$' || { shot "$c-0-no-list" now; return 1; }
   emu_sleep 3
-  # a tap on the card selects the route (its Open button shows), Open loads it (GPXList.qml gpxCard.activate)
-  tap_ui "^$GPX\$" '^Open$' 20 || { shot "$c-0-no-route" now; return 1; }
+  dump
   t0=$(dev_now)
-  find_ui '^Open$' || { fail "$c: no Open on the selected route ($EMU_WHY)"; return 1; }
-  set -- "$c" $EMU_AT
-  say "tap Open at $2 $3"
-  adb shell input tap "$2" "$3" < /dev/null > /dev/null 2>&1
-  emu_sleep 4
+  # the modern list makes its first file current by itself (no currentIndex: -1; dumps of t537
+  # hm-gpxl-1-rest.xml have Open before any tap), else a tap on the card selects it; Open loads the route and
+  # main.qml (drawerAction "opengpx") pops the list - the home page
+  if ! find_ui '^Open$'; then
+    tap_ui "^$GPX\$" '^Open$' 20 || { shot "$c-0-no-route" now; return 1; }
+  fi
+  tap_ui '^Open$' "$MORE_RX" 20 || { shot "$c-0-not-loaded" now; return 1; }
   shot "$c-1-loaded"
   if [ "$(log_n gpx_open_clicked "$t0")" -ge 1 ]; then say "check $c-1-loaded: the route loaded (log gpx_open_clicked): OK"
   else fail "check $c-1-loaded: no gpx_open_clicked after Open"; return 1; fi
-  # back to the home page (the list is an inner page)
-  for i in 1 2; do
-    adb shell input keyevent 4 < /dev/null > /dev/null 2>&1
-    wait_ui "$MORE_RX" 10 && break
-  done
   # the workout started by the route (trainprogram_autostart_requested): its first position comes with a tick
   emu_sleep 8
   shot "$c-2-home"
@@ -551,9 +550,8 @@ gpx_case() {
   else fail "check $c-4-map: no 'coordinate is valid for map' after Map ($(log_n 'coordinate is NOT valid' "$t0") NOT valid)"; fi
   expect_not "$c-4-map" "$MORE_RX" "the map page: no '⋮' (an inner page)"
   webview_n "$c-4-map" 1 "the map page: its WebView"
-  say "$c: Android Back from the map"
-  adb shell input keyevent 4 < /dev/null > /dev/null 2>&1
-  wait_ui "$MORE_RX" 20 || fail "$c: no '⋮' after Back from the map ($EMU_WHY)"
+  # the Back arrow of the bar, not KEYCODE_BACK (qz.sh back_to, T-424)
+  back_to "$MORE_RX" 20 || fail "$c: no '⋮' after Back from the map ($EMU_WHY)"
   shot "$c-5-home"
 }
 
