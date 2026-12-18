@@ -231,7 +231,9 @@ public class CustomQtActivity extends QtActivity {
         AccessibilityEvent event = AccessibilityEvent.obtain(AccessibilityEvent.TYPE_WINDOW_CONTENT_CHANGED);
         event.setContentChangeTypes(AccessibilityEvent.CONTENT_CHANGE_TYPE_SUBTREE);
         view.onInitializeAccessibilityEvent(event);
-        parent.requestSendAccessibilityEvent(view, event);
+        boolean sent = parent.requestSendAccessibilityEvent(view, event);
+        // TEMP-LOG: T-265
+        Log.d("QZA11y", "treeChanged sent=" + sent);
     }
 
     // Qt's accessibility view, with its node provider wrapped in ScrollToFocusProvider. Qt sets
@@ -320,8 +322,17 @@ public class CustomQtActivity extends QtActivity {
                 focusedNameId = virtualViewId;
                 focusedName = text == null || text.length() == 0 ? null : text.toString();
             }
+            // TEMP-LOG: T-265 what TalkBack reads after a popup opened
+            if (SystemClock.uptimeMillis() < logNodesUntil) {
+                Log.d("QZA11y", "node id=" + virtualViewId + (node == null ? " null" : " children=" + node.getChildCount()
+                        + " class=" + node.getClassName() + " cd=" + node.getContentDescription()
+                        + " visible=" + node.isVisibleToUser()));
+            }
             return node;
         }
+
+        // TEMP-LOG: T-265
+        long logNodesUntil = 0;
 
         @Override
         public List<AccessibilityNodeInfo> findAccessibilityNodeInfosByText(String text, int virtualViewId) {
@@ -494,6 +505,7 @@ public class CustomQtActivity extends QtActivity {
                     }
                     Log.d("QZA11y", "popupOpened popup=" + popup + " first=" + first + " focusedId=" + focusedId
                             + " hostFocused=" + host.isAccessibilityFocused() + " rootFocus=" + rootFocus);
+                    logNodesUntil = SystemClock.uptimeMillis() + 8000;
                     if (focusedId != NO_FOCUS && focusedId != first) {
                         performAction(focusedId, AccessibilityNodeInfo.ACTION_CLEAR_ACCESSIBILITY_FOCUS, null);
                     }
