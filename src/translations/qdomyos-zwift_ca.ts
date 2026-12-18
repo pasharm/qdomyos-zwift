@@ -4802,6 +4802,11 @@ This may take a few moments on first startup.</source>
         <source>Bluetooth is off</source>
         <translation>El Bluetooth està desactivat</translation>
     </message>
+    <message>
+        <source>BLACK SCREEN</source>
+        <extracomment>Button tile on the home page: covers QZ with a black layer during a workout (OLED screens); press and hold anywhere to remove it</extracomment>
+        <translation>PANTALLA NEGRA</translation>
+    </message>
 </context>
 <context>
     <name>main</name>
@@ -5377,6 +5382,10 @@ Si tries No, QZ activa Protocol sense diàmetre de roda (Configuració &gt; Opci
     <message>
         <source>Done</source>
         <translation>Fet</translation>
+    </message>
+    <message>
+        <source>Black screen</source>
+        <translation>Pantalla negra</translation>
     </message>
 </context>
 <context>
@@ -10415,6 +10424,14 @@ Per defecte: A = -0.96, B = 1.33</translation>
     <message>
         <source>Shows Heart Rate Variability (HRV) from a compatible heart rate belt. Displays RMSSD value in milliseconds.</source>
         <translation>Mostra la variabilitat de la freqüència cardíaca (HRV) d’una banda de pit compatible. Mostra el valor RMSSD en mil·lisegons.</translation>
+    </message>
+    <message>
+        <source>Black screen</source>
+        <translation>Pantalla negra</translation>
+    </message>
+    <message>
+        <source>A button tile that covers QZ with a black layer during a workout, for OLED screens. Press and hold anywhere for 1.5 seconds to remove it; it also goes away on Stop and at the end of a training program.</source>
+        <translation>Rajola de botó que cobreix QZ amb una capa negra durant l’entrenament, per a pantalles OLED. Mantén premut a qualsevol lloc durant 1.5 segons per treure-la; també desapareix amb Atura i en acabar un programa d’entrenament.</translation>
     </message>
 </context>
 <context>

@@ -4802,6 +4802,11 @@ This may take a few moments on first startup.</source>
         <source>Bluetooth is off</source>
         <translation>藍牙已關閉</translation>
     </message>
+    <message>
+        <source>BLACK SCREEN</source>
+        <extracomment>Button tile on the home page: covers QZ with a black layer during a workout (OLED screens); press and hold anywhere to remove it</extracomment>
+        <translation>黑色螢幕</translation>
+    </message>
 </context>
 <context>
     <name>main</name>
@@ -5377,6 +5382,10 @@ No: QZ turns on Without Wheel Diameter Protocol (Settings &gt; Bike Options &gt;
     <message>
         <source>Done</source>
         <translation>完成</translation>
+    </message>
+    <message>
+        <source>Black screen</source>
+        <translation>黑色螢幕</translation>
     </message>
 </context>
 <context>
@@ -10415,6 +10424,14 @@ Stryd 感測器請使用：A = -0.96, B = 1.33
     <message>
         <source>Shows Heart Rate Variability (HRV) from a compatible heart rate belt. Displays RMSSD value in milliseconds.</source>
         <translation>顯示來自相容心率帶的心率變異性（HRV），以毫秒顯示 RMSSD 值。</translation>
+    </message>
+    <message>
+        <source>Black screen</source>
+        <translation>黑色螢幕</translation>
+    </message>
+    <message>
+        <source>A button tile that covers QZ with a black layer during a workout, for OLED screens. Press and hold anywhere for 1.5 seconds to remove it; it also goes away on Stop and at the end of a training program.</source>
+        <translation>按鈕資訊磚：訓練時以黑色圖層覆蓋 QZ，適用於 OLED 螢幕。在任意位置長按 1.5 秒即可移除；按下「停止」或訓練計畫結束時也會消失。</translation>
     </message>
 </context>
 <context>

@@ -4810,6 +4810,11 @@ This may take a few moments on first startup.</source>
         <source>Bluetooth is off</source>
         <translation>Bluetooth выключен</translation>
     </message>
+    <message>
+        <source>BLACK SCREEN</source>
+        <extracomment>Button tile on the home page: covers QZ with a black layer during a workout (OLED screens); press and hold anywhere to remove it</extracomment>
+        <translation>ЧЁРНЫЙ ЭКРАН</translation>
+    </message>
 </context>
 <context>
     <name>main</name>
@@ -5388,6 +5393,10 @@ No: QZ turns on Without Wheel Diameter Protocol (Settings &gt; Bike Options &gt;
     <message>
         <source>Done</source>
         <translation>Готово</translation>
+    </message>
+    <message>
+        <source>Black screen</source>
+        <translation>Чёрный экран</translation>
     </message>
 </context>
 <context>
@@ -10426,6 +10435,14 @@ Default: A = -0.96, B = 1.33</source>
     <message>
         <source>Shows Heart Rate Variability (HRV) from a compatible heart rate belt. Displays RMSSD value in milliseconds.</source>
         <translation>Показывает вариабельность сердечного ритма (HRV) с совместимого нагрудного пульсометра. Значение RMSSD в миллисекундах.</translation>
+    </message>
+    <message>
+        <source>Black screen</source>
+        <translation>Чёрный экран</translation>
+    </message>
+    <message>
+        <source>A button tile that covers QZ with a black layer during a workout, for OLED screens. Press and hold anywhere for 1.5 seconds to remove it; it also goes away on Stop and at the end of a training program.</source>
+        <translation>Плитка-кнопка: во время тренировки закрывает QZ чёрным слоем, для экранов OLED. Чтобы убрать слой, нажмите в любом месте и удерживайте 1.5 секунды; он исчезает и по кнопке «Стоп», и в конце программы тренировки.</translation>
     </message>
 </context>
 <context>

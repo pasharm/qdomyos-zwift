@@ -4810,6 +4810,11 @@ Při prvním spuštění to může chvíli trvat.</translation>
         <source>Bluetooth is off</source>
         <translation>Bluetooth je vypnuté</translation>
     </message>
+    <message>
+        <source>BLACK SCREEN</source>
+        <extracomment>Button tile on the home page: covers QZ with a black layer during a workout (OLED screens); press and hold anywhere to remove it</extracomment>
+        <translation>ČERNÁ OBRAZOVKA</translation>
+    </message>
 </context>
 <context>
     <name>main</name>
@@ -5388,6 +5393,10 @@ Povolit QZ tuto hodnotu měnit?
     <message>
         <source>Done</source>
         <translation>Hotovo</translation>
+    </message>
+    <message>
+        <source>Black screen</source>
+        <translation>Černá obrazovka</translation>
     </message>
 </context>
 <context>
@@ -10414,6 +10423,14 @@ Výchozí: A = -0.96, B = 1.33</translation>
     <message>
         <source>km/h</source>
         <translation>km/h</translation>
+    </message>
+    <message>
+        <source>Black screen</source>
+        <translation>Černá obrazovka</translation>
+    </message>
+    <message>
+        <source>A button tile that covers QZ with a black layer during a workout, for OLED screens. Press and hold anywhere for 1.5 seconds to remove it; it also goes away on Stop and at the end of a training program.</source>
+        <translation>Dlaždice-tlačítko, která během tréninku zakryje QZ černou vrstvou, pro displeje OLED. Vrstvu odstraníte dlouhým stisknutím kdekoli po dobu 1.5 sekundy; zmizí také po stisknutí Stop a na konci tréninkového programu.</translation>
     </message>
 </context>
 <context>

@@ -3189,6 +3189,8 @@ import QtQuick 2.12 as Quick212
             property int floating_height_v2: 210
             property string android_live_update_chip_metric_treadmill: "Odometer"
             property string console_type_hint_dismissed: ""
+            property bool tile_black_screen_enabled: false
+            property int tile_black_screen_order: 85
 
         }
 
