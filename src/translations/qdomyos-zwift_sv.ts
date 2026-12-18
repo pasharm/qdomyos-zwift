@@ -1577,6 +1577,10 @@ Vill du uppdatera QZ-inställningarna?</translation>
         <translation>Filter</translation>
     </message>
     <message>
+        <source>Parent folder</source>
+        <translation>Överordnad mapp</translation>
+    </message>
+    <message>
         <source>Power</source>
         <translation>Effekt</translation>
     </message>

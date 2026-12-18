@@ -1577,6 +1577,10 @@ Do you want to update QZ settings?</source>
         <translation>ตัวกรอง</translation>
     </message>
     <message>
+        <source>Parent folder</source>
+        <translation>โฟลเดอร์หลัก</translation>
+    </message>
+    <message>
         <source>Power</source>
         <translation>กำลัง</translation>
     </message>

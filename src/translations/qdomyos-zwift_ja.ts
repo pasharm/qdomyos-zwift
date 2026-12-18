@@ -1581,6 +1581,10 @@ QZの設定を更新しますか?</translation>
         <translation>フィルター</translation>
     </message>
     <message>
+        <source>Parent folder</source>
+        <translation>上のフォルダー</translation>
+    </message>
+    <message>
         <source>Power</source>
         <translation>パワー</translation>
     </message>

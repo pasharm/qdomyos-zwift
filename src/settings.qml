@@ -10061,6 +10061,14 @@ import QtQuick 2.12 as Quick212
                             width: parent.width
                         }
                         Layout.fillWidth: true
+                        // Qt 5.15 has no press action for an ItemDelegate (a ListItem) and none to run:
+                        // the handler adds it (qaccessiblequickitem.cpp v5.15.0:251-253,
+                        // qquickaccessibleattached.cpp:477-478); QQuickAbstractButton has no
+                        // accessiblePressAction() before Qt 6.5 (qtdeclarative 705659eaaf). VoiceOver's
+                        // double tap runs only this press action, with no tap after it
+                        // (quiaccessibilityelement.mm v5.15.2:170-182); TalkBack on Android presses the item
+                        // with a key through the accessibility bridge of main.cpp
+                        Accessible.onPressAction: peloton_connect_clicked()
                         onClicked: {
                             peloton_connect_clicked()
                         }

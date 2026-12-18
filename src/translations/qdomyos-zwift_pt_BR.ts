@@ -1530,6 +1530,10 @@ Do you want to update QZ settings?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Parent folder</source>
+        <translation>Pasta superior</translation>
+    </message>
+    <message>
         <source>Power</source>
         <translation type="unfinished"></translation>
     </message>

@@ -1581,6 +1581,10 @@ QZ ayarları güncellensin mi?</translation>
         <translation>Filtre</translation>
     </message>
     <message>
+        <source>Parent folder</source>
+        <translation>Üst klasör</translation>
+    </message>
+    <message>
         <source>Power</source>
         <translation>Güç</translation>
     </message>

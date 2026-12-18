@@ -1581,6 +1581,10 @@ Möchten Sie die QZ-Einstellungen aktualisieren?</translation>
         <translation>Filter</translation>
     </message>
     <message>
+        <source>Parent folder</source>
+        <translation>Übergeordneter Ordner</translation>
+    </message>
+    <message>
         <source>Power</source>
         <translation>Leistung</translation>
     </message>

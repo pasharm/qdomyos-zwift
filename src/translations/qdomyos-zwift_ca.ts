@@ -1577,6 +1577,10 @@ Vols actualitzar la configuració de QZ?</translation>
         <translation>Filtre</translation>
     </message>
     <message>
+        <source>Parent folder</source>
+        <translation>Carpeta superior</translation>
+    </message>
+    <message>
         <source>Power</source>
         <translation>Potència</translation>
     </message>

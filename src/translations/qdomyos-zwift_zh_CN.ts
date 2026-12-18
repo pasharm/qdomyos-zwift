@@ -1581,6 +1581,10 @@ Do you want to update QZ settings?</source>
         <translation>筛选</translation>
     </message>
     <message>
+        <source>Parent folder</source>
+        <translation>上级文件夹</translation>
+    </message>
+    <message>
         <source>Power</source>
         <translation>功率</translation>
     </message>

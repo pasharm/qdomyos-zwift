@@ -1577,6 +1577,10 @@ Actualizezi setările QZ?</translation>
         <translation>Filtru</translation>
     </message>
     <message>
+        <source>Parent folder</source>
+        <translation>Dosar părinte</translation>
+    </message>
+    <message>
         <source>Power</source>
         <translation>Putere</translation>
     </message>
