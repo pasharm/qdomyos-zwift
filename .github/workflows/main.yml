@@ -226,19 +226,20 @@ jobs:
             # the case of T-979 (the plist keys and their checks below): the console connected once (a last device
             # closes the wizard, homeform::firstRun) during the first-setup period of a new install
             # (startFirstSetupLog() keeps a saved log_debug_first_setup); no fake device - a deviceConnected
-            # clears the bar. The test hook of the head brings the console answer (meter 01) 15 s after the start
-            /usr/libexec/PlistBuddy -c 'Add :bluetooth_lastdevice_name string TOORX-1234' "$PREFS"
+            # clears the bar. The test hook of the head brings the hint of T-1070 (kind 3, a Matrix bike that sends only
+            # bike data, as horizontreadmill::consoleTypeHintFound) 15 s after the start
+            /usr/libexec/PlistBuddy -c 'Add :bluetooth_lastdevice_name string CTM550TESTSIM01' "$PREFS"
             /usr/libexec/PlistBuddy -c 'Add :log_debug_first_setup bool true' "$PREFS"
             /usr/libexec/PlistBuddy -c "Add :log_debug_first_setup_since string $(date +%F)" "$PREFS"
-            /usr/libexec/PlistBuddy -c 'Add :t979_fake_hint integer 1' "$PREFS"
-            /usr/libexec/PlistBuddy -c 'Add :t979_fake_hint_name string TOORX-1234' "$PREFS"
+            /usr/libexec/PlistBuddy -c 'Add :t979_fake_hint integer 3' "$PREFS"
+            /usr/libexec/PlistBuddy -c 'Add :t979_fake_hint_name string CTM550TESTSIM01' "$PREFS"
             # the question 'Try the new interface?' of a new install (PR 5868) would cover the classic home page
             /usr/libexec/PlistBuddy -c 'Add :ui_modern_new_install_checked bool true' "$PREFS"
             /usr/libexec/PlistBuddy -c 'Add :log_debug bool true' "$PREFS"
             /usr/libexec/PlistBuddy -c "Add :ui_modern bool $MODERN" "$PREFS"
             /usr/libexec/PlistBuddy -c 'Add :ui_theme_mode string light' "$PREFS"
             plutil -p "$PREFS" > "out/defaults-$LOOK.txt" 2>&1 || true
-            grep -q '"t979_fake_hint" => 1' "out/defaults-$LOOK.txt" || { echo "!! $LOOK: t979_fake_hint not in the plist"; FAIL=1; }
+            grep -q '"t979_fake_hint" => 3' "out/defaults-$LOOK.txt" || { echo "!! $LOOK: t979_fake_hint not in the plist"; FAIL=1; }
             grep -q '"log_debug_first_setup" => 1' "out/defaults-$LOOK.txt" || { echo "!! $LOOK: log_debug_first_setup not in the plist"; FAIL=1; }
             grep -q "\"ui_modern\" => $([ "$MODERN" = true ] && echo 1 || echo 0)" "out/defaults-$LOOK.txt" || { echo "!! $LOOK: ui_modern not in the plist"; FAIL=1; }
             xcrun simctl launch --terminate-running-process --stdout="$PWD/out/$LOOK.stdout.txt" --stderr="$PWD/out/$LOOK.stderr.txt" "$UDID" "$BID" || echo "launch failed: $?"
