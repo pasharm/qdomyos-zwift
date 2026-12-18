@@ -1075,9 +1075,6 @@ static bool coveredByActionable(QAccessibleInterface *iface, const QString &text
 }
 
 // TEMP-LOG: T-265 who the big invisible node is and the chain of a list entry up to the window
-} // namespace androidAccessibility
-#include <android/log.h>
-namespace androidAccessibility {
 static void logChain(QAccessibleInterface *iface, const char *why) {
     QString line;
     for (QAccessibleInterface *p = iface; p && p->isValid(); p = p->parent()) {
@@ -1091,8 +1088,14 @@ static void logChain(QAccessibleInterface *iface, const char *why) {
         if (p->role() == QAccessible::Window || p->role() == QAccessible::Application)
             break;
     }
-    __android_log_print(ANDROID_LOG_DEBUG, "QZA11y", "chain %s reachable=%d invisible=%d%s", why,
-                        int(isReachable(iface)), int(iface->state().invisible), line.toUtf8().constData());
+    const QString message = QStringLiteral("chain %1 reachable=%2 invisible=%3%4")
+                                .arg(QString::fromLatin1(why))
+                                .arg(int(isReachable(iface)))
+                                .arg(int(iface->state().invisible))
+                                .arg(line);
+    QAndroidJniObject::callStaticMethod<jint>("android/util/Log", "d", "(Ljava/lang/String;Ljava/lang/String;)I",
+                                              QAndroidJniObject::fromString(QStringLiteral("QZA11y")).object<jstring>(),
+                                              QAndroidJniObject::fromString(message).object<jstring>());
 }
 
 static NodeData nodeData(jint objectId) {
