@@ -500,6 +500,17 @@ public class CustomQtActivity extends QtActivity {
                     Log.d("QZA11y", "popupOpened popup=" + popup + " first=" + first + " focusedId=" + focusedId
                             + " hostFocused=" + host.isAccessibilityFocused() + " rootFocus=" + rootFocus);
                     logNodesUntil = SystemClock.uptimeMillis() + 8000;
+                    // TEMP: T-265 candidate 4 - the popup is a pane that appeared: TalkBack builds its
+                    // traversal again instead of going on in the cached tree of the page under it
+                    ViewParent hostParent = host.getParent();
+                    if (Build.VERSION.SDK_INT >= 28 && hostParent != null) {
+                        AccessibilityEvent pane = AccessibilityEvent.obtain(AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED);
+                        pane.setContentChangeTypes(AccessibilityEvent.CONTENT_CHANGE_TYPE_PANE_APPEARED);
+                        pane.setPackageName(host.getContext().getPackageName());
+                        pane.setSource(host, popup);
+                        boolean paneSent = hostParent.requestSendAccessibilityEvent(host, pane);
+                        Log.d("QZA11y", "paneAppeared popup=" + popup + " sent=" + paneSent);
+                    }
                     performAction(first, AccessibilityNodeInfo.ACTION_ACCESSIBILITY_FOCUS, null);
                 }
             });
