@@ -13,7 +13,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from iosnav import (init, shot, wait_for, tap, tap_at, page, summary, dismiss_alerts, tree, place, middle,  # noqa: E402
-                    swipe, say, find_in, tree_empty)
+                    swipe, say, find_in, tree_empty, tap_point, gone)
 
 init(*sys.argv[1:5])
 LOOK = sys.argv[5] if len(sys.argv) > 5 else "classic"
@@ -92,9 +92,13 @@ label, e, t = None, None, []
 for _ in range(10):
     t = tree()
     e = card(t)
-    if e is not None and place(e, t) == "on":
+    # "on" counts from y 50: below 160 the card may lie under the header and the search bar - swiped down
+    if e is not None and place(e, t) == "on" and middle(e)[1] > 160:
         label = e.get("AXLabel") or ""
         break
+    if e is not None and place(e, t) == "on":
+        swipe("down")
+        continue
     if e is not None and place(e, t) == "above":
         swipe("down")
     else:
@@ -104,13 +108,21 @@ page("the card in Changed on the screen", label is not None)
 if label is None:
     sys.exit(summary())
 shot("02-card")
+# the value of the plist on the card: a bool setting shows "On" (settings.qml searchValueText)
+page("the card named On", label == TITLE + ": On")
 x, y = middle(e)
-# the jump opens Sole Elliptical Options and scrolls to the switch (settingsPane.jumpToSetting). The landing is the
-# hint: the title would match the card itself ("Console weight in kg: On" starts with it - find_in, exact=False)
-page("the card tapped: the switch shown", tap_at(x, y, HINT, what="the card"))
+# the jump opens Sole Elliptical Options and scrolls to the switch (settingsPane.jumpToSetting). The classic card
+# shows the title and the catalog description as texts of their own, and the description begins with HINT: the
+# landing is Changed closed first, then the hint (review of the scenario - else a jump that did nothing passed)
+page("the card tapped", tap_point(x, y, what="the card"))
+page("Changed closed", gone("Changed settings (", secs=60, exact=False), needs="the card tapped")
+page("the card tapped: the switch shown", wait_for(HINT, 60), needs="Changed closed")
 t = tree()
 sw = find_in(t, TITLE, exact=True)
-page("the switch on the screen", sw is not None and place(sw, t) == "on", needs="the card tapped: the switch shown")
+# the switch, not a text of the same name: a switch gives AXValue checked/unchecked in both looks (t850 dumps);
+# checked - the true of the plist read by the page
+page("the switch on the screen, on", sw is not None and place(sw, t) == "on" and sw.get("AXValue") == "checked",
+     needs="the card tapped: the switch shown")
 hint = next((h for h in t if isinstance(h, dict) and (h.get("AXLabel") or "").startswith(HINT)), None)
 page("the hint on the screen", hint is not None and place(hint, t) == "on", needs="the card tapped: the switch shown")
 if sw is not None:

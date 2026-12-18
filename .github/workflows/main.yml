@@ -223,9 +223,11 @@ jobs:
             DATA=$(xcrun simctl get_app_container "$UDID" "$BID" data)
             mkdir -p "$DATA/Library/Preferences"
             PREFS="$DATA/Library/Preferences/$QSD.plist"
-            # the case of T-1076 (the plist keys and their checks below): a last device closes the wizard
-            # (homeform::firstRun); no fake device - the settings page only
-            /usr/libexec/PlistBuddy -c 'Add :bluetooth_lastdevice_name string T1076-NONE' "$PREFS"
+            # the case of T-1076 (the plist keys and their checks below): the fake bike (applewatch_fakedevice) -
+            # every earlier iOS run reached the home page (Lap) with it; a last device closes the wizard
+            # (homeform::firstRun)
+            /usr/libexec/PlistBuddy -c 'Add :bluetooth_lastdevice_name string T1076-FAKE' "$PREFS"
+            /usr/libexec/PlistBuddy -c 'Add :applewatch_fakedevice bool true' "$PREFS"
             # the setting of the PR, changed from its default - its card in "Changed" (head); unknown on master
             /usr/libexec/PlistBuddy -c 'Add :sole_elliptical_weight_kg bool true' "$PREFS"
             # the question 'Try the new interface?' of a new install (PR 5868) would cover the classic home page
@@ -234,6 +236,7 @@ jobs:
             /usr/libexec/PlistBuddy -c "Add :ui_modern bool $MODERN" "$PREFS"
             /usr/libexec/PlistBuddy -c 'Add :ui_theme_mode string light' "$PREFS"
             plutil -p "$PREFS" > "out/defaults-$LOOK.txt" 2>&1 || true
+            grep -q '"applewatch_fakedevice" => 1' "out/defaults-$LOOK.txt" || { echo "!! $LOOK: applewatch_fakedevice not in the plist"; FAIL=1; }
             grep -q '"sole_elliptical_weight_kg" => 1' "out/defaults-$LOOK.txt" || { echo "!! $LOOK: sole_elliptical_weight_kg not in the plist"; FAIL=1; }
             grep -q "\"ui_modern\" => $([ "$MODERN" = true ] && echo 1 || echo 0)" "out/defaults-$LOOK.txt" || { echo "!! $LOOK: ui_modern not in the plist"; FAIL=1; }
             xcrun simctl launch --terminate-running-process --stdout="$PWD/out/$LOOK.stdout.txt" --stderr="$PWD/out/$LOOK.stderr.txt" "$UDID" "$BID" || echo "launch failed: $?"
