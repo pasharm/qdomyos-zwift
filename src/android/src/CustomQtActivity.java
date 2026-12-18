@@ -466,9 +466,18 @@ public class CustomQtActivity extends QtActivity {
             afterTheClicks(new Runnable() {
                 @Override
                 public void run() {
-                    if (onScreen(first)) {
-                        performAction(first, AccessibilityNodeInfo.ACTION_ACCESSIBILITY_FOCUS, null);
+                    if (!onScreen(first)) {
+                        return;
                     }
+                    // TalkBack's focus on the whole window (the host view: a first touch soon after the
+                    // start lands there): the host keeps its own focus when a node inside it takes the
+                    // focus, as ViewRootImpl clears the focus of the host only for another view (Android 11
+                    // ViewRootImpl.java:4532-4536; Qt's delegate does not either, still so in qtbase dev of 12.2026),
+                    // and TalkBack's second swipe went from the open list to the header under it
+                    if (focusedId == NO_FOCUS && host.isAccessibilityFocused()) {
+                        host.performAccessibilityAction(AccessibilityNodeInfo.ACTION_CLEAR_ACCESSIBILITY_FOCUS, null);
+                    }
+                    performAction(first, AccessibilityNodeInfo.ACTION_ACCESSIBILITY_FOCUS, null);
                 }
             });
         }
