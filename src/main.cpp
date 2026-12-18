@@ -1074,6 +1074,27 @@ static bool coveredByActionable(QAccessibleInterface *iface, const QString &text
     return false;
 }
 
+// TEMP-LOG: T-265 who the big invisible node is and the chain of a list entry up to the window
+} // namespace androidAccessibility
+#include <android/log.h>
+namespace androidAccessibility {
+static void logChain(QAccessibleInterface *iface, const char *why) {
+    QString line;
+    for (QAccessibleInterface *p = iface; p && p->isValid(); p = p->parent()) {
+        QObject *o = p->object();
+        line += QStringLiteral(" > %1:r%2:%3:c%4:%5")
+                    .arg(QAccessible::uniqueId(p))
+                    .arg(int(p->role()))
+                    .arg(o ? QString::fromLatin1(o->metaObject()->className()) : QStringLiteral("-"))
+                    .arg(p->childCount())
+                    .arg(p->text(QAccessible::Name).left(12));
+        if (p->role() == QAccessible::Window || p->role() == QAccessible::Application)
+            break;
+    }
+    __android_log_print(ANDROID_LOG_DEBUG, "QZA11y", "chain %s reachable=%d invisible=%d%s", why,
+                        int(isReachable(iface)), int(iface->state().invisible), line.toUtf8().constData());
+}
+
 static NodeData nodeData(jint objectId) {
     NodeData data;
     QAccessibleInterface *iface = interfaceFromId(objectId);
@@ -1118,6 +1139,11 @@ static NodeData nodeData(jint objectId) {
     // QTBUG-140200): TalkBack reads its cached nodes again by id when the popup opens, Qt 5.15 gives the
     // page's nodes under the popup as visible, and the next swipe from the popup went to one of them
     data.visible = !state.invisible && reachable;
+    // TEMP-LOG: T-265
+    if (iface->childCount() > 100)
+        logChain(iface, "big");
+    else if (iface->text(QAccessible::Name) == QLatin1String("0"))
+        logChain(iface, "entry0");
     QQuickItem *item = qobject_cast<QQuickItem *>(iface->object());
     data.editableText = iface->role() == QAccessible::EditableText && state.editable && !state.readOnly &&
                         (!item || item->isEnabled());
