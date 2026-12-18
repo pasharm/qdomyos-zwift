@@ -6,7 +6,7 @@
 #   base (apk-base): test/t990-base = the same master + the same trim
 # One job for both sides on the first run (the split mark only after a green full run, qz-ci-build)
 # Cases <side><x>:
-#   c: classic, home page (fake treadmill) - the bar, the menu open (head: Floating window, Edit tiles), Unlock
+#   c: classic, home page (fake treadmill) - the bar, the menu open (head: Floating window, Edit tiles), Edit
 #      tiles from the menu turns the edit mode on (its notice), the menu again - the item in the accent (frame),
 #      off again (head: no grey row left on it); Edit tiles again and Android Back -> still in the app, the item
 #      not in the accent; head: no "⋮" on an inner page (the program list)
