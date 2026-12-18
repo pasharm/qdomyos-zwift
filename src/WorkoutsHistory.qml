@@ -21,7 +21,7 @@ Page {
     Accessible.name: qsTr("Workout History")
 
     // A menu or dialog of this page is open. Qt 5.15 keeps the items under a modal popup in the
-    // accessibility tree (QTBUG-140200, fixed in Qt 6.11/6.12): a screen reader touch outside the
+    // accessibility tree (QTBUG-140200; related changes in Qt 6.11/6.12): a screen reader touch outside the
     // calendar put the focus on a workout, and a double tap opened it under the calendar. The
     // pressable items of the page leave the tree while this is true. The window list also has
     // the modal cards of main.qml, such as the offer to recover a previous install, which this
