@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# emu-lib: tools/emu/emu_frame.py sha d0e5faf2a515 - edit there, then tools/emu/sync.py (T-505)
+# emu-lib: tools/emu/emu_frame.py sha 786bfe6df59d - edit there, then tools/emu/sync.py (T-505)
 # Test only (T-505): compare two raw frames of `adb exec-out screencap` (no -p) outside masks, and the
 # layout of two uiautomator dumps. Delivered with lib.sh by tools/emu/sync.py as .github/emu_frame.py.
 #
@@ -30,7 +30,7 @@
 #       and a node is compared where it is whole (T-677: 46 false "differs" of T-648, T-649, T-661, T-664).
 #       Limit: a node out of every scroll area (the toolbar) is one entry for all screens - lost or doubled on a
 #       later screen it is not seen; the toolbar is checked on its own, the page with --rows below it
-#   emu_frame.py dimmed pre.raw post.raw [--dump post.xml] [--keep x1,y1,x2,y2 ...] [--rows y1,y2] [--max-lit P]
+#   emu_frame.py dimmed pre.raw post.raw [--dump post.xml] [--keep x1,y1,x2,y2 ...] [--rows y1,y2] [--max-lit P] [--edges]
 #       an overlay with a scrim (the long press menu, UiPopup, a dialog) darkens the whole page with its header:
 #       pre - before it opened, post - with it open, the dump of post gives the rows of the app window (from
 #       under statusBarBackground, edge to edge - from under STATUS_BAR, to the navigation bar). Every light
@@ -38,7 +38,10 @@
 #       of the dump as they are, [x1,y1][x2,y2], also work) must be 20 darker in post. Prints "light N, not
 #       dimmed M (P %)"; exit 0 when P <= 2 (--max-lit), 1 when part of the page stays lit (and where), 2 when
 #       nothing to compare. T-574, lesson 6: a light wedge over the header on every frame, the item was in the
-#       dump; proven on hl-4-longpress of runs 43954976139 (23.5 %) and 44084590374 (0.1 %)
+#       dump; proven on hl-4-longpress of runs 43954976139 (23.5 %) and 44084590374 (0.1 %).
+#       The share reads every second pixel: a light edge of one pixel passes. It also prints "edges: …" - every
+#       pixel of the four edges of the window rows; --edges (a layer or a window over the whole window) makes a
+#       lit edge exit 1 (T-988, lesson 3: x1439 and y84 stayed light under the Black screen layer on API 30)
 #   emu_frame.py lines a.raw b.raw [--dump b.xml] [--min P] [--tol N]
 #       every row and column where a (master) and b (the branch) differ in over P % of its length (50 by
 #       default; a pixel differs by more than tol 6 in R, G or B), merged into ranges - "rows y 1439; cols x 0-167"
@@ -635,17 +638,52 @@ def dimmed(fa, fb, rows, keep=(), light=LIGHT, drop=DIM_DROP, step=2):
     return n, lit, box
 
 
+def dimmed_edges(fa, fb, rows, keep=(), light=LIGHT, drop=DIM_DROP):
+    """{edge: (light, lit)} - every pixel (step 1, no tolerance) of the four edges of the window rows: the first and
+    last row, the first and last column; outside keep. The share of dimmed() reads every second pixel and forgives
+    2 %, so a light edge of one pixel passes (T-988, lesson 3: x1439 and y84 under a full-window layer on API 30)."""
+    w, h, oa, da = fa
+    ob, db = fb[2], fb[3]
+    y1, y2 = max(0, rows[0]), min(h, rows[1])
+    lines = {
+        "top y%d" % y1: [(x, y1) for x in range(w)],
+        "bottom y%d" % (y2 - 1): [(x, y2 - 1) for x in range(w)],
+        "left x0": [(0, y) for y in range(y1, y2)],
+        "right x%d" % (w - 1): [(w - 1, y) for y in range(y1, y2)],
+    }
+    out = {}
+    for name, pts in lines.items():
+        n = lit = 0
+        for x, y in pts:
+            if any(k[0] <= x < k[2] and k[1] <= y < k[3] for k in keep):
+                continue
+            i = (y * w + x) * 4
+            pa, pb = oa + i, ob + i
+            la = (299 * da[pa] + 587 * da[pa + 1] + 114 * da[pa + 2]) // 1000
+            if la <= light:
+                continue
+            n += 1
+            if (299 * db[pb] + 587 * db[pb + 1] + 114 * db[pb + 2]) // 1000 > la - drop:
+                lit += 1
+        out[name] = (n, lit)
+    return out
+
+
 def dimmed_main(args):
-    """emu_frame.py dimmed pre.raw post.raw [--dump post.xml] [--keep BOUNDS ...] [--rows y1,y2] [--max-lit P]"""
+    """emu_frame.py dimmed pre.raw post.raw [--dump post.xml] [--keep BOUNDS ...] [--rows y1,y2] [--max-lit P] [--edges]"""
     if len(args) < 2:
         print(USAGE, file=sys.stderr)
         return 2
     fa, fb = read_frame(args[0]), read_frame(args[1])
-    keep, dump, rows, max_lit = [], None, None, DIM_MAX_LIT
+    keep, dump, rows, max_lit, strict_edges = [], None, None, DIM_MAX_LIT, False
     opts = args[2:]
     i = 0
     try:
         while i < len(opts):
+            if opts[i] == "--edges":
+                strict_edges = True
+                i += 1
+                continue
             if opts[i] == "--keep":
                 k = parse_bounds(opts[i + 1])
                 if k is None:
@@ -683,6 +721,12 @@ def dimmed_main(args):
     if not n:
         print("nothing light before the overlay - wrong frame?", file=sys.stderr)
         return 2
+    ed = dimmed_edges(fa, fb, rows, keep)
+    bad = ["%s: %d of %d light" % (k, v[1], v[0]) for k, v in ed.items() if v[1]]
+    print("edges: %s%s" % ("; ".join(bad) if bad else "all dimmed",
+                           "" if strict_edges or not bad else " (not checked: --edges for a full-window layer)"))
+    if strict_edges and bad:
+        return 1
     return 0 if p <= max_lit else 1
 
 
@@ -924,7 +968,7 @@ def inside_main(args):
 USAGE = ("usage: emu_frame.py diff a.raw b.raw [...] | layout a.xml b.xml | same a.xml b.xml [--ignore-digits]\n"
          "       | shift a.raw b.raw [--rows y1,y2] [--max N] [--tol N]\n"
          "       | page a1.xml [a2.xml ...] -- b1.xml [b2.xml ...] [--rows y1,y2] [--no-bounds]\n"
-         "       | dimmed pre.raw post.raw [--dump post.xml] [--keep x1,y1,x2,y2 ...] [--rows y1,y2] [--max-lit P]\n"
+         "       | dimmed pre.raw post.raw [--dump post.xml] [--keep x1,y1,x2,y2 ...] [--rows y1,y2] [--max-lit P] [--edges]\n"
          "       | lines a.raw b.raw [--dump b.xml] [--min P] [--tol N]\n"
          "       | inside a1.xml [a2.xml ...] [--tol N]")
 

@@ -6,12 +6,12 @@
 #   base (apk-base): test/t990-base = the same master + the same trim
 # One job for both sides on the first run (the split mark only after a green full run, qz-ci-build)
 # Cases <side><x>:
-#   c: classic, home page (fake treadmill) - the bar, the menu open (head: Floating window, Unlock tiles), Unlock
+#   c: classic, home page (fake treadmill) - the bar, the menu open (head: Floating window, Edit tiles), Unlock
 #      tiles from the menu turns the edit mode on (its notice), the menu again - the item in the accent (frame),
-#      off again (head: no grey row left on it); Unlock tiles again and Android Back -> still in the app, the item
+#      off again (head: no grey row left on it); Edit tiles again and Android Back -> still in the app, the item
 #      not in the accent; head: no "⋮" on an inner page (the program list)
 #   m: modern, home page - head: "More options" on the bar, no Floating window / Unlock tiles buttons; the menu
-#      items; Unlock tiles -> only Done on the bar (no "More options"); Done -> back; Unlock tiles again and
+#      items; Edit tiles -> only Done on the bar (no "More options"); Done -> back; Edit tiles again and
 #      Android Back -> the edit mode off. Base: the buttons of master on the bar, Unlock tiles -> Done
 #   w: modern, a program with speed and incline targets and an empty .mp4 next to it (chart and video icons of
 #      homeform::trainProgramSignals / trainprogram_open_clicked) - head: Chart and Video in the menu, Chart turns
@@ -21,7 +21,7 @@
 #      place)
 #   x: modern at 170 % text - the menu open (frame: the items whole)
 #   t: head, modern, API 34+: TalkBack - "More options" by touch, a double tap opens the menu, its items in the
-#      tree; Unlock tiles by double tap -> Done, no "More options"; Done -> "More options" again
+#      tree; Edit tiles by double tap -> Done, no "More options"; Done -> "More options" again
 #   d: modern, API 34+, TalkBack, both sides - the Drawer (Main menu) opened 3 times: at which look after the
 #      double tap its Settings comes to the tree (tb_time_case); tm / tc (head, modern / classic) - the same for
 #      the "⋮" menu and its Floating window
@@ -179,23 +179,23 @@ classic_case() {
     expect "$c-1-bar" "$MORE_RX" "the '⋮' button on the bar"
     more_tap "$c-2-menu" || { rec_stop "$c"; return 1; }
     in_dump "$c-2-menu" 'Floating window'
-    in_dump "$c-2-menu" 'Unlock tiles'
-    item_tap "$c-3" 'Unlock tiles' 2
+    in_dump "$c-2-menu" 'Edit tiles'
+    item_tap "$c-3" 'Edit tiles' 2
     shot "$c-3-unlocked"
     # the notice of the classic lock (popuplockTiles) closes by itself
     emu_sleep 4
-    more_tap "$c-4-menu-on" && { checked_told "$c-4-menu-on" 'Unlock tiles' true; item_tap "$c-5" 'Unlock tiles' 2; }
+    more_tap "$c-4-menu-on" && { checked_told "$c-4-menu-on" 'Edit tiles' true; item_tap "$c-5" 'Edit tiles' 2; }
     emu_sleep 4
     shot "$c-5-locked"
-    more_tap "$c-6-menu-off" && { checked_told "$c-6-menu-off" 'Unlock tiles' false; menu_close; }
+    more_tap "$c-6-menu-off" && { checked_told "$c-6-menu-off" 'Edit tiles' false; menu_close; }
     # Android Back in the classic edit mode: main.qml clicks toolButtonLockTiles, hidden in the classic look
     # now (its action in headerToolbar.toggleLockTiles, which logs "lock tiles toggled <state>"). Outside the edit
     # mode the first Back only shows "Press back again to exit" (main.qml backToExitTimer), so the proof is the log
     local t0
     t0=$(dev_now)
-    more_tap "$c-8-menu" && item_tap "$c-8" 'Unlock tiles' 2
+    more_tap "$c-8-menu" && item_tap "$c-8" 'Edit tiles' 2
     if [ "$(lock_n true "$t0")" -ge 1 ]; then say "check $c-8: the edit mode on (log): OK"
-    else fail "check $c-8: no 'lock tiles toggled true' after Unlock tiles"; fi
+    else fail "check $c-8: no 'lock tiles toggled true' after Edit tiles"; fi
     emu_sleep 4
     t0=$(dev_now)
     say "$c: Android Back in the edit mode"
@@ -205,8 +205,8 @@ classic_case() {
     expect "$c-9-back" "$MORE_RX" "after Back: still in the app, the '⋮' on the bar"
     if [ "$(lock_n false "$t0")" -ge 1 ]; then say "check $c-9-back: Back turned the edit mode off (log): OK"
     else fail "check $c-9-back: no 'lock tiles toggled false' after Back"; fi
-    # the frame: Unlock tiles not in the accent
-    more_tap "$c-10-menu-after-back" && { checked_told "$c-10-menu-after-back" 'Unlock tiles' false; menu_close; }
+    # the frame: Edit tiles not in the accent
+    more_tap "$c-10-menu-after-back" && { checked_told "$c-10-menu-after-back" 'Edit tiles' false; menu_close; }
     # an inner page (the program list is a WebView page): no "⋮" - its menu would open under the native WebView
     if open_drawer '^Open Train Program$' && tap_ui '^Open Train Program$' '^Other folders$'; then
       emu_sleep 2
@@ -224,7 +224,7 @@ modern_case() {
   local c=$1 side=${1%?}
   # shellcheck disable=SC2086
   start_case "$c" $CONF_D ui_modern=true || return 1
-  wait_ui '^(Unlock tiles|More options)$' 30 --first || { fail "$c: no tile lock or '⋮' on the bar: $EMU_WHY"; shot "$c-0-no-bar" now; return 1; }
+  wait_ui '^(Unlock tiles|Edit tiles|More options)$' 30 --first || { fail "$c: no tile lock or '⋮' on the bar: $EMU_WHY"; shot "$c-0-no-bar" now; return 1; }
   settle
   rec_start "$c"
   shot "$c-1-bar"
@@ -242,13 +242,13 @@ modern_case() {
   fi
   expect "$c-1-bar" "$MORE_RX" "the '⋮' button on the bar"
   expect_not "$c-1-bar" '^Floating window$' "no Floating window button on the bar"
-  expect_not "$c-1-bar" '^Unlock tiles$' "no Unlock tiles button on the bar"
+  expect_not "$c-1-bar" '^(Unlock|Edit) tiles$' "no tile lock button on the bar"
   more_tap "$c-2-menu" || { rec_stop "$c"; return 1; }
   expect "$c-2-menu" '^Floating window$' "the menu: Floating window"
-  expect "$c-2-menu" '^Unlock tiles$' "the menu: Unlock tiles"
+  expect "$c-2-menu" '^Edit tiles$' "the menu: Edit tiles"
   expect_not "$c-2-menu" '^Chart$' "no Chart item without a program"
-  checked_told "$c-2-menu" 'Unlock tiles' false
-  item_tap "$c-3" 'Unlock tiles' 2
+  checked_told "$c-2-menu" 'Edit tiles' false
+  item_tap "$c-3" 'Edit tiles' 2
   settle
   shot "$c-3-unlocked"
   expect "$c-3-unlocked" '^Done$' "the edit mode: Done on the bar"
@@ -258,7 +258,7 @@ modern_case() {
   shot "$c-4-done"
   expect_not "$c-4-done" '^Done$' "after Done: the edit mode off"
   # once more, out by Android Back (main.qml: Back in the edit mode clicks toolButtonLockTiles)
-  more_tap "$c-5-menu" && item_tap "$c-5" 'Unlock tiles' 2
+  more_tap "$c-5-menu" && item_tap "$c-5" 'Edit tiles' 2
   wait_ui '^Done$' 10 || { fail "$c: the edit mode not on the second time ($EMU_WHY)"; rec_stop "$c"; return 1; }
   say "$c: Android Back in the edit mode"
   adb shell input keyevent 4 < /dev/null > /dev/null 2>&1
@@ -308,13 +308,13 @@ workout_case() {
     expect "$c-2-menu" '^Chart$' "the menu: Chart"
     expect "$c-2-menu" '^Video$' "the menu: Video"
     expect "$c-2-menu" '^Floating window$' "the menu: Floating window"
-    expect "$c-2-menu" '^Unlock tiles$' "the menu: Unlock tiles"
+    expect "$c-2-menu" '^Edit tiles$' "the menu: Edit tiles"
     checked_told "$c-2-menu" 'Chart' false
   else
     in_dump "$c-2-menu" 'Chart'
     in_dump "$c-2-menu" 'Video'
   fi
-  # the items: Floating window 1, Chart 2, Video 3, Unlock tiles 4
+  # the items: Floating window 1, Chart 2, Video 3, Edit tiles 4
   item_tap "$c-3" 'Chart' 2
   emu_sleep 3
   shot "$c-3-chart"
@@ -327,13 +327,13 @@ workout_case() {
   adb shell input tap 720 2200 < /dev/null > /dev/null 2>&1
   emu_sleep 2
   shot "$c-5-closed"
-  [ "$modern" = true ] && expect_not "$c-5-closed" '^Unlock tiles$' "a tap on the chart closed the menu"
+  [ "$modern" = true ] && expect_not "$c-5-closed" '^Edit tiles$' "a tap on the chart closed the menu"
   webview_n "$c-5-closed" 1 "the menu closed: the chart WebView back"
   # landscape: the menu is as tall as the chart starts - hidden, the chart cannot cover its items
   if rotate land "$c"; then
     more_tap "$c-6-land-menu" && {
       webview_n "$c-6-land-menu" 0 "landscape, the menu open: the chart WebView hidden"
-      [ "$modern" = true ] && expect "$c-6-land-menu" '^Unlock tiles$' "landscape: the last item on the screen"
+      [ "$modern" = true ] && expect "$c-6-land-menu" '^Edit tiles$' "landscape: the last item on the screen"
       say "tap outside the menu at 200 700"
       adb shell input tap 200 700 < /dev/null > /dev/null 2>&1
       emu_sleep 2
@@ -375,13 +375,13 @@ big_case() {
   local c=$1 side=${1%?}
   # shellcheck disable=SC2086
   start_case "$c" $CONF_D ui_modern=true ui_text_scale=170 ui_text_scale_system=false || return 1
-  wait_ui '^(Unlock tiles|More options)$' 30 --first || { fail "$c: no tile lock or '⋮' on the bar: $EMU_WHY"; shot "$c-0-no-bar" now; return 1; }
+  wait_ui '^(Unlock tiles|Edit tiles|More options)$' 30 --first || { fail "$c: no tile lock or '⋮' on the bar: $EMU_WHY"; shot "$c-0-no-bar" now; return 1; }
   settle
   shot "$c-1-bar"
   [ "$side" = h ] || return 0
   more_tap "$c-2-menu" || return 1
   expect "$c-2-menu" '^Floating window$' "170 %: the menu item Floating window on the screen"
-  expect "$c-2-menu" '^Unlock tiles$' "170 %: the menu item Unlock tiles on the screen"
+  expect "$c-2-menu" '^Edit tiles$' "170 %: the menu item Edit tiles on the screen"
   menu_close
 }
 
@@ -408,7 +408,7 @@ talkback_case() {
   done
   local t0 f="$c-open" look=0
   t0=$(date +%s)
-  drv "$c-open" --keep 'touch:More options' 'dtap:More options' 'sleep:2000' 'find:Floating window' 'find:Unlock tiles' \
+  drv "$c-open" --keep 'touch:More options' 'dtap:More options' 'sleep:2000' 'find:Floating window' 'find:Edit tiles' \
     'find:More options'
   tb_check "^touch:More options: focused 'More options'" "$c-open" "the '⋮' button found by touch and named"
   # Run 48782625532: 3 s after the double tap neither the items nor '⋮' were in the TalkBack tree, ~8 s later
@@ -417,7 +417,7 @@ talkback_case() {
   while ! grep -a -q "^find:Floating window: '" "drv/$f.txt" && [ "$look" -lt 6 ]; do
     look=$((look + 1))
     f="$c-menu$look"
-    drv "$f" --keep 'sleep:2000' 'find:Floating window' 'find:Unlock tiles' 'find:More options'
+    drv "$f" --keep 'sleep:2000' 'find:Floating window' 'find:Edit tiles' 'find:More options'
   done
   if ! grep -a -q "^find:Floating window: '" "drv/$f.txt"; then
     fail "$c: the menu items not in the TalkBack tree $(( $(date +%s) - t0 )) s after the double tap ($look looks more)"
@@ -427,9 +427,9 @@ talkback_case() {
     fail "$c: the menu items came to the TalkBack tree only at look $look more, by $(( $(date +%s) - t0 )) s from the double tap"
   fi
   tb_check "^find:Floating window: 'Floating window'" "$f" 'a double tap opened the menu: Floating window'
-  tb_check "^find:Unlock tiles: 'Unlock tiles'" "$f" 'the menu: Unlock tiles'
-  drv "$c-lock" --keep 'touch:Unlock tiles' 'dtap:Unlock tiles' 'sleep:3000' 'find:Done' 'find:More options'
-  tb_check "^touch:Unlock tiles: focused 'Unlock tiles'" "$c-lock" 'the menu item found by touch'
+  tb_check "^find:Edit tiles: 'Edit tiles'" "$f" 'the menu: Edit tiles'
+  drv "$c-lock" --keep 'touch:Edit tiles' 'dtap:Edit tiles' 'sleep:3000' 'find:Done' 'find:More options'
+  tb_check "^touch:Edit tiles: focused 'Edit tiles'" "$c-lock" 'the menu item found by touch'
   tb_check "^find:Done: 'Done'" "$c-lock" 'a double tap on the item opened the edit mode: Done'
   tb_check "^find:More options: NOT FOUND" "$c-lock" "the edit mode: no '⋮'"
   drv "$c-done" --keep 'touch:Done' 'dtap:Done' 'sleep:3000' 'find:More options' 'find:Done'

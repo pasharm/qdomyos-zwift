@@ -1,4 +1,4 @@
-# emu-lib: tools/emu/lib.sh sha c3bb471fa969 - edit there, then tools/emu/sync.py (T-505)
+# emu-lib: tools/emu/lib.sh sha 333d6c711d8c - edit there, then tools/emu/sync.py (T-505)
 # Test only (T-505): the common functions of the emulator scenarios (.github/emu.sh of the emu branches).
 # One source: tools/emu/lib.sh of the work folder; tools/emu/sync.py copies it with uifind.py, emu_frame.py
 # and A11yDriver.java into .github/ of a branch. The scenario does
@@ -91,7 +91,10 @@ case_on() {
 # when every pattern names the other side (its case part begins with the other letter). A one-side scenario
 # names its cases without side letters (emu.sh of T-641: side_on h, cases wl, fs) - "fl ws" must run side h
 # (T-641, lesson 1: run 44936955834 skipped it, ~5 min). Otherwise "== side <letter>: skipped (...)", the run
-# partial, 1 - the scenario skips the install and the cases of the side: for side in b h; do side_on $side "$apk" || continue
+# partial, and for side b also a failure: its APK came from the input base, so the call meant it (T-990,
+# lesson 5: base with cases 'hd htm htc' - run 48862635918 went without the side before, green, ~20 min);
+# cases of side h only - without the input base. 1 - the scenario skips the install and the cases of the
+# side: for side in b h; do side_on $side "$apk" || continue
 #
 # EMU_SIDE (b or h; the matrix of tools/emu/workflow.yml for a scenario marked `# emu-split: sides`, T-660):
 # the job runs one side, the other one goes in a job of its own on another emulator - its side is skipped here,
@@ -119,6 +122,11 @@ side_on() {
     case $cp in "$other"*) ;; *) want=0 ;; esac
   done
   [ $want = 0 ] || say "== side $s: skipped (cases: $EMU_CASES)"
+  # only side b: its APK comes from the optional input base, given for the run; the APK of side h is the
+  # build itself and is always there - cases of side b only are a run "the defect is on master" (t642)
+  if [ $want = 1 ] && [ "$s" = b ]; then
+    fail "side $s: its APK is there, but no pattern of cases selects a case of it - give a case of the side or run without its APK (the input base for side b)"
+  fi
   return $want
 }
 
@@ -169,7 +177,8 @@ logcat_stop() {
 }
 
 # dump: ui.xml of the screen now; 1 - no dump. The old file goes first, here and on the device: a
-# failed dump must not leave the tree of the screen before (T-181)
+# failed dump must not leave the tree of the screen before (T-181). It waits for an idle screen:
+# during an animation 6-11 s or the 25 s timeout (T-988, lesson 4)
 dump() {
   rm -f ui.xml
   # /data/local/tmp, not /sdcard: /sdcard is not writable on the API 21/23 images (see shot)
@@ -1373,6 +1382,48 @@ expect_not() {
   else
     fail "check $1: $3: '$2' is on the screen"
   fi
+}
+
+# expect_modal <shot> <regex> <what> [--header]: the window open on that frame (the layer holding the
+# control <regex>) leaves nothing under it to a screen reader - no node of another layer that can be
+# pressed (modal_bg.py, T-1074: Qt 5.15 keeps the items under a modal Popup in the accessibility tree,
+# QTBUG-140200, and TalkBack presses them past the window). The nodes of the app header are listed as
+# "~~ near header-under-modal" and fail only with --header (in master nothing hides the header; PR 4645
+# adds window.modalOpen). Read-only text under the window (TalkBack reads it, cannot press it) is a near miss,
+# not a failure. Green only on the codes 0 and 4 of modal_bg.py: any other (a crash, a killed process) fails
+expect_modal() {
+  local s=$1 rx=$2 what=$3 code header=""
+  shift 3
+  if [ "$#" -gt 1 ] || { [ "$#" = 1 ] && [ "$1" != --header ]; }; then
+    fail "check $s: $what: expect_modal takes only --header after <what>, not '$*'"
+    return 1
+  fi
+  [ "$1" = --header ] && header=--header
+  app_frame "$s" "$what" || return 1
+  "$EMU_PY" "$EMU_GH/modal_bg.py" "dumps/$s.xml" "$rx" $header > .emu_modal 2> .emu_err
+  code=$?
+  case $code in
+    0|1|4) ;;
+    2) fail "check $s: $what: the window is not known - $(tr '\n' ' ' < .emu_err)"; return 1 ;;
+    *) fail "check $s: $what: modal_bg.py exit $code - $(tail -3 .emu_err | tr '\n' ' ')"; return 1 ;;
+  esac
+  if grep -q '^action header ' .emu_modal && [ -z "$header" ]; then
+    near header-under-modal "$s: $(grep -c '^action header ' .emu_modal) header nodes under '$rx'"
+  fi
+  if [ "$code" = 4 ]; then
+    near text-under-modal "$s: $(grep -c '^text ' .emu_modal) read-only nodes under '$rx'"
+  fi
+  if [ "$code" = 1 ]; then
+    if [ -n "$header" ]; then
+      grep '^action ' .emu_modal > .emu_err
+    else
+      grep '^action ' .emu_modal | grep -v '^action header ' > .emu_err
+    fi
+    fail "check $s: $what: under the window $(wc -l < .emu_err) nodes - $(head -5 .emu_err | cut -d' ' -f3- | tr '\n' ';')"
+    cat .emu_modal >> "$STEPLOG"
+    return 1
+  fi
+  say "check $s: $what: OK"
 }
 
 # checked_of <dump> <regex>: true/false of the switch with that name on the screen, empty if none
