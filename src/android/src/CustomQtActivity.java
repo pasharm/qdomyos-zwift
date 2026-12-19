@@ -1,5 +1,6 @@
 package org.cagnulen.qdomyoszwift;
 
+import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
 import android.graphics.Color;
@@ -300,10 +301,10 @@ public class CustomQtActivity extends QtActivity {
         private final HashMap<Integer, Integer> popupOpeners = new HashMap<>();
         // The modal popups shown (popupShown), till hidden
         private final HashSet<Integer> modalPopups = new HashSet<>();
-        // A pane change sent for a refused focus since a focus was last given or a modal popup showed or
-        // hid: one for the nodes TalkBack tries in one swipe, and again when it asks for the node refused
-        // last (refusedId), as an order built before the change still sends the next swipe there
-        private boolean paneAppearedSent = false;
+        // A windows change made for a refused focus since a focus was last given or a modal popup showed
+        // or hid: one for the nodes TalkBack tries in one swipe, and again when it asks for the node
+        // refused last (refusedId), as an order built before the change still sends the next swipe there
+        private boolean windowsChangeSent = false;
         private int refusedId = View.NO_ID;
 
         ScrollToFocusProvider(AccessibilityNodeProvider qt, View host) {
@@ -370,10 +371,11 @@ public class CustomQtActivity extends QtActivity {
             // that order ahead, in seconds for a long page, and one still being built when the popup
             // opened is kept although the windows-changed event of the focus moving into the popup
             // dropped the cached orders (its log on Android 11). A popup of Qt is in the same Android
-            // window, so nothing else drops that order: a pane change does (paneChanged).
+            // window, and TalkBack drops that order on a windows-changed event only (a pane change it
+            // takes as windows stable, its log on Android 11): windowsChangedForTalkBack.
             // Only while a modal popup is shown: a node not visible otherwise (hidden, empty) is focused by
             // Qt as before. Not for the focus QZ moves itself (focusFromQz): its callers choose the node.
-            // Android 9+ only, as paneChanged: a refusal that drops no order would refuse every swipe
+            // Android 9+ only, as paneDisappeared: nodes are not visible under a popup from there (main.cpp)
             if (action == AccessibilityNodeInfo.ACTION_ACCESSIBILITY_FOCUS && virtualViewId != View.NO_ID
                     && !ownFocus && !modalPopups.isEmpty() && Build.VERSION.SDK_INT >= 28) {
                 AccessibilityNodeInfo target = qt.createAccessibilityNodeInfo(virtualViewId);
@@ -383,12 +385,12 @@ public class CustomQtActivity extends QtActivity {
                 }
                 if (!visible) {
                     // TEMP-LOG: T-265
-                    Log.d("QZA11y", "focus refused id=" + virtualViewId + " sent=" + paneAppearedSent
+                    Log.d("QZA11y", "focus refused id=" + virtualViewId + " sent=" + windowsChangeSent
                             + " last=" + refusedId);
                     // again for the node refused last: the next swipe on an order still the page's
-                    if (!paneAppearedSent || virtualViewId == refusedId) {
-                        paneAppearedSent = true;
-                        paneChanged(true);
+                    if (!windowsChangeSent || virtualViewId == refusedId) {
+                        windowsChangeSent = true;
+                        windowsChangedForTalkBack();
                     }
                     refusedId = virtualViewId;
                     return false;
@@ -396,7 +398,7 @@ public class CustomQtActivity extends QtActivity {
             }
             boolean handled = qt.performAction(virtualViewId, action, arguments);
             if (action == AccessibilityNodeInfo.ACTION_ACCESSIBILITY_FOCUS && handled) {
-                paneAppearedSent = false;
+                windowsChangeSent = false;
                 refusedId = View.NO_ID;
             }
             if (action == AccessibilityNodeInfo.ACTION_ACCESSIBILITY_FOCUS) {
@@ -446,28 +448,58 @@ public class CustomQtActivity extends QtActivity {
             }
         }
 
-        // A pane of the window appeared or went away, as a modal popup of Qt is (the window stays the
-        // same): the services clear their cached nodes (AccessibilityCache.java android-11.0.0_r48,
-        // TYPE_WINDOW_STATE_CHANGED: clear(), all windows), and TalkBack 17 drops its cached traversal
-        // orders as for a window change, saying nothing for a pane without a title (its log on Android
-        // 11). Without it the page's nodes TalkBack read as not visible while a modal popup was open stay
-        // so after it closed: the next swipes from the popup's opener skipped the page. Android 9+ only:
-        // a pane change has no type before (API 28), and a bare window state change may make a screen
-        // reader read the window's title
-        private void paneChanged(boolean appeared) {
-            ViewParent parent = host.getParent();
+        private boolean servicesOn() {
             AccessibilityManager manager = (AccessibilityManager) host.getContext()
                     .getSystemService(Context.ACCESSIBILITY_SERVICE);
+            return manager != null && manager.isEnabled();
+        }
+
+        // A modal popup of Qt went away (the window stays the same): a pane change, and the services
+        // clear their cached nodes (AccessibilityCache.java android-11.0.0_r48, TYPE_WINDOW_STATE_CHANGED:
+        // clear(), all windows); TalkBack says nothing for a pane without a title (its log on Android 11).
+        // Without it the page's nodes TalkBack read as not visible while the popup was open stay so after
+        // it closed: the next swipes from the popup's opener skipped the page. Android 9+ only: a pane
+        // change has no type before (API 28), and a bare window state change may make a screen reader
+        // read the window's title
+        private void paneDisappeared() {
+            ViewParent parent = host.getParent();
             // TEMP-LOG: T-265
-            Log.d("QZA11y", "paneChanged appeared=" + appeared + " parent=" + (parent != null));
-            if (Build.VERSION.SDK_INT < 28 || parent == null || manager == null || !manager.isEnabled()) {
+            Log.d("QZA11y", "paneDisappeared parent=" + (parent != null));
+            if (Build.VERSION.SDK_INT < 28 || parent == null || !servicesOn()) {
                 return;
             }
             AccessibilityEvent event = AccessibilityEvent.obtain(AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED);
-            event.setContentChangeTypes(appeared ? AccessibilityEvent.CONTENT_CHANGE_TYPE_PANE_APPEARED
-                    : AccessibilityEvent.CONTENT_CHANGE_TYPE_PANE_DISAPPEARED);
+            event.setContentChangeTypes(AccessibilityEvent.CONTENT_CHANGE_TYPE_PANE_DISAPPEARED);
             host.onInitializeAccessibilityEvent(event);
             parent.requestSendAccessibilityEvent(host, event);
+        }
+
+        // A windows-changed event for TalkBack, the one that drops its cached traversal orders: the
+        // window's title changes and comes back. PhoneWindow.setTitle sets the window's
+        // accessibilityTitle, and the system sends the services a windows-changed event for a change of
+        // it; it compares the windows 100 ms after a change (AccessibilityController
+        // .scheduleComputeChangedWindowsLocked, android-11.0.0_r48:1280-1285), so the title comes back
+        // after that, else no change is seen. TalkBack says nothing for it (its log on Android 11)
+        private static final long TITLE_BACK_MS = 250;
+        private boolean titleChanged = false;
+
+        private void windowsChangedForTalkBack() {
+            // TEMP-LOG: T-265
+            Log.d("QZA11y", "titleChange pending=" + titleChanged);
+            if (!(host.getContext() instanceof Activity) || titleChanged || !servicesOn()) {
+                return;
+            }
+            final Activity activity = (Activity) host.getContext();
+            final CharSequence title = activity.getTitle();
+            titleChanged = true;
+            activity.setTitle((title == null ? "" : String.valueOf(title)) + "\u200B");
+            host.postDelayed(new Runnable() {
+                @Override
+                public void run() {
+                    activity.setTitle(title);
+                    titleChanged = false;
+                }
+            }, TITLE_BACK_MS);
         }
 
         // A focus move of a popup (into it, back to its opener) waits for the clicked events of the presses
@@ -544,7 +576,7 @@ public class CustomQtActivity extends QtActivity {
             Log.d("QZA11y", "popupShown popup=" + popup + " modal=" + modal + " focusedId=" + focusedId);
             if (modal) {
                 modalPopups.add(popup);
-                paneAppearedSent = false;
+                windowsChangeSent = false;
             }
         }
 
@@ -566,7 +598,7 @@ public class CustomQtActivity extends QtActivity {
             // TEMP-LOG: T-265
             Log.d("QZA11y", "popupHidden popup=" + popup + " modal=" + modal + " opener=" + opener);
             if (modal) {
-                paneAppearedSent = false;
+                windowsChangeSent = false;
             }
             if (!modal && (opener == null || opener == NO_FOCUS)) {
                 return;
@@ -576,7 +608,7 @@ public class CustomQtActivity extends QtActivity {
                 public void run() {
                     // the page is reachable again: the nodes cached as not visible are dropped
                     if (modal) {
-                        paneChanged(false);
+                        paneDisappeared();
                     }
                     if (opener == null || opener == NO_FOCUS) {
                         return;
