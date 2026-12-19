@@ -5067,8 +5067,8 @@ Nie: QZ pozostawi je jako bieżnię i nie zapyta ponownie (rower można nadal us
         <translation>Udostępnij plik FIT</translation>
     </message>
     <message>
-        <source>Unlock tiles</source>
-        <translation>Odblokuj kafelki</translation>
+        <source>Edit tiles</source>
+        <translation>Edytuj kafelki</translation>
     </message>
     <message>
         <source>Lock tiles</source>
@@ -5081,6 +5081,10 @@ Nie: QZ pozostawi je jako bieżnię i nie zapyta ponownie (rower można nadal us
     <message>
         <source>Enable auto resistance</source>
         <translation>Włącz automatyczny opór</translation>
+    </message>
+    <message>
+        <source>More options</source>
+        <translation>Więcej opcji</translation>
     </message>
     <message>
         <source>Profile: </source>

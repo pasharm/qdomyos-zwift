@@ -5164,8 +5164,8 @@ Nu: QZ îl păstrează ca bandă de alergare și nu mai întreabă (bicicleta se
         <translation>Partajează fișierul FIT</translation>
     </message>
     <message>
-        <source>Unlock tiles</source>
-        <translation>Deblochează panourile</translation>
+        <source>Edit tiles</source>
+        <translation>Editează panourile</translation>
     </message>
     <message>
         <source>Lock tiles</source>
@@ -5246,6 +5246,10 @@ Nu: QZ îl păstrează ca bandă de alergare și nu mai întreabă (bicicleta se
     <message>
         <source>Please choose a file</source>
         <translation>Alege un fișier</translation>
+    </message>
+    <message>
+        <source>More options</source>
+        <translation>Mai multe opțiuni</translation>
     </message>
     <message>
         <source>Disconnect from Strava</source>

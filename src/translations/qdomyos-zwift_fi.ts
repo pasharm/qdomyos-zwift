@@ -5164,8 +5164,8 @@ Ei: QZ pitää laitteen juoksumattona eikä kysy uudelleen (pyörän voi yhä as
         <translation>Jaa FIT-tiedosto</translation>
     </message>
     <message>
-        <source>Unlock tiles</source>
-        <translation>Avaa ruutujen lukitus</translation>
+        <source>Edit tiles</source>
+        <translation>Muokkaa ruutuja</translation>
     </message>
     <message>
         <source>Lock tiles</source>
@@ -5246,6 +5246,10 @@ Ei: QZ pitää laitteen juoksumattona eikä kysy uudelleen (pyörän voi yhä as
     <message>
         <source>Please choose a file</source>
         <translation>Valitse tiedosto</translation>
+    </message>
+    <message>
+        <source>More options</source>
+        <translation>Lisää vaihtoehtoja</translation>
     </message>
     <message>
         <source>Disconnect from Strava</source>

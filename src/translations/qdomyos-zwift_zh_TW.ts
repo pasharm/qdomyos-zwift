@@ -5164,8 +5164,8 @@ No: QZ keeps it as a treadmill and won&apos;t ask again (a bike can still be set
         <translation>分享 FIT 檔案</translation>
     </message>
     <message>
-        <source>Unlock tiles</source>
-        <translation>解除鎖定資訊磚</translation>
+        <source>Edit tiles</source>
+        <translation>編輯資訊磚</translation>
     </message>
     <message>
         <source>Lock tiles</source>
@@ -5246,6 +5246,10 @@ No: QZ keeps it as a treadmill and won&apos;t ask again (a bike can still be set
     <message>
         <source>Please choose a file</source>
         <translation>請選擇檔案</translation>
+    </message>
+    <message>
+        <source>More options</source>
+        <translation>更多選項</translation>
     </message>
     <message>
         <source>Disconnect from Strava</source>

@@ -5154,8 +5154,8 @@ Abrir a tela da permissão?</translation>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Unlock tiles</source>
-        <translation type="unfinished"></translation>
+        <source>Edit tiles</source>
+        <translation>Editar blocos</translation>
     </message>
     <message>
         <source>Disable auto resistance</source>
@@ -5164,6 +5164,10 @@ Abrir a tela da permissão?</translation>
     <message>
         <source>Enable auto resistance</source>
         <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>More options</source>
+        <translation>Mais opções</translation>
     </message>
     <message>
         <source>Disconnect from Strava</source>

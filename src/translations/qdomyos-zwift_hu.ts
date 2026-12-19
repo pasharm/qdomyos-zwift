@@ -5066,8 +5066,8 @@ Nem: a QZ futópadként kezeli tovább, és többé nem kérdez rá (a kerékpá
         <translation>FIT-fájl megosztása</translation>
     </message>
     <message>
-        <source>Unlock tiles</source>
-        <translation>Csempék feloldása</translation>
+        <source>Edit tiles</source>
+        <translation>Csempék szerkesztése</translation>
     </message>
     <message>
         <source>Lock tiles</source>
@@ -5080,6 +5080,10 @@ Nem: a QZ futópadként kezeli tovább, és többé nem kérdez rá (a kerékpá
     <message>
         <source>Enable auto resistance</source>
         <translation>Automatikus ellenállás bekapcsolása</translation>
+    </message>
+    <message>
+        <source>More options</source>
+        <translation>További lehetőségek</translation>
     </message>
     <message>
         <source>Profile: </source>
