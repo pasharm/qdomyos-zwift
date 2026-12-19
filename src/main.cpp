@@ -1107,6 +1107,9 @@ static void scrollPage(jint objectId, bool forward) {
     const qreal contentY = flickable->property("contentY").toReal();
     const qreal step = forward ? flickable->height() : -flickable->height();
     const qreal target = qMax(top, qMin(contentY + step, bottom));
+    // TEMP-LOG: T-1085 page scroll
+    qDebug() << "TEMP-LOG T-1085 scrollPage" << objectId << flickable->metaObject()->className() << contentY << "->"
+             << target << "range" << top << bottom;
     if (target != contentY)
         flickable->setProperty("contentY", target);
 }
@@ -1260,6 +1263,8 @@ static jboolean scroll(jint objectId, const QString &actionName) {
             if (found == ScrollKind::Page)
                 scrollPage(objectId, forward);
         });
+    // TEMP-LOG: T-1085 scroll action
+    qDebug() << "TEMP-LOG T-1085 scroll" << objectId << actionName << int(kind);
     if (kind == ScrollKind::Action)
         performLater(objectId, actionName);
     return kind != ScrollKind::None;
@@ -1297,6 +1302,9 @@ static jboolean populateNode(JNIEnv *env, jclass, jint objectId, jobject node) {
         env->CallVoidMethod(node, addActionMethod, jint(8192)); // ACTION_SCROLL_BACKWARD
     // TalkBack scrolls by itself, when a swipe goes past the last item on the screen, only a node of a list
     // or a scroll view (FILTER_AUTO_SCROLL of TalkBack's AccessibilityNodeInfoUtils), as Qt 6.13 names one
+    // TEMP-LOG: T-1085 page node
+    if (data.pageForward || data.pageBackward)
+        qDebug() << "TEMP-LOG T-1085 page node" << objectId << data.pageForward << data.pageBackward;
     if ((data.pageForward || data.pageBackward) && setClassNameMethod) {
         jstring className = env->NewStringUTF("android.widget.ScrollView");
         env->CallVoidMethod(node, setClassNameMethod, className);
