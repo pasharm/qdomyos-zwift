@@ -338,20 +338,34 @@ public class CustomQtActivity extends QtActivity {
         // TEMP: T-265 candidate 8 - the window's accessibility title changes and comes back
         // (PhoneWindow.setTitle sets accessibilityTitle): the system tells the accessibility
         // services the windows changed, and TalkBack drops its cached traversal orders
+        // the system compares the windows 100 ms after a change (AccessibilityController
+        // scheduleComputeChangedWindowsLocked, ViewConfiguration
+        // SEND_RECURRING_ACCESSIBILITY_EVENTS_INTERVAL_MILLIS, android-11.0.0_r48): the title comes
+        // back after that, else no change is seen; once a second at most
+        private static final long TITLE_BACK_MS = 250;
+        private static final long TITLE_REFRESH_GAP_MS = 1000;
+        private long titleRefreshAt = 0;
+        private boolean titlePending = false;
+
         private void refreshWindowsForTalkBack() {
-            if (!(host.getContext() instanceof Activity)) {
+            if (!(host.getContext() instanceof Activity) || titlePending
+                    || SystemClock.uptimeMillis() - titleRefreshAt < TITLE_REFRESH_GAP_MS) {
                 return;
             }
             final Activity activity = (Activity) host.getContext();
             final CharSequence title = activity.getTitle();
+            titlePending = true;
+            titleRefreshAt = SystemClock.uptimeMillis();
             activity.setTitle(String.valueOf(title) + "\u200B");
-            host.post(new Runnable() {
+            Log.d("QZA11y", "windows refresh title=" + title);
+            host.postDelayed(new Runnable() {
                 @Override
                 public void run() {
                     activity.setTitle(title);
+                    titlePending = false;
                     Log.d("QZA11y", "windows refreshed title=" + title);
                 }
-            });
+            }, TITLE_BACK_MS);
         }
 
         @Override
@@ -403,7 +417,7 @@ public class CustomQtActivity extends QtActivity {
                     // still running when the popup opened outlived the eviction of the cache
                     // ("Prefetch ... took 8786 ms" after "Evicted all caches due to windows changed
                     // event"). Only TYPE_WINDOWS_CHANGED evicts it, so the window title changes and
-                    // comes back: two WINDOWS_CHANGED_TITLE from the system, the cache built anew
+                    // comes back: a WINDOWS_CHANGED_TITLE from the system for each, the cache built anew
                     refreshWindowsForTalkBack();
                     return false;
                 }
