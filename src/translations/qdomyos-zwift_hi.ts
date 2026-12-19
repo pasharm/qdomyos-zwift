@@ -5138,8 +5138,8 @@ No: QZ turns on Without Wheel Diameter Protocol (Settings &gt; Bike Options &gt;
         <translation>टाइल लॉक करें</translation>
     </message>
     <message>
-        <source>Unlock tiles</source>
-        <translation>टाइल अनलॉक करें</translation>
+        <source>Edit tiles</source>
+        <translation>टाइल संपादित करें</translation>
     </message>
     <message>
         <source>Disable auto resistance</source>
@@ -5148,6 +5148,10 @@ No: QZ turns on Without Wheel Diameter Protocol (Settings &gt; Bike Options &gt;
     <message>
         <source>Enable auto resistance</source>
         <translation>ऑटो रेजिस्टेंस चालू करें</translation>
+    </message>
+    <message>
+        <source>More options</source>
+        <translation>ज़्यादा विकल्प</translation>
     </message>
     <message>
         <source>Disconnect from Strava</source>

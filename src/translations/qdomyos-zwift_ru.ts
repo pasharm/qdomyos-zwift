@@ -5157,8 +5157,8 @@ No: QZ keeps it as a treadmill and won&apos;t ask again (a bike can still be set
         <translation>Поделиться файлом FIT</translation>
     </message>
     <message>
-        <source>Unlock tiles</source>
-        <translation>Открепить плитки</translation>
+        <source>Edit tiles</source>
+        <translation>Изменить плитки</translation>
     </message>
     <message>
         <source>Lock tiles</source>
@@ -5171,6 +5171,10 @@ No: QZ keeps it as a treadmill and won&apos;t ask again (a bike can still be set
     <message>
         <source>Enable auto resistance</source>
         <translation>Включить автосопротивление</translation>
+    </message>
+    <message>
+        <source>More options</source>
+        <translation>Другие параметры</translation>
     </message>
     <message>
         <source>Profile: </source>

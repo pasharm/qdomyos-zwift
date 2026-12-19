@@ -5055,8 +5055,8 @@ Nee: QZ houdt het als loopband en vraagt het niet opnieuw (een fiets kun je nog 
         <translation>FIT-bestand delen</translation>
     </message>
     <message>
-        <source>Unlock tiles</source>
-        <translation>Tegels ontgrendelen</translation>
+        <source>Edit tiles</source>
+        <translation>Tegels bewerken</translation>
     </message>
     <message>
         <source>Lock tiles</source>
@@ -5069,6 +5069,10 @@ Nee: QZ houdt het als loopband en vraagt het niet opnieuw (een fiets kun je nog 
     <message>
         <source>Enable auto resistance</source>
         <translation>Automatische weerstand inschakelen</translation>
+    </message>
+    <message>
+        <source>More options</source>
+        <translation>Meer opties</translation>
     </message>
     <message>
         <source>Profile: </source>

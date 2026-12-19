@@ -5052,8 +5052,8 @@ No: QZ keeps it as a treadmill and won&apos;t ask again (a bike can still be set
         <translation>FIT 파일 공유</translation>
     </message>
     <message>
-        <source>Unlock tiles</source>
-        <translation>타일 고정 해제</translation>
+        <source>Edit tiles</source>
+        <translation>타일 편집</translation>
     </message>
     <message>
         <source>Lock tiles</source>
@@ -5066,6 +5066,10 @@ No: QZ keeps it as a treadmill and won&apos;t ask again (a bike can still be set
     <message>
         <source>Enable auto resistance</source>
         <translation>자동 저항 켜기</translation>
+    </message>
+    <message>
+        <source>More options</source>
+        <translation>옵션 더보기</translation>
     </message>
     <message>
         <source>Profile: </source>

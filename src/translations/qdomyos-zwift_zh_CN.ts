@@ -5166,8 +5166,8 @@ No: QZ keeps it as a treadmill and won&apos;t ask again (a bike can still be set
         <translation>分享 FIT 文件</translation>
     </message>
     <message>
-        <source>Unlock tiles</source>
-        <translation>解锁卡片</translation>
+        <source>Edit tiles</source>
+        <translation>编辑卡片</translation>
     </message>
     <message>
         <source>Lock tiles</source>
@@ -5180,6 +5180,10 @@ No: QZ keeps it as a treadmill and won&apos;t ask again (a bike can still be set
     <message>
         <source>Enable auto resistance</source>
         <translation>启用自动阻力</translation>
+    </message>
+    <message>
+        <source>More options</source>
+        <translation>更多选项</translation>
     </message>
     <message>
         <source>Profile: </source>
