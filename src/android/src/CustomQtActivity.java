@@ -1,5 +1,6 @@
 package org.cagnulen.qdomyoszwift;
 
+import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
 import android.graphics.Color;
@@ -334,6 +335,25 @@ public class CustomQtActivity extends QtActivity {
         // TEMP-LOG: T-265
         long logNodesUntil = 0;
 
+        // TEMP: T-265 candidate 8 - the window's accessibility title changes and comes back
+        // (PhoneWindow.setTitle sets accessibilityTitle): the system tells the accessibility
+        // services the windows changed, and TalkBack drops its cached traversal orders
+        private void refreshWindowsForTalkBack() {
+            if (!(host.getContext() instanceof Activity)) {
+                return;
+            }
+            final Activity activity = (Activity) host.getContext();
+            final CharSequence title = activity.getTitle();
+            activity.setTitle(String.valueOf(title) + "\u200B");
+            host.post(new Runnable() {
+                @Override
+                public void run() {
+                    activity.setTitle(title);
+                    Log.d("QZA11y", "windows refreshed title=" + title);
+                }
+            });
+        }
+
         @Override
         public List<AccessibilityNodeInfo> findAccessibilityNodeInfosByText(String text, int virtualViewId) {
             return qt.findAccessibilityNodeInfosByText(text, virtualViewId);
@@ -378,6 +398,13 @@ public class CustomQtActivity extends QtActivity {
                 AccessibilityNodeInfo target = qt.createAccessibilityNodeInfo(virtualViewId);
                 if (target != null && !target.isVisibleToUser()) {
                     Log.d("QZA11y", "focus refused id=" + virtualViewId);
+                    // TEMP: T-265 candidate 8 - TalkBack 17 asks for such a node when its cached
+                    // traversal order is from the page before the popup: a prefetch of it that was
+                    // still running when the popup opened outlived the eviction of the cache
+                    // ("Prefetch ... took 8786 ms" after "Evicted all caches due to windows changed
+                    // event"). Only TYPE_WINDOWS_CHANGED evicts it, so the window title changes and
+                    // comes back: two WINDOWS_CHANGED_TITLE from the system, the cache built anew
+                    refreshWindowsForTalkBack();
                     return false;
                 }
             }
