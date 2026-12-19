@@ -1116,8 +1116,10 @@ static NodeData nodeData(jint objectId) {
     data.focused = state.focused;
     // Nothing under an open modal popup is visible to TalkBack either, as in Qt 6.12.1 (qtbase
     // c33aab9c6b, QTBUG-140200): TalkBack keeps nodes of the page it read before the popup opened, and
-    // CustomQtActivity gives no focus to such a node (Android 9+)
-    data.visible = !state.invisible && reachable;
+    // CustomQtActivity gives no focus to such a node. Android 9+ only: CustomQtActivity drops the
+    // nodes cached as not visible with a pane change when the popup hides, and there is none before
+    static const bool paneChanges = QtAndroid::androidSdkVersion() >= 28;
+    data.visible = !state.invisible && (reachable || !paneChanges);
     QQuickItem *item = qobject_cast<QQuickItem *>(iface->object());
     data.editableText = iface->role() == QAccessible::EditableText && state.editable && !state.readOnly &&
                         (!item || item->isEnabled());

@@ -300,9 +300,11 @@ public class CustomQtActivity extends QtActivity {
         private final HashMap<Integer, Integer> popupOpeners = new HashMap<>();
         // The modal popups shown (popupShown), till hidden
         private final HashSet<Integer> modalPopups = new HashSet<>();
-        // A pane change sent for a refused focus since the last modal popup showed or hid: one is enough,
-        // TalkBack builds its traversal order anew from the nodes it reads after it
+        // A pane change sent for a refused focus since a focus was last given or a modal popup showed or
+        // hid: one for the nodes TalkBack tries in one swipe, and again when it asks for the node refused
+        // last (refusedId), as an order built before the change still sends the next swipe there
         private boolean paneAppearedSent = false;
+        private int refusedId = View.NO_ID;
 
         ScrollToFocusProvider(AccessibilityNodeProvider qt, View host) {
             this.qt = qt;
@@ -341,6 +343,10 @@ public class CustomQtActivity extends QtActivity {
 
         @Override
         public boolean performAction(int virtualViewId, int action, Bundle arguments) {
+            // TEMP-LOG: T-265 focus on the window and an open list
+            Log.d("QZA11y", "performAction id=" + virtualViewId + " action=" + action
+                    + " hostFocused=" + host.isAccessibilityFocused() + " focusedId=" + focusedId
+                    + " own=" + ownFocus + " modal=" + modalPopups.size());
             if (action == AccessibilityNodeInfo.ACTION_CLICK && virtualViewId != View.NO_ID) {
                 boolean pressed;
                 // the name TalkBack has for the node, to tell one the press changes at once
@@ -376,14 +382,23 @@ public class CustomQtActivity extends QtActivity {
                     target.recycle();
                 }
                 if (!visible) {
-                    if (!paneAppearedSent) {
+                    // TEMP-LOG: T-265
+                    Log.d("QZA11y", "focus refused id=" + virtualViewId + " sent=" + paneAppearedSent
+                            + " last=" + refusedId);
+                    // again for the node refused last: the next swipe on an order still the page's
+                    if (!paneAppearedSent || virtualViewId == refusedId) {
                         paneAppearedSent = true;
                         paneChanged(true);
                     }
+                    refusedId = virtualViewId;
                     return false;
                 }
             }
             boolean handled = qt.performAction(virtualViewId, action, arguments);
+            if (action == AccessibilityNodeInfo.ACTION_ACCESSIBILITY_FOCUS && handled) {
+                paneAppearedSent = false;
+                refusedId = View.NO_ID;
+            }
             if (action == AccessibilityNodeInfo.ACTION_ACCESSIBILITY_FOCUS) {
                 focusedId = virtualViewId;
                 // TalkBack reads the node anew on the focus
@@ -443,6 +458,8 @@ public class CustomQtActivity extends QtActivity {
             ViewParent parent = host.getParent();
             AccessibilityManager manager = (AccessibilityManager) host.getContext()
                     .getSystemService(Context.ACCESSIBILITY_SERVICE);
+            // TEMP-LOG: T-265
+            Log.d("QZA11y", "paneChanged appeared=" + appeared + " parent=" + (parent != null));
             if (Build.VERSION.SDK_INT < 28 || parent == null || manager == null || !manager.isEnabled()) {
                 return;
             }
@@ -523,6 +540,8 @@ public class CustomQtActivity extends QtActivity {
 
         void popupShown(int popup, boolean modal) {
             popupOpeners.put(popup, focusedId);
+            // TEMP-LOG: T-265
+            Log.d("QZA11y", "popupShown popup=" + popup + " modal=" + modal + " focusedId=" + focusedId);
             if (modal) {
                 modalPopups.add(popup);
                 paneAppearedSent = false;
@@ -544,6 +563,8 @@ public class CustomQtActivity extends QtActivity {
         void popupHidden(int popup) {
             final Integer opener = popupOpeners.remove(popup);
             final boolean modal = modalPopups.remove(popup);
+            // TEMP-LOG: T-265
+            Log.d("QZA11y", "popupHidden popup=" + popup + " modal=" + modal + " opener=" + opener);
             if (modal) {
                 paneAppearedSent = false;
             }
