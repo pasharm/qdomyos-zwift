@@ -1525,11 +1525,13 @@ Page {
         // Declared here, the children come in the order of the screen. The texts are those of the
         // standard buttons.
         footer: DialogButtonBox {
+            // ui-check: ok classic look only (the modern look opens modernDeleteDialog), as in master
             Button {
                 text: qsTranslate("QPlatformTheme", "Cancel")
                 flat: true
                 DialogButtonBox.buttonRole: DialogButtonBox.RejectRole
             }
+            // ui-check: ok classic look only (the modern look opens modernDeleteDialog), as in master
             Button {
                 text: qsTranslate("QPlatformTheme", "OK")
                 flat: true
