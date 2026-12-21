@@ -31,9 +31,16 @@ function render() {
 }
 
 function jquery(selector) {
+    // $() of a selection is that selection: setSpoken() gets $('.resistance_label') wrapped
+    if (selector && selector.isStubSelection)
+        return selector;
     const key = typeof selector === 'string' ? selector : '';
-    const element = {};
+    // setSpoken() writes the text of the summary as textContent of each element
+    const element = {
+        set textContent(value) { render().texts[key] = String(value); },
+    };
     const chain = {
+        isStubSelection: true,
         0: element,
         length: 1,
         text(value) {
