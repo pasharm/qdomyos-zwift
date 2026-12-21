@@ -98,11 +98,18 @@ def tree(field, name, directory):
     else:
         prefix = field + ":"
         fields = [node for node in every if str(node.get("label") or "").startswith(prefix)]
-        fields.sort(key=lambda node: node.get("type") != "textField")  # the field before its caption
+        fields.sort(key=lambda node: field_first(node, prefix))
     if fields:
         label = str(fields[0].get("label") or "")
         held = f"label {label!r}, value {fields[0].get('value')!r}, type {fields[0].get('type')}"
     return keys, label, held
+
+
+def field_first(node, prefix):
+    """Sort key: the field before its caption. The caption is the prefix alone ("Nickname:",
+    "Player Age:" in settings.qml), the field "<name>: <text>"; the type does not tell them apart,
+    Qt 5.15.2 gives an editable text no trait of a text field (quiaccessibilityelement.mm:145-167)."""
+    return (str(node.get("label") or "").strip() == prefix, node.get("type") != "textField")
 
 
 def centre_of(every, field):
@@ -110,7 +117,7 @@ def centre_of(every, field):
     prefix = field + ":"
     fields = [node for node in every if str(node.get("label") or "").startswith(prefix)
               and len(node.get("frame") or []) == 4]
-    fields.sort(key=lambda node: node.get("type") != "textField")
+    fields.sort(key=lambda node: field_first(node, prefix))
     if not fields:
         return None
     _, y, _, h = fields[0]["frame"]
@@ -133,7 +140,7 @@ def above_keys(field, name, directory, edited):
     prefix = field + ":"
     fields = [node for node in every if str(node.get("label") or "").startswith(prefix)
               and len(node.get("frame") or []) == 4]
-    fields.sort(key=lambda node: node.get("type") != "textField")
+    fields.sort(key=lambda node: field_first(node, prefix))
     if not fields:
         return "", f"no {prefix} in the tree"
     x, y, w, h = fields[0]["frame"]
