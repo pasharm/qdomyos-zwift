@@ -40,10 +40,12 @@ REPORT = {"steps": [], "errors": []}
 # (a tuple) or a field to open by its label in the tree (a name). Player Age has ImhFormattedNumbersOnly,
 # a decimal pad on iOS (qiostextresponder.mm v5.15.2:229-231) without Done or Return, and its Save
 # button is disabled after pass 1 ("35" + two digits - one is 351, out of 1..120: settings.qml
-# enabled: valid && dirty), so the focus goes to Nickname, whose keyboard has Done.
+# enabled: valid && dirty), so the focus goes to Player Weight: the field above it (Nickname is below,
+# likely under the keys), its hint commented out, so ImhNone of SettingsNumberField on iOS, a full
+# keyboard with Done; Done accepts the weight unchanged.
 DONE = ("Done", "done", "Return", "return")
 FIELDS = (("Nickname", f"Nickname: {s.NICKNAME}", "q", (DONE,)),
-          ("Player Age", "Player Age: 35", "1", ("Nickname", DONE)))
+          ("Player Age", "Player Age: 35", "1", ("Player Weight", DONE)))
 CONTROL = "native search field"
 QZ_DATA = None
 
@@ -101,6 +103,28 @@ def tree(field, name, directory):
         label = str(fields[0].get("label") or "")
         held = f"label {label!r}, value {fields[0].get('value')!r}, type {fields[0].get('type')}"
     return keys, label, held
+
+
+def above_keys(field, name, directory):
+    """(label of the field, note) when the centre of the field is above the top of the keys, else ("", why)."""
+    answer = s.vo(f"{tag(field)}-{tag(name)}-tree", "GET", "/tree", timeout=60, directory=directory)
+    if s.failed(answer):
+        return "", "no tree"
+    every = nodes(answer)
+    tops = [node["frame"][1] for node in every if node.get("type") == "key" and len(node.get("frame") or []) == 4]
+    prefix = field + ":"
+    fields = [node for node in every if str(node.get("label") or "").startswith(prefix)
+              and len(node.get("frame") or []) == 4]
+    fields.sort(key=lambda node: node.get("type") != "textField")
+    if not fields:
+        return "", f"no {prefix} in the tree"
+    x, y, w, h = fields[0]["frame"]
+    centre, top = y + h / 2, min(tops) if tops else None
+    note = f"centre y {centre:.0f}, top of the keys {top if top is None else round(top)}"
+    # off the screen (above it, or no size) vofocus would walk VoiceOver for it past the request timeout
+    if h <= 0 or centre < 0 or (top is not None and centre >= top - 4):
+        return "", note
+    return str(fields[0]["label"]), note
 
 
 def note_tree(field, name, directory):
@@ -221,8 +245,14 @@ def close_keyboard(field, directory, closing, pass_no):
         return True
     for n, item in enumerate(closing, 1):
         if isinstance(item, str):  # another field: open it by its label as the tree has it now
-            _, now, _ = tree(item, f"p{pass_no} close {n}", directory)
-            press(field, f"p{pass_no} close {n}: open {item}", tuple(x for x in (now, item) if x), directory)
+            now, note = above_keys(item, f"p{pass_no} close {n}", directory)
+            if not now:
+                # a double tap of VoiceOver is a raw tap at the point: under the keys it types a key
+                REPORT["steps"].append({"field": field, "step": f"p{pass_no} close {n}: open {item}",
+                                        "answer": {}, "note": f"not pressed: {note}"})
+                save()
+                break
+            press(field, f"p{pass_no} close {n}: open {item}", (now,), directory)
         else:
             press(field, f"p{pass_no} close {n}", item, directory)
         time.sleep(2)
