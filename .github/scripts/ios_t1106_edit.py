@@ -36,8 +36,11 @@ import ios_voiceover_smoke as s  # noqa: E402
 OUT = s.OUT
 SETTINGS_APP = "com.apple.Preferences"
 REPORT = {"steps": [], "errors": []}
-# label of the field to open, the character its keyboard has (Player Age: a decimal pad)
-FIELDS = (("Nickname", f"Nickname: {s.NICKNAME}", "q"), ("Player Age", "Player Age: 35", "1"))
+# label of the field to open, the character its keyboard has, what closes the keyboard. Player Age has
+# ImhFormattedNumbersOnly, a decimal pad on iOS (qiostextresponder.mm v5.15.2:229-231) without Done or
+# Return, so its own Save button (settings.qml, "Save Player Age") takes the focus from it.
+FIELDS = (("Nickname", f"Nickname: {s.NICKNAME}", "q", ("Done", "done", "Return", "return")),
+          ("Player Age", "Player Age: 35", "1", ("Save Player Age",)))
 CONTROL = "native search field"
 QZ_DATA = None
 
@@ -47,7 +50,7 @@ def save():
 
 
 def tag(text):
-    return text.replace(" ", "-").replace("'", "").lower()
+    return "".join(c if c.isalnum() else "-" for c in text).lower()
 
 
 def step(field, name, answer, note=""):
@@ -60,27 +63,40 @@ def step(field, name, answer, note=""):
     return answer
 
 
+def nodes(answer):
+    """Every node of a /tree answer (TreeNode of vofocus: type, identifier, label, value, children)."""
+    found, todo = [], [answer]
+    while todo:
+        item = todo.pop()
+        if isinstance(item, dict):
+            if "type" in item:
+                found.append(item)
+            todo.extend(item.values())
+        elif isinstance(item, list):
+            todo.extend(item)
+    return found
+
+
 def tree(field, name, directory):
-    """The tree, saved; returns (text, number of keyboard keys, what the field holds by its label)."""
+    """The tree, saved; returns (number of keyboard keys, label of the field, what the field holds)."""
     answer = s.vo(f"{tag(field)}-{tag(name)}-tree", "GET", "/tree", timeout=60, directory=directory)
-    text = json.dumps(answer)
-    keys = text.count('"key"') + text.count('"Key"')
-    prefix = {"Nickname": '"Nickname: ', "Player Age": '"Player Age: '}.get(field)
-    held = ""
-    if prefix and prefix in text:
-        start = text.index(prefix)
-        held = text[start:text.find('"', start + 1) + 1]
-    elif field == CONTROL:
-        for marker in ('"value": "', '"value":"'):
-            at = text.find(marker)
-            if at >= 0:
-                held = text[at:text.find('"', at + len(marker)) + 1]
-                break
-    return text, keys, held
+    every = nodes(answer)
+    keys = sum(1 for node in every if node.get("type") == "key")
+    label, held = "", ""
+    if field == CONTROL:
+        fields = [node for node in every if node.get("type") == "searchField"]
+    else:
+        prefix = field + ":"
+        fields = [node for node in every if str(node.get("label") or "").startswith(prefix)]
+        fields.sort(key=lambda node: node.get("type") != "textField")  # the field before its caption
+    if fields:
+        label = str(fields[0].get("label") or "")
+        held = f"label {label!r}, value {fields[0].get('value')!r}, type {fields[0].get('type')}"
+    return keys, label, held
 
 
 def note_tree(field, name, directory):
-    _, keys, held = tree(field, name, directory)
+    keys, _, held = tree(field, name, directory)
     REPORT["steps"].append({"field": field, "step": f"tree {name}", "answer": {}, "note": f"keys {keys}; {held}"})
     print(f"RESULT {field} / tree {name}: keys {keys}; {held}", flush=True)
     save()
@@ -90,7 +106,7 @@ def note_tree(field, name, directory):
 def press(field, name, labels, directory):
     """Activate the first label that resolves (a key, Done); the answer of the last try."""
     answer = {}
-    for label in labels:
+    for label in dict.fromkeys(labels):  # "1".upper() is "1": try it once
         answer = s.vo(f"{tag(field)}-{tag(name)}-{tag(label)}", "POST", "/vo/activate",
                       {"element": {"label": label, "timeout": 8}}, timeout=90, directory=directory)
         if not s.failed(answer):
@@ -178,16 +194,22 @@ def control(pass_no):
         save()
 
 
-def close_keyboard(field, directory):
-    """Done (returnKeyType of a text field), else a return typed; True when no key is left in the tree."""
-    press(field, "close keyboard", ("Done", "done", "Return", "return"), directory)
+def close_keyboard(field, directory, labels, pass_no):
+    """Leave the field by its closing element; True when no key of the keyboard is left in the tree.
+
+    No keys before the press is not a closed keyboard: hardware key presses of the rotor (pass 2) hide
+    the on-screen keyboard while the field may still be edited, so then nothing is pressed, and the
+    step says so. A typed return is no way out for a field of QZ: the text responder of Qt is not in
+    the tree, and /type wants an element with keyboard focus (noKeyboardFocus).
+    """
+    if not note_tree(field, f"p{pass_no} before close", directory):
+        REPORT["steps"].append({"field": field, "step": f"p{pass_no} close keyboard", "answer": {},
+                                "note": "no keys: the keyboard is hidden, not closed; nothing pressed"})
+        save()
+        return True
+    press(field, f"p{pass_no} close keyboard", labels, directory)
     time.sleep(2)
-    if note_tree(field, "after close", directory):
-        step(field, "close keyboard (typeText return)", s.vo(f"{tag(field)}-close-nl", "POST", "/type",
-                                                              {"text": "\n"}, directory=directory))
-        time.sleep(2)
-        return not note_tree(field, "after return", directory)
-    return True
+    return not note_tree(field, f"p{pass_no} after close", directory)
 
 
 def qz():
@@ -221,19 +243,18 @@ def qz():
         time.sleep(8)
         s.screenshot(directory / "general.png")
         for pass_no, run_pass in ((1, keys_pass), (2, other_pass)):
-            for field, label, char in FIELDS:
+            for field, label, char, closing in FIELDS:
                 # the label holds the value, which pass 1 changed: take the label as the tree has it now
-                _, _, held = tree(field, f"p{pass_no} before", directory)
-                target = held.strip('"') if held else label
-                opened = press(field, f"p{pass_no} open", (target, label), directory)
+                _, now, _ = tree(field, f"p{pass_no} before", directory)
+                opened = press(field, f"p{pass_no} open", (now or label, label), directory)
                 if s.failed(opened):
                     continue
                 time.sleep(3)
                 run_pass(field, directory, char)
-                if not close_keyboard(field, directory):
-                    REPORT["errors"].append(f"{field} pass {pass_no}: the keyboard stayed; the fields after it "
-                                            f"in this pass are left out (a tap could type into {field})")
-                    break
+                if not close_keyboard(field, directory, closing, pass_no):
+                    REPORT["errors"].append(f"{field} pass {pass_no}: the keyboard stayed; the rest of QZ is "
+                                            f"left out (a tap could type into {field})")
+                    return
                 time.sleep(3)
     except Exception as exc:
         REPORT["errors"].append(f"qz: {exc}")
@@ -306,6 +327,13 @@ if __name__ == "__main__":
         REPORT["errors"].append(f"{type(exc).__name__}: {exc}")
         traceback.print_exc()
     finally:
+        # the evidence first, while the runner of GitHub still waits; a second signal must not cut it
+        signal.signal(signal.SIGTERM, signal.SIG_IGN)
+        signal.signal(signal.SIGINT, signal.SIG_IGN)
+        save()
+        summary()
+        for log in (OUT / "vofocus-build").glob("*.log"):
+            shutil.copy2(log, OUT / log.name)
         if s.TOKEN:
             try:
                 s.vo("shutdown", "POST", "/shutdown", timeout=30)
@@ -314,14 +342,10 @@ if __name__ == "__main__":
         if s.RUNNER and s.RUNNER.poll() is None:
             time.sleep(10)
             s.RUNNER.terminate()
-        for log in (OUT / "vofocus-build").glob("*.log"):
-            shutil.copy2(log, OUT / log.name)
-        if s.UDID:
+        if s.UDID:  # a runner of GitHub is thrown away after the job: a short cleanup is enough
             for command in ("shutdown", "delete"):
                 try:
-                    s.sim(command, s.UDID, timeout=120)
+                    s.sim(command, s.UDID, timeout=30)
                 except Exception as exc:
                     print(f"simulator cleanup {command}: {exc}")
-        save()
-        summary()
         sys.exit(0 if ran and REPORT["steps"] else 1)
