@@ -234,7 +234,10 @@ def open_control(directory, name):
     time.sleep(10)
     s.screenshot(directory / f"{name}-settings.png")
     s.tree_text(f"{name}-settings-tree", directory)
-    answer = press(CONTROL, f"{name} open", ("Search", "Search Settings"), directory)
+    # by type: the field has no label, and "Search" is the Search row of Settings (run 50849208802)
+    answer = step(CONTROL, f"{name} open (searchField)",
+                  s.vo(f"{name}-open-field", "POST", "/vo/activate",
+                       {"element": {"type": "searchField", "timeout": 8}}, timeout=90, directory=directory))
     if s.failed(answer):
         REPORT["errors"].append(f"control {name}: no search field to activate in the Settings app")
         return False

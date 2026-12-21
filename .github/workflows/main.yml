@@ -144,7 +144,8 @@ jobs:
       contents: read
     needs: qt-ios-simulator-arm64
     runs-on: xcode-27
-    timeout-minutes: 150
+    # 240: on a slow xcode-27 runner the Xcode Cloud scripts took 57 min and the build 72 (run 50849208802)
+    timeout-minutes: 240
     steps:
       - uses: actions/checkout@v4
         with:
