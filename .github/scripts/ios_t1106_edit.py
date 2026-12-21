@@ -105,8 +105,26 @@ def tree(field, name, directory):
     return keys, label, held
 
 
-def above_keys(field, name, directory):
-    """(label of the field, note) when the centre of the field is above the top of the keys, else ("", why)."""
+def centre_of(every, field):
+    """Centre y of the field by its label prefix (the textField first), None when not in the tree."""
+    prefix = field + ":"
+    fields = [node for node in every if str(node.get("label") or "").startswith(prefix)
+              and len(node.get("frame") or []) == 4]
+    fields.sort(key=lambda node: node.get("type") != "textField")
+    if not fields:
+        return None
+    _, y, _, h = fields[0]["frame"]
+    return y + h / 2
+
+
+def above_keys(field, name, directory, edited):
+    """(label of the field, note) when the centre of the field is above the top of the keys, else ("", why).
+
+    The frames of Qt are QWindow geometry (quiaccessibilityelement.mm v5.15.2:133-143), and a field under
+    the keyboard makes Qt move the root view by sublayerTransform only (qiosinputcontext.mm, scroll), so
+    the frames of Qt go stale while the keys (UIKit) are on the screen. That happens only when the edited
+    field was under the keys: then nothing is pressed.
+    """
     answer = s.vo(f"{tag(field)}-{tag(name)}-tree", "GET", "/tree", timeout=60, directory=directory)
     if s.failed(answer):
         return "", "no tree"
@@ -120,7 +138,11 @@ def above_keys(field, name, directory):
         return "", f"no {prefix} in the tree"
     x, y, w, h = fields[0]["frame"]
     centre, top = y + h / 2, min(tops) if tops else None
-    note = f"centre y {centre:.0f}, top of the keys {top if top is None else round(top)}"
+    mine = centre_of(every, edited)
+    note = (f"centre y {centre:.0f}, {edited} centre y {mine if mine is None else round(mine)}, "
+            f"top of the keys {top if top is None else round(top)}")
+    if top is not None and mine is not None and mine >= top - 4:
+        return "", note + ": Qt moved the view, its frames are stale"
     # off the screen (above it, or no size) vofocus would walk VoiceOver for it past the request timeout
     if h <= 0 or centre < 0 or (top is not None and centre >= top - 4):
         return "", note
@@ -245,7 +267,9 @@ def close_keyboard(field, directory, closing, pass_no):
         return True
     for n, item in enumerate(closing, 1):
         if isinstance(item, str):  # another field: open it by its label as the tree has it now
-            now, note = above_keys(item, f"p{pass_no} close {n}", directory)
+            now, note = above_keys(item, f"p{pass_no} close {n}", directory, field)
+            REPORT["steps"].append({"field": field, "step": f"p{pass_no} close {n}: frames", "answer": {},
+                                    "note": note})
             if not now:
                 # a double tap of VoiceOver is a raw tap at the point: under the keys it types a key
                 REPORT["steps"].append({"field": field, "step": f"p{pass_no} close {n}: open {item}",
