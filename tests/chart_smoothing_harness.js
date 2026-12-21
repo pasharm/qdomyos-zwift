@@ -32,7 +32,10 @@ function render() {
 
 function jquery(selector) {
     const key = typeof selector === 'string' ? selector : '';
-    const element = {};
+    // setSpoken() writes the text of the summary as textContent of each element
+    const element = {
+        set textContent(value) { render().texts[key] = String(value); },
+    };
     const chain = {
         0: element,
         length: 1,
@@ -47,6 +50,7 @@ function jquery(selector) {
         show() { return chain; },
         css() { return chain; },
         toggle() { return chain; }, // the heart zones, power curve and pace boxes of the modern UI
+        each(fn) { fn.call(element, 0, element); return chain; }, // setSpoken() of the summary
         on() { return chain; },
         ready() { return chain; },
     };
