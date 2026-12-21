@@ -36,11 +36,14 @@ import ios_voiceover_smoke as s  # noqa: E402
 OUT = s.OUT
 SETTINGS_APP = "com.apple.Preferences"
 REPORT = {"steps": [], "errors": []}
-# label of the field to open, the character its keyboard has, what closes the keyboard. Player Age has
-# ImhFormattedNumbersOnly, a decimal pad on iOS (qiostextresponder.mm v5.15.2:229-231) without Done or
-# Return, so its own Save button (settings.qml, "Save Player Age") takes the focus from it.
-FIELDS = (("Nickname", f"Nickname: {s.NICKNAME}", "q", ("Done", "done", "Return", "return")),
-          ("Player Age", "Player Age: 35", "1", ("Save Player Age",)))
+# label of the field to open, the character its keyboard has, what closes the keyboard: labels to press
+# (a tuple) or a field to open by its label in the tree (a name). Player Age has ImhFormattedNumbersOnly,
+# a decimal pad on iOS (qiostextresponder.mm v5.15.2:229-231) without Done or Return, and its Save
+# button is disabled after pass 1 ("35" + two digits - one is 351, out of 1..120: settings.qml
+# enabled: valid && dirty), so the focus goes to Nickname, whose keyboard has Done.
+DONE = ("Done", "done", "Return", "return")
+FIELDS = (("Nickname", f"Nickname: {s.NICKNAME}", "q", (DONE,)),
+          ("Player Age", "Player Age: 35", "1", ("Nickname", DONE)))
 CONTROL = "native search field"
 QZ_DATA = None
 
@@ -78,8 +81,13 @@ def nodes(answer):
 
 
 def tree(field, name, directory):
-    """The tree, saved; returns (number of keyboard keys, label of the field, what the field holds)."""
+    """The tree, saved; returns (number of keyboard keys, label of the field, what the field holds).
+
+    No tree (an error of vofocus) gives None keys: unknown, not zero.
+    """
     answer = s.vo(f"{tag(field)}-{tag(name)}-tree", "GET", "/tree", timeout=60, directory=directory)
+    if s.failed(answer):
+        return None, "", f"no tree: {json.dumps(answer.get('error'))[:200]}"
     every = nodes(answer)
     keys = sum(1 for node in every if node.get("type") == "key")
     label, held = "", ""
@@ -123,8 +131,11 @@ def keys_pass(field, directory, char):
     """Pass 1 on the field just opened: two characters by their key, one deleted by the delete key."""
     s.screenshot(directory / f"{tag(field)}-p1-keyboard.png")
     current(field, "p1 after open", directory)
-    if not note_tree(field, "p1 open", directory):
+    keys = note_tree(field, "p1 open", directory)
+    if keys == 0:
         REPORT["errors"].append(f"{field}: no on-screen keyboard keys in the tree after opening")
+    elif keys is None:
+        REPORT["errors"].append(f"{field}: no tree after opening")
     for n in (1, 2):
         press(field, f"p1 key {n}", (char, char.upper()), directory)
         current(field, f"p1 after key {n}", directory)
@@ -194,22 +205,28 @@ def control(pass_no):
         save()
 
 
-def close_keyboard(field, directory, labels, pass_no):
-    """Leave the field by its closing element; True when no key of the keyboard is left in the tree.
+def close_keyboard(field, directory, closing, pass_no):
+    """Leave the field by its closing steps; True only when the tree has no key of the keyboard.
 
     No keys before the press is not a closed keyboard: hardware key presses of the rotor (pass 2) hide
     the on-screen keyboard while the field may still be edited, so then nothing is pressed, and the
-    step says so. A typed return is no way out for a field of QZ: the text responder of Qt is not in
-    the tree, and /type wants an element with keyboard focus (noKeyboardFocus).
+    step says so. No tree is not zero keys: the steps run, and only a tree without keys ends it. A
+    typed return is no way out for a field of QZ: the text responder of Qt is not in the tree, and /type
+    wants an element with keyboard focus (noKeyboardFocus).
     """
-    if not note_tree(field, f"p{pass_no} before close", directory):
+    if note_tree(field, f"p{pass_no} before close", directory) == 0:
         REPORT["steps"].append({"field": field, "step": f"p{pass_no} close keyboard", "answer": {},
                                 "note": "no keys: the keyboard is hidden, not closed; nothing pressed"})
         save()
         return True
-    press(field, f"p{pass_no} close keyboard", labels, directory)
-    time.sleep(2)
-    return not note_tree(field, f"p{pass_no} after close", directory)
+    for n, item in enumerate(closing, 1):
+        if isinstance(item, str):  # another field: open it by its label as the tree has it now
+            _, now, _ = tree(item, f"p{pass_no} close {n}", directory)
+            press(field, f"p{pass_no} close {n}: open {item}", tuple(x for x in (now, item) if x), directory)
+        else:
+            press(field, f"p{pass_no} close {n}", item, directory)
+        time.sleep(2)
+    return note_tree(field, f"p{pass_no} after close", directory) == 0
 
 
 def qz():
@@ -260,13 +277,16 @@ def qz():
         REPORT["errors"].append(f"qz: {exc}")
         traceback.print_exc()
     finally:
-        s.vo("terminate", "POST", "/app/terminate", {"bundleId": s.BID}, timeout=60, directory=directory)
-        if QZ_DATA and QZ_DATA.exists():
+        # the logs of QZ before the terminate too: a cancel (SIGINT, then SIGTERM) may end the job in it
+        for when in ("before terminate", "after terminate"):
+            if when == "after terminate":
+                s.vo("terminate", "POST", "/app/terminate", {"bundleId": s.BID}, timeout=60, directory=directory)
+            launches = sorted(QZ_DATA.rglob("debug-*.log")) if QZ_DATA and QZ_DATA.exists() else []
             logs = directory / "debug"
             logs.mkdir(exist_ok=True)
-            launches = sorted(QZ_DATA.rglob("debug-*.log"))
             for i, log in enumerate(launches):
                 shutil.copy2(log, logs / f"{i}-{log.name}")
+        if QZ_DATA and QZ_DATA.exists():
             if len(launches) > 1:
                 REPORT["errors"].append(f"qz: launched {len(launches)} times during the probe")
         save()
