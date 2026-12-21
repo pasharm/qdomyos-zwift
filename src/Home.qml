@@ -2154,14 +2154,14 @@ HomeForm {
                 minimumPointSize: 7
                 font.bold: false
                 // T.Zone: "Return to app" takes the place of its "min-max W %" line
-                visible: !largeButton && !classicRelease.visible
+                visible: !largeButton && !targetPowerRelease.visible
 
                 // Ignore for VoiceOver - parent Item handles accessibility
                 Accessible.ignored: true
             }
             // shown in the second line of T.Power(W) (empty) and T.Zone while the tile overrides the app's resistance
             RoundButton {
-                id: classicRelease
+                id: targetPowerRelease
                 objectName: "target_power_release"
                 text: qsTr("Return to app")
                 onClicked: rootItem.releaseTargetPower()

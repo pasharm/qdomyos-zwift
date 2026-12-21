@@ -6721,31 +6721,26 @@ bool homeform::handleKeyboardShortcut(const QString &sequence) {
 
  
 
-// T.Zone +/-: the watts the step starts from, 0 when there is nothing to start from.
-// The last requested power, when it is a real target: the tile holds it (free ride), the program step sets the
-// power (same check as trainprogram::adjustPowerOffsetForTrainingProgram), or the app is sending its own target
-// power (ERG, same check as bike::targetPowerOverridesExternalApp). Otherwise the power ridden now: in free ride
-// the app may send only a grade, the last requested power is then 0 or an old value, and the tile would hold
-// that. Below 10% of FTP (coasting) there is no start: the tile would hold almost no load.
-// appErgMode is zwift_erg as it was before this press: Plus/Minus set it to true for T.Zone first, and then it no
-// longer tells what the app sends.
+// T.Zone +/-: the watts the 0.1 zone step starts from (bike::targetZoneStartPower), 0 when there is nothing to
+// start from. The program row sets the power with the same check as
+// trainprogram::adjustPowerOffsetForTrainingProgram. With an app in ERG the last requested power is what QZ keeps
+// on the bike: the app sends its target only when it changes, and virtualbike::bikeProvider re-sends the last
+// requested power with the same check (virtualbike::resendLastTargetPower), also after Pause/Start or a power
+// zone preset. appErgMode is zwift_erg as it was before this press, as an applied T.Zone press sets it to true.
+// Whether the tile holds a target: bike::targetZoneTileHoldsTarget, and no running program (bike::trainingProgramRuns,
+// the same rule as the T.Power(W) loop in updateTargetPowerOverride).
 static int32_t targetZoneBasePower(bike *dev, bool overridePower, trainprogram *program, double ftp,
                                    bool appErgMode) {
-    // as in updateTargetPowerOverride(): a program without rows is no program, even marked started
-    const bool programStarted = program && program->isStarted() && !program->rows.isEmpty();
-    const bool programPower = programStarted && program->currentRow().power != -1;
+    const bool programRuns = program && bike::trainingProgramRuns(program->isStarted(), !program->rows.isEmpty());
+    const bool programPower = programRuns && program->currentRow().power != -1;
     virtualbike *virtualBike = dev->VirtualBike();
     const qint64 lastAppFrame = virtualBike ? virtualBike->whenLastFTMSFrameReceived() : 0;
     const bool appActive = lastAppFrame > 0 && QDateTime::currentMSecsSinceEpoch() <= lastAppFrame + 2000;
-    const bool appErg = appActive && appErgMode;
-    const int32_t requested = qRound(dev->lastRequestedPower().value());
-    // the tile holds a target only where the T.Power(W) loop in update() runs: no ERG of the bike, target above 0
-    const bool tileHolds = overridePower && !dev->ergModeSupportedAvailableBySoftware() && requested > 0;
-    if ((tileHolds && !programStarted) || programPower || (appErg && requested > 0)) {
-        return requested;
-    }
-    const int32_t ridden = qRound(dev->wattsMetric().average5s());
-    return ridden >= qMax(1, qRound(ftp * 0.10)) ? ridden : 0;
+    const bool appErg = lastAppFrame > 0 && appErgMode;
+    const bool ownErg = dev->ergModeSupportedAvailableBySoftware();
+    const bool tileHolds = bike::targetZoneTileHoldsTarget(overridePower, ownErg, appActive);
+    return bike::targetZoneStartPower(tileHolds, programRuns, programPower, appErg,
+                                      dev->lastRequestedPower().value(), dev->wattsMetric().average5s(), ftp);
 }
 
 // T.Zone tile scale, as update() shows the target: zone N starts at targetZoneStartPerc[N-1] % of FTP and runs
@@ -7093,6 +7088,7 @@ void homeform::Plus(const QString &name) {
             if (trainProgram) {
                 trainProgram->adjustPowerOffsetForTrainingProgram(powerIncrement);
             }
+            updateTargetPowerOverride((bike *)bluetoothManager->device());
             qDebug() << "Target power increased by" << powerIncrement << "W (0.1 zone) from" << currentTargetPower << "to" << newTargetPower;
         }
     } else {
@@ -7434,6 +7430,7 @@ void homeform::Minus(const QString &name) {
             if (trainProgram) {
                 trainProgram->adjustPowerOffsetForTrainingProgram(-powerDecrement);
             }
+            updateTargetPowerOverride((bike *)bluetoothManager->device());
             qDebug() << "Target power decreased by" << powerDecrement << "W (0.1 zone) from" << currentTargetPower << "to" << newTargetPower;
         }
     } else {
@@ -7455,9 +7452,11 @@ void homeform::setTargetPowerReleaseVisible(bool value) {
 bool homeform::updateTargetPowerOverride(bike *device) {
     // the condition of the T.Power(W) loop in update(); also called right after +/- on the tile, so the app's
     // resistance is held from the first press and not only from the next update() tick.
-    // A program without rows is no program: Start after Pause or Stop marks even the empty one as started
-    // (restart() and bikeStarted -> onTapeStarted()), and the loop would stay off until QZ is restarted.
-    const bool programRunning = trainProgram && trainProgram->isStarted() && !trainProgram->rows.isEmpty();
+    // A program without rows is no program (bike::trainingProgramRuns): Start after Pause or Stop marks even the
+    // empty one as started (restart() and bikeStarted -> onTapeStarted()), and the loop would stay off until QZ is
+    // restarted.
+    const bool programRunning =
+        trainProgram && bike::trainingProgramRuns(trainProgram->isStarted(), !trainProgram->rows.isEmpty());
     const bool loop = !programRunning && !device->ergModeSupportedAvailableBySoftware() &&
                       device->lastRequestedPower().value() > 0 && m_overridePower;
     device->setTargetPowerOverrideActive(loop);
