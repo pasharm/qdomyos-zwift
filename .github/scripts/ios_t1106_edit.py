@@ -9,15 +9,23 @@ simulator catches the report of 21.12 in PR 4645 (no character echo, no caret mo
 no Edit actions of the rotor while a settings field of QZ is edited with VoiceOver). That is only
 known against a control: the same steps on a native UIKit text field (the search field of the
 Settings app). T-976 found that XCUI typing (typeText) gave no echo under vofocus, so the steps type
-both ways: typeText (/type) and the keys of the on-screen keyboard (/vo/activate on a key).
+both ways: the keys of the on-screen keyboard (/vo/activate on a key) and typeText (/type).
 
-The helpers (vofocus requests, install with first-launch preferences, General Options) come from
+Two passes, so a step that may hide the on-screen keyboard does not take it from the steps after
+it: the rotor of vofocus turns with VO-Command-arrow sent as from a hardware keyboard, and hardware
+key presses hid the on-screen keyboard in T-976. Pass 1, keys only, in all three fields; pass 2,
+typeText, the Characters rotor (caret) and the Edit rotor, in all three fields. Every field keeps
+text for the caret steps: two characters are typed and one deleted.
+
+The helpers (vofocus requests, install with first-launch preferences) come from
 ios_voiceover_smoke.py next to this file (T-1004), imported as a module.
 """
 import json
 import os
 from pathlib import Path
 import plistlib
+import shutil
+import signal
 import sys
 import time
 import traceback
@@ -28,111 +36,172 @@ import ios_voiceover_smoke as s  # noqa: E402
 OUT = s.OUT
 SETTINGS_APP = "com.apple.Preferences"
 REPORT = {"steps": [], "errors": []}
-# The keys typed by the keyboard: a letter, a digit for the number field (its keyboard is a number pad)
-LETTER, DIGIT = "q", "1"
+# label of the field to open, the character its keyboard has (Player Age: a decimal pad)
+FIELDS = (("Nickname", f"Nickname: {s.NICKNAME}", "q"), ("Player Age", "Player Age: 35", "1"))
+CONTROL = "native search field"
+QZ_DATA = None
 
 
 def save():
     (OUT / "edit.json").write_text(json.dumps(REPORT, indent=2) + "\n")
 
 
+def tag(text):
+    return text.replace(" ", "-").replace("'", "").lower()
+
+
 def step(field, name, answer, note=""):
     """Keep one step of one field: what vofocus answered, cut to what matters."""
-    keep = {k: answer.get(k) for k in ("utterance", "heard", "value", "note", "error", "screenChanged", "turns")
-            if k in answer}
+    keep = {k: answer.get(k) for k in ("utterance", "heard", "value", "note", "error", "screenChanged", "turns",
+                                        "focus") if k in answer}
     REPORT["steps"].append({"field": field, "step": name, "answer": keep, "note": note})
-    print(f"RESULT {field} / {name}: {json.dumps(keep)[:400]}", flush=True)
+    print(f"RESULT {field} / {name}: {json.dumps(keep)[:400]} {note}", flush=True)
     save()
     return answer
 
 
+def tree(field, name, directory):
+    """The tree, saved; returns (text, number of keyboard keys, what the field holds by its label)."""
+    answer = s.vo(f"{tag(field)}-{tag(name)}-tree", "GET", "/tree", timeout=60, directory=directory)
+    text = json.dumps(answer)
+    keys = text.count('"key"') + text.count('"Key"')
+    prefix = {"Nickname": '"Nickname: ', "Player Age": '"Player Age: '}.get(field)
+    held = ""
+    if prefix and prefix in text:
+        start = text.index(prefix)
+        held = text[start:text.find('"', start + 1) + 1]
+    elif field == CONTROL:
+        for marker in ('"value": "', '"value":"'):
+            at = text.find(marker)
+            if at >= 0:
+                held = text[at:text.find('"', at + len(marker)) + 1]
+                break
+    return text, keys, held
+
+
+def note_tree(field, name, directory):
+    _, keys, held = tree(field, name, directory)
+    REPORT["steps"].append({"field": field, "step": f"tree {name}", "answer": {}, "note": f"keys {keys}; {held}"})
+    print(f"RESULT {field} / tree {name}: keys {keys}; {held}", flush=True)
+    save()
+    return keys
+
+
+def press(field, name, labels, directory):
+    """Activate the first label that resolves (a key, Done); the answer of the last try."""
+    answer = {}
+    for label in labels:
+        answer = s.vo(f"{tag(field)}-{tag(name)}-{tag(label)}", "POST", "/vo/activate",
+                      {"element": {"label": label, "timeout": 8}}, timeout=90, directory=directory)
+        if not s.failed(answer):
+            return step(field, f"{name} ('{label}')", answer)
+    return step(field, f"{name} ({' / '.join(labels)})", answer)
+
+
 def current(field, name, directory):
-    return step(field, name, s.vo(f"{field}-{name}", "GET", "/vo/current?timeout=3", directory=directory))
+    return step(field, name, s.vo(f"{tag(field)}-{tag(name)}", "GET", "/vo/current?timeout=3",
+                                  directory=directory))
 
 
-def edit_steps(field, directory, char):
-    """The editing steps on the field that has the keyboard focus now (activated just before)."""
-    tag = field.replace(" ", "-")
-    s.screenshot(directory / f"{tag}-keyboard.png")
-    s.tree_text(f"{tag}-keyboard-tree", directory)
-    current(field, "after activate", directory)
-    # 1. typeText into the field with keyboard focus
-    step(field, "type (typeText)", s.vo(f"{tag}-type", "POST", "/type", {"text": char}, directory=directory))
-    # 2. the same character by its key of the on-screen keyboard, as a VoiceOver user types
-    key = s.vo(f"{tag}-key", "POST", "/vo/activate", {"element": {"label": char, "timeout": 10}},
-               timeout=90, directory=directory)
-    step(field, f"key '{char}' (activate)", key)
-    current(field, "after key", directory)
-    # 3. deletion: typeText of backspace, then the delete key
-    step(field, "delete (typeText)", s.vo(f"{tag}-del", "POST", "/type", {"text": "\b"}, directory=directory))
-    step(field, "delete key (activate)",
-         s.vo(f"{tag}-delkey", "POST", "/vo/activate", {"element": {"label": "delete", "timeout": 10}},
-              timeout=90, directory=directory))
-    current(field, "after delete", directory)
-    s.screenshot(directory / f"{tag}-after-delete.png")
-    # 4. the caret: rotor to Characters, then a swipe up and down (VoiceOver moves the caret and
-    # reads the character it passes in a text field being edited)
-    rotor = step(field, "rotor Characters", s.vo(f"{tag}-rotor-chars", "POST", "/vo/rotor",
-                                                   {"item": "Characters"}, timeout=120, directory=directory))
+def keys_pass(field, directory, char):
+    """Pass 1 on the field just opened: two characters by their key, one deleted by the delete key."""
+    s.screenshot(directory / f"{tag(field)}-p1-keyboard.png")
+    current(field, "p1 after open", directory)
+    if not note_tree(field, "p1 open", directory):
+        REPORT["errors"].append(f"{field}: no on-screen keyboard keys in the tree after opening")
+    for n in (1, 2):
+        press(field, f"p1 key {n}", (char, char.upper()), directory)
+        current(field, f"p1 after key {n}", directory)
+    note_tree(field, "p1 after keys", directory)
+    press(field, "p1 delete key", ("delete", "Delete"), directory)
+    current(field, "p1 after delete", directory)
+    note_tree(field, "p1 after delete", directory)
+    s.screenshot(directory / f"{tag(field)}-p1-end.png")
+
+
+def other_pass(field, directory, char):
+    """Pass 2: typeText, the caret by the Characters rotor, the Edit rotor."""
+    s.screenshot(directory / f"{tag(field)}-p2-open.png")
+    note_tree(field, "p2 open", directory)
+    step(field, "p2 type (typeText)", s.vo(f"{tag(field)}-p2-type", "POST", "/type", {"text": char},
+                                            directory=directory))
+    step(field, "p2 delete (typeText)", s.vo(f"{tag(field)}-p2-del", "POST", "/type", {"text": "\b"},
+                                              directory=directory))
+    note_tree(field, "p2 after typeText", directory)
+    rotor = step(field, "p2 rotor Characters", s.vo(f"{tag(field)}-p2-rotor-chars", "POST", "/vo/rotor",
+                                                     {"item": "Characters"}, timeout=120, directory=directory))
     if not s.failed(rotor):
-        step(field, "swipe up (Characters)", s.vo(f"{tag}-chars-up", "POST", "/swipe", {"direction": "up"},
-                                                  timeout=60, directory=directory))
-        step(field, "swipe down (Characters)", s.vo(f"{tag}-chars-down", "POST", "/swipe",
-                                                    {"direction": "down"}, timeout=60, directory=directory))
-    # 5. the Edit rotor: is it there, and what does a swipe in it read (Select, Select All, Paste...)
-    edit = step(field, "rotor Edit", s.vo(f"{tag}-rotor-edit", "POST", "/vo/rotor", {"item": "Edit"},
-                                          timeout=120, directory=directory))
+        for direction in ("up", "up", "down"):
+            step(field, f"p2 swipe {direction} (Characters)",
+                 s.vo(f"{tag(field)}-p2-chars-{direction}", "POST", "/swipe", {"direction": direction},
+                      timeout=60, directory=directory))
+    edit = step(field, "p2 rotor Edit", s.vo(f"{tag(field)}-p2-rotor-edit", "POST", "/vo/rotor", {"item": "Edit"},
+                                            timeout=120, directory=directory))
     if not s.failed(edit):
-        step(field, "swipe down (Edit)", s.vo(f"{tag}-edit-down", "POST", "/swipe", {"direction": "down"},
-                                              timeout=60, directory=directory))
-    s.screenshot(directory / f"{tag}-end.png")
+        for n in (1, 2):
+            step(field, f"p2 swipe down {n} (Edit)", s.vo(f"{tag(field)}-p2-edit-down-{n}", "POST", "/swipe",
+                                                         {"direction": "down"}, timeout=60, directory=directory))
+    note_tree(field, "p2 end", directory)
+    s.screenshot(directory / f"{tag(field)}-p2-end.png")
 
 
-def control():
-    """The native field: the search field of the Settings app."""
+def open_control(directory, name):
+    session = step(CONTROL, f"{name} session", s.vo(f"{name}-session", "POST", "/session",
+                                                    {"bundleId": SETTINGS_APP, "voiceOver": True},
+                                                    timeout=600, directory=directory))
+    if s.failed(session):
+        return False
+    time.sleep(10)
+    s.screenshot(directory / f"{name}-settings.png")
+    s.tree_text(f"{name}-settings-tree", directory)
+    answer = press(CONTROL, f"{name} open", ("Search", "Search Settings"), directory)
+    if s.failed(answer):
+        REPORT["errors"].append(f"control {name}: no search field to activate in the Settings app")
+        return False
+    time.sleep(3)
+    return True
+
+
+def control(pass_no):
     directory = OUT / "control"
     directory.mkdir(exist_ok=True)
-    field = "native search field"
+    name = f"p{pass_no}"
     try:
-        session = s.vo("session", "POST", "/session", {"bundleId": SETTINGS_APP, "voiceOver": True},
-                       timeout=600, directory=directory)
-        step(field, "session", session)
-        if s.failed(session):
-            return
-        time.sleep(10)
-        s.screenshot(directory / "settings.png")
-        s.tree_text("settings-tree", directory)
-        for label in ("Search", "Search Settings"):
-            answer = s.vo("activate-search", "POST", "/vo/activate", {"element": {"label": label, "timeout": 20}},
-                          timeout=90, directory=directory)
-            step(field, f"activate '{label}'", answer)
-            if not s.failed(answer):
-                break
-        else:
-            REPORT["errors"].append("control: no search field to activate in the Settings app")
-            return
-        time.sleep(3)
-        edit_steps(field, directory, LETTER)
+        if open_control(directory, name):
+            (keys_pass if pass_no == 1 else other_pass)(CONTROL, directory, "w")
     except Exception as exc:
-        REPORT["errors"].append(f"control: {exc}")
+        REPORT["errors"].append(f"control {name}: {exc}")
         traceback.print_exc()
     finally:
-        s.vo("terminate-settings", "POST", "/app/terminate", {"bundleId": SETTINGS_APP}, timeout=60,
+        s.vo(f"{name}-terminate-settings", "POST", "/app/terminate", {"bundleId": SETTINGS_APP}, timeout=60,
              directory=directory)
         save()
 
 
+def close_keyboard(field, directory):
+    """Done (returnKeyType of a text field), else a return typed; True when no key is left in the tree."""
+    press(field, "close keyboard", ("Done", "done", "Return", "return"), directory)
+    time.sleep(2)
+    if note_tree(field, "after close", directory):
+        step(field, "close keyboard (typeText return)", s.vo(f"{tag(field)}-close-nl", "POST", "/type",
+                                                              {"text": "\n"}, directory=directory))
+        time.sleep(2)
+        return not note_tree(field, "after return", directory)
+    return True
+
+
 def qz():
-    """Fields of QZ in General Options of the new look: Nickname (text) and Player Age (number)."""
+    """Fields of QZ in General Options of the new look, both passes in one launch."""
+    global QZ_DATA
     look = "modern"
     directory = OUT / look
     directory.mkdir(exist_ok=True)
     try:
-        s.install(look, True, directory)
-        session = s.vo("session", "POST", "/session",
-                       {"bundleId": s.BID, "voiceOver": True, "environment": {"QZ_DUO_SMOKE": "1"}},
-                       timeout=600, directory=directory)
-        step("qz", "session", session)
+        QZ_DATA = s.install(look, True, directory)
+        session = step("qz", "session", s.vo("session", "POST", "/session",
+                                              {"bundleId": s.BID, "voiceOver": True,
+                                               "environment": {"QZ_DUO_SMOKE": "1"}},
+                                              timeout=600, directory=directory))
         if s.failed(session):
             return
         if not s.wait_home("home-tree", directory):
@@ -151,42 +220,47 @@ def qz():
                 return
         time.sleep(8)
         s.screenshot(directory / "general.png")
-        for field, label, char in (("Nickname", f"Nickname: {s.NICKNAME}", LETTER),
-                                   ("Player Age", "Player Age: 35", DIGIT)):
-            focus = step(field, "focus", s.vo(f"{field}-focus", "POST", "/vo/focus",
-                                               {"element": {"label": label, "timeout": 10}}, directory=directory))
-            if s.failed(focus):
-                continue
-            opened = step(field, "activate", s.vo(f"{field}-activate", "POST", "/vo/activate",
-                                                   {"element": {"label": label, "timeout": 10}},
-                                                   timeout=90, directory=directory))
-            if s.failed(opened):
-                continue
-            time.sleep(3)
-            edit_steps(field, directory, char)
-            # the keyboard down before the next field: Done/Return key, else a tap elsewhere is left out
-            for key in ("Done", "Return", "return"):
-                if not s.failed(s.vo(f"{field}-close-{key}", "POST", "/vo/activate",
-                                     {"element": {"label": key, "timeout": 5}}, timeout=60, directory=directory)):
+        for pass_no, run_pass in ((1, keys_pass), (2, other_pass)):
+            for field, label, char in FIELDS:
+                # the label holds the value, which pass 1 changed: take the label as the tree has it now
+                _, _, held = tree(field, f"p{pass_no} before", directory)
+                target = held.strip('"') if held else label
+                opened = press(field, f"p{pass_no} open", (target, label), directory)
+                if s.failed(opened):
+                    continue
+                time.sleep(3)
+                run_pass(field, directory, char)
+                if not close_keyboard(field, directory):
+                    REPORT["errors"].append(f"{field} pass {pass_no}: the keyboard stayed; the fields after it "
+                                            f"in this pass are left out (a tap could type into {field})")
                     break
-            time.sleep(3)
+                time.sleep(3)
     except Exception as exc:
         REPORT["errors"].append(f"qz: {exc}")
         traceback.print_exc()
     finally:
         s.vo("terminate", "POST", "/app/terminate", {"bundleId": s.BID}, timeout=60, directory=directory)
+        if QZ_DATA and QZ_DATA.exists():
+            logs = directory / "debug"
+            logs.mkdir(exist_ok=True)
+            launches = sorted(QZ_DATA.rglob("debug-*.log"))
+            for i, log in enumerate(launches):
+                shutil.copy2(log, logs / f"{i}-{log.name}")
+            if len(launches) > 1:
+                REPORT["errors"].append(f"qz: launched {len(launches)} times during the probe")
         save()
 
 
 def summary():
+    def cell(value):
+        return json.dumps(value, ensure_ascii=False).replace("|", "/")[:200] if value not in (None, "") else ""
     lines = ["### T-1106 VoiceOver editing probe", "",
-             "| Field | Step | utterance / heard | value | error or note |", "|---|---|---|---|---|"]
+             "| Field | Step | utterance / heard | error, note |", "|---|---|---|---|"]
     for item in REPORT["steps"]:
         a = item["answer"]
         said = a.get("heard") if "heard" in a else a.get("utterance")
-        err = a.get("error") or a.get("note") or ""
-        cell = lambda v: json.dumps(v, ensure_ascii=False).replace("|", "/")[:200] if v not in (None, "") else ""
-        lines.append(f"| {item['field']} | {item['step']} | {cell(said)} | {cell(a.get('value'))} | {cell(err)} |")
+        extra = a.get("error") or a.get("note") or item.get("note") or ""
+        lines.append(f"| {item['field']} | {item['step']} | {cell(said)} | {cell(extra)} |")
     if REPORT["errors"]:
         lines += ["", "Errors:"] + [f"- {e}" for e in REPORT["errors"]]
     text = "\n".join(lines) + "\n"
@@ -216,17 +290,20 @@ def main():
     s.sim("boot", s.UDID)
     s.sim("bootstatus", s.UDID, "-b", timeout=600)
     s.start_runner(vofocus)
-    control()
-    qz()
+    control(1)  # keys only, before anything turns the rotor
+    qz()        # pass 1 and pass 2 on both fields of QZ
+    control(2)  # typeText and the rotors on the native field, last
 
 
 if __name__ == "__main__":
+    # the step timeout of GitHub ends the process with SIGTERM: run the finally below (summary, cleanup)
+    signal.signal(signal.SIGTERM, lambda *args: sys.exit(1))
     ran = False
     try:
         main()
         ran = True
-    except Exception as exc:
-        REPORT["errors"].append(str(exc))
+    except BaseException as exc:
+        REPORT["errors"].append(f"{type(exc).__name__}: {exc}")
         traceback.print_exc()
     finally:
         if s.TOKEN:
@@ -237,6 +314,8 @@ if __name__ == "__main__":
         if s.RUNNER and s.RUNNER.poll() is None:
             time.sleep(10)
             s.RUNNER.terminate()
+        for log in (OUT / "vofocus-build").glob("*.log"):
+            shutil.copy2(log, OUT / log.name)
         if s.UDID:
             for command in ("shutdown", "delete"):
                 try:

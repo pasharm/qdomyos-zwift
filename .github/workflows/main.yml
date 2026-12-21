@@ -219,7 +219,7 @@ jobs:
 
       - name: VoiceOver editing probe (native field, then Nickname and Player Age)
         if: steps.vo.outputs.run == 'true'
-        timeout-minutes: 60
+        timeout-minutes: 90
         run: |
           python3 .github/scripts/ios_t1106_edit.py dd "$RUNNER_TEMP/vofocus"
 
