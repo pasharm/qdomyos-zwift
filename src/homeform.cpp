@@ -10580,13 +10580,13 @@ void homeform::update() {
                                 if(ergMode)
                                     ((bike *)bluetoothManager->device())->changePower(current_target_watt - step);
                                 else
-                                    ((bike *)bluetoothManager->device())->changeResistance(currentResistance - step);
+                                    ((bike *)bluetoothManager->device())->changeResistanceByStep(-step);
                                 pid_heart_zone_small_inc_counter = 0;
                             } else if (zone > ((uint8_t)currentHRZone) && ((maxResistance >= currentResistance + step && !ergMode) || ergMode)) {
                                 if(ergMode)
                                     ((bike *)bluetoothManager->device())->changePower(current_target_watt + step);
                                 else
-                                    ((bike *)bluetoothManager->device())->changeResistance(currentResistance + step);
+                                    ((bike *)bluetoothManager->device())->changeResistanceByStep(step);
                                 pid_heart_zone_small_inc_counter = 0;
                             } else if(trainprogram_pid_pushy) {
                                 pid_heart_zone_small_inc_counter++;
@@ -10594,7 +10594,7 @@ void homeform::update() {
                                     if(ergMode)
                                         ((bike *)bluetoothManager->device())->changePower(current_target_watt + step);
                                     else
-                                        ((bike *)bluetoothManager->device())->changeResistance(currentResistance + step);
+                                        ((bike *)bluetoothManager->device())->changeResistanceByStep(step);
                                     pid_heart_zone_small_inc_counter = 0;
                                 }
                             }
@@ -10602,14 +10602,12 @@ void homeform::update() {
                     } else if (bluetoothManager->device()->deviceType() == ROWING) {
 
                         const int step = 1;
-                        resistance_t currentResistance =
-                            ((rower *)bluetoothManager->device())->currentResistance().value();
                         if (zone < ((uint8_t)currentHRZone)) {
 
-                            ((rower *)bluetoothManager->device())->changeResistance(currentResistance - step);
+                            ((rower *)bluetoothManager->device())->changeResistanceByStep(-step);
                         } else if (zone > ((uint8_t)currentHRZone)) {
 
-                            ((rower *)bluetoothManager->device())->changeResistance(currentResistance + step);
+                            ((rower *)bluetoothManager->device())->changeResistanceByStep(step);
                         }
                     }
                     }  // Close the if (!recentSpeedChange) block
@@ -10766,13 +10764,13 @@ void homeform::update() {
                             if (hrmax < bluetoothManager->device()->currentHeart().average20s()) {
                                 qDebug() << QStringLiteral("BIKE PID HR - HR > HRmax, DECREASING resistance from")
                                          << currentResistance << QStringLiteral("to") << (currentResistance - step);
-                                ((bike *)bluetoothManager->device())->changeResistance(currentResistance - step);
+                                ((bike *)bluetoothManager->device())->changeResistanceByStep(-step);
                             } else if (hrmin > bluetoothManager->device()->currentHeart().average20s() &&
                                        currentResistance < maxResistance) {
                                 resistance_t newResistance = std::min(static_cast<resistance_t>(currentResistance + step), static_cast<resistance_t>(maxResistance));
                                 qDebug() << QStringLiteral("BIKE PID HR - HR < HRmin, INCREASING resistance from")
                                          << currentResistance << QStringLiteral("to") << newResistance;
-                                ((bike *)bluetoothManager->device())->changeResistance(newResistance);
+                                ((bike *)bluetoothManager->device())->changeResistanceByStep(newResistance - currentResistance);
                             } else {
                                 qDebug() << QStringLiteral("BIKE PID HR - No action taken (in zone or at limits)");
                             }
@@ -10787,11 +10785,11 @@ void homeform::update() {
                         if (hrmax < bluetoothManager->device()->currentHeart().average20s()) {
                             qDebug() << QStringLiteral("ROWING PID HR - HR > HRmax, DECREASING resistance from")
                                      << currentResistance << QStringLiteral("to") << (currentResistance - step);
-                            ((rower *)bluetoothManager->device())->changeResistance(currentResistance - step);
+                            ((rower *)bluetoothManager->device())->changeResistanceByStep(-step);
                         } else if (hrmin > bluetoothManager->device()->currentHeart().average20s()) {
                             qDebug() << QStringLiteral("ROWING PID HR - HR < HRmin, INCREASING resistance from")
                                      << currentResistance << QStringLiteral("to") << (currentResistance + step);
-                            ((rower *)bluetoothManager->device())->changeResistance(currentResistance + step);
+                            ((rower *)bluetoothManager->device())->changeResistanceByStep(step);
                          } else {
                              qDebug() << QStringLiteral("ROWING PID HR - No action taken (in zone or at limits)");
                          }
