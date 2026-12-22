@@ -110,7 +110,11 @@ def in_log(words, timeout):
 
 
 def look_at(name):
-    state = panels(shot(name) + ".png")
+    try:
+        state = panels(shot(name) + ".png")
+    except OSError as e:        # no frame from simctl: the step is missed, the walk goes on
+        say(f"no frame {name}: {e}")
+        state = ("no frame", None, None)
     say(f"panels on {name}: {state[0]}, top {state[1]}, left edge {state[2]}")
     return state
 
@@ -125,10 +129,15 @@ def button(which, state):
 
 
 def step(name, which, before, wanted):
-    """Tap a button; the panels of the next frame must be the wanted ones."""
+    """Tap a button once; the panels must become the wanted ones. idb brings a touch to a busy page late, up to 27 s
+    (T-721): the frame is taken again, up to four times - never the tap, it would switch the panel back."""
     ok = button(which, before)
-    time.sleep(6)
-    now = look_at(name)
+    now = before
+    for i in range(4 if ok else 1):
+        time.sleep(8)
+        now = look_at(name if i == 0 else f"{name}-{i + 1}")
+        if now[0] == wanted:
+            break
     page(name, ok and now[0] == wanted)
     return now
 
