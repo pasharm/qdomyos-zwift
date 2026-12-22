@@ -31,6 +31,16 @@ void rower::changeResistance(resistance_t resistance) {
     RequestedResistance = (resistance * m_difficult) + gears();;
 }
 
+void rower::changeResistanceByStep(int step) {
+    const resistance_t level = currentResistance().value();
+    const resistance_t request = resistanceRequestForStep(level, step, m_difficult, gears());
+    if (step < 0 && request * m_difficult + gears() >= level) {
+        qDebug() << QStringLiteral("rower::changeResistanceByStep: the gears hold the level") << level << gears();
+        return;
+    }
+    changeResistance(request);
+}
+
 double rower::gears() { return m_gears; }
 void rower::setGears(double gears) {
     QSettings settings;

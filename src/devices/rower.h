@@ -42,6 +42,8 @@ class rower : public bluetoothdevice {
 
   public slots:
     void changeResistance(resistance_t res) override;
+    // moves the level the rower reports by step, e.g. from the heart rate PID
+    void changeResistanceByStep(int step);
     virtual void changeCadence(int16_t cad);
     void changePower(int32_t power) override;
     virtual void changeRequestedPelotonResistance(int8_t resistance);

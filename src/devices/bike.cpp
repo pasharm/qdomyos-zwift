@@ -216,6 +216,21 @@ void bike::changeResistance(resistance_t resistance) {
     RequestedResistance = resistance * m_difficult + gearModifier;
 }
 
+void bike::changeResistanceByStep(int step) {
+    const resistance_t level = currentResistance().value();
+    if (!currentResistanceIncludesGears()) {
+        changeResistance(level + step);
+        return;
+    }
+    const double gearModifier = applyGearModifier() ? gearsModifier() : 0.0;
+    const resistance_t request = resistanceRequestForStep(level, step, m_difficult, gearModifier);
+    if (step < 0 && request * m_difficult + gearModifier >= level) {
+        qDebug() << QStringLiteral("bike::changeResistanceByStep: the gears hold the level") << level << gearModifier;
+        return;
+    }
+    changeResistance(request);
+}
+
 void bike::changeInclination(double grade, double percentage) {
     qDebug() << QStringLiteral("bike::changeInclination") << autoResistanceEnable << grade << percentage;
     lastRawRequestedInclinationValue = grade;

@@ -243,6 +243,28 @@ void bluetoothdevice::disconnectBluetooth() {
 metric bluetoothdevice::wattsMetric() { return m_watt; }
 void bluetoothdevice::setDifficult(double d) { m_difficult = d; }
 double bluetoothdevice::difficult() { return m_difficult; }
+resistance_t bluetoothdevice::resistanceRequestForStep(resistance_t level, int step, double difficult, double gears) {
+    // with a gain of 0 or below no request reaches the target, and next to 0 the request does not fit resistance_t
+    if (difficult < 0.005) {
+        difficult = 1.0;
+    }
+    const int target = level + step;
+    // changeResistance() drops the fraction of request * difficult + gears: going up, take the first request that
+    // reaches the target, going down the last one that stays below target + 1
+    double request;
+    if (step > 0) {
+        request = std::floor((target - gears) / difficult);
+        while (request * difficult + gears < target) {
+            request++;
+        }
+    } else {
+        request = std::ceil((target + 1 - gears) / difficult);
+        while (request * difficult + gears >= target + 1) {
+            request--;
+        }
+    }
+    return static_cast<resistance_t>(qMax(0.0, request));
+}
 void bluetoothdevice::setInclinationDifficult(double d) { m_inclination_difficult = d; }
 double bluetoothdevice::inclinationDifficult() { return m_inclination_difficult; }
 void bluetoothdevice::setDifficultOffset(double d) { m_difficult_offset = d; }
