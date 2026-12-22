@@ -21,11 +21,13 @@
 
 QZDIR=/sdcard/Documents/QZ
 ROUTE='Box Hill'
-B_PROFILE='^Elevation profile$'
-B_METRICS='^Workout metrics$'
-# ridden / whole length of the route, the first line of the profile
-T_PROFILE='^[0-9.]+ / [0-9.]+ km$'
-T_METRICS='^Cadence:$'
+# an old WebView (Chromium 52) puts the title after the name
+B_PROFILE='^Elevation profile( Elevation profile)?$'
+B_METRICS='^Workout metrics( Workout metrics)?$'
+B_ZOOM='^\+( Zoom in)?$'
+# ridden / whole length of the route, the first line of the profile: Box Hill is 16.8 km
+T_PROFILE='^[0-9.]+ / 16\.8 km$'
+T_METRICS='^Cadence:.*$'
 
 # wipe_files: Documents/QZ of the previous side removed by the app uid while it is installed - files of an
 # uninstalled app belong to another uid and bring the "previous installation" box on the GPX page (T-514,
@@ -104,10 +106,19 @@ map_open() {
   return 1
 }
 
+# the terrain of Cesium refused without a key (the builds of the fork have none): the same line on both sides,
+# 50 times in the log of the 6T (T-634, log-after-3d.txt). An error of the panels has a type: "... TypeError: ..."
+KNOWN_3D='"Uncaught \(in promise\) \[object Object\]", source: http://localhost:[0-9]+/googlemaps/maps\.htm'
 # scripts_ok <case> <from line>: no uncaught error in the scripts of the map page, and the page did log
 scripts_ok() {
-  local c=$1 from=$2 lines errors
+  local c=$1 from=$2 lines errors known
   tail -n +"$from" full_logcat.txt | grep -a -E 'localhost:[0-9]+/(googlemaps|maps2d)/' | grep -a -v '"Path"' > .map_log
+  known=$(grep -a -c -E "$KNOWN_3D" .map_log)
+  if [ "$known" != 0 ]; then
+    say "$c: $known lines of the refused Cesium terrain left out"
+    grep -a -v -E "$KNOWN_3D" .map_log > .map_log2
+    mv .map_log2 .map_log
+  fi
   lines=$(wc -l < .map_log | tr -d ' ')
   if [ "$lines" = 0 ]; then
     fail "check $c-scripts: the map page logged nothing - no error proves nothing"
@@ -146,10 +157,12 @@ map2d() {
   gpx_run "$c" || return 1
   from=$(log_lines)
   map_open "$c" maps2d "$from" || return 1
+  # the tree of the page may come later than its picture (T-665); the verdict is by expect below
+  if [ "$SIDE" = b ]; then wait_ui "$B_ZOOM" 30 --first; else wait_ui "$B_METRICS" 30 --first; fi
   shot "$c-2-map"
   if [ "$SIDE" = b ]; then
     # the zoom button of OpenLayers
-    no_buttons "$c-2-map" '^\+$'
+    no_buttons "$c-2-map" "$B_ZOOM"
   else
     expect "$c-2-map" "$B_PROFILE" "the profile button"
     expect "$c-2-map" "$B_METRICS" "the metrics button"
@@ -160,8 +173,10 @@ map2d() {
       shot "$c-3-both"
       expect "$c-3-both" "$T_METRICS" "the metrics after their button"
       expect "$c-3-both" "$T_PROFILE" "the profile next to the metrics"
-      if [ "$LOOK" = modern ] && rotate land "$c"; then
+      if [ "$LOOK" = modern ]; then
+        rotate land "$c"
         emu_sleep 6
+        wait_ui "$T_METRICS" 30 --first
         shot "$c-4-land"
         expect "$c-4-land" "$T_METRICS" "the metrics in landscape"
         expect "$c-4-land" "$T_PROFILE" "the profile in landscape"
@@ -190,6 +205,7 @@ map3d() {
   gpx_run "$c" || return 1
   from=$(log_lines)
   map_open "$c" googlemaps "$from" || return 1
+  if [ "$SIDE" = b ]; then wait_ui '^View Home$' 30 --first; else wait_ui "$B_METRICS" 30 --first; fi
   shot "$c-2-map"
   if [ "$SIDE" = b ]; then
     # the home button of Cesium
@@ -224,7 +240,12 @@ for SIDE in b h; do
   wipe_files
   install_apk "$apk"
   map2d "${SIDE}m2" modern light
-  map3d "${SIDE}m3" dark
+  # Cesium 1.94 has async methods (Chrome 55 and newer), the WebView of the API 24 image is older: no 3D map there
+  if [ "$EMU_API" -lt 28 ]; then
+    say "== ${SIDE}m3: not run on API $EMU_API - Cesium 1.94 needs a newer WebView"
+  else
+    map3d "${SIDE}m3" dark
+  fi
   map2d "${SIDE}c2" classic
 done
 
