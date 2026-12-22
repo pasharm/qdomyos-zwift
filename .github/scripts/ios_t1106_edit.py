@@ -154,12 +154,21 @@ def other_pass(field, directory, char):
     """Pass 2: typeText, the caret by the Characters rotor, the Edit rotor."""
     s.screenshot(directory / f"{tag(field)}-p2-open.png")
     note_tree(field, "p2 open", directory)
-    step(field, "p2 type (typeText)", s.vo(f"{tag(field)}-p2-type", "POST", "/type", {"text": char},
+    # three and one delete: two must be left, also in the field of the control, which starts empty
+    step(field, "p2 type (typeText)", s.vo(f"{tag(field)}-p2-type", "POST", "/type", {"text": char * 3},
                                             directory=directory))
     step(field, "p2 delete (typeText)", s.vo(f"{tag(field)}-p2-del", "POST", "/type", {"text": "\b"},
                                               directory=directory))
     note_tree(field, "p2 after typeText", directory)
-    rotor = step(field, "p2 rotor Characters", s.vo(f"{tag(field)}-p2-rotor-chars", "POST", "/vo/rotor",
+    if field != CONTROL:  # a rotor belongs to the element under VoiceOver, and it may have left the field
+        said = f"{field}: "
+        answer = current(field, "p2 before the rotors", directory)
+        if not str(answer.get("utterance") or "").startswith(said):
+            if walk_to(field, said, directory, f"{tag(field)}-p2"):
+                current(field, "p2 before the rotors, after the walk", directory)
+            else:
+                REPORT["errors"].append(f"{field} p2: VoiceOver not on the field before the rotors")
+    rotor =step(field, "p2 rotor Characters", s.vo(f"{tag(field)}-p2-rotor-chars", "POST", "/vo/rotor",
                                                      {"item": "Characters"}, timeout=120, directory=directory))
     if not s.failed(rotor):
         for direction in ("up", "up", "down"):
@@ -286,8 +295,9 @@ def qz():
     directory.mkdir(exist_ok=True)
     try:
         QZ_DATA = s.install(look, True, directory)
-        for field, label, char in FIELDS:
-            for pass_no, run_pass in ((1, keys_pass), (2, other_pass)):
+        # all first passes before the rotors of the second, which may leave the keyboard of a field hidden
+        for pass_no, run_pass in ((1, keys_pass), (2, other_pass)):
+            for field, label, char in FIELDS:
                 tag_name = f"{tag(field)}-p{pass_no}"
                 try:
                     if open_general(directory, tag_name) and open_field(field, label, directory, tag_name):
