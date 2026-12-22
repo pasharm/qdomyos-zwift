@@ -1,22 +1,72 @@
 """Test only (T-1109): the elevation profile and the workout metrics over the map page, iOS simulator.
 
 usage: ios_t1109.py <idb> <udid> <out_dir> <prefix> <look> <type> <side> <app data dir>
+       ios_t1109.py --frame <png> <width of the screen, pt> <bottom of the map page, pt>    the panels of a frame
   look  classic | modern
   type  2d | 3d   (maps_type of the plist)
-  side  base - master: the map page, no buttons of the panels | head - the PR
+  side  base - master: the map page, no panels | head - the PR
 The way to the map - the fake treadmill at speed 0, Open GPX, Box Hill, More options > Map - is the one of
-ios_t634.py (run 51010822865). Head: the buttons "Elevation profile" and "Workout metrics" by their names, the
-profile at once; the metrics at once on 3D, after their button on 2D; the button of the profile hides it.
-Whether the tree of idb has the elements of a WKWebView page is not known before the first run: a frame and the tree
-are kept at each step, a miss is read by the frame; another walk takes the .app of this run (app_run).
+ios_t634.py (run 51010822865). The tree of idb has nothing of a WKWebView page (QTBUG-138406; the trees of that run),
+so the panels are read from the pixels of the frame and their buttons are tapped by points counted from the top of
+the panels (map-panels.css: 8 pt under the panels, a button 40 pt, 8 pt between two). A panel is one colour in its
+padding, at 8 pt from the edges of the page: panels() below.
+Head: 2D opens with the profile, 3D with both; each button hides and shows its panel.
 SUMMARY line and exit code by the library (tools/ios/iosnav.py).
 """
 import os
 import sys
 import time
 
+from PIL import Image
+
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from iosnav import (init, shot, find, find_in, wait_for, tap, tap_point, press, page, summary, say, tree,  # noqa: E402
+
+# points of the iPhone of the simulator, 402x874: the map page ends at 840 in both looks (frames of run 51010822865)
+WIDTH, PAGE_BOTTOM = 402, 840
+EDGE = 8            # .qz-panels: right, bottom, left
+INSIDE = 6          # in the padding of a panel (8 and 12 pt), clear of its border
+
+
+def panels(path, width=WIDTH, bottom=PAGE_BOTTOM):
+    """(state, top, left): state none | profile | metrics | both, top and left edge of the panel on the right, pt.
+    One panel from edge to edge is the profile (the metrics alone are as wide as their text)."""
+    image = Image.open(path).convert("RGB")
+    scale = image.size[0] / width
+
+    def pixel(x, y):
+        return image.getpixel((min(int(x * scale), image.size[0] - 1), min(int(y * scale), image.size[1] - 1)))
+
+    def run(x, y, dx, dy):
+        """How far the colour of this point goes on, pt."""
+        colour, step, n = pixel(x, y), 1 / scale, 0
+        while 0 <= x + dx * n * step < width and 0 <= y + dy * n * step < bottom:
+            if max(abs(a - b) for a, b in zip(pixel(x + dx * n * step, y + dy * n * step), colour)) > 2:
+                break
+            n += 1
+        return n * step
+
+    def panel(x):
+        """The top of the panel whose padding is at x, or None: one colour up for 100 pt and more, and down to the
+        round corner - not to the end of the page, as a lake of the map would go."""
+        y = bottom - EDGE - 20
+        if run(x, y, 0, -1) < 100 or not 14 <= run(x, y, 0, 1) <= 20:
+            return None
+        return y - run(x, y, 0, -1) - 4         # 4: the round corner at this x
+
+    right, left = panel(width - EDGE - INSIDE), panel(EDGE + INSIDE)
+    if right is None:
+        return ("none" if left is None else "profile?"), left, EDGE
+    edge = width - EDGE - INSIDE - run(width - EDGE - INSIDE, bottom - EDGE - INSIDE, -1, 0) - 4
+    if edge < 30:
+        return "profile", right, edge
+    return ("metrics" if left is None else "both"), right, edge
+
+
+if sys.argv[1:2] == ["--frame"]:
+    print(*panels(sys.argv[2], float(sys.argv[3]), float(sys.argv[4])))
+    sys.exit(0)
+
+from iosnav import (init, shot, find, wait_for, tap, tap_point, press, page, summary, say, tree,  # noqa: E402
                     middle, _press)
 
 init(*sys.argv[1:5])
@@ -26,7 +76,6 @@ if LOOK not in ("classic", "modern") or TYPE not in ("2d", "3d") or SIDE not in 
     sys.exit(2)
 MENU = "Main menu" if LOOK == "modern" else "◄"
 MORE = "More options"
-PROFILE, METRICS = "Elevation profile", "Workout metrics"
 
 
 def health():
@@ -60,17 +109,28 @@ def in_log(words, timeout):
         time.sleep(2)
 
 
-def labels(t):
-    return [(e.get("AXLabel") or "") for e in t if isinstance(e, dict)]
+def look_at(name):
+    state = panels(shot(name) + ".png")
+    say(f"panels on {name}: {state[0]}, top {state[1]}, left edge {state[2]}")
+    return state
 
 
-def ridden(t):
-    """The first line of the profile: "0.0 / 16.8 km"."""
-    return [x for x in labels(t) if " / " in x and x.endswith(" km")]
+def button(which, state):
+    """A tap on a button of the page: the metrics button is right above the panels, the profile button above it."""
+    top = state[1]
+    if top is None:
+        say(f"no panel on the frame - nothing to count the {which} button from")
+        return False
+    return tap_point(EDGE + 20, top - (28 if which == "metrics" else 76), f"the {which} button")
 
 
-def cadence(t):
-    return [x for x in labels(t) if x.startswith("Cadence")]
+def step(name, which, before, wanted):
+    """Tap a button; the panels of the next frame must be the wanted ones."""
+    ok = button(which, before)
+    time.sleep(6)
+    now = look_at(name)
+    page(name, ok and now[0] == wanted)
+    return now
 
 
 health()
@@ -96,6 +156,7 @@ else:
     ok = arrow is not None and tap_point(60, middle(arrow)[1] + 40, "the first row of the list")
 ok = ok and in_log("gpx_open_clicked", 60)
 time.sleep(5)
+shot("opened")
 page("route opened", ok)
 if not ok:
     sys.exit(summary())
@@ -112,40 +173,25 @@ page("map page loaded", ok)
 if not ok:
     sys.exit(summary())
 # the tiles, the GPX and the first metrics (Cesium draws by the CPU here)
-time.sleep(60 if TYPE == "3d" else 30)
-shot("map")
-t = tree()
-say("labels: " + " | ".join(x.replace("\n", " ") for x in labels(t) if x)[:1500])
+time.sleep(90 if TYPE == "3d" else 60)
+now = look_at("map")
 
 if SIDE == "base":
-    # the page itself in the tree (OpenStreetMap, View Home): without it "no buttons" says nothing
-    page("web page in the tree", any("OpenStreetMap" in x or "View Home" in x for x in labels(t)))
-    page("no buttons on master", find_in(t, PROFILE) is None and find_in(t, METRICS) is None,
-         needs="web page in the tree")
+    page("no panels on master", now[0] == "none")
+    if TYPE == "2d":
+        # do the taps reach the web page at all: the zoom button of OpenLayers, under the header of the page
+        tap_point(28, 140, "the + of the map")
+        time.sleep(6)
+        shot("zoomed")
     sys.exit(summary())
 
-page("both buttons", find_in(t, PROFILE) is not None and find_in(t, METRICS) is not None)
-page("profile at first", bool(ridden(t)))
 if TYPE == "3d":
-    page("metrics at first", bool(cadence(t)))
-    ok = press(METRICS, scrolls=0)
-    time.sleep(5)
-    shot("metrics-off")
-    t = tree()
-    page("metrics hidden", ok and not cadence(t), needs="metrics at first")
-    page("profile stays", bool(ridden(t)))
+    page("both at first", now[0] == "both")
+    now = step("metrics hidden", "metrics", now, "profile")
+    now = step("metrics back", "metrics", now, "both")
 else:
-    page("no metrics at first", not cadence(t), needs="both buttons")
-    ok = press(METRICS, scrolls=0)
-    time.sleep(5)
-    shot("both")
-    t = tree()
-    page("metrics shown", ok and bool(cadence(t)))
-    page("profile next to them", bool(ridden(t)))
-    ok = press(PROFILE, scrolls=0)
-    time.sleep(5)
-    shot("profile-off")
-    t = tree()
-    page("profile hidden", ok and not ridden(t), needs="profile at first")
-    page("metrics stay", bool(cadence(t)))
+    page("profile at first", now[0] == "profile")
+    now = step("metrics shown", "metrics", now, "both")
+now = step("profile hidden", "profile", now, "metrics")
+now = step("profile back", "profile", now, "both")
 sys.exit(summary())
