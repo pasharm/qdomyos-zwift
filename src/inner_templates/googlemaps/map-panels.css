@@ -1,11 +1,12 @@
 /* The two panels over both maps and their buttons (map-panels.js). The distances are margins, not the gap of a flex
-   box: old web views (Android 11 and before) do not know it */
+   box: web views before Chrome 84 do not know it */
 .qz-panels {
   position: fixed; right: 8px; bottom: 8px; left: 8px; z-index: 1000; pointer-events: none;
   font: 13px Roboto, Arial, sans-serif; line-height: 1.35;
   -webkit-user-select: none; user-select: none;
 }
-.qz-panels button, .qz-panel { pointer-events: auto; }
+/* A pinch that starts here must not zoom the whole page, as on the map itself */
+.qz-panels button, .qz-panel { pointer-events: auto; touch-action: none; }
 
 /* As the zoom buttons of the 2D map in the classic look, the accent tone in the modern one (maps2d/maps.htm) */
 .qz-panel-buttons { display: flex; flex-direction: column; align-items: flex-start; }
@@ -35,12 +36,15 @@ html.modern .qz-panel-buttons button:active::before { opacity: 0.28; }
 html.modern .qz-panel { background: var(--qz-surface); color: var(--qz-text); border-color: var(--qz-outline); }
 
 .qz-profile { display: flex; flex-direction: column; flex: 1 1 0; min-width: 0; max-width: 480px; }
-.qz-profile-line { display: flex; flex: none; justify-content: space-between; white-space: nowrap; }
+/* A large text size of the system: the texts go to the next line rather than out of the panel */
+.qz-profile-line { display: flex; flex: none; flex-wrap: wrap; justify-content: space-between; }
+.qz-profile-line span { white-space: nowrap; }
 /* The canvas takes the height the text leaves and gives none of its own to the panel */
 .qz-profile-chart { position: relative; flex: 1 1 auto; min-height: 60px; margin-top: 4px; }
 .qz-profile-chart canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
 
 .qz-metrics { display: flex; flex: none; margin-left: auto; }
+.qz-panels-both .qz-profile { margin-right: 8px; }
 .qz-metrics > div + div { margin-left: 16px; }
 .qz-metric { display: flex; align-items: center; white-space: nowrap; }
 .qz-metric svg { flex: none; width: 1.25em; height: 1.25em; margin-right: 6px; }
@@ -53,7 +57,14 @@ html.modern .qz-panel { background: var(--qz-surface); color: var(--qz-text); bo
   .qz-profile { max-width: none; }
   .qz-metrics { display: block; }
   .qz-metrics > div + div { margin-left: 0; }
-  .qz-panels-both .qz-metrics { min-width: calc(50% - 4px); max-width: 62%; margin-left: 8px; }
+  .qz-panels-both .qz-metrics { min-width: calc(50% - 4px); max-width: 62%; }
+}
+
+/* A low window (a phone on its side, a split screen): the buttons in a row on the right, or they would reach the
+   zoom buttons on the left */
+@media (max-height: 379px), (max-width: 599px) and (max-height: 459px) {
+  .qz-panel-buttons { flex-direction: row; justify-content: flex-end; }
+  .qz-panel-buttons button { margin-left: 8px; }
 }
 
 /* The attribution of the tiles of the 2D map stands in the corner of the panels: while one is shown, at the top,
