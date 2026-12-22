@@ -6740,8 +6740,8 @@ bool homeform::handleKeyboardShortcut(const QString &sequence) {
 
  
 
-// T.Zone +/-: the watts the 0.1 zone step starts from (bike::targetZoneStartPower), 0 when there is nothing to
-// start from. The program row sets the power with the same check as
+// T.Zone +/-: the watts the step (bike::targetZoneStepWatts) starts from (bike::targetZoneStartPower), 0 when
+// there is nothing to start from. The program row sets the power with the same check as
 // trainprogram::adjustPowerOffsetForTrainingProgram. With an app in ERG the last requested power is what QZ keeps
 // on the bike: the app sends its target only when it changes, and virtualbike::bikeProvider re-sends the last
 // requested power with the same check (virtualbike::resendLastTargetPower), also after Pause/Start or a power
@@ -6760,48 +6760,6 @@ static int32_t targetZoneBasePower(bike *dev, bool overridePower, trainprogram *
     const bool tileHolds = bike::targetZoneTileHoldsTarget(overridePower, ownErg, appActive);
     return bike::targetZoneStartPower(tileHolds, programRuns, programPower, appErg,
                                       dev->lastRequestedPower().value(), dev->wattsMetric().average5s(), ftp);
-}
-
-// T.Zone tile scale, as update() shows the target: zone N starts at targetZoneStartPerc[N-1] % of FTP and runs
-// to the next start, 151% and above is a flat Z7
-static const double targetZoneStartPerc[] = {0, 56, 76, 91, 106, 121, 151};
-
-static double targetZoneFromPerc(double perc) {
-    if (perc >= targetZoneStartPerc[6]) {
-        return 7;
-    }
-    int i = 5;
-    while (i > 0 && perc < targetZoneStartPerc[i]) {
-        i--;
-    }
-    const double zone =
-        (i + 1) + (perc - targetZoneStartPerc[i]) / (targetZoneStartPerc[i + 1] - targetZoneStartPerc[i]);
-    return qMin(zone, i + 1.9999);
-}
-
-static double targetZonePerc(double zone) {
-    if (zone >= 7) {
-        return targetZoneStartPerc[6];
-    }
-    const int i = qBound(0, int(zone) - 1, 5);
-    return targetZoneStartPerc[i] + (zone - (i + 1)) * (targetZoneStartPerc[i + 1] - targetZoneStartPerc[i]);
-}
-
-// T.Zone +/-: the new target for one press, 0.1 of a zone up (direction 1) or down (-1) from the value the tile
-// shows for base, so every press moves the shown zone by 0.1. In the flat Z7 a press is 1% of FTP. Not below 1 W.
-static int32_t targetZoneStepWatts(int32_t base, double ftp, int direction) {
-    // the same percent and the same rounding as the tile text in update()
-    const double shown = QString::number(targetZoneFromPerc((base / ftp) * 100.0), 'f', 1).toDouble();
-    int32_t watts;
-    if (direction > 0 && shown >= 7) {
-        watts = base + qMax(1, qRound(ftp * 0.01));
-    } else {
-        const double zone = qMax(1.0, shown + 0.1 * direction);
-        watts = qRound(ftp * targetZonePerc(zone) / 100.0);
-        // a press always moves the target, even when rounding lands on the same watts
-        watts = direction > 0 ? qMax(watts, base + 1) : qMin(watts, base - 1);
-    }
-    return qMax(1, watts);
 }
 
 void homeform::Plus(const QString &name) {
@@ -7096,8 +7054,8 @@ void homeform::Plus(const QString &name) {
                 qDebug() << "Target zone plus ignored: no target and under 10% of FTP ridden";
                 return;
             }
-            // 0.1 of a zone in whole watts, as the training program offset below is in whole watts
-            const int32_t newTargetPower = targetZoneStepWatts(currentTargetPower, currentFtp, 1);
+            // 0.1 of the zone the tile shows, in whole watts, as the training program offset below is in whole watts
+            const int32_t newTargetPower = bike::targetZoneStepWatts(currentTargetPower, currentFtp, 1);
             const int32_t powerIncrement = newTargetPower - currentTargetPower;
             // as T.Power(W): the tile loop in update() keeps the target over the app's commands, and a running
             // training program keeps the change, which it would otherwise replace at its next tick
@@ -7108,7 +7066,8 @@ void homeform::Plus(const QString &name) {
                 trainProgram->adjustPowerOffsetForTrainingProgram(powerIncrement);
             }
             updateTargetPowerOverride((bike *)bluetoothManager->device());
-            qDebug() << "Target power increased by" << powerIncrement << "W (0.1 zone) from" << currentTargetPower << "to" << newTargetPower;
+            qDebug() << "Target power increased by" << powerIncrement << "W (0.1 zone) from" << currentTargetPower
+                     << "to" << newTargetPower;
         }
     } else {
         qDebug() << name << QStringLiteral("not handled");
@@ -7437,11 +7396,12 @@ void homeform::Minus(const QString &name) {
             const int32_t currentTargetPower =
                 targetZoneBasePower((bike *)bluetoothManager->device(), m_overridePower, trainProgram, currentFtp,
                                     appErgMode);
-            // 0.1 of a zone in whole watts; as T.Power(W): not below 1 W, so the tile loop in update() (target > 0)
-            // keeps running
+            // 0.1 of the zone the tile shows, in whole watts; as T.Power(W): not below 1 W, so the tile loop in
+            // update() (target > 0) keeps running
             const int32_t newTargetPower =
-                currentTargetPower > 0 ? targetZoneStepWatts(currentTargetPower, currentFtp, -1) : 0;
+                currentTargetPower > 0 ? bike::targetZoneStepWatts(currentTargetPower, currentFtp, -1) : 0;
             if (newTargetPower == currentTargetPower) return;
+            // the step actually taken, also near 1 W, so the training program offset matches the target
             const int32_t powerDecrement = currentTargetPower - newTargetPower;
             settings.setValue(QZSettings::zwift_erg, true);
             m_overridePower = true;
@@ -7450,7 +7410,8 @@ void homeform::Minus(const QString &name) {
                 trainProgram->adjustPowerOffsetForTrainingProgram(-powerDecrement);
             }
             updateTargetPowerOverride((bike *)bluetoothManager->device());
-            qDebug() << "Target power decreased by" << powerDecrement << "W (0.1 zone) from" << currentTargetPower << "to" << newTargetPower;
+            qDebug() << "Target power decreased by" << powerDecrement << "W (0.1 zone) from" << currentTargetPower
+                     << "to" << newTargetPower;
         }
     } else {
         qDebug() << name << QStringLiteral("not handled");
