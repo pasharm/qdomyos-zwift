@@ -363,6 +363,14 @@ Promise.resolve(
 						// too, but a few thousand of them froze the page). A height the terrain cannot give
 						// stays as in the file
 						const carto = kept.map(p => Cesium.Cartographic.fromCartesian(p));
+						// The plain ellipsoid (a build without an ion key) has no heights to sample: its ground
+						// is at height 0, as for the bike and the markers
+						if (viewer.terrainProvider instanceof Cesium.EllipsoidTerrainProvider) {
+							carto.forEach(function (c, i) {
+								dots.get(i).position = Cesium.Cartesian3.fromRadians(c.longitude, c.latitude, 0);
+							});
+							return;
+						}
 						Promise.resolve().then(function () {
 							return Cesium.sampleTerrainMostDetailed(viewer.terrainProvider, carto);
 						}).then(function (samples) {
