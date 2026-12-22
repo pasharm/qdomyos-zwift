@@ -4974,6 +4974,10 @@ Do you want to start it now?</source>
 Vols iniciar-lo ara?</translation>
     </message>
     <message>
+        <source>To see the map, connect your equipment and open a GPX route.</source>
+        <translation>Per veure el mapa, connecta l’aparell i obre una ruta GPX.</translation>
+    </message>
+    <message>
         <source>Garmin FTP Update</source>
         <translation>Actualització de l’FTP de Garmin</translation>
     </message>

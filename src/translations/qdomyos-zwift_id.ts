@@ -4974,6 +4974,10 @@ Do you want to start it now?</source>
 Mulai sekarang?</translation>
     </message>
     <message>
+        <source>To see the map, connect your equipment and open a GPX route.</source>
+        <translation>Untuk melihat peta, hubungkan perangkat Anda dan buka rute GPX.</translation>
+    </message>
+    <message>
         <source>Garmin FTP Update</source>
         <translation>Pembaruan FTP Garmin</translation>
     </message>
