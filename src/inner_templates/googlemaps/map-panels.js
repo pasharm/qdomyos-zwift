@@ -218,9 +218,9 @@
             return appears;
         }
 
-        // Before version 137 WebView keeps the children of the box it once gave to a screen reader, and a panel or a
-        // button shown later stays out of the reach of TalkBack. From version 98 on it reads the box again when
-        // something in it is deleted, so the panels move into a new row and the old one goes
+        // WebView 84-136 keeps the children of the box it once gave to a screen reader, and a panel or a button shown
+        // later stays out of the reach of TalkBack. From version 97 on it reads the box again when something in it is
+        // deleted, so the panels move into a new row and the old one goes
         function renewRow() {
             const old = row;
             row = old.cloneNode(false);
