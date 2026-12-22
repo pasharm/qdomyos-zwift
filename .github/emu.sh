@@ -231,14 +231,16 @@ map3d() {
 # API 35 (runs 51120839643, 51137192637), and what brings it back. No verdict: each step says what it saw.
 # probe_look <label>: both panels in the dump, after 5 s and again after 10 s more
 probe_look() {
-  local i m p
+  local i m p b
   for i in 1 2; do
     if [ $i = 1 ]; then emu_sleep 5; else emu_sleep 10; fi
     shot "hp2-$1-$i"
     if [ -s "dumps/hp2-$1-$i.xml" ]; then
       m=$(uifind "dumps/hp2-$1-$i.xml" --count "$T_METRICS")
       p=$(uifind "dumps/hp2-$1-$i.xml" --count "$T_PROFILE")
-      say "probe $1 look $i: metrics $m, profile $p"
+      # the button is there in every step: 0 - the page itself is not in the dump, the step says nothing
+      b=$(uifind "dumps/hp2-$1-$i.xml" --count "$B_METRICS")
+      say "probe $1 look $i: metrics $m, profile $p, button $b"
     else
       say "probe $1 look $i: no dump"
     fi
@@ -283,9 +285,13 @@ probe2d() {
   # the same node put into the page anew
   probe_js 6-reinsert "(function () { var m = document.querySelector('.qz-metrics'), p = m.parentNode; p.removeChild(m); p.appendChild(m); return m.parentNode === p; })()"
   probe_look 6-reinserted
+  # hidden and shown by the button once more: does the node put anew stay in the tree
+  probe_tap "$B_METRICS" && probe_look 7-off
+  probe_tap "$B_METRICS" && probe_look 8-on
+  probe_js 8-display "$shown"
   # the last: reading the tree over the debugger may wake it
-  say "probe 7-tree: $("$EMU_PY" .github/ax_probe.py tree 2>&1 | tail -1)"
-  probe_look 7-after-tree
+  say "probe 9-tree: $("$EMU_PY" .github/ax_probe.py tree 2>&1 | tail -1)"
+  probe_look 9-after-tree
   scripts_ok hp2 "$from"
   back_to '^More options$' 20
   return 0
