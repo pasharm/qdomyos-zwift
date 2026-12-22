@@ -294,7 +294,9 @@
     var request = new MainWSQueueElement({
         msg: "getsettings", content: {keys: charts.map(function(chart) { return chart.key; })}
     }, function (response) {
-        return response.msg === "R_getsettings" ? response.content : null;
+        // All pages get the answer to a page: only one with the keys of this page
+        return response.msg === "R_getsettings" && response.content &&
+               charts[0].key in response.content ? response.content : null;
     }, 5000, 3);
 
     request.enqueue().then(function (settings) {
