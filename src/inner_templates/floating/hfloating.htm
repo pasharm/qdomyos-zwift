@@ -1119,7 +1119,8 @@
                                     keys: settings_arr
                                   }
                                 }, function (msg) {
-                                  if (msg.msg === 'R_getsettings') {
+                                  // All pages get the answer to a page: only one with the keys of this page
+                                  if (msg.msg === 'R_getsettings' && msg.content && settings_arr[0] in msg.content) {
                                     for (let key of settings_arr) {
                                       if (msg.content[key] === undefined || msg.content[key] === null)
                                         continue;
