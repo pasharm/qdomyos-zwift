@@ -4959,6 +4959,10 @@ Do you want to start it now?</source>
 Haluatko aloittaa sen nyt?</translation>
     </message>
     <message>
+        <source>To see the map, connect your equipment and open a GPX route.</source>
+        <translation>Jos haluat nähdä kartan, yhdistä laitteesi ja avaa GPX-reitti.</translation>
+    </message>
+    <message>
         <source>Garmin FTP Update</source>
         <translation>FTP-päivitys Garminista</translation>
     </message>

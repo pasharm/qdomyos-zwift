@@ -4959,6 +4959,10 @@ Do you want to start it now?</source>
 Îl pornești acum?</translation>
     </message>
     <message>
+        <source>To see the map, connect your equipment and open a GPX route.</source>
+        <translation>Pentru a vedea harta, conectează echipamentul și deschide un traseu GPX.</translation>
+    </message>
+    <message>
         <source>Garmin FTP Update</source>
         <translation>Actualizare FTP din Garmin</translation>
     </message>

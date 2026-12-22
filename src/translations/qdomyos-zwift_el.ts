@@ -4959,6 +4959,10 @@ Do you want to start it now?</source>
 Θέλετε να την ξεκινήσετε τώρα;</translation>
     </message>
     <message>
+        <source>To see the map, connect your equipment and open a GPX route.</source>
+        <translation>Για να δείτε τον χάρτη, συνδέστε τον εξοπλισμό σας και ανοίξτε μια διαδρομή GPX.</translation>
+    </message>
+    <message>
         <source>Garmin FTP Update</source>
         <translation>Ενημέρωση FTP από το Garmin</translation>
     </message>

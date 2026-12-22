@@ -4959,6 +4959,10 @@ Do you want to start it now?</source>
 Bạn có muốn bắt đầu ngay không?</translation>
     </message>
     <message>
+        <source>To see the map, connect your equipment and open a GPX route.</source>
+        <translation>Để xem bản đồ, hãy kết nối thiết bị của bạn và mở một lộ trình GPX.</translation>
+    </message>
+    <message>
         <source>Garmin FTP Update</source>
         <translation>Cập nhật FTP từ Garmin</translation>
     </message>

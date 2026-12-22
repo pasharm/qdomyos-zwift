@@ -5007,6 +5007,10 @@ Nej: QZ beholder den som løbebånd og spørger ikke igen (en cykel kan stadig a
         <translation>Du er allerede tilsluttet Intervals.icu. Vil du logge ud?</translation>
     </message>
     <message>
+        <source>To see the map, connect your equipment and open a GPX route.</source>
+        <translation>Tilslut træningsudstyret, og åbn en GPX-rute for at se kortet.</translation>
+    </message>
+    <message>
         <source>Back</source>
         <translation>Tilbage</translation>
     </message>
