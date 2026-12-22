@@ -2412,6 +2412,14 @@ Actualizezi setările QZ?</translation>
         <translation>Diferență de nivel pozitivă</translation>
     </message>
     <message>
+        <source>Elevation profile</source>
+        <translation>Profil altimetric</translation>
+    </message>
+    <message>
+        <source>Workout metrics</source>
+        <translation>Indicatorii antrenamentului</translation>
+    </message>
+    <message>
         <source>Jump Rope</source>
         <translation>Coardă de sărit</translation>
     </message>
@@ -2715,6 +2723,14 @@ Actualizezi setările QZ?</translation>
     <message>
         <source>mi</source>
         <translation>mi</translation>
+    </message>
+    <message>
+        <source>m</source>
+        <translation>m</translation>
+    </message>
+    <message>
+        <source>ft</source>
+        <translation>ft</translation>
     </message>
     <message>
         <source>rpm</source>

@@ -2405,6 +2405,14 @@ Do you want to update QZ settings?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Elevation profile</source>
+        <translation>Perfil de altitude</translation>
+    </message>
+    <message>
+        <source>Workout metrics</source>
+        <translation>Métricas do treino</translation>
+    </message>
+    <message>
         <source>Jump Rope</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2708,6 +2716,14 @@ Do you want to update QZ settings?</source>
     <message>
         <source>mi</source>
         <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>m</source>
+        <translation>m</translation>
+    </message>
+    <message>
+        <source>ft</source>
+        <translation>ft</translation>
     </message>
     <message>
         <source>rpm</source>

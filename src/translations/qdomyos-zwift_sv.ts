@@ -2434,6 +2434,14 @@ Vill du uppdatera QZ-inställningarna?</translation>
         <translation>Höjdmeter</translation>
     </message>
     <message>
+        <source>Elevation profile</source>
+        <translation>Höjdprofil</translation>
+    </message>
+    <message>
+        <source>Workout metrics</source>
+        <translation>Träningens mätvärden</translation>
+    </message>
+    <message>
         <source>Jump Rope</source>
         <translation>Hopprep</translation>
     </message>
@@ -2749,6 +2757,14 @@ Vill du uppdatera QZ-inställningarna?</translation>
     <message>
         <source>mi</source>
         <translation>mi</translation>
+    </message>
+    <message>
+        <source>m</source>
+        <translation>m</translation>
+    </message>
+    <message>
+        <source>ft</source>
+        <translation>ft</translation>
     </message>
     <message>
         <source>rpm</source>

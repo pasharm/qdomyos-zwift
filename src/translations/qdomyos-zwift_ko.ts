@@ -2450,6 +2450,14 @@ QZ 설정을 업데이트하시겠습니까?</translation>
         <translation>상승 고도</translation>
     </message>
     <message>
+        <source>Elevation profile</source>
+        <translation>고도 프로필</translation>
+    </message>
+    <message>
+        <source>Workout metrics</source>
+        <translation>운동 지표</translation>
+    </message>
+    <message>
         <source>Jump Rope</source>
         <translation>줄넘기</translation>
     </message>
@@ -2765,6 +2773,14 @@ QZ 설정을 업데이트하시겠습니까?</translation>
     <message>
         <source>mi</source>
         <translation>mi</translation>
+    </message>
+    <message>
+        <source>m</source>
+        <translation>m</translation>
+    </message>
+    <message>
+        <source>ft</source>
+        <translation>ft</translation>
     </message>
     <message>
         <source>rpm</source>

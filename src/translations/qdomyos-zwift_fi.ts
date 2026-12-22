@@ -2412,6 +2412,14 @@ Haluatko päivittää QZ:n asetukset?</translation>
         <translation>Nousumetrit</translation>
     </message>
     <message>
+        <source>Elevation profile</source>
+        <translation>Korkeusprofiili</translation>
+    </message>
+    <message>
+        <source>Workout metrics</source>
+        <translation>Harjoituksen mittarit</translation>
+    </message>
+    <message>
         <source>Jump Rope</source>
         <translation>Hyppynaru</translation>
     </message>
@@ -2715,6 +2723,14 @@ Haluatko päivittää QZ:n asetukset?</translation>
     <message>
         <source>mi</source>
         <translation>mi</translation>
+    </message>
+    <message>
+        <source>m</source>
+        <translation>m</translation>
+    </message>
+    <message>
+        <source>ft</source>
+        <translation>ft</translation>
     </message>
     <message>
         <source>rpm</source>

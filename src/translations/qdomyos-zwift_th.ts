@@ -2412,6 +2412,14 @@ Do you want to update QZ settings?</source>
         <translation>ความสูงสะสม</translation>
     </message>
     <message>
+        <source>Elevation profile</source>
+        <translation>โปรไฟล์ความสูง</translation>
+    </message>
+    <message>
+        <source>Workout metrics</source>
+        <translation>ตัวชี้วัด​การออกกำลังกาย</translation>
+    </message>
+    <message>
         <source>Jump Rope</source>
         <translation>กระโดดเชือก</translation>
     </message>
@@ -2715,6 +2723,14 @@ Do you want to update QZ settings?</source>
     <message>
         <source>mi</source>
         <translation>mi</translation>
+    </message>
+    <message>
+        <source>m</source>
+        <translation>m</translation>
+    </message>
+    <message>
+        <source>ft</source>
+        <translation>ft</translation>
     </message>
     <message>
         <source>rpm</source>

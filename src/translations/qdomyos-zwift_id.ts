@@ -2412,6 +2412,14 @@ Perbarui pengaturan QZ?</translation>
         <translation>Total tanjakan</translation>
     </message>
     <message>
+        <source>Elevation profile</source>
+        <translation>Profil ketinggian</translation>
+    </message>
+    <message>
+        <source>Workout metrics</source>
+        <translation>Metrik latihan</translation>
+    </message>
+    <message>
         <source>Jump Rope</source>
         <translation>Lompat tali</translation>
     </message>
@@ -2715,6 +2723,14 @@ Perbarui pengaturan QZ?</translation>
     <message>
         <source>mi</source>
         <translation>mi</translation>
+    </message>
+    <message>
+        <source>m</source>
+        <translation>m</translation>
+    </message>
+    <message>
+        <source>ft</source>
+        <translation>ft</translation>
     </message>
     <message>
         <source>rpm</source>

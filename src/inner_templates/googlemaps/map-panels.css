@@ -1,0 +1,86 @@
+/* The two panels over both maps and their buttons (map-panels.js). The distances are margins, not the gap of a flex
+   box: old web views (Android 11 and before) do not know it */
+.qz-panels {
+  position: fixed; right: 8px; bottom: 8px; left: 8px; z-index: 1000; pointer-events: none;
+  font: 13px Roboto, Arial, sans-serif; line-height: 1.35;
+  -webkit-user-select: none; user-select: none;
+}
+.qz-panels button, .qz-panel { pointer-events: auto; }
+
+/* As the zoom buttons of the 2D map in the classic look, the accent tone in the modern one (maps2d/maps.htm) */
+.qz-panel-buttons { display: flex; flex-direction: column; align-items: flex-start; }
+.qz-panel-buttons button {
+  position: relative; z-index: 0; width: 40px; height: 40px; margin: 0 0 8px; padding: 0; border: none;
+  border-radius: 4px; background: rgba(0, 60, 136, 0.5); color: #FFFFFF; cursor: pointer;
+}
+.qz-panel-buttons svg { display: block; width: 26px; height: 26px; margin: auto; fill: currentColor; }
+/* A hidden panel: its icon is faded, the button itself stays as it is */
+.qz-panel-buttons button[aria-pressed="false"] svg { opacity: 0.6; }
+html.modern .qz-panel-buttons button {
+  border-radius: 12px; background: var(--qz-surface); color: var(--qz-accent); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+}
+html.modern.light .qz-panel-buttons button { box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25); }
+html.modern .qz-panel-buttons button::before {
+  content: ""; position: absolute; top: 0; right: 0; bottom: 0; left: 0; z-index: -1;
+  border-radius: inherit; background: var(--qz-accent); opacity: 0.16;
+}
+html.modern .qz-panel-buttons button:active::before { opacity: 0.28; }
+
+/* Side by side and as high as the higher one: the profile on the left, the metrics on the right */
+.qz-panel-row { display: flex; align-items: stretch; justify-content: space-between; }
+.qz-panel {
+  box-sizing: border-box; min-height: 150px; padding: 8px 12px; border: 1px solid #C4C8CF; border-radius: 16px;
+  background: #FFFFFF; color: #1A1C20; overflow: hidden;
+}
+html.modern .qz-panel { background: var(--qz-surface); color: var(--qz-text); border-color: var(--qz-outline); }
+
+.qz-profile { display: flex; flex-direction: column; flex: 1 1 0; min-width: 0; max-width: 480px; }
+.qz-profile-line { display: flex; flex: none; justify-content: space-between; white-space: nowrap; }
+/* The canvas takes the height the text leaves and gives none of its own to the panel */
+.qz-profile-chart { position: relative; flex: 1 1 auto; min-height: 60px; margin-top: 4px; }
+.qz-profile-chart canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+
+.qz-metrics { display: flex; flex: none; margin-left: auto; }
+.qz-metrics > div + div { margin-left: 16px; }
+.qz-metric { display: flex; align-items: center; white-space: nowrap; }
+.qz-metric svg { flex: none; width: 1.25em; height: 1.25em; margin-right: 6px; }
+.qz-metric-name { min-width: 0; margin-right: 4px; overflow: hidden; text-overflow: ellipsis; }
+.qz-metric-value { flex: none; }
+
+/* A phone held upright: both panels take half of the width, the metrics more in a language with long names; they are
+   one column */
+@media (max-width: 599px) {
+  .qz-profile { max-width: none; }
+  .qz-metrics { display: block; }
+  .qz-metrics > div + div { margin-left: 0; }
+  .qz-panels-both .qz-metrics { min-width: calc(50% - 4px); max-width: 62%; margin-left: 8px; }
+}
+
+/* The attribution of the tiles of the 2D map stands in the corner of the panels: while one is shown, at the top,
+   and the button that resets the rotation goes below it */
+html.qz-panels-shown .ol-attribution, html.qz-panels-shown .ol-attribution.ol-uncollapsible { top: 0; bottom: auto; }
+html.qz-panels-shown .ol-rotate { top: 2.5em; }
+
+/* The icons of the metrics: a dark tone on the white panel, a light one in the dark theme */
+.qz-metric-speed svg { fill: #1565C0; }
+.qz-metric-cadence svg { fill: #6A1B9A; }
+.qz-metric-heart svg { fill: #D32F2F; }
+.qz-metric-calories svg { fill: #D84315; }
+.qz-metric-odometer svg { fill: #00796B; }
+.qz-metric-watt svg { fill: #A86200; }
+.qz-metric-elapsed svg { fill: #455A64; }
+.qz-metric-inclination svg { fill: #2E7D32; }
+.qz-metric-resistance svg { fill: #5D4037; }
+.qz-metric-altitude svg { fill: #00838F; }
+.qz-metric-elevation svg { fill: #4E7A27; }
+html.modern:not(.light) .qz-metric-speed svg { fill: #8AB4F8; }
+html.modern:not(.light) .qz-metric-cadence svg { fill: #CE93D8; }
+html.modern:not(.light) .qz-metric-heart svg { fill: #FF8A80; }
+html.modern:not(.light) .qz-metric-calories svg { fill: #FFAB91; }
+html.modern:not(.light) .qz-metric-odometer svg { fill: #80CBC4; }
+html.modern:not(.light) .qz-metric-watt svg { fill: #FFD54F; }
+html.modern:not(.light) .qz-metric-elapsed svg { fill: #B0BEC5; }
+html.modern:not(.light) .qz-metric-inclination svg { fill: #A5D6A7; }
+html.modern:not(.light) .qz-metric-resistance svg { fill: #BCAAA4; }
+html.modern:not(.light) .qz-metric-altitude svg { fill: #80DEEA; }
+html.modern:not(.light) .qz-metric-elevation svg { fill: #C5E1A5; }

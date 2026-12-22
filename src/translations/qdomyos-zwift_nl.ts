@@ -2450,6 +2450,14 @@ Wil je de QZ-instellingen bijwerken?</translation>
         <translation>Hoogtemeters</translation>
     </message>
     <message>
+        <source>Elevation profile</source>
+        <translation>Hoogteprofiel</translation>
+    </message>
+    <message>
+        <source>Workout metrics</source>
+        <translation>Trainingsgegevens</translation>
+    </message>
+    <message>
         <source>Jump Rope</source>
         <translation>Springtouw</translation>
     </message>
@@ -2765,6 +2773,14 @@ Wil je de QZ-instellingen bijwerken?</translation>
     <message>
         <source>mi</source>
         <translation>mi</translation>
+    </message>
+    <message>
+        <source>m</source>
+        <translation>m</translation>
+    </message>
+    <message>
+        <source>ft</source>
+        <translation>ft</translation>
     </message>
     <message>
         <source>rpm</source>

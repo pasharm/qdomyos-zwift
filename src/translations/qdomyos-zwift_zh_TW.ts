@@ -2412,6 +2412,14 @@ Do you want to update QZ settings?</source>
         <translation>爬升高度</translation>
     </message>
     <message>
+        <source>Elevation profile</source>
+        <translation>海拔剖面圖</translation>
+    </message>
+    <message>
+        <source>Workout metrics</source>
+        <translation>訓練指標</translation>
+    </message>
+    <message>
         <source>Jump Rope</source>
         <translation>跳繩</translation>
     </message>
@@ -2715,6 +2723,14 @@ Do you want to update QZ settings?</source>
     <message>
         <source>mi</source>
         <translation>mi</translation>
+    </message>
+    <message>
+        <source>m</source>
+        <translation>m</translation>
+    </message>
+    <message>
+        <source>ft</source>
+        <translation>ft</translation>
     </message>
     <message>
         <source>rpm</source>

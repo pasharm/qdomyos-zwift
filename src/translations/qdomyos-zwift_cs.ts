@@ -2450,6 +2450,14 @@ Aktualizovat nastavení QZ?</translation>
         <translation>Převýšení</translation>
     </message>
     <message>
+        <source>Elevation profile</source>
+        <translation>Výškový profil</translation>
+    </message>
+    <message>
+        <source>Workout metrics</source>
+        <translation>Údaje o tréninku</translation>
+    </message>
+    <message>
         <source>Jump Rope</source>
         <translation>Švihadlo</translation>
     </message>
@@ -2765,6 +2773,14 @@ Aktualizovat nastavení QZ?</translation>
     <message>
         <source>mi</source>
         <translation>mi</translation>
+    </message>
+    <message>
+        <source>m</source>
+        <translation>m</translation>
+    </message>
+    <message>
+        <source>ft</source>
+        <translation>ft</translation>
     </message>
     <message>
         <source>rpm</source>

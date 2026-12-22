@@ -2506,6 +2506,14 @@ Möchten Sie die QZ-Einstellungen aktualisieren?</translation>
         <translation>mi</translation>
     </message>
     <message>
+        <source>m</source>
+        <translation>m</translation>
+    </message>
+    <message>
+        <source>ft</source>
+        <translation>ft</translation>
+    </message>
+    <message>
         <source>rpm</source>
         <translation>U/min</translation>
     </message>
@@ -2797,6 +2805,14 @@ Möchten Sie die QZ-Einstellungen aktualisieren?</translation>
     <message>
         <source>Elevation</source>
         <translation>Höhenmeter</translation>
+    </message>
+    <message>
+        <source>Elevation profile</source>
+        <translation>Höhenprofil</translation>
+    </message>
+    <message>
+        <source>Workout metrics</source>
+        <translation>Trainingswerte</translation>
     </message>
     <message>
         <source>Enter a number</source>

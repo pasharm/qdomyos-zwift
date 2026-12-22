@@ -2450,6 +2450,14 @@ QZ ayarları güncellensin mi?</translation>
         <translation>Yükseklik</translation>
     </message>
     <message>
+        <source>Elevation profile</source>
+        <translation>Yükseklik profili</translation>
+    </message>
+    <message>
+        <source>Workout metrics</source>
+        <translation>Antrenman ölçümleri</translation>
+    </message>
+    <message>
         <source>Jump Rope</source>
         <translation>Atlama ipi</translation>
     </message>
@@ -2765,6 +2773,14 @@ QZ ayarları güncellensin mi?</translation>
     <message>
         <source>mi</source>
         <translation>mi</translation>
+    </message>
+    <message>
+        <source>m</source>
+        <translation>m</translation>
+    </message>
+    <message>
+        <source>ft</source>
+        <translation>ft</translation>
     </message>
     <message>
         <source>rpm</source>

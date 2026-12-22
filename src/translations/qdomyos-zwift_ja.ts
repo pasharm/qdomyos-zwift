@@ -2506,6 +2506,14 @@ QZの設定を更新しますか?</translation>
         <translation>mi</translation>
     </message>
     <message>
+        <source>m</source>
+        <translation>m</translation>
+    </message>
+    <message>
+        <source>ft</source>
+        <translation>ft</translation>
+    </message>
+    <message>
         <source>rpm</source>
         <translation>rpm</translation>
     </message>
@@ -2797,6 +2805,14 @@ QZの設定を更新しますか?</translation>
     <message>
         <source>Elevation</source>
         <translation>標高</translation>
+    </message>
+    <message>
+        <source>Elevation profile</source>
+        <translation>標高プロファイル</translation>
+    </message>
+    <message>
+        <source>Workout metrics</source>
+        <translation>ワークアウトの指標</translation>
     </message>
     <message>
         <source>Enter a number</source>

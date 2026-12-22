@@ -2412,6 +2412,14 @@ Bạn có muốn cập nhật cài đặt QZ không?</translation>
         <translation>Độ cao tích lũy</translation>
     </message>
     <message>
+        <source>Elevation profile</source>
+        <translation>Biểu đồ độ cao</translation>
+    </message>
+    <message>
+        <source>Workout metrics</source>
+        <translation>Chỉ số buổi tập</translation>
+    </message>
+    <message>
         <source>Jump Rope</source>
         <translation>Dây nhảy</translation>
     </message>
@@ -2715,6 +2723,14 @@ Bạn có muốn cập nhật cài đặt QZ không?</translation>
     <message>
         <source>mi</source>
         <translation>mi</translation>
+    </message>
+    <message>
+        <source>m</source>
+        <translation>m</translation>
+    </message>
+    <message>
+        <source>ft</source>
+        <translation>ft</translation>
     </message>
     <message>
         <source>rpm</source>

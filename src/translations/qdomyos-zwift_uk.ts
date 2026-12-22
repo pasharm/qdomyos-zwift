@@ -2506,6 +2506,14 @@ Do you want to update QZ settings?</source>
         <translation>миль</translation>
     </message>
     <message>
+        <source>m</source>
+        <translation>м</translation>
+    </message>
+    <message>
+        <source>ft</source>
+        <translation>фут</translation>
+    </message>
+    <message>
         <source>rpm</source>
         <translation>об/хв</translation>
     </message>
@@ -2797,6 +2805,14 @@ Do you want to update QZ settings?</source>
     <message>
         <source>Elevation</source>
         <translation>Набір висоти</translation>
+    </message>
+    <message>
+        <source>Elevation profile</source>
+        <translation>Профіль висоти</translation>
+    </message>
+    <message>
+        <source>Workout metrics</source>
+        <translation>Показники тренування</translation>
     </message>
     <message>
         <source>Enter a number</source>

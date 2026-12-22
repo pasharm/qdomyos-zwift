@@ -2450,6 +2450,14 @@ Zaktualizować ustawienia QZ?</translation>
         <translation>Przewyższenie</translation>
     </message>
     <message>
+        <source>Elevation profile</source>
+        <translation>Profil wysokości</translation>
+    </message>
+    <message>
+        <source>Workout metrics</source>
+        <translation>Wskaźniki treningu</translation>
+    </message>
+    <message>
         <source>Jump Rope</source>
         <translation>Skakanka</translation>
     </message>
@@ -2765,6 +2773,14 @@ Zaktualizować ustawienia QZ?</translation>
     <message>
         <source>mi</source>
         <translation>mi</translation>
+    </message>
+    <message>
+        <source>m</source>
+        <translation>m</translation>
+    </message>
+    <message>
+        <source>ft</source>
+        <translation>ft</translation>
     </message>
     <message>
         <source>rpm</source>

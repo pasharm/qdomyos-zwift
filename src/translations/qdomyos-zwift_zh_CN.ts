@@ -2506,6 +2506,14 @@ Do you want to update QZ settings?</source>
         <translation>mi</translation>
     </message>
     <message>
+        <source>m</source>
+        <translation>m</translation>
+    </message>
+    <message>
+        <source>ft</source>
+        <translation>ft</translation>
+    </message>
+    <message>
         <source>rpm</source>
         <translation>rpm</translation>
     </message>
@@ -2797,6 +2805,14 @@ Do you want to update QZ settings?</source>
     <message>
         <source>Elevation</source>
         <translation>爬升</translation>
+    </message>
+    <message>
+        <source>Elevation profile</source>
+        <translation>海拔剖面图</translation>
+    </message>
+    <message>
+        <source>Workout metrics</source>
+        <translation>训练指标</translation>
     </message>
     <message>
         <source>Enter a number</source>

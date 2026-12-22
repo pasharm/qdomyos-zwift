@@ -2412,6 +2412,14 @@ Vols actualitzar la configuració de QZ?</translation>
         <translation>Desnivell positiu</translation>
     </message>
     <message>
+        <source>Elevation profile</source>
+        <translation>Perfil d’altitud</translation>
+    </message>
+    <message>
+        <source>Workout metrics</source>
+        <translation>Mètriques de l’entrenament</translation>
+    </message>
+    <message>
         <source>Jump Rope</source>
         <translation>Corda de saltar</translation>
     </message>
@@ -2715,6 +2723,14 @@ Vols actualitzar la configuració de QZ?</translation>
     <message>
         <source>mi</source>
         <translation>mi</translation>
+    </message>
+    <message>
+        <source>m</source>
+        <translation>m</translation>
+    </message>
+    <message>
+        <source>ft</source>
+        <translation>ft</translation>
     </message>
     <message>
         <source>rpm</source>
