@@ -4835,6 +4835,10 @@ This may take a few moments on first startup.</source>
         <translation>Ohjelma on ladattu. Paina Aloita, niin harjoitus alkaa!</translation>
     </message>
     <message>
+        <source>Route started</source>
+        <translation>Reitti alkoi</translation>
+    </message>
+    <message>
         <source>Peloton Authentication Change</source>
         <translation>Pelotonin kirjautumistapa muuttui</translation>
     </message>

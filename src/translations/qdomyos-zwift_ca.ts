@@ -4835,6 +4835,10 @@ This may take a few moments on first startup.</source>
         <translation>El programa s’ha carregat correctament. Prem Inicia per començar!</translation>
     </message>
     <message>
+        <source>Route started</source>
+        <translation>S’ha iniciat la ruta</translation>
+    </message>
+    <message>
         <source>Peloton Authentication Change</source>
         <translation>Canvi d’autenticació de Peloton</translation>
     </message>
