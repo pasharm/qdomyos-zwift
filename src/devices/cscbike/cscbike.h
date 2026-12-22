@@ -58,6 +58,8 @@ class cscbike : public bike {
     bool connected() override;
     bool isJorotoBike() const { return jorotoBike; }
     void enableManualResistancePowerAdjustment(resistance_t resistance);
+    // the manual level is the value of the Resistance tile, without the gears
+    bool currentResistanceIncludesGears() const override { return !manualResistancePowerAdjustmentActive; }
     static uint16_t customResistanceAdjustedWatts(double cadence, resistance_t resistance);
     static resistance_t customResistanceMax();
     static bool useCustomResistancePowerTable();

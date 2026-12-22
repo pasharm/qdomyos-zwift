@@ -63,6 +63,8 @@ class bike : public bluetoothdevice {
     // device with a physical gearbox can opt out of that software offset.
     virtual bool applyGearModifier() const { return true; }
     virtual bool replayResistanceOnGearChange() const { return true; }
+    // false when currentResistance() is the level passed to changeResistance(), before the difficulty and the gears
+    virtual bool currentResistanceIncludesGears() const { return true; }
     double gearsZwiftRatio();
     void setSpeedLimit(double speed) { m_speedLimit = speed; }
     double speedLimit() { return m_speedLimit; }
@@ -96,6 +98,8 @@ class bike : public bluetoothdevice {
 
   public Q_SLOTS:
     void changeResistance(resistance_t res) override;
+    // moves the level the bike reports by step, e.g. from the heart rate PID
+    void changeResistanceByStep(int step);
     virtual void changeCadence(int16_t cad);
     void changePower(int32_t power) override;
     virtual void changeRequestedPelotonResistance(int8_t resistance);

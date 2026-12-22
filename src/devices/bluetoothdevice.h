@@ -532,6 +532,18 @@ class bluetoothdevice : public QObject {
      */
     virtual resistance_t maxResistance();
 
+    /**
+     * @brief resistanceRequestForStep The value to pass to changeResistance() to move the level the device reports
+     * by step. changeResistance() multiplies its argument by the difficulty and adds the gears, so when the reported
+     * level already includes both, passing level + step back would count them twice.
+     * @param level The level the device reports, with the difficulty and the gears in it.
+     * @param step Levels to move, negative to go down.
+     * @param difficult The difficulty gain, see difficult().
+     * @param gears What changeResistance() adds for the gears.
+     * @return The request, never below 0, so the level doesn't go below the gears.
+     */
+    static resistance_t resistanceRequestForStep(resistance_t level, int step, double difficult, double gears);
+
     // Metrics for core temperature data
     metric CoreBodyTemperature;  // Core body temperature in °C or °F
     metric SkinTemperature;      // Skin temperature in °C or °F

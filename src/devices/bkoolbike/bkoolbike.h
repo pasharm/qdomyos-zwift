@@ -48,6 +48,7 @@ class bkoolbike : public bike {
                                             bool externalControlActive) {
         return !externalControlActive && lastLocalCommand >= 0 ? lastLocalCommand : measured;
     }
+    bool currentResistanceIncludesGears() const override { return false; }
 
   private:
     void writeCharacteristic(uint8_t *data, uint8_t data_len, const QString &info, bool disable_log = false,
