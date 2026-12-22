@@ -21,8 +21,6 @@
   <script src="map-panels.js"></script>
   <style>
     html.modern, html.modern body { background: var(--qz-bg, #111); }
-    /* A low window: the profile ends before the bike in the middle of the screen */
-    @media (min-width: 600px) and (max-height: 379px) { .qz-profile { max-width: calc(50% - 40px); } }
   </style>
 </head>
 <body>
@@ -74,6 +72,7 @@ const bike = viewer.entities.add({
 });
 
 viewer.trackedEntity = bike;
+window.qzViewer = viewer;
 
   </script>
  </div>
@@ -94,7 +93,28 @@ viewer.trackedEntity = bike;
 
     let track = null
     let trackTS = 0
-    let panels = window.qzMapPanels(true, function() {})
+    // The bike is in the middle of the part of the map above the panels: the canvas grows by their height past the
+    // top edge of the screen, and its middle, where Cesium keeps the bike, moves up by half of it. The angle of the
+    // camera grows with the canvas, so the bike and the map keep their size
+    let halfView = 0, coveredHeight = 0;
+    function centerBike() {
+        const width = window.innerWidth, height = window.innerHeight;
+        // Cesium did not start (no network, no WebGL): the panels work without the map
+        if (!window.qzViewer || !width || !height)
+            return;
+        halfView = halfView || Math.tan(viewer.camera.frustum.fov / 2);
+        const canvasBox = viewer.cesiumWidget.container;
+        canvasBox.style.position = 'relative';
+        canvasBox.style.top = -coveredHeight + 'px';
+        canvasBox.style.height = height + coveredHeight + 'px';
+        // Cesium takes the angle for the longer side
+        viewer.camera.frustum.fov = 2 * Math.atan(halfView * Math.max(width, height + coveredHeight) / Math.max(width, height));
+    }
+    let panels = window.qzMapPanels(true, function(covered) {
+        coveredHeight = covered;
+        centerBike();
+    })
+    window.addEventListener('resize', centerBike);
 
     function a() {
     let el = new MainWSQueueElement({
