@@ -102,14 +102,22 @@ window.qzViewer = viewer;
         // Cesium did not start (no network, no WebGL): the panels work without the map
         if (!window.qzViewer || !width || !height)
             return;
-        halfView = halfView || Math.tan(viewer.camera.frustum.fov / 2);
-        const canvasBox = viewer.cesiumWidget.container;
+        const canvasBox = viewer.cesiumWidget.container, selection = viewer.selectionIndicator.container;
         canvasBox.style.position = 'relative';
-        canvasBox.style.top = -coveredHeight + 'px';
         canvasBox.style.height = height + coveredHeight + 'px';
-        // Cesium takes the angle for the longer side
-        viewer.camera.frustum.fov = 2 * Math.atan(halfView * Math.max(width, height + coveredHeight) / Math.max(width, height));
+        // The frame of a touched marker takes its place from the canvas
+        selection.style.position = 'absolute';
+        canvasBox.style.top = selection.style.top = -coveredHeight + 'px';
+        // Cesium takes the angle for the longer side. The 2D mode of its own button has no angle, and the way back
+        // to 3D sets the first one again
+        const frustum = viewer.camera.frustum;
+        if (typeof frustum.fov !== 'number')
+            return;
+        halfView = halfView || Math.tan(frustum.fov / 2);
+        frustum.fov = 2 * Math.atan(halfView * Math.max(width, height + coveredHeight) / Math.max(width, height));
     }
+    if (window.qzViewer)
+        viewer.scene.morphComplete.addEventListener(centerBike);
     let panels = window.qzMapPanels(true, function(covered) {
         coveredHeight = covered;
         centerBike();
