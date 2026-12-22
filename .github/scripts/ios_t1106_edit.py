@@ -11,11 +11,14 @@ known against a control: the same steps on a native UIKit text field (the search
 Settings app). T-976 found that XCUI typing (typeText) gave no echo under vofocus, so the steps type
 both ways: the keys of the on-screen keyboard (/vo/activate on a key) and typeText (/type).
 
-Two passes, so a step that may hide the on-screen keyboard does not take it from the steps after
-it: the rotor of vofocus turns with VO-Command-arrow sent as from a hardware keyboard, and hardware
-key presses hid the on-screen keyboard in T-976. Pass 1, keys only, in all three fields; pass 2,
-typeText, the Characters rotor (caret) and the Edit rotor, in all three fields. Every field keeps
-text for the caret steps: two characters are typed and one deleted.
+Two passes per field, each in its own launch of QZ, so nothing has to close the on-screen keyboard
+(run 50906873023: the decimal pad of Player Age has no Done, and the rest of QZ was left out) and a
+step that hides the keyboard does not take it from another: the rotor of vofocus turns with
+VO-Command-arrow sent as from a hardware keyboard, and hardware key presses hid the on-screen
+keyboard in T-976. Pass 1, keys only; pass 2, typeText, the Characters rotor (caret) and the Edit
+rotor. Every field keeps text for the caret steps: two characters are typed and one deleted. Where
+VoiceOver stands is recorded 1 s and 6 s after a field is opened: in run 50906873023 it was on the
+Back button after Player Age was opened, and stayed on the field in the native control.
 
 The helpers (vofocus requests, install with first-launch preferences) come from
 ios_voiceover_smoke.py next to this file (T-1004), imported as a module.
@@ -36,16 +39,8 @@ import ios_voiceover_smoke as s  # noqa: E402
 OUT = s.OUT
 SETTINGS_APP = "com.apple.Preferences"
 REPORT = {"steps": [], "errors": []}
-# label of the field to open, the character its keyboard has, what closes the keyboard: labels to press
-# (a tuple) or a field to open by its label in the tree (a name). Player Age has ImhFormattedNumbersOnly,
-# a decimal pad on iOS (qiostextresponder.mm v5.15.2:229-231) without Done or Return, and its Save
-# button is disabled after pass 1 ("35" + two digits - one is 351, out of 1..120: settings.qml
-# enabled: valid && dirty), so the focus goes to Player Weight: the field above it (Nickname is below,
-# likely under the keys), its hint commented out, so ImhNone of SettingsNumberField on iOS, a full
-# keyboard with Done; Done accepts the weight unchanged.
-DONE = ("Done", "done", "Return", "return")
-FIELDS = (("Nickname", f"Nickname: {s.NICKNAME}", "q", (DONE,)),
-          ("Player Age", "Player Age: 35", "1", ("Player Weight", DONE)))
+# label of the field to open and the character its keyboard has
+FIELDS = (("Player Age", "Player Age: 35", "1"), ("Nickname", f"Nickname: {s.NICKNAME}", "q"))
 CONTROL = "native search field"
 QZ_DATA = None
 
@@ -110,50 +105,6 @@ def field_first(node, prefix):
     "Player Age:" in settings.qml), the field "<name>: <text>"; the type does not tell them apart,
     Qt 5.15.2 gives an editable text no trait of a text field (quiaccessibilityelement.mm:145-167)."""
     return (str(node.get("label") or "").strip() == prefix, node.get("type") != "textField")
-
-
-def centre_of(every, field):
-    """Centre y of the field by its label prefix (the textField first), None when not in the tree."""
-    prefix = field + ":"
-    fields = [node for node in every if str(node.get("label") or "").startswith(prefix)
-              and len(node.get("frame") or []) == 4]
-    fields.sort(key=lambda node: field_first(node, prefix))
-    if not fields:
-        return None
-    _, y, _, h = fields[0]["frame"]
-    return y + h / 2
-
-
-def above_keys(field, name, directory, edited):
-    """(label of the field, note) when the centre of the field is above the top of the keys, else ("", why).
-
-    The frames of Qt are QWindow geometry (quiaccessibilityelement.mm v5.15.2:133-143), and a field under
-    the keyboard makes Qt move the root view by sublayerTransform only (qiosinputcontext.mm, scroll), so
-    the frames of Qt go stale while the keys (UIKit) are on the screen. That happens only when the edited
-    field was under the keys: then nothing is pressed.
-    """
-    answer = s.vo(f"{tag(field)}-{tag(name)}-tree", "GET", "/tree", timeout=60, directory=directory)
-    if s.failed(answer):
-        return "", "no tree"
-    every = nodes(answer)
-    tops = [node["frame"][1] for node in every if node.get("type") == "key" and len(node.get("frame") or []) == 4]
-    prefix = field + ":"
-    fields = [node for node in every if str(node.get("label") or "").startswith(prefix)
-              and len(node.get("frame") or []) == 4]
-    fields.sort(key=lambda node: field_first(node, prefix))
-    if not fields:
-        return "", f"no {prefix} in the tree"
-    x, y, w, h = fields[0]["frame"]
-    centre, top = y + h / 2, min(tops) if tops else None
-    mine = centre_of(every, edited)
-    note = (f"centre y {centre:.0f}, {edited} centre y {mine if mine is None else round(mine)}, "
-            f"top of the keys {top if top is None else round(top)}")
-    if top is not None and mine is not None and mine >= top - 4:
-        return "", note + ": Qt moved the view, its frames are stale"
-    # off the screen (above it, or no size) vofocus would walk VoiceOver for it past the request timeout
-    if h <= 0 or centre < 0 or (top is not None and centre >= top - 4):
-        return "", note
-    return str(fields[0]["label"]), note
 
 
 def note_tree(field, name, directory):
@@ -242,6 +193,16 @@ def open_control(directory, name):
         REPORT["errors"].append(f"control {name}: no search field to activate in the Settings app")
         return False
     time.sleep(3)
+    answer = s.vo(f"{name}-tip-tree", "GET", "/tree", timeout=60, directory=directory)
+    if not s.failed(answer) and any(node.get("label") == "Continue" for node in nodes(answer)):
+        press(CONTROL, f"{name} close the typing tip", ("Continue",), directory)
+        time.sleep(3)
+        if not any(node.get("type") == "key" for node in
+                   nodes(s.vo(f"{name}-after-tip-tree", "GET", "/tree", timeout=60, directory=directory))):
+            step(CONTROL, f"{name} open again (searchField)",
+                 s.vo(f"{name}-open-again", "POST", "/vo/activate",
+                      {"element": {"type": "searchField", "timeout": 8}}, timeout=90, directory=directory))
+            time.sleep(3)
     return True
 
 
@@ -261,98 +222,92 @@ def control(pass_no):
         save()
 
 
-def close_keyboard(field, directory, closing, pass_no):
-    """Leave the field by its closing steps; True only when the tree has no key of the keyboard.
+def open_general(directory, tag_name):
+    """A fresh launch of QZ, VoiceOver warmed up, General Options of the new look open."""
+    session = step("qz", f"{tag_name} session", s.vo(f"{tag_name}-session", "POST", "/session",
+                                                     {"bundleId": s.BID, "voiceOver": True,
+                                                      "environment": {"QZ_DUO_SMOKE": "1"}},
+                                                     timeout=600, directory=directory))
+    if s.failed(session):
+        return False
+    if not s.wait_home(f"{tag_name}-home-tree", directory):
+        REPORT["errors"].append(f"qz {tag_name}: no home page with the fake bike in 10 min")
+        return False
+    for attempt in range(12):  # VoiceOver warms up in a fresh app, as in the smoke test
+        ready = s.vo(f"{tag_name}-warm-up-{attempt}", "POST", "/vo/next", timeout=60, directory=directory)
+        if not s.failed(ready) and ready.get("utterance"):
+            break
+        time.sleep(15)
+    for name, labels in (("menu", ("Main menu",)), ("settings", ("Settings",)),
+                         ("general", ("General Options",))):
+        if not s.activate(f"{tag_name}-{name}", labels, directory):
+            s.screenshot(directory / f"{tag_name}-stuck-{name}.png")
+            REPORT["errors"].append(f"qz {tag_name}: cannot activate {labels}")
+            return False
+    time.sleep(8)
+    return True
 
-    No keys before the press is not a closed keyboard: hardware key presses of the rotor (pass 2) hide
-    the on-screen keyboard while the field may still be edited, so then nothing is pressed, and the
-    step says so. No tree is not zero keys: the steps run, and only a tree without keys ends it. A
-    typed return is no way out for a field of QZ: the text responder of Qt is not in the tree, and /type
-    wants an element with keyboard focus (noKeyboardFocus).
-    """
-    if note_tree(field, f"p{pass_no} before close", directory) == 0:
-        REPORT["steps"].append({"field": field, "step": f"p{pass_no} close keyboard", "answer": {},
-                                "note": "no keys: the keyboard is hidden, not closed; nothing pressed"})
-        save()
-        return True
-    for n, item in enumerate(closing, 1):
-        if isinstance(item, str):  # another field: open it by its label as the tree has it now
-            now, note = above_keys(item, f"p{pass_no} close {n}", directory, field)
-            REPORT["steps"].append({"field": field, "step": f"p{pass_no} close {n}: frames", "answer": {},
-                                    "note": note})
-            if not now:
-                # a double tap of VoiceOver is a raw tap at the point: under the keys it types a key
-                REPORT["steps"].append({"field": field, "step": f"p{pass_no} close {n}: open {item}",
-                                        "answer": {}, "note": f"not pressed: {note}"})
-                save()
-                break
-            press(field, f"p{pass_no} close {n}: open {item}", (now,), directory)
-        else:
-            press(field, f"p{pass_no} close {n}", item, directory)
-        time.sleep(2)
-    return note_tree(field, f"p{pass_no} after close", directory) == 0
+
+def walk_to(field, label, directory, tag_name):
+    """Swipe forward until VoiceOver says the field (a field below the screen is not reached by label)."""
+    said = []
+    for n in range(60):
+        answer = s.vo(f"{tag_name}-walk-{n}", "POST", "/vo/next", timeout=60, directory=directory)
+        said.append(str(answer.get("utterance") or ""))
+        if said[-1].startswith(label):
+            break
+    step(field, f"{tag_name} walk ({len(said)} swipes)", {"heard": said[-8:]})
+    return said[-1].startswith(label)
+
+
+def open_field(field, label, directory, tag_name):
+    """Double tap of VoiceOver on the field; where VoiceOver stands 1 s and 6 s later."""
+    pass_name = tag_name.rsplit("-", 1)[1]
+    _, now, _ = tree(field, f"{pass_name} before", directory)
+    opened = press(field, f"{pass_name} open", (now or label, label), directory)
+    if s.failed(opened) and walk_to(field, label, directory, tag_name):
+        _, now, _ = tree(field, f"{pass_name} after walk", directory)
+        opened = press(field, f"{pass_name} open after the walk", (now or label, label), directory)
+    if s.failed(opened):
+        REPORT["errors"].append(f"{field} {pass_name}: not opened")
+        return False
+    time.sleep(1)
+    current(field, f"{pass_name} focus 1 s after open", directory)
+    time.sleep(5)
+    current(field, f"{pass_name} focus 6 s after open", directory)
+    return True
 
 
 def qz():
-    """Fields of QZ in General Options of the new look, both passes in one launch."""
+    """Fields of QZ in General Options of the new look, one launch per field and pass."""
     global QZ_DATA
     look = "modern"
     directory = OUT / look
     directory.mkdir(exist_ok=True)
     try:
         QZ_DATA = s.install(look, True, directory)
-        session = step("qz", "session", s.vo("session", "POST", "/session",
-                                              {"bundleId": s.BID, "voiceOver": True,
-                                               "environment": {"QZ_DUO_SMOKE": "1"}},
-                                              timeout=600, directory=directory))
-        if s.failed(session):
-            return
-        if not s.wait_home("home-tree", directory):
-            REPORT["errors"].append("qz: no home page with the fake bike in 10 min")
-            return
-        for attempt in range(12):  # VoiceOver warms up in a fresh app, as in the smoke test
-            ready = s.vo(f"warm-up-{attempt}", "POST", "/vo/next", timeout=60, directory=directory)
-            if not s.failed(ready) and ready.get("utterance"):
-                break
-            time.sleep(15)
-        for name, labels in (("menu", ("Main menu",)), ("settings", ("Settings",)),
-                             ("general", ("General Options",))):
-            if not s.activate(name, labels, directory):
-                s.screenshot(directory / f"stuck-{name}.png")
-                REPORT["errors"].append(f"qz: cannot activate {labels}")
-                return
-        time.sleep(8)
-        s.screenshot(directory / "general.png")
-        for pass_no, run_pass in ((1, keys_pass), (2, other_pass)):
-            for field, label, char, closing in FIELDS:
-                # the label holds the value, which pass 1 changed: take the label as the tree has it now
-                _, now, _ = tree(field, f"p{pass_no} before", directory)
-                opened = press(field, f"p{pass_no} open", (now or label, label), directory)
-                if s.failed(opened):
-                    continue
-                time.sleep(3)
-                run_pass(field, directory, char)
-                if not close_keyboard(field, directory, closing, pass_no):
-                    REPORT["errors"].append(f"{field} pass {pass_no}: the keyboard stayed; the rest of QZ is "
-                                            f"left out (a tap could type into {field})")
-                    return
-                time.sleep(3)
+        for field, label, char in FIELDS:
+            for pass_no, run_pass in ((1, keys_pass), (2, other_pass)):
+                tag_name = f"{tag(field)}-p{pass_no}"
+                try:
+                    if open_general(directory, tag_name) and open_field(field, label, directory, tag_name):
+                        run_pass(field, directory, char)
+                except Exception as exc:
+                    REPORT["errors"].append(f"qz {tag_name}: {exc}")
+                    traceback.print_exc()
+                finally:
+                    s.vo(f"{tag_name}-terminate", "POST", "/app/terminate", {"bundleId": s.BID}, timeout=60,
+                         directory=directory)
+                    save()
     except Exception as exc:
         REPORT["errors"].append(f"qz: {exc}")
         traceback.print_exc()
     finally:
-        # the logs of QZ before the terminate too: a cancel (SIGINT, then SIGTERM) may end the job in it
-        for when in ("before terminate", "after terminate"):
-            if when == "after terminate":
-                s.vo("terminate", "POST", "/app/terminate", {"bundleId": s.BID}, timeout=60, directory=directory)
-            launches = sorted(QZ_DATA.rglob("debug-*.log")) if QZ_DATA and QZ_DATA.exists() else []
-            logs = directory / "debug"
-            logs.mkdir(exist_ok=True)
-            for i, log in enumerate(launches):
-                shutil.copy2(log, logs / f"{i}-{log.name}")
-        if QZ_DATA and QZ_DATA.exists():
-            if len(launches) > 1:
-                REPORT["errors"].append(f"qz: launched {len(launches)} times during the probe")
+        launches = sorted(QZ_DATA.rglob("debug-*.log")) if QZ_DATA and QZ_DATA.exists() else []
+        logs = directory / "debug"
+        logs.mkdir(exist_ok=True)
+        for i, log in enumerate(launches):
+            shutil.copy2(log, logs / f"{i}-{log.name}")
         save()
 
 
@@ -396,7 +351,7 @@ def main():
     s.sim("bootstatus", s.UDID, "-b", timeout=600)
     s.start_runner(vofocus)
     control(1)  # keys only, before anything turns the rotor
-    qz()        # pass 1 and pass 2 on both fields of QZ
+    qz()        # both passes on both fields of QZ
     control(2)  # typeText and the rotors on the native field, last
 
 
