@@ -49,14 +49,14 @@ MODERN_DIMMED = (
 )
 # The value of a number field is said once, as the value of the text field (T-1106)
 MODERN_FIELDS = ("Player Weight 75 Text field", "Player Height 175 Text field")
-# Fields focused directly: the walk of vofocus drops a stop whose phrase starts with the phrase of
-# the stop before it (Runner.swift, isSameElement), here the field after its "Player Age:" label.
+# Fields reached by a walk to the whole phrase, the first one backwards from the end of the page: the page
+# follows the cursor, so after the walk Player Age is above the screen, and /vo/focus of an element off the
+# screen stops at the first phrase that has its label in it ("Save Player Age dimmed Button").
 # Name and value of each, said as "Player Age 35 Text field" like the weight above
 FOCUS_FIELDS = (("Player Age", "35"), ("FTP value", "200"), ("Critical Power Run value", "200"))
 # T-1004: text fields with a value written to the preferences before launch; the email (80 characters) is
 # longer than the field is wide in both looks, so a value cut to what the field shows would be caught.
-# Reached by moves from the Critical Power Run field (/vo/next): the walk drops the field after its
-# "Nickname:" label (see above), and the moves also check the order of label and field
+# Reached by moves from the Critical Power Run field (/vo/next), which also check the order of label and field
 NICKNAME = "Voice Over Tester 2026"
 EMAIL = "qz.voiceover.a.very.long.address.to.check.the.whole.value@example-domain.example"
 TEXT_FIELDS = (("Nickname", NICKNAME), ("Email", EMAIL))
@@ -363,14 +363,16 @@ def test_look(look, modern):
 
         def fields():
             said = []
-            for label, value in FOCUS_FIELDS:
-                answer = vo("focus-" + label.split(":")[0].replace(" ", "-").lower(), "POST", "/vo/focus",
-                            {"element": {"label": label, "timeout": 10}}, directory=directory)
-                utterance = answer.get("utterance", "")
+            for i, (label, value) in enumerate(FOCUS_FIELDS):
                 expected = f"{label} {value} Text field"
-                if failed(answer) or not utterance.startswith(expected):
-                    raise RuntimeError(f"expected '{expected}': {answer.get('error') or utterance}")
-                said.append(utterance)
+                name = "field-" + label.replace(" ", "-").lower()
+                answer, stops = walk(name, {"from": "current", "direction": "next" if i else "previous",
+                                            "until": expected, "max": 80}, directory)
+                screenshot(directory / f"{name}.png")
+                if failed(answer) or not answer.get("found") or not stops[-1].startswith(expected):
+                    near = [s for s in stops if label in s]
+                    raise RuntimeError(f"'{expected}' not said: {answer.get('error') or near}")
+                said.append(stops[-1])
             return " | ".join(said)
         case(look, "number fields said with their value", fields)
 

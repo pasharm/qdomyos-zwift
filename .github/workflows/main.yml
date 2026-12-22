@@ -1,5 +1,5 @@
 # Test branch only (T-1106, from the workflow of T-1004 1c566a0b0): the simulator Qt (patches from
-# qt-patches/ios/5.15.2/series) and ios-voiceover with the editing probe, on the VoiceOver branch. Never for a PR.
+# qt-patches/ios/5.15.2/series) and ios-voiceover with the smoke test, on the VoiceOver branch. Never for a PR.
 name: CI
 run-name: T-1106 VoiceOver smoke test, field value once
 
