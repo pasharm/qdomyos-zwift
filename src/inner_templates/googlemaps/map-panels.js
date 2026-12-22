@@ -83,7 +83,7 @@
     window.qzMapPanels = function (metricsShown, covered) {
         const box = add(document.body, 'div', 'qz-panels');
         const buttons = add(box, 'div', 'qz-panel-buttons');
-        const row = add(box, 'div', 'qz-panel-row');
+        let row = add(box, 'div', 'qz-panel-row');
         const profile = add(row, 'div', 'qz-panel qz-profile');
         const line1 = add(profile, 'div', 'qz-profile-line'), line2 = add(profile, 'div', 'qz-profile-line');
         const riddenText = add(line1, 'b', '');
@@ -211,12 +211,31 @@
             button.setAttribute('aria-pressed', on ? 'true' : 'false');
         }
 
+        // Shows or hides the element; true: it was hidden and is on the page now
+        function show(element, on) {
+            const appears = on && element.style.display === 'none';
+            element.style.display = on ? '' : 'none';
+            return appears;
+        }
+
+        // WebView 84-136 keeps the children of the box it once gave to a screen reader, and a panel or a button shown
+        // later stays out of the reach of TalkBack. From version 97 on it reads the box again when something in it is
+        // deleted, so the panels move into a new row and the old one goes
+        function renewRow() {
+            const old = row;
+            row = old.cloneNode(false);
+            while (old.firstChild)
+                row.appendChild(old.firstChild);
+            box.replaceChild(row, old);
+        }
+
         // After a button, a new size of the page, a new track, look or language
         function update() {
             const withProfile = hasProfile() && shown.profile;
-            profileButton.style.display = hasProfile() ? '' : 'none';
-            profile.style.display = withProfile ? '' : 'none';
-            metrics.style.display = shown.metrics ? '' : 'none';
+            show(profileButton, hasProfile());
+            const profileAppears = show(profile, withProfile), metricsAppear = show(metrics, shown.metrics);
+            if (profileAppears || metricsAppear)
+                renewRow();
             box.classList.toggle('qz-panels-both', withProfile && shown.metrics);
             // The page moves what the panels would cover (the attribution of the tiles on the 2D map)
             document.documentElement.classList.toggle('qz-panels-shown', withProfile || shown.metrics);
