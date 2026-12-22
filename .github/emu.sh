@@ -1,0 +1,232 @@
+#!/bin/bash
+# emu-split: sides
+# Test only (T-1109): the elevation profile and the workout metrics over the map page, 2D and 3D.
+# Base (b): origin/master - the 2D map has nothing over it, the 3D map a draggable green box with the metrics and a
+# chart of 300 m. Head (h): the PR - on both maps the profile of the whole GPX with the current place, the metrics
+# with icons, and a button for each (map-panels.js); the metrics are hidden at first on the 2D map, shown on 3D.
+# The sides are not compared here: each says what it shows, frames side by side after the run.
+# Cases (each: menu -> Open GPX -> Box Hill, started, "More options" -> Map):
+#   <side>m2 - modern look, light, 2D: head - both buttons, the profile (its "0.0 / 16.8 km"), no metrics; the
+#     metrics button - "Cadence:"; landscape with both; portrait, the profile button - no profile;
+#     base - neither button;
+#   <side>m3 - modern look, dark, 3D: head - both buttons, the profile and the metrics at once; the metrics
+#     button - no metrics; base - no buttons;
+#   <side>c2 - classic look, 2D: as m2 without landscape. The rows of the classic GPX list are not in the dump: Box
+#     Hill by its place.
+# Every case: the scripts of the map page say no "Uncaught" in the log (head - red, base - a note), and they did log
+# something (main_ws_manager.js, about once a second) - else "no error" proves nothing.
+# Not here: the place moving along the profile (the fake bike stands) - the phone; the look by sizes - the stand.
+. .github/lib.sh
+. .github/qz.sh
+
+QZDIR=/sdcard/Documents/QZ
+ROUTE='Box Hill'
+B_PROFILE='^Elevation profile$'
+B_METRICS='^Workout metrics$'
+# ridden / whole length of the route, the first line of the profile
+T_PROFILE='^[0-9.]+ / [0-9.]+ km$'
+T_METRICS='^Cadence:$'
+
+# wipe_files: Documents/QZ of the previous side removed by the app uid while it is installed - files of an
+# uninstalled app belong to another uid and bring the "previous installation" box on the GPX page (T-514,
+# run 43015224696; from test/t529-emu)
+wipe_files() {
+  local uid
+  uid=$(app_uid)
+  if [ -n "$uid" ]; then
+    adb shell am force-stop "$PKG" < /dev/null > /dev/null 2>&1
+    adb shell "su $uid,$uid,9997 sh -c 'rm -rf $QZDIR'" < /dev/null >> "$STEPLOG" 2>&1
+  fi
+  adb uninstall "$PKG" < /dev/null > /dev/null 2>&1
+}
+
+# the restore question on the GPX page of a fresh install answered No (from test/t529-emu)
+QUESTION_RX='(?s).*previous installation.*'
+no_restore() {
+  if ! wait_ui "$QUESTION_RX" 9 --any; then
+    say "$1: no restore question on the GPX page"
+    return 0
+  fi
+  if ! find_ui '^&?No$'; then
+    fail "$1: the restore question without a No ($EMU_WHY)"
+    return 1
+  fi
+  set -- "$1" $EMU_AT
+  say "restore question: No at $2 $3"
+  adb shell input tap "$2" "$3" < /dev/null > /dev/null 2>&1
+  wait_gone "$QUESTION_RX" 15 || { fail "$1: the restore question still there after No"; return 1; }
+}
+
+log_lines() { wc -l < full_logcat.txt | tr -d ' '; }
+
+# gpx_run <case>: menu -> Open GPX -> Box Hill, started, then the first ticks of the program
+gpx_run() {
+  local c=$1
+  say "== $c: GPX"
+  if [ "$LOOK" = modern ]; then
+    open_drawer '^Open GPX$' && tap_ui '^Open GPX$' "^$ROUTE\$" 60 && no_restore "$c" || return 1
+    shot "$c-1-gpx"
+    tap_ui '^Open$' '^More options$' 30 || return 1
+  else
+    open_drawer '^Open GPX$' && tap_ui '^Open GPX$' '^Other folders$' 60 && no_restore "$c" || return 1
+    shot "$c-1-gpx"
+    # Box Hill, the first row of the classic list: 76 dp, 138 dp (6T of T-634, after-classic-3load.png), 3.5 px per dp
+    adb shell input tap 267 485 < /dev/null > /dev/null 2>&1
+    emu_sleep 4
+    shot "$c-1-loaded"
+    # "Program has been loaded correctly" closes at a tap outside of it
+    adb shell input tap 720 2100 < /dev/null > /dev/null 2>&1
+    wait_ui '^More options$' 30 || { fail "$c: the home page not shown after the GPX ($EMU_WHY)"; return 1; }
+  fi
+  # a GPX opened during a running session is not started; Pause then Start starts it (ios_t604.py, T-604)
+  tap_ui '^Pause$' '^Start$' && tap_ui '^Start$' '^Pause$' || return 1
+  emu_sleep 15
+}
+
+# map_open <case> <page folder> <from line>: "More options" -> Map; the page asked for from the QZ web server
+map_open() {
+  local c=$1 page=$2 from=$3 i
+  tap_ui '^More options$' '^Map$' 20 || return 1
+  # no landing by a control: the page is told by the request below
+  find_ui '^Map$' || { fail "$c: no Map in the menu ($EMU_WHY)"; return 1; }
+  adb shell input tap $(echo "$EMU_AT" | cut -d' ' -f1,2) < /dev/null > /dev/null 2>&1
+  for i in $(seq 1 40); do
+    if tail -n +"$from" full_logcat.txt | grep -a -q -F "\"Path\" \"$page/maps.htm\""; then
+      say "check $c-map: $page/maps.htm requested: OK"
+      # the tiles, the GPX and the first metrics
+      emu_sleep 25
+      return 0
+    fi
+    emu_sleep 1
+  done
+  shot "$c-no-map" now
+  fail "check $c-map: no request of $page/maps.htm in 40 s"
+  return 1
+}
+
+# scripts_ok <case> <from line>: no uncaught error in the scripts of the map page, and the page did log
+scripts_ok() {
+  local c=$1 from=$2 lines errors
+  tail -n +"$from" full_logcat.txt | grep -a -E 'localhost:[0-9]+/(googlemaps|maps2d)/' | grep -a -v '"Path"' > .map_log
+  lines=$(wc -l < .map_log | tr -d ' ')
+  if [ "$lines" = 0 ]; then
+    fail "check $c-scripts: the map page logged nothing - no error proves nothing"
+    return 1
+  fi
+  errors=$(grep -a -c -E 'Uncaught|TypeError|ReferenceError|SyntaxError' .map_log)
+  grep -a -E 'Uncaught|TypeError|ReferenceError|SyntaxError' .map_log | sed 's/^.*CONSOLE/CONSOLE/' | cut -c1-300 \
+    | sort | uniq -c | head -8 >> "$STEPLOG"
+  if [ "$errors" = 0 ]; then
+    say "check $c-scripts: $lines lines of the map page, 0 errors: OK"
+  elif [ "$SIDE" = b ]; then
+    near base-errors "$c: $errors of $lines lines of the map page are errors on the base"
+  else
+    fail "check $c-scripts: $errors of $lines lines of the map page are errors"
+  fi
+}
+
+# no_buttons <shot> <regex>: the base - the page is in the dump (a control of the map), the buttons are not
+no_buttons() {
+  expect "$1" "$2" "the map page in the dump"
+  expect_not "$1" "$B_PROFILE" "no profile button on the base"
+  expect_not "$1" "$B_METRICS" "no metrics button on the base"
+}
+
+# map2d <case> <look> <theme>
+map2d() {
+  local c=$1 from
+  LOOK=$2
+  if [ "$LOOK" = modern ]; then
+    start_case "$c" ui_modern=true ui_theme_mode="$3" maps_type=2D applewatch_fakedevice=true \
+      bluetooth_lastdevice_name=TestBike continuous_moving=true || return 1
+  else
+    start_case "$c" ui_modern=false maps_type=2D applewatch_fakedevice=true \
+      bluetooth_lastdevice_name=TestBike continuous_moving=true || return 1
+  fi
+  gpx_run "$c" || return 1
+  from=$(log_lines)
+  map_open "$c" maps2d "$from" || return 1
+  shot "$c-2-map"
+  if [ "$SIDE" = b ]; then
+    # the zoom button of OpenLayers
+    no_buttons "$c-2-map" '^\+$'
+  else
+    expect "$c-2-map" "$B_PROFILE" "the profile button"
+    expect "$c-2-map" "$B_METRICS" "the metrics button"
+    expect "$c-2-map" "$T_PROFILE" "the profile shown at first"
+    expect_not "$c-2-map" "$T_METRICS" "the metrics hidden at first on the 2D map"
+    if tap_ui "$B_METRICS" "$T_METRICS" 20; then
+      emu_sleep 3
+      shot "$c-3-both"
+      expect "$c-3-both" "$T_METRICS" "the metrics after their button"
+      expect "$c-3-both" "$T_PROFILE" "the profile next to the metrics"
+      if [ "$LOOK" = modern ] && rotate land "$c"; then
+        emu_sleep 6
+        shot "$c-4-land"
+        expect "$c-4-land" "$T_METRICS" "the metrics in landscape"
+        expect "$c-4-land" "$T_PROFILE" "the profile in landscape"
+        rotate port "$c"
+        emu_sleep 4
+      fi
+      if tap_ui "$B_PROFILE" "$B_METRICS" 20; then
+        emu_sleep 2
+        shot "$c-5-metrics-only"
+        expect "$c-5-metrics-only" "$T_METRICS" "the metrics stay"
+        expect_not "$c-5-metrics-only" "$T_PROFILE" "the profile hidden by its button"
+      fi
+    fi
+  fi
+  scripts_ok "$c" "$from"
+  back_to '^More options$' 20
+  return 0
+}
+
+# map3d <case> <theme>: modern look
+map3d() {
+  local c=$1 from
+  LOOK=modern
+  start_case "$c" ui_modern=true ui_theme_mode="$2" maps_type=3D applewatch_fakedevice=true \
+    bluetooth_lastdevice_name=TestBike continuous_moving=true || return 1
+  gpx_run "$c" || return 1
+  from=$(log_lines)
+  map_open "$c" googlemaps "$from" || return 1
+  shot "$c-2-map"
+  if [ "$SIDE" = b ]; then
+    # the home button of Cesium
+    no_buttons "$c-2-map" '^View Home$'
+  else
+    expect "$c-2-map" "$B_PROFILE" "the profile button"
+    expect "$c-2-map" "$B_METRICS" "the metrics button"
+    expect "$c-2-map" "$T_PROFILE" "the profile shown at first"
+    expect "$c-2-map" "$T_METRICS" "the metrics shown at first on the 3D map"
+    if tap_ui "$B_METRICS" "$B_PROFILE" 20; then
+      emu_sleep 2
+      shot "$c-3-profile-only"
+      expect "$c-3-profile-only" "$T_PROFILE" "the profile stays"
+      expect_not "$c-3-profile-only" "$T_METRICS" "the metrics hidden by their button"
+    fi
+  fi
+  scripts_ok "$c" "$from"
+  back_to '^More options$' 20
+  return 0
+}
+
+emu_init
+logcat_start
+
+for SIDE in b h; do
+  case $SIDE in
+    b) apk=apk-base/android-debug.apk ;;
+    h) apk=apk-head/android-debug.apk ;;
+  esac
+  side_on "$SIDE" "$apk" || continue
+  say "== $SIDE: start"
+  wipe_files
+  install_apk "$apk"
+  map2d "${SIDE}m2" modern light
+  map3d "${SIDE}m3" dark
+  map2d "${SIDE}c2" classic
+done
+
+logcat_stop
+finish
