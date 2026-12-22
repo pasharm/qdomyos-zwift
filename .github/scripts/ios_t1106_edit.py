@@ -161,13 +161,14 @@ def other_pass(field, directory, char):
                                               directory=directory))
     note_tree(field, "p2 after typeText", directory)
     if field != CONTROL:  # a rotor belongs to the element under VoiceOver, and it may have left the field
-        said = f"{field}: "
-        answer = current(field, "p2 before the rotors", directory)
-        if not str(answer.get("utterance") or "").startswith(said):
-            if walk_to(field, said, directory, f"{tag(field)}-p2"):
-                current(field, "p2 before the rotors, after the walk", directory)
-            else:
-                REPORT["errors"].append(f"{field} p2: VoiceOver not on the field before the rotors")
+        # a single tap with VoiceOver on only moves focus; /vo/current would give the last speech,
+        # which after typing is the echo and not the element under VoiceOver
+        _, now, _ = tree(field, "p2 tree before the rotors", directory)
+        answer = step(field, "p2 focus before the rotors",
+                      s.vo(f"{tag(field)}-p2-focus", "POST", "/vo/focus",
+                           {"element": {"label": now or field, "timeout": 8}}, timeout=120, directory=directory))
+        if s.failed(answer) or not str(answer.get("utterance") or "").startswith(f"{field}: "):
+            REPORT["errors"].append(f"{field} p2: VoiceOver did not name the field before the rotors")
     rotor =step(field, "p2 rotor Characters", s.vo(f"{tag(field)}-p2-rotor-chars", "POST", "/vo/rotor",
                                                      {"item": "Characters"}, timeout=120, directory=directory))
     if not s.failed(rotor):
