@@ -227,6 +227,70 @@ map3d() {
   return 0
 }
 
+# --- probe2d: only by its name in `cases` (hp2) - why the metrics panel shown by its button is not in the dump of
+# API 35 (runs 51120839643, 51137192637), and what brings it back. No verdict: each step says what it saw.
+# probe_look <label>: both panels in the dump, after 5 s and again after 10 s more
+probe_look() {
+  local i m p
+  for i in 1 2; do
+    if [ $i = 1 ]; then emu_sleep 5; else emu_sleep 10; fi
+    shot "hp2-$1-$i"
+    if [ -s "dumps/hp2-$1-$i.xml" ]; then
+      m=$(uifind "dumps/hp2-$1-$i.xml" --count "$T_METRICS")
+      p=$(uifind "dumps/hp2-$1-$i.xml" --count "$T_PROFILE")
+      say "probe $1 look $i: metrics $m, profile $p"
+    else
+      say "probe $1 look $i: no dump"
+    fi
+  done
+}
+
+# probe_tap <regex>: a tap on the button of a panel, without a landing
+probe_tap() {
+  if ! wait_ui "$1" 20 --first; then fail "probe: no button '$1' ($EMU_WHY)"; return 1; fi
+  adb shell input tap $(echo "$EMU_AT" | cut -d' ' -f1,2) < /dev/null > /dev/null 2>&1
+}
+
+# probe_js <label> <expression>
+probe_js() {
+  printf '%s' "$2" > .probe.js
+  say "probe $1: $("$EMU_PY" .github/ax_probe.py eval .probe.js 2>&1 | tail -1)"
+}
+
+probe2d() {
+  local from pid shown="getComputedStyle(document.querySelector('.qz-metrics')).display"
+  LOOK=classic
+  start_case hp2 ui_modern=false maps_type=2D applewatch_fakedevice=true \
+    bluetooth_lastdevice_name=TestBike continuous_moving=true || return 1
+  gpx_run hp2 || return 1
+  from=$(log_lines)
+  map_open hp2 maps2d "$from" || return 1
+  wait_ui "$B_METRICS" 30 --first
+  say "probe: $(adb shell dumpsys webviewupdate < /dev/null 2>/dev/null | grep -a -i 'current webview package' | tr -d '\r')"
+  pid=$(app_pid)
+  adb forward tcp:9444 "localabstract:webview_devtools_remote_$pid" < /dev/null >> "$STEPLOG" 2>&1
+  probe_look 0-start
+  # the profile, in the tree from the start: off and on
+  probe_tap "$B_PROFILE" && probe_look 1-profile-off
+  probe_tap "$B_PROFILE" && probe_look 2-profile-on
+  # the metrics, never in the tree so far
+  probe_tap "$B_METRICS" && probe_look 3-metrics-on
+  probe_js 3-display "$shown"
+  probe_tap "$B_METRICS" && probe_look 4-metrics-off
+  probe_js 4-display "$shown"
+  probe_tap "$B_METRICS" && probe_look 5-metrics-on-again
+  probe_js 5-display "$shown"
+  # the same node put into the page anew
+  probe_js 6-reinsert "(function () { var m = document.querySelector('.qz-metrics'), p = m.parentNode; p.removeChild(m); p.appendChild(m); return m.parentNode === p; })()"
+  probe_look 6-reinserted
+  # the last: reading the tree over the debugger may wake it
+  say "probe 7-tree: $("$EMU_PY" .github/ax_probe.py tree 2>&1 | tail -1)"
+  probe_look 7-after-tree
+  scripts_ok hp2 "$from"
+  back_to '^More options$' 20
+  return 0
+}
+
 emu_init
 logcat_start
 
@@ -247,6 +311,9 @@ for SIDE in b h; do
     map3d "${SIDE}m3" dark
   fi
   map2d "${SIDE}c2" classic
+  if [ "$SIDE" = h ]; then
+    case " $(emu_cases) " in *" hp2 "*) probe2d ;; esac
+  fi
 done
 
 logcat_stop
