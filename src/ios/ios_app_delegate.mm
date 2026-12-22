@@ -13,9 +13,12 @@
 #include "qzsettings.h"
 #include <QSettings>
 #include <QAccessible>
+#include <QGuiApplication> // TEMP-T1106
+#include <QInputMethod> // TEMP-T1106
 #include <QPointer>
 #include <QQuickItem>
 #include <QQuickWindow>
+#include <QSet> // TEMP-T1106
 #include <QVector>
 #include <QWindow>
 
@@ -549,6 +552,25 @@ static void qzScrollIntoView(QQuickItem *item) {
     }
 }
 
+// TEMP-T1106: test branch only. Where the field and the keyboard are, in points of the window, and what has the focus
+static void t1106State(const char *when, QQuickItem *item) {
+    if (!item || !item->window()) {
+        qDebug() << "T1106 state" << when << "no item";
+        return;
+    }
+    QQuickItem *active = item->window()->activeFocusItem();
+    qreal page = -1;
+    for (QQuickItem *p = item->parentItem(); p; p = p->parentItem())
+        if (p->inherits("QQuickFlickable")) {
+            page = p->property("contentY").toReal();
+            break;
+        }
+    qDebug() << "T1106 state" << when << "field" << item->mapRectToScene(QRectF(0, 0, item->width(), item->height()))
+             << "keyboard" << QGuiApplication::inputMethod()->keyboardRectangle() << "visible"
+             << QGuiApplication::inputMethod()->isVisible() << "window" << item->window()->height() << "contentY" << page
+             << "field has focus" << (active == item) << "active" << active;
+}
+
 @implementation QMacAccessibilityElement (QZFocusIntoView)
 
 - (void)accessibilityElementDidBecomeFocused {
@@ -559,6 +581,31 @@ static void qzScrollIntoView(QQuickItem *item) {
     qDebug() << "QZ VoiceOver focus:" << item << (iface && iface->isValid() ? iface->text(QAccessible::Name) : QString());
     if (item && item->isVisible())
         qzScrollIntoView(item);
+    // TEMP-T1106: test branch only. vofocus opens a field with a touch on its middle; a double tap of VoiceOver goes
+    // through accessibilityActivate, and on iOS UiTextField scrolls the page only there. Once per field in a launch,
+    // 2 s after VoiceOver came to it and only while VoiceOver is still on it (not when a walk passes over it), the
+    // element is activated as VoiceOver's double tap does. The space keeps the captions ("Player Age:") out
+    const QString name = iface && iface->isValid() ? iface->text(QAccessible::Name) : QString();
+    static QSet<QString> done;
+    const QString field = name.startsWith(QStringLiteral("Player Age: ")) ? QStringLiteral("Player Age")
+                          : name.startsWith(QStringLiteral("Nickname: ")) ? QStringLiteral("Nickname") : QString();
+    if (!item || field.isEmpty() || done.contains(field))
+        return;
+    QPointer<QQuickItem> watched(item);
+    dispatch_after(dispatch_time(DISPATCH_TIME_NOW, 2 * NSEC_PER_SEC), dispatch_get_main_queue(), ^{
+        if (!watched || done.contains(field) || ![self accessibilityElementIsFocused]) {
+            qDebug() << "T1106 activate: VoiceOver is no longer on" << field;
+            return;
+        }
+        done.insert(field);
+        t1106State("before", watched);
+        const bool activated = [self accessibilityActivate];
+        qDebug() << "T1106 activate now:" << field << (activated ? "YES" : "NO");
+        for (const int seconds : {1, 3, 8})
+            dispatch_after(dispatch_time(DISPATCH_TIME_NOW, seconds * NSEC_PER_SEC), dispatch_get_main_queue(), ^{
+                t1106State(seconds == 1 ? "1 s" : seconds == 3 ? "3 s" : "8 s", watched);
+            });
+    });
 }
 
 @end

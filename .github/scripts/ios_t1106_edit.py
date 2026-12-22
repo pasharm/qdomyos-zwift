@@ -18,7 +18,8 @@ VO-Command-arrow sent as from a hardware keyboard, and hardware key presses hid 
 keyboard in T-976. Pass 1, keys only; pass 2, typeText, the Characters rotor (caret) and the Edit
 rotor. Every field keeps text for the caret steps: two characters are typed and one deleted. Where
 VoiceOver stands is recorded 1 s and 6 s after a field is opened: in run 50906873023 it was on the
-Back button after Player Age was opened, and stayed on the field in the native control.
+Back button after Player Age was opened, and stayed on the field in the native control - but there the
+field was opened by a touch. Now VoiceOver walks to the field and the app activates it (open_field).
 
 The helpers (vofocus requests, install with first-launch preferences) come from
 ios_voiceover_smoke.py next to this file (T-1004), imported as a module.
@@ -260,8 +261,11 @@ def open_general(directory, tag_name):
 
 def walk_to(field, label, directory, tag_name):
     """Swipe forward until VoiceOver says the field (a field below the screen is not reached by label)."""
+    # from the top of the section, as in the smoke test: the cursor may stand below the field
+    s.vo(f"{tag_name}-walk-start", "POST", "/vo/focus", {"element": {"label": "General Options", "timeout": 10}},
+         directory=directory)
     said = []
-    for n in range(60):
+    for n in range(80):
         answer = s.vo(f"{tag_name}-walk-{n}", "POST", "/vo/next", timeout=60, directory=directory)
         said.append(str(answer.get("utterance") or ""))
         if said[-1].startswith(label):
@@ -270,21 +274,39 @@ def walk_to(field, label, directory, tag_name):
     return said[-1].startswith(label)
 
 
+def activations(field, answer="YES"):
+    """How many times the app has activated the field (TEMP-T1106 of ios_app_delegate.mm), by its debug logs."""
+    mark = f'T1106 activate now: "{field}" {answer}'
+    logs = QZ_DATA.rglob("debug-*.log") if QZ_DATA and QZ_DATA.exists() else []
+    return sum(log.read_text(errors="replace").count(mark) for log in logs)
+
+
 def open_field(field, label, directory, tag_name):
-    """Double tap of VoiceOver on the field; where VoiceOver stands 1 s and 6 s later."""
+    """VoiceOver moves to the field and stays; the app activates it 2 s later as a double tap of VoiceOver does.
+
+    /vo/activate is a touch on the middle of the field: it opened the keyboard, but not through
+    accessibilityActivate, so the page was not scrolled (run 51018725824). The debug log must have the
+    activation, or nothing after it says anything about VoiceOver.
+    """
     pass_name = tag_name.rsplit("-", 1)[1]
-    _, now, _ = tree(field, f"{pass_name} before", directory)
-    opened = press(field, f"{pass_name} open", (now or label, label), directory)
-    if s.failed(opened) and walk_to(field, label, directory, tag_name):
-        _, now, _ = tree(field, f"{pass_name} after walk", directory)
-        opened = press(field, f"{pass_name} open after the walk", (now or label, label), directory)
-    if s.failed(opened):
-        REPORT["errors"].append(f"{field} {pass_name}: not opened")
+    before, refused = activations(field), activations(field, "NO")
+    if not walk_to(field, label, directory, tag_name):
+        REPORT["errors"].append(f"{field} {pass_name}: VoiceOver did not reach the field")
         return False
+    for _ in range(20):
+        time.sleep(1)
+        if activations(field) > before or activations(field, "NO") > refused:
+            break
+    if activations(field) == before:
+        s.screenshot(directory / f"{tag_name}-not-activated.png")
+        REPORT["errors"].append(f"{field} {pass_name}: no activation with YES in the log of the app")
+        return False
+    step(field, f"{pass_name} activated", {"note": "accessibilityActivate, YES"})
     time.sleep(1)
     current(field, f"{pass_name} focus 1 s after open", directory)
-    time.sleep(5)
-    current(field, f"{pass_name} focus 6 s after open", directory)
+    s.screenshot(directory / f"{tag_name}-1s.png")
+    time.sleep(8)
+    current(field, f"{pass_name} focus 9 s after open", directory)
     return True
 
 
@@ -361,9 +383,7 @@ def main():
     s.sim("boot", s.UDID)
     s.sim("bootstatus", s.UDID, "-b", timeout=600)
     s.start_runner(vofocus)
-    control(1)  # keys only, before anything turns the rotor
-    qz()        # both passes on both fields of QZ
-    control(2)  # typeText and the rotors on the native field, last
+    qz()  # both passes on both fields of QZ; the native field was measured in run 51018725824
 
 
 if __name__ == "__main__":
