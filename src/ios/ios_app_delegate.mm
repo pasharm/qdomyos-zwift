@@ -571,6 +571,18 @@ static void t1106State(const char *when, QQuickItem *item) {
              << "field has focus" << (active == item) << "active" << active;
 }
 
+// TEMP-T1106: test branch only. The element VoiceOver is on, asked from UIKit: /vo/current of vofocus is the last
+// thing VoiceOver said, and accessibilityElementDidBecomeFocused is only heard from elements of Qt, not from the keys
+static bool t1106Cursor(const char *when, id field) {
+    id now = UIAccessibilityFocusedElement(UIAccessibilityNotificationVoiceOverIdentifier);
+    const bool same = now == field;
+    const bool says = [field accessibilityElementIsFocused];
+    qDebug() << "T1106 cursor" << when << "on the field: same element" << same << "isFocused" << says << "VoiceOver on"
+             << QString::fromNSString(now ? NSStringFromClass([now class]) : @"nil")
+             << QString::fromNSString([now accessibilityLabel] ?: @"");
+    return same || says;
+}
+
 @implementation QMacAccessibilityElement (QZFocusIntoView)
 
 - (void)accessibilityElementDidBecomeFocused {
@@ -593,7 +605,11 @@ static void t1106State(const char *when, QQuickItem *item) {
         return;
     QPointer<QQuickItem> watched(item);
     dispatch_after(dispatch_time(DISPATCH_TIME_NOW, 2 * NSEC_PER_SEC), dispatch_get_main_queue(), ^{
-        if (!watched || done.contains(field) || ![self accessibilityElementIsFocused]) {
+        if (!watched || done.contains(field)) {
+            qDebug() << "T1106 activate: skipped," << (watched ? "already done" : "no item") << field;
+            return;
+        }
+        if (!t1106Cursor("before", self)) {
             qDebug() << "T1106 activate: VoiceOver is no longer on" << field;
             return;
         }
@@ -603,7 +619,9 @@ static void t1106State(const char *when, QQuickItem *item) {
         qDebug() << "T1106 activate now:" << field << (activated ? "YES" : "NO");
         for (const int seconds : {1, 3, 8})
             dispatch_after(dispatch_time(DISPATCH_TIME_NOW, seconds * NSEC_PER_SEC), dispatch_get_main_queue(), ^{
-                t1106State(seconds == 1 ? "1 s" : seconds == 3 ? "3 s" : "8 s", watched);
+                const char *when = seconds == 1 ? "1 s" : seconds == 3 ? "3 s" : "8 s";
+                t1106State(when, watched);
+                t1106Cursor(when, self);
             });
     });
 }
