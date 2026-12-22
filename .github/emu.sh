@@ -229,6 +229,9 @@ map3d() {
 
 # --- probe2d: only by its name in `cases` (hp2) - why the metrics panel shown by its button is not in the dump of
 # API 35 (runs 51120839643, 51137192637), and what brings it back. No verdict: each step says what it saw.
+# run 51143543620 and the source of Chromium: WebView 99-135 caches a node with the list of its children and drops
+# it when a child is deleted or the name of the node changes, not when a child is added. Here three ways to drop it
+# from the page, each after a control look where the metrics must be missing.
 # probe_look <label>: both panels in the dump, after 5 s and again after 10 s more
 probe_look() {
   local i m p b
@@ -272,26 +275,28 @@ probe2d() {
   pid=$(app_pid)
   adb forward tcp:9444 "localabstract:webview_devtools_remote_$pid" < /dev/null >> "$STEPLOG" 2>&1
   probe_look 0-start
-  # the profile, in the tree from the start: off and on
-  probe_tap "$B_PROFILE" && probe_look 1-profile-off
-  probe_tap "$B_PROFILE" && probe_look 2-profile-on
-  # the metrics, never in the tree so far
-  probe_tap "$B_METRICS" && probe_look 3-metrics-on
-  probe_js 3-display "$shown"
-  probe_tap "$B_METRICS" && probe_look 4-metrics-off
-  probe_js 4-display "$shown"
-  probe_tap "$B_METRICS" && probe_look 5-metrics-on-again
-  probe_js 5-display "$shown"
-  # the same node put into the page anew
-  probe_js 6-reinsert "(function () { var m = document.querySelector('.qz-metrics'), p = m.parentNode; p.removeChild(m); p.appendChild(m); return m.parentNode === p; })()"
-  probe_look 6-reinserted
-  # hidden and shown by the button once more: does the node put anew stay in the tree
-  probe_tap "$B_METRICS" && probe_look 7-off
-  probe_tap "$B_METRICS" && probe_look 8-on
-  probe_js 8-display "$shown"
-  # the last: reading the tree over the debugger may wake it
-  say "probe 9-tree: $("$EMU_PY" .github/ax_probe.py tree 2>&1 | tail -1)"
-  probe_look 9-after-tree
+  local box="document.querySelector('.qz-panels')"
+  probe_tap "$B_METRICS" && probe_look 1-control
+  probe_js 1-display "$shown"
+  # A: the box of the panels gets a name: how the dump shows it, does it bring the metrics
+  probe_js A-name "(function () { var b = $box; b.setAttribute('role', 'group'); b.setAttribute('aria-label', 'Panels one'); return b.getAttribute('aria-label'); })()"
+  probe_look A-named
+  probe_tap "$B_METRICS" && probe_look A-off
+  probe_tap "$B_METRICS" && probe_look A-control
+  probe_js A-rename "(function () { var b = $box; b.setAttribute('aria-label', 'Panels two'); return b.getAttribute('aria-label'); })()"
+  probe_look A-renamed
+  probe_js A-end "(function () { var b = $box; b.removeAttribute('role'); b.removeAttribute('aria-label'); return b.outerHTML.slice(0, 40); })()"
+  # H: a thin line in the box, put while the metrics are hidden, deleted after they are shown
+  probe_tap "$B_METRICS" && probe_look H-off
+  probe_js H-add "(function () { var h = document.createElement('hr'); h.id = 'qzhr'; h.style.cssText = 'height:1px;margin:0;border:0'; $box.appendChild(h); return !!document.getElementById('qzhr'); })()"
+  probe_tap "$B_METRICS" && probe_look H-control
+  probe_js H-delete "(function () { var h = document.getElementById('qzhr'); h.parentNode.removeChild(h); return !document.getElementById('qzhr'); })()"
+  probe_look H-deleted
+  # R, the last (the script of the page keeps the old row): both panels moved into a new row, the old one deleted
+  probe_tap "$B_METRICS" && probe_look R-off
+  probe_tap "$B_METRICS" && probe_look R-control
+  probe_js R-swap "(function () { var r = document.querySelector('.qz-panel-row'), n = r.cloneNode(false); while (r.firstChild) n.appendChild(r.firstChild); r.parentNode.replaceChild(n, r); return document.querySelectorAll('.qz-panel-row > .qz-panel').length; })()"
+  probe_look R-swapped
   scripts_ok hp2 "$from"
   back_to '^More options$' 20
   return 0
