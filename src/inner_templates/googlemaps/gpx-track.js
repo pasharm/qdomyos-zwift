@@ -11,6 +11,7 @@
     const LOOP_LIMIT_M = 300;   // meter_limit_for_auto_loop of gpx.cpp
     const TRACK_AHEAD = 200;    // pieces looked at past the last one
     const TRACK_NEAR_M = 100;   // the current place is on the line when it is this near to it
+    const SAME_M2 = 1;          // square metres: two pieces at the same distance from it
 
     function radians(degrees) {
         return degrees * Math.PI / 180;
@@ -116,7 +117,9 @@
                 const low = i === track.index ? part : 0;
                 const t = Math.max(low, Math.min(1, len2 > 0 ? -(ax * dx + ay * dy) / len2 : 0));
                 const x = ax + t * dx, y = ay + t * dy;
-                if (!best || x * x + y * y < best.dist2)
+                // Of two pieces that lie on one another (the way there and the way back) the first one: their
+                // distances differ by the rounding only
+                if (!best || x * x + y * y < best.dist2 - SAME_M2)
                     best = { index: i, part: t, dist2: x * x + y * y };
             }
             return best;

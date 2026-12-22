@@ -4,6 +4,7 @@
 (function () {
     const KM_TO_MI = 0.621371, M_TO_FT = 3.28084;
     const MIN_RANGE_M = 40;     // a flat route is not drawn as a mountain
+    const UNITS_MS = 10000;     // the unit of the user is asked again this often
     const FREE_PX = 160;        // the map keeps at least this much of the height for the current place
 
     function t(key, fallback) {
@@ -16,15 +17,18 @@
     }
 
     function twoDigits(value) {
-        return (value || 0).toString().padStart(2, '0');
+        const text = String(value || 0);
+        return text.length < 2 ? '0' + text : text;
     }
 
-    // The metrics with their icons (Material Symbols Rounded, Apache License 2.0). km, m: the factors of the unit
-    // of the user
+    // The icons are Material Symbols Rounded, Apache License 2.0; these two are on the buttons as well
+    const HILL = 'm88-304 160-213q6-8 14.5-12t17.5-4q9 0 17.5 4t14.5 12l136 181q6 8 14 12t18 4q25 0 36-22.5t-4-42.5l-84-111q-8-11-8-24t8-24l100-133q6-8 14.5-12t17.5-4q9 0 17.5 4t14.5 12l280 373q15 20 4 42t-36 22H120q-25 0-36-22t4-42Z';
+    const GAUGE = 'M418-340q25 25 63 23.5t55-27.5l169-253q9-14-2.5-25.5T677-625L424-456q-26 18-28.5 54.5T418-340ZM204-160q-22 0-40.5-9.5T134-198q-26-47-40-97.5T80-400q0-83 31.5-156T197-683q54-54 127-85.5T480-800q82 0 154 31t126 84.5q54 53.5 86 125T879-406q1 55-12.5 107.5T825-198q-11 19-29.5 28.5T755-160H204Z';
+    // The metrics. km, m: the factors of the unit of the user
     const METRICS = [
         { name: 'speed', key: 'metric.speedTitle', text: 'Speed',
           value: function (content, km, m) { return number(content.speed, km, 2); },
-          icon: 'M418-340q25 25 63 23.5t55-27.5l169-253q9-14-2.5-25.5T677-625L424-456q-26 18-28.5 54.5T418-340ZM204-160q-22 0-40.5-9.5T134-198q-26-47-40-97.5T80-400q0-83 31.5-156T197-683q54-54 127-85.5T480-800q82 0 154 31t126 84.5q54 53.5 86 125T879-406q1 55-12.5 107.5T825-198q-11 19-29.5 28.5T755-160H204Z' },
+          icon: GAUGE },
         { name: 'cadence', key: 'metric.cadenceTitle', text: 'Cadence',
           value: function (content, km, m) { return number(content.cadence, 1, 0); },
           icon: 'M240-478q0 16 2 31.5t7 30.5q5 17-1 32.5T227-361q-16 8-31.5 1.5T175-383q-8-23-11.5-47t-3.5-48q0-134 93-228t227-94h7l-36-36q-11-11-11-28t11-28q11-11 28-11t28 11l104 104q12 12 12 28t-12 28L507-628q-11 11-28 11t-28-11q-11-11-11-28t11-28l36-36h-7q-100 0-170 70.5T240-478Zm480-4q0-16-2-31.5t-7-30.5q-5-17 1-32.5t21-22.5q16-8 31.5-1.5T785-577q8 23 11.5 47t3.5 48q0 134-93 228t-227 94h-7l36 36q11 11 11 28t-11 28q-11 11-28 11t-28-11L349-172q-12-12-12-28t12-28l104-104q11-11 28-11t28 11q11 11 11 28t-11 28l-36 36h7q100 0 170-70.5T720-482Z' },
@@ -51,13 +55,11 @@
           icon: 'M282-622 168-508q-11 11-27.5 11.5T112-508q-11-11-11.5-27.5T111-564l29-30-28-28q-12-12-12-28t12-28l56-56-29-30q-11-11-11-27.5t12-28.5q11-11 27.5-11.5T196-821l30 29 56-56q12-12 28-12t28 12l28 28 30-29q11-11 27.5-11t28.5 12q11 11 11 28t-11 28L338-678l340 340 114-114q11-11 27.5-11.5T848-452q11 11 11.5 27.5T849-396l-29 30 28 28q12 12 12 28t-12 28l-56 56 29 30q11 11 11 27.5T820-140q-11 11-27.5 11.5T764-139l-30-29-56 56q-12 12-28 12t-28-12l-28-28-30 29q-11 11-27.5 11T508-112q-11-11-11-28t11-28l114-114-340-340Z' },
         { name: 'altitude', key: 'metric.altitude', text: 'Altitude',
           value: function (content, km, m) { return number(content.altitude, m, 1); },
-          icon: 'm88-304 160-213q6-8 14.5-12t17.5-4q9 0 17.5 4t14.5 12l136 181q6 8 14 12t18 4q25 0 36-22.5t-4-42.5l-84-111q-8-11-8-24t8-24l100-133q6-8 14.5-12t17.5-4q9 0 17.5 4t14.5 12l280 373q15 20 4 42t-36 22H120q-25 0-36-22t4-42Z' },
+          icon: HILL },
         { name: 'elevation', key: 'metric.elevationTitle', text: 'Elevation',
           value: function (content, km, m) { return number(content.elevation, m, 2); },
           icon: 'M120-80q-25 0-36-22t4-42l160-213q6-8 14.5-12t17.5-4q9 0 17.5 4t14.5 12l124 165q10 14 26 16t30-8q14-10 16.5-26.5T500-241l-72-95q-8-11-8-24t8-24l100-133q6-8 14.5-12t17.5-4q9 0 17.5 4t14.5 12l280 373q15 20 4 42t-36 22H120Zm611.5-411.5Q720-503 720-520v-128l-37 36q-11 11-27 11.5T628-612q-11-11-11-28t11-28l104-104q12-12 28-12t28 12l104 104q12 12 12 28t-12 28q-12 12-28.5 12T835-612l-35-35v127q0 17-11.5 28.5T760-480q-17 0-28.5-11.5Z' }
     ];
-    const HILL = 'm88-304 160-213q6-8 14.5-12t17.5-4q9 0 17.5 4t14.5 12l136 181q6 8 14 12t18 4q25 0 36-22.5t-4-42.5l-84-111q-8-11-8-24t8-24l100-133q6-8 14.5-12t17.5-4q9 0 17.5 4t14.5 12l280 373q15 20 4 42t-36 22H120q-25 0-36-22t4-42Z';
-    const GAUGE = 'M418-340q25 25 63 23.5t55-27.5l169-253q9-14-2.5-25.5T677-625L424-456q-26 18-28.5 54.5T418-340ZM204-160q-22 0-40.5-9.5T134-198q-26-47-40-97.5T80-400q0-83 31.5-156T197-683q54-54 127-85.5T480-800q82 0 154 31t126 84.5q54 53.5 86 125T879-406q1 55-12.5 107.5T825-198q-11 19-29.5 28.5T755-160H204Z';
 
     function add(parent, tag, className) {
         const element = document.createElement(tag);
@@ -241,11 +243,20 @@
         }
         nextMetrics();
 
-        window.qzMapSettings(['miles_unit']).then(function (settings) {
-            miles = window.qzSettingOn(settings.miles_unit);
-            update();
-        });
+        // The map stays open for the whole run of the app, the unit can change in the settings meanwhile. Without an
+        // answer the last one stays
+        function askUnits() {
+            window.qzMapSettings(['miles_unit']).then(function (settings) {
+                const now = 'miles_unit' in settings ? window.qzSettingOn(settings.miles_unit) : miles;
+                if (now !== miles) {
+                    miles = now;
+                    update();
+                }
+                setTimeout(askUnits, UNITS_MS);
+            });
+        }
         update();
+        askUnits();
 
         return {
             // track: from qzGpxTrack(), or null
