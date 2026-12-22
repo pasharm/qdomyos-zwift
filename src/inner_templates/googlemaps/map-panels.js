@@ -97,8 +97,13 @@
 
         // Six lines and five: side by side where the screen is wide, one under the other where it is narrow
         const columns = [add(metrics, 'div', ''), add(metrics, 'div', '')];
+        // A list for a screen reader: without the roles some WebViews run the lines together, "Speed:0.00Cadence:0"
+        columns.forEach(function (column) {
+            column.setAttribute('role', 'list');
+        });
         const lines = METRICS.map(function (metric, i) {
             const line = add(columns[i < 6 ? 0 : 1], 'div', 'qz-metric qz-metric-' + metric.name);
+            line.setAttribute('role', 'listitem');
             addIcon(line, metric.icon);
             return { metric: metric, name: add(line, 'span', 'qz-metric-name'), value: add(line, 'span', 'qz-metric-value') };
         });
@@ -200,8 +205,9 @@
         }
 
         function writeButton(button, on, name) {
+            // The title is the name for a screen reader too: with aria-label next to aria-pressed WebView 159
+            // gives Android a toggle button without a name
             button.title = name;
-            button.setAttribute('aria-label', name);
             button.setAttribute('aria-pressed', on ? 'true' : 'false');
         }
 
