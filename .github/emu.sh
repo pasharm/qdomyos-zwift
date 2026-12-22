@@ -188,6 +188,24 @@ map2d() {
         shot "$c-5-metrics-only"
         expect "$c-5-metrics-only" "$T_METRICS" "the metrics stay"
         expect_not "$c-5-metrics-only" "$T_PROFILE" "the profile hidden by its button"
+        # both hidden, then each shown again: WebView 99-135 lost what a button brings back (run 51143543620)
+        if tap_ui "$B_METRICS" "$B_PROFILE" 20; then
+          emu_sleep 2
+          shot "$c-6-none"
+          expect "$c-6-none" "$B_METRICS" "the metrics button with both panels hidden"
+          expect_not "$c-6-none" "$T_METRICS" "the metrics hidden by their button"
+          expect_not "$c-6-none" "$T_PROFILE" "the profile still hidden"
+          if tap_ui "$B_METRICS" "$T_METRICS" 20; then
+            shot "$c-7-metrics-again"
+            expect "$c-7-metrics-again" "$T_METRICS" "the metrics shown with nothing next to them"
+            expect_not "$c-7-metrics-again" "$T_PROFILE" "the profile still hidden after the metrics"
+          fi
+          if tap_ui "$B_PROFILE" "$T_PROFILE" 20; then
+            shot "$c-8-both-again"
+            expect "$c-8-both-again" "$T_PROFILE" "the profile shown again"
+            expect "$c-8-both-again" "$T_METRICS" "the metrics next to it"
+          fi
+        fi
       fi
     fi
   fi
@@ -220,6 +238,11 @@ map3d() {
       shot "$c-3-profile-only"
       expect "$c-3-profile-only" "$T_PROFILE" "the profile stays"
       expect_not "$c-3-profile-only" "$T_METRICS" "the metrics hidden by their button"
+      if tap_ui "$B_METRICS" "$T_METRICS" 20; then
+        shot "$c-4-both-again"
+        expect "$c-4-both-again" "$T_METRICS" "the metrics shown again"
+        expect "$c-4-both-again" "$T_PROFILE" "the profile next to them"
+      fi
     fi
   fi
   scripts_ok "$c" "$from"
