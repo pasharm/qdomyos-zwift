@@ -1750,6 +1750,8 @@ public:
     void folderRestoreOfferRequested();
     // a restore changed the folders: the lists read them again
     void folderFilesRestored();
+    // gpx_open_clicked(): a GPX route is loaded; started - it already runs, otherwise it waits for Start
+    void gpxRouteOpened(bool started);
     // wahooWheelQuestionPending(): QML asks whether QZ may write the wheel circumference of the trainer
     void wahooWheelQuestionRequested();
     // floatingOpen() without the overlay permission on Android 15+, QZ installed from an APK file: Android

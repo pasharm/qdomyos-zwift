@@ -4850,6 +4850,10 @@ This may take a few moments on first startup.</source>
         <translation>Đã tải chương trình. Chạm Bắt đầu để tập!</translation>
     </message>
     <message>
+        <source>Route started</source>
+        <translation>Đã bắt đầu lộ trình</translation>
+    </message>
+    <message>
         <source>Peloton Authentication Change</source>
         <translation>Thay đổi cách xác thực Peloton</translation>
     </message>

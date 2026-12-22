@@ -4850,6 +4850,10 @@ This may take a few moments on first startup.</source>
         <translation>Program berhasil dimuat. Tekan Mulai untuk memulai!</translation>
     </message>
     <message>
+        <source>Route started</source>
+        <translation>Rute dimulai</translation>
+    </message>
+    <message>
         <source>Peloton Authentication Change</source>
         <translation>Perubahan autentikasi Peloton</translation>
     </message>

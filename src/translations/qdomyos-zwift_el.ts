@@ -4850,6 +4850,10 @@ This may take a few moments on first startup.</source>
         <translation>Το πρόγραμμα φορτώθηκε σωστά. Πατήστε Έναρξη για να ξεκινήσετε!</translation>
     </message>
     <message>
+        <source>Route started</source>
+        <translation>Η διαδρομή ξεκίνησε</translation>
+    </message>
+    <message>
         <source>Peloton Authentication Change</source>
         <translation>Αλλαγή τρόπου σύνδεσης Peloton</translation>
     </message>
