@@ -7941,6 +7941,18 @@ Kodu aşağıya girin:</translation>
         <translation>Android 16 ve sonrası: koşu bandında durum çubuğundaki çip “Live Update ölçümü (Android)” yerine bunu gösterir. Varsayılan: toplam mesafe.</translation>
     </message>
     <message>
+        <source>iOS Live Activity Left Metric (treadmill):</source>
+        <translation>Koşu bandı için Canlı Etkinlik sol değeri (iOS):</translation>
+    </message>
+    <message>
+        <source>iOS Live Activity Right Metric (treadmill):</source>
+        <translation>Koşu bandı için Canlı Etkinlik sağ değeri (iOS):</translation>
+    </message>
+    <message>
+        <source>iOS only: on a treadmill, these two metrics are shown in the compact Dynamic Island bar instead of iOS Live Activity Left Metric and iOS Live Activity Right Metric. Default is Heart Rate on the left and Odometer on the right.</source>
+        <translation>Yalnızca iOS: koşu bandında kompakt Dynamic Island çubuğu “Canlı Etkinlik sol değeri (iOS)” ve “Canlı Etkinlik sağ değeri (iOS)” yerine bu iki değeri gösterir. Varsayılan: solda nabız, sağda toplam mesafe.</translation>
+    </message>
+    <message>
         <source>Strava Treadmill Tag</source>
         <translation>Strava koşu bandı etiketi</translation>
     </message>

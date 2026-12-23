@@ -7721,6 +7721,18 @@ Please enter it below:</source>
         <translation>Android 16 及更新版本：在跑步機上，狀態列膠囊顯示此指標，而不是「Live Update 指標 (Android)」。預設為總里程。</translation>
     </message>
     <message>
+        <source>iOS Live Activity Left Metric (treadmill):</source>
+        <translation>跑步機的 iOS 即時動態左側指標：</translation>
+    </message>
+    <message>
+        <source>iOS Live Activity Right Metric (treadmill):</source>
+        <translation>跑步機的 iOS 即時動態右側指標：</translation>
+    </message>
+    <message>
+        <source>iOS only: on a treadmill, these two metrics are shown in the compact Dynamic Island bar instead of iOS Live Activity Left Metric and iOS Live Activity Right Metric. Default is Heart Rate on the left and Odometer on the right.</source>
+        <translation>僅限 iOS：在跑步機上，精簡的動態島列顯示這兩個指標，而不是「iOS 即時動態左側指標」和「iOS 即時動態右側指標」。預設：左側為心率，右側為總里程。</translation>
+    </message>
+    <message>
         <source>Strava Treadmill Tag</source>
         <translation>Strava 跑步機標籤</translation>
     </message>

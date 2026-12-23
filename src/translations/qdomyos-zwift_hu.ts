@@ -7893,6 +7893,18 @@ Please enter it below:</source>
         <translation>Android 16 és újabb: futópadon az állapotsor chipje ezt a mérőszámot mutatja a „Live Update mérőszám (Android)” helyett. Alapértelmezés: össztáv.</translation>
     </message>
     <message>
+        <source>iOS Live Activity Left Metric (treadmill):</source>
+        <translation>iOS Élő tevékenység, bal oldali mérőszám futópadhoz:</translation>
+    </message>
+    <message>
+        <source>iOS Live Activity Right Metric (treadmill):</source>
+        <translation>iOS Élő tevékenység, jobb oldali mérőszám futópadhoz:</translation>
+    </message>
+    <message>
+        <source>iOS only: on a treadmill, these two metrics are shown in the compact Dynamic Island bar instead of iOS Live Activity Left Metric and iOS Live Activity Right Metric. Default is Heart Rate on the left and Odometer on the right.</source>
+        <translation>Csak iOS: futópadon a kompakt Dynamic Island sáv ezt a két mérőszámot mutatja az „iOS Élő tevékenység, bal oldali mérőszám” és az „iOS Élő tevékenység, jobb oldali mérőszám” helyett. Alapértelmezett: bal oldalon pulzus, jobb oldalon össztáv.</translation>
+    </message>
+    <message>
         <source>Strava Treadmill Tag</source>
         <translation>Strava-címke futópadhoz</translation>
     </message>

@@ -7893,6 +7893,18 @@ Ange den nedan:</translation>
         <translation>Android 16 och senare: på ett löpband visar chippet i statusfältet detta mätvärde i stället för ”Live Update-mätvärde (Android)”. Standard är vägmätare.</translation>
     </message>
     <message>
+        <source>iOS Live Activity Left Metric (treadmill):</source>
+        <translation>Vänster mätvärde för iOS-liveaktivitet på löpband:</translation>
+    </message>
+    <message>
+        <source>iOS Live Activity Right Metric (treadmill):</source>
+        <translation>Höger mätvärde för iOS-liveaktivitet på löpband:</translation>
+    </message>
+    <message>
+        <source>iOS only: on a treadmill, these two metrics are shown in the compact Dynamic Island bar instead of iOS Live Activity Left Metric and iOS Live Activity Right Metric. Default is Heart Rate on the left and Odometer on the right.</source>
+        <translation>Endast iOS: på ett löpband visar det kompakta Dynamic Island-fältet dessa två mätvärden i stället för ”Vänster mätvärde för iOS-liveaktivitet” och ”Höger mätvärde för iOS-liveaktivitet”. Standard: puls till vänster och vägmätare till höger.</translation>
+    </message>
+    <message>
         <source>Strava Treadmill Tag</source>
         <translation>Strava-tagg för löpband</translation>
     </message>
