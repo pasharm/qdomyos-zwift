@@ -3551,8 +3551,9 @@ static QStringList findTranslatedLanguages() {
     // The total is not in the files: the fullest translation counts as all the strings
     QStringList languages;
     for (auto it = strings.constBegin(); it != strings.constEnd(); ++it) {
-        // As in loadAppTranslation: a regional language with no strings shows its base one (pt_BR -> pt)
-        const int count = it.value() > 0 ? it.value() : strings.value(it.key().section(QLatin1Char('_'), 0, 0));
+        // As in loadAppTranslation: what a regional language lacks comes from its base one (pt_BR -> pt), so
+        // together they have at least as many strings as the fuller of the two
+        const int count = qMax(it.value(), strings.value(it.key().section(QLatin1Char('_'), 0, 0)));
         if (count > 0 && count * 100 >= most * minTranslatedPercent) {
             languages.append(it.key());
         }
@@ -3571,13 +3572,18 @@ QStringList homeform::translatedLanguages() {
 // Loads the translation for the app language setting: "auto" (or empty) follows the system locale,
 // "en" is the built-in source language and needs no translator. A saved language with no translation
 // acts as "auto", which is also what the list shows for it. "auto" on a Chinese system picks the file by
-// script: zh_TW for Traditional, zh_CN for Simplified. Called at start and on a change.
+// script: zh_TW for Traditional, zh_CN for Simplified. A regional language lies over its base one: a string
+// that pt_BR does not have is shown from pt, and in English only when pt does not have it either. Called at
+// start and on a change.
 void homeform::loadAppTranslation(const QString &language) {
-    static QTranslator *translator = nullptr;
-    if (translator) {
-        QCoreApplication::removeTranslator(translator);
+    static QTranslator *baseTranslator = nullptr;
+    static QTranslator *regionalTranslator = nullptr;
+    if (baseTranslator) {
+        QCoreApplication::removeTranslator(regionalTranslator);
+        QCoreApplication::removeTranslator(baseTranslator);
     } else {
-        translator = new QTranslator(QCoreApplication::instance());
+        baseTranslator = new QTranslator(QCoreApplication::instance());
+        regionalTranslator = new QTranslator(QCoreApplication::instance());
     }
 
     QString configuredLanguage = language.trimmed();
@@ -3595,13 +3601,14 @@ void homeform::loadAppTranslation(const QString &language) {
         locale = chinese.script() == QLocale::TraditionalHanScript ? QStringLiteral("zh_TW") : QStringLiteral("zh_CN");
     }
 
-    auto tryLoadTranslation = [&](const QString &localeKey, const QString &sourceLabel) -> bool {
+    const QString filePrefix = QStringLiteral(":/translations/translations/qdomyos-zwift_");
+    auto tryLoadTranslation = [&](QTranslator *translator, const QString &localeKey,
+                                  const QString &sourceLabel) -> bool {
         if (localeKey.isEmpty()) {
             return false;
         }
-        if (translator->load(QStringLiteral(":/translations/translations/qdomyos-zwift_") + localeKey)) {
-            // A file with no translated strings loads fine but would keep the app in English:
-            // skip it, so a regional locale falls back to its language (pt_BR -> pt)
+        if (translator->load(filePrefix + localeKey)) {
+            // A file with no translated strings loads fine but translates nothing: it does not count
             if (translator->isEmpty()) {
                 qDebug() << "Translation file is empty for" << sourceLabel << ":" << localeKey;
                 return false;
@@ -3617,14 +3624,17 @@ void homeform::loadAppTranslation(const QString &language) {
     if (locale.startsWith(QStringLiteral("en"), Qt::CaseInsensitive)) {
         qDebug() << "Language setting resolves to English. Using built-in source strings.";
     } else {
-        bool loaded = tryLoadTranslation(locale, QStringLiteral("locale"));
-        if (!loaded && locale.contains(QLatin1Char('_'))) {
-            loaded = tryLoadTranslation(locale.section(QLatin1Char('_'), 0, 0), QStringLiteral("language"));
+        // The base language first and the regional one after it: Qt asks the translator installed last first.
+        // The regional file has to exist: for de_AT load() would take the file of de once more
+        const QString languageCode = locale.section(QLatin1Char('_'), 0, 0);
+        bool loaded = tryLoadTranslation(baseTranslator, languageCode, QStringLiteral("language"));
+        if (locale != languageCode && QFile::exists(filePrefix + locale + QStringLiteral(".qm")) &&
+            tryLoadTranslation(regionalTranslator, locale, QStringLiteral("locale"))) {
+            loaded = true;
         }
         // Qt names the Norwegian locales nb_NO and nn_NO, the translation file is "no" (QTBUG-107781)
-        const QString languageCode = locale.section(QLatin1Char('_'), 0, 0);
         if (!loaded && (languageCode == QStringLiteral("nb") || languageCode == QStringLiteral("nn"))) {
-            loaded = tryLoadTranslation(QStringLiteral("no"), QStringLiteral("language"));
+            loaded = tryLoadTranslation(baseTranslator, QStringLiteral("no"), QStringLiteral("language"));
         }
         if (!loaded && !followSystem) {
             loadAppTranslation(QStringLiteral("auto"));

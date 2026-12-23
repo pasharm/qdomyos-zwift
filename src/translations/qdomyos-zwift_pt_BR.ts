@@ -4145,7 +4145,7 @@ The following questions will customize QZ for your equipment and goals.</source>
         <source>en</source>
         <comment>TTS voice language</comment>
         <extracomment>Text-to-speech: not a word to translate - the code of the language of this translation, such as &quot;de&quot;, &quot;pt_BR&quot; or &quot;zh_CN&quot;. The voice that reads the translated texts aloud is chosen by it.</extracomment>
-        <translation type="unfinished"></translation>
+        <translation>pt_BR</translation>
     </message>
     <message>
         <source>Files of a previous installation restored: %1.</source>

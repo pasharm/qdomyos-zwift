@@ -762,7 +762,7 @@ class homeform : public QObject {
     QUrl videoPath() { return movieFileName; }
     bool labelHelp();
     QStringList metrics();
-    QStringList translatedLanguages();
+    static QStringList translatedLanguages();
     QStringList bluetoothDevices();
     QStringList tile_order();
     bool autoResistance() { return m_autoresistance; }

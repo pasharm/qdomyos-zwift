@@ -39,8 +39,8 @@ This folder contains translation files for 30 languages.
 
 Every language in this table has a file here, translated or not. The App Language list in the settings
 offers one once at least 50% of its strings are translated: a translation shows up there by itself, with
-no change to the code. A regional language with an empty file shows its base language, if it has one
-(`pt_BR` -> `pt`).
+no change to the code. A regional language shows the strings it does not have in its base language, if it
+has one (`pt_BR` -> `pt`), and is offered together with it.
 
 ## How to Contribute Translations
 
