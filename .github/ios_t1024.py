@@ -1,9 +1,11 @@
 """Test only (T-1024): what the compact Live Activity (Dynamic Island) shows for a treadmill, iOS simulator.
 
 usage: ios_t1024.py <idb> <udid> <out_dir> <prefix>   prefix: <base|head>-<case>, the case only sets the plist keys
-  The fake treadmill runs at 10 km/h (treadmill_step_speed 10: one press of "+"). QZ goes to the background twice, at
-  about 0.3 km and about 0.7 km, and the frames show the island; then the lock screen with the whole activity.
-  The island itself is judged by the frames: nothing here says that its text is right.
+  The fake treadmill runs at 5 km/h (treadmill_step_speed 5: one press of "+"). QZ goes to the background twice: before
+  0.5 km (360 s after the press) and after it (before 1.5 km, 1080 s), and the frames show the island. The case
+  "default" is the last one and ends on the lock screen: a locked simulator is no start for another case.
+  The island itself is judged by the frames; QZ asleep in the background may leave old numbers there, so compare them
+  with the seconds since the press at HOME. The walk checks that QZ is the same process and that an activity is alive.
 SUMMARY line and exit code by the library (tools/ios/iosnav.py).
 """
 import os
@@ -14,10 +16,13 @@ import time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from iosnav import (init, shot, wait_for, page, summary, say, tree, middle, press, idb, app_shown, _press)  # noqa: E402
 
-init(*sys.argv[1:5])
-UDID = sys.argv[2]
+UDID, PREFIX = sys.argv[2], sys.argv[4]
 BID = os.environ["BID"]
 PLUS = "Increase Speed (km/h)"
+RUNNING = "Speed (km/h): 5.0"
+HALF_KM = 360  # s at 5 km/h: the rounded odometer goes from 0 to 1
+ONE_AND_HALF_KM = 1080  # s: from 1 to 2
+frames = {}  # visit -> local time of its last island frame, as "log show" writes it
 
 
 def health():
@@ -31,42 +36,94 @@ def health():
         time.sleep(5)
 
 
-def labels(name):
-    """The labels of the tree: the tiles (distance, watts) before the home button, the island after it."""
-    say(name, "labels:", [e.get("AXLabel") for e in tree() if isinstance(e, dict) and e.get("AXLabel")])
+def simctl(*args):
+    r = subprocess.run(["xcrun", "simctl", *args], capture_output=True, text=True, errors="replace", timeout=900)
+    return r.returncode, r.stdout, r.stderr
 
 
-def to_background(name):
-    """The home button: the island shows the activity of an app in the background."""
-    labels(name + " in QZ")
-    shot(name + "-qz")
+def qz_pid():
+    """The pid of QZ, "" when it does not run ("launchctl list": pid, status, label; "-" - no process)."""
+    for line in simctl("spawn", UDID, "launchctl", "list")[1].splitlines():
+        words = line.split()
+        if len(words) >= 3 and BID.lower() in words[2].lower() and words[0].isdigit():
+            return words[0]
+    return ""
+
+
+def to_background(name, low, high):
+    """The home button: the island shows the activity of an app in the background. No tree right before it: a tree of
+    the home page takes 36-95 s, the distance runs on, and a main thread busy for 10 s ends the activity."""
+    time.sleep(10)
+    shot(name + "-qz", with_tree=False)
+    before = time.time() - pressed
     code, _, err = idb("ui", "button", "HOME")
-    say("HOME button: code", code, (err or "").strip()[-300:])
-    time.sleep(8)
-    shot(name + "-island")
+    after = time.time() - pressed
+    say(f"HOME button: code {code}, {before:.0f}-{after:.0f} s after the press of +", (err or "").strip()[-300:])
+    page(name + " distance", low < before and after < high)
+    time.sleep(5)
+    shot(name + "-island", with_tree=False)
     time.sleep(5)
     shot(name + "-island-2", with_tree=False)
-    labels(name + " in the background")
-    return page(name, code == 0 and not app_shown())
+    frames[name] = time.strftime("%Y-%m-%d %H:%M:%S")
+    say(f"island frames until {time.time() - pressed:.0f} s after the press")
+    page(name + " same process", bool(pid) and qz_pid() == pid)
+    t = tree()
+    say(name, "labels in the background:", [e.get("AXLabel") for e in t if isinstance(e, dict) and e.get("AXLabel")])
+    page(name, code == 0 and len(t) > 0 and not app_shown(t))
 
 
-health()
-if not page("home", wait_for(PLUS, 1500)):
-    sys.exit(summary())
-time.sleep(10)
-if not page("speed 10", press(PLUS) and wait_for("Speed (km/h): 10.0", 120)):
-    sys.exit(summary())
-started = time.time()
-time.sleep(110)  # 10 km/h = 2.8 m/s: about 0.3 km
-to_background("near")
-r = subprocess.run(["xcrun", "simctl", "launch", UDID, BID], capture_output=True, text=True, timeout=300)
-say("back to QZ:", r.returncode, (r.stdout + r.stderr).strip()[-300:])
-page("back in QZ", wait_for(PLUS, 600))
-time.sleep(max(0, 260 - (time.time() - started)))  # over 0.5 km: the rounded odometer goes from 0 to 1
-to_background("far")
-for _ in range(2):  # off, then on again: the lock screen
-    code, _, err = idb("ui", "button", "LOCK")
-    say("LOCK button: code", code, (err or "").strip()[-300:])
-    time.sleep(6)
-shot("lock-screen")
-sys.exit(summary(5))
+def activity_alive(lines, moment):
+    """The last start or end of an activity before the moment is a start (lines of "log show --style compact")."""
+    alive = False
+    for line in lines:
+        if line[:19] > moment:
+            break
+        if "] Creating activity: " in line:
+            alive = True
+        elif "] Ending activity: " in line:
+            alive = False
+    return alive
+
+
+def main():
+    global pressed, pid
+    init(*sys.argv[1:5])
+    health()
+    if not page("home", wait_for(PLUS, 1500)):
+        return summary()
+    time.sleep(10)
+    if not press(PLUS):
+        page("speed 5", False)
+        return summary()
+    pressed = time.time()
+    if not page("speed 5", wait_for(RUNNING, 200)):
+        return summary()
+    pid = qz_pid()
+    say("pid of QZ:", pid or "none")
+    to_background("near", 30, HALF_KM)
+    code, out, err = simctl("launch", UDID, BID)
+    say("back to QZ:", code, (out + err).strip()[-300:])
+    # not "+": a QZ started anew has it too, at speed 0
+    page("back in QZ", wait_for(RUNNING, 400))
+    time.sleep(max(0, HALF_KM + 60 - (time.time() - pressed)))
+    to_background("far", HALF_KM + 30, ONE_AND_HALF_KM)
+    if PREFIX.endswith("-default"):
+        for _ in range(2):  # off, then on again: the lock screen
+            code, _, err = idb("ui", "button", "LOCK")
+            say("LOCK button: code", code, (err or "").strip()[-300:])
+            time.sleep(6)
+        shot("lock-screen", with_tree=False)
+    code, out, err = simctl("spawn", UDID, "log", "show", "--last", "60m", "--style", "compact", "--predicate",
+                            "process CONTAINS[c] 'qdomyos' AND eventMessage CONTAINS 'activity: '")
+    say("log show: code", code, err.strip()[-300:])
+    log = [x for x in out.splitlines() if pid and f"[{pid}:" in x]
+    for x in log:
+        if "] Creating activity: " in x or "] Ending activity: " in x:
+            say("syslog", x[:200])
+    for name, moment in frames.items():
+        page(name + " activity alive", activity_alive(log, moment))
+    return summary(11)
+
+
+if __name__ == "__main__":
+    sys.exit(main())
