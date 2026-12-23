@@ -486,6 +486,7 @@ void wahoodirconbike::parseIndoorBikeData(const QByteArray &value) {
 
     // Expanded Energy (Total, Per Hour, Per Minute)
     if (Flags.expEnergy && index + 5 < value.length()) {
+        caloriesFromConsole = true;
         KCal = ((double)(((uint16_t)((uint8_t)value.at(index + 1)) << 8) |
                          (uint16_t)((uint8_t)value.at(index))));
         index += 6;
@@ -516,6 +517,14 @@ void wahoodirconbike::parseIndoorBikeData(const QByteArray &value) {
     // Remaining Time
     if (Flags.remainingTime && index + 1 < value.length()) {
         index += 2;
+    }
+
+    // Without calories from the console work them out from the power, as the other FTMS bikes do
+    if (!caloriesFromConsole && watts() > 0 && lastRefreshCharacteristicChanged.isValid()) {
+        KCal += metric::cyclingCaloriesPerMinute(
+                    watts(), settings.value(QZSettings::weight, QZSettings::default_weight).toFloat()) *
+                ((double)lastRefreshCharacteristicChanged.msecsTo(now) / 60000.0);
+        emit debug(QStringLiteral("Current KCal: ") + QString::number(KCal.value()));
     }
 }
 
@@ -656,9 +665,9 @@ void wahoodirconbike::update() {
         return;
     }
 
-    // Update metrics as needed
-    // The actual data comes from notifications, so this mostly handles
-    // state management and timeout checks
+    // The speed, the cadence and the power come from notifications; the elapsed time, METs and the iOS Live
+    // Activity are updated here
+    update_metrics(false, watts());
 }
 
 void wahoodirconbike::init() {

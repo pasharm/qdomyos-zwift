@@ -516,11 +516,23 @@ void wahoodircontreadmill::parseTreadmillData(const QByteArray &value) {
         if (settings.value(QZSettings::power_sensor_name, QZSettings::default_power_sensor_name)
                 .toString()
                 .startsWith(QStringLiteral("Disabled"))) {
+            wattsFromConsole = true;
             m_watt = ((double)(((uint16_t)((uint8_t)value.at(index + 1)) << 8) |
                                (uint16_t)((uint8_t)value.at(index))));
         }
         index += 2;
         emit debug(QStringLiteral("Current Watt: ") + QString::number(m_watt.value()));
+    }
+
+    // Without calories from the console work them out from the power, as the other FTMS treadmills do
+    if (!caloriesFromConsole && lastRefreshCharacteristicChanged.isValid()) {
+        const double weight = settings.value(QZSettings::weight, QZSettings::default_weight).toFloat();
+        const double power = watts(weight);
+        if (power > 0) {
+            KCal += (((0.048 * power + 1.19) * weight * 3.5) / 200.0) *
+                    ((double)lastRefreshCharacteristicChanged.msecsTo(now) / 60000.0);
+            emit debug(QStringLiteral("Current KCal: ") + QString::number(KCal.value()));
+        }
     }
 }
 
@@ -586,6 +598,14 @@ void wahoodircontreadmill::changeSpeed(double speed) {
         return;
     }
 
+    if (!callingFromFollowPower) {
+        // as treadmill::changeSpeed(): a new speed from outside ends the power following
+        targetWatts = -1;
+    } else if (!autoResistanceEnable) {
+        // this driver writes the speed at once: with Auto Resistance off QZ must not move the belt by itself
+        return;
+    }
+
     forceSpeed(speed);
 }
 
@@ -595,6 +615,11 @@ void wahoodircontreadmill::changeInclination(double grade, double percentage) {
 
     if (!isConnected || !initDone) {
         qDebug() << "WahooDirconTreadmill: not connected, cannot change inclination";
+        return;
+    }
+
+    // the power following repeats the inclination just read: writing it would stop an incline still moving
+    if (callingFromFollowPower) {
         return;
     }
 
@@ -644,9 +669,10 @@ void wahoodircontreadmill::forceInclination(double inclination) {
 }
 
 uint16_t wahoodircontreadmill::watts(double weight) {
-    Q_UNUSED(weight)
-    // DirCon provides watts directly from the device
-    return m_watt.value();
+    if (wattsFromConsole) {
+        return m_watt.value();
+    }
+    return treadmill::watts(weight);
 }
 
 void wahoodircontreadmill::update() {
@@ -654,8 +680,11 @@ void wahoodircontreadmill::update() {
         return;
     }
 
-    // Update metrics as needed
-    // The actual data comes from notifications
+    // The speed and the inclination come from notifications; the elapsed time, METs, elevation gain and the
+    // iOS Live Activity are updated here
+    QSettings settings;
+    update_metrics(!wattsFromConsole && !powerReceivedFromPowerSensor,
+                   watts(settings.value(QZSettings::weight, QZSettings::default_weight).toFloat()));
 }
 
 void wahoodircontreadmill::init() {

@@ -90,6 +90,9 @@ private:
     resistance_t lastResistance;
     resistance_t lastRequestResistance;
 
+    // The bike reports its own calories: keep them instead of the estimate from the power
+    bool caloriesFromConsole = false;
+
     // FTMS characteristic UUIDs
     static const quint16 UUID_FTMS_SERVICE = 0x1826;
     static const quint16 UUID_INDOOR_BIKE_DATA = 0x2AD2;
