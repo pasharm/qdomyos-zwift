@@ -304,7 +304,9 @@ void DirconLoopbackTestSuite::test_session_stands_still_without_data() {
 
     // nothing listens on this port: the state of an open connection is set by hand, as after a silent Wi-Fi drop
     const auto check = [](auto &client) {
-        waitForCondition([]() { return false; }, 500); // the refused connection
+        // the refused connection, before the state is set
+        ASSERT_TRUE(waitForCondition(
+            [&client]() { return client.tcpSocket->state() == QAbstractSocket::UnconnectedState; }, 5000));
         client.Speed = 10.0;
         client.isConnected = client.initDone = true;
         client.lastRefreshCharacteristicChanged = QDateTime::currentDateTime();
@@ -321,7 +323,17 @@ void DirconLoopbackTestSuite::test_session_stands_still_without_data() {
 
         client.lastRefreshCharacteristicChanged = QDateTime::currentDateTime();
         client.update();
-        EXPECT_GT(client.elapsed.value(), withData + 0.3) << "With the data back the elapsed time must catch up";
+        const double caughtUp = client.elapsed.value();
+        EXPECT_GT(caughtUp, withData + 0.3) << "With the data back the elapsed time must catch up";
+
+        client.lastRefreshCharacteristicChanged = QDateTime::currentDateTime().addSecs(-11);
+        client.paused = true;
+        waitForCondition([]() { return false; }, 500);
+        client.update();
+        client.paused = false;
+        client.lastRefreshCharacteristicChanged = QDateTime::currentDateTime();
+        client.update();
+        EXPECT_LT(client.elapsed.value(), caughtUp + 0.3) << "A pause without data must not be counted";
     };
     wahoodircontreadmill treadmillClient(
         makeDirconDeviceInfo(QStringLiteral("Wahoo TREAD 0027"), 46800, true), true, true);
