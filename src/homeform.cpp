@@ -7308,7 +7308,9 @@ void homeform::Plus(const QString &name) {
                                QZSettings::default_treadmill_difficulty_gain_or_offset)
                         .toBool();
 
-                if (!treadmill_difficulty_gain_or_offset) {
+                if (((treadmill *)bluetoothManager->device())->speedAdjustmentAboveMax()) {
+                    qDebug() << QStringLiteral("target speed is already at treadmill_speed_max");
+                } else if (!treadmill_difficulty_gain_or_offset) {
                     bluetoothManager->device()->setDifficult(bluetoothManager->device()->difficult() + 0.03);
                     if (bluetoothManager->device()->difficult() == 0) {
                         bluetoothManager->device()->setDifficult(0.03);
@@ -7334,7 +7336,9 @@ void homeform::Plus(const QString &name) {
                                QZSettings::default_treadmill_difficulty_gain_or_offset)
                         .toBool();
 
-                if (!treadmill_difficulty_gain_or_offset) {
+                if (((treadmill *)bluetoothManager->device())->inclinationAdjustmentAboveMax()) {
+                    qDebug() << QStringLiteral("target inclination is already at treadmill_incline_max");
+                } else if (!treadmill_difficulty_gain_or_offset) {
                     bluetoothManager->device()->setInclinationDifficult(
                         bluetoothManager->device()->inclinationDifficult() + 0.03);
                     if (bluetoothManager->device()->inclinationDifficult() == 0) {

@@ -55,6 +55,10 @@ class treadmill : public bluetoothdevice {
     double lastRawInclinationRequested() {
         return (m_lastRawInclinationRequested != -100 ? m_lastRawInclinationRequested : currentInclination().value());
     }
+    // True when the last request, with the adjustment of the Target Speed / Target Incline tile and the
+    // correction of a speed or inclination sensor, was above the maximum of the settings and was cut to it.
+    bool speedAdjustmentAboveMax() const { return m_speedAdjustmentAboveMax; }
+    bool inclinationAdjustmentAboveMax() const { return m_inclinationAdjustmentAboveMax; }
     virtual void setLastSpeed(double speed);
     virtual void setLastInclination(double inclination);
     virtual bool autoPauseWhenSpeedIsZero();
@@ -132,6 +136,8 @@ class treadmill : public bluetoothdevice {
     TreadmillRunnClosedLoopController m_runnController;
     void updateRunnClosedLoop();
     double m_lastRawSpeedRequested = -1;
+    bool m_speedAdjustmentAboveMax = false;
+    bool m_inclinationAdjustmentAboveMax = false;
     double m_lastRawInclinationRequested = -100;
     bool instantaneousStrideLengthCMAvailableFromDevice = false;
     // Time (ms) of the last cadence from an external sensor (cadenceSensor()), 0 included: while the sensor

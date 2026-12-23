@@ -92,9 +92,16 @@ void treadmill::changeSpeed(double speed) {
         }
     }
     qDebug() << "changeSpeed" << speed << autoResistanceEnable << m_difficult << m_difficult_offset << m_lastRawSpeedRequested;
-    RequestedSpeed = (speed * m_difficult) + m_difficult_offset;
+    double adjustedSpeed = (speed * m_difficult) + m_difficult_offset;
+    // the maximum above is for the speed before the adjustment: the adjusted one has to respect it too
+    m_speedAdjustmentAboveMax = adjustedSpeed > treadmill_speed_max;
+    if (m_speedAdjustmentAboveMax) {
+        adjustedSpeed = treadmill_speed_max;
+        qDebug() << "adjusted speed override due to treadmill_speed_max" << adjustedSpeed;
+    }
+    RequestedSpeed = adjustedSpeed;
     if (autoResistanceEnable)
-        requestSpeed = (speed * m_difficult) + m_difficult_offset;
+        requestSpeed = adjustedSpeed;
     if (closedLoopEnabled && autoResistanceEnable && requestSpeed >= 5.0 &&
         m_lastRawSpeedRequested >= 5.0) {
         m_runnController.start(RequestedSpeed.value(), requestSpeed, QDateTime::currentMSecsSinceEpoch());
@@ -139,6 +146,12 @@ void treadmill::changeInclination(double grade, double inclination) {
     
     // Calculate the raw requested inclination
     double rawInclination = (grade * m_inclination_difficult) + m_inclination_difficult_offset;
+    // the maximum above is for the grade before the adjustment: the adjusted one has to respect it too
+    m_inclinationAdjustmentAboveMax = rawInclination > treadmill_incline_max;
+    if (m_inclinationAdjustmentAboveMax) {
+        rawInclination = treadmill_incline_max;
+        qDebug() << "adjusted grade override due to treadmill_incline_max" << rawInclination;
+    }
     
     // Round to nearest step
     RequestedInclination = round(rawInclination / step) * step;
