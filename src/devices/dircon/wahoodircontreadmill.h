@@ -45,9 +45,9 @@ public:
     BLUETOOTH_TYPE deviceType() override { return TREADMILL; }
 
     // Override from treadmill
+    void changeSpeedAndInclination(double speed, double inclination) override;
     void changeSpeed(double speed) override;
     void changeInclination(double grade, double percentage) override;
-    void changeSpeedAndInclination(double speed, double inclination) override;
     double minStepSpeed() override { return 0.5; }
     double minStepInclination() override { return 0.5; }
 
