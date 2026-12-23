@@ -14114,7 +14114,8 @@ void homeform::sendMail() {
     double ftpSetting = settings.value(QZSettings::ftp, QZSettings::default_ftp).toDouble();
     peak = metric::powerPeak(&Session, 20 * 60);
     if (peak >= 0) {
-        peak = (peak * 0.95) * 0.95;
+        // FTP is estimated as 95% of the best 20 minutes
+        peak = peak * 0.95;
         textMessage += tr("Estimated FTP: %1W").arg(QString::number(peak, 'f', 0)) + QStringLiteral(" ");
         if (peak > ftpSetting) {
             textMessage +=
