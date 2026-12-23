@@ -9367,6 +9367,18 @@ Privzeto: A = -0.96, B = 1.33</translation>
         <translation>Android 16 in novejši: na tekalni stezi je v znački v vrstici stanja prikazana ta meritev namesto »Meritev za Android Live Update«. Privzeto: Prevožena razdalja.</translation>
     </message>
     <message>
+        <source>iOS Live Activity Left Metric (treadmill):</source>
+        <translation>Leva meritev v Live Activity (iOS, tekalna steza):</translation>
+    </message>
+    <message>
+        <source>iOS Live Activity Right Metric (treadmill):</source>
+        <translation>Desna meritev v Live Activity (iOS, tekalna steza):</translation>
+    </message>
+    <message>
+        <source>iOS only: on a treadmill, these two metrics are shown in the compact Dynamic Island bar instead of iOS Live Activity Left Metric and iOS Live Activity Right Metric. Default is Heart Rate on the left and Odometer on the right.</source>
+        <translation>Samo za iOS: na tekalni stezi sta v zgoščeni vrstici Dynamic Island prikazani ti dve meritvi namesto »Leva meritev v Live Activity (iOS)« in »Desna meritev v Live Activity (iOS)«. Privzeto: srčni utrip na levi in prevožena razdalja na desni.</translation>
+    </message>
+    <message>
         <source>Manual</source>
         <translation>Ročno</translation>
     </message>

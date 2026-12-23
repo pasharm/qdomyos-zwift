@@ -3783,6 +3783,14 @@ class QZSettings {
     static const QString dkn_h2o_ar_tc174;
     static constexpr bool default_dkn_h2o_ar_tc174 = false;
 
+    // iOS: ios_live_activity_compact_leading_metric and _trailing_metric for a treadmill (there the watts are
+    // usually only an estimate from speed and incline, so the distance on the right by default); other machines keep
+    // the first pair
+    static const QString ios_live_activity_compact_leading_metric_treadmill;
+    static const QString default_ios_live_activity_compact_leading_metric_treadmill;
+    static const QString ios_live_activity_compact_trailing_metric_treadmill;
+    static const QString default_ios_live_activity_compact_trailing_metric_treadmill;
+
     /**
      * @brief Enable the Pace tile on bikes (time per km or mile from the bike speed), off by default.
      * Separate from tile_pace_enabled so that the home page of other device types does not change

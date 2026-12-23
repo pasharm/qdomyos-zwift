@@ -9367,6 +9367,18 @@ Vaikimisi: A = -0.96, B = 1.33</translation>
         <translation>Android 16 ja uuemad: jooksulindil näidatakse olekuriba märgisel seda näitajat sätte „Android Live Update&apos;i näitaja“ asemel. Vaikimisi: Läbisõit.</translation>
     </message>
     <message>
+        <source>iOS Live Activity Left Metric (treadmill):</source>
+        <translation>iOS Live Activity vasak näitaja (jooksulint):</translation>
+    </message>
+    <message>
+        <source>iOS Live Activity Right Metric (treadmill):</source>
+        <translation>iOS Live Activity parem näitaja (jooksulint):</translation>
+    </message>
+    <message>
+        <source>iOS only: on a treadmill, these two metrics are shown in the compact Dynamic Island bar instead of iOS Live Activity Left Metric and iOS Live Activity Right Metric. Default is Heart Rate on the left and Odometer on the right.</source>
+        <translation>Ainult iOS: jooksulindil näidatakse kompaktsel Dynamic Island ribal neid kahte näitajat sätete „iOS Live Activity vasak näitaja“ ja „iOS Live Activity parem näitaja“ asemel. Vaikimisi: vasakul „Pulss“ ja paremal „Läbisõit“.</translation>
+    </message>
+    <message>
         <source>Manual</source>
         <translation>Käsitsi</translation>
     </message>

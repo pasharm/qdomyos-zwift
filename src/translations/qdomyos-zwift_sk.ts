@@ -9367,6 +9367,18 @@ Predvolené: A = -0.96, B = 1.33</translation>
         <translation>Android 16 a novší: pri bežeckom páse sa tento údaj zobrazuje v štítku stavového riadka namiesto nastavenia „Údaj Live Update (Android)“. Predvolené: prejdená vzdialenosť.</translation>
     </message>
     <message>
+        <source>iOS Live Activity Left Metric (treadmill):</source>
+        <translation>Ľavý údaj Live Activity pre bežecký pás (iOS):</translation>
+    </message>
+    <message>
+        <source>iOS Live Activity Right Metric (treadmill):</source>
+        <translation>Pravý údaj Live Activity pre bežecký pás (iOS):</translation>
+    </message>
+    <message>
+        <source>iOS only: on a treadmill, these two metrics are shown in the compact Dynamic Island bar instead of iOS Live Activity Left Metric and iOS Live Activity Right Metric. Default is Heart Rate on the left and Odometer on the right.</source>
+        <translation>Iba iOS: pri bežeckom páse sa v kompaktnej lište Dynamic Island zobrazujú tieto dva údaje namiesto nastavení „Ľavý údaj Live Activity (iOS)“ a „Pravý údaj Live Activity (iOS)“. Predvolené: vľavo tep a vpravo prejdená vzdialenosť.</translation>
+    </message>
+    <message>
         <source>Manual</source>
         <translation>Ručne</translation>
     </message>

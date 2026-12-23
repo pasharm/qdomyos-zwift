@@ -1506,6 +1506,13 @@ const QString QZSettings::tile_required_speed_3_order = QStringLiteral("tile_req
 const QString QZSettings::required_speed_3_target_average_kmh = QStringLiteral("required_speed_3_target_average_kmh");
 const QString QZSettings::required_speed_3_target_duration_minutes = QStringLiteral("required_speed_3_target_duration_minutes");
 
+const QString QZSettings::ios_live_activity_compact_leading_metric_treadmill =
+    QStringLiteral("ios_live_activity_compact_leading_metric_treadmill");
+const QString QZSettings::default_ios_live_activity_compact_leading_metric_treadmill = QStringLiteral("Heart Rate");
+const QString QZSettings::ios_live_activity_compact_trailing_metric_treadmill =
+    QStringLiteral("ios_live_activity_compact_trailing_metric_treadmill");
+const QString QZSettings::default_ios_live_activity_compact_trailing_metric_treadmill = QStringLiteral("Odometer");
+
 QVariant allSettings[][2] = {
     {QZSettings::cryptoKeySettingsProfiles, QZSettings::default_cryptoKeySettingsProfiles},
     {QZSettings::bluetooth_no_reconnection, QZSettings::default_bluetooth_no_reconnection},
@@ -2701,6 +2708,10 @@ QVariant allSettings[][2] = {
     {QZSettings::tile_required_speed_3_order, QZSettings::default_tile_required_speed_3_order},
     {QZSettings::required_speed_3_target_average_kmh, QZSettings::default_required_speed_3_target_average_kmh},
     {QZSettings::required_speed_3_target_duration_minutes, QZSettings::default_required_speed_3_target_duration_minutes},
+    {QZSettings::ios_live_activity_compact_leading_metric_treadmill,
+     QZSettings::default_ios_live_activity_compact_leading_metric_treadmill},
+    {QZSettings::ios_live_activity_compact_trailing_metric_treadmill,
+     QZSettings::default_ios_live_activity_compact_trailing_metric_treadmill},
 };
 
 // Keep the count in sync with the actual array entries when new settings are added.

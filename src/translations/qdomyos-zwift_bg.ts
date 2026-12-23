@@ -9171,6 +9171,18 @@ IMPORTANT NOTES:
         <translation>Android 16 и по-нови: при бягаща пътека този показател се показва в лентата на състоянието вместо „Показател за Live Update в Android“. По подразбиране е одометър.</translation>
     </message>
     <message>
+        <source>iOS Live Activity Left Metric (treadmill):</source>
+        <translation>Ляв показател за Live Activity в iOS (пътека):</translation>
+    </message>
+    <message>
+        <source>iOS Live Activity Right Metric (treadmill):</source>
+        <translation>Десен показател за Live Activity в iOS (пътека):</translation>
+    </message>
+    <message>
+        <source>iOS only: on a treadmill, these two metrics are shown in the compact Dynamic Island bar instead of iOS Live Activity Left Metric and iOS Live Activity Right Metric. Default is Heart Rate on the left and Odometer on the right.</source>
+        <translation>Само за iOS: при бягаща пътека тези два показателя се показват в компактната лента Dynamic Island вместо „Ляв показател за Live Activity в iOS“ и „Десен показател за Live Activity в iOS“. По подразбиране пулсът е отляво, а одометърът – отдясно.</translation>
+    </message>
+    <message>
         <source>Save workout when treadmill stops</source>
         <translation>Запазване на тренировката при спиране на пътеката</translation>
     </message>

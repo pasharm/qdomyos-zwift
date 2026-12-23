@@ -9367,6 +9367,18 @@ Pēc noklusējuma: A = -0.96, B = 1.33</translation>
         <translation>Android 16 un jaunākās versijās: skrejceliņam statusa joslas etiķetē tiek rādīts šis rādītājs, nevis „Android Live Update rādītājs”. Pēc noklusējuma: veiktais attālums.</translation>
     </message>
     <message>
+        <source>iOS Live Activity Left Metric (treadmill):</source>
+        <translation>iOS Live Activity kreisais rādītājs (skrejceliņš):</translation>
+    </message>
+    <message>
+        <source>iOS Live Activity Right Metric (treadmill):</source>
+        <translation>iOS Live Activity labais rādītājs (skrejceliņš):</translation>
+    </message>
+    <message>
+        <source>iOS only: on a treadmill, these two metrics are shown in the compact Dynamic Island bar instead of iOS Live Activity Left Metric and iOS Live Activity Right Metric. Default is Heart Rate on the left and Odometer on the right.</source>
+        <translation>Tikai iOS: skrejceliņam kompaktajā Dynamic Island joslā tiek rādīti šie divi rādītāji, nevis „iOS Live Activity kreisais rādītājs” un „iOS Live Activity labais rādītājs”. Pēc noklusējuma: pulss kreisajā pusē un veiktais attālums labajā.</translation>
+    </message>
+    <message>
         <source>Manual</source>
         <translation>Manuāli</translation>
     </message>

@@ -8514,6 +8514,18 @@ Zadejte ho níže:</translation>
         <translation>Android 16 a novější: na běžeckém pásu se v čipu na stavovém řádku zobrazuje tato metrika místo „Metrika Live Update (Android)“. Výchozí je celková vzdálenost.</translation>
     </message>
     <message>
+        <source>iOS Live Activity Left Metric (treadmill):</source>
+        <translation>Levý údaj Live Activity pro běžecký pás (iOS):</translation>
+    </message>
+    <message>
+        <source>iOS Live Activity Right Metric (treadmill):</source>
+        <translation>Pravý údaj Live Activity pro běžecký pás (iOS):</translation>
+    </message>
+    <message>
+        <source>iOS only: on a treadmill, these two metrics are shown in the compact Dynamic Island bar instead of iOS Live Activity Left Metric and iOS Live Activity Right Metric. Default is Heart Rate on the left and Odometer on the right.</source>
+        <translation>Jen iOS: na běžeckém pásu se v kompaktní liště Dynamic Island zobrazují tyto dva údaje místo „Levý údaj Live Activity (iOS)“ a „Pravý údaj Live Activity (iOS)“. Výchozí: tep vlevo a celková vzdálenost vpravo.</translation>
+    </message>
+    <message>
         <source>Save workout when treadmill stops</source>
         <translation>Uložit trénink při zastavení pásu</translation>
     </message>

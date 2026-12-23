@@ -291,8 +291,10 @@ void treadmill::update_metrics(bool watt_calc, const double watts, const bool fr
     _lastTimeUpdate = current;
     _firstUpdate = false;
 
-    // Update iOS Live Activity with throttling
-    update_ios_live_activity();
+    // Update iOS Live Activity with throttling only for the primary device: a run power sensor used next to a treadmill
+    // is a treadmill too, with its own distance (0 unless the cadence sensor is used as a treadmill)
+    if (!from_accessory)
+        update_ios_live_activity();
 }
 
 uint16_t treadmill::wattsCalc(double weight, double speed, double inclination) {

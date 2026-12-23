@@ -9367,6 +9367,18 @@ Zadano: A = -0.96, B = 1.33</translation>
         <translation>Android 16 i noviji: na traci za trčanje ovaj se pokazatelj prikazuje u oznaci na traci statusa umjesto postavke „Pokazatelj za Android Live Update”. Zadano: „Prijeđena udalj.”.</translation>
     </message>
     <message>
+        <source>iOS Live Activity Left Metric (treadmill):</source>
+        <translation>iOS Live Activity, lijevi pokazatelj (traka):</translation>
+    </message>
+    <message>
+        <source>iOS Live Activity Right Metric (treadmill):</source>
+        <translation>iOS Live Activity, desni pokazatelj (traka):</translation>
+    </message>
+    <message>
+        <source>iOS only: on a treadmill, these two metrics are shown in the compact Dynamic Island bar instead of iOS Live Activity Left Metric and iOS Live Activity Right Metric. Default is Heart Rate on the left and Odometer on the right.</source>
+        <translation>Samo iOS: na traci za trčanje ova se dva pokazatelja prikazuju u kompaktnoj traci Dynamic Island umjesto postavki „iOS Live Activity, lijevi pokazatelj” i „iOS Live Activity, desni pokazatelj”. Zadano: puls lijevo i prijeđena udaljenost desno.</translation>
+    </message>
+    <message>
         <source>Manual</source>
         <translation>Ručno</translation>
     </message>
