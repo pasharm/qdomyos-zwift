@@ -407,6 +407,22 @@ Aktifkan layanan yang diperlukan?</translation>
         <translation>Kembalikan kendali beban ke aplikasi</translation>
     </message>
     <message>
+        <source>Unfinished workout</source>
+        <translation>Latihan belum selesai</translation>
+    </message>
+    <message>
+        <source>Continue</source>
+        <translation>Lanjutkan</translation>
+    </message>
+    <message>
+        <source>Save to history</source>
+        <translation>Simpan ke riwayat</translation>
+    </message>
+    <message>
+        <source>Continue it?</source>
+        <translation>Lanjutkan latihan ini?</translation>
+    </message>
+    <message>
         <source>Tile size</source>
         <translation>Ukuran ubin</translation>
     </message>
@@ -4409,6 +4425,19 @@ This may take a few moments on first startup.</source>
     <message>
         <source>License not found</source>
         <translation>Lisensi tidak ditemukan</translation>
+    </message>
+    <message>
+        <source>The unfinished workout was saved to the history.</source>
+        <translation>Latihan yang belum selesai telah disimpan ke riwayat.</translation>
+    </message>
+    <message>
+        <source>The workout of %1 was interrupted: %2.</source>
+        <extracomment>%1: date and time the workout started, %2: its time, distance and calories so far</extracomment>
+        <translation>Latihan %1 terputus: %2.</translation>
+    </message>
+    <message>
+        <source>The workout continues once the equipment is connected.</source>
+        <translation>Latihan akan dilanjutkan setelah alat terhubung.</translation>
     </message>
     <message>
         <source>The workout file could not be opened.</source>

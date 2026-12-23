@@ -46,6 +46,8 @@ class SessionLine {
     double heatStrainIndex;
     double hrv;
     QList<double> rrIntervals;  // RR-intervals in milliseconds for HRV
+    // The first line after a crash or a restart of QZ: the time since the line before it is no part of the workout
+    bool afterInterruption = false;
 
     SessionLine();
     SessionLine(double speed, int8_t inclination, double distance, uint16_t watt, resistance_t resistance,

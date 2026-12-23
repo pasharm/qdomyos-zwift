@@ -407,6 +407,22 @@ Haluatko ottaa tarvittavat palvelut käyttöön?</translation>
         <translation>Palauta kuorman hallinta sovellukselle</translation>
     </message>
     <message>
+        <source>Unfinished workout</source>
+        <translation>Keskeneräinen harjoitus</translation>
+    </message>
+    <message>
+        <source>Continue</source>
+        <translation>Jatka</translation>
+    </message>
+    <message>
+        <source>Save to history</source>
+        <translation>Tallenna historiaan</translation>
+    </message>
+    <message>
+        <source>Continue it?</source>
+        <translation>Jatketaanko sitä?</translation>
+    </message>
+    <message>
         <source>Tile size</source>
         <translation>Ruutujen koko</translation>
     </message>
@@ -4409,6 +4425,19 @@ This may take a few moments on first startup.</source>
     <message>
         <source>License not found</source>
         <translation>Lisenssiä ei löytynyt</translation>
+    </message>
+    <message>
+        <source>The unfinished workout was saved to the history.</source>
+        <translation>Keskeneräinen harjoitus tallennettiin historiaan.</translation>
+    </message>
+    <message>
+        <source>The workout of %1 was interrupted: %2.</source>
+        <extracomment>%1: date and time the workout started, %2: its time, distance and calories so far</extracomment>
+        <translation>Harjoitus (%1) keskeytyi: %2.</translation>
+    </message>
+    <message>
+        <source>The workout continues once the equipment is connected.</source>
+        <translation>Harjoitus jatkuu, kun laite on yhdistetty.</translation>
     </message>
     <message>
         <source>The workout file could not be opened.</source>

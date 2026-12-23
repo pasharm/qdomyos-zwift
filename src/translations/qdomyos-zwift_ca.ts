@@ -407,6 +407,22 @@ Vols activar els serveis necessaris?</translation>
         <translation>Torna el control de la càrrega a l’aplicació</translation>
     </message>
     <message>
+        <source>Unfinished workout</source>
+        <translation>Entrenament sense acabar</translation>
+    </message>
+    <message>
+        <source>Continue</source>
+        <translation>Continua</translation>
+    </message>
+    <message>
+        <source>Save to history</source>
+        <translation>Desa a l’historial</translation>
+    </message>
+    <message>
+        <source>Continue it?</source>
+        <translation>Vols continuar-lo?</translation>
+    </message>
+    <message>
         <source>Tile size</source>
         <translation>Mida de les rajoles</translation>
     </message>
@@ -4409,6 +4425,19 @@ This may take a few moments on first startup.</source>
     <message>
         <source>License not found</source>
         <translation>No s’ha trobat la llicència</translation>
+    </message>
+    <message>
+        <source>The unfinished workout was saved to the history.</source>
+        <translation>L’entrenament sense acabar s’ha desat a l’historial.</translation>
+    </message>
+    <message>
+        <source>The workout of %1 was interrupted: %2.</source>
+        <extracomment>%1: date and time the workout started, %2: its time, distance and calories so far</extracomment>
+        <translation>L’entrenament del %1 es va interrompre: %2.</translation>
+    </message>
+    <message>
+        <source>The workout continues once the equipment is connected.</source>
+        <translation>L’entrenament continuarà quan es connecti l’equip.</translation>
     </message>
     <message>
         <source>The workout file could not be opened.</source>
