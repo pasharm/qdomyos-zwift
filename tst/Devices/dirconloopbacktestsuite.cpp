@@ -370,6 +370,11 @@ void DirconLoopbackTestSuite::test_optional_fields_of_the_ftms_frames() {
     EXPECT_DOUBLE_EQ(treadmillClient.currentInclination().value(), -2.0);
     EXPECT_DOUBLE_EQ(treadmillClient.currentHeart().value(), 120.0);
 
+    // 1 km/h at -3%: the estimate would be negative
+    treadmillClient.parseTreadmillData(QByteArray::fromHex("08006400e2ff0000"));
+    EXPECT_DOUBLE_EQ(treadmillClient.currentInclination().value(), -3.0);
+    EXPECT_EQ(treadmillClient.watts(75.0), 0);
+
     // the maximum speed setting is followed
     testSettings.qsettings.setValue(QZSettings::treadmill_speed_max, 12.0);
     treadmillClient.isConnected = treadmillClient.initDone = true;

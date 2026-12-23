@@ -107,6 +107,7 @@ private:
     void init();
     void forceSpeed(double speed);
     void forceInclination(double inclination);
+    uint16_t watts(double weight) override;
 
     // FTMS protocol helpers
     void parseTreadmillData(const QByteArray &value);

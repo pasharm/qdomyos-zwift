@@ -657,6 +657,16 @@ void wahoodircontreadmill::forceInclination(double inclination) {
                        false, false);
 }
 
+uint16_t wahoodircontreadmill::watts(double weight) {
+    // Walking slowly downhill the estimate is negative and wraps around to about 65000 W: no power then
+    if (!powerReceivedFromPowerSensor &&
+        wattsCalc(weight, currentSpeed().value(), currentInclination().value()) > 0x7FFF) {
+        m_watt.setValue(0);
+        return 0;
+    }
+    return treadmill::watts(weight);
+}
+
 void wahoodircontreadmill::update() {
     if (!isConnected || !initDone) {
         return;

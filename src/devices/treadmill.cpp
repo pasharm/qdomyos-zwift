@@ -304,8 +304,7 @@ uint16_t treadmill::wattsCalc(double weight, double speed, double inclination) {
         double VO2A = (VO2R * weight) / 1000.0;
         double hwatts = 75 * VO2A;
         double vwatts = ((9.8 * weight) * (inclination / 100.0));
-        // negative when walking slowly downhill: that would wrap around to about 65000 W
-        watts = std::max(0.0, hwatts + vwatts);
+        watts = hwatts + vwatts;
     }
     return watts;
 }
