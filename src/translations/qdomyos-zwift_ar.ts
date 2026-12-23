@@ -395,6 +395,10 @@ Would you like to enable the required services?</source>
         <source>Remove tile: %1</source>
         <translation>إزالة مربع: %1</translation>
     </message>
+    <message>
+        <source>QZ is not changing the speed and the inclination now. Apply: the speed and inclination tiles, presets included, take effect while Auto Resistance stays off. Commands from apps (for example Zwift) are still ignored.</source>
+        <translation>لا يغيّر QZ السرعة والميل الآن. تطبيق: تسري مربعات السرعة والميل، بما فيها الإعدادات المسبقة، مع بقاء المقاومة التلقائية متوقفة. يستمر تجاهل الأوامر من التطبيقات (مثل Zwift).</translation>
+    </message>
 </context>
 <context>
     <name>HomeForm.ui</name>
