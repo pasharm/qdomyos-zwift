@@ -4844,6 +4844,12 @@ Det kan tage et øjeblik ved første start.</translation>
         <translation>QZ kører</translation>
     </message>
     <message>
+        <source>Allow &quot;Nearby devices&quot;
+and restart QZ</source>
+        <translation>Tillad &quot;Enheder i nærheden&quot;
+og genstart QZ</translation>
+    </message>
+    <message>
         <source>Bluetooth is off</source>
         <translation>Bluetooth er slået fra</translation>
     </message>

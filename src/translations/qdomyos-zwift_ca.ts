@@ -4836,6 +4836,12 @@ This may take a few moments on first startup.</source>
         <translation>No s’ha pogut obrir cap aplicació de correu electrònic</translation>
     </message>
     <message>
+        <source>Allow &quot;Nearby devices&quot;
+and restart QZ</source>
+        <translation>Permet &quot;Dispositius propers&quot;
+i reinicia QZ</translation>
+    </message>
+    <message>
         <source>Bluetooth is off</source>
         <translation>El Bluetooth està desactivat</translation>
     </message>
