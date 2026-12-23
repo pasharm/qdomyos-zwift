@@ -229,9 +229,10 @@
         return best;
     }
 
-    // The y labels drawn inside the chart (a negative padding) and aligned to the end of their tick
-    // stand above it: the top one (the zone name of the heart rate and power charts) rises over the
-    // plot area into the title row. The size of the biggest such label, 0 without any
+    // The y labels aligned to the end of their tick stand above it, inside the chart (a negative
+    // padding) or beside it: the top one (the zone name of the heart rate and power charts, the time
+    // of the power distribution) rises over the plot area into the title row. The size of the
+    // biggest such label, 0 without any
     function labelAbovePx(options) {
         var scales = options.scales || {};
         var px = 0;
@@ -240,7 +241,7 @@
             var ticks = scale && scale.ticks;
             var vertical = id.charAt(0) === 'y' || scale && (scale.axis === 'y' ||
                 scale.position === 'left' || scale.position === 'right');
-            if (vertical && ticks && ticks.align === 'end' && ticks.padding < 0)
+            if (vertical && ticks && ticks.align === 'end')
                 px = Math.max(px, ticks.font && ticks.font.size || BASE_FONT_PX);
         });
         return px;
