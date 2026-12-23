@@ -9,8 +9,8 @@
 #   1 horizontal 370, classic, bottom (Yes)      2 horizontal 370, modern, middle (No)
 #   3 horizontal 370, modern, bottom (Yes)       4 vertical 150x150, classic, middle (Yes)
 #   5 vertical 150x150, modern, bottom (No)      6 horizontal 370, modern, the screen turned while asking (Yes)
-# head: the button is inside the window, one touch answers, 9 s later the window is as before the question.
-# base: the button is outside of the window and a touch on the last row of the window answers nothing.
+# head: the button is inside the window, one touch answers, then the window is as before the question.
+# base: the button is outside of the window and a touch on the last row of its page answers nothing.
 . .github/lib.sh
 . .github/qz.sh
 
@@ -62,7 +62,8 @@ connect() {
   return 1
 }
 
-answers() { adb logcat -d -b main < /dev/null | tr -d '\r' | grep -o 'peloton_[a-z]*_workout!' | wc -l; }
+# the answers QZ got so far: by the whole log of the run, the buffer of the device drops old lines
+answers() { tr -d '\r' < full_logcat.txt | grep -a -o 'peloton_[a-z]*_workout!'; }
 
 snap() { adb exec-out screencap -p < /dev/null > "$1.png"; }
 
@@ -77,13 +78,17 @@ ask_case() {
   [ -n "$(win)" ] || { fail "$c: no floating window"; snap "$c-0-no-window"; return 1; }
   emu_sleep 4
   connect "$c" || { snap "$c-0-no-page"; return 1; }
+  # land: the window before the question in landscape too, then the question in portrait and the turn while asking
   [ "$rot" = land ] && { rotate land "$c" || return 1; emu_sleep 3; }
   rest=$(win)
+  [ "$rot" = land ] && { rotate port "$c" || return 1; emu_sleep 3; say "   $c: portrait before the question $(win)"; }
   snap "$c-1-rest"
-  n0=$(answers)
+  n0=$(answers | wc -l)
   say "   $c: $(page "$(cat .github/t1136-ask.js)")"
   emu_sleep 4
+  [ "$rot" = land ] && { say "   $c: asking in portrait $(win)"; rotate land "$c" || return 1; emu_sleep 4; }
   ask=$(win)
+  [ -n "$rest" ] && [ -n "$ask" ] || { fail "$c: no floating window: rest '$rest', asking '$ask'"; return 1; }
   snap "$c-2-asking"
   i=0; word=start
   [ "$answer" = no ] && { i=1; word=abort; }
@@ -96,17 +101,19 @@ ask_case() {
   m=$((2 * den / 160))
   tx=$((x + m + bx * (w - 2 * m) / pw)); ty=$((y + m + by * (w - 2 * m) / pw))
   inside=yes
-  [ "$ty" -lt "$((y + h))" ] || { inside=no; ty=$((y + h - 6)); }
+  [ "$ty" -lt "$((y + h))" ] || { inside=no; ty=$((y + h - m - 2)); }
   adb shell input tap "$tx" "$ty" < /dev/null
   emu_sleep 3
   snap "$c-3-touched"
-  n1=$(answers)
-  got=$(adb logcat -d -b main < /dev/null | tr -d '\r' | grep -o 'peloton_[a-z]*_workout!' | tail -n $((n1 - n0)) | tr '\n' ' ')
+  n1=$(answers | wc -l)
+  got=$(answers | tail -n $((n1 - n0)) | tr '\n' ' ')
   [ "$n1" -gt "$n0" ] || got=nothing
+  # the drag margins stay 5 s after the touch
   emu_sleep 6
   after=$(win)
+  for i in 1 2 3 4 5; do [ "$after" = "$rest" ] && break; emu_sleep 3; after=$(win); done
   snap "$c-4-after"
-  say "   $c: rest $rest | asking $ask | $answer (x y bottom, page h w) $b | inside the window: $inside | tap $tx,$ty | QZ got: $got | 9 s after $after | $den dpi"
+  say "   $c: rest $rest | asking $ask | $answer (x y bottom, page h w) $b | inside the window: $inside | tap $tx,$ty | QZ got: $got | after the answer $after | $den dpi"
   if [ "$side" = h ]; then
     if [ "$inside" = yes ] && [ "$got" = "peloton_${word}_workout! " ]; then say "check $c: $answer answered with one touch: OK"
     else fail "check $c: $answer: inside=$inside, QZ got: $got"; fi
