@@ -2460,7 +2460,13 @@ void homeform::resumeUnfinishedWorkout(const QString &equipmentName) {
     if (unfinishedProgramGoesOn()) {
         const QString program = unfinishedProgramText();
         resumeTrainingProgram();
-        setToastRequested(underWay ? program : program + QLatin1Char('\n') + tr("Press Start to go on."));
+        QString hint = tr("Press Start to go on.");
+        // the button may be called Resume here, see startText(); a translation may hold length variants after 0x9c
+        const QString button = startText().section(QChar(0x9c), 0, 0);
+        if (!button.isEmpty()) {
+            hint.replace(tr("Start"), button);
+        }
+        setToastRequested(underWay ? program : program + QLatin1Char('\n') + hint);
     }
     emit workoutHistoryChanged();
     emit workoutStartDateChanged(workoutStartDate());
