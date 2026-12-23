@@ -528,7 +528,11 @@ function process_arr(arr) {
               spokenValue(Math.floor(jouls / 1000.0), 'unit.kjSpoken', '{value} kilojoule', '{value} kilojoules'));
     $('.summary_calories').text(Math.floor(calories) + ' ' + t('unit.kcal', 'kcal'));
     $('.summary_distance').text((distance * miles).toFixed(1) + ' ' + (miles === 1 ? t('unit.km', 'km') : t('unit.mi', 'mi')));
-    $('.summary_cadence_avg').text(Math.floor(cadence_avg) + ' ' + t('unit.rpm', 'rpm'));
+    // Stair climbers and jump ropes send no cadence (it was shown as "NaN rpm"): no cell and no empty chart
+    let has_cadence = arr.length === 0 || arr[arr.length - 1].cadence !== undefined;
+    $('.cadence_label, .summary_cadence_avg').css('display', has_cadence ? '' : 'none');
+    if (has_cadence)
+        $('.summary_cadence_avg').text(Math.floor(cadence_avg) + ' ' + t('unit.rpm', 'rpm'));
     // Use resistance_avg for ellipticals (deviceType 4), peloton_resistance_avg for bikes/rowers
     let summary_resistance_avg = deviceType === 4 ? resistance_avg : peloton_resistance_avg;
     // Treadmills have no resistance and send no average (it was shown as "NaN lvl"):
@@ -555,10 +559,12 @@ function process_arr(arr) {
     // looped until "Maximum call stack size exceeded".
     // The line breaks after the card hold no chart: clearing their inline display (not toggle())
     // leaves them to the page style, the modern look hides them.
-    $('#canvasResistance, #canvasPelotonResistance').parent().each(function () {
-        $(this).css({ height: has_resistance_avg ? '' : '0', marginTop: has_resistance_avg ? '' : '0' });
-        $(this).nextUntil('div').css('display', has_resistance_avg ? '' : 'none');
+    const showCards = (canvases, shown) => $(canvases).parent().each(function () {
+        $(this).css({ height: shown ? '' : '0', marginTop: shown ? '' : '0' });
+        $(this).nextUntil('div').css('display', shown ? '' : 'none');
     });
+    showCards('#canvasResistance, #canvasPelotonResistance', has_resistance_avg);
+    showCards('#canvasCadence', has_cadence);
 
     // each value with its label for a screen reader (i18n.js): the values above replaced the labels
     if (window.qzPairReaderLabels)
