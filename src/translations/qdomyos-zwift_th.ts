@@ -4389,6 +4389,11 @@ The following questions will customize QZ for your equipment and goals.</source>
         <translation> /min</translation>
     </message>
     <message>
+        <source>Skin: %1 HSI: %2</source>
+        <extracomment>Second line of the Core Temp tile: %1 is the skin temperature with its unit, %2 the Heat Strain Index of the CORE sensor. Keep HSI as it is and &quot;Skin&quot; short: the tile is narrow.</extracomment>
+        <translation>ผิว: %1 HSI: %2</translation>
+    </message>
+    <message>
         <source> sec.</source>
         <translation> วินาที</translation>
     </message>

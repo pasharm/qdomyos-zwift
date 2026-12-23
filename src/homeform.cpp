@@ -8770,7 +8770,12 @@ void homeform::update() {
         // degree sign as QChar, so the source stays ASCII; the unit comes from the CORE sensor
         const QString coreTemperatureUnit = QString(QChar(0x00B0)) + (bluetoothManager->device()->CoreTemperatureCelsius ? QStringLiteral("C") : QStringLiteral("F"));
         coreTemperature->setValue(QString::number(bluetoothManager->device()->CoreBodyTemperature.value(), 'f', 1) + coreTemperatureUnit);
-        coreTemperature->setSecondLine(QString::number(bluetoothManager->device()->SkinTemperature.value(), 'f', 1) + coreTemperatureUnit + " HSI:" + QString::number(bluetoothManager->device()->HeatStrainIndex.value(), 'f', 1));
+        //: Second line of the Core Temp tile: %1 is the skin temperature with its unit, %2 the
+        //: Heat Strain Index of the CORE sensor. Keep HSI as it is and "Skin" short: the tile is narrow.
+        coreTemperature->setSecondLine(
+            tr("Skin: %1 HSI: %2")
+                .arg(QString::number(bluetoothManager->device()->SkinTemperature.value(), 'f', 1) + coreTemperatureUnit,
+                     QString::number(bluetoothManager->device()->HeatStrainIndex.value(), 'f', 1)));
         
         // Update heat zone based on Heat Strain Index
         bluetoothManager->device()->setHeatZone(bluetoothManager->device()->HeatStrainIndex.value());
