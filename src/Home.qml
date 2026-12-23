@@ -495,7 +495,7 @@ HomeForm {
 
     Timer {
         interval: 2000; repeat: true
-        // only while a question about them is open: devices without GPS never report Location on
+        // only while the question is open or after its Yes: devices without GPS never report Location on
         running: !locationServicesOn && (locationServicesDialog.visible || locationServiceRequsted)
         onTriggered: locationServicesOn = rootItem.refreshLocationServices()
     }
@@ -506,7 +506,6 @@ HomeForm {
         informativeText: qsTr("QZ needs Bluetooth enabled to discover fitness equipment. On Android 11 and earlier, Android also requires Location permission and Location Services for Bluetooth discovery. QZ does not use your location data. On Android 12 and later, Nearby devices permission allows Bluetooth discovery without Location.\n\nWould you like to enable the required services?")
         buttons: (MessageDialog.Yes | MessageDialog.No)
         onYesClicked: {
-            bluetoothPermissionDenied = rootItem.bluetoothPermissionDenied()
             locationServiceRequsted = true
             rootItem.enableLocationServices()
         }
@@ -528,36 +527,35 @@ HomeForm {
         visible: false
     }
 
-    // Only when "Nearby devices" was denied at start: then there is no search until a restart (the
-    // app asks for the permission at start), even with Bluetooth on or the permission granted later,
-    // so the question stays. Otherwise no restart is needed: bluetooth.cpp starts the search by
-    // itself once Bluetooth is on, and the question only flashed until the check above saw it on.
-    property bool bluetoothPermissionDenied: false
+    // Only a start without the Nearby devices permission (Android 12+) needs a restart: main.cpp asks for
+    // it at the start, and no search runs until then, even once it is allowed. Otherwise the
+    // search starts by itself once Bluetooth and Location are on (refreshLocationServices()), and the
+    // question would only flash until the check above sees them on
+    readonly property bool restartQuestion: locationServiceRequsted && !locationServicesDeclined
+                                            && rootItem.bluetoothRestartNeeded()
 
     UiMessageDialog {
         text: qsTr("Restart the app")
         informativeText: qsTr("To apply the changes, you need to restart the app.\nWould you like to do that now?")
         buttons: (MessageDialog.Yes | MessageDialog.No)
+        // closed without an answer it would hold back the questions after it for the whole run
+        backAnswersNo: true
         onYesClicked: Qt.callLater(Qt.quit)
         onNoClicked: {
             this.visible = false;
-            // Location stays off for this run: the questions after it (locationQuestions) go on
+            // no search in this run: the questions after it (locationQuestions) go on
             locationServicesDeclined = true
         }
-        visible: locationServiceRequsted && bluetoothPermissionDenied
+        visible: restartQuestion
     }
 
-    // A Bluetooth/Location question is open or still to come: the permission question, "Restart the
-    // app" after its Yes, the reminder after its No. By the state the questions follow, not by their
-    // visible: one answer hides one and shows the next, and a binding on both could see neither for a
-    // moment. Beta: "Restart the app" comes only when "Nearby devices" was denied (4a51768b43), so
-    // after Yes with Location still off and the permission granted nothing else is asked
+    // A Bluetooth/Location question is open or still to come: the permission question (while Location
+    // stays off), "Restart the app" after its Yes, the reminder after its No. By the state the
+    // questions follow, not by their visible: one answer hides one and shows the next, and a
+    // binding on both could see neither for a moment
     readonly property bool locationQuestions: (!locationServicesOn && !locationServiceRequsted
-                                               && !locationServicesDeclined
-                                               && !settings.skipLocationServicesDialog)
-                                              || (locationServiceRequsted && bluetoothPermissionDenied
-                                                  && !locationServicesDeclined)
-                                              || remindLocationServicesDialog.visible
+                                               && !locationServicesDeclined && !settings.skipLocationServicesDialog)
+                                              || restartQuestion || remindLocationServicesDialog.visible
 
     // Users who used QZ before the modern look became the look of a new install are asked once
     // (homeform::startModernForNewInstall()); the classic side menu offers it again (main.qml).

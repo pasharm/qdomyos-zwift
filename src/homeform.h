@@ -653,12 +653,17 @@ class homeform : public QObject {
         return m_locationServices;
     }
 
-    // Asks Android again: Bluetooth and Location may be switched on after the app started
+    // Asks Android again: Bluetooth and Location may be switched on after the app started. Then the search
+    // starts: on Android 11 and earlier a scan with Location off fails, and only a tap on the
+    // Bluetooth icon or the gym mode window starts it again
     Q_INVOKABLE bool refreshLocationServices() {
 #ifdef Q_OS_ANDROID
+        const bool wereOn = m_locationServices;
         m_locationServices = QAndroidJniObject::callStaticMethod<jboolean>(
             "org/cagnulen/qdomyoszwift/LocationHelper", "start", "(Landroid/content/Context;)Z",
             QtAndroid::androidContext().object());
+        if (m_locationServices && !wereOn && bluetoothManager)
+            bluetoothManager->searchNow();
 #endif
         return m_locationServices;
     }
@@ -670,12 +675,8 @@ class homeform : public QObject {
 #endif
     }
 
-    // "Nearby devices" was denied when the app started (Android 12+): no Bluetooth search runs until a
-    // restart, even if the permission is granted later, and the system prompt to switch Bluetooth on
-    // can't be shown while it is denied. main.cpp asks for the permission at every start.
-    Q_INVOKABLE bool bluetoothPermissionDenied() {
-        return bluetoothManager && bluetoothManager->startedWithoutPermission();
-    }
+    // QZ started without the Nearby devices permission: no Bluetooth search until a restart
+    Q_INVOKABLE bool bluetoothRestartNeeded() { return bluetoothManager && bluetoothManager->startedWithoutPermission(); }
 
     homeform(QQmlApplicationEngine *engine, bluetooth *bl);
     ~homeform();
