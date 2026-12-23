@@ -506,15 +506,30 @@ function process_arr(arr) {
         $('table[background]').attr('data-has-steps', 'true');
     else
         $('table[background]').removeAttr('data-has-steps');
-    $('.summary_cadence_avg').text(Math.floor(cadence_avg) + ' ' + t('unit.rpm', 'rpm'));
     // Treadmills have elevation gain, not resistance; leave the other device summaries unchanged.
     const isTreadmill = deviceType === 1;
-    $('.summary_resistance_avg, .summary_resistance_label').css('display', isTreadmill ? 'none' : '');
+    // QZ sends the resistance of bikes, rowers and ellipticals and the cadence of these and treadmills,
+    // even a zero one. The points of the other equipment (stair climber, jump rope) have no such
+    // fields: no averages ("NaN rpm", "NaN lvl") and no empty charts for them
+    const lastPoint = arr.length > 0 ? arr[arr.length - 1] : null;
+    const noResistance = lastPoint !== null && lastPoint.resistance === undefined;
+    const noCadence = lastPoint !== null && lastPoint.cadence === undefined;
+    // The two rows of the cadence and the resistance: equipment without the first has no second either
+    $('.summary_cadence_row').css('display', noCadence ? 'none' : '');
+    if (!noCadence)
+        $('.summary_cadence_avg').text(Math.floor(cadence_avg) + ' ' + t('unit.rpm', 'rpm'));
+    $('.summary_resistance_avg, .summary_resistance_label').css('display', isTreadmill || noResistance ? 'none' : '');
+    // Height 0, not display: none, as in the workout history: the charts keep their size and are still
+    // drawn for the workout email. Hidden, so their full screen buttons take no focus
+    const hiddenBox = { height: '0', overflow: 'hidden', visibility: 'hidden' };
+    const shownBox = { height: '', overflow: '', visibility: '' };
+    $('#resistanceBox').css(noResistance ? hiddenBox : shownBox);
+    $('#cadenceBox').css(noCadence ? hiddenBox : shownBox);
     $('.summary_elevation, .summary_elevation_label').css('display', isTreadmill ? '' : 'none');
     if (isTreadmill) {
         $('.summary_elevation').text(totalAscent === null ? '—' :
             Math.round(totalAscent * (miles === 1 ? 1 : 3.28084)) + ' ' + (miles === 1 ? 'm' : 'ft'));
-    } else {
+    } else if (!noResistance) {
         // Use resistance_avg for ellipticals (deviceType 4), peloton_resistance_avg for bikes/rowers.
         $('.summary_resistance_avg').text(Math.floor(deviceType === 4 ? resistance_avg : peloton_resistance_avg) + ' ' + t('unit.level', 'lvl'));
     }
