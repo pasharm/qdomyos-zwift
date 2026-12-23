@@ -3,6 +3,7 @@
 usage: ios_t1024.py <idb> <udid> <out_dir> <prefix>   prefix: <base|head>-<case>, the case only sets the plist keys
   The fake treadmill runs at 5 km/h (treadmill_step_speed 5: one press of "+"). QZ goes to the background twice: before
   0.5 km (360 s after the press) and after it (before 1.5 km, 1080 s), and the frames show the island. The case
+  "miles" runs at 5 mph (a step of 8.0467 km/h: 0.5 mi at the same 360 s) and goes to the background once. The case
   "default" is the last one and ends on the lock screen: a locked simulator is no start for another case.
   The island itself is judged by the frames; QZ asleep in the background may leave old numbers there, so compare them
   with the seconds since the press at HOME. The walk checks that QZ is the same process and that an activity is alive.
@@ -18,8 +19,10 @@ from iosnav import (init, shot, wait_for, page, summary, say, tree, middle, pres
 
 UDID, PREFIX = sys.argv[2], sys.argv[4]
 BID = os.environ["BID"]
-PLUS = "Increase Speed (km/h)"
-RUNNING = "Speed (km/h): 5.0"
+MILES = PREFIX.endswith("-miles")
+UNIT = "mi" if MILES else "km"
+PLUS = f"Increase Speed ({UNIT}/h)"
+RUNNING = f"Speed ({UNIT}/h): 5.0"
 HALF_KM = 360  # s at 5 km/h: the rounded odometer goes from 0 to 1
 ONE_AND_HALF_KM = 1080  # s: from 1 to 2
 frames = {}  # visit -> local time of its last island frame, as "log show" writes it
@@ -107,12 +110,13 @@ def main():
     pid = qz_pid()
     say("pid of QZ:", pid or "none")
     to_background("near", 30, HALF_KM)
-    code, out, err = simctl("launch", UDID, BID)
-    say("back to QZ:", code, (out + err).strip()[-300:])
-    # not "+": a QZ started anew has it too, at speed 0
-    page("back in QZ", wait_for(RUNNING, 400))
-    time.sleep(max(0, HALF_KM + 60 - (time.time() - pressed)))
-    to_background("far", HALF_KM + 30, ONE_AND_HALF_KM)
+    if not MILES:
+        code, out, err = simctl("launch", UDID, BID)
+        say("back to QZ:", code, (out + err).strip()[-300:])
+        # not "+": a QZ started anew has it too, at speed 0
+        page("back in QZ", wait_for(RUNNING, 400))
+        time.sleep(max(0, HALF_KM + 60 - (time.time() - pressed)))
+        to_background("far", HALF_KM + 30, ONE_AND_HALF_KM)
     if PREFIX.endswith("-default"):
         for _ in range(2):  # off, then on again: the lock screen
             code, _, err = idb("ui", "button", "LOCK")
@@ -128,7 +132,7 @@ def main():
             say("syslog", x[:200])
     for name, moment in frames.items():
         page(name + " activity alive", activity_alive(log, moment))
-    return summary(11)
+    return summary(6 if MILES else 11)
 
 
 if __name__ == "__main__":

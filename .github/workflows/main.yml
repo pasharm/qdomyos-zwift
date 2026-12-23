@@ -39,7 +39,7 @@ jobs:
     runs-on: macos-15-intel
     # T-1119, macos-15-intel: the scripts of Xcode Cloud 5-8 min (with the stub compiler below), xcodebuild 134-145,
     # two walks up to ~30 min each (the tree of the home page comes in 188-1442 s) + 20 %: (8 + 145 + 60) * 1.2
-    timeout-minutes: 260
+    timeout-minutes: 300
     env:
       BUILD: ${{ inputs.app_run == '' }}
     steps:
@@ -241,8 +241,9 @@ jobs:
           QSD=com.robertoviola-cloud.qDomyos-Zwift
           FAIL=0
           xcrun simctl ui "$UDID" appearance light
-          # the case of T-1024: default - no Live Activity keys, odo - Odometer and Speed in the settings of all machines
-          for LOOK in odo default; do
+          # the case of T-1024: default - no Live Activity keys; odo - Odometer and Speed in the settings of all
+          # machines, Speed and Odometer in the settings of a treadmill (the base does not know them); miles - only miles
+          for LOOK in odo miles default; do
             MODERN=false
             xcrun simctl uninstall "$UDID" "$BID" || true
             xcrun simctl install "$UDID" "$APP"
@@ -254,11 +255,15 @@ jobs:
             # the case of T-1024: the fake treadmill, 5 km/h with one press of "+"
             /usr/libexec/PlistBuddy -c 'Add :bluetooth_lastdevice_name string T1024-FAKE' "$PREFS"
             /usr/libexec/PlistBuddy -c 'Add :fakedevice_treadmill bool true' "$PREFS"
-            /usr/libexec/PlistBuddy -c 'Add :treadmill_step_speed real 5' "$PREFS"
+            # the step is in km/h with miles too: 8.0467 km/h = 5 mph
+            /usr/libexec/PlistBuddy -c "Add :treadmill_step_speed real $([ "$LOOK" = miles ] && echo 8.0467 || echo 5)" "$PREFS"
             if [ "$LOOK" = odo ]; then
               /usr/libexec/PlistBuddy -c 'Add :ios_live_activity_compact_leading_metric string Odometer' "$PREFS"
               /usr/libexec/PlistBuddy -c 'Add :ios_live_activity_compact_trailing_metric string Speed' "$PREFS"
+              /usr/libexec/PlistBuddy -c 'Add :ios_live_activity_compact_leading_metric_treadmill string Speed' "$PREFS"
+              /usr/libexec/PlistBuddy -c 'Add :ios_live_activity_compact_trailing_metric_treadmill string Odometer' "$PREFS"
             fi
+            if [ "$LOOK" = miles ]; then /usr/libexec/PlistBuddy -c 'Add :miles_unit bool true' "$PREFS"; fi
             # the question 'Try the new interface?' of a new install (PR 5868) would cover the classic home page
             /usr/libexec/PlistBuddy -c 'Add :ui_modern_new_install_checked bool true' "$PREFS"
             /usr/libexec/PlistBuddy -c 'Add :log_debug bool true' "$PREFS"
@@ -267,6 +272,8 @@ jobs:
             plutil -p "$PREFS" > "out/defaults-$LOOK.txt" 2>&1 || true
             grep -q '"fakedevice_treadmill" => 1' "out/defaults-$LOOK.txt" || { echo "!! $LOOK: fakedevice_treadmill not in the plist"; FAIL=1; }
             if [ "$LOOK" = odo ]; then grep -q '"ios_live_activity_compact_leading_metric" => "Odometer"' "out/defaults-$LOOK.txt" || { echo "!! $LOOK: the left metric not in the plist"; FAIL=1; }; fi
+            if [ "$LOOK" = odo ]; then grep -q '"ios_live_activity_compact_leading_metric_treadmill" => "Speed"' "out/defaults-$LOOK.txt" || { echo "!! $LOOK: the left metric of a treadmill not in the plist"; FAIL=1; }; fi
+            if [ "$LOOK" = miles ]; then grep -q '"miles_unit" => 1' "out/defaults-$LOOK.txt" || { echo "!! $LOOK: miles_unit not in the plist"; FAIL=1; }; fi
             grep -q "\"ui_modern\" => $([ "$MODERN" = true ] && echo 1 || echo 0)" "out/defaults-$LOOK.txt" || { echo "!! $LOOK: ui_modern not in the plist"; FAIL=1; }
             xcrun simctl launch --terminate-running-process --stdout="$PWD/out/$LOOK.stdout.txt" --stderr="$PWD/out/$LOOK.stderr.txt" "$UDID" "$BID" || echo "launch failed: $?"
             sleep "$WAIT"
@@ -292,7 +299,7 @@ jobs:
           xcrun simctl spawn "$UDID" log show --last 120m --style compact --predicate "process CONTAINS[c] 'qdomyos' OR process CONTAINS[c] 'QZWidget' OR process == 'liveactivitiesd'" > out/syslog.txt 2>&1 || true
           ls ~/Library/Logs/DiagnosticReports/ > out/crash-list.txt 2>&1 || true
           cp ~/Library/Logs/DiagnosticReports/*qdomyos* out/ 2>/dev/null || true
-          for LOOK in odo default; do
+          for LOOK in odo miles default; do
             cat out/logs-$LOOK/debug-*.log 2>/dev/null | grep -a -i -E "qml|ReferenceError|TypeError|Unable to assign" | head -600 > "out/qml-log-$LOOK.txt" || true
             # warnings and JS errors - not Debug: console.log of a page writes "Debug: qrc:/<file>.qml"
             # (notes/ios-simulator-ci-2026-10-22.md, T-610 lesson 3). The case of T-1024: the Live Activity lines
