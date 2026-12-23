@@ -7893,6 +7893,18 @@ Indtast den herunder:</translation>
         <translation>Android 16 og nyere: på et løbebånd vises denne måling i chippen i statuslinjen i stedet for »Live Update-måling (Android)«. Standard er samlet distance.</translation>
     </message>
     <message>
+        <source>iOS Live Activity Left Metric (treadmill):</source>
+        <translation>Venstre måleværdi i Liveaktivitet for løbebånd (iOS):</translation>
+    </message>
+    <message>
+        <source>iOS Live Activity Right Metric (treadmill):</source>
+        <translation>Højre måleværdi i Liveaktivitet for løbebånd (iOS):</translation>
+    </message>
+    <message>
+        <source>iOS only: on a treadmill, these two metrics are shown in the compact Dynamic Island bar instead of iOS Live Activity Left Metric and iOS Live Activity Right Metric. Default is Heart Rate on the left and Odometer on the right.</source>
+        <translation>Kun iOS: på et løbebånd vises disse to måleværdier i den kompakte Dynamic Island-bjælke i stedet for »Venstre måleværdi i Liveaktivitet (iOS)« og »Højre måleværdi i Liveaktivitet (iOS)«. Standard: puls til venstre og samlet distance til højre.</translation>
+    </message>
+    <message>
         <source>Strava Treadmill Tag</source>
         <translation>Strava-mærke for løbebånd</translation>
     </message>

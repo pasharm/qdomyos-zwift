@@ -7114,6 +7114,18 @@ No: QZ turns on Without Wheel Diameter Protocol (Settings &gt; Bike Options &gt;
         <translation>Android 16 y posteriores: en una cinta de correr, el chip de la barra de estado muestra esta métrica en lugar de «Métrica de Live Update (Android)». Por defecto, el odómetro.</translation>
     </message>
     <message>
+        <source>iOS Live Activity Left Metric (treadmill):</source>
+        <translation>Métrica izquierda de Actividad en vivo para cinta (iOS):</translation>
+    </message>
+    <message>
+        <source>iOS Live Activity Right Metric (treadmill):</source>
+        <translation>Métrica derecha de Actividad en vivo para cinta (iOS):</translation>
+    </message>
+    <message>
+        <source>iOS only: on a treadmill, these two metrics are shown in the compact Dynamic Island bar instead of iOS Live Activity Left Metric and iOS Live Activity Right Metric. Default is Heart Rate on the left and Odometer on the right.</source>
+        <translation>Solo iOS: en una cinta de correr, la barra compacta de la Isla Dinámica muestra estas dos métricas en lugar de «Métrica izquierda de Actividad en vivo (iOS)» y «Métrica derecha de Actividad en vivo (iOS)». Por defecto, la frecuencia cardíaca a la izquierda y el odómetro a la derecha.</translation>
+    </message>
+    <message>
         <source>Minimum speed for Peloton walking sessions. Set to 0 to disable. Applied to all speed targets in walking workouts.</source>
         <translation>Velocidad mínima para sesiones de caminata de Peloton. Establecer en 0 para deshabilitar. Se aplica a todos los objetivos de velocidad en entrenamientos de caminata.</translation>
     </message>

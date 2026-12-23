@@ -7721,6 +7721,18 @@ Introdueix-lo a continuació:</translation>
         <translation>Android 16 i posteriors: en una cinta de córrer, el xip de la barra d’estat mostra aquesta mètrica en lloc de «Mètrica del Live Update (Android)». Per defecte: odòmetre.</translation>
     </message>
     <message>
+        <source>iOS Live Activity Left Metric (treadmill):</source>
+        <translation>Mètrica esquerra de Live Activity per a la cinta (iOS):</translation>
+    </message>
+    <message>
+        <source>iOS Live Activity Right Metric (treadmill):</source>
+        <translation>Mètrica dreta de Live Activity per a la cinta (iOS):</translation>
+    </message>
+    <message>
+        <source>iOS only: on a treadmill, these two metrics are shown in the compact Dynamic Island bar instead of iOS Live Activity Left Metric and iOS Live Activity Right Metric. Default is Heart Rate on the left and Odometer on the right.</source>
+        <translation>Només iOS: en una cinta de córrer, la barra compacta de Dynamic Island mostra aquestes dues mètriques en lloc de «Mètrica esquerra de Live Activity (iOS)» i «Mètrica dreta de Live Activity (iOS)». Per defecte: freqüència cardíaca a l’esquerra i odòmetre a la dreta.</translation>
+    </message>
+    <message>
         <source>Strava Treadmill Tag</source>
         <translation>Etiqueta de cinta de córrer de Strava</translation>
     </message>

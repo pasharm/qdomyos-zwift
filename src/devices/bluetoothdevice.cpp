@@ -442,14 +442,24 @@ void bluetoothdevice::update_ios_live_activity() {
         if(kcal < 0)
             kcal = 0;
         bool useMiles = settings.value(QZSettings::miles_unit, QZSettings::default_miles_unit).toBool();
+        // a treadmill has its own pair: its watts are usually only an estimate, so the distance on the right by default
+        const bool treadmillMetrics = deviceType() == TREADMILL;
         QString compactLeadingMetric =
-            settings.value(QZSettings::ios_live_activity_compact_leading_metric,
-                           QZSettings::default_ios_live_activity_compact_leading_metric)
-                .toString();
+            treadmillMetrics
+                ? settings.value(QZSettings::ios_live_activity_compact_leading_metric_treadmill,
+                                 QZSettings::default_ios_live_activity_compact_leading_metric_treadmill)
+                      .toString()
+                : settings.value(QZSettings::ios_live_activity_compact_leading_metric,
+                                 QZSettings::default_ios_live_activity_compact_leading_metric)
+                      .toString();
         QString compactTrailingMetric =
-            settings.value(QZSettings::ios_live_activity_compact_trailing_metric,
-                           QZSettings::default_ios_live_activity_compact_trailing_metric)
-                .toString();
+            treadmillMetrics
+                ? settings.value(QZSettings::ios_live_activity_compact_trailing_metric_treadmill,
+                                 QZSettings::default_ios_live_activity_compact_trailing_metric_treadmill)
+                      .toString()
+                : settings.value(QZSettings::ios_live_activity_compact_trailing_metric,
+                                 QZSettings::default_ios_live_activity_compact_trailing_metric)
+                      .toString();
         QByteArray compactLeadingMetricUtf8 = compactLeadingMetric.toUtf8();
         QByteArray compactTrailingMetricUtf8 = compactTrailingMetric.toUtf8();
         const uint8_t liveActivityHeartRate = (uint8_t)Heart.value();

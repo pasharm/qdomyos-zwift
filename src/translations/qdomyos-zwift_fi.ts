@@ -7721,6 +7721,18 @@ Syötä se alle:</translation>
         <translation>Android 16 ja uudemmat: juoksumatolla tilapalkin siru näyttää tämän mittarin asetuksen ”Live Update -mittari (Android)” sijaan. Oletus on kokonaismatka.</translation>
     </message>
     <message>
+        <source>iOS Live Activity Left Metric (treadmill):</source>
+        <translation>iOS:n Live-toiminnon vasen mittari juoksumatolle:</translation>
+    </message>
+    <message>
+        <source>iOS Live Activity Right Metric (treadmill):</source>
+        <translation>iOS:n Live-toiminnon oikea mittari juoksumatolle:</translation>
+    </message>
+    <message>
+        <source>iOS only: on a treadmill, these two metrics are shown in the compact Dynamic Island bar instead of iOS Live Activity Left Metric and iOS Live Activity Right Metric. Default is Heart Rate on the left and Odometer on the right.</source>
+        <translation>Vain iOS: juoksumatolla kompakti Dynamic Island -palkki näyttää nämä kaksi mittaria asetusten ”iOS:n Live-toiminnon vasen mittari” ja ”iOS:n Live-toiminnon oikea mittari” sijaan. Oletus: syke vasemmalla ja kokonaismatka oikealla.</translation>
+    </message>
+    <message>
         <source>Strava Treadmill Tag</source>
         <translation>Stravan juoksumattotunniste</translation>
     </message>

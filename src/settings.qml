@@ -3178,6 +3178,8 @@ import AndroidStatusBar 1.0
             property bool dkn_h2o_ar_tc174: false
             property double gears_max: 999.0
             property double gears_min: -999.0
+            property string ios_live_activity_compact_leading_metric_treadmill: "Heart Rate"
+            property string ios_live_activity_compact_trailing_metric_treadmill: "Odometer"
 
         }
 
@@ -9856,6 +9858,73 @@ import AndroidStatusBar 1.0
                         spacing: 10
                         Label {
                             Layout.columnSpan: parent.stackedRow ? parent.columns : 1
+                            text: qsTr("iOS Live Activity Left Metric (treadmill):")
+                            // not labelWrap: the classic look cut "(treadmill)" off, and the row read as the one for all machines
+                            wrapMode: Text.WordWrap
+                            Layout.fillWidth: true
+                        }
+                        ValueComboBox {
+                            id: iosLiveActivityCompactLeadingMetricTreadmillComboBox
+                            model: rootItem.metrics
+                            labels: metricLabels
+                            savedText: settings.ios_live_activity_compact_leading_metric_treadmill
+                            // the label already ends with ":" - its translation is reused for the screen reader
+                            Accessible.name: qsTr("iOS Live Activity Left Metric (treadmill):") + " " + displayText
+                            Layout.fillHeight: false
+                            Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
+                        }
+                        UiButton {
+                            text: qsTr("OK")
+                            enabled: iosLiveActivityCompactLeadingMetricTreadmillComboBox.dirty
+                            Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
+                            onClicked: { settings.ios_live_activity_compact_leading_metric_treadmill = iosLiveActivityCompactLeadingMetricTreadmillComboBox.value; toast.show(qsTr("Setting saved!")); }
+                        }
+                    }
+
+                    UiSettingsRow {
+                        spacing: 10
+                        Label {
+                            Layout.columnSpan: parent.stackedRow ? parent.columns : 1
+                            text: qsTr("iOS Live Activity Right Metric (treadmill):")
+                            wrapMode: Text.WordWrap
+                            Layout.fillWidth: true
+                        }
+                        ValueComboBox {
+                            id: iosLiveActivityCompactTrailingMetricTreadmillComboBox
+                            model: rootItem.metrics
+                            labels: metricLabels
+                            savedText: settings.ios_live_activity_compact_trailing_metric_treadmill
+                            // the label already ends with ":" - its translation is reused for the screen reader
+                            Accessible.name: qsTr("iOS Live Activity Right Metric (treadmill):") + " " + displayText
+                            Layout.fillHeight: false
+                            Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
+                        }
+                        UiButton {
+                            text: qsTr("OK")
+                            enabled: iosLiveActivityCompactTrailingMetricTreadmillComboBox.dirty
+                            Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
+                            onClicked: { settings.ios_live_activity_compact_trailing_metric_treadmill = iosLiveActivityCompactTrailingMetricTreadmillComboBox.value; toast.show(qsTr("Setting saved!")); }
+                        }
+                    }
+
+                    Label {
+                        text: qsTr("iOS only: on a treadmill, these two metrics are shown in the compact Dynamic Island bar instead of iOS Live Activity Left Metric and iOS Live Activity Right Metric. Default is Heart Rate on the left and Odometer on the right.")
+                        font.bold: !window.ui.modern
+                        font.italic: !window.ui.modern
+                        font.pixelSize: window.fontHint
+                        bottomPadding: window.hintGap
+                        textFormat: Text.PlainText
+                        wrapMode: Text.WordWrap
+                        verticalAlignment: Text.AlignVCenter
+                        Layout.alignment: Qt.AlignLeft | Qt.AlignTop
+                        Layout.fillWidth: true
+                        color: window.ui.modern ? window.ui.textMuted : Material.color(Material.Lime)
+                    }
+
+                    UiSettingsRow {
+                        spacing: 10
+                        Label {
+                            Layout.columnSpan: parent.stackedRow ? parent.columns : 1
                             text: qsTr("Android Live Update Metric:")
                             wrapMode: window.labelWrap
                             Layout.fillWidth: true
@@ -9897,7 +9966,7 @@ import AndroidStatusBar 1.0
                         Label {
                             Layout.columnSpan: parent.stackedRow ? parent.columns : 1
                             text: qsTr("Android Live Update Metric (treadmill):")
-                            wrapMode: window.labelWrap
+                            wrapMode: Text.WordWrap
                             Layout.fillWidth: true
                         }
                         ValueComboBox {

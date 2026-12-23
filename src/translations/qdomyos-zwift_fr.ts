@@ -7114,6 +7114,18 @@ Autoriser QZ à modifier cette valeur ?
         <translation>Android 16 et versions ultérieures : sur un tapis de course, la puce de la barre d&apos;état affiche cette métrique au lieu de « Métrique Live Update (Android) ». Par défaut : odomètre.</translation>
     </message>
     <message>
+        <source>iOS Live Activity Left Metric (treadmill):</source>
+        <translation>Indicateur gauche de l'activité en direct iOS pour tapis de course :</translation>
+    </message>
+    <message>
+        <source>iOS Live Activity Right Metric (treadmill):</source>
+        <translation>Indicateur droit de l'activité en direct iOS pour tapis de course :</translation>
+    </message>
+    <message>
+        <source>iOS only: on a treadmill, these two metrics are shown in the compact Dynamic Island bar instead of iOS Live Activity Left Metric and iOS Live Activity Right Metric. Default is Heart Rate on the left and Odometer on the right.</source>
+        <translation>Uniquement sur iOS : sur un tapis de course, la barre compacte de la Dynamic Island affiche ces deux métriques au lieu de « Indicateur gauche de l&apos;activité en direct iOS » et « Indicateur droit de l&apos;activité en direct iOS ». Par défaut : fréquence cardiaque à gauche et odomètre à droite.</translation>
+    </message>
+    <message>
         <source>Minimum speed for Peloton walking sessions. Set to 0 to disable. Applied to all speed targets in walking workouts.</source>
         <translation>Vitesse minimale pour les séances de marche Peloton. Régler sur 0 pour désactiver. Appliqué à tous les objectifs de vitesse dans les entraînements de marche.</translation>
     </message>

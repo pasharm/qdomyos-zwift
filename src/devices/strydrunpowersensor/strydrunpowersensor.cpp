@@ -138,15 +138,9 @@ void strydrunpowersensor::update() {
                                                                            // gattNotify1Characteristic.isValid() &&
                /*initDone*/) {
         publishBatteryToast();
-        QSettings settings;
-        bool cadence_as_treadmill = settings
-                                        .value(QZSettings::cadence_sensor_as_treadmill,
-                                               QZSettings::default_cadence_sensor_as_treadmill)
-                                        .toBool();
-        bool power_as_treadmill =
-            settings.value(QZSettings::power_sensor_as_treadmill, QZSettings::default_power_sensor_as_treadmill)
-                .toBool();
-        update_metrics(false, watts(), !(power_as_treadmill || cadence_as_treadmill));
+        // As in cscbike: noVirtualDevice is true only for a sensor next to a treadmill. A sensor found by its name
+        // (TREADMILL*, S10*, NOHRD SPRINTBOK, ZWIFT RUNPOD) is the main device without any "as a treadmill" setting.
+        update_metrics(false, watts(), noVirtualDevice);
 
         if (lastGoodCadence.secsTo(QDateTime::currentDateTime()) > 5 && !charNotified) {
             readMethod = true;
