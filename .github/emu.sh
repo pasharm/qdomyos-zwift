@@ -174,7 +174,7 @@ large_case() {
   shot "$c-1-rows"
   expect "$c-1-rows" "$rx" "the row at 170 %"
   # the hint under the rows: one step lower
-  EMU_SWIPE_X=250 swipe_page up exact
+  EMU_SWIPE_X=250 swipe_page up short
   settle
   shot "$c-2-lower"
   [ "$side" = h ] || return 0
