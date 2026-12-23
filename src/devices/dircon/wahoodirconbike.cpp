@@ -487,8 +487,9 @@ void wahoodirconbike::parseIndoorBikeData(const QByteArray &value) {
     // Expanded Energy (Total, Per Hour, Per Minute)
     if (Flags.expEnergy && index + 4 < value.length()) {
         const uint16_t energy = (uint16_t)(((uint8_t)value.at(index + 1)) << 8) | (uint8_t)value.at(index);
-        if (energy != 0xFFFF && // 0xFFFF: data not available
-            !settings.value(QZSettings::kcal_ignore_builtin, QZSettings::default_kcal_ignore_builtin).toBool()) {
+        if (settings.value(QZSettings::kcal_ignore_builtin, QZSettings::default_kcal_ignore_builtin).toBool()) {
+            caloriesFromConsole = false;
+        } else if (energy != 0xFFFF) { // 0xFFFF: data not available
             caloriesFromConsole = true;
             KCal = energy;
         }
