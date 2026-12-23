@@ -362,22 +362,21 @@ void DirconLoopbackTestSuite::test_optional_fields_of_the_ftms_frames() {
     EXPECT_DOUBLE_EQ(treadmillClient.currentInclination().value(), 4.0);
     EXPECT_DOUBLE_EQ(treadmillClient.KCal.value(), 123.0);
     EXPECT_DOUBLE_EQ(treadmillClient.currentHeart().value(), 120.0);
-    EXPECT_DOUBLE_EQ(treadmillClient.wattsMetric().value(), 250.0);
+    // the power of the console is not used: the estimate for 10 km/h at 4 %
+    EXPECT_EQ(treadmillClient.watts(75.0), treadmillClient.wattsCalc(75.0, 10.0, 4.0));
 
     // the frame of QZ itself, downhill: average speed, distance, inclination -2%, 120 bpm, 60 s
     treadmillClient.parseTreadmillData(QByteArray::fromHex("0e05e803e803a70000ecfff5ff783c00"));
     EXPECT_DOUBLE_EQ(treadmillClient.currentInclination().value(), -2.0);
     EXPECT_DOUBLE_EQ(treadmillClient.currentHeart().value(), 120.0);
 
-    // a console that always sends 0 W keeps the estimate; after a real power, 0 W is 0 W
-    wahoodircontreadmill zeroPowerClient(
-        makeDirconDeviceInfo(QStringLiteral("Wahoo TREAD 0026"), 46700, true), true, true);
-    zeroPowerClient.parseTreadmillData(QByteArray::fromHex("0010e80300000000"));
-    EXPECT_GT(zeroPowerClient.watts(75.0), 0);
-    zeroPowerClient.parseTreadmillData(QByteArray::fromHex("0010e8030000fa00"));
-    EXPECT_EQ(zeroPowerClient.watts(75.0), 250);
-    zeroPowerClient.parseTreadmillData(QByteArray::fromHex("0010e80300000000"));
-    EXPECT_EQ(zeroPowerClient.watts(75.0), 0);
+    // the maximum speed setting is followed
+    testSettings.qsettings.setValue(QZSettings::treadmill_speed_max, 12.0);
+    treadmillClient.isConnected = treadmillClient.initDone = true;
+    treadmillClient.changeSpeed(15.0);
+    EXPECT_DOUBLE_EQ(treadmillClient.lastSpeed, 12.0);
+    treadmillClient.changeSpeed(8.0);
+    EXPECT_DOUBLE_EQ(treadmillClient.lastSpeed, 8.0);
 
     wahoodirconbike bikeClient(makeDirconDeviceInfo(QStringLiteral("Wahoo KICKR 0025"), 46700, false), true,
                                true, 4, 1.0);
