@@ -4,19 +4,23 @@ simulator, the classic and the modern look.
 usage: ios_t1024s.py <idb> <udid> <out_dir> <prefix> <look> <side>
   side head - both rows with the defaults of a treadmill (Heart Rate, Odometer), their labels whole
   side base - master: only the pair for all machines, no treadmill row of the Live Activity anywhere in the tree
+  the classic look - first a video of the island too: the fake treadmill at 5 km/h (treadmill_step_speed 5, one press
+  of "+"), QZ goes to the background with the default settings
   both sides - the row "Android Live Update Metric (treadmill)": its label is cut in the classic look of master
 Whether a label is cut the frames show: the tree has the whole text either way, only its height is printed.
 SUMMARY line and exit code by the library (tools/ios/iosnav.py).
 """
 import os
+import subprocess
 import sys
 import time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from iosnav import (init, shot, wait_for, page, summary, say, tree, middle, tap, swipe, bring, find_in, place,  # noqa: E402
-                    screen, _press)
+                    screen, press, idb, _press)
 
 init(*sys.argv[1:5])
+UDID, OUT, PREFIX = sys.argv[2:5]
 LOOK, SIDE = sys.argv[5:7]
 if SIDE not in ("base", "head") or LOOK not in ("classic", "modern"):
     say(f"look {LOOK!r} side {SIDE!r}: classic|modern and base|head")
@@ -57,6 +61,36 @@ def closer(label):
         swipe("up")
 
 
+def island_video():
+    """The app, the home button, the island: one video. recordVideo writes the file on SIGINT and loses some seconds of
+    the end (notes/ios-simulator-ci-2026-10-22.md), so it runs longer than needed."""
+    if not press("Increase Speed (km/h)"):
+        return False
+    if not wait_for("Speed (km/h): 5.0", 200):
+        return False
+    time.sleep(60)
+    video = f"{OUT}/{PREFIX}-island.mov"
+    rec = subprocess.Popen(["xcrun", "simctl", "io", UDID, "recordVideo", "--codec", "h264", "--force", video],
+                           stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+    time.sleep(10)
+    code, _, err = idb("ui", "button", "HOME")
+    say("HOME button: code", code, (err or "").strip()[-300:])
+    time.sleep(45)
+    rec.send_signal(2)
+    try:
+        say("recordVideo:", rec.communicate(timeout=60)[0].strip()[-300:])
+    except subprocess.TimeoutExpired:
+        rec.kill()
+        say("recordVideo did not stop")
+    shot("island", with_tree=False)
+    size = os.path.getsize(video) if os.path.exists(video) else 0
+    say(f"video {video}: {size} bytes")
+    r = subprocess.run(["xcrun", "simctl", "launch", UDID, os.environ["BID"]], capture_output=True, text=True,
+                       errors="replace")
+    say("back to QZ:", r.returncode, (r.stdout + r.stderr).strip()[-300:])
+    return code == 0 and size > 50000 and wait_for("Speed (km/h): 5.0", 400)
+
+
 def on_screen(t, label):
     e = find_in(t, label, True)
     if e is None or place(e, t) != "on":
@@ -69,6 +103,9 @@ def on_screen(t, label):
 health()
 ok = wait_for("Lap", 1500, exact=True)
 page("home", ok)
+if ok and LOOK == "classic":
+    time.sleep(10)
+    page("island video", island_video())  # a missed video does not stop the settings
 ok = ok and tap(MENU, "Settings") and tap("Settings", "General Options")
 page("settings", ok)
 ok = ok and tap("General UI Options", OLD_LEFT)
@@ -92,4 +129,4 @@ if ok:
     shot("android-row")
     page("the Android row on the screen", brought and on_screen(tree(), ANDROID))
 
-sys.exit(summary(8 if SIDE == "head" else 7))
+sys.exit(summary((8 if SIDE == "head" else 7) + (LOOK == "classic")))
