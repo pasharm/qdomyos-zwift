@@ -121,11 +121,14 @@ viewer.trackedEntity = bike;
         msg: 'getlatlon'
     }, function(msg) {
         if (msg.msg === 'R_getlatlon') {
-            return msg.content;
+            return msg;
         }
         return null;
     }, 15000, 3);
-    el.enqueue().then(process_latlon);
+    el.enqueue().then(function(msg) {
+        loadTrack(msg.gpxId);
+        process_latlon(msg.content);
+    });
     keys_arr = ['speed', 'cadence', 'heart', 'calories', 'distance', 'watts', 'elapsed_h', 'elapsed_m', 'elapsed_s', 'inclination', 'resistance', 'elevation', 'altitude']
          let ell = new MainWSQueueElement({
 	     msg: null,
@@ -273,6 +276,7 @@ Promise.resolve(
 					// "Vertex texture fetch support is required..." and stops rendering the whole map. On such a
 					// GPU the track is drawn as dots of a PointPrimitiveCollection, which does not need them
 					const TRACK_DOT_STEP_M = 5;
+					let trackDots = [];
 					function addTrackDots(positions) {
 						const kept = [];
 						let last = null;
@@ -282,6 +286,7 @@ Promise.resolve(
 							last = p;
 						}
 						const dots = viewer.scene.primitives.add(new Cesium.PointPrimitiveCollection());
+						trackDots.push(dots);
 						for (const p of kept) {
 							// red with a black edge, as the line of GpxDataSource
 							dots.add({
@@ -304,6 +309,8 @@ Promise.resolve(
 						Promise.resolve().then(function () {
 							return Cesium.sampleTerrainMostDetailed(viewer.terrainProvider, carto);
 						}).then(function (samples) {
+							// Another GPX meanwhile (clearTrack)
+							if (dots.isDestroyed()) return;
 							samples.forEach(function (c, i) {
 								if (Number.isFinite(c.height) && i < dots.length)
 									dots.get(i).position = Cesium.Cartesian3.fromRadians(c.longitude, c.latitude, c.height);
@@ -313,8 +320,16 @@ Promise.resolve(
 						});
 					}
 
+					// The start and the finish are in the data source of the file, with its line
+					function clearTrack() {
+						viewer.dataSources.removeAll();
+						for (const dots of trackDots)
+							viewer.scene.primitives.remove(dots);
+						trackDots = [];
+					}
+
 					function process_gpxbase64(msg) {
-	  viewer.dataSources
+	  return viewer.dataSources
 	            .add(
 					  Cesium.GpxDataSource.load(
                                             msg,
@@ -333,7 +348,7 @@ Promise.resolve(
 										// Add start marker (green) - elevated 45m above ground
 										const startPos = Cesium.Cartographic.fromCartesian(positions[0]);
 										const elevatedStartPos = Cesium.Cartesian3.fromRadians(startPos.longitude, startPos.latitude, startPos.height + 45);
-										viewer.entities.add({
+										dataSource.entities.add({
 											position: elevatedStartPos,
 											billboard: {
 												image: 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHZpZXdCb3g9IjAgMCAzMiAzMiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGNpcmNsZSBjeD0iMTYiIGN5PSIxNiIgcj0iMTYiIGZpbGw9IiMwMEZGMDAiLz4KPHN2ZyB4PSI4IiB5PSI4IiB3aWR0aD0iMTYiIGhlaWdodD0iMTYiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0iI0ZGRkZGRiI+CjxwYXRoIGQ9Im04IDEyIDQgNCA4LTgiLz4KPC9zdmc+Cjwvc3ZnPgo=',
@@ -356,7 +371,7 @@ Promise.resolve(
 										// Add end marker (red) - elevated 45m above ground
 										const endPos = Cesium.Cartographic.fromCartesian(positions[positions.length - 1]);
 										const elevatedEndPos = Cesium.Cartesian3.fromRadians(endPos.longitude, endPos.latitude, endPos.height + 45);
-										viewer.entities.add({
+										dataSource.entities.add({
 											position: elevatedEndPos,
 											billboard: {
 												image: 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHZpZXdCb3g9IjAgMCAzMiAzMiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGNpcmNsZSBjeD0iMTYiIGN5PSIxNiIgcj0iMTYiIGZpbGw9IiNGRjAwMDAiLz4KPHN2ZyB4PSI4IiB5PSI4IiB3aWR0aD0iMTYiIGhlaWdodD0iMTYiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0iI0ZGRkZGRiI+CjxwYXRoIGQ9Ik02IDZoMTJ2MTJINnoiLz4KPC9zdmc+Cjwvc3ZnPgo=',
@@ -392,17 +407,36 @@ Promise.resolve(
 						});
 	  }
 
+// The map stays open for the whole run of QZ (GoogleMap.qml), while another GPX can be loaded: each answer with
+// the place has the id of the GPX loaded now (0 without one), and the file is asked for when the map shows
+// another one. One request at a time; when it fails, the next place asks again
+let trackId = 0;
+let trackLoading = false;
+
+function loadTrack(id) {
+if (id === trackId || trackLoading)
+return;
+trackLoading = true;
 let el = new MainWSQueueElement({
 msg: 'getgpxbase64'
 }, function(msg) {
 if (msg.msg === 'R_getgpxbase64') {
-return msg.content;
+return msg;
 }
 return null;
 }, 15000, 3);
-el.enqueue().then(process_gpxbase64).catch(function(err) {
+el.enqueue().then(function(msg) {
+// The id of the file in this answer: it can be a newer one than the one asked for
+trackId = msg.gpxId;
+clearTrack();
+if (msg.content)
+return process_gpxbase64(msg.content);
+}).catch(function(err) {
 console.error('Error is ' + err);
+}).then(function() {
+trackLoading = false;
 });
+}
       setTimeout(a,0);
 
       // Metrics container drag and resize functionality

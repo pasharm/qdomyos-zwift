@@ -20,6 +20,7 @@ public:
     void test_MapStartGivesWayToTheTrainingProgram();
     void test_MapStartOfTheNextRouteReplacesTheOldPosition();
     void test_WorkoutWithoutCoordinatesHasNoMapStart();
+    void test_EachLoadedGpxHasItsOwnIdForTheMap();
 };
 
 TEST_F(TrainProgramTestSuite, LapButtonBarrierBlocksSkippedZeroDurationRow) {
@@ -80,6 +81,10 @@ TEST_F(TrainProgramTestSuite, MapStartOfTheNextRouteReplacesTheOldPosition) {
 
 TEST_F(TrainProgramTestSuite, WorkoutWithoutCoordinatesHasNoMapStart) {
     this->test_WorkoutWithoutCoordinatesHasNoMapStart();
+}
+
+TEST_F(TrainProgramTestSuite, EachLoadedGpxHasItsOwnIdForTheMap) {
+    this->test_EachLoadedGpxHasItsOwnIdForTheMap();
 }
 
 #endif // TRAINPROGRAMTESTSUITE_H
