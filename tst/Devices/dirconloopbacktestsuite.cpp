@@ -283,6 +283,50 @@ void DirconLoopbackTestSuite::test_wahoodircontreadmill_updates_session_metrics(
     EXPECT_GT(clientTreadmill.calories().value(), 0.0);
     EXPECT_LT(clientTreadmill.calories().value(), 5.0);
 
+    // repeating the inclination just read must not be written: it would stop an incline still moving
+    const double inclination = clientTreadmill.currentInclination().value();
+    clientTreadmill.lastInclination = 9.0;
+    clientTreadmill.changeInclination(inclination, inclination);
+    EXPECT_EQ(clientTreadmill.lastInclination, 9.0);
+    clientTreadmill.changeInclination(inclination + 1.0, inclination + 1.0);
+    EXPECT_EQ(clientTreadmill.lastInclination, inclination + 1.0);
+
+    testSettings.deactivate();
+}
+
+void DirconLoopbackTestSuite::test_optional_fields_of_the_ftms_frames() {
+    TestSettings testSettings(QStringLiteral("qz-test-org"), QStringLiteral("qz-test-dircon-frames"));
+    testSettings.activate();
+    configureDirconSettings(testSettings, 46700, 25);
+    testSettings.qsettings.setValue(QZSettings::heart_ignore_builtin, false);
+
+    // nothing listens on this port: the frames go straight to the parsers
+    wahoodircontreadmill treadmillClient(
+        makeDirconDeviceInfo(QStringLiteral("Wahoo TREAD 0025"), 46700, true), true, true);
+    // 2ACD: speed 10 km/h, inclination 4% and ramp angle, 123 kcal, 120 bpm, 60 s, force 0 N and 250 W
+    treadmillClient.parseTreadmillData(
+        QByteArray::fromHex("8815e803280017007b0000020a783c000000fa00"));
+    EXPECT_DOUBLE_EQ(treadmillClient.currentSpeed().value(), 10.0);
+    EXPECT_DOUBLE_EQ(treadmillClient.currentInclination().value(), 4.0);
+    EXPECT_DOUBLE_EQ(treadmillClient.KCal.value(), 123.0);
+    EXPECT_DOUBLE_EQ(treadmillClient.currentHeart().value(), 120.0);
+    EXPECT_DOUBLE_EQ(treadmillClient.wattsMetric().value(), 250.0);
+
+    // the frame of QZ itself, downhill: average speed, distance, inclination -2%, 120 bpm, 60 s
+    treadmillClient.parseTreadmillData(QByteArray::fromHex("0e05e803e803a70000ecfff5ff783c00"));
+    EXPECT_DOUBLE_EQ(treadmillClient.currentInclination().value(), -2.0);
+    EXPECT_DOUBLE_EQ(treadmillClient.currentHeart().value(), 120.0);
+
+    wahoodirconbike bikeClient(makeDirconDeviceInfo(QStringLiteral("Wahoo KICKR 0025"), 46700, false), true,
+                               true, 4, 1.0);
+    // 2AD2: speed 10 km/h, 123 kcal, 120 bpm
+    bikeClient.parseIndoorBikeData(QByteArray::fromHex("0003e8037b0000020a78"));
+    EXPECT_DOUBLE_EQ(bikeClient.KCal.value(), 123.0);
+    // calories "not available" (0xFFFF) are no calories
+    bikeClient.parseIndoorBikeData(QByteArray::fromHex("0003e803ffffffffff78"));
+    EXPECT_DOUBLE_EQ(bikeClient.KCal.value(), 123.0);
+    EXPECT_DOUBLE_EQ(bikeClient.currentHeart().value(), 120.0);
+
     testSettings.deactivate();
 }
 

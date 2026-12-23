@@ -485,11 +485,13 @@ void wahoodirconbike::parseIndoorBikeData(const QByteArray &value) {
     }
 
     // Expanded Energy (Total, Per Hour, Per Minute)
-    if (Flags.expEnergy && index + 5 < value.length()) {
-        caloriesFromConsole = true;
-        KCal = ((double)(((uint16_t)((uint8_t)value.at(index + 1)) << 8) |
-                         (uint16_t)((uint8_t)value.at(index))));
-        index += 6;
+    if (Flags.expEnergy && index + 4 < value.length()) {
+        const uint16_t energy = (uint16_t)(((uint8_t)value.at(index + 1)) << 8) | (uint8_t)value.at(index);
+        if (energy != 0xFFFF) { // 0xFFFF: data not available
+            caloriesFromConsole = true;
+            KCal = energy;
+        }
+        index += 5; // total (2 bytes), per hour (2 bytes), per minute (1 byte)
         emit debug(QStringLiteral("Current KCal: ") + QString::number(KCal.value()));
     }
 
@@ -520,7 +522,7 @@ void wahoodirconbike::parseIndoorBikeData(const QByteArray &value) {
     }
 
     // Without calories from the console work them out from the power, as the other FTMS bikes do
-    if (!caloriesFromConsole && watts() > 0 && lastRefreshCharacteristicChanged.isValid()) {
+    if (!caloriesFromConsole && !paused && watts() > 0 && lastRefreshCharacteristicChanged.isValid()) {
         KCal += metric::cyclingCaloriesPerMinute(
                     watts(), settings.value(QZSettings::weight, QZSettings::default_weight).toFloat()) *
                 ((double)lastRefreshCharacteristicChanged.msecsTo(now) / 60000.0);

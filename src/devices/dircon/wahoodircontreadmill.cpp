@@ -386,9 +386,7 @@ void wahoodircontreadmill::parseTreadmillData(const QByteArray &value) {
             uint16_t avgSpeed : 1;
             uint16_t totDistance : 1;
             uint16_t inclination : 1;
-            uint16_t rampAngle : 1;
-            uint16_t posElevation : 1;
-            uint16_t negElevation : 1;
+            uint16_t elevation : 1;
             uint16_t instantPace : 1;
             uint16_t avgPace : 1;
             uint16_t expEnergy : 1;
@@ -396,8 +394,8 @@ void wahoodircontreadmill::parseTreadmillData(const QByteArray &value) {
             uint16_t metabolic : 1;
             uint16_t elapsedTime : 1;
             uint16_t remainingTime : 1;
-            uint16_t forceOnBelt : 1;
-            uint16_t powerOutput : 1;
+            uint16_t forceAndPower : 1;
+            uint16_t spare : 3;
         };
         uint16_t word_flags;
     };
@@ -437,28 +435,18 @@ void wahoodircontreadmill::parseTreadmillData(const QByteArray &value) {
                      ((double)lastRefreshCharacteristicChanged.msecsTo(now)));
     }
 
-    // Inclination
+    // Inclination and Ramp Angle (one flag, the ramp angle is not used)
     if (Flags.inclination && index + 1 < value.length()) {
         double incl = ((double)((int16_t)(((uint16_t)((uint8_t)value.at(index + 1)) << 8) |
                                           (uint16_t)((uint8_t)value.at(index))))) / 10.0;
         Inclination = incl;
-        index += 2;
+        index += 4;
         emit debug(QStringLiteral("Current Inclination: ") + QString::number(Inclination.value()));
     }
 
-    // Ramp Angle (skip)
-    if (Flags.rampAngle && index + 1 < value.length()) {
-        index += 2;
-    }
-
-    // Positive Elevation Gain (skip)
-    if (Flags.posElevation && index + 1 < value.length()) {
-        index += 2;
-    }
-
-    // Negative Elevation Gain (skip)
-    if (Flags.negElevation && index + 1 < value.length()) {
-        index += 2;
+    // Positive and Negative Elevation Gain (one flag, skip)
+    if (Flags.elevation && index + 3 < value.length()) {
+        index += 4;
     }
 
     // Instant Pace (skip)
@@ -472,11 +460,13 @@ void wahoodircontreadmill::parseTreadmillData(const QByteArray &value) {
     }
 
     // Expanded Energy (Total, Per Hour, Per Minute)
-    if (Flags.expEnergy && index + 5 < value.length()) {
-        caloriesFromConsole = true; // the console reports the calories (treadmill calorie model)
-        KCal = ((double)(((uint16_t)((uint8_t)value.at(index + 1)) << 8) |
-                         (uint16_t)((uint8_t)value.at(index))));
-        index += 6;
+    if (Flags.expEnergy && index + 4 < value.length()) {
+        const uint16_t energy = (uint16_t)(((uint8_t)value.at(index + 1)) << 8) | (uint8_t)value.at(index);
+        if (energy != 0xFFFF) { // 0xFFFF: data not available
+            caloriesFromConsole = true; // the console reports the calories (treadmill calorie model)
+            KCal = energy;
+        }
+        index += 5; // total (2 bytes), per hour (2 bytes), per minute (1 byte)
         emit debug(QStringLiteral("Current KCal: ") + QString::number(KCal.value()));
     }
 
@@ -506,26 +496,24 @@ void wahoodircontreadmill::parseTreadmillData(const QByteArray &value) {
         index += 2;
     }
 
-    // Force on Belt (skip)
-    if (Flags.forceOnBelt && index + 1 < value.length()) {
+    // Force on Belt (skip) and Power Output (one flag)
+    if (Flags.forceAndPower && index + 3 < value.length()) {
         index += 2;
-    }
-
-    // Power Output
-    if (Flags.powerOutput && index + 1 < value.length()) {
-        if (settings.value(QZSettings::power_sensor_name, QZSettings::default_power_sensor_name)
+        const int16_t power =
+            (int16_t)((uint16_t)(((uint8_t)value.at(index + 1)) << 8) | (uint8_t)value.at(index));
+        if (power >= 0 && power != 0x7FFF && // 0x7FFF: data not available
+            settings.value(QZSettings::power_sensor_name, QZSettings::default_power_sensor_name)
                 .toString()
                 .startsWith(QStringLiteral("Disabled"))) {
             wattsFromConsole = true;
-            m_watt = ((double)(((uint16_t)((uint8_t)value.at(index + 1)) << 8) |
-                               (uint16_t)((uint8_t)value.at(index))));
+            m_watt = power;
         }
         index += 2;
         emit debug(QStringLiteral("Current Watt: ") + QString::number(m_watt.value()));
     }
 
     // Without calories from the console work them out from the power, as the other FTMS treadmills do
-    if (!caloriesFromConsole && lastRefreshCharacteristicChanged.isValid()) {
+    if (!caloriesFromConsole && !paused && lastRefreshCharacteristicChanged.isValid()) {
         const double weight = settings.value(QZSettings::weight, QZSettings::default_weight).toFloat();
         const double power = watts(weight);
         if (power > 0) {
@@ -598,11 +586,9 @@ void wahoodircontreadmill::changeSpeed(double speed) {
         return;
     }
 
-    if (!callingFromFollowPower) {
-        // as treadmill::changeSpeed(): a new speed from outside ends the power following
-        targetWatts = -1;
-    } else if (!autoResistanceEnable) {
-        // this driver writes the speed at once: with Auto Resistance off QZ must not move the belt by itself
+    // The power following runs from update_metrics(). This driver writes the speed at once, without the speed
+    // limits and Auto Resistance of treadmill::changeSpeed(): the belt must not move by itself
+    if (callingFromFollowPower) {
         return;
     }
 
@@ -618,8 +604,9 @@ void wahoodircontreadmill::changeInclination(double grade, double percentage) {
         return;
     }
 
-    // the power following repeats the inclination just read: writing it would stop an incline still moving
-    if (callingFromFollowPower) {
+    // The heart rate zone control and the power following repeat the inclination just read together with a new
+    // speed: writing it would stop an incline that is still moving
+    if (percentage == currentInclination().value()) {
         return;
     }
 
