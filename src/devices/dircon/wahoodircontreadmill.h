@@ -47,6 +47,7 @@ public:
     // Override from treadmill
     void changeSpeed(double speed) override;
     void changeInclination(double grade, double percentage) override;
+    void changeSpeedAndInclination(double speed, double inclination) override;
     double minStepSpeed() override { return 0.5; }
     double minStepInclination() override { return 0.5; }
 

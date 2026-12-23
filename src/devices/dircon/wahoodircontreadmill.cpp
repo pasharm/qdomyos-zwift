@@ -462,7 +462,8 @@ void wahoodircontreadmill::parseTreadmillData(const QByteArray &value) {
     // Expanded Energy (Total, Per Hour, Per Minute)
     if (Flags.expEnergy && index + 4 < value.length()) {
         const uint16_t energy = (uint16_t)(((uint8_t)value.at(index + 1)) << 8) | (uint8_t)value.at(index);
-        if (energy != 0xFFFF) { // 0xFFFF: data not available
+        if (energy != 0xFFFF && // 0xFFFF: data not available
+            !settings.value(QZSettings::kcal_ignore_builtin, QZSettings::default_kcal_ignore_builtin).toBool()) {
             caloriesFromConsole = true; // the console reports the calories (treadmill calorie model)
             KCal = energy;
         }
@@ -474,7 +475,11 @@ void wahoodircontreadmill::parseTreadmillData(const QByteArray &value) {
     if (Flags.heartRate && index < value.length()) {
         bool disable_hr_frommachinery =
             settings.value(QZSettings::heart_ignore_builtin, QZSettings::default_heart_ignore_builtin).toBool();
-        if (!disable_hr_frommachinery) {
+        // with a heart rate belt chosen the 0 of a console without its own sensor must not replace the belt
+        if (!disable_hr_frommachinery &&
+            settings.value(QZSettings::heart_rate_belt_name, QZSettings::default_heart_rate_belt_name)
+                .toString()
+                .startsWith(QStringLiteral("Disabled"))) {
             Heart = ((double)(((uint8_t)value.at(index))));
             emit debug(QStringLiteral("Current Heart: ") + QString::number(Heart.value()));
         }
@@ -505,8 +510,12 @@ void wahoodircontreadmill::parseTreadmillData(const QByteArray &value) {
             settings.value(QZSettings::power_sensor_name, QZSettings::default_power_sensor_name)
                 .toString()
                 .startsWith(QStringLiteral("Disabled"))) {
-            wattsFromConsole = true;
-            m_watt = power;
+            if (power > 0) { // some consoles have the field but always send 0: keep the estimate
+                wattsFromConsole = true;
+            }
+            if (wattsFromConsole) {
+                m_watt = power;
+            }
         }
         index += 2;
         emit debug(QStringLiteral("Current Watt: ") + QString::number(m_watt.value()));
@@ -604,13 +613,16 @@ void wahoodircontreadmill::changeInclination(double grade, double percentage) {
         return;
     }
 
+    forceInclination(percentage);
+}
+
+void wahoodircontreadmill::changeSpeedAndInclination(double speed, double inclination) {
+    changeSpeed(speed);
     // The heart rate zone control and the power following repeat the inclination just read together with a new
     // speed: writing it would stop an incline that is still moving
-    if (percentage == currentInclination().value()) {
-        return;
+    if (inclination != currentInclination().value()) {
+        changeInclination(inclination, inclination);
     }
-
-    forceInclination(percentage);
 }
 
 void wahoodircontreadmill::forceSpeed(double speed) {
