@@ -287,7 +287,7 @@ function process_arr(arr) {
     $('.instructorName').text((instructorName));
     setSpoken('.watts_avg', t('chart.wattAvgValue', 'Watt AVG: {value}').replace('{value}', Math.floor(watts_avg)),
               spokenText('chart.wattAvgValueSpoken', Math.floor(watts_avg)));
-    $('.watts_max').text(t('chart.wattMaxValue', 'Watt MAX: {value}').replace('{value}', watts_max));
+    $('.watts_max').text(t('chart.wattMaxValue', 'Watt MAX: {value}').replace('{value}', Math.floor(watts_max)));
     setSpoken('.heart_avg', t('chart.heartRateAvgValue', 'Heart Rate AVG: {value}').replace('{value}', Math.floor(heart_avg)),
               spokenText('chart.heartRateAvgValueSpoken', Math.floor(heart_avg)));
     $('.heart_max').text(t('chart.heartRateMaxValue', 'Heart Rate MAX: {value}').replace('{value}', heart_max));
@@ -371,7 +371,7 @@ function process_arr(arr) {
             datasets: [{
                 label: t('chart.watts', 'Watts'),
                 qzAverage: Math.floor(watts_avg), // the summary for a screen reader, as the text under the chart
-                qzMax: watts_max,
+                qzMax: Math.floor(watts_max),
                 backgroundColor: window.chartColors.red,
                 borderColor: window.chartColors.red,
                 cubicInterpolationMode: 'monotone',
