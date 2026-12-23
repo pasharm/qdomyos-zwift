@@ -38,6 +38,8 @@ class proformtreadmill : public treadmill {
     proformtreadmill(bool noWriteResistance, bool noHeartService);
     bool connected() override;
     double minStepSpeed() override { return 0.1; }
+    // The 105 CST has a manually adjusted deck
+    bool hasManualInclination() const { return proform_treadmill_105_cst; }
 
   private:
     double GetDistanceFromPacket(QByteArray packet);
