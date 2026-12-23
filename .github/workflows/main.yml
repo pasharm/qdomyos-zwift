@@ -191,7 +191,7 @@ jobs:
 
       - name: Run on a simulator
         # a step limit, so that "Keep the output" still runs: boot up to 2 x 10 min + two walks (~30 min each)
-        timeout-minutes: 90
+        timeout-minutes: 110
         env:
           APP: ${{ steps.app.outputs.app }}
           BID: ${{ steps.app.outputs.bid }}
@@ -299,6 +299,7 @@ jobs:
           xcrun simctl spawn "$UDID" log show --last 120m --style compact --predicate "process CONTAINS[c] 'qdomyos' OR process CONTAINS[c] 'QZWidget' OR process == 'liveactivitiesd'" > out/syslog.txt 2>&1 || true
           ls ~/Library/Logs/DiagnosticReports/ > out/crash-list.txt 2>&1 || true
           cp ~/Library/Logs/DiagnosticReports/*qdomyos* out/ 2>/dev/null || true
+          cp ~/Library/Logs/DiagnosticReports/QZWidget* out/ 2>/dev/null || true
           for LOOK in odo miles default; do
             cat out/logs-$LOOK/debug-*.log 2>/dev/null | grep -a -i -E "qml|ReferenceError|TypeError|Unable to assign" | head -600 > "out/qml-log-$LOOK.txt" || true
             # warnings and JS errors - not Debug: console.log of a page writes "Debug: qrc:/<file>.qml"
