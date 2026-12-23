@@ -16,6 +16,7 @@
 'use strict';
 
 const fs = require('fs');
+const path = require('path');
 const vm = require('vm');
 
 const input = JSON.parse(fs.readFileSync(0, 'utf8'));
@@ -111,6 +112,7 @@ const errors = []; // console.error of the page
 const window = { innerWidth: 1080, innerHeight: 2400, addEventListener() {} };
 const context = {
     window: window,
+    location: { host: '', pathname: '/chartjs/chart.htm' },
     document: {
         hidden: false,
         addEventListener() {},
@@ -135,6 +137,9 @@ const context = {
     },
 };
 vm.createContext(context);
+// globals.js first, as in chart.htm: the time axis of the charts
+const globals = path.join(__dirname, '../src/inner_templates/chartjs/globals.js');
+vm.runInContext(fs.readFileSync(globals, 'utf8'), context, { filename: globals });
 vm.runInContext(fs.readFileSync(input.source, 'utf8'), context, { filename: input.source });
 
 function settle() {
