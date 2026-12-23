@@ -37,15 +37,19 @@ def health():
 
 
 def simctl(*args):
-    r = subprocess.run(["xcrun", "simctl", *args], capture_output=True, text=True, errors="replace", timeout=900)
+    try:
+        r = subprocess.run(["xcrun", "simctl", *args], capture_output=True, text=True, errors="replace", timeout=900)
+    except subprocess.TimeoutExpired:
+        return 124, "", "no answer in 900 s"
     return r.returncode, r.stdout, r.stderr
 
 
 def qz_pid():
-    """The pid of QZ, "" when it does not run ("launchctl list": pid, status, label; "-" - no process)."""
+    """The pid of QZ, "" when it does not run ("launchctl list": pid, status, label "UIKitApplication:<id>[...]"; "-" -
+    no process). The id with the bracket: the id of the widget starts with the id of QZ."""
     for line in simctl("spawn", UDID, "launchctl", "list")[1].splitlines():
         words = line.split()
-        if len(words) >= 3 and BID.lower() in words[2].lower() and words[0].isdigit():
+        if len(words) >= 3 and words[2].startswith(f"UIKitApplication:{BID}[") and words[0].isdigit():
             return words[0]
     return ""
 
@@ -59,13 +63,15 @@ def to_background(name, low, high):
     code, _, err = idb("ui", "button", "HOME")
     after = time.time() - pressed
     say(f"HOME button: code {code}, {before:.0f}-{after:.0f} s after the press of +", (err or "").strip()[-300:])
-    page(name + " distance", low < before and after < high)
     time.sleep(5)
     shot(name + "-island", with_tree=False)
     time.sleep(5)
     shot(name + "-island-2", with_tree=False)
     frames[name] = time.strftime("%Y-%m-%d %H:%M:%S")
-    say(f"island frames until {time.time() - pressed:.0f} s after the press")
+    # by the last frame, not by HOME: 0.5 km may pass between them
+    last = time.time() - pressed
+    say(f"island frames until {last:.0f} s after the press")
+    page(name + " distance", low < before and last < high)
     page(name + " same process", bool(pid) and qz_pid() == pid)
     t = tree()
     say(name, "labels in the background:", [e.get("AXLabel") for e in t if isinstance(e, dict) and e.get("AXLabel")])
