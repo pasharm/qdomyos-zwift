@@ -155,10 +155,32 @@ HomeForm {
         yesText: qsTr("Stop")
         noText: qsTr("Cancel")
         destructive: true
-        onYesClicked: {
-            close();
-            inner_stop();
+        // Only a modern Stop needs a synchronous dismissal. Exclude
+        // both the card and its dimmer from the window grab, without postponing
+        // the normal Stop flow: saving the workout can open Health Connect on
+        // Android before an asynchronous post-stop capture would run.
+        property bool closeForCapture: false
+        dim: modern && !closeForCapture
+        function closeAndStop() {
+            // The native dialog of the classic look can still deliver a tap made meanwhile
+            answered = true;
+            if (modern) {
+                var previousExit = exit;
+                closeForCapture = true;
+                try {
+                    exit = null;
+                    close();
+                    stop_workout();
+                } finally {
+                    exit = previousExit;
+                    closeForCapture = false;
+                }
+            } else {
+                close();
+                stop_workout();
+            }
         }
+        onYesClicked: inner_stop()
         onNoClicked: close()
     }
 
@@ -333,6 +355,26 @@ HomeForm {
         palette.text: "white"
         closePolicy: Popup.NoAutoClose
 
+        // Unlike the classic Stop confirmation, this is a QML popup in
+        // both looks. Remove its card and scrim synchronously before the
+        // existing FIT/save-screenshot sequence (no deferred window grab).
+        property bool closeForCapture: false
+        dim: !closeForCapture
+        function completeWorkout(rpe, feel) {
+            var previousExit = exit;
+            closeForCapture = true;
+            try {
+                exit = null;
+                close();
+                rootItem.finalizeFitSave(rpe, feel);
+                finish_stop();
+            } finally {
+                exit = previousExit;
+                closeForCapture = false;
+                window.workoutRatingPending = false;
+            }
+        }
+
         property int selectedRpe: 5
         property int selectedFeel: 50
         readonly property var rpeLabels: [
@@ -401,21 +443,13 @@ HomeForm {
                 UiButton {
                     text: qsTr("Skip")
                     cardSurface: true
-                    onClicked: {
-                        rpeFeelPopup.close();
-                        rootItem.finalizeFitSave(-1, -1);
-                        finish_stop();
-                    }
+                    onClicked: rpeFeelPopup.completeWorkout(-1, -1)
                 }
 
                 UiButton {
                     text: qsTr("Save")
                     highlighted: true
-                    onClicked: {
-                        rpeFeelPopup.close();
-                        rootItem.finalizeFitSave(rpeFeelPopup.selectedRpe, rpeFeelPopup.selectedFeel);
-                        finish_stop();
-                    }
+                    onClicked: rpeFeelPopup.completeWorkout(rpeFeelPopup.selectedRpe, rpeFeelPopup.selectedFeel)
                 }
             }
         }
@@ -638,7 +672,24 @@ HomeForm {
         }
     }
 
+    // Every Stop with a summary comes here: the button, its confirmation, the console of the treadmill
+    // (homeform::StopFromDevice()), the web page and the shortcuts (checkStartStopFromWeb).
+    // The confirmation still open is answered by that Stop: left open, it was in the screenshot, and its
+    // late answer finished the same workout again (with the RPE popup on: a second FIT file, the uploads repeated)
     function inner_stop() {
+        if (rpeFeelPopup.visible)
+            stop_clicked(); // the answer to the card finishes the workout, keep what is chosen on it
+        else if (stopConfirmationDialog.visible)
+            stopConfirmationDialog.closeAndStop();
+        else
+            stop_workout();
+    }
+
+    function stop_workout() {
+        // Set before Stop, which asks about the clipboard workout. A question already open (the program has
+        // ended by itself) stays: hiding it would answer No
+        window.workoutRatingPending = window.ui.modern && rootItem.rpeFeelPopupEnabled()
+                && !rootItem.clipboardWorkoutDeletePromptRequested;
         stop_clicked();
         if (rootItem.rpeFeelPopupEnabled()) {
             rpeFeelPopup.selectedRpe = 5;
