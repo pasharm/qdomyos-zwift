@@ -1482,7 +1482,7 @@ bool trainprogram::advanceBlockingStep(const QString &toastMessage) {
         return false;
     }
 
-    const QDateTime now = QDateTime::currentDateTime();
+    const QDateTime now = stepClock();
     if (!rows.at(currentStep).started.isValid()) {
         rows[currentStep].started = now;
     }
@@ -1746,7 +1746,7 @@ void trainprogram::goToPreviousRow() {
     }
     currentStep--;
 
-    rows[currentStep].started = QDateTime::currentDateTime();
+    rows[currentStep].started = stepClock();
     currentStepDistance = 0;
     applyCurrentStepSettings();
 }
