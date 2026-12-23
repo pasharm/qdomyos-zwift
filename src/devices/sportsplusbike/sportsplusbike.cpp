@@ -237,7 +237,7 @@ void sportsplusbike::characteristicChanged(const QLowEnergyCharacteristic &chara
                 m_watt = watt;
             }
         }
-        kcal = KCal.value();
+        kcal = KCal.counter();
         if (m_watt.value() > 0 && lastRefreshCharacteristicChanged.msecsTo(now) > 0) {
             kcal += ((((0.048 * ((double)watts()) + 1.19) *
                        settings.value(QZSettings::weight, QZSettings::default_weight).toFloat() * 3.5) /
@@ -448,7 +448,7 @@ double sportsplusbike::GetSpeedFromPacket(const QByteArray &packet) {
 
 double sportsplusbike::GetKcalFromPacket(const QByteArray &packet) {
     if (ht_variant_bike) {
-        return KCal.value();
+        return KCal.counter();
     }
     uint16_t convertedData = (packet.at(6) << 8) | ((uint8_t)packet.at(7));
     return (double)(convertedData);

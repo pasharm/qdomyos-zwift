@@ -135,6 +135,7 @@ class bike : public bluetoothdevice {
     void gearFailedDown(); // Signal when gear down hits min
 
   protected:
+    QMap<QString, WorkoutMetric> workoutMetrics() override;
     metric RequestedResistance;
     metric RequestedPelotonResistance;
     metric RequestedCadence;

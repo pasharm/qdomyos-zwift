@@ -64,6 +64,36 @@ double metric::applySettings(double v, bool applyGainAndOffset) {
 }
 
 void metric::setValue(double v, bool applyGainAndOffset, bool includeZeroInStats) {
+    // a zero says nothing: a console, or a packet without this field, may send it before the real total
+    if (m_firstTotal == 0 && v > 0 && std::isfinite(v)) {
+        firstTotal(v);
+    }
+    if (v > 0 && std::isfinite(v)) {
+        if (v < m_lastTotal / 2) {
+            m_restartedFrom = m_lastTotal;
+        } else if (v >= m_restartedFrom && m_lastTotal < m_restartedFrom / 2) {
+            m_restartedFrom = 0; // back at once: it was a single wrong packet
+        }
+        m_lastTotal = v;
+    }
+    store(v, applyGainAndOffset, includeZeroInStats);
+}
+
+// A total about the size of the counter of the interrupted workout, or above it, was kept by the console: count from
+// it. A much smaller one has started again from zero, all of it belongs to the continued workout. Half: some drivers
+// add to the total between the packets, so their counter may be ahead of the console
+void metric::firstTotal(double v) {
+    m_firstTotal = v;
+    m_beforeFirstTotal = m_value;
+    if (m_awaitsTotal && v >= m_interruptedCounter / 2) {
+        // what QZ has added by itself since Start stays
+        m_offset += v - m_value;
+        m_lapOffset += v - m_value;
+    }
+    m_awaitsTotal = false;
+}
+
+void metric::store(double v, bool applyGainAndOffset, bool includeZeroInStats) {
     // QSettings only for the types that read it: setValue runs for every value of every metric
     if (m_type == METRIC_WATT || m_type == METRIC_SPEED)
         v = applySettings(v, applyGainAndOffset);
@@ -87,6 +117,14 @@ void metric::setValue(double v, bool applyGainAndOffset, bool includeZeroInStats
     // it has to be here, even if the value is the same, due to https://github.com/cagnulein/qdomyos-zwift/issues/1325
     m_lastChanged = now;
     ++m_updateSequence;
+
+    // The console of a continued workout starts its total again from zero, usually at Start: go on from there.
+    // Half: a total that only wavers around the offset has not started again
+    if (m_interrupted > 0 && m_offset > 0 && v < m_offset / 2) {
+        m_resumed += m_value - m_offset;
+        m_lapOffset -= m_value;
+        m_offset = 0;
+    }
 
     m_value = v;
 
@@ -135,6 +173,10 @@ void metric::clear(bool accumulator) {
     if (accumulator) {
         m_offset = m_value;
     }
+    m_resumed = 0;
+    m_interrupted = 0;
+    m_awaitsTotal = false;
+    m_restartedFrom = 0;
     m_max = 0;
     m_totValue = 0;
     m_countValue = 0;
@@ -183,7 +225,12 @@ double metric::value() {
     }
 
 #endif
-    return m_value - m_offset;
+    return m_value - m_offset + m_resumed;
+}
+
+double metric::valueWithoutResumed() {
+    // not below zero: calories calculated anew from the average heart rate may go down a little
+    return m_interrupted > 0 ? qMax(0.0, value() - m_interrupted) : value();
 }
 
 double metric::lapValue() { return m_value - m_lapOffset; }
@@ -301,7 +348,7 @@ double metric::average20s() {
 
 void metric::operator=(double v) { setValue(v); }
 
-void metric::operator+=(double v) { setValue(m_value + v); }
+void metric::operator+=(double v) { store(m_value + v, true, false); }
 
 double metric::min() { return m_min; }
 
@@ -324,6 +371,82 @@ void metric::clearLap(bool accumulator) {
 }
 
 void metric::setLap(bool accumulator) { clearLap(accumulator); }
+
+metric::State metric::state() const {
+    State s;
+    s.value = m_value - m_offset + m_resumed;
+    s.total = m_totValue;
+    s.count = m_countValue;
+    s.min = m_min;
+    s.max = m_max;
+    s.lapValue = m_value - m_lapOffset;
+    s.lapTotal = m_lapTotValue;
+    s.lapCount = m_lapCountValue;
+    s.lapMin = m_lapMin;
+    s.lapMax = m_lapMax;
+    s.counter = m_awaitsTotal ? m_interruptedCounter : (m_consoleCounter >= 0 ? m_consoleCounter : m_value);
+    return s;
+}
+
+void metric::resume(const State &s, ResumeKind kind, double baseline) {
+    if (kind == RESUME_COUNTER) {
+        const double kept = m_firstTotal - m_beforeFirstTotal;
+        if (m_restartedFrom > 0) {
+            // the console has started again from zero: a baseline from before that is of no use
+            if (baseline >= m_restartedFrom / 2) {
+                baseline = 0;
+            }
+        } else if (m_value == 0 || m_value < baseline / 2) {
+            // no total yet, or only a zero since (the driver may have added to it): the next one decides
+            baseline = 0;
+            m_firstTotal = 0;
+        } else if (m_firstTotal > 0 && m_firstTotal >= s.counter / 2 && baseline <= m_beforeFirstTotal &&
+                   m_value >= baseline + kept) {
+            // the first total of the console came after the start of the workout under way, and was not its own
+            baseline += kept;
+        }
+        m_awaitsTotal = m_firstTotal == 0;
+        m_interruptedCounter = s.counter;
+        m_offset = baseline;
+        m_interrupted = s.value;
+        m_resumed = s.value;
+        m_lapOffset = baseline - s.lapValue;
+    } else if (kind == RESUME_SUM) {
+        m_value += s.value;
+        m_interrupted = s.value;
+        m_lapOffset += s.value - s.lapValue;
+    }
+    m_totValue += s.total;
+    m_countValue += s.count;
+    m_min = qMin(m_min, s.min);
+    m_max = qMax(m_max, s.max);
+    m_lapTotValue += s.lapTotal;
+    m_lapCountValue += s.lapCount;
+    m_lapMin = qMin(m_lapMin, s.lapMin);
+    m_lapMax = qMax(m_lapMax, s.lapMax);
+}
+
+void metric::holdResumed(const State &s, ResumeKind kind) {
+    if (kind == RESUME_AVERAGE) {
+        return;
+    }
+    if (kind == RESUME_COUNTER) {
+        m_offset = m_value;
+        m_resumed = s.value;
+    } else {
+        m_value = s.value;
+    }
+    m_lapOffset = m_value - s.lapValue;
+}
+
+void metric::dropResumed() {
+    if (m_resumed == 0) {
+        m_value -= m_interrupted; // RESUME_SUM
+    }
+    m_offset = 0;
+    m_lapOffset = 0;
+    clear(false);
+}
 
 double metric::calculateMaxSpeedFromPower(double power, double inclination) {
     QSettings settings;

@@ -407,6 +407,22 @@ Activezi serviciile necesare?</translation>
         <translation>Redă aplicației controlul sarcinii</translation>
     </message>
     <message>
+        <source>Unfinished workout</source>
+        <translation>Antrenament neterminat</translation>
+    </message>
+    <message>
+        <source>Continue</source>
+        <translation>Continuă</translation>
+    </message>
+    <message>
+        <source>Save to history</source>
+        <translation>Salvează în istoric</translation>
+    </message>
+    <message>
+        <source>Continue it?</source>
+        <translation>Îl continui?</translation>
+    </message>
+    <message>
         <source>Tile size</source>
         <translation>Dimensiunea panourilor</translation>
     </message>
@@ -4424,6 +4440,19 @@ This may take a few moments on first startup.</source>
     <message>
         <source>License not found</source>
         <translation>Licența nu a fost găsită</translation>
+    </message>
+    <message>
+        <source>The unfinished workout was saved to the history.</source>
+        <translation>Antrenamentul neterminat a fost salvat în istoric.</translation>
+    </message>
+    <message>
+        <source>The workout of %1 was interrupted: %2.</source>
+        <extracomment>%1: date and time the workout started, %2: its time, distance and calories so far</extracomment>
+        <translation>Antrenamentul din %1 a fost întrerupt: %2.</translation>
+    </message>
+    <message>
+        <source>The workout continues once the equipment is connected.</source>
+        <translation>Antrenamentul va continua după conectarea echipamentului.</translation>
     </message>
     <message>
         <source>The workout file could not be opened.</source>

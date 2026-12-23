@@ -364,6 +364,22 @@ Would you like to enable the required services?</source>
         <translation>إعادة التحكم في الحمل إلى التطبيق</translation>
     </message>
     <message>
+        <source>Unfinished workout</source>
+        <translation>تمرين غير مكتمل</translation>
+    </message>
+    <message>
+        <source>Continue</source>
+        <translation>متابعة</translation>
+    </message>
+    <message>
+        <source>Save to history</source>
+        <translation>حفظ في السجل</translation>
+    </message>
+    <message>
+        <source>Continue it?</source>
+        <translation>هل تريد متابعته؟</translation>
+    </message>
+    <message>
         <source>Tile size</source>
         <translation>حجم المربعات</translation>
     </message>
@@ -4239,6 +4255,19 @@ The following questions will customize QZ for your equipment and goals.</source>
     <message>
         <source>Without workout data: %1.</source>
         <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The unfinished workout was saved to the history.</source>
+        <translation>تم حفظ التمرين غير المكتمل في السجل.</translation>
+    </message>
+    <message>
+        <source>The workout of %1 was interrupted: %2.</source>
+        <extracomment>%1: date and time the workout started, %2: its time, distance and calories so far</extracomment>
+        <translation>توقف تمرين %1 قبل اكتماله: %2.</translation>
+    </message>
+    <message>
+        <source>The workout continues once the equipment is connected.</source>
+        <translation>سيستمر التمرين عند اتصال الجهاز.</translation>
     </message>
     <message>
         <source>The workout file could not be opened.</source>

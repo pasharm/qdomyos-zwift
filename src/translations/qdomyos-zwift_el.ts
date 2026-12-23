@@ -407,6 +407,22 @@ Would you like to enable the required services?</source>
         <translation>Επιστροφή ελέγχου φορτίου στην εφαρμογή</translation>
     </message>
     <message>
+        <source>Unfinished workout</source>
+        <translation>Ημιτελής προπόνηση</translation>
+    </message>
+    <message>
+        <source>Continue</source>
+        <translation>Συνέχεια</translation>
+    </message>
+    <message>
+        <source>Save to history</source>
+        <translation>Αποθήκευση στο ιστορικό</translation>
+    </message>
+    <message>
+        <source>Continue it?</source>
+        <translation>Να συνεχιστεί;</translation>
+    </message>
+    <message>
         <source>Tile size</source>
         <translation>Μέγεθος πλακιδίων</translation>
     </message>
@@ -4424,6 +4440,19 @@ This may take a few moments on first startup.</source>
     <message>
         <source>License not found</source>
         <translation>Η άδεια δεν βρέθηκε</translation>
+    </message>
+    <message>
+        <source>The unfinished workout was saved to the history.</source>
+        <translation>Η ημιτελής προπόνηση αποθηκεύτηκε στο ιστορικό.</translation>
+    </message>
+    <message>
+        <source>The workout of %1 was interrupted: %2.</source>
+        <extracomment>%1: date and time the workout started, %2: its time, distance and calories so far</extracomment>
+        <translation>Η προπόνηση της %1 διακόπηκε: %2.</translation>
+    </message>
+    <message>
+        <source>The workout continues once the equipment is connected.</source>
+        <translation>Η προπόνηση θα συνεχιστεί μόλις συνδεθεί ο εξοπλισμός.</translation>
     </message>
     <message>
         <source>The workout file could not be opened.</source>

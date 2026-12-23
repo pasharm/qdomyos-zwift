@@ -407,6 +407,22 @@ Would you like to enable the required services?</source>
         <translation>將負載控制權交還給應用程式</translation>
     </message>
     <message>
+        <source>Unfinished workout</source>
+        <translation>未完成的訓練</translation>
+    </message>
+    <message>
+        <source>Continue</source>
+        <translation>繼續</translation>
+    </message>
+    <message>
+        <source>Save to history</source>
+        <translation>儲存到歷史</translation>
+    </message>
+    <message>
+        <source>Continue it?</source>
+        <translation>是否繼續？</translation>
+    </message>
+    <message>
         <source>Tile size</source>
         <translation>資訊磚大小</translation>
     </message>
@@ -4424,6 +4440,19 @@ This may take a few moments on first startup.</source>
     <message>
         <source>License not found</source>
         <translation>找不到授權</translation>
+    </message>
+    <message>
+        <source>The unfinished workout was saved to the history.</source>
+        <translation>未完成的訓練已儲存到歷史。</translation>
+    </message>
+    <message>
+        <source>The workout of %1 was interrupted: %2.</source>
+        <extracomment>%1: date and time the workout started, %2: its time, distance and calories so far</extracomment>
+        <translation>%1 的訓練已中斷：%2。</translation>
+    </message>
+    <message>
+        <source>The workout continues once the equipment is connected.</source>
+        <translation>設備連線後將繼續訓練。</translation>
     </message>
     <message>
         <source>The workout file could not be opened.</source>
