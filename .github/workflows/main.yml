@@ -243,8 +243,8 @@ jobs:
           xcrun simctl ui "$UDID" appearance light
           # the case of T-1024: default - no Live Activity keys; odo - Odometer and Speed in the settings of all
           # machines, Speed and Odometer in the settings of a treadmill (the base does not know them); miles - only miles
-          for LOOK in odo miles default; do
-            MODERN=false
+          for LOOK in classic modern; do
+            MODERN=$([ "$LOOK" = modern ] && echo true || echo false)
             xcrun simctl uninstall "$UDID" "$BID" || true
             xcrun simctl install "$UDID" "$APP"
             # QSettings on iOS = CFPreferences "com.<organizationDomain, dots as dashes>.<applicationName>" (main.cpp),
@@ -290,7 +290,7 @@ jobs:
             # bash -e of the step: a failed walk must not end the step before the other look and the logs
             RC=0
             # the case of T-1024: the scenario of the task
-            python .github/ios_t1024.py "$IDB" "$UDID" out "$SIDE-$LOOK" > "out/$LOOK.walk.txt" 2>&1 || RC=$?
+            python .github/ios_t1024s.py "$IDB" "$UDID" out "$SIDE-$LOOK" "$LOOK" "$SIDE" > "out/$LOOK.walk.txt" 2>&1 || RC=$?
             cat "out/$LOOK.walk.txt"
             [ "$RC" = 0 ] || { echo "!! $LOOK walk: code $RC (see $LOOK.walk.txt)"; FAIL=1; }
             mkdir -p "out/logs-$LOOK"
@@ -300,7 +300,7 @@ jobs:
           ls ~/Library/Logs/DiagnosticReports/ > out/crash-list.txt 2>&1 || true
           cp ~/Library/Logs/DiagnosticReports/*qdomyos* out/ 2>/dev/null || true
           cp ~/Library/Logs/DiagnosticReports/QZWidget* out/ 2>/dev/null || true
-          for LOOK in odo miles default; do
+          for LOOK in classic modern; do
             cat out/logs-$LOOK/debug-*.log 2>/dev/null | grep -a -i -E "qml|ReferenceError|TypeError|Unable to assign" | head -600 > "out/qml-log-$LOOK.txt" || true
             # warnings and JS errors - not Debug: console.log of a page writes "Debug: qrc:/<file>.qml"
             # (notes/ios-simulator-ci-2026-10-22.md, T-610 lesson 3). The case of T-1024: the Live Activity lines
