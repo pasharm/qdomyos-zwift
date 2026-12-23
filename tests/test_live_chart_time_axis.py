@@ -1,6 +1,7 @@
 """The time axis of the live charts (chartlive.htm, treadmillchartlive.htm): globals.js gives the
 ticks (a round step of time, at most 6) and the labels (m:ss in the first hour, hh:mm later,
-hh:mm:ss when the step is under a minute), the three page scripts use them for the x axis.
+hh:mm:ss when the step is under a minute), the three page scripts use them for the x axis, and
+so do the line charts of the Charts page and of the workout history (chart.htm).
 
 Before, Chart.js took a decimal step (100 s) and the labels were hh:mm: a 5 min workout showed
 00:01 00:03 00:05. Run: python -m unittest tests/test_live_chart_time_axis.py (needs Node.js)."""
@@ -13,6 +14,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 CHARTJS = ROOT / "src/inner_templates/chartjs"
 PAGE_SCRIPTS = ("dochartlive.js", "dochartliveheart.js", "dotreadmillchartlive.js")
+# the Charts page and the workout history: page -> the tag of globals.js in it
+CHART_PAGES = {"chartjs": "globals.js", "previewchart": "../chartjs/globals.js"}
 
 # globals.js in Node, as the page has it; each scale is {min, max} the way Chart.js has it in
 # afterBuildTicks, the answer is [[value, label], ...] after afterBuildTicks and the callback
@@ -143,6 +146,25 @@ class LiveChartTimeAxis(unittest.TestCase):
                 self.assertLess(text.find("maxRotation: 0,", label), text.find("padding: -20,", label))
                 # the old hh:mm labels
                 self.assertNotIn('Math.floor(value / 3600).toString().padStart(2, "0")', text)
+
+    def test_chart_pages_use_the_time_axis(self):
+        for folder, globals_js in CHART_PAGES.items():
+            with self.subTest(page=folder):
+                page = CHARTJS.parent / folder
+                text = (page / "dochart.js").read_text(encoding="utf-8")
+                # power, heart rate, resistance, Peloton resistance, cadence, speed and pace
+                axes = text.split("x: {\n")[1:]
+                self.assertEqual(len(axes), 7)
+                for axis_text in axes:
+                    axis_text = axis_text[:axis_text.find("max: maxEl")]
+                    hook = axis_text.find("afterBuildTicks: timeAxisTicks")
+                    ticks = axis_text.find("ticks: {")
+                    label = axis_text.find("return timeAxisLabel(value, this);")
+                    self.assertTrue(0 <= hook < ticks < label < axis_text.find("maxRotation: 0,"))
+                self.assertNotIn('Math.floor(value / 3600).toString().padStart(2, "0")', text)
+                html = (page / "chart.htm").read_text(encoding="utf-8")
+                at = html.find('<script src="%s"></script>' % globals_js)
+                self.assertTrue(0 <= at < html.find('<script src="dochart.js"></script>'))
 
     def test_zoom_leaves_the_ticks_to_the_axis(self):
         # with maxTicksLimit Chart.js keeps that many labels however wide they are: the
