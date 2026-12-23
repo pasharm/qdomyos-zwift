@@ -51,6 +51,8 @@ public:
     double minStepInclination() override { return 0.5; }
 
 private:
+    friend class DirconLoopbackTestSuite;
+
     // Device information
     DirconDeviceInfo deviceInfo;
 

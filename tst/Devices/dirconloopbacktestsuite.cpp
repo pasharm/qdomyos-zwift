@@ -49,6 +49,16 @@ DirconDeviceInfo makeDirconDeviceInfo(const QString &name, quint16 port, bool is
     return deviceInfo;
 }
 
+// The session clock must follow the wall clock: neither stand still nor count twice.
+void expectElapsedFollowsWallClock(bluetoothdevice &device) {
+    const QTime zero(0, 0, 0, 0);
+    const int elapsedBefore = zero.secsTo(device.elapsedTime());
+    waitForCondition([]() { return false; }, 4000);
+    const int elapsedSeconds = zero.secsTo(device.elapsedTime()) - elapsedBefore;
+    EXPECT_GE(elapsedSeconds, 3) << "The elapsed time of the DirCon client must advance";
+    EXPECT_LE(elapsedSeconds, 5) << "The elapsed time of the DirCon client must not be counted twice";
+}
+
 } // namespace
 
 void DirconLoopbackTestSuite::test_fakebike_dircon_server_accepts_wahoodirconbike_client() {
@@ -201,6 +211,197 @@ void DirconLoopbackTestSuite::test_wahoodirconbike_creates_virtual_bike_when_ena
         << "DirCon bike must keep receiving telemetry with its virtual bike enabled";
     EXPECT_EQ(clientBike.VirtualDevice(), virtualBike)
         << "Repeated bike telemetry must not replace the virtual bike";
+
+    testSettings.deactivate();
+}
+
+void DirconLoopbackTestSuite::test_wahoodirconbike_updates_session_metrics() {
+    TestSettings testSettings(QStringLiteral("qz-test-org"), QStringLiteral("qz-test-dircon-bike-metrics"));
+    testSettings.activate();
+
+    constexpr int kServerBasePort = 46500;
+    configureDirconSettings(testSettings, kServerBasePort, 21);
+
+    fakebike serverBike(true, true, true);
+    DirconManager dirconServer(&serverBike, 4, 1.0);
+
+    const DirconDeviceInfo deviceInfo =
+        makeDirconDeviceInfo(QStringLiteral("Wahoo KICKR 0021"), static_cast<quint16>(kServerBasePort), false);
+    wahoodirconbike clientBike(deviceInfo, true, true, 4, 1.0);
+
+    EXPECT_TRUE(waitForCondition([&clientBike]() { return clientBike.connected(); }, 5000))
+        << "DirCon bike client failed to initialize";
+    serverBike.changePower(180);
+    EXPECT_TRUE(waitForCondition([&clientBike]() { return clientBike.wattsMetric().value() > 0; }, 8000))
+        << "DirCon bike client did not receive the power";
+
+    expectElapsedFollowsWallClock(clientBike);
+    // the fake bike is at 180 W +/- 20%: the client must show the power of the trainer, not an estimate
+    EXPECT_GE(clientBike.wattsMetric().value(), 140);
+    EXPECT_LE(clientBike.wattsMetric().value(), 220);
+    EXPECT_GT(clientBike.currentMETS().value(), 5.0);
+    // 2AD2 of QZ has no calories: 4 s at about 180 W are about 1 kcal
+    EXPECT_GT(clientBike.calories().value(), 0.0);
+    EXPECT_LT(clientBike.calories().value(), 3.0);
+
+    testSettings.deactivate();
+}
+
+void DirconLoopbackTestSuite::test_wahoodircontreadmill_updates_session_metrics() {
+    TestSettings testSettings(QStringLiteral("qz-test-org"),
+                              QStringLiteral("qz-test-dircon-treadmill-metrics"));
+    testSettings.activate();
+
+    constexpr int kServerBasePort = 46600;
+    constexpr quint16 kTreadmillPortOffset = 3;
+    configureDirconSettings(testSettings, kServerBasePort, 23);
+
+    faketreadmill serverTreadmill(true, true, true);
+    DirconManager dirconServer(&serverTreadmill, 4, 1.0);
+
+    const DirconDeviceInfo deviceInfo =
+        makeDirconDeviceInfo(QStringLiteral("Wahoo TREAD 0023"),
+                             static_cast<quint16>(kServerBasePort + kTreadmillPortOffset), true);
+    wahoodircontreadmill clientTreadmill(deviceInfo, true, true);
+
+    EXPECT_TRUE(waitForCondition([&clientTreadmill]() { return clientTreadmill.connected(); }, 5000))
+        << "DirCon treadmill client failed to initialize";
+    serverTreadmill.changeSpeed(10.0);
+    serverTreadmill.changeInclination(4.0, 4.0);
+    EXPECT_TRUE(waitForCondition(
+        [&clientTreadmill]() {
+            return clientTreadmill.currentSpeed().value() > 0 && clientTreadmill.currentInclination().value() > 0;
+        },
+        8000))
+        << "DirCon treadmill client did not receive the speed and the inclination";
+
+    expectElapsedFollowsWallClock(clientTreadmill);
+    // 2ACD of QZ has no power: the client estimates it from the speed and the inclination
+    EXPECT_GT(clientTreadmill.wattsMetric().value(), 0.0);
+    EXPECT_GT(clientTreadmill.currentMETS().value(), 1.19);
+    EXPECT_GT(clientTreadmill.elevationGain().value(), 0.0);
+    EXPECT_GT(clientTreadmill.calories().value(), 0.0);
+    EXPECT_LT(clientTreadmill.calories().value(), 5.0);
+
+    // a speed change that repeats the inclination just read must not write it: it would stop an incline still
+    // moving. A request for that inclination is written
+    const double inclination = clientTreadmill.currentInclination().value();
+    clientTreadmill.lastInclination = 9.0;
+    clientTreadmill.changeSpeedAndInclination(8.0, inclination);
+    EXPECT_EQ(clientTreadmill.lastInclination, 9.0);
+    clientTreadmill.changeSpeedAndInclination(8.0, inclination + 1.0);
+    EXPECT_EQ(clientTreadmill.lastInclination, inclination + 1.0);
+    clientTreadmill.changeInclination(inclination, inclination);
+    EXPECT_EQ(clientTreadmill.lastInclination, inclination);
+
+    testSettings.deactivate();
+}
+
+void DirconLoopbackTestSuite::test_session_stands_still_without_data() {
+    TestSettings testSettings(QStringLiteral("qz-test-org"), QStringLiteral("qz-test-dircon-no-data"));
+    testSettings.activate();
+    configureDirconSettings(testSettings, 46800, 27);
+
+    // nothing listens on this port: the state of an open connection is set by hand, as after a silent Wi-Fi drop
+    const auto check = [](auto &client) {
+        // the refused connection, before the state is set
+        ASSERT_TRUE(waitForCondition(
+            [&client]() { return client.tcpSocket->state() == QAbstractSocket::UnconnectedState; }, 5000));
+        client.Speed = 10.0;
+        client.isConnected = client.initDone = true;
+        client.lastRefreshCharacteristicChanged = QDateTime::currentDateTime();
+        client.update();
+        waitForCondition([]() { return false; }, 500);
+        client.update();
+        const double withData = client.elapsed.value();
+        EXPECT_GT(withData, 0.3);
+
+        client.lastRefreshCharacteristicChanged = QDateTime::currentDateTime().addSecs(-11);
+        waitForCondition([]() { return false; }, 500);
+        client.update();
+        EXPECT_DOUBLE_EQ(client.elapsed.value(), withData) << "Without data the elapsed time must stand still";
+
+        client.lastRefreshCharacteristicChanged = QDateTime::currentDateTime();
+        client.update();
+        const double caughtUp = client.elapsed.value();
+        EXPECT_GT(caughtUp, withData + 0.3) << "With the data back the elapsed time must catch up";
+
+        client.lastRefreshCharacteristicChanged = QDateTime::currentDateTime().addSecs(-11);
+        client.paused = true;
+        waitForCondition([]() { return false; }, 500);
+        client.update();
+        client.paused = false;
+        client.lastRefreshCharacteristicChanged = QDateTime::currentDateTime();
+        client.update();
+        EXPECT_LT(client.elapsed.value(), caughtUp + 0.3) << "A pause without data must not be counted";
+    };
+    wahoodircontreadmill treadmillClient(
+        makeDirconDeviceInfo(QStringLiteral("Wahoo TREAD 0027"), 46800, true), true, true);
+    check(treadmillClient);
+    wahoodirconbike bikeClient(makeDirconDeviceInfo(QStringLiteral("Wahoo KICKR 0027"), 46800, false), true,
+                               true, 4, 1.0);
+    check(bikeClient);
+
+    testSettings.deactivate();
+}
+
+void DirconLoopbackTestSuite::test_optional_fields_of_the_ftms_frames() {
+    TestSettings testSettings(QStringLiteral("qz-test-org"), QStringLiteral("qz-test-dircon-frames"));
+    testSettings.activate();
+    testSettings.qsettings.clear(); // the belt and the calories set below stay on disk after a run
+    configureDirconSettings(testSettings, 46700, 25);
+    testSettings.qsettings.setValue(QZSettings::heart_ignore_builtin, false);
+
+    // nothing listens on this port: the frames go straight to the parsers
+    wahoodircontreadmill treadmillClient(
+        makeDirconDeviceInfo(QStringLiteral("Wahoo TREAD 0025"), 46700, true), true, true);
+    // 2ACD: speed 10 km/h, inclination 4% and ramp angle, 123 kcal, 120 bpm, 60 s, force 0 N and 250 W
+    treadmillClient.parseTreadmillData(
+        QByteArray::fromHex("8815e803280017007b0000020a783c000000fa00"));
+    EXPECT_DOUBLE_EQ(treadmillClient.currentSpeed().value(), 10.0);
+    EXPECT_DOUBLE_EQ(treadmillClient.currentInclination().value(), 4.0);
+    EXPECT_DOUBLE_EQ(treadmillClient.KCal.value(), 123.0);
+    EXPECT_DOUBLE_EQ(treadmillClient.currentHeart().value(), 120.0);
+    // the power of the console is not used: the estimate for 10 km/h at 4 %
+    EXPECT_EQ(treadmillClient.watts(75.0), treadmillClient.wattsCalc(75.0, 10.0, 4.0));
+
+    // the frame of QZ itself, downhill: average speed, distance, inclination -2%, 120 bpm, 60 s
+    treadmillClient.parseTreadmillData(QByteArray::fromHex("0e05e803e803a70000ecfff5ff783c00"));
+    EXPECT_DOUBLE_EQ(treadmillClient.currentInclination().value(), -2.0);
+    EXPECT_DOUBLE_EQ(treadmillClient.currentHeart().value(), 120.0);
+
+    // 1 km/h at -3%: the estimate would be negative
+    treadmillClient.parseTreadmillData(QByteArray::fromHex("08006400e2ff0000"));
+    EXPECT_DOUBLE_EQ(treadmillClient.currentInclination().value(), -3.0);
+    EXPECT_EQ(treadmillClient.watts(75.0), 0);
+
+    // the maximum speed setting is followed
+    testSettings.qsettings.setValue(QZSettings::treadmill_speed_max, 12.0);
+    treadmillClient.isConnected = treadmillClient.initDone = true;
+    treadmillClient.changeSpeed(15.0);
+    EXPECT_DOUBLE_EQ(treadmillClient.lastSpeed, 12.0);
+    treadmillClient.changeSpeed(8.0);
+    EXPECT_DOUBLE_EQ(treadmillClient.lastSpeed, 8.0);
+
+    wahoodirconbike bikeClient(makeDirconDeviceInfo(QStringLiteral("Wahoo KICKR 0025"), 46700, false), true,
+                               true, 4, 1.0);
+    // 2AD2: speed 10 km/h, 123 kcal, 120 bpm
+    bikeClient.parseIndoorBikeData(QByteArray::fromHex("0003e8037b0000020a78"));
+    EXPECT_DOUBLE_EQ(bikeClient.KCal.value(), 123.0);
+    // calories "not available" (0xFFFF) are no calories
+    bikeClient.parseIndoorBikeData(QByteArray::fromHex("0003e803ffffffffff78"));
+    EXPECT_DOUBLE_EQ(bikeClient.KCal.value(), 123.0);
+    EXPECT_DOUBLE_EQ(bikeClient.currentHeart().value(), 120.0);
+
+    // with a heart rate belt chosen and the calories of the machine ignored, both stay as they are
+    testSettings.qsettings.setValue(QZSettings::heart_rate_belt_name, QStringLiteral("HRM 1234"));
+    testSettings.qsettings.setValue(QZSettings::kcal_ignore_builtin, true);
+    treadmillClient.parseTreadmillData(QByteArray::fromHex("8001e803800000020a00"));
+    EXPECT_DOUBLE_EQ(treadmillClient.currentHeart().value(), 120.0);
+    EXPECT_NE(treadmillClient.KCal.value(), 128.0);
+    bikeClient.parseIndoorBikeData(QByteArray::fromHex("0003e803800000020a00"));
+    EXPECT_DOUBLE_EQ(bikeClient.currentHeart().value(), 120.0);
+    EXPECT_NE(bikeClient.KCal.value(), 128.0);
 
     testSettings.deactivate();
 }
