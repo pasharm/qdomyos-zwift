@@ -327,8 +327,8 @@ def test_look(look, modern):
             return f"{len(stops)} stops{first}"
         case(look, "home page walk", home_walk)
 
-        # The classic section headers are said with their state (StaticAccordionElement.qml); the new look
-        # opens the section as a page of its own, with a plain title
+        # The header button is said with its state (AccordionElement.qml); the new look also has the plain
+        # title as a label inside the header, the classic look has only the button
         closed = "General Options" if modern else "General Options, Collapsed"
         opened = "General Options" if modern else "General Options, Expanded"
 

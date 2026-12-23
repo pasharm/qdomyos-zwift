@@ -211,6 +211,7 @@ jobs:
 
       - name: Keep the built app
         if: steps.vo.outputs.run == 'true'
+        continue-on-error: true
         run: |
           app=$(find dd/Build/Products -maxdepth 2 -name '*.app' -type d | head -n 1)
           test -n "$app"
@@ -218,6 +219,7 @@ jobs:
 
       - name: Upload the built app
         if: steps.vo.outputs.run == 'true'
+        continue-on-error: true
         uses: actions/upload-artifact@v4
         with:
           name: ios-voiceover-app
