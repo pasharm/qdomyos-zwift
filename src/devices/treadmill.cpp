@@ -295,18 +295,60 @@ void treadmill::update_metrics(bool watt_calc, const double watts, const bool fr
     update_ios_live_activity();
 }
 
+// for a speed above 0; the result is below zero on a slow descent
+static double estimatedWatts(double weight, double speed, double inclination) {
+    // calc Watts ref. https://alancouzens.com/blog/Run_Power.html
+    double pace = 60 / speed;
+    double VO2R = 210.0 / pace;
+    double VO2A = (VO2R * weight) / 1000.0;
+    double hwatts = 75 * VO2A;
+    double vwatts = ((9.8 * weight) * (inclination / 100.0));
+    return hwatts + vwatts;
+}
+
 uint16_t treadmill::wattsCalc(double weight, double speed, double inclination) {
     uint16_t watts = 0;
     if (speed > 0) {
-        // calc Watts ref. https://alancouzens.com/blog/Run_Power.html
-        double pace = 60 / speed;
-        double VO2R = 210.0 / pace;
-        double VO2A = (VO2R * weight) / 1000.0;
-        double hwatts = 75 * VO2A;
-        double vwatts = ((9.8 * weight) * (inclination / 100.0));
-        watts = hwatts + vwatts;
+        watts = estimatedWatts(weight, speed, inclination);
     }
     return watts;
+}
+
+double treadmill::speedAtSamePower(double weight, double speed, double fromInclination, double toInclination) {
+    // whole watts as in wattsCalc(), but signed: there a negative estimate can become about 65000 W
+    const int power = speed > 0 ? (int)estimatedWatts(weight, speed, fromInclination) : 0;
+    if (power <= 0)
+        return 0;
+    double bestSpeed = 0;
+    int bestDifference = 0;
+    for (int i = 1; i <= 300; i++) {
+        const double s = ((double)i) / 10.0;
+        const int watts = (int)estimatedWatts(weight, s, toInclination);
+        if (watts < 0)
+            continue;
+        const int difference = qAbs(watts - power);
+        if (bestSpeed == 0 || difference < bestDifference) {
+            bestDifference = difference;
+            bestSpeed = s;
+        }
+    }
+    return bestSpeed;
+}
+
+double treadmill::speedAfterInclinationChange(double weight) {
+    const double previousSpeed = m_previousTickSpeed;
+    const double previousInclination = m_previousTickInclination;
+    const bool previousHadPower = m_previousTickHadPower;
+    m_previousTickSpeed = currentSpeed().value();
+    m_previousTickInclination = currentInclination().value();
+    m_previousTickHadPower = wattsMetric().value() != 0;
+
+    // a belt that has just stopped must not be started again
+    if (!previousHadPower || m_previousTickSpeed <= 0 || m_previousTickInclination == previousInclination)
+        return 0;
+    // not wattsMetric(): the power of a sensor or of the console, or one with the watt gain, is on another scale
+    // than the estimate the speed is searched with, and the difference would become a jump of the speed
+    return speedAtSamePower(weight, previousSpeed, previousInclination, m_previousTickInclination);
 }
 
 // Treadmill energy model.
