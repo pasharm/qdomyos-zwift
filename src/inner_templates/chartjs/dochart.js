@@ -351,25 +351,6 @@ function smoothRow(row, seconds, digits) {
     return smoothed;
 }
 
-// time axis: m:ss in the first hour (h:mm showed 00:00 on every tick there), h:mm later; a round step,
-// at most 6 ticks
-function timeTick(value, max) {
-    if (value === 0)
-        return "";
-    let h = Math.floor(value / 3600), m = Math.floor(value % 3600 / 60), s = Math.floor(value % 60);
-    if (max < 3600)
-        return m + ":" + s.toString().padStart(2, "0");
-    return h.toString().padStart(2, "0") + ":" + m.toString().padStart(2, "0");
-}
-
-function timeStep(max) {
-    let steps = [10, 15, 30, 60, 120, 300, 600, 900, 1200, 1800, 3600];
-    for (let i = 0; i < steps.length; i++)
-        if (max / steps[i] <= 6)
-            return steps[i];
-    return 3600;
-}
-
 function process_arr(arr) {
     let watts = [];
     let reqpower = [];
@@ -802,13 +783,15 @@ function process_arr(arr) {
                         display: false,
                         text: 'Time'
                     },
+                    afterBuildTicks: timeAxisTicks, // globals.js
                     ticks: {
                         // Include a dollar sign in the ticks
                         callback: function(value, index, values) {
-                            return timeTick(value, this.max);
+                            return timeAxisLabel(value, this);
                         },
+                        maxRotation: 0,
                         padding: -20,
-                        stepSize: timeStep(maxEl),
+                        //stepSize: 300,
                         align: "end",
                     },
                     max: maxEl,
@@ -1004,13 +987,15 @@ function process_arr(arr) {
                         display: false,
                         text: 'Time'
                     },
+                    afterBuildTicks: timeAxisTicks, // globals.js
                     ticks: {
                         // Include a dollar sign in the ticks
                         callback: function(value, index, values) {
-                            return timeTick(value, this.max);
+                            return timeAxisLabel(value, this);
                         },
+                        maxRotation: 0,
                         padding: -20,
-                        stepSize: timeStep(maxEl),
+                        //stepSize: 300,
                         align: "end",
                     },
                     // points below the heart zones (no reading) are left out of the time range: without this
@@ -1140,13 +1125,15 @@ function process_arr(arr) {
                         display: false,
                         text: 'Time'
                     },
+                    afterBuildTicks: timeAxisTicks, // globals.js
                     ticks: {
                         // Include a dollar sign in the ticks
                         callback: function(value, index, values) {
-                            return timeTick(value, this.max);
+                            return timeAxisLabel(value, this);
                         },
+                        maxRotation: 0,
                         padding: -20,
-                        stepSize: timeStep(maxEl),
+                        //stepSize: 300,
                         align: "end",
                     },
                     max: maxEl,
@@ -1263,13 +1250,15 @@ function process_arr(arr) {
                         display: false,
                         text: 'Time'
                     },
+                    afterBuildTicks: timeAxisTicks, // globals.js
                     ticks: {
                         // Include a dollar sign in the ticks
                         callback: function(value, index, values) {
-                            return timeTick(value, this.max);
+                            return timeAxisLabel(value, this);
                         },
+                        maxRotation: 0,
                         padding: -20,
-                        stepSize: timeStep(maxEl),
+                        //stepSize: 300,
                         align: "end",
                     },
                     max: maxEl,
@@ -1390,13 +1379,15 @@ function process_arr(arr) {
                         display: false,
                         text: 'Time'
                     },
+                    afterBuildTicks: timeAxisTicks, // globals.js
                     ticks: {
                         // Include a dollar sign in the ticks
                         callback: function(value, index, values) {
-                            return timeTick(value, this.max);
+                            return timeAxisLabel(value, this);
                         },
+                        maxRotation: 0,
                         padding: -20,
-                        stepSize: timeStep(maxEl),
+                        //stepSize: 300,
                         align: "end",
                     },
                     max: maxEl,
@@ -1601,13 +1592,15 @@ function process_arr(arr) {
                         display: false,
                         text: 'Time'
                     },
+                    afterBuildTicks: timeAxisTicks, // globals.js
                     ticks: {
                         // Include a dollar sign in the ticks
                         callback: function(value, index, values) {
-                            return timeTick(value, this.max);
+                            return timeAxisLabel(value, this);
                         },
+                        maxRotation: 0,
                         padding: -20,
-                        stepSize: timeStep(maxEl),
+                        //stepSize: 300,
                         align: "end",
                     },
                     max: maxEl,
@@ -1883,12 +1876,13 @@ function drawPace(pace, maxEl, backgroundFill) {
                 x: {
                     type: 'linear',
                     display: true,
+                    afterBuildTicks: timeAxisTicks, // globals.js
                     ticks: {
                         callback: function(value, index, values) {
-                            return timeTick(value, this.max);
+                            return timeAxisLabel(value, this);
                         },
+                        maxRotation: 0,
                         align: "end",
-                        stepSize: timeStep(maxEl),
                     },
                     max: maxEl,
                 },

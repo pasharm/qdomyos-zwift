@@ -18,6 +18,9 @@ on:
       - 'tests/test_live_chart_smoothing.py'
       - 'tests/live_chart_smoothing_harness.js'
       - 'src/inner_templates/chartjs/globals.js'
+      - 'src/inner_templates/chartjs/chart.htm'
+      - 'src/inner_templates/previewchart/dochart.js'
+      - 'src/inner_templates/previewchart/chart.htm'
       - 'tests/test_live_chart_time_axis.py'
       - '.github/workflows/chart-smoothing.yml'
   workflow_dispatch:
@@ -50,6 +53,6 @@ jobs:
       - name: Test the thinning of the chart lines
         run: python3 -m unittest -v tests/test_chart_thinning.py
 
-      # the time axis of the live charts: a round step of time, m:ss in the first hour
-      - name: Test the time axis of the live charts
+      # the time axis of the charts: a round step of time, m:ss in the first hour
+      - name: Test the time axis of the charts
         run: python3 -m unittest -v tests/test_live_chart_time_axis.py
