@@ -49,6 +49,16 @@ DirconDeviceInfo makeDirconDeviceInfo(const QString &name, quint16 port, bool is
     return deviceInfo;
 }
 
+// The session clock must follow the wall clock: neither stand still nor count twice.
+void expectElapsedFollowsWallClock(bluetoothdevice &device) {
+    const QTime zero(0, 0, 0, 0);
+    const int elapsedBefore = zero.secsTo(device.elapsedTime());
+    waitForCondition([]() { return false; }, 4000);
+    const int elapsedSeconds = zero.secsTo(device.elapsedTime()) - elapsedBefore;
+    EXPECT_GE(elapsedSeconds, 3) << "The elapsed time of the DirCon client must advance";
+    EXPECT_LE(elapsedSeconds, 5) << "The elapsed time of the DirCon client must not be counted twice";
+}
+
 } // namespace
 
 void DirconLoopbackTestSuite::test_fakebike_dircon_server_accepts_wahoodirconbike_client() {
@@ -201,6 +211,77 @@ void DirconLoopbackTestSuite::test_wahoodirconbike_creates_virtual_bike_when_ena
         << "DirCon bike must keep receiving telemetry with its virtual bike enabled";
     EXPECT_EQ(clientBike.VirtualDevice(), virtualBike)
         << "Repeated bike telemetry must not replace the virtual bike";
+
+    testSettings.deactivate();
+}
+
+void DirconLoopbackTestSuite::test_wahoodirconbike_updates_session_metrics() {
+    TestSettings testSettings(QStringLiteral("qz-test-org"), QStringLiteral("qz-test-dircon-bike-metrics"));
+    testSettings.activate();
+
+    constexpr int kServerBasePort = 46500;
+    configureDirconSettings(testSettings, kServerBasePort, 21);
+
+    fakebike serverBike(true, true, true);
+    DirconManager dirconServer(&serverBike, 4, 1.0);
+
+    const DirconDeviceInfo deviceInfo =
+        makeDirconDeviceInfo(QStringLiteral("Wahoo KICKR 0021"), static_cast<quint16>(kServerBasePort), false);
+    wahoodirconbike clientBike(deviceInfo, true, true, 4, 1.0);
+
+    EXPECT_TRUE(waitForCondition([&clientBike]() { return clientBike.connected(); }, 5000))
+        << "DirCon bike client failed to initialize";
+    serverBike.changePower(180);
+    EXPECT_TRUE(waitForCondition([&clientBike]() { return clientBike.wattsMetric().value() > 0; }, 8000))
+        << "DirCon bike client did not receive the power";
+
+    expectElapsedFollowsWallClock(clientBike);
+    // the fake bike is at 180 W +/- 20%: the client must show the power of the trainer, not an estimate
+    EXPECT_GE(clientBike.wattsMetric().value(), 140);
+    EXPECT_LE(clientBike.wattsMetric().value(), 220);
+    EXPECT_GT(clientBike.currentMETS().value(), 5.0);
+    // 2AD2 of QZ has no calories: 4 s at about 180 W are about 1 kcal
+    EXPECT_GT(clientBike.calories().value(), 0.0);
+    EXPECT_LT(clientBike.calories().value(), 3.0);
+
+    testSettings.deactivate();
+}
+
+void DirconLoopbackTestSuite::test_wahoodircontreadmill_updates_session_metrics() {
+    TestSettings testSettings(QStringLiteral("qz-test-org"),
+                              QStringLiteral("qz-test-dircon-treadmill-metrics"));
+    testSettings.activate();
+
+    constexpr int kServerBasePort = 46600;
+    constexpr quint16 kTreadmillPortOffset = 3;
+    configureDirconSettings(testSettings, kServerBasePort, 23);
+
+    faketreadmill serverTreadmill(true, true, true);
+    DirconManager dirconServer(&serverTreadmill, 4, 1.0);
+
+    const DirconDeviceInfo deviceInfo =
+        makeDirconDeviceInfo(QStringLiteral("Wahoo TREAD 0023"),
+                             static_cast<quint16>(kServerBasePort + kTreadmillPortOffset), true);
+    wahoodircontreadmill clientTreadmill(deviceInfo, true, true);
+
+    EXPECT_TRUE(waitForCondition([&clientTreadmill]() { return clientTreadmill.connected(); }, 5000))
+        << "DirCon treadmill client failed to initialize";
+    serverTreadmill.changeSpeed(10.0);
+    serverTreadmill.changeInclination(4.0, 4.0);
+    EXPECT_TRUE(waitForCondition(
+        [&clientTreadmill]() {
+            return clientTreadmill.currentSpeed().value() > 0 && clientTreadmill.currentInclination().value() > 0;
+        },
+        8000))
+        << "DirCon treadmill client did not receive the speed and the inclination";
+
+    expectElapsedFollowsWallClock(clientTreadmill);
+    // 2ACD of QZ has no power: the client estimates it from the speed and the inclination
+    EXPECT_GT(clientTreadmill.wattsMetric().value(), 0.0);
+    EXPECT_GT(clientTreadmill.currentMETS().value(), 1.19);
+    EXPECT_GT(clientTreadmill.elevationGain().value(), 0.0);
+    EXPECT_GT(clientTreadmill.calories().value(), 0.0);
+    EXPECT_LT(clientTreadmill.calories().value(), 5.0);
 
     testSettings.deactivate();
 }
