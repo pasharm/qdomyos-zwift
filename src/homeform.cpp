@@ -1221,8 +1221,8 @@ homeform::homeform(QQmlApplicationEngine *engine, bluetooth *bl) {
     QString bluetoothName = getBluetoothName();
     qDebug() << "getBluetoothName()" << bluetoothName;
 
-    // empty: the name could not be read (no "Nearby devices" permission), nothing to warn about
     QRegularExpression regex("^[A-Za-z0-9 ]+$");
+    // empty: no adapter or no Nearby devices permission, there is no name to change
     if(!bluetoothName.isEmpty() && (bluetoothName.length() > 9 || !regex.match(bluetoothName).hasMatch())) {
         setToastRequested(QObject::tr("Bluetooth name too long, change it to a 4 letters one in the android settings and use only A-Z or 0-9 characters"));
     }
@@ -2625,6 +2625,9 @@ QString homeform::gymModeConnectingDevice() {
 QString homeform::bluetoothSearchStatus() {
     if (!bluetoothManager || bluetoothManager->device())
         return QString();
+    // "Nearby devices" is the name of the permission in Android. Two short lines: a long one is cut
+    if (bluetoothManager->startedWithoutPermission())
+        return tr("Allow \"Nearby devices\"\nand restart QZ");
     // with Bluetooth off no Bluetooth search runs: the line said "Searching for the device..." (or the
     // start value "Connecting...") until it was switched on
     if (bluetoothManager->bluetoothOff())
@@ -2661,7 +2664,8 @@ bool homeform::bluetoothSearchStopped() {
 }
 
 bool homeform::bluetoothSearchOff() {
-    return bluetoothManager && !bluetoothManager->device() && bluetoothManager->bluetoothOff();
+    return bluetoothManager && !bluetoothManager->device() &&
+           (bluetoothManager->bluetoothOff() || bluetoothManager->startedWithoutPermission());
 }
 
 void homeform::bluetoothSearchNow() {
@@ -14434,14 +14438,10 @@ QString homeform::getBluetoothName()
         QAndroidJniObject name = bluetoothAdapter.callObjectMethod(
             "getName",
             "()Ljava/lang/String;");
-        // Without "Nearby devices" (BLUETOOTH_CONNECT, Android 12+) getName() throws SecurityException.
-        // Qt 5.15 leaves the Java exception pending when the call returns null, and the next JNI call
-        // aborts the app at start (fixed in Qt 6.7.1 by QTBUG-122135): clear it here.
-        QAndroidJniEnvironment env;
-        if (env->ExceptionCheck()) {
-            env->ExceptionClear();
+        // getName() throws a SecurityException without the Nearby devices permission (Android 12+); Qt 5 leaves
+        // it pending and the next JNI call would abort QZ (QTBUG-122135, fixed in Qt 6.7.1)
+        if (clearAndroidJniException("BluetoothAdapter.getName()"))
             return QString();
-        }
 
         if (name.isValid()) {
             return name.toString();

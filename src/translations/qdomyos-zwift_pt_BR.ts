@@ -4736,6 +4736,12 @@ The following questions will customize QZ for your equipment and goals.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Allow &quot;Nearby devices&quot;
+and restart QZ</source>
+        <translation>Permita &quot;Dispositivos por perto&quot;
+e reinicie o QZ</translation>
+    </message>
+    <message>
         <source>Bluetooth is off</source>
         <translation type="unfinished"></translation>
     </message>

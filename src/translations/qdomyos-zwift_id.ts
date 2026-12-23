@@ -4874,6 +4874,12 @@ This may take a few moments on first startup.</source>
         <translation>Tidak dapat membuka aplikasi email</translation>
     </message>
     <message>
+        <source>Allow &quot;Nearby devices&quot;
+and restart QZ</source>
+        <translation>Izinkan &quot;Perangkat di sekitar&quot;
+lalu mulai ulang QZ</translation>
+    </message>
+    <message>
         <source>Bluetooth is off</source>
         <translation>Bluetooth nonaktif</translation>
     </message>

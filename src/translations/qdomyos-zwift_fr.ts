@@ -4890,6 +4890,12 @@ Cela peut prendre quelques instants au premier démarrage.</translation>
         <translation>Impossible d’ouvrir une application de messagerie</translation>
     </message>
     <message>
+        <source>Allow &quot;Nearby devices&quot;
+and restart QZ</source>
+        <translation>Autorisez « Appareils à proximité »
+et redémarrez QZ</translation>
+    </message>
+    <message>
         <source>Bluetooth is off</source>
         <translation>Bluetooth désactivé</translation>
     </message>
