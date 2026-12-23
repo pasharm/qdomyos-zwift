@@ -283,13 +283,16 @@ void DirconLoopbackTestSuite::test_wahoodircontreadmill_updates_session_metrics(
     EXPECT_GT(clientTreadmill.calories().value(), 0.0);
     EXPECT_LT(clientTreadmill.calories().value(), 5.0);
 
-    // repeating the inclination just read must not be written: it would stop an incline still moving
+    // a speed change that repeats the inclination just read must not write it: it would stop an incline still
+    // moving. A request for that inclination is written
     const double inclination = clientTreadmill.currentInclination().value();
     clientTreadmill.lastInclination = 9.0;
-    clientTreadmill.changeInclination(inclination, inclination);
+    clientTreadmill.changeSpeedAndInclination(8.0, inclination);
     EXPECT_EQ(clientTreadmill.lastInclination, 9.0);
-    clientTreadmill.changeInclination(inclination + 1.0, inclination + 1.0);
+    clientTreadmill.changeSpeedAndInclination(8.0, inclination + 1.0);
     EXPECT_EQ(clientTreadmill.lastInclination, inclination + 1.0);
+    clientTreadmill.changeInclination(inclination, inclination);
+    EXPECT_EQ(clientTreadmill.lastInclination, inclination);
 
     testSettings.deactivate();
 }
@@ -317,6 +320,16 @@ void DirconLoopbackTestSuite::test_optional_fields_of_the_ftms_frames() {
     EXPECT_DOUBLE_EQ(treadmillClient.currentInclination().value(), -2.0);
     EXPECT_DOUBLE_EQ(treadmillClient.currentHeart().value(), 120.0);
 
+    // a console that always sends 0 W keeps the estimate; after a real power, 0 W is 0 W
+    wahoodircontreadmill zeroPowerClient(
+        makeDirconDeviceInfo(QStringLiteral("Wahoo TREAD 0026"), 46700, true), true, true);
+    zeroPowerClient.parseTreadmillData(QByteArray::fromHex("0010e80300000000"));
+    EXPECT_GT(zeroPowerClient.watts(75.0), 0);
+    zeroPowerClient.parseTreadmillData(QByteArray::fromHex("0010e8030000fa00"));
+    EXPECT_EQ(zeroPowerClient.watts(75.0), 250);
+    zeroPowerClient.parseTreadmillData(QByteArray::fromHex("0010e80300000000"));
+    EXPECT_EQ(zeroPowerClient.watts(75.0), 0);
+
     wahoodirconbike bikeClient(makeDirconDeviceInfo(QStringLiteral("Wahoo KICKR 0025"), 46700, false), true,
                                true, 4, 1.0);
     // 2AD2: speed 10 km/h, 123 kcal, 120 bpm
@@ -326,6 +339,16 @@ void DirconLoopbackTestSuite::test_optional_fields_of_the_ftms_frames() {
     bikeClient.parseIndoorBikeData(QByteArray::fromHex("0003e803ffffffffff78"));
     EXPECT_DOUBLE_EQ(bikeClient.KCal.value(), 123.0);
     EXPECT_DOUBLE_EQ(bikeClient.currentHeart().value(), 120.0);
+
+    // with a heart rate belt chosen and the calories of the machine ignored, both stay as they are
+    testSettings.qsettings.setValue(QZSettings::heart_rate_belt_name, QStringLiteral("HRM 1234"));
+    testSettings.qsettings.setValue(QZSettings::kcal_ignore_builtin, true);
+    treadmillClient.parseTreadmillData(QByteArray::fromHex("8001e803800000020a00"));
+    EXPECT_DOUBLE_EQ(treadmillClient.currentHeart().value(), 120.0);
+    EXPECT_NE(treadmillClient.KCal.value(), 128.0);
+    bikeClient.parseIndoorBikeData(QByteArray::fromHex("0003e803800000020a00"));
+    EXPECT_DOUBLE_EQ(bikeClient.currentHeart().value(), 120.0);
+    EXPECT_NE(bikeClient.KCal.value(), 128.0);
 
     testSettings.deactivate();
 }
