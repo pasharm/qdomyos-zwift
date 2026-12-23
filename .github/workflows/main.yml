@@ -209,6 +209,22 @@ jobs:
         run: |
           QZ_IOS_SIMULATOR_ARCH=arm64 bash .github/scripts/build_ios_simulator.sh ios-test/xcodebuild.log
 
+      - name: Keep the built app
+        if: steps.vo.outputs.run == 'true'
+        run: |
+          app=$(find dd/Build/Products -maxdepth 2 -name '*.app' -type d | head -n 1)
+          test -n "$app"
+          tar -C "$(dirname "$app")" -czf "$RUNNER_TEMP/voiceover-app.tar.gz" "$(basename "$app")"
+
+      - name: Upload the built app
+        if: steps.vo.outputs.run == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ios-voiceover-app
+          path: ${{ runner.temp }}/voiceover-app.tar.gz
+          compression-level: 0
+          if-no-files-found: error
+
       # The app is built with the Xcode of the simulator Qt; VoiceOver runs on iOS 27.2 with an
       # iPhone 17, which the 27.1 runtime of this image does not offer.
       - name: Select Xcode 27.2 for the simulator and vofocus

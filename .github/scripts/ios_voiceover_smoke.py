@@ -327,9 +327,14 @@ def test_look(look, modern):
             return f"{len(stops)} stops{first}"
         case(look, "home page walk", home_walk)
 
+        # The classic section headers are said with their state (StaticAccordionElement.qml); the new look
+        # opens the section as a page of its own, with a plain title
+        closed = "General Options" if modern else "General Options, Collapsed"
+        opened = "General Options" if modern else "General Options, Expanded"
+
         def open_general():
             for step, labels in (("menu", ("Main menu",)), ("settings", ("Settings",)),
-                                 ("general", ("General Options",))):
+                                 ("general", (closed,))):
                 if not activate(step, labels, directory):
                     screenshot(directory / f"stuck-{step}.png")
                     tree_text(f"stuck-{step}-tree", directory)
@@ -343,11 +348,11 @@ def test_look(look, modern):
 
         def general_walk():
             focus = vo("focus-general", "POST", "/vo/focus",
-                       {"element": {"label": "General Options", "timeout": 10}}, directory=directory)
+                       {"element": {"label": opened, "timeout": 10}}, directory=directory)
             if failed(focus):
                 raise RuntimeError(f"focus on the section header: {focus['error']}")
             answer, stops = walk("general-walk", {"from": "current", "direction": "next", "max": 80}, directory,
-                                 start="General Options")
+                                 start=opened)
             screenshot(directory / "general-walk.png")
             if failed(answer):
                 raise RuntimeError(f"walk: {answer['error']}")
