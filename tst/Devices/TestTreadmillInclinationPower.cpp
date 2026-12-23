@@ -81,6 +81,26 @@ TEST_F(TreadmillInclinationPowerTest, SlowDescentLeavesTheSpeed) {
     EXPECT_DOUBLE_EQ(treadmill::speedAtSamePower(WEIGHT, 1, -3, 0), 0);
 }
 
+TEST_F(TreadmillInclinationPowerTest, SlowingDownIsNotUndone) {
+    device.tick(10, 1);
+    EXPECT_DOUBLE_EQ(device.tick(4, 0), 4.4); // not 10.4
+    device.tick(10, 1);
+    EXPECT_DOUBLE_EQ(device.tick(9, 0), 9.3);
+    device.tick(10, 0);
+    EXPECT_DOUBLE_EQ(device.tick(4, 1), 4); // uphill: not above the current speed
+}
+
+// uphill the belt slows down because of the requests themselves: the power to keep is still the one of the previous tick
+TEST_F(TreadmillInclinationPowerTest, FollowsItsOwnRequestsUphill) {
+    device.tick(10, 0);
+    EXPECT_DOUBLE_EQ(device.tick(9.8, 1), 9.6);
+}
+
+TEST_F(TreadmillInclinationPowerTest, SpeedingUpKeepsThePowerOfThePreviousTick) {
+    device.tick(4, 1);
+    EXPECT_DOUBLE_EQ(device.tick(6, 0), 4.4);
+}
+
 TEST_F(TreadmillInclinationPowerTest, StoppedBeltIsNotStarted) {
     device.tick(10, 5);
     EXPECT_DOUBLE_EQ(device.tick(0, 0), 0);

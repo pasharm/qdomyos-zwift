@@ -41,6 +41,7 @@ class treadmill : public bluetoothdevice {
     static double speedAtSamePower(double weight, double speed, double fromInclination, double toInclination);
     // To be called on every UI tick, also while nobody uses the answer: it compares with the previous call.
     // Returns the speed that keeps the estimated power when the inclination has changed since then, otherwise 0.
+    // While the belt is slowing down it is not above the current speed, or what keeps the power of that speed.
     double speedAfterInclinationChange(double weight);
 
     // Energy model for walking and running on a treadmill (see treadmill.cpp for sources).

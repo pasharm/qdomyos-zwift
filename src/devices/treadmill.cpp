@@ -348,7 +348,11 @@ double treadmill::speedAfterInclinationChange(double weight) {
         return 0;
     // not wattsMetric(): the power of a sensor or of the console, or one with the watt gain, is on another scale
     // than the estimate the speed is searched with, and the difference would become a jump of the speed
-    return speedAtSamePower(weight, previousSpeed, previousInclination, m_previousTickInclination);
+    const double speed = speedAtSamePower(weight, previousSpeed, previousInclination, m_previousTickInclination);
+    // the runner or the console may be slowing the belt down meanwhile: do not bring the previous speed back
+    const double limit = qMax(m_previousTickSpeed, speedAtSamePower(weight, m_previousTickSpeed, previousInclination,
+                                                                    m_previousTickInclination));
+    return qMin(speed, limit);
 }
 
 // Treadmill energy model.
