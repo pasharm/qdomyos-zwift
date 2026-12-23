@@ -297,6 +297,42 @@ void DirconLoopbackTestSuite::test_wahoodircontreadmill_updates_session_metrics(
     testSettings.deactivate();
 }
 
+void DirconLoopbackTestSuite::test_session_stands_still_without_data() {
+    TestSettings testSettings(QStringLiteral("qz-test-org"), QStringLiteral("qz-test-dircon-no-data"));
+    testSettings.activate();
+    configureDirconSettings(testSettings, 46800, 27);
+
+    // nothing listens on this port: the state of an open connection is set by hand, as after a silent Wi-Fi drop
+    const auto check = [](auto &client) {
+        waitForCondition([]() { return false; }, 500); // the refused connection
+        client.Speed = 10.0;
+        client.isConnected = client.initDone = true;
+        client.lastRefreshCharacteristicChanged = QDateTime::currentDateTime();
+        client.update();
+        waitForCondition([]() { return false; }, 500);
+        client.update();
+        const double withData = client.elapsed.value();
+        EXPECT_GT(withData, 0.3);
+
+        client.lastRefreshCharacteristicChanged = QDateTime::currentDateTime().addSecs(-11);
+        waitForCondition([]() { return false; }, 500);
+        client.update();
+        EXPECT_DOUBLE_EQ(client.elapsed.value(), withData) << "Without data the elapsed time must stand still";
+
+        client.lastRefreshCharacteristicChanged = QDateTime::currentDateTime();
+        client.update();
+        EXPECT_GT(client.elapsed.value(), withData + 0.3) << "With the data back the elapsed time must catch up";
+    };
+    wahoodircontreadmill treadmillClient(
+        makeDirconDeviceInfo(QStringLiteral("Wahoo TREAD 0027"), 46800, true), true, true);
+    check(treadmillClient);
+    wahoodirconbike bikeClient(makeDirconDeviceInfo(QStringLiteral("Wahoo KICKR 0027"), 46800, false), true,
+                               true, 4, 1.0);
+    check(bikeClient);
+
+    testSettings.deactivate();
+}
+
 void DirconLoopbackTestSuite::test_optional_fields_of_the_ftms_frames() {
     TestSettings testSettings(QStringLiteral("qz-test-org"), QStringLiteral("qz-test-dircon-frames"));
     testSettings.activate();
