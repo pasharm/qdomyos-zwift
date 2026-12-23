@@ -240,13 +240,16 @@ void trxappgateusbbike::characteristicChanged(const QLowEnergyCharacteristic &ch
     qDebug() << newValue.toHex(' ') << bike_type;
 
     lastPacket = newValue;
-    if ((newValue.length() != 21 && (bike_type != JLL_IC400 && bike_type != ASVIVA && bike_type != FYTTER_RI08 &&
+    // the compact frame of a PASYOU-0526: in its log only the cadence was filled in, the rest was 0
+    const bool pasyouCompact = bike_type == PASYOU && isCompactFrame(newValue);
+    if (!pasyouCompact &&
+        ((newValue.length() != 21 && (bike_type != JLL_IC400 && bike_type != ASVIVA && bike_type != FYTTER_RI08 &&
                                      bike_type != TUNTURI && bike_type != TUNTURI_2 && bike_type != TOORX_SRX_500 &&
                                      bike_type != FAL_SPORTS && bike_type != HAMMER_SPEED_BIKE_S)) ||
         (newValue.length() != 19 && (bike_type == JLL_IC400 || bike_type == ASVIVA || bike_type == FYTTER_RI08 ||
-                                     bike_type == PASYOU || bike_type == HAMMER_SPEED_BIKE_S)) ||
+                                     bike_type == HAMMER_SPEED_BIKE_S)) ||
         (newValue.length() != 20 && newValue.length() != 21 &&
-         (bike_type == TUNTURI || bike_type == TYPE::TUNTURI_2))) {
+         (bike_type == TUNTURI || bike_type == TYPE::TUNTURI_2)))) {
         return;
     }
 
@@ -260,7 +263,15 @@ void trxappgateusbbike::characteristicChanged(const QLowEnergyCharacteristic &ch
     double resistance = 0.0;
     double watt = 0.0;
     QTime now = QTime::currentTime();
-    if (bike_type == FYTTER_RI08) {
+    if (pasyouCompact) {
+        speed = cadence * 0.37407407407407407407407407407407;
+        // the console sends no power: from the heart rate, or from the cadence without it
+        watt = cadence > 0 ? wattFromHR(false) : 0;
+        if (watt)
+            KCal += ((metric::cyclingCaloriesPerMinute(((double)watts()), settings.value(QZSettings::weight, QZSettings::default_weight).toFloat())) /
+                                   (60000.0 / ((double)lastTimeCharChanged.msecsTo(
+                                                  now))));
+    } else if (bike_type == FYTTER_RI08) {
         speed = cadence * 0.37407407407407407407407407407407;
         watt = GetWattFromPacketFytter(newValue);
         if (watt)
@@ -308,7 +319,9 @@ void trxappgateusbbike::characteristicChanged(const QLowEnergyCharacteristic &ch
 #endif
     {
         if (heartRateBeltName.startsWith(QStringLiteral("Disabled"))) {
-            if (bike_type != JLL_IC400 && bike_type != ASVIVA && bike_type != HAMMER_SPEED_BIKE_S) {
+            if (pasyouCompact) {
+                heart = 0; // always 0 in the log
+            } else if (bike_type != JLL_IC400 && bike_type != ASVIVA && bike_type != HAMMER_SPEED_BIKE_S) {
 
                 heart = ((uint8_t)(newValue.at(15)) - 1) + ((uint8_t)((newValue.at(14)) - 1) * 100); // #454
             } else {
@@ -406,10 +419,28 @@ void trxappgateusbbike::characteristicChanged(const QLowEnergyCharacteristic &ch
     firstCharChanged = false;
 }
 
+bool trxappgateusbbike::isCompactFrame(const QByteArray &packet) {
+
+    if (packet.length() != 19 || !packet.startsWith(QByteArray::fromHex("f0b2")) ||
+        static_cast<uint8_t>(packet.at(3)) != 0xc8) {
+        return false;
+    }
+    uint8_t checksum = 0;
+    for (int i = 0; i < packet.length() - 1; i++) {
+        checksum += static_cast<uint8_t>(packet.at(i));
+    }
+    return checksum == static_cast<uint8_t>(packet.at(packet.length() - 1));
+}
+
+uint16_t trxappgateusbbike::GetCompactCadenceFromPacket(const QByteArray &packet) {
+
+    return static_cast<uint8_t>(packet.at(8)) * 100 + static_cast<uint8_t>(packet.at(9));
+}
+
 uint16_t trxappgateusbbike::GetElapsedFromPacket(const QByteArray &packet) {
 
-    uint16_t convertedData = (packet.at(4) - 1);
-    convertedData += ((packet.at(5) - 1) * 60);
+    uint16_t convertedData = (packet.at(4) - 1) * 60;
+    convertedData += (packet.at(5) - 1);
     return convertedData;
 }
 
@@ -449,7 +480,9 @@ double trxappgateusbbike::GetCadenceFromPacket(const QByteArray &packet) {
     double cadence_offset = settings.value(QZSettings::cadence_offset, QZSettings::default_cadence_offset).toDouble();
 
     uint16_t convertedData;
-    if (bike_type != JLL_IC400 && bike_type != ASVIVA && bike_type != FYTTER_RI08 && bike_type != HAMMER_SPEED_BIKE_S) {
+    if (bike_type == PASYOU && isCompactFrame(packet)) {
+        convertedData = GetCompactCadenceFromPacket(packet);
+    } else if (bike_type != JLL_IC400 && bike_type != ASVIVA && bike_type != FYTTER_RI08 && bike_type != HAMMER_SPEED_BIKE_S) {
         convertedData = (packet.at(9) - 1) + ((packet.at(8) - 1) * 100);
     } else {
         convertedData = ((uint16_t)packet.at(9)) + ((uint16_t)packet.at(8) * 100);

@@ -73,6 +73,7 @@ SOURCES += \
         Devices/TestHorizonTreadmillHeartRate.cpp \
         Devices/TestTreadmillHeartRate.cpp \
         Devices/TestTrxAppGateUsBellipticalParser.cpp \
+        Devices/TestTrxAppGateUsBikeFrames.cpp \
         Devices/TestTrxAppGateUsTreadmillParser.cpp \
         Devices/TestTrxAppGateUsRowerParser.cpp \
         Devices/TestKeepBikeParser.cpp \
@@ -143,6 +144,7 @@ HEADERS += \
     Devices/TestNautilusTreadmillParser.h \
     Devices/TestFtmsBikeResistance.h \
     Devices/TestTrxAppGateUsBellipticalParser.h \
+    Devices/TestTrxAppGateUsBikeFrames.h \
     Devices/TestTrxAppGateUsTreadmillParser.h \
     Devices/TestKeepBikeParser.h \
     Devices/TestFitshowRowerParser.h \

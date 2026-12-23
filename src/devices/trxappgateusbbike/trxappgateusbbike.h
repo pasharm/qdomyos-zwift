@@ -41,12 +41,16 @@ class trxappgateusbbike : public bike {
     resistance_t maxResistance() override { return 32; }
     resistance_t resistanceFromPowerRequest(uint16_t power) override;
 
+    // 19-byte frame of the C8 consoles: values are sent as they are, without the +1 of the 21-byte frame
+    static bool isCompactFrame(const QByteArray &packet);
+    static uint16_t GetCompactCadenceFromPacket(const QByteArray &packet);
+    static uint16_t GetElapsedFromPacket(const QByteArray &packet);
+
   private:
     double GetSpeedFromPacket(const QByteArray &packet);
     double GetResistanceFromPacket(const QByteArray &packet);
     double GetKcalFromPacket(const QByteArray &packet);
     double GetDistanceFromPacket(QByteArray packet);
-    uint16_t GetElapsedFromPacket(const QByteArray &packet);
     void forceResistance(resistance_t requestResistance);
     void updateDisplay(uint16_t elapsed);
     void btinit(bool startTape);
