@@ -673,6 +673,13 @@ void wahoodirconbike::update() {
         return;
     }
 
+    // The Wi-Fi can drop without closing the connection: with no data for 10 s the session stands still, and it
+    // catches up if the data comes back
+    if (lastRefreshCharacteristicChanged.isValid() &&
+        lastRefreshCharacteristicChanged.secsTo(QDateTime::currentDateTime()) >= 10) {
+        return;
+    }
+
     // The speed, the cadence and the power come from notifications; the elapsed time, METs and the iOS Live
     // Activity are updated here
     update_metrics(false, watts());

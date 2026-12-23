@@ -597,7 +597,7 @@ void wahoodircontreadmill::changeSpeed(double speed) {
     }
 
     // The power following runs from update_metrics(). This driver writes the speed at once, without the speed
-    // limits and Auto Resistance of treadmill::changeSpeed(): the belt must not move by itself
+    // limits and Auto Resistance of treadmill::changeSpeed(), so the power following has no effect here
     if (callingFromFollowPower) {
         return;
     }
@@ -677,6 +677,13 @@ uint16_t wahoodircontreadmill::watts(double weight) {
 
 void wahoodircontreadmill::update() {
     if (!isConnected || !initDone) {
+        return;
+    }
+
+    // The Wi-Fi can drop without closing the connection: with no data for 10 s the session stands still, and it
+    // catches up if the data comes back
+    if (lastRefreshCharacteristicChanged.isValid() &&
+        lastRefreshCharacteristicChanged.secsTo(QDateTime::currentDateTime()) >= 10) {
         return;
     }
 
