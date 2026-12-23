@@ -7608,8 +7608,8 @@ void homeform::pelotonOffset_Plus() { Plus(QStringLiteral("peloton_offset")); }
 void homeform::pelotonOffset_Minus() { Minus(QStringLiteral("peloton_offset")); }
 
 void homeform::bluetoothDeviceConnected(bluetoothdevice *b) {
-    // Rowing intensity is displayed, not adjusted. Other devices keep their existing controls.
-    target_zone->setWritable(b->deviceType() != ROWING);
+    // Plus/Minus change the target zone only on a bike: on other devices it is displayed, not adjusted.
+    target_zone->setWritable(b->deviceType() == BIKE);
     // Plus/Minus change speed, target speed and target incline only on a treadmill: on other devices
     // these buttons did nothing, so show them only there.
     const bool treadmillControls = b->deviceType() == TREADMILL;
