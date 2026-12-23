@@ -42,6 +42,7 @@ SOURCES += \
         ToolTests/fitshowadvertisementtests.cpp \
         ToolTests/targetzonetiletests.cpp \
         ToolTests/resistancepresettilelabeltests.cpp \
+        ToolTests/apptranslationtests.cpp \
         ToolTests/sessionhistorytests.cpp \
         ToolTests/workoutsnapshottests.cpp \
         ToolTests/testsettingstestsuite.cpp \
