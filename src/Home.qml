@@ -2333,6 +2333,9 @@ HomeForm {
                           color: largeButtonColor
                             radius: 20
                             }
+                // The label of a Material button is its foreground colour. White is not readable on a light
+                // fill (the default white of power zone 1): the same ink as in the modern look
+                Material.foreground: buttonInkOn(Qt.tint(largeButtonColor || "transparent", "transparent"))
                 font.pointSize: 20 * settings.ui_zoom / 100
 
                 // VoiceOver accessibility
