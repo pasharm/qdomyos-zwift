@@ -36,6 +36,13 @@ class treadmill : public bluetoothdevice {
     metric currentStepCount() { return StepCount; }
     virtual uint16_t watts(double weight);
     static uint16_t wattsCalc(double weight, double speed, double inclination);
+    // Speed (km/h, 0.1 to 30) at toInclination with the estimated power of speed at fromInclination.
+    // 0 when the estimate says nothing there: on a slow descent it is zero or below.
+    static double speedAtSamePower(double weight, double speed, double fromInclination, double toInclination);
+    // To be called on every UI tick, also while nobody uses the answer: it compares with the previous call.
+    // Returns the speed that keeps the estimated power when the inclination has changed since then, otherwise 0.
+    // While the belt is slowing down it is not above the current speed, or what keeps the power of that speed.
+    double speedAfterInclinationChange(double weight);
 
     // Energy model for walking and running on a treadmill (see treadmill.cpp for sources).
     // Returns kcal/min including resting metabolism; speed km/h, incline %, weight kg,
@@ -105,6 +112,10 @@ class treadmill : public bluetoothdevice {
     void accumulateCalories(double deltaTime, bool clockRunning);
     TreadmillCalories m_calories;
     metric modelKCal;
+    // the previous call of speedAfterInclinationChange()
+    double m_previousTickSpeed = 0;
+    double m_previousTickInclination = 0;
+    bool m_previousTickHadPower = false;
 
   signals:
     void tapeStarted();
