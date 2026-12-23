@@ -13,7 +13,7 @@
 #      h: the new rows with the defaults Heart Rate / Odometer; the right one -> Calories, the left one -> Watt
 #         saved in qz.conf in English; the old pair unchanged; QZ started again with that qz.conf shows the saved
 #   l: modern look at 170 % text - the new rows and the hint on the frame (b: the old rows)
-#   s: the settings search "Live Activity" - h: the cards of the new settings, b: none
+#   s: the settings search "Live Activity" - h: the cards of the new settings, b: none (API 35 only)
 . .github/lib.sh
 . .github/qz.sh
 
@@ -22,6 +22,8 @@ KL=ios_live_activity_compact_leading_metric
 KT=ios_live_activity_compact_trailing_metric
 LT='iOS Live Activity Left Metric \(treadmill\):'
 RT='iOS Live Activity Right Metric \(treadmill\):'
+# the hint under the new rows: scrolled to, it has both rows right above it on the frame
+HINT='^iOS only: on a treadmill, .*'
 # the first row after the iOS ones on both sides
 AND='^Android Live Update Metric: .*$'
 SEC='^General UI Options(, [^,]+)?$'
@@ -130,18 +132,22 @@ page_case() {
     emu_sleep 2
     rec_stop "$c"
     expect "$c-1-rows" "$AND" "the Android row after the iOS ones"
+    expect "$c-1-rows" '^iOS Live Activity Right Metric:$' "the old right row on the frame - the place of the new rows is seen"
     expect_not "$c-1-rows" "^($LT|$RT).*" "master: no treadmill rows of the Live Activity"
     return 0
   fi
-  to_row "$c" "^$RT .*\$" || return 1
+  to_row "$c" "$HINT" || return 1
   shot "$c-1-rows"
-  # from the rows on: the whole way down the page does not fit into the 175 s of screenrecord
-  rec_start "$c"
   expect "$c-1-rows" "^$LT Heart Rate\$" "left on a treadmill: its own default, not the saved Speed" --any
   expect "$c-1-rows" "^$RT Odometer\$" "right on a treadmill: its own default, not the saved Cadence"
-  pick "$c" 2 "$2" "$RT" Odometer Calories "${KT}_treadmill" || { rec_stop "$c"; return 1; }
-  pick "$c" 3 "$2" "$LT" 'Heart Rate' Watt "${KL}_treadmill" || { rec_stop "$c"; return 1; }
-  rec_stop "$c"
+  expect "$c-1-rows" "$HINT" "the hint under the rows"
+  # a recording for each choice, from the rows on: more does not fit into the 175 s of screenrecord
+  rec_start "$c-right"
+  pick "$c" 2 "$2" "$RT" Odometer Calories "${KT}_treadmill" || { rec_stop "$c-right"; return 1; }
+  rec_stop "$c-right"
+  rec_start "$c-left"
+  pick "$c" 3 "$2" "$LT" 'Heart Rate' Watt "${KL}_treadmill" || { rec_stop "$c-left"; return 1; }
+  rec_stop "$c-left"
   conf_is "$c-3" "$KL" Speed
   conf_is "$c-3" "$KT" Cadence
   # started again with the qz.conf the app wrote: the saved values, not the defaults
@@ -149,7 +155,7 @@ page_case() {
   emu_sleep 2
   adb shell am start -W -n "$PKG/$PKG.CustomQtActivity" < /dev/null > /dev/null 2>&1
   wait_home || { fail "$c-4: no home page after the restart"; shot "$c-4-no-home" now; return 1; }
-  still
+  still || home_again "$c-4" || return 1
   open_section "$c-4" || return 1
   to_row "$c-4" "^$RT .*\$" || return 1
   shot "$c-4-again"
@@ -163,7 +169,7 @@ large_case() {
   # shellcheck disable=SC2086
   start_case "$c" $CONF_L ui_modern=true ui_text_scale_system=false ui_text_scale=170 || return 1
   open_section "$c" || return 1
-  if [ "$side" = b ]; then rx=$AND; else rx="^$RT .*\$"; fi
+  if [ "$side" = b ]; then rx=$AND; else rx=$HINT; fi
   to_row "$c" "$rx" || return 1
   shot "$c-1-rows"
   expect "$c-1-rows" "$rx" "the row at 170 %"
@@ -171,16 +177,24 @@ large_case() {
   EMU_SWIPE_X=250 swipe_page up exact
   settle
   shot "$c-2-lower"
+  [ "$side" = h ] || return 0
+  expect "$c-1-rows" "^$LT Heart Rate\$" "the left row at 170 %" --any
+  expect "$c-1-rows" "^$RT Odometer\$" "the right row at 170 %"
+  expect "$c-2-lower" "$HINT" "the hint at 170 %"
 }
 
 # search_case <case>: the cards of the settings search
 search_case() {
   local c=$1 side=${1%?} rc
+  if [ "${EMU_API:-35}" = 30 ]; then
+    say "== $c: skipped on API 30 - adb typing into the search field fails there (T-693)"
+    return 0
+  fi
   # shellcheck disable=SC2086
   start_case "$c" $CONF_L ui_modern=true || return 1
-  settings_search "$c" "Live Activity" '^iOS Live Activity.*'
+  settings_search "$c" "Live Activity" '^iOS Live Activity Left Metric(: .*)?$'
   rc=$?
-  [ "$rc" = 0 ] || { [ "$rc" = 1 ] && [ "${EMU_API:-35}" = 30 ] && return 0; fail "check $c-1: the search found nothing (rc $rc)"; return 1; }
+  [ "$rc" = 0 ] || { fail "check $c-1: the search found nothing (rc $rc)"; return 1; }
   expect "$c-1-results" '^iOS Live Activity Left Metric(:.*|\n.*)?$' "the old setting in the search" --any
   if [ "$side" = b ]; then
     expect_not "$c-1-results" '^iOS Live Activity (Left|Right) Metric \(treadmill\).*' "master: no treadmill setting"
