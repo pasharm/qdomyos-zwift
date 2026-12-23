@@ -673,9 +673,9 @@ void wahoodirconbike::update() {
         return;
     }
 
-    // The Wi-Fi can drop without closing the connection: with no data for 10 s the session stands still, and it
-    // catches up if the data comes back
-    if (lastRefreshCharacteristicChanged.isValid() &&
+    // The Wi-Fi can drop without closing the connection: with no data for 10 s while moving the session stands
+    // still, and it catches up if the data comes back. In pause or at speed 0 a machine may simply send nothing
+    if (!paused && currentSpeed().value() > 0 && lastRefreshCharacteristicChanged.isValid() &&
         lastRefreshCharacteristicChanged.secsTo(QDateTime::currentDateTime()) >= 10) {
         return;
     }
