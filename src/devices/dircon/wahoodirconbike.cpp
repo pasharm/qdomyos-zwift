@@ -485,10 +485,15 @@ void wahoodirconbike::parseIndoorBikeData(const QByteArray &value) {
     }
 
     // Expanded Energy (Total, Per Hour, Per Minute)
-    if (Flags.expEnergy && index + 5 < value.length()) {
-        KCal = ((double)(((uint16_t)((uint8_t)value.at(index + 1)) << 8) |
-                         (uint16_t)((uint8_t)value.at(index))));
-        index += 6;
+    if (Flags.expEnergy && index + 4 < value.length()) {
+        const uint16_t energy = (uint16_t)(((uint8_t)value.at(index + 1)) << 8) | (uint8_t)value.at(index);
+        if (settings.value(QZSettings::kcal_ignore_builtin, QZSettings::default_kcal_ignore_builtin).toBool()) {
+            caloriesFromConsole = false;
+        } else if (energy != 0xFFFF) { // 0xFFFF: data not available
+            caloriesFromConsole = true;
+            KCal = energy;
+        }
+        index += 5; // total (2 bytes), per hour (2 bytes), per minute (1 byte)
         emit debug(QStringLiteral("Current KCal: ") + QString::number(KCal.value()));
     }
 
@@ -496,7 +501,11 @@ void wahoodirconbike::parseIndoorBikeData(const QByteArray &value) {
     if (Flags.heartRate && index < value.length()) {
         bool disable_hr_frommachinery =
             settings.value(QZSettings::heart_ignore_builtin, QZSettings::default_heart_ignore_builtin).toBool();
-        if (!disable_hr_frommachinery) {
+        // with a heart rate belt chosen the 0 of a console without its own sensor must not replace the belt
+        if (!disable_hr_frommachinery &&
+            settings.value(QZSettings::heart_rate_belt_name, QZSettings::default_heart_rate_belt_name)
+                .toString()
+                .startsWith(QStringLiteral("Disabled"))) {
             Heart = ((double)(((uint8_t)value.at(index))));
             emit debug(QStringLiteral("Current Heart: ") + QString::number(Heart.value()));
         }
@@ -516,6 +525,14 @@ void wahoodirconbike::parseIndoorBikeData(const QByteArray &value) {
     // Remaining Time
     if (Flags.remainingTime && index + 1 < value.length()) {
         index += 2;
+    }
+
+    // Without calories from the console work them out from the power, as the other FTMS bikes do
+    if (!caloriesFromConsole && !paused && watts() > 0 && lastRefreshCharacteristicChanged.isValid()) {
+        KCal += metric::cyclingCaloriesPerMinute(
+                    watts(), settings.value(QZSettings::weight, QZSettings::default_weight).toFloat()) *
+                ((double)lastRefreshCharacteristicChanged.msecsTo(now) / 60000.0);
+        emit debug(QStringLiteral("Current KCal: ") + QString::number(KCal.value()));
     }
 }
 
@@ -656,9 +673,16 @@ void wahoodirconbike::update() {
         return;
     }
 
-    // Update metrics as needed
-    // The actual data comes from notifications, so this mostly handles
-    // state management and timeout checks
+    // The Wi-Fi can drop without closing the connection: with no data for 10 s while moving the elapsed time
+    // stands still, and it catches up if the data comes back. In pause or at speed 0 a machine may send nothing
+    if (!paused && currentSpeed().value() > 0 && lastRefreshCharacteristicChanged.isValid() &&
+        lastRefreshCharacteristicChanged.secsTo(QDateTime::currentDateTime()) >= 10) {
+        return;
+    }
+
+    // The speed, the cadence and the power come from notifications; the elapsed time, METs and the iOS Live
+    // Activity are updated here
+    update_metrics(false, watts());
 }
 
 void wahoodirconbike::init() {
