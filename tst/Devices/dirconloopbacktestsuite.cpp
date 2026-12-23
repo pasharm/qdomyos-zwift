@@ -300,6 +300,7 @@ void DirconLoopbackTestSuite::test_wahoodircontreadmill_updates_session_metrics(
 void DirconLoopbackTestSuite::test_optional_fields_of_the_ftms_frames() {
     TestSettings testSettings(QStringLiteral("qz-test-org"), QStringLiteral("qz-test-dircon-frames"));
     testSettings.activate();
+    testSettings.qsettings.clear(); // the belt and the calories set below stay on disk after a run
     configureDirconSettings(testSettings, 46700, 25);
     testSettings.qsettings.setValue(QZSettings::heart_ignore_builtin, false);
 
