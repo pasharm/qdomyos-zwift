@@ -50,6 +50,7 @@ class trxappgateusbtreadmill : public treadmill {
     static QByteArray flowFitnessStopPacket();
     static FlowFitnessMetrics flowFitnessMetricsFromPacket(const QByteArray &packet);
     static bool isFlowFitnessDeviceName(const QString &deviceName);
+    static double GetKcalFromPacket(const QByteArray &packet);
 
     // What an iConsole console (TOORX, I-CONSOLE+, ICONSOLE+) says it is in its answer F0 B0 <client> <meter> <sum>
     // to the first F0 A0. The iConsole+ app picks the type only from this meter ID and can't tell a bike from an
@@ -63,7 +64,6 @@ class trxappgateusbtreadmill : public treadmill {
   private:
     static double GetSpeedFromPacket(const QByteArray &packet);
     static double GetInclinationFromPacket(const QByteArray &packet);
-    static double GetKcalFromPacket(const QByteArray &packet);
     static double GetDistanceFromPacket(const QByteArray &packet);
     static uint16_t GetHeartFromPacket(const QByteArray &packet);
     static uint16_t GetElapsedFromPacket(const QByteArray &packet);

@@ -481,7 +481,8 @@ double trxappgateusbtreadmill::GetSpeedFromPacket(const QByteArray &packet) {
 }
 
 double trxappgateusbtreadmill::GetKcalFromPacket(const QByteArray &packet) {
-    uint16_t convertedData = ((static_cast<uint16_t>(static_cast<uint8_t>(packet.at(8))) - 1) << 8) |
+    // base 100 as the other two-byte fields: after 99 kcal the consoles send 02 01, not 01 65
+    uint16_t convertedData = ((static_cast<uint16_t>(static_cast<uint8_t>(packet.at(8))) - 1) * 100) +
                              (static_cast<uint8_t>(packet.at(9)) - 1);
     return (double)(convertedData);
 }

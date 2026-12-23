@@ -23,7 +23,7 @@ TEST(TrxAppGateUsTreadmillParserTest, ParsesFlowFitnessMetrics) {
     ASSERT_TRUE(metrics.valid);
     EXPECT_DOUBLE_EQ(metrics.speed, 2.3);
     EXPECT_DOUBLE_EQ(metrics.inclination, 3.0);
-    EXPECT_DOUBLE_EQ(metrics.kcal, 536.0);
+    EXPECT_DOUBLE_EQ(metrics.kcal, 224.0);
     EXPECT_DOUBLE_EQ(metrics.distance, 3.5);
     EXPECT_EQ(metrics.heart, 175);
     EXPECT_EQ(metrics.elapsed, 121);
@@ -100,10 +100,27 @@ TEST(TrxAppGateUsTreadmillParserTest, ParsesHighBitMetricBytesAsUnsigned) {
     ASSERT_TRUE(metrics.valid);
     EXPECT_DOUBLE_EQ(metrics.speed, 1303.0);
     EXPECT_DOUBLE_EQ(metrics.inclination, 129.0);
-    EXPECT_DOUBLE_EQ(metrics.kcal, 33154.0);
+    EXPECT_DOUBLE_EQ(metrics.kcal, 13030.0);
     EXPECT_DOUBLE_EQ(metrics.distance, 130.3);
     EXPECT_EQ(metrics.heart, 175);
     EXPECT_EQ(metrics.elapsed, 7929);
+}
+
+TEST(TrxAppGateUsTreadmillParserTest, KcalGoesFrom99To100OnCapturedFrames) {
+    // Two consecutive frames from the debug logs of issues 1865, 2539 and 611
+    const char *const frames[][2] = {
+        {"f0b201d3390803060164010103150203020349", "f0b201d33908030602010101031502030203e7"},
+        {"f0b201d33506020f016401010215010304034b", "f0b201d33506020f02010101021501030403e9"},
+        {"f0b223d32606641301640101015b1903040321", "f0b223d32706641302010101015b19030403c0"},
+    };
+    for (const auto &pair : frames) {
+        const QByteArray before = QByteArray::fromHex(pair[0]);
+        const QByteArray after = QByteArray::fromHex(pair[1]);
+        ASSERT_EQ(before.size(), 19) << pair[0];
+        ASSERT_EQ(after.size(), 19) << pair[1];
+        EXPECT_DOUBLE_EQ(trxappgateusbtreadmill::GetKcalFromPacket(before), 99.0) << pair[0];
+        EXPECT_DOUBLE_EQ(trxappgateusbtreadmill::GetKcalFromPacket(after), 100.0) << pair[1];
+    }
 }
 
 TEST(TrxAppGateUsTreadmillParserTest, MatchesCapturedFlowFitnessDeviceName) {
