@@ -9859,7 +9859,8 @@ import AndroidStatusBar 1.0
                         Label {
                             Layout.columnSpan: parent.stackedRow ? parent.columns : 1
                             text: qsTr("iOS Live Activity Left Metric (treadmill):")
-                            wrapMode: window.labelWrap
+                            // not labelWrap: the classic look cut "(treadmill)" off, and the row read as the one for all machines
+                            wrapMode: Text.WordWrap
                             Layout.fillWidth: true
                         }
                         ValueComboBox {
@@ -9885,7 +9886,7 @@ import AndroidStatusBar 1.0
                         Label {
                             Layout.columnSpan: parent.stackedRow ? parent.columns : 1
                             text: qsTr("iOS Live Activity Right Metric (treadmill):")
-                            wrapMode: window.labelWrap
+                            wrapMode: Text.WordWrap
                             Layout.fillWidth: true
                         }
                         ValueComboBox {
@@ -9965,7 +9966,7 @@ import AndroidStatusBar 1.0
                         Label {
                             Layout.columnSpan: parent.stackedRow ? parent.columns : 1
                             text: qsTr("Android Live Update Metric (treadmill):")
-                            wrapMode: window.labelWrap
+                            wrapMode: Text.WordWrap
                             Layout.fillWidth: true
                         }
                         ValueComboBox {
