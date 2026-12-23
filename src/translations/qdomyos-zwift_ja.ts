@@ -7134,6 +7134,18 @@ QZ がこの値を変更することを許可しますか？
         <translation>Android 16 以降: トレッドミルでは、ステータスバーのチップに「Live Update の指標 (Android)」の代わりにこの指標を表示します。既定値は総走行距離です。</translation>
     </message>
     <message>
+        <source>iOS Live Activity Left Metric (treadmill):</source>
+        <translation>トレッドミルのライブアクティビティ左メトリック (iOS):</translation>
+    </message>
+    <message>
+        <source>iOS Live Activity Right Metric (treadmill):</source>
+        <translation>トレッドミルのライブアクティビティ右メトリック (iOS):</translation>
+    </message>
+    <message>
+        <source>iOS only: on a treadmill, these two metrics are shown in the compact Dynamic Island bar instead of iOS Live Activity Left Metric and iOS Live Activity Right Metric. Default is Heart Rate on the left and Odometer on the right.</source>
+        <translation>iOSのみ：トレッドミルでは、コンパクトなDynamic Islandバーに「iOSライブアクティビティ左メトリック」と「iOSライブアクティビティ右メトリック」の代わりにこの2つのメトリクスを表示します。デフォルトは左に心拍数、右に総走行距離です。</translation>
+    </message>
+    <message>
         <source>Minimum speed for Peloton walking sessions. Set to 0 to disable. Applied to all speed targets in walking workouts.</source>
         <translation>Pelotonウォーキングセッションの最低速度です。0に設定すると無効になります。ウォーキングワークアウトのすべての目標速度に適用されます。</translation>
     </message>

@@ -8854,6 +8854,18 @@ Default: A = -0.96, B = 1.33</source>
         <translation>Android 16 і новіші: на біговій доріжці значок у рядку стану виводить цей показник замість «Показник Live Update (Android)». За замовчуванням – пробіг.</translation>
     </message>
     <message>
+        <source>iOS Live Activity Left Metric (treadmill):</source>
+        <translation>Лівий показник Live Activity для доріжки (iOS):</translation>
+    </message>
+    <message>
+        <source>iOS Live Activity Right Metric (treadmill):</source>
+        <translation>Правий показник Live Activity для доріжки (iOS):</translation>
+    </message>
+    <message>
+        <source>iOS only: on a treadmill, these two metrics are shown in the compact Dynamic Island bar instead of iOS Live Activity Left Metric and iOS Live Activity Right Metric. Default is Heart Rate on the left and Odometer on the right.</source>
+        <translation>Лише iOS: на біговій доріжці компактна панель Dynamic Island виводить ці два показники замість «Лівий показник Live Activity (iOS)» і «Правий показник Live Activity (iOS)». Типово – пульс ліворуч і пробіг праворуч.</translation>
+    </message>
+    <message>
         <source>Manual</source>
         <translation>Вручну</translation>
     </message>

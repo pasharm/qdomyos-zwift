@@ -7663,6 +7663,18 @@ Please enter it below:</source>
         <translation>Android 16 والإصدارات الأحدث: على المشاية يُعرض هذا المقياس في شريحة شريط الحالة بدلاً من «مقياس Live Update (Android)». الافتراضي: المسافة الإجمالية.</translation>
     </message>
     <message>
+        <source>iOS Live Activity Left Metric (treadmill):</source>
+        <translation>مقياس Live Activity الأيسر للمشاية (iOS):</translation>
+    </message>
+    <message>
+        <source>iOS Live Activity Right Metric (treadmill):</source>
+        <translation>مقياس Live Activity الأيمن للمشاية (iOS):</translation>
+    </message>
+    <message>
+        <source>iOS only: on a treadmill, these two metrics are shown in the compact Dynamic Island bar instead of iOS Live Activity Left Metric and iOS Live Activity Right Metric. Default is Heart Rate on the left and Odometer on the right.</source>
+        <translation>iOS فقط: على المشاية يُعرض هذان المقياسان في شريط Dynamic Island المصغّر بدلاً من «iOS Live Activity Left Metric» و«iOS Live Activity Right Metric». الافتراضي: معدل ضربات القلب على اليسار والمسافة الإجمالية على اليمين.</translation>
+    </message>
+    <message>
         <source>Strava Treadmill Tag</source>
         <translation type="unfinished"></translation>
     </message>

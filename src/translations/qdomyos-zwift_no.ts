@@ -7889,6 +7889,18 @@ Skriv den inn nedenfor:</translation>
         <translation>Android 16 og nyere: på en tredemølle viser brikken i statuslinjen denne målingen i stedet for «Live Update-måling (Android)». Standard er total distanse.</translation>
     </message>
     <message>
+        <source>iOS Live Activity Left Metric (treadmill):</source>
+        <translation>iOS Live Activity, venstre måleverdi for tredemølle:</translation>
+    </message>
+    <message>
+        <source>iOS Live Activity Right Metric (treadmill):</source>
+        <translation>iOS Live Activity, høyre måleverdi for tredemølle:</translation>
+    </message>
+    <message>
+        <source>iOS only: on a treadmill, these two metrics are shown in the compact Dynamic Island bar instead of iOS Live Activity Left Metric and iOS Live Activity Right Metric. Default is Heart Rate on the left and Odometer on the right.</source>
+        <translation>Bare iOS: på en tredemølle viser den kompakte Dynamic Island-linjen disse to måleverdiene i stedet for «iOS Live Activity, venstre måleverdi» og «iOS Live Activity, høyre måleverdi». Standard: puls til venstre og total distanse til høyre.</translation>
+    </message>
+    <message>
         <source>Strava Treadmill Tag</source>
         <translation>Strava-merke for tredemølle</translation>
     </message>

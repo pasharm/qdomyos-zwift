@@ -8702,6 +8702,18 @@ NOTE IMPORTANTI:
         <translation>Android 16 e successivi: su un tapis roulant il chip nella barra di stato mostra questa metrica invece di «Metrica Live Update (Android)». Predefinito: distanza.</translation>
     </message>
     <message>
+        <source>iOS Live Activity Left Metric (treadmill):</source>
+        <translation>Metrica sinistra Attività Live per tapis roulant (iOS):</translation>
+    </message>
+    <message>
+        <source>iOS Live Activity Right Metric (treadmill):</source>
+        <translation>Metrica destra Attività Live per tapis roulant (iOS):</translation>
+    </message>
+    <message>
+        <source>iOS only: on a treadmill, these two metrics are shown in the compact Dynamic Island bar instead of iOS Live Activity Left Metric and iOS Live Activity Right Metric. Default is Heart Rate on the left and Odometer on the right.</source>
+        <translation>Solo iOS: su un tapis roulant la barra compatta Dynamic Island mostra queste due metriche invece di «iOS Attività Live Metrica Sinistra» e «Metrica Destra Attività Live iOS». Predefinito: frequenza cardiaca a sinistra e distanza a destra.</translation>
+    </message>
+    <message>
         <source>Inclination Delay:</source>
         <translation>Inclinazione Ritardo:</translation>
     </message>

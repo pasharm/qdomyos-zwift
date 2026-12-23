@@ -7663,6 +7663,18 @@ Please enter it below:</source>
         <translation>Android 16 e posterior: em uma esteira, o chip da barra de status mostra esta métrica em vez de “Android Live Update Metric”. Padrão: odômetro.</translation>
     </message>
     <message>
+        <source>iOS Live Activity Left Metric (treadmill):</source>
+        <translation>Métrica esquerda da Live Activity para esteira (iOS):</translation>
+    </message>
+    <message>
+        <source>iOS Live Activity Right Metric (treadmill):</source>
+        <translation>Métrica direita da Live Activity para esteira (iOS):</translation>
+    </message>
+    <message>
+        <source>iOS only: on a treadmill, these two metrics are shown in the compact Dynamic Island bar instead of iOS Live Activity Left Metric and iOS Live Activity Right Metric. Default is Heart Rate on the left and Odometer on the right.</source>
+        <translation>Somente iOS: em uma esteira, a barra compacta da Dynamic Island mostra estas duas métricas em vez de “iOS Live Activity Left Metric” e “iOS Live Activity Right Metric”. Padrão: frequência cardíaca à esquerda e odômetro à direita.</translation>
+    </message>
+    <message>
         <source>Strava Treadmill Tag</source>
         <translation type="unfinished"></translation>
     </message>

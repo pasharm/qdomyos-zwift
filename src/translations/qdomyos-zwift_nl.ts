@@ -7937,6 +7937,18 @@ Voer de code hieronder in:</translation>
         <translation>Android 16 en nieuwer: op een loopband toont de chip in de statusbalk deze meetwaarde in plaats van “Live Update-meetwaarde (Android)”. Standaard is totale afstand.</translation>
     </message>
     <message>
+        <source>iOS Live Activity Left Metric (treadmill):</source>
+        <translation>Linker waarde Live Activity voor loopband (iOS):</translation>
+    </message>
+    <message>
+        <source>iOS Live Activity Right Metric (treadmill):</source>
+        <translation>Rechter waarde Live Activity voor loopband (iOS):</translation>
+    </message>
+    <message>
+        <source>iOS only: on a treadmill, these two metrics are shown in the compact Dynamic Island bar instead of iOS Live Activity Left Metric and iOS Live Activity Right Metric. Default is Heart Rate on the left and Odometer on the right.</source>
+        <translation>Alleen iOS: op een loopband toont de compacte Dynamic Island-balk deze twee waarden in plaats van “Linker waarde Live Activity (iOS)” en “Rechter waarde Live Activity (iOS)”. Standaard: hartslag links en totale afstand rechts.</translation>
+    </message>
+    <message>
         <source>Strava Treadmill Tag</source>
         <translation>Strava-label loopband</translation>
     </message>

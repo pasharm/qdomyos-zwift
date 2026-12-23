@@ -7717,6 +7717,18 @@ Please enter it below:</source>
         <translation>Android 16 και νεότερα: σε διάδρομο, το chip της γραμμής κατάστασης δείχνει αυτή τη μέτρηση αντί για «Μέτρηση Live Update (Android)». Προεπιλογή: συνολική απόσταση.</translation>
     </message>
     <message>
+        <source>iOS Live Activity Left Metric (treadmill):</source>
+        <translation>Αριστερή μέτρηση Ζωντανής δραστηριότητας για διάδρομο (iOS):</translation>
+    </message>
+    <message>
+        <source>iOS Live Activity Right Metric (treadmill):</source>
+        <translation>Δεξιά μέτρηση Ζωντανής δραστηριότητας για διάδρομο (iOS):</translation>
+    </message>
+    <message>
+        <source>iOS only: on a treadmill, these two metrics are shown in the compact Dynamic Island bar instead of iOS Live Activity Left Metric and iOS Live Activity Right Metric. Default is Heart Rate on the left and Odometer on the right.</source>
+        <translation>Μόνο iOS: σε διάδρομο, η συμπτυγμένη γραμμή Dynamic Island δείχνει αυτές τις δύο μετρήσεις αντί για «Αριστερή μέτρηση Ζωντανής δραστηριότητας (iOS)» και «Δεξιά μέτρηση Ζωντανής δραστηριότητας (iOS)». Προεπιλογή: καρδιακοί παλμοί αριστερά και συνολική απόσταση δεξιά.</translation>
+    </message>
+    <message>
         <source>Strava Treadmill Tag</source>
         <translation>Ετικέτα διαδρόμου Strava</translation>
     </message>

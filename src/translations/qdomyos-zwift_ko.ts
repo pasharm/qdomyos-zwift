@@ -7937,6 +7937,18 @@ Please enter it below:</source>
         <translation>Android 16 이상: 트레드밀에서는 상태 표시줄 칩에 “Live Update 지표 (Android)” 대신 이 지표가 표시됩니다. 기본값은 총 거리입니다.</translation>
     </message>
     <message>
+        <source>iOS Live Activity Left Metric (treadmill):</source>
+        <translation>트레드밀 iOS 실시간 현황 왼쪽 지표:</translation>
+    </message>
+    <message>
+        <source>iOS Live Activity Right Metric (treadmill):</source>
+        <translation>트레드밀 iOS 실시간 현황 오른쪽 지표:</translation>
+    </message>
+    <message>
+        <source>iOS only: on a treadmill, these two metrics are shown in the compact Dynamic Island bar instead of iOS Live Activity Left Metric and iOS Live Activity Right Metric. Default is Heart Rate on the left and Odometer on the right.</source>
+        <translation>iOS 전용: 트레드밀에서는 간략한 Dynamic Island 막대에 “iOS 실시간 현황 왼쪽 지표”와 “iOS 실시간 현황 오른쪽 지표” 대신 이 두 지표가 표시됩니다. 기본값: 왼쪽 심박수, 오른쪽 총 거리.</translation>
+    </message>
+    <message>
         <source>Strava Treadmill Tag</source>
         <translation>Strava 트레드밀 태그</translation>
     </message>

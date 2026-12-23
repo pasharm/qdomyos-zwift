@@ -7111,6 +7111,18 @@ No: QZ turns on Without Wheel Diameter Protocol (Settings &gt; Bike Options &gt;
         <translation>Android 16 及更高版本：在跑步机上，状态栏胶囊显示此指标，而不是“Live Update 指标 (Android)”。默认为里程。</translation>
     </message>
     <message>
+        <source>iOS Live Activity Left Metric (treadmill):</source>
+        <translation>跑步机的 iOS 实时活动左侧指标：</translation>
+    </message>
+    <message>
+        <source>iOS Live Activity Right Metric (treadmill):</source>
+        <translation>跑步机的 iOS 实时活动右侧指标：</translation>
+    </message>
+    <message>
+        <source>iOS only: on a treadmill, these two metrics are shown in the compact Dynamic Island bar instead of iOS Live Activity Left Metric and iOS Live Activity Right Metric. Default is Heart Rate on the left and Odometer on the right.</source>
+        <translation>仅限 iOS：在跑步机上，紧凑型灵动岛栏显示这两个指标，而不是“iOS 实时活动左侧指标”和“iOS 实时活动右侧指标”。默认是左侧心率，右侧里程表。</translation>
+    </message>
+    <message>
         <source>Please choose a color</source>
         <translation>请选择一个颜色</translation>
     </message>

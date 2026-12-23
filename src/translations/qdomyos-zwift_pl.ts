@@ -7937,6 +7937,18 @@ Wprowadź go poniżej:</translation>
         <translation>Android 16 i nowsze: na bieżni chip na pasku stanu pokazuje ten wskaźnik zamiast „Wskaźnik Live Update (Android)”. Domyślnie przebieg.</translation>
     </message>
     <message>
+        <source>iOS Live Activity Left Metric (treadmill):</source>
+        <translation>Lewy wskaźnik Live Activity dla bieżni (iOS):</translation>
+    </message>
+    <message>
+        <source>iOS Live Activity Right Metric (treadmill):</source>
+        <translation>Prawy wskaźnik Live Activity dla bieżni (iOS):</translation>
+    </message>
+    <message>
+        <source>iOS only: on a treadmill, these two metrics are shown in the compact Dynamic Island bar instead of iOS Live Activity Left Metric and iOS Live Activity Right Metric. Default is Heart Rate on the left and Odometer on the right.</source>
+        <translation>Tylko iOS: na bieżni kompaktowy pasek Dynamic Island pokazuje te dwa wskaźniki zamiast „Lewy wskaźnik funkcji Live Activity w iOS” i „Prawy wskaźnik funkcji Live Activity w iOS”. Domyślnie po lewej tętno, a po prawej przebieg.</translation>
+    </message>
+    <message>
         <source>Strava Treadmill Tag</source>
         <translation>Tag bieżni Strava</translation>
     </message>

@@ -7717,6 +7717,18 @@ Masukkan kode di bawah:</translation>
         <translation>Android 16 dan yang lebih baru: pada treadmill, chip di bilah status menampilkan metrik ini, bukan “Metrik Live Update (Android)”. Bawaan: jarak total.</translation>
     </message>
     <message>
+        <source>iOS Live Activity Left Metric (treadmill):</source>
+        <translation>Metrik kiri Live Activity untuk treadmill (iOS):</translation>
+    </message>
+    <message>
+        <source>iOS Live Activity Right Metric (treadmill):</source>
+        <translation>Metrik kanan Live Activity untuk treadmill (iOS):</translation>
+    </message>
+    <message>
+        <source>iOS only: on a treadmill, these two metrics are shown in the compact Dynamic Island bar instead of iOS Live Activity Left Metric and iOS Live Activity Right Metric. Default is Heart Rate on the left and Odometer on the right.</source>
+        <translation>Khusus iOS: pada treadmill, bilah ringkas Dynamic Island menampilkan dua metrik ini, bukan “Metrik kiri Live Activity iOS” dan “Metrik kanan Live Activity iOS”. Bawaan: detak jantung di kiri dan jarak total di kanan.</translation>
+    </message>
+    <message>
         <source>Strava Treadmill Tag</source>
         <translation>Tag treadmill Strava</translation>
     </message>

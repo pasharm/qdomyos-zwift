@@ -7663,6 +7663,18 @@ Please enter it below:</source>
         <translation>Android 16 और नए: ट्रेडमिल पर स्टेटस बार की चिप “Live Update मीट्रिक (Android)” की जगह यह मीट्रिक दिखाती है। डिफ़ॉल्ट: कुल दूरी।</translation>
     </message>
     <message>
+        <source>iOS Live Activity Left Metric (treadmill):</source>
+        <translation>ट्रेडमिल के लिए Live Activity की बाईं मीट्रिक (iOS):</translation>
+    </message>
+    <message>
+        <source>iOS Live Activity Right Metric (treadmill):</source>
+        <translation>ट्रेडमिल के लिए Live Activity की दाईं मीट्रिक (iOS):</translation>
+    </message>
+    <message>
+        <source>iOS only: on a treadmill, these two metrics are shown in the compact Dynamic Island bar instead of iOS Live Activity Left Metric and iOS Live Activity Right Metric. Default is Heart Rate on the left and Odometer on the right.</source>
+        <translation>केवल iOS: ट्रेडमिल पर कॉम्पैक्ट Dynamic Island बार “iOS Live Activity Left Metric” और “iOS Live Activity Right Metric” की जगह ये दो मीट्रिक दिखाता है। डिफ़ॉल्ट: बाईं ओर हृदय गति और दाईं ओर कुल दूरी।</translation>
+    </message>
+    <message>
         <source>Strava Treadmill Tag</source>
         <translation type="unfinished"></translation>
     </message>

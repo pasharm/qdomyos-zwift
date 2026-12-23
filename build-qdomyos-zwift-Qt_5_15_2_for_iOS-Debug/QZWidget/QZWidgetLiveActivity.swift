@@ -49,10 +49,20 @@ private func compactMetricStyle(for metric: String) -> CompactMetricStyle {
     }
 }
 
+// The compact values are whole numbers; the distance comes with the state in meters: two decimals in the unit of the
+// user, as in the expanded view, else the first half kilometer would be "0"
+@available(iOS 16.1, *)
+private func compactMetricText(for metric: String, value: Int,
+                               context: ActivityViewContext<QZWorkoutAttributes>) -> String {
+    guard metric == "Odometer" else { return "\(value)" }
+    let distanceKm = context.state.distance / 1000.0
+    return String(format: "%.2f", context.attributes.useMiles ? distanceKm * 0.621371 : distanceKm)
+}
+
 @available(iOS 16.1, *)
 private struct CompactMetricView: View {
     let metric: String
-    let value: Int
+    let text: String
 
     var body: some View {
         let style = compactMetricStyle(for: metric)
@@ -60,7 +70,7 @@ private struct CompactMetricView: View {
         HStack(spacing: 2) {
             Image(systemName: style.icon)
                 .foregroundColor(style.color)
-            Text("\(value)")
+            Text(text)
                 .font(.caption2)
         }
     }
@@ -116,9 +126,13 @@ struct QZWidgetLiveActivity: Widget {
                     .padding(.horizontal)
                 }
             } compactLeading: {
-                CompactMetricView(metric: context.state.compactLeadingMetric, value: context.state.compactLeadingValue)
+                CompactMetricView(metric: context.state.compactLeadingMetric,
+                                  text: compactMetricText(for: context.state.compactLeadingMetric,
+                                                          value: context.state.compactLeadingValue, context: context))
             } compactTrailing: {
-                CompactMetricView(metric: context.state.compactTrailingMetric, value: context.state.compactTrailingValue)
+                CompactMetricView(metric: context.state.compactTrailingMetric,
+                                  text: compactMetricText(for: context.state.compactTrailingMetric,
+                                                          value: context.state.compactTrailingValue, context: context))
             } minimal: {
                 // Minimal view (when multiple activities)
                 Image(systemName: "figure.run")

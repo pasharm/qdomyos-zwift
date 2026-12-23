@@ -7663,6 +7663,18 @@ Please enter it below:</source>
         <translation>Android 16 ומעלה: בהליכון, השבב בשורת המצב מציג את המדד הזה במקום «מדד Live Update (Android)». ברירת המחדל: מרחק כולל.</translation>
     </message>
     <message>
+        <source>iOS Live Activity Left Metric (treadmill):</source>
+        <translation>מדד שמאלי של Live Activity להליכון (iOS):</translation>
+    </message>
+    <message>
+        <source>iOS Live Activity Right Metric (treadmill):</source>
+        <translation>מדד ימני של Live Activity להליכון (iOS):</translation>
+    </message>
+    <message>
+        <source>iOS only: on a treadmill, these two metrics are shown in the compact Dynamic Island bar instead of iOS Live Activity Left Metric and iOS Live Activity Right Metric. Default is Heart Rate on the left and Odometer on the right.</source>
+        <translation>iOS בלבד: בהליכון, הסרגל הקומפקטי של Dynamic Island מציג את שני המדדים האלה במקום «iOS Live Activity Left Metric» ו-«iOS Live Activity Right Metric». ברירת המחדל: דופק משמאל ומרחק כולל מימין.</translation>
+    </message>
+    <message>
         <source>Strava Treadmill Tag</source>
         <translation type="unfinished"></translation>
     </message>

@@ -7717,6 +7717,18 @@ Vui lòng nhập mã bên dưới:</translation>
         <translation>Android 16 trở lên: trên máy chạy bộ, chip trên thanh trạng thái hiển thị chỉ số này thay cho Chỉ số Live Update (Android). Mặc định là tổng quãng đường.</translation>
     </message>
     <message>
+        <source>iOS Live Activity Left Metric (treadmill):</source>
+        <translation>Chỉ số trái của Hoạt động trực tiếp cho máy chạy bộ (iOS):</translation>
+    </message>
+    <message>
+        <source>iOS Live Activity Right Metric (treadmill):</source>
+        <translation>Chỉ số phải của Hoạt động trực tiếp cho máy chạy bộ (iOS):</translation>
+    </message>
+    <message>
+        <source>iOS only: on a treadmill, these two metrics are shown in the compact Dynamic Island bar instead of iOS Live Activity Left Metric and iOS Live Activity Right Metric. Default is Heart Rate on the left and Odometer on the right.</source>
+        <translation>Chỉ iOS: trên máy chạy bộ, thanh Dynamic Island thu gọn hiển thị hai chỉ số này thay cho “Chỉ số trái của Hoạt động trực tiếp (iOS)” và “Chỉ số phải của Hoạt động trực tiếp (iOS)”. Mặc định: nhịp tim bên trái và tổng quãng đường bên phải.</translation>
+    </message>
+    <message>
         <source>Strava Treadmill Tag</source>
         <translation>Thẻ máy chạy bộ Strava</translation>
     </message>

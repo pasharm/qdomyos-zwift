@@ -7717,6 +7717,18 @@ Please enter it below:</source>
         <translation>Android 16 ขึ้นไป: บนลู่วิ่ง ชิปบนแถบสถานะจะ​แสดงค่านี้แทน “ค่าที่แสดงใน Live Update (Android)” ค่าเริ่มต้นคือ​ระยะทางรวม</translation>
     </message>
     <message>
+        <source>iOS Live Activity Left Metric (treadmill):</source>
+        <translation>ค่าด้านซ้ายของ Live Activity สำหรับลู่วิ่ง (iOS):</translation>
+    </message>
+    <message>
+        <source>iOS Live Activity Right Metric (treadmill):</source>
+        <translation>ค่าด้านขวาของ Live Activity สำหรับลู่วิ่ง (iOS):</translation>
+    </message>
+    <message>
+        <source>iOS only: on a treadmill, these two metrics are shown in the compact Dynamic Island bar instead of iOS Live Activity Left Metric and iOS Live Activity Right Metric. Default is Heart Rate on the left and Odometer on the right.</source>
+        <translation>เฉพาะ iOS: บนลู่วิ่ง แถบ Dynamic Island แบบย่อจะ​แสดงสองค่านี้แทน “ค่าด้านซ้ายของ Live Activity (iOS)” และ “ค่าด้านขวาของ Live Activity (iOS)” ค่าเริ่มต้นคืออัตรา​การเต้นของหัวใจ​ทางซ้ายและ​ระยะทางรวม​ทางขวา</translation>
+    </message>
+    <message>
         <source>Strava Treadmill Tag</source>
         <translation>แท็กลู่วิ่งของ Strava</translation>
     </message>

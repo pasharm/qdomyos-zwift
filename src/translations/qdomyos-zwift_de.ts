@@ -8870,6 +8870,18 @@ Standard: A = -0.96, B = 1.33</translation>
         <translation>Android 16 und neuer: Auf einem Laufband zeigt der Chip in der Statusleiste diese Metrik statt „Android Live Update-Metrik“. Standard ist der Kilometerzähler.</translation>
     </message>
     <message>
+        <source>iOS Live Activity Left Metric (treadmill):</source>
+        <translation>iOS Live Activity Linke Metrik (Laufband):</translation>
+    </message>
+    <message>
+        <source>iOS Live Activity Right Metric (treadmill):</source>
+        <translation>iOS Live Activity Rechte Metrik (Laufband):</translation>
+    </message>
+    <message>
+        <source>iOS only: on a treadmill, these two metrics are shown in the compact Dynamic Island bar instead of iOS Live Activity Left Metric and iOS Live Activity Right Metric. Default is Heart Rate on the left and Odometer on the right.</source>
+        <translation>Nur iOS: Auf einem Laufband zeigt die kompakte Dynamic Island Leiste diese zwei Metriken statt „iOS Live Activity Linke Metrik“ und „iOS Live Activity Rechte Metrik“. Standardmäßig ist links die Herzfrequenz und rechts der Kilometerzähler.</translation>
+    </message>
+    <message>
         <source>Manual</source>
         <translation>Manuell</translation>
     </message>

@@ -7717,6 +7717,18 @@ Introdu-l mai jos:</translation>
         <translation>Android 16 și versiunile ulterioare: pe o bandă de alergare, cipul din bara de stare afișează această metrică în locul „Metrică Live Update (Android)”. Implicit: distanța totală.</translation>
     </message>
     <message>
+        <source>iOS Live Activity Left Metric (treadmill):</source>
+        <translation>Indicator stânga Live Activity pentru bandă de alergare (iOS):</translation>
+    </message>
+    <message>
+        <source>iOS Live Activity Right Metric (treadmill):</source>
+        <translation>Indicator dreapta Live Activity pentru bandă de alergare (iOS):</translation>
+    </message>
+    <message>
+        <source>iOS only: on a treadmill, these two metrics are shown in the compact Dynamic Island bar instead of iOS Live Activity Left Metric and iOS Live Activity Right Metric. Default is Heart Rate on the left and Odometer on the right.</source>
+        <translation>Doar iOS: pe o bandă de alergare, bara compactă Dynamic Island afișează acești doi indicatori în locul „Indicator stânga Live Activity (iOS)” și „Indicator dreapta Live Activity (iOS)”. Implicit: pulsul în stânga și distanța totală în dreapta.</translation>
+    </message>
+    <message>
         <source>Strava Treadmill Tag</source>
         <translation>Etichetă bandă de alergare Strava</translation>
     </message>

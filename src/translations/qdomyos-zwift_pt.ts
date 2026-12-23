@@ -8874,6 +8874,18 @@ Padrão: A = -0.96, B = 1.33</translation>
         <translation>Android 16 e posterior: numa passadeira, o chip da barra de estado mostra esta métrica em vez de «Métrica do Live Update (Android)». Predefinição: odômetro.</translation>
     </message>
     <message>
+        <source>iOS Live Activity Left Metric (treadmill):</source>
+        <translation>Métrica Esquerda da Atividade ao Vivo para passadeira (iOS):</translation>
+    </message>
+    <message>
+        <source>iOS Live Activity Right Metric (treadmill):</source>
+        <translation>Métrica Direita da Atividade ao Vivo para passadeira (iOS):</translation>
+    </message>
+    <message>
+        <source>iOS only: on a treadmill, these two metrics are shown in the compact Dynamic Island bar instead of iOS Live Activity Left Metric and iOS Live Activity Right Metric. Default is Heart Rate on the left and Odometer on the right.</source>
+        <translation>Apenas iOS: numa passadeira, a barra compacta da Dynamic Island mostra estas duas métricas em vez de «Métrica Esquerda da Atividade ao Vivo (iOS)» e «Métrica Direita da Atividade ao Vivo (iOS)». Predefinição: frequência cardíaca à esquerda e odômetro à direita.</translation>
+    </message>
+    <message>
         <source>Manual</source>
         <translation>Manual</translation>
     </message>
