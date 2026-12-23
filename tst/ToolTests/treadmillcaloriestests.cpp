@@ -1,5 +1,6 @@
 #include <gtest/gtest.h>
 
+#include "devices/treadmill.h"
 #include "devices/treadmillcalories.h"
 #include "metric.h"
 
@@ -205,4 +206,11 @@ TEST(TreadmillCalories, ASourceThatResetsTakesNothingAway) {
     s.legacy = 0; // console counter restarted
     s.kcal += s.calories.tick(tick(1.0, 5.0, 0.0, false, s.legacy));
     EXPECT_NEAR(s.kcal.value(), 60.0, 1e-9);
+}
+
+TEST(TreadmillPower, NoNegativePowerDownhill) {
+    EXPECT_EQ(treadmill::wattsCalc(75.0, 10.0, 4.0), 226);
+    EXPECT_EQ(treadmill::wattsCalc(75.0, 10.0, -2.0), 182);
+    EXPECT_EQ(treadmill::wattsCalc(75.0, 1.0, -3.0), 0);
+    EXPECT_EQ(treadmill::wattsCalc(75.0, 2.0, -6.0), 0);
 }
