@@ -1791,6 +1791,7 @@ void homeform::floatingOpen() {
         QAndroidJniObject::callStaticMethod<void>("org/cagnulen/qdomyoszwift/FloatingHandler", "hide", "()V");
         floating_open = false;
     }
+    emit floatingWindowOpenChanged(floating_open);
 #endif
 }
 
