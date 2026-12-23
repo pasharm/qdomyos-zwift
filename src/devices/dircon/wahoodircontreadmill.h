@@ -84,9 +84,6 @@ private:
     double lastSpeed;
     double lastInclination;
 
-    // The treadmill reports its own power: keep it instead of the estimate from speed and inclination
-    bool wattsFromConsole = false;
-
     // FTMS characteristic UUIDs
     static const quint16 UUID_FTMS_SERVICE = 0x1826;
     static const quint16 UUID_TREADMILL_DATA = 0x2ACD;
@@ -110,7 +107,6 @@ private:
     void init();
     void forceSpeed(double speed);
     void forceInclination(double inclination);
-    uint16_t watts(double weight) override;
 
     // FTMS protocol helpers
     void parseTreadmillData(const QByteArray &value);

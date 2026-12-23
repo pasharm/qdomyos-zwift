@@ -502,24 +502,11 @@ void wahoodircontreadmill::parseTreadmillData(const QByteArray &value) {
         index += 2;
     }
 
-    // Force on Belt (skip) and Power Output (one flag)
+    // Force on Belt and Power Output (one flag). Not used, as in the other FTMS treadmills: after a new inclination
+    // the heart rate zone control looks for the speed that keeps the power with the formula of QZ, so the power has to
+    // come from the same formula
     if (Flags.forceAndPower && index + 3 < value.length()) {
-        index += 2;
-        const int16_t power =
-            (int16_t)((uint16_t)(((uint8_t)value.at(index + 1)) << 8) | (uint8_t)value.at(index));
-        if (power >= 0 && power != 0x7FFF && // 0x7FFF: data not available
-            settings.value(QZSettings::power_sensor_name, QZSettings::default_power_sensor_name)
-                .toString()
-                .startsWith(QStringLiteral("Disabled"))) {
-            if (power > 0) { // some consoles have the field but always send 0: keep the estimate
-                wattsFromConsole = true;
-            }
-            if (wattsFromConsole) {
-                m_watt = power;
-            }
-        }
-        index += 2;
-        emit debug(QStringLiteral("Current Watt: ") + QString::number(m_watt.value()));
+        index += 4;
     }
 
     // Without calories from the console work them out from the power, as the other FTMS treadmills do
@@ -596,13 +583,15 @@ void wahoodircontreadmill::changeSpeed(double speed) {
         return;
     }
 
-    // The power following runs from update_metrics(). This driver writes the speed at once, without the speed
-    // limits and Auto Resistance of treadmill::changeSpeed(), so the power following has no effect here
+    // The power following runs from update_metrics(). This driver writes the speed at once, without the checks of
+    // treadmill::changeSpeed() (Auto Resistance and others), so the power following has no effect here
     if (callingFromFollowPower) {
         return;
     }
 
-    forceSpeed(speed);
+    QSettings settings;
+    forceSpeed(qMin(speed, settings.value(QZSettings::treadmill_speed_max, QZSettings::default_treadmill_speed_max)
+                               .toDouble()));
 }
 
 void wahoodircontreadmill::changeInclination(double grade, double percentage) {
@@ -668,20 +657,13 @@ void wahoodircontreadmill::forceInclination(double inclination) {
                        false, false);
 }
 
-uint16_t wahoodircontreadmill::watts(double weight) {
-    if (wattsFromConsole) {
-        return m_watt.value();
-    }
-    return treadmill::watts(weight);
-}
-
 void wahoodircontreadmill::update() {
     if (!isConnected || !initDone) {
         return;
     }
 
-    // The Wi-Fi can drop without closing the connection: with no data for 10 s while moving the session stands
-    // still, and it catches up if the data comes back. In pause or at speed 0 a machine may simply send nothing
+    // The Wi-Fi can drop without closing the connection: with no data for 10 s while moving the elapsed time
+    // stands still, and it catches up if the data comes back. In pause or at speed 0 a machine may send nothing
     if (!paused && currentSpeed().value() > 0 && lastRefreshCharacteristicChanged.isValid() &&
         lastRefreshCharacteristicChanged.secsTo(QDateTime::currentDateTime()) >= 10) {
         return;
@@ -690,7 +672,7 @@ void wahoodircontreadmill::update() {
     // The speed and the inclination come from notifications; the elapsed time, METs, elevation gain and the
     // iOS Live Activity are updated here
     QSettings settings;
-    update_metrics(!wattsFromConsole && !powerReceivedFromPowerSensor,
+    update_metrics(!powerReceivedFromPowerSensor,
                    watts(settings.value(QZSettings::weight, QZSettings::default_weight).toFloat()));
 }
 
