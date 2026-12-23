@@ -57,6 +57,8 @@ public:
     bool ergModeSupportedAvailableBySoftware() override { return true; }
 
 private:
+    friend class DirconLoopbackTestSuite;
+
     // Device information
     DirconDeviceInfo deviceInfo;
 
