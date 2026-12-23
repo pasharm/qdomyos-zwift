@@ -13,6 +13,7 @@ SUMMARY line and exit code by the library (tools/ios/iosnav.py).
 import os
 import subprocess
 import sys
+import threading
 import time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -61,6 +62,43 @@ def closer(label):
         swipe("up")
 
 
+def record_start(path):
+    """Start `simctl io recordVideo` (code of ios_t645.py, T-645); the process, None when it did not start in 60 s."""
+    rec = subprocess.Popen(["xcrun", "simctl", "io", UDID, "recordVideo", "--codec", "h264", "--force", path],
+                           stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+    lines = []
+
+    def read():
+        for line in rec.stdout:
+            lines.append(line.strip())
+
+    threading.Thread(target=read, daemon=True).start()
+    t_end = time.time() + 60
+    while time.time() < t_end and rec.poll() is None and not any("started" in x.lower() for x in lines):
+        time.sleep(0.2)
+    for line in lines:
+        say("recordVideo: " + line[-200:])
+    rec.lines = lines
+    if not any("started" in x.lower() for x in lines):
+        say("recordVideo did not start")
+        rec.kill()
+        return None
+    return rec
+
+
+def record_stop(rec):
+    """recordVideo writes the file on SIGINT (ios_t537.py). True - it ended by itself, the file is whole."""
+    rec.send_signal(2)
+    try:
+        rec.wait(timeout=60)
+    except subprocess.TimeoutExpired:
+        rec.kill()
+        say("recordVideo did not stop")
+        return False
+    say("recordVideo stop: " + " | ".join(rec.lines[-3:])[-300:])
+    return True
+
+
 def island_video():
     """The app, the home button, the island: one video. recordVideo writes the file on SIGINT and loses some seconds of
     the end (notes/ios-simulator-ci-2026-10-22.md), so it runs longer than needed."""
@@ -70,25 +108,21 @@ def island_video():
         return False
     time.sleep(60)
     video = f"{OUT}/{PREFIX}-island.mov"
-    rec = subprocess.Popen(["xcrun", "simctl", "io", UDID, "recordVideo", "--codec", "h264", "--force", video],
-                           stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+    rec = record_start(video)
+    if rec is None:
+        return False
     time.sleep(10)
     code, _, err = idb("ui", "button", "HOME")
     say("HOME button: code", code, (err or "").strip()[-300:])
     time.sleep(45)
-    rec.send_signal(2)
-    try:
-        say("recordVideo:", rec.communicate(timeout=60)[0].strip()[-300:])
-    except subprocess.TimeoutExpired:
-        rec.kill()
-        say("recordVideo did not stop")
+    stopped = record_stop(rec)
     shot("island", with_tree=False)
     size = os.path.getsize(video) if os.path.exists(video) else 0
     say(f"video {video}: {size} bytes")
     r = subprocess.run(["xcrun", "simctl", "launch", UDID, os.environ["BID"]], capture_output=True, text=True,
                        errors="replace")
     say("back to QZ:", r.returncode, (r.stdout + r.stderr).strip()[-300:])
-    return code == 0 and size > 50000 and wait_for("Speed (km/h): 5.0", 400)
+    return stopped and code == 0 and size > 50000 and wait_for("Speed (km/h): 5.0", 400)
 
 
 def on_screen(t, label):
@@ -115,6 +149,11 @@ if ok:
     closer(row)
     brought = bring(row, low=0.5, tries=14)
     shot("rows")
+    if not brought:
+        # an old y in the tree (T-760, lesson 6): the check stays red, the frames may still show the labels
+        for _ in range(5):
+            swipe("up")
+            shot("rows-more", with_tree=False)
     t = tree()
     page("the old pair on the page", find_in(t, OLD_LEFT, True) is not None and find_in(t, OLD_RIGHT, True) is not None)
     if SIDE == "head":
