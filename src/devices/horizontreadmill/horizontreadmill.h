@@ -60,6 +60,7 @@ class horizontreadmill : public treadmill {
     // The heart rate regression tests feed FTMS/RSC notifications by UUID: a QLowEnergyCharacteristic with a UUID
     // cannot be created without a controller.
     friend class HorizonTreadmillHeartRateTestAccess;
+    friend class TreadmillCadenceTestAccess;
     void processCharacteristic(const QBluetoothUuid &uuid, const QByteArray &newValue);
     ParagonXTelemetry::NotificationResult processParagonNotification(const QByteArray &newValue);
     void applyParagonTelemetry(const ParagonXTelemetry::Metrics &metrics);

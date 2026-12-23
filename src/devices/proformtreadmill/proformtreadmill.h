@@ -52,6 +52,8 @@ class proformtreadmill : public treadmill {
     void forceIncline(double incline);
     void forceSpeed(double speed);
 
+    friend class TreadmillCadenceTestAccess;
+
     QTimer *refresh;
     uint8_t counterPoll = 0;
 
