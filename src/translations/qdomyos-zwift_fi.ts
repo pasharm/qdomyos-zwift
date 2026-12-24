@@ -2828,6 +2828,17 @@ Haluatko päivittää QZ:n asetukset?</translation>
     </message>
 </context>
 <context>
+    <name>WebViewNotice</name>
+    <message>
+        <source>This page cannot be opened</source>
+        <translation>Sivua ei voi avata</translation>
+    </message>
+    <message>
+        <source>This build of QZ has no web view to show the page.</source>
+        <translation>Tässä QZ-versiossa ei ole verkkonäkymää sivun näyttämiseen.</translation>
+    </message>
+</context>
+<context>
     <name>Wizard</name>
     <message>
         <source>Welcome to QZ</source>

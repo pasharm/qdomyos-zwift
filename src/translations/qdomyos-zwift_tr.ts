@@ -2856,6 +2856,17 @@ QZ ayarları güncellensin mi?</translation>
     </message>
 </context>
 <context>
+    <name>WebViewNotice</name>
+    <message>
+        <source>This page cannot be opened</source>
+        <translation>Bu sayfa açılamıyor</translation>
+    </message>
+    <message>
+        <source>This build of QZ has no web view to show the page.</source>
+        <translation>Bu QZ sürümünde sayfayı gösterecek bir web görünümü yok.</translation>
+    </message>
+</context>
+<context>
     <name>Wizard</name>
     <message>
         <source>Welcome to QZ</source>
