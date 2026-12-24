@@ -469,6 +469,7 @@ HEADERS += \
     $$PWD/logwriter.h \
     $$PWD/fitbackupwriter.h \
     $$PWD/workoutsnapshot.h \
+    $$PWD/datafolder.h \
     $$PWD/filesearcher.h \
     $$PWD/osc.h \
     $$PWD/oscpp/client.hpp \
