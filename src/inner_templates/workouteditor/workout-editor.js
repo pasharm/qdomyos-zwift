@@ -114,6 +114,7 @@
                 points: Array.isArray(series.points) ? series.points : [],
                 stepped: series.stepped !== false,
                 floor: series.key === 'inclination' ? -50 : 0,
+                gaps: series.gaps === true,
                 // The scale titles and ranges as the single chart had them: the translated axis
                 // label of the series and a scale fitted to the values, not from zero
                 axisTitle: series.axisLabel || '',

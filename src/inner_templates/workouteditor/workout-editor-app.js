@@ -46,7 +46,7 @@
         { key: 'pace', labelKey: 'workoutEditor.pace', label: 'Pace', type: 'pace', unitKey: 'pace', group: 'basic', devices: ['treadmill'], syncWith: 'speed' },
         { key: 'inclination', labelKey: 'workoutEditor.incline', label: 'Incline', type: 'number', unitSuffix: '%', step: 0.5, min: -10, max: 40, group: 'basic', devices: ['treadmill', 'elliptical'], defaultValue: 1.0 },
         { key: 'resistance', labelKey: 'workoutEditor.resistance', label: 'Resistance', type: 'number', step: 1, min: 0, max: 100, group: 'basic', devices: ['bike', 'elliptical', 'rower'], defaultValue: 20 },
-        { key: 'cadence', labelKey: 'workoutEditor.cadence', label: 'Cadence', type: 'number', unitSuffix: 'rpm', min: 0, max: 300, group: 'basic', devices: ['bike', 'elliptical', 'rower', 'treadmill'], defaultValue: 80 },
+        { key: 'cadence', labelKey: 'workoutEditor.cadence', label: 'Cadence', type: 'number', unitSuffix: 'rpm', min: 0, max: 300, group: 'basic', devices: ['bike', 'elliptical', 'rower', 'treadmill'], defaultValue: () => state.device === 'treadmill' ? CADENCE_DEFAULTS.treadmill : 80 },
         { key: 'power', labelKey: 'workoutEditor.power', label: 'Power', type: 'number', unitSuffix: 'W', min: 0, max: 3000, group: 'basic', devices: ['bike', 'rower', 'treadmill'], defaultValue: 150 },
         { key: 'lower_cadence', label: 'Cadence Min', type: 'number', unitSuffix: 'rpm', min: 0, max: 300, group: 'advanced', devices: 'all' },
         { key: 'upper_cadence', label: 'Cadence Max', type: 'number', unitSuffix: 'rpm', min: 0, max: 300, group: 'advanced', devices: 'all' },
@@ -75,7 +75,8 @@
     const SERIES_DEFS = {
         treadmill: [
             { key: 'speed', label: () => t('workoutEditor.speed', 'Speed'), color: '#42a5f5', unit: () => state.miles ? 'mph' : 'km/h', axisLabel: () => state.miles ? t('workoutEditor.speedMph', 'Speed (mph)') : t('workoutEditor.speedKmh', 'Speed (km/h)') },
-            { key: 'inclination', label: () => t('workoutEditor.incline', 'Incline'), color: '#26c6da', unit: () => '%', axisLabel: () => t('workoutEditor.inclinePercent', 'Incline (%)') }
+            { key: 'inclination', label: () => t('workoutEditor.incline', 'Incline'), color: '#26c6da', unit: () => '%', axisLabel: () => t('workoutEditor.inclinePercent', 'Incline (%)') },
+            { key: 'cadence', label: () => t('workoutEditor.cadence', 'Cadence'), color: '#ab47bc', unit: () => 'rpm', axisLabel: () => t('workoutEditor.cadenceRpm', 'Cadence (rpm)') }
         ],
         bike: [
             { key: 'resistance', label: () => t('workoutEditor.resistance', 'Resistance'), color: '#ab47bc', unit: () => 'lvl', axisLabel: () => t('workoutEditor.resistance', 'Resistance') },
@@ -94,6 +95,10 @@
         jumprope: [],
         stairclimber: []
     };
+
+    // The cadence of a new interval, by machine. __default_cadence of an interval names the machine its untouched
+    // default is of: followCadenceDefault()
+    const CADENCE_DEFAULTS = { bike: 80, elliptical: 60, rower: 28, treadmill: 160 };
 
     // Default values that indicate a field should not be enabled
     const DEFAULT_DISABLED_VALUES = {
@@ -848,7 +853,7 @@
         case 'bike':
             base.resistance = 20;
             base.__enabled_resistance = true;
-            base.cadence = 80;
+            base.cadence = CADENCE_DEFAULTS.bike;
             base.__enabled_cadence = true;
             base.power = 180;
             base.__enabled_power = false; // disabled by default, user chooses resistance OR power
@@ -858,7 +863,7 @@
             base.__enabled_resistance = true;
             base.inclination = 5;
             base.__enabled_inclination = true;
-            base.cadence = 60;
+            base.cadence = CADENCE_DEFAULTS.elliptical;
             base.__enabled_cadence = true;
             break;
         case 'rower':
@@ -866,7 +871,7 @@
             base.__enabled_resistance = false;
             base.power = 180;
             base.__enabled_power = true;
-            base.cadence = 28;
+            base.cadence = CADENCE_DEFAULTS.rower;
             base.__enabled_cadence = true;
             break;
         case 'treadmill':
@@ -886,8 +891,31 @@
             base.__enabled_distance = false;
             break;
         }
+        if (base.cadence !== undefined) {
+            base.__default_cadence = state.device;
+        }
         base.__selected = false;
         return base;
+    }
+
+    // The steps on a treadmill and the revolutions of the other machines are far apart: a default nobody has
+    // changed follows the machine, a typed or loaded cadence stays
+    function followCadenceDefault(row) {
+        const next = CADENCE_DEFAULTS[state.device];
+        if (next === undefined || !row.__default_cadence || row.cadence === undefined ||
+            (row.__default_cadence === 'treadmill') === (state.device === 'treadmill')) {
+            return;
+        }
+        row.cadence = next;
+        row.__default_cadence = state.device;
+        // on a treadmill the cadence is off until it is asked for, as in a new interval: the editor opens with one
+        // of a bike, before it knows the machine
+        if (state.device === 'treadmill') {
+            row.__cadence_was_on = row.__enabled_cadence;
+            row.__enabled_cadence = false;
+        } else if (!row.__enabled_cadence && row.__cadence_was_on !== undefined) {
+            row.__enabled_cadence = row.__cadence_was_on;
+        }
     }
 
     function renderIntervals() {
@@ -895,6 +923,7 @@
         if (!state.intervals.length) {
             return;
         }
+        state.intervals.forEach(followCadenceDefault);
         state.intervals.forEach((row, index) => {
             const card = document.createElement('div');
             card.className = 'interval-card';
@@ -982,6 +1011,9 @@
                                 const defaultVal = typeof field.defaultValue === 'function' ? field.defaultValue() : field.defaultValue;
                                 if (defaultVal !== undefined) {
                                     row[field.key] = defaultVal;
+                                    if (field.key === 'cadence') {
+                                        row.__default_cadence = state.device;
+                                    }
                                 }
                             }
                             // Handle linked fields (like forcespeed)
@@ -1121,6 +1153,15 @@
                     errorText.setAttribute('aria-live', 'polite');
                     fieldWrap.appendChild(errorText);
                     input.setAttribute('aria-describedby', errorText.id);
+                    // A treadmill never gets this value, the runner compares it with the Cadence tile
+                    if (field.key === 'cadence' && state.device === 'treadmill' && isEnabled) {
+                        const hintText = document.createElement('div');
+                        hintText.className = 'field-hint';
+                        hintText.id = `field-hint-${index}-${field.key}`;
+                        hintText.textContent = t('workoutEditor.cadenceTreadmillHint', 'Same count as the Cadence tile: steps of one foot or of both');
+                        fieldWrap.appendChild(hintText);
+                        input.setAttribute('aria-describedby', `${hintText.id} ${errorText.id}`);
+                    }
                     showFieldError(input, isEnabled ? fieldError(field, row) : '');
                 }
 
@@ -1268,6 +1309,7 @@
         } else if (type === 'number') {
             const raw = target.value;
             state.intervals[index][key] = raw === '' ? undefined : Number(raw);
+            delete state.intervals[index]['__default_' + key];
             // The browser reports unparsable text (e.g. "14,5") as an empty value
             if (target.validity && target.validity.badInput) {
                 state.intervals[index]['__bad_' + key] = true;
@@ -1354,6 +1396,7 @@
             }
 
             state.intervals[index][key] = newValue;
+            delete state.intervals[index]['__default_' + key];
             input.value = newValue;
             delete state.intervals[index]['__bad_' + key];
 
@@ -1871,6 +1914,7 @@
             unit: unitLabel(typeof def.unit === 'function' ? def.unit() : def.unit),
             axisLabel: typeof def.axisLabel === 'function' ? def.axisLabel() : def.axisLabel,
             stepped: def.stepped !== false,
+            gaps: state.device === 'treadmill' && def.key === 'cadence',
             points: []
         }));
 
@@ -1924,6 +1968,11 @@
                 }
                 // Skip disabled fields in the chart
                 const isEnabled = interval['__enabled_' + serie.key] !== false;
+                // A treadmill step without a cadence has no target: a gap, not the line of the step before
+                if (state.device === 'treadmill' && serie.key === 'cadence' && !(isEnabled && Number(interval.cadence) > 0)) {
+                    serie.points.push({ x: start, y: null }, { x: end, y: null });
+                    return;
+                }
                 if (!isEnabled) {
                     return;
                 }
@@ -1940,7 +1989,7 @@
             title: selectors.name.value.trim() || t('workoutEditor.untitledWorkout', 'Untitled Workout'),
             subtitle: devicePrettyName(state.device),
             totalSeconds: cursor,
-            series: series.filter(s => s.points.length),
+            series: series.filter(s => s.points.some(p => p.y !== null)),
             rows: rows
         };
     }

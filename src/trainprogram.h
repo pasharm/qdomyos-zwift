@@ -248,6 +248,7 @@ private slots:
 
   private:
     void end();
+    void sendTreadmillCadence(int16_t cadence);
     bool advanceBlockingStep(const QString &toastMessage);
     bool currentHeartRateEndConditionSatisfied() const;
     QString currentHeartRateEndConditionMessage() const;

@@ -32,6 +32,7 @@ SOURCES += \
         TrainingProgram/trainprogramtestsuite.cpp \
         TrainingProgram/trainprogramresumetests.cpp \
         TrainingProgram/trainingprogrampathtests.cpp \
+        TrainingProgram/treadmilltargetcadencetests.cpp \
         ToolTests/qfittestsuite.cpp \
         ToolTests/metrictestsuite.cpp \
         ToolTests/sessiontargetspeedtests.cpp \

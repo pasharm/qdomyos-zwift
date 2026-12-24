@@ -451,6 +451,7 @@ void treadmill::clearStats() {
     WeightLoss.clear(false);
     WattKg.clear(false);
     Cadence.clear(false);
+    RequestedCadence.clear(false);
 
     Inclination.clear(false);
     for(int i=0; i<maxHeartZone(); i++) {
@@ -478,6 +479,7 @@ void treadmill::setPaused(bool p) {
     WeightLoss.setPaused(p);
     WattKg.setPaused(p);
     Cadence.setPaused(p);
+    RequestedCadence.setPaused(p);
     for(int i=0; i<maxHeartZone(); i++) {
         hrZonesSeconds[i].setPaused(p);
     }    
@@ -500,6 +502,7 @@ void treadmill::setLap() {
     WeightLoss.setLap(false);
     WattKg.setLap(false);
     Cadence.setLap(false);
+    RequestedCadence.setLap(false);
 
     Inclination.setLap(false);
     for(int i=0; i<maxHeartZone(); i++) {
@@ -1251,6 +1254,10 @@ void treadmill::changePower(int32_t power) {
 }
 
 metric treadmill::lastRequestedPower() { return RequestedPower; }
+
+void treadmill::changeCadence(int16_t cadence) { RequestedCadence = cadence; }
+
+metric treadmill::lastRequestedCadence() { return RequestedCadence; }
 
 QTime treadmill::speedToPace(double Speed) {
     QSettings settings;

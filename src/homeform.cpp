@@ -1902,6 +1902,7 @@ void homeform::peloton_start_workout() {
             // useless, cause a treadmill to stop
             // emit trainProgram->stop(false);
 
+            trainProgram->clearRows(); // takes its cadence target away too
             delete trainProgram;
             trainProgram = nullptr;
         }
@@ -3183,6 +3184,8 @@ void homeform::trainProgramSignals() {
                    &bike::changeRequestedPelotonResistance);
         disconnect(trainProgram, &trainprogram::changeCadence, ((bike *)bluetoothManager->device()),
                    &bike::changeCadence);
+        disconnect(trainProgram, &trainprogram::changeCadence, ((treadmill *)bluetoothManager->device()),
+                   &treadmill::changeCadence);
         disconnect(trainProgram, &trainprogram::changePower, ((treadmill *)bluetoothManager->device()), &treadmill::changePower);
         disconnect(trainProgram, &trainprogram::intervalTransitionApplied, ((treadmill *)bluetoothManager->device()),
                    &treadmill::onTrainingProgramTransition);
@@ -3253,6 +3256,8 @@ void homeform::trainProgramSignals() {
             connect(((treadmill *)bluetoothManager->device()), &treadmill::buttonHWStop, this,
                     &homeform::StopFromDevice);
             connect(trainProgram, &trainprogram::changePower, ((treadmill *)bluetoothManager->device()), &treadmill::changePower);
+            connect(trainProgram, &trainprogram::changeCadence, ((treadmill *)bluetoothManager->device()),
+                    &treadmill::changeCadence);
         } else if (bluetoothManager->device()->deviceType() == BIKE) {
             connect(trainProgram, &trainprogram::changeCadence, ((bike *)bluetoothManager->device()),
                     &bike::changeCadence);
@@ -4441,6 +4446,12 @@ bool homeform::fillTiles(QList<QObject *> &list, bool all) {
                 settings.value(QZSettings::tile_target_pace_order, 50).toInt() == i) {
                 target_pace->setGridId(i);
                 addTile(list, target_pace, QZSettings::tile_target_pace_enabled, QZSettings::tile_target_pace_order);
+            }
+
+            if ((all || settings.value(QZSettings::tile_target_cadence_enabled, false).toBool()) &&
+                settings.value(QZSettings::tile_target_cadence_order, 19).toInt() == i) {
+                target_cadence->setGridId(i);
+                addTile(list, target_cadence, QZSettings::tile_target_cadence_enabled, QZSettings::tile_target_cadence_order);
             }
 
             if ((all || settings.value(QZSettings::tile_step_count_enabled, QZSettings::default_tile_step_count_enabled)
@@ -9187,6 +9198,11 @@ void homeform::update() {
                 bluetoothManager->device()->inclinationDifficultOffset(), treadmill_difficulty_gain_or_offset,
                 QStringLiteral("%")));
 
+            // no cadence in this step or no program: a dash, like the target pace
+            const double targetCadence = ((treadmill *)bluetoothManager->device())->lastRequestedCadence().value();
+            this->target_cadence->setValue(targetCadence > 0 ? QString::number(targetCadence, 'f', 0)
+                                                             : QString(QChar(0x2013)));
+
             // originally born for #470. When the treadmill reaches the 0 speed it enters in the pause mode
             // so this logic should care about sync the treadmill state to the UI state
             if (((treadmill *)bluetoothManager->device())->autoPauseWhenSpeedIsZero() &&
@@ -11868,6 +11884,7 @@ void homeform::trainprogram_open_clicked(const QUrl &fileName) {
                 previewTrainProgram = 0;
             }
             if (trainProgram) {
+                trainProgram->clearRows(); // takes its cadence target away too
                 delete trainProgram;
             }
 
@@ -12391,6 +12408,7 @@ void homeform::gpx_open_clicked(const QUrl &fileName) {
         {
             if (trainProgram) {
 
+                trainProgram->clearRows(); // takes its cadence target away too
                 delete trainProgram;
             }
 

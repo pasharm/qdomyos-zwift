@@ -1964,6 +1964,11 @@ QZ 설정을 업데이트하시겠습니까?</translation>
         <translation>케이던스</translation>
     </message>
     <message>
+        <source>Same count as the Cadence tile: steps of one foot or of both</source>
+        <extracomment>Workout editor, under the cadence field of a treadmill. The target has to be counted like the value of the Cadence tile of the home page: some sensors count the steps of one foot, others the steps of both. Keep it short.</extracomment>
+        <translation>케이던스 타일과 같은 방식: 한 발 또는 양발의 걸음 수</translation>
+    </message>
+    <message>
         <source>Power</source>
         <translation>파워</translation>
     </message>

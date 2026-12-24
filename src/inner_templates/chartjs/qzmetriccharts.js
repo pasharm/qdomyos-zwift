@@ -12,7 +12,8 @@
 // segmentLabel of an open ended step}), stepped, floor - values below it mean "not set" and
 // leave a gap (0 by default, the incline goes down to -50); axisTitle - the title of its scale
 // ("label (unit)" by default); beginAtZero - false for a scale fitted to the values (by default
-// a scale starts at zero unless the floor is below it). A series without a set value is not
+// a scale starts at zero unless the floor is below it); gaps - true for a series whose line must
+// break where it is not set (keepsGaps). A series without a set value is not
 // drawn. Options: storageKey (localStorage - per page origin, and the app gives its inner
 // server a new port at every start, so the choice lasts while the app runs); colors() - {tick,
 // grid, title} of the axes and {outline, tonal} of the chips (neutral greys for
@@ -74,6 +75,12 @@
 
     function openEndedDash(ctx) {
         return (ctx.p0.raw && ctx.p0.raw.openEnded) || (ctx.p1.raw && ctx.p1.raw.openEnded) ? [6, 5] : undefined;
+    }
+
+    // Chart.js 3.4.1 draws over a gap inside a line when the line has segment styles, the dash of the open ended
+    // steps: it loses the start of the second part. A line that asks for its gaps goes without that dash
+    function keepsGaps(series) {
+        return !!series.gaps && series.points.some(function (p) { return p.y === null; });
     }
 
     function axisTitle(series) {
@@ -203,7 +210,7 @@
                 var shared = group.length > 1;
                 return group.map(function (series, i) {
                     var color = series.color || '#3b82f6';
-                    return {
+                    var dataset = {
                         label: series.label,
                         unit: series.unit || '',
                         data: series.points,
@@ -215,9 +222,12 @@
                         stepped: !!series.stepped,
                         tension: 0,
                         pointRadius: 0,
-                        spanGaps: false,
-                        segment: { borderDash: openEndedDash }
+                        spanGaps: false
                     };
+                    if (!keepsGaps(series)) {
+                        dataset.segment = { borderDash: openEndedDash };
+                    }
+                    return dataset;
                 });
             }
 

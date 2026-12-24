@@ -254,6 +254,11 @@ button.small {
     border-color: var(--danger-color);
 }
 
+.field-hint {
+    font-size: 0.75rem;
+    color: var(--muted-color);
+}
+
 .field-error {
     font-size: 0.75rem;
     color: var(--danger-color);
@@ -781,6 +786,7 @@ html.modern .interval-panel-actions #clearIntervals {
 html.modern .interval-panel-hint,
 html.modern .field label,
 html.modern .field-label,
+html.modern .field-hint,
 html.modern .chart-meta,
 html.modern .status-strip {
     font-size: 13px;
