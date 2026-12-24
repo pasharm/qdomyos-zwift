@@ -483,6 +483,7 @@ HEADERS += \
     $$PWD/workoutsnapshot.h \
     $$PWD/currentsetup.h \
     $$PWD/filesearcher.h \
+    $$PWD/windowonscreen.h \
     $$PWD/osc.h \
     $$PWD/oscpp/client.hpp \
     $$PWD/oscpp/detail/endian.hpp \
