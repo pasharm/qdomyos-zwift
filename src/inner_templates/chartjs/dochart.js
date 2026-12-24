@@ -509,10 +509,11 @@ function process_arr(arr) {
     // Treadmills have elevation gain, not resistance; leave the other device summaries unchanged.
     const isTreadmill = deviceType === 1;
     // QZ sends the resistance of bikes, rowers and ellipticals and the cadence of these and treadmills,
-    // even a zero one. The points of the other equipment (stair climber, jump rope) have no such
-    // fields: no averages ("NaN rpm", "NaN lvl") and no empty charts for them
+    // even a zero one; the Peloton resistance only of bikes and rowers. The points of the other
+    // equipment have no such fields: no averages ("NaN rpm", "NaN lvl") and no empty charts for them
     const lastPoint = arr.length > 0 ? arr[arr.length - 1] : null;
     const noResistance = lastPoint !== null && lastPoint.resistance === undefined;
+    const noPelotonResistance = lastPoint !== null && lastPoint.peloton_resistance === undefined;
     const noCadence = lastPoint !== null && lastPoint.cadence === undefined;
     // The two rows of the cadence and the resistance: equipment without the first has no second either
     $('.summary_cadence_row').css('display', noCadence ? 'none' : '');
@@ -524,6 +525,7 @@ function process_arr(arr) {
     const hiddenBox = { height: '0', overflow: 'hidden', visibility: 'hidden' };
     const shownBox = { height: '', overflow: '', visibility: '' };
     $('#resistanceBox').css(noResistance ? hiddenBox : shownBox);
+    $('#pelotonResistanceBox').css(noPelotonResistance ? hiddenBox : shownBox);
     $('#cadenceBox').css(noCadence ? hiddenBox : shownBox);
     $('.summary_elevation, .summary_elevation_label').css('display', isTreadmill ? '' : 'none');
     if (isTreadmill) {
