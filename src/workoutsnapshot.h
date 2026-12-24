@@ -57,6 +57,11 @@ class WorkoutSnapshot {
     // The equipment was moving, or the user was: QZ records a line per second from the connection on
     static bool hasData(const SessionLine &line) { return line.speed > 0 || line.watt > 0 || line.cadence > 0; }
     static int secondsWithData(const QList<SessionLine> &session);
+    // savedSeconds: secondsWithData() when the session was last saved, 0 if it was not. A session without data is
+    // never taken for a saved one
+    static bool nothingNewSince(int savedSeconds, const QList<SessionLine> &session) {
+        return savedSeconds > 0 && savedSeconds == secondsWithData(session);
+    }
 };
 
 Q_DECLARE_METATYPE(WorkoutSnapshot)
