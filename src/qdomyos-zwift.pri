@@ -476,6 +476,7 @@ HEADERS += \
     $$PWD/fitdatabaseprocessor.h \
     $$PWD/workoutreplay.h \
     $$PWD/inclinationresistancetable.h \
+    $$PWD/datafolder.h \
     $$PWD/logwriter.h \
     $$PWD/fitbackupwriter.h \
     $$PWD/workoutsnapshot.h \

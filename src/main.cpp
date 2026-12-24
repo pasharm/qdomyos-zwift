@@ -2488,9 +2488,17 @@ int main(int argc, char *argv[]) {
     qRegisterMetaType<FIT_SPORT>("FIT_SPORT");
     qRegisterMetaType<WorkoutSnapshot>("WorkoutSnapshot");
 
+#ifdef Q_OS_WIN
+    // The first call chooses the folder and copies the files of an earlier version to it: before the handler, which
+    // needs the folder for each message
+    homeform::getWritableAppDir();
+#endif
     logFilePath = homeform::getWritableAppDir() + logfilename;
     qInstallMessageHandler(myMessageOutput);
     qDebug() << QStringLiteral("version ") << app->applicationVersion();
+#ifdef Q_OS_WIN
+    qDebug().noquote() << "data folder" << homeform::getWritableAppDir() + homeform::dataFolderLog;
+#endif
 #if defined(Q_OS_ANDROID) || defined(Q_OS_IOS)
     // personal (beta), T-1006: see OldDebugLogsRemover. Phones only: on a desktop the log folder is the current
     // folder (Linux, Windows) or Downloads (macOS), where a debug-*.log may be someone else's
