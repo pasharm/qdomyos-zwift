@@ -29,8 +29,11 @@ UiFrame {
     // Toorx FTMS Bike doesn't connect I-CONSOLE+ consoles
     readonly property bool ftms: hint && hint.ftms === true
 
+    readonly property bool atHome: !window.rootReady || stackView.depth === 1
+    onAtHomeChanged: if (window.rootReady) rootItem.ftmsHintHomeShown(atHome)
+
     // 4 comes while the wizard of the first start is open: its buttons are at the bottom too
-    visible: kind > 0 && (kind < 4 || stackView.depth === 1)
+    visible: kind > 0 && (kind < 4 || atHome)
     z: 1000
     anchors.left: parent.left
     anchors.right: parent.right

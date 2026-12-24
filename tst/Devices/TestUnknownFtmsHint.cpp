@@ -39,6 +39,12 @@ TEST(UnknownFtmsHint, VirtualDevicesOfAnotherQZAreNot) {
     EXPECT_EQ(bluetooth::unknownFtmsMachine({device("QZX-1", ftms, -40)}, any), QStringLiteral("QZX-1"));
 }
 
+TEST(UnknownFtmsHint, SmartSpin2kIsNotAMachine) {
+    EXPECT_TRUE(bluetooth::unknownFtmsMachine({device("SmartSpin2k", ftms, -40)}, any).isEmpty());
+    EXPECT_EQ(bluetooth::unknownFtmsMachine({device("SmartSpin2k", ftms, -40), device("TITAN-0001", ftms, -70)}, any),
+              QStringLiteral("TITAN-0001"));
+}
+
 TEST(UnknownFtmsHint, TheStrongestOfTheNearOnes) {
     EXPECT_TRUE(bluetooth::unknownFtmsMachine({device("TITAN-0001", ftms, -81)}, any).isEmpty());
     EXPECT_FALSE(bluetooth::unknownFtmsMachine({device("TITAN-0001", ftms, -80)}, any).isEmpty());

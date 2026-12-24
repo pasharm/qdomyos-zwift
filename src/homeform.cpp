@@ -2735,6 +2735,24 @@ void homeform::ftmsHintChoose() {
     consoleTypeHintDismiss(false);
 }
 
+void homeform::ftmsHintHomeShown(bool shown) {
+    m_ftmsHintHome = shown;
+    m_ftmsNoDataSeconds = 0;
+    const int hint = m_consoleTypeHint.value(QStringLiteral("hint")).toInt();
+    if (!shown || (hint != UnknownFtmsHint && hint != NoDataFtmsHint))
+        return;
+    const QString manualDevice =
+        QSettings().value(QZSettings::filter_device, QZSettings::default_filter_device).toString();
+    // the hint 4 was about the strongest one, and the wizard chose another
+    const bool anotherChosen =
+        hint == UnknownFtmsHint && !manualDevice.isEmpty() && !manualDevice.startsWith(QStringLiteral("Disabled")) &&
+        manualDevice.compare(m_consoleTypeHint.value(QStringLiteral("name")).toString(), Qt::CaseInsensitive) != 0;
+    if (anotherChosen || bluetooth::ftmsMachineChosen()) {
+        m_consoleTypeHint.clear();
+        emit consoleTypeHintChanged();
+    }
+}
+
 // Started by deviceConnected(), every second until the first data
 void homeform::ftmsNoDataCheck() {
     const bool connected = supportDeviceConnected();
@@ -2750,9 +2768,12 @@ void homeform::ftmsNoDataCheck() {
         }
         return;
     }
+    // in the wizard or in the settings nobody is exercising
+    if (!m_ftmsHintHome)
+        return;
     m_ftmsNoDataSeconds++;
-    // once: the timer goes on only to take the bar away. The driver may have turned FTMS Bike or FTMS Treadmill on by
-    // itself meanwhile, and asks to restart QZ (fitplusbike, fitshowtreadmill)
+    // once per stay on the home page: the timer goes on only to take the bar away. The driver may have turned FTMS
+    // Bike or FTMS Treadmill on by itself meanwhile, and asks to restart QZ (fitplusbike, fitshowtreadmill)
     if (m_ftmsNoDataSeconds == ftmsNoDataSeconds && !bluetooth::ftmsMachineChosen())
         consoleTypeHintFound(NoDataFtmsHint, bluetoothManager->device()->bluetoothDevice.name());
 }

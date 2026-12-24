@@ -341,7 +341,9 @@ void bluetooth::finished() {
         if (!device()) {
             // from the second search on: it doesn't wait for the accessories before it connects a machine
             if (!gymModeEnabled() && !ftmsMachineChosen()) {
-                const QString name = unknownFtmsMachine(devices, filterDevice);
+                // not filterDevice: the wizard may have saved another one since the start
+                const QString name = unknownFtmsMachine(
+                    devices, QSettings().value(QZSettings::filter_device, QZSettings::default_filter_device).toString());
                 if (!name.isEmpty())
                     emit unknownFtmsMachineFound(name);
             }
@@ -1062,12 +1064,17 @@ QString bluetooth::unknownFtmsMachine(const QList<QBluetoothDeviceInfo> &found, 
     // the virtual device has the name of the phone, and can't be told from a machine
     const QStringList virtualDevices = {QStringLiteral("QZ"), QStringLiteral("QZPI"),
                                         QStringLiteral("QZ SMART TRAINER"), QStringLiteral("DomyosBridge")};
+    // a resistance motor for a bike, not a machine: its name by default, and the one chosen in the settings
+    const QStringList accessories = {
+        QStringLiteral("SmartSpin2k"),
+        QSettings().value(QZSettings::ftms_accessory_name, QZSettings::default_ftms_accessory_name).toString()};
     QString name;
     qint16 strongest = 0;
     for (const QBluetoothDeviceInfo &b : found) {
         // weaker ones are someone else's machine
         if (b.name().trimmed().isEmpty() || !advertisesFtms(b.serviceUuids()) || b.rssi() < unknownFtmsMinRssi ||
             virtualDevices.contains(b.name(), Qt::CaseInsensitive) ||
+            accessories.contains(b.name(), Qt::CaseInsensitive) ||
             (!anyDevice && b.name().compare(manualDevice, Qt::CaseInsensitive)) || DeviceRegistry::match(b))
             continue;
         if (name.isEmpty() || b.rssi() > strongest) {

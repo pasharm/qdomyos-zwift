@@ -368,7 +368,11 @@ class homeform : public QObject {
     Q_INVOKABLE void ftmsHintChoose();
     // The email of the hint 6 to the developer, with the debug log. Nothing is sent without the user
     Q_INVOKABLE bool composeMachineWorksEmail();
-    // The hint 5: seconds without speed, power and cadence since the machine connected, none of them ever seen
+    // Whether the home page is on top, from ConsoleTypeHint.qml. Back on it, a hint 4 or 5 answered meanwhile in
+    // the wizard or in the settings closes
+    Q_INVOKABLE void ftmsHintHomeShown(bool shown);
+    // The hint 5: seconds on the home page without speed, power and cadence, none of them seen since the machine
+    // connected
     static constexpr int ftmsNoDataSeconds = 60;
     // firstSetup: log_debug_first_setup, the first-setup period of a new install (startFirstSetupLog())
     static bool consoleTypeHintShown(bool firstSetup, const QString &dismissed, const QString &deviceName);
@@ -1491,6 +1495,7 @@ public:
     QSet<QString> m_ftmsHintsClosed; // names: closed with Not now, the search would offer them again
     QTimer m_ftmsNoDataTimer;
     int m_ftmsNoDataSeconds = 0;
+    bool m_ftmsHintHome = true;
     void ftmsNoDataCheck();
     bool offerMachineWorksHint();
     bool openSupportEmail(const QString &subject, QString body, const QString &attachmentPath);

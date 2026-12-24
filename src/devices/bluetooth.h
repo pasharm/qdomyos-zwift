@@ -262,8 +262,8 @@ class bluetooth : public QObject, public SignalHandler {
     // Whether one of these settings holds this very device
     static bool ftmsMachineChosen(const QString &name);
     // Among the devices found, the FTMS machine to ask about (homeform::UnknownFtmsHint): not known by its name
-    // (DeviceRegistry), not a virtual device of another QZ, and the strongest signal. With a Manual Device (the
-    // wizard saves the machine chosen there) only that one. Empty: none
+    // (DeviceRegistry), not a virtual device of another QZ or a SmartSpin2k, and the strongest signal. With a
+    // Manual Device (the wizard saves the machine chosen there) only that one. Empty: none
     static QString unknownFtmsMachine(const QList<QBluetoothDeviceInfo> &found, const QString &manualDevice);
     // Whether a heart rate sensor found nearby goes on the bar (homeform::heartRateSensorFound()): none chosen
     // (sensorChosen false), no heart rate, not hidden with Not now, and found by the search a tap on the heart rate
