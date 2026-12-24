@@ -22,6 +22,8 @@ class treadmill : public bluetoothdevice {
     virtual double currentTargetSpeed();
     virtual double requestedInclination();
     metric lastRequestedPower();
+    // cadence of the step of the training program, for the runner to compare with the Cadence tile. 0: none
+    metric lastRequestedCadence();
     virtual double minStepInclination();
     virtual double minStepSpeed();
     VirtualTreadmillControl virtualTreadmillControl() const override;
@@ -77,6 +79,8 @@ class treadmill : public bluetoothdevice {
     virtual void changeSpeed(double speed);
     void changeInclination(double grade, double percentage) override;
     void changePower(int32_t power) override;
+    // only keeps the target to show it: a treadmill has no cadence command, nothing is sent to it
+    void changeCadence(int16_t cadence);
     virtual void changeSpeedAndInclination(double speed, double inclination);
     void onTrainingProgramTransition();
     void stop(bool pause) override;
@@ -122,6 +126,7 @@ class treadmill : public bluetoothdevice {
     metric rawInclination;
     metric RequestedSpeed;
     metric RequestedInclination;
+    metric RequestedCadence;
     metric InstantaneousStrideLengthCM;
     metric GroundContactMS;
     metric VerticalOscillationMM;    

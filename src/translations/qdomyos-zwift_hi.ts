@@ -1961,6 +1961,11 @@ Do you want to update QZ settings?</source>
         <translation type="unfinished">कैडेंस</translation>
     </message>
     <message>
+        <source>Same count as the Cadence tile: steps of one foot or of both</source>
+        <extracomment>Workout editor, under the cadence field of a treadmill. The target has to be counted like the value of the Cadence tile of the home page: some sensors count the steps of one foot, others the steps of both. Keep it short.</extracomment>
+        <translation>कैडेंस टाइल जैसी ही गिनती: एक पैर या दोनों पैरों के कदम</translation>
+    </message>
+    <message>
         <source>Power</source>
         <translation type="unfinished"></translation>
     </message>

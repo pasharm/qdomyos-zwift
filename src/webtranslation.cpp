@@ -60,6 +60,8 @@ const WebTranslationEntry entries[] = {
     {"workoutEditor.incline", QT_TRANSLATE_NOOP("WebTranslations", "Incline")},
     {"workoutEditor.resistance", QT_TRANSLATE_NOOP("WebTranslations", "Resistance")},
     {"workoutEditor.cadence", QT_TRANSLATE_NOOP("WebTranslations", "Cadence")},
+    //: Workout editor, under the cadence field of a treadmill. The target has to be counted like the value of the Cadence tile of the home page: some sensors count the steps of one foot, others the steps of both. Keep it short.
+    {"workoutEditor.cadenceTreadmillHint", QT_TRANSLATE_NOOP("WebTranslations", "Same count as the Cadence tile: steps of one foot or of both")},
     {"workoutEditor.power", QT_TRANSLATE_NOOP("WebTranslations", "Power")},
     {"workoutEditor.forceSpeed", QT_TRANSLATE_NOOP("WebTranslations", "Force Speed")},
     //: Workout editor field (treadmill): what the machine changes to keep the heart rate in the target zone during this interval.

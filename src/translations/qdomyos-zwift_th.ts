@@ -1968,6 +1968,11 @@ Do you want to update QZ settings?</source>
         <translation>แคเดนซ์</translation>
     </message>
     <message>
+        <source>Same count as the Cadence tile: steps of one foot or of both</source>
+        <extracomment>Workout editor, under the cadence field of a treadmill. The target has to be counted like the value of the Cadence tile of the home page: some sensors count the steps of one foot, others the steps of both. Keep it short.</extracomment>
+        <translation>นับแบบเดียวกับ​ไทล์แคเดนซ์: ก้าวของเท้าข้างเดียว​หรือทั้งสองข้าง</translation>
+    </message>
+    <message>
         <source>Power</source>
         <translation>กำลัง</translation>
     </message>

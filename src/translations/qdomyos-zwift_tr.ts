@@ -1996,6 +1996,11 @@ QZ ayarları güncellensin mi?</translation>
         <translation>Kadans</translation>
     </message>
     <message>
+        <source>Same count as the Cadence tile: steps of one foot or of both</source>
+        <extracomment>Workout editor, under the cadence field of a treadmill. The target has to be counted like the value of the Cadence tile of the home page: some sensors count the steps of one foot, others the steps of both. Keep it short.</extracomment>
+        <translation>Kadans kutucuğuyla aynı sayım: tek ayağın veya iki ayağın adımları</translation>
+    </message>
+    <message>
         <source>Power</source>
         <translation>Güç</translation>
     </message>
