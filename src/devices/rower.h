@@ -17,6 +17,7 @@ class rower : public bluetoothdevice {
     QTime lastRequestedPace();
     virtual QTime lastPace500m();
     metric currentResistance() override;
+    resistance_t currentResistanceRequest(bool up) override;
     virtual metric currentStrokesCount();
     virtual metric currentStrokesLength();
     QTime currentPace() override;

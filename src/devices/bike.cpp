@@ -225,6 +225,23 @@ void bike::changeResistance(resistance_t resistance) {
     RequestedResistance = resistance * m_difficult + gearModifier;
 }
 
+resistance_t bike::currentResistanceRequest(bool up) {
+    const resistance_t level = currentResistance().value();
+    const double gearModifier = applyGearModifier() ? gearsModifier() : 0.0;
+    // without gears there is nothing to take out of the level
+    if (!currentResistanceIncludesGears() || gearModifier == 0) {
+        return level;
+    }
+    // several requests can give the level. The last one keeps the presses exact, when the bike is where it put it;
+    // otherwise the lowest one never goes down with +, and the highest one never goes up with -
+    const resistance_t last = lastRawRequestedResistanceValue;
+    if (last >= 0 && level == static_cast<resistance_t>(last * resistanceDifficult() + gearModifier)) {
+        return last;
+    }
+    return up ? resistanceRequestForStep(level - 1, 1, resistanceDifficult(), gearModifier)
+              : resistanceRequestForStep(level, 0, resistanceDifficult(), gearModifier);
+}
+
 void bike::changeResistanceByStep(int step) {
     const resistance_t level = currentResistance().value();
     if (!currentResistanceIncludesGears()) {
@@ -232,8 +249,8 @@ void bike::changeResistanceByStep(int step) {
         return;
     }
     const double gearModifier = applyGearModifier() ? gearsModifier() : 0.0;
-    const resistance_t request = resistanceRequestForStep(level, step, m_difficult, gearModifier);
-    if (step < 0 && request * m_difficult + gearModifier >= level) {
+    const resistance_t request = resistanceRequestForStep(level, step, resistanceDifficult(), gearModifier);
+    if (step < 0 && request * resistanceDifficult() + gearModifier >= level) {
         qDebug() << QStringLiteral("bike::changeResistanceByStep: the gears hold the level") << level << gearModifier;
         return;
     }

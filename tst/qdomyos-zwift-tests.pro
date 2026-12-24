@@ -97,6 +97,7 @@ SOURCES += \
         Devices/TestTargetPowerOverride.cpp \
         Devices/TestExternalPowerErg.cpp \
         Devices/TestTargetPowerRelease.cpp \
+        Devices/TestTargetResistanceGears.cpp \
         Devices/TestHeartZoneCounters.cpp \
         Devices/TestHrPidResistanceStep.cpp \
         Devices/TestPausePower.cpp \

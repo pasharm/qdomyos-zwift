@@ -138,6 +138,8 @@ class ftmsbike : public bike {
     void changeResistanceFromApp(resistance_t resistance) override;
     bool applyGearModifier() const override;
     bool replayResistanceOnGearChange() const override;
+    // with the relative control the request only shifts the native level by its difference from the previous one
+    bool currentResistanceIncludesGears() const override { return !relativePhysicalGearControl; }
     void changeInclination(double grade, double percentage) override;
     void forgetAppCommand() override;
     static bool usesSlopePowerForDevice(const QString &deviceName);
@@ -289,6 +291,7 @@ class ftmsbike : public bike {
     resistance_t desiredPhysicalResistance = -1;
     bool lastPhysicalGearAutomaticBaseValid = false;
     bool physicalGearChangePending = false;
+    bool relativePhysicalGearControl = false;
 
     inclinationResistanceTable _inclinationResistanceTable;
 

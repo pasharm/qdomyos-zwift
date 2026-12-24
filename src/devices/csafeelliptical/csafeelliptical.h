@@ -81,6 +81,7 @@ class csafeelliptical : public elliptical {
     csafeelliptical(bool noWriteResistance, bool noHeartService, bool noVirtualDevice, int8_t bikeResistanceOffset,
                     double bikeResistanceGain);
     bool connected() override;
+    bool currentResistanceIncludesGears() const override { return false; }
 
   private:
     QTimer *refresh;
