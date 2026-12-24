@@ -1,662 +1,308 @@
-
-# This is a basic workflow to help you get started with Actions
-
+# ios-lib: tools/ios/workflow.yml sha 47eb651981e2 - edit there, then tools/ios/sync.py (T-557)
+# Test only. The sample of an iOS test branch (T-791): copy it as .github/workflows/main.yml of test/t<NNN>-ios
+# and put the case of the task where "the case of T-785" stands below (the plist keys, the scenario
+# .github/ios_t785.py, the log checks); the rest - the build as Xcode Cloud does, the step limits (T-785,
+# sim-no-limit of check_emu_script.py), the .app kept at once, app_run - stays as it is.
+# Base: notes/emu/t785-46416121512/main.yml (run 46416121512). Case of T-785: the PR branch
+# fix/settings-device-value shows the saved name of a Bluetooth device setting on its result card - in the
+# classic and the modern look: Settings, "Changed", the card of Heart Belt Name (T785-BELT in the plist).
+# With app_run the build is skipped and the .app comes from the ios-cloud-sim artifact of that run. Which commit
+# the .app is (T-781 lesson 7: the master side took a .app of an old build, ~1.5 h to build both sides again):
+# the run name carries side and app_run, the build keeps app-rev.txt (git rev-parse HEAD) next to app.zip, and
+# every run prints "APP REV <commit> (...)" to the log and the run summary - with app_run the headSha of the run
+# is only the commit of the scenario. check_emu_script.py: app-rev (app_run without APP REV).
 name: CI
+run-name: iOS ${{ inputs.side }}, app_run ${{ inputs.app_run || 'build' }}
 
-env:
-  DISPLAY: ':99'
-  ACTIONS_ALLOW_UNSECURE_COMMANDS: 'true'
-
-# Controls when the action will run. Triggers the workflow on push, pull request,
-# scheduled nightly, or manual workflow dispatch events.
-# test branch: android-build only, manual trigger (trimmed from upstream main.yml)
 on:
   workflow_dispatch:
+    inputs:
+      app_run:
+        description: run id whose ios-cloud-sim artifact has the .app (empty = build it)
+        required: false
+        default: ''
+      side:
+        description: base (master) or head (the PR branch) - the prefix of the frames
+        required: true
+        default: head
+      wait:
+        description: seconds after a start before the frame
+        required: false
+        default: '45'
 
 concurrency:
-  # Keep scheduled releases independent of push/PR CI and let an active nightly finish.
-  group: ${{ github.workflow }}-${{ github.ref }}${{ (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/master' && inputs.publish_nightly)) && '-nightly' || '' }}
-  cancel-in-progress: ${{ !(github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/master' && inputs.publish_nightly)) }}
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
 
-# A workflow run is made up of one or more jobs that can run sequentially or in parallel
 jobs:
-  android-build:
-    # The type of runner that the job will run on
-    runs-on: ubuntu-22.04
-
-    # Steps represent a sequence of tasks that will be executed as part of the job
-    steps:
-#      - name: Cache Qt Linux Desktop
-#        id: cache-qt-linux-desktop
-#        uses: actions/cache@v1
-#        with:
-#          path: '${{ github.workspace }}/output/linux-desktop/'
-#          key: ${{ runner.os }}-QtCache-Linux-Desktop
-
-#      - name: Cache Qt Linux Android
-#        id: cache-qt-android
-#        uses: actions/cache@v1
-#        with:
-#          path: '${{ github.workspace }}/output/android/'
-#          key: ${{ runner.os }}-QtCache-Android
-
-      - name: Xvfb install and run
-        timeout-minutes: 10
-        run: |
-          sudo apt-get install -y xvfb
-          Xvfb -ac ${{ env.DISPLAY }} -screen 0 1280x780x24 &
-
-      - name: Checkout repository
-        uses: actions/checkout@v3
-        with:
-          token: ${{ secrets.GITHUB_TOKEN }}
-          submodules: 'false'  # Prima disattiva il checkout automatico dei submodule
-        
-      - name: Checkout submodules with specific branches
-        run: |
-          git submodule init
-          git submodule update --init --recursive 
-
-
-#      - name: Test Peloton API
-#        if: github.event_name == 'push' || github.event_name == 'schedule'
-#        run: cd /home/runner/work/qdomyos-zwift/qdomyos-zwift/src/; ./qdomyos-zwift -test-peloton -peloton-username ${{ secrets.peloton_username }} -peloton-password ${{ secrets.peloton_password }}
-#        timeout-minutes: 2
-
-#      - name: Test Home Fitness Buddy API
-#        run: cd /home/runner/work/qdomyos-zwift/qdomyos-zwift/src/; ./qdomyos-zwift -test-hfb
-#        timeout-minutes: 2
-
-#      - uses: actions/checkout@v2
-#        with:
-#          repository: nttld/setup-ndk
-#          path: setup-ndk
-      # The packages.json in nttld/setup-ndk has already been updated,
-      # https://github.com/nttld/setup-ndk/commit/831db5b02a0f0cab80614619efe461a3dcc140e6
-      # but `dist/*` has not been rebuilt yet. Build it.
-      # https://github.com/nttld/setup-ndk/tree/main/dist
-#      - name: Locally rebuilt setup-ndk
-#        run: |
-#          npm -prefix ./setup-ndk install
-#          npm -prefix ./setup-ndk run all
-      # Install using locally rebuilt setup-ndk
-#      - name: Setup Android NDK r21d
-#        uses: ./setup-ndk
-      #- uses: nttld/setup-ndk@v1
-#        with:
-#          ndk-version: r21d
-
-# waiting github.com/jurplel/install-qt-action/issues/63
-      - name: Install Qt Android
-        uses: jdpurcell/install-qt-action@v5
-        with:
-          install-deps: 'false'
-          version: '5.15.0'
-          host: 'linux'
-          target: 'android'
-          arch: 'android'
-          modules: 'qtcharts qtnetworkauth qtpurchasing'
-          dir: '${{ github.workspace }}/output/android/'
-          cache: 'false'
-
-      - name: Install custom 16K-page-size Qt (overlay onto stock Qt install)
-        run: |
-          QT_DIR="${{ github.workspace }}/output/android/Qt/5.15.0/android"
-          curl -fsSL -o /tmp/qt5.15.0-android-page16.zip https://github.com/cagnulein/qt-5.15.0-android-page16k/releases/download/1.0.1/qt5.15.0-android-page16-1.0.1.zip
-          unzip -q /tmp/qt5.15.0-android-page16.zip -d /tmp/qt-page16k
-          # Overlay the 16K-page-aligned target libs/plugins/qml/mkspecs/jar/include onto the
-          # stock Qt install; keep the stock Linux host tools (bin/) since the custom Qt's
-          # host tools were built on macOS (Mach-O, not usable on this Linux runner).
-          rsync -a --exclude='bin/' "/tmp/qt-page16k/qt5.15.0-android-page16/usr/local/Qt-5.15.0/" "$QT_DIR/"
-          cp "$QT_DIR/jar/QtAndroidBluetooth.jar" "$RUNNER_TEMP/QtAndroidBluetooth-base.jar"
-          # qdevice.pri comes from the overlay carrying the macOS origin's NDK host value;
-          # fix it back to linux so qmake resolves the NDK toolchain path correctly.
-          sed -i 's/darwin-x86_64/linux-x86_64/' "$QT_DIR/mkspecs/qdevice.pri"
-          rm -rf /tmp/qt5.15.0-android-page16.zip /tmp/qt-page16k
-
-      - name: Install Java
-        uses: actions/setup-java@v4
-        with:
-          distribution: 'temurin' # See 'Supported distributions' for available options
-          java-version: '17'
-          
-      - name: Install checked Qt Android JARs
-        run: |
-          cd qt-patches/android/5.15.0
-          (cd jar && sha256sum --check ../QtAndroidBluetooth.sha256)
-          cp jar/*.jar "${{ github.workspace }}/output/android/Qt/5.15.0/android/jar/"
-
-      - name: download 3rd party files for qthttpserver
-        run: cp qHttpServerBin/5.15.2/headers/* src/qthttpserver/src/3rdparty/http-parser/
-
-      - name: Cache Android NDK
-        id: cache-ndk
-        uses: actions/cache@v4
-        with:
-          path: /usr/local/lib/android/sdk/ndk/21.1.6352462
-          key: android-ndk-21.1.6352462-${{ runner.os }}
-
-      - name: Install Android SDK packages
-        run: |
-          SDKMANAGER="/usr/local/lib/android/sdk/cmdline-tools/latest/bin/sdkmanager"
-          echo "y" | $SDKMANAGER "ndk;21.1.6352462" "platforms;android-37.0" "build-tools;36.0.0" --channel=3
-          # API 37 is published under android-37.0; some tools still resolve android-37.
-          SDK_ROOT="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
-          if [ -d "$SDK_ROOT/platforms/android-37.0" ] && [ ! -e "$SDK_ROOT/platforms/android-37" ]; then
-            ln -s android-37.0 "$SDK_ROOT/platforms/android-37"
-          fi
-          QT_BT_PATCHES="${{ github.workspace }}/qt-patches/android/5.15.0"
-          QT_CONNECTIVITY_SOURCE="$RUNNER_TEMP/qtconnectivity-5.15.0.tar.gz"
-          curl -fsSL --retry 3 -o "$QT_CONNECTIVITY_SOURCE" \
-            https://codeload.github.com/qt/qtconnectivity/tar.gz/refs/tags/v5.15.0
-          printf '%s  %s\n' 537e6ffaeff829c7ef0ec86d12b4ccefee073ab708e221eb83544cbbbfdb9a03 "$QT_CONNECTIVITY_SOURCE" | sha256sum --check
-          bash "$QT_BT_PATCHES/build_qtandroid_bluetooth_jar.sh" \
-            "$RUNNER_TEMP/QtAndroidBluetooth-base.jar" "$SDK_ROOT/platforms/android-37.0/android.jar" \
-            "$QT_CONNECTIVITY_SOURCE" "$QT_BT_PATCHES/jar/QtAndroidBluetooth.jar" --verify
-          python3 "${{ github.workspace }}/qt-patches/android/5.15.0/test_qtandroid_bluetooth_utility.py"
-
-      - name: Setup ccache
-        timeout-minutes: 10
-        run: |
-          sudo apt-get install -y ccache
-          echo "CCACHE_DIR=${{ github.workspace }}/.ccache" >> $GITHUB_ENV
-          ccache --set-config=max_size=2G
-          ccache --set-config=compression=true
-          ccache --set-config=compression_level=6
-          ccache --set-config=base_dir=${{ github.workspace }}
-          ccache --set-config=sloppiness=pch_defines,time_macros,include_file_mtime,file_macro
-          ccache --zero-stats
-
-      - name: Restore ccache
-        uses: actions/cache@v4
-        with:
-          path: .ccache
-          key: ccache-android-ndk21_1-${{ hashFiles('src/**/*.cpp', 'src/**/*.h', 'src/*.pro') }}
-          restore-keys: |
-            ccache-android-ndk21_1-
-
-      - name: Setup NDK environment with ccache
-        run: |
-          NDK_PATH=/usr/local/lib/android/sdk/ndk/21.1.6352462
-          NDK_BIN=$NDK_PATH/toolchains/llvm/prebuilt/linux-x86_64/bin
-          ln -sfn $NDK_PATH /usr/local/lib/android/sdk/ndk-bundle
-          rm -rf /usr/local/lib/android/sdk/ndk/25.1.8937393
-          echo "ANDROID_NDK=/usr/local/lib/android/sdk/ndk-bundle" >> $GITHUB_ENV
-          echo "ANDROID_NDK_ROOT=/usr/local/lib/android/sdk/ndk-bundle" >> $GITHUB_ENV
-          # Wrap NDK compilers with ccache for build caching
-          if [ ! -f "$NDK_BIN/clang.real" ]; then
-            mv $NDK_BIN/clang $NDK_BIN/clang.real
-            mv $NDK_BIN/clang++ $NDK_BIN/clang++.real
-          fi
-          printf '#!/bin/bash\nexec /usr/bin/ccache %s/clang.real "$@"\n' "$NDK_BIN" > $NDK_BIN/clang
-          printf '#!/bin/bash\nexec /usr/bin/ccache %s/clang++.real "$@"\n' "$NDK_BIN" > $NDK_BIN/clang++
-          chmod +x $NDK_BIN/clang $NDK_BIN/clang++
-
-      - name: Generate secrets
-        run: |
-          cd src
-          echo "#define STRAVA_SECRET_KEY ${{ secrets.strava_secret_key }}" > secret.h
-          echo "#define PELOTON_SECRET_KEY ${{ secrets.peloton_secret_key }}" >> secret.h
-          echo "#define SMTP_USERNAME ${{ secrets.smtp_username }}" >> secret.h
-          echo "#define SMTP_PASSWORD ${{ secrets.smtp_password }}" >> secret.h
-          echo "#define SMTP_SERVER ${{ secrets.smtp_server }}" >> secret.h
-          echo "#define INTERVALSICU_CLIENT_ID ${{ secrets.intervalsicu_client_id }}" >> secret.h
-          echo "#define INTERVALSICU_CLIENT_SECRET ${{ secrets.intervalsicu_client_secret }}" >> secret.h
-          echo "${{ secrets.cesiumkey }}" >> inner_templates/googlemaps/cesium-key.js
-
-      - name: Prepare Android signing key
-        env:
-          SIGNING_KEY: ${{ secrets.SIGNING_KEY }}
-          SIGNING_ALIAS: ${{ secrets.ALIAS }}
-          KEY_STORE_PASSWORD: ${{ secrets.KEY_STORE_PASSWORD }}
-          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
-        run: |
-          if [ -z "$SIGNING_KEY" ] || [ -z "$SIGNING_ALIAS" ] || [ -z "$KEY_STORE_PASSWORD" ] || [ -z "$KEY_PASSWORD" ]; then
-            echo "Android signing secrets are not available; APK re-signing will be skipped."
-            echo "CI_ANDROID_RESIGN_APK=false" >> "$GITHUB_ENV"
-            exit 0
-          fi
-
-          KEYSTORE="${{ github.workspace }}/src/android/ci-signing-key.jks"
-          if ! printf '%s' "$SIGNING_KEY" | base64 --decode > "$KEYSTORE"; then
-            echo "Failed to decode Android signing key."
-            rm -f "$KEYSTORE"
-            exit 1
-          fi
-
-          if [ ! -s "$KEYSTORE" ]; then
-            echo "Decoded Android signing key is empty."
-            rm -f "$KEYSTORE"
-            exit 1
-          fi
-
-          echo "CI_ANDROID_SIGNING_KEYSTORE=$KEYSTORE" >> "$GITHUB_ENV"
-          echo "CI_ANDROID_RESIGN_APK=true" >> "$GITHUB_ENV"
-
-      - name: Build qthttpserver for Android
-        run: |
-          cd src/qthttpserver
-          qmake
-          make -j8
-          make install
-
-      - name: Build QZ for Android (4 ABIs)
-        run: |
-          lrelease src/qdomyos-zwift.pri
-          # Keep the validated 16K Qt overlay and build order, but optimize QZ's native code.
-          # Keep full qDebug source/function context and Qt assertions as in the old debug build.
-          # Never reintroduce the non-16K android_openssl libraries; QtNetwork provides OpenSSL.
-          # The ABIs are built one after another: with Qt 5.15.0 every ABI writes the same
-          # src/qdomyos-zwift_metatypes.json, qdomyos-zwift.qmltypes and
-          # qdomyos-zwift_qmltyperegistrations.cpp, and with a plain make -j4 two ABIs can
-          # write them at the same time ("Error parsing qdomyos-zwift_metatypes.json").
-          qmake -spec android-clang 'ANDROID_ABIS=armeabi-v7a arm64-v8a x86 x86_64' 'ANDROID_NDK_ROOT=/usr/local/lib/android/sdk/ndk/21.1.6352462' 'CONFIG-=debug' 'CONFIG+=release' 'DEFINES+=QT_MESSAGELOGCONTEXT QT_FORCE_ASSERTS'
-          make qmake_all
-          for abi in armeabi-v7a arm64-v8a x86 x86_64; do
-            make -j4 -C src -f Makefile.qdomyos-zwift "$abi-all"
-          done
-          make -j4 && make INSTALL_ROOT=${{ github.workspace }}/output/android/ install
-          cat src/android-qdomyos-zwift-deployment-settings.json
-          python3 -c 'import json; d=json.load(open("src/android-qdomyos-zwift-deployment-settings.json")); assert not d.get("android-extra-libs"), "Unexpected android-extra-libs in validated 16K build"'
-
-      - name: Cache Gradle
-        uses: actions/cache@v4
-        with:
-          path: |
-            ${{ github.workspace }}/.gradle-android/caches
-            ${{ github.workspace }}/.gradle-android/wrapper
-          key: gradle-android-${{ runner.os }}-v2
-          restore-keys: |
-            gradle-android-${{ runner.os }}-
-
-      - name: Build Android package
-        run: |
-          cd src
-          mkdir -p ${{ github.workspace }}/output/android
-          rsync -a --exclude build --exclude .gradle android/ ${{ github.workspace }}/output/android/
-          androiddeployqt --input android-qdomyos-zwift-deployment-settings.json --output ${{ github.workspace }}/output/android/ --android-platform android-37.0 --gradle --aux-mode
-          export GRADLE_USER_HOME="${{ github.workspace }}/.gradle-android"
-          export GRADLE_OPTS="-Dgradle.user.home=$GRADLE_USER_HOME"
-          export GRADLE_DIST_DIR="${{ github.workspace }}/gradle-9.3.1"
-          export QT_ANDROID_DIR="${{ github.workspace }}/output/android/Qt/5.15.0/android"
-          mkdir -p "$GRADLE_USER_HOME"
-          rm -f "$GRADLE_USER_HOME/gradle.properties"
-          rm -f "$HOME/.gradle/gradle.properties"
-          find ${{ github.workspace }}/output/android \( -name '*.properties' -o -name '*.gradle' -o -name '*.gradle.kts' \) -exec sed -i '/android\.bundle\.enableUncompressedNativeLibs/d' {} +
-          printf '\nqt5AndroidDir=%s/src/android/java\n' "$QT_ANDROID_DIR" >> ${{ github.workspace }}/output/android/gradle.properties
-          echo "Residual enableUncompressedNativeLibs matches after sanitization:"
-          if grep -RInE "android\\.bundle\\.enableUncompressedNativeLibs|enableUncompressedNativeLibs" ${{ github.workspace }}/output/android "$GRADLE_USER_HOME" "$HOME/.gradle" ; then
-            echo "Unexpected residual matches found"
-            exit 1
-          fi
-          find ${{ github.workspace }}/output/android -name gradle.properties -print -exec cat {} \;
-          if [ ! -x "$GRADLE_DIST_DIR/bin/gradle" ]; then
-            curl -fsSL https://services.gradle.org/distributions/gradle-9.3.1-bin.zip -o /tmp/gradle-9.3.1-bin.zip
-            unzip -q /tmp/gradle-9.3.1-bin.zip -d ${{ github.workspace }}
-          fi
-          EVIDENCE_DIR="$RUNNER_TEMP/qt-bluetooth-evidence"
-          mkdir -p "$EVIDENCE_DIR/qt-sdk" "$EVIDENCE_DIR/deployed"
-          PINNED_JAR="${{ github.workspace }}/qt-patches/android/5.15.0/jar/QtAndroidBluetooth.jar"
-          cmp "$PINNED_JAR" "$QT_ANDROID_DIR/jar/QtAndroidBluetooth.jar"
-          cp "$QT_ANDROID_DIR/jar/QtAndroidBluetooth.jar" "$EVIDENCE_DIR/qt-sdk/"
-          DEPLOYED_JAR="${{ github.workspace }}/output/android/libs/QtAndroidBluetooth.jar"
-          if [ -f "$DEPLOYED_JAR" ]; then
-            cmp "$PINNED_JAR" "$DEPLOYED_JAR"
-            cp "$DEPLOYED_JAR" "$EVIDENCE_DIR/deployed/"
-          fi
-          (
-            cd "$EVIDENCE_DIR"
-            find qt-sdk deployed -name QtAndroidBluetooth.jar -type f -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
-            SDK_ROOT="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
-            {
-              printf 'commit=%s\nrun=%s\nattempt=%s\n' "$GITHUB_SHA" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT"
-              java -version
-              javac -version
-              sha256sum "$SDK_ROOT/platforms/android-37.0/android.jar"
-            } > build-inputs.txt 2>&1
-          )
-          "$GRADLE_DIST_DIR/bin/gradle" -g "$GRADLE_USER_HOME" --no-daemon -p ${{ github.workspace }}/output/android assembleDebug bundleDebug
-          "$GRADLE_DIST_DIR/bin/gradle" -g "$GRADLE_USER_HOME" --no-daemon -p ${{ github.workspace }}/output/android testDebugUnitTest --tests org.cagnulen.qdomyoszwift.GarminIncomingMessageCompatibilityTest --tests org.cagnulen.qdomyoszwift.HealthConnectHelperTest
-
-      - name: Archive Qt Bluetooth inputs to Gradle
-        uses: actions/upload-artifact@v4
-        with:
-          name: qt-bluetooth-gradle-inputs
-          path: ${{ runner.temp }}/qt-bluetooth-evidence/
-          if-no-files-found: error
-
-      - name: Re-sign APK for stable App Links fingerprint
-        run: |
-          if [ "$CI_ANDROID_RESIGN_APK" != "true" ]; then
-            echo "Skipping APK re-signing because Android signing secrets are not available."
-            exit 0
-          fi
-
-          APK_PATH="${{ github.workspace }}/output/android/build/outputs/apk/debug/android-debug.apk"
-          SIGNED_APK_PATH="${{ github.workspace }}/output/android/build/outputs/apk/debug/android-debug-signed.apk"
-          trap 'rm -f "$CI_ANDROID_SIGNING_KEYSTORE" "$SIGNED_APK_PATH"' EXIT
-          APKSIGNER=$(find /usr/local/lib/android/sdk/build-tools -name apksigner | sort | tail -n 1)
-          if [ -z "$APKSIGNER" ]; then
-            echo "apksigner not found"
-            exit 1
-          fi
-          "$APKSIGNER" sign \
-            --ks "$CI_ANDROID_SIGNING_KEYSTORE" \
-            --ks-key-alias "${{ secrets.ALIAS }}" \
-            --ks-pass "pass:${{ secrets.KEY_STORE_PASSWORD }}" \
-            --key-pass "pass:${{ secrets.KEY_PASSWORD }}" \
-            --out "$SIGNED_APK_PATH" \
-            "$APK_PATH"
-          mv "$SIGNED_APK_PATH" "$APK_PATH"
-
-      - name: Show ccache stats
-        if: always()
-        run: ccache --show-stats
-
-      - name: Archive apk binary
-        uses: actions/upload-artifact@v4
-        with:
-          name: fdroid-android-trial
-          path: ${{ github.workspace }}/output/android/build/outputs/apk/debug/android-debug.apk
-
-      - name: Archive AAB for split APK regression
-        uses: actions/upload-artifact@v4
-        with:
-          name: android-debug-bundle
-          path: ${{ github.workspace }}/output/android/build/outputs/bundle/debug/android-debug.aab
-          if-no-files-found: error
-
-      # Opt-in validation for Android packaging PRs: reuse the same four native
-      # libraries and Gradle project, never publish or use Play credentials here.
-      - name: Build unsigned Play release candidate and measure split download sizes
-        if: github.event_name == 'pull_request' && contains(github.event.pull_request.labels.*.name, 'CI')
-        run: |
-          set -euo pipefail
-          export GRADLE_USER_HOME="${{ github.workspace }}/.gradle-android"
-          export GRADLE_OPTS="-Dgradle.user.home=$GRADLE_USER_HOME"
-          export QT_ANDROID_DIR="${{ github.workspace }}/output/android/Qt/5.15.0/android"
-          GRADLE_DIST_DIR="${{ github.workspace }}/gradle-9.3.1"
-          "$GRADLE_DIST_DIR/bin/gradle" -g "$GRADLE_USER_HOME" --no-daemon -p "${{ github.workspace }}/output/android" assembleRelease bundleRelease
-          AAB="${{ github.workspace }}/output/android/build/outputs/bundle/release/android-release.aab"
-          APK="${{ github.workspace }}/output/android/build/outputs/apk/release/android-release-unsigned.apk"
-          mkdir -p android-release-validation
-          NDK_BIN=/usr/local/lib/android/sdk/ndk/21.1.6352462/toolchains/llvm/prebuilt/linux-x86_64/bin
-          python3 .github/scripts/android_native_package_report.py "$NDK_BIN/llvm-readelf" "$AAB" "$APK" | tee android-release-validation/native-sizes.txt
-          WORK=$(mktemp -d)
-          trap 'rm -rf "$WORK"' EXIT
-          curl -fL --retry 3 -o "$WORK/bundletool.jar" https://github.com/google/bundletool/releases/download/1.18.1/bundletool-all-1.18.1.jar
-          java -jar "$WORK/bundletool.jar" validate --bundle="$AAB"
-          keytool -genkeypair -keyalg RSA -keysize 2048 -validity 2 -alias test -keystore "$WORK/test.keystore" -storepass changeit -keypass changeit -dname "CN=QZ CI Size Test" -noprompt
-          java -jar "$WORK/bundletool.jar" build-apks --bundle="$AAB" --output="$WORK/qz.apks" --ks="$WORK/test.keystore" --ks-key-alias=test --ks-pass=pass:changeit --key-pass=pass:changeit
-          java -jar "$WORK/bundletool.jar" get-size total --apks="$WORK/qz.apks" --dimensions=ABI | tee android-release-validation/download-sizes.csv
-
-      - name: Archive unsigned Play release validation
-        if: github.event_name == 'pull_request' && contains(github.event.pull_request.labels.*.name, 'CI')
-        uses: actions/upload-artifact@v4
-        with:
-          name: android-release-validation
-          path: |
-            android-release-validation/
-            ${{ github.workspace }}/output/android/build/outputs/bundle/release/android-release.aab
-            ${{ github.workspace }}/output/android/build/outputs/apk/release/android-release-unsigned.apk
-          if-no-files-found: error
-
-  # Independent LAN regression for #5830 and #5806; keep the existing UI matrix unchanged.
-
-  linux-x86-build:
-    # The type of runner that the job will run on
-    runs-on: ubuntu-24.04
-
-    # Steps represent a sequence of tasks that will be executed as part of the job
-    steps:
-      - name: release
-        uses: actions/create-release@v1
-        if: startsWith(github.ref, 'refs/tags/')
-        id: create_release
-        with:
-          draft: false
-          prerelease: false
-          release_name: ${{ steps.version.outputs.version }}
-          tag_name: ${{ github.ref }}
-          body_path: CHANGELOG.md
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
-
-#      - name: Cache Qt Linux Desktop
-#        id: cache-qt-linux-desktop
-#        uses: actions/cache@v1
-#        with:
-#          path: '${{ github.workspace }}/output/linux-desktop/'
-#          key: ${{ runner.os }}-QtCache-Linux-Desktop
-
-#      - name: Cache Qt Linux Android
-#        id: cache-qt-android
-#        uses: actions/cache@v1
-#        with:
-#          path: '${{ github.workspace }}/output/android/'
-#          key: ${{ runner.os }}-QtCache-Android
-
-      - name: Xvfb install and run
-        run: |
-          sudo apt-get install -y xvfb
-          Xvfb -ac ${{ env.DISPLAY }} -screen 0 1280x780x24 &
-
-      # Checks-out your repository under $GITHUB_WORKSPACE, so your job can access it
-      - uses: actions/checkout@v4
-      - name: Checkout submodule repo
-        uses: actions/checkout@v4
-        with:
-          repository: bluetiger9/SmtpClient-for-Qt
-          path: "src/smtpclient/"
-          ref: 3fa4a0fe5797070339422cf18b5e9ed8dcb91f9c
-      - name: Checkout googletest
-        uses: actions/checkout@v4
-        with:
-          repository: google/googletest
-          path: "tst/googletest/"
-          ref: "v1.18.0"
-      - name: Checkout qHttpServer
-        uses: actions/checkout@v4
-        with:
-          repository: qt-labs/qthttpserver
-          path: "src/qthttpserver"
-
-      - name: Install packages required to run QZ inside workflow
-        run: sudo apt update -y && sudo apt-get install -y qtbase5-dev qtchooser qt5-qmake qtbase5-dev-tools qtquickcontrols2-5-dev libqt5bluetooth5 libqt5widgets5 libqt5positioning5 libqt5xml5 qtconnectivity5-dev qtpositioning5-dev libqt5charts5-dev libqt5charts5 libqt5networkauth5-dev libqt5websockets5* libxcb-randr0-dev libxcb-xtest0-dev libxcb-xinerama0-dev libxcb-shape0-dev libxcb-xkb-dev qtbase5-dev libqt5sql5-sqlite libqt5sql5 libqt5sql5-mysql libqt5sql5-psql libqt5serialport5-dev
-
-      - name: Install Qt
-        uses: jurplel/install-qt-action@v3
-        with:
-          version: '5.15.2'
-          host: 'linux'
-          modules: 'qtnetworkauth qtcharts'
-          cache: 'true'
-          cache-key-prefix: 'install-qt-action-linux'                    
-
-      - name: Cache qthttpserver build
-        id: cache-qthttpserver-linux
-        uses: actions/cache@v4
-        with:
-          path: src/qthttpserver
-          key: qthttpserver-linux-${{ runner.os }}-qt5.15.2-v1
-
-      - name: download 3rd party files for qthttpserver
-        if: steps.cache-qthttpserver-linux.outputs.cache-hit != 'true'
-        run: |
-            cp qHttpServerBin/5.15.2/headers/* src/qthttpserver/src/3rdparty/http-parser/
-
-      - name: Build qthttpserver
-        if: steps.cache-qthttpserver-linux.outputs.cache-hit != 'true'
-        run: |
-            cd src/qthttpserver
-            qmake
-            make -j8
-            cd ../..
-
-      - name: Install qthttpserver
-        run: |
-            cd src/qthttpserver
-            make install
-            cd ../..
-
-      - name: Compile Linux Desktop
-        run: qmake; make -j8
-
-      - name: Archive linux-desktop binary
-        uses: actions/upload-artifact@v4
-        with:
-          name: linux-desktop-binary
-          path: src/qdomyos-zwift         
-
-      - name: Test
-        run: cd tst; GTEST_OUTPUT=xml:test-results/ GTEST_COLOR=1 ./qdomyos-zwift-tests; cd ..
-
-      - name: Test DirCon loopback integration
-        run: cd tst; GTEST_OUTPUT=xml:test-results/dircon-loopback.xml GTEST_COLOR=1 ./qdomyos-zwift-tests --gtest_filter=DirconLoopbackTestSuite.*; cd ..
-
-      - name: Verify virtual FTMS treadmill control regressions
-        working-directory: tst
-        run: |
-          GTEST_OUTPUT=xml:test-results/virtual-ftms-stop.xml GTEST_COLOR=1 ./qdomyos-zwift-tests --gtest_filter='FtmsTreadmillControlTest.*:YpooTreadmillTest.*'
-          python3 - <<'PY'
-          import xml.etree.ElementTree as ET
-          root = ET.parse("test-results/virtual-ftms-stop.xml").getroot()
-          for name in ("FtmsTreadmillControlTest", "YpooTreadmillTest"):
-              cases = [case for suite in root.findall("testsuite") if suite.get("name") == name
-                       for case in suite.findall("testcase")]
-              assert cases, f"No tests executed for {name}"
-              assert all(case.get("status") == "run" and case.get("result") == "completed"
-                         and case.find("failure") is None for case in cases), name
-          PY
-
-      - name: Upload test results
-        uses: actions/upload-artifact@v4
-        if: failure()
-        with:
-          name: test_results_xml
-          path: tst/test-results/**/*.xml
-
-      - name: Upload test FIT files and database
-        uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: test_fit_files_and_db
-          path: |
-            tst/test-artifacts/*.fit
-            tst/test-artifacts/*.sqlite
-
-#      - name: Test Peloton API
-#        if: github.event_name == 'push' || github.event_name == 'schedule'
-#        run: cd /home/runner/work/qdomyos-zwift/qdomyos-zwift/src/; ./qdomyos-zwift -test-peloton -peloton-username ${{ secrets.peloton_username }} -peloton-password ${{ secrets.peloton_password }}
-#        timeout-minutes: 2
-
-#      - name: Test Home Fitness Buddy API
-#        run: cd /home/runner/work/qdomyos-zwift/qdomyos-zwift/src/; ./qdomyos-zwift -test-hfb
-#        timeout-minutes: 2
-
-#      - uses: actions/checkout@v2
-#        with:
-#          repository: nttld/setup-ndk
-#          path: setup-ndk
-      # The packages.json in nttld/setup-ndk has already been updated,
-      # https://github.com/nttld/setup-ndk/commit/831db5b02a0f0cab80614619efe461a3dcc140e6
-      # but `dist/*` has not been rebuilt yet. Build it.
-      # https://github.com/nttld/setup-ndk/tree/main/dist
-#      - name: Locally rebuilt setup-ndk
-#        run: |
-#          npm -prefix ./setup-ndk install
-#          npm -prefix ./setup-ndk run all
-      # Install using locally rebuilt setup-ndk
-#      - name: Setup Android NDK r21d
-#        uses: ./setup-ndk
-      #- uses: nttld/setup-ndk@v1
-#        with:
-#          ndk-version: r21d
-
-# waiting github.com/jurplel/install-qt-action/issues/63
-#      - name: Install Qt Android
-#        uses: jurplel/install-qt-action@v2
-#        with:
-#          version: '5.12.9'
-#          host: 'linux'
-#          target: 'android'
-#          arch: 'android_armv7'
-#          modules: 'qtcharts debug_info'
-#          dir: '${{ github.workspace }}/output/android/'
-#          cached: ${{ steps.cache-qt-android.outputs.cache-hit }}
-
-#      - name: Compile Android
-#        run: cd src; qmake; make -j4
-
-#      - name: Install Qt MacOS
-#        uses: jurplel/install-qt-action@v2
-#        with:
-#          version: '5.12.9'
-#          host: 'mac'
-#          target: 'desktop'
-#          modules: 'qtcharts debug_info'
-#          dir: '${{ github.workspace }}/output/macos/'
-
-#      - name: Compile MacOS
-#        run: cd src; qmake; make -j4
-
-  ios-build:
-    # Nightlies always build; other runs require an explicit opt-in.
-    # trim_ci.py (T-1067), manual-only test branch: if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/master' && inputs.publish_nightly) || (github.event_name == 'workflow_dispatch' && inputs.build_ios) || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && (contains(github.event.pull_request.labels.*.name, 'ci:ios') || contains(github.event.pull_request.labels.*.name, 'ci:apple')))
+  ios-cloud-sim:
     runs-on: macos-15-intel
-    permissions:
-      contents: write
-
+    # T-1119, macos-15-intel: the scripts of Xcode Cloud 5-8 min (with the stub compiler below), xcodebuild 134-155+,
+    # the simulator step up to its own limit of 90 (boot 2 x 10, two walks up to ~30 min each) + ~20 %: 8 + 155 + 90
+    timeout-minutes: 300
+    env:
+      BUILD: ${{ inputs.app_run == '' }}
     steps:
-      # Checks-out your repository under $GITHUB_WORKSPACE, so your job can access it
       - uses: actions/checkout@v4
-      - name: Checkout submodule repo
-        uses: actions/checkout@v4
+        if: env.BUILD == 'true'
         with:
-          repository: bluetiger9/SmtpClient-for-Qt
-          path: "src/smtpclient/"
-          ref: 3fa4a0fe5797070339422cf18b5e9ed8dcb91f9c
-      - name: Checkout googletest
-        uses: actions/checkout@v4
+          submodules: recursive
+      - uses: actions/checkout@v4
+        if: env.BUILD != 'true'
         with:
-          repository: google/googletest
-          path: "tst/googletest/"
-          ref: "v1.18.0"
+          sparse-checkout: .github
 
-      - name: Install Qt iOS
-        uses: jurplel/install-qt-action@v3
-        with:
-          version: '5.15.2'
-          host: 'mac'
-          target: 'ios'
-          modules: 'qtcharts  qtnetworkauth'
-          dir: '${{ github.workspace }}/output/ios/'
-          cache: 'true'
-          cache-key-prefix: 'install-qt-action-ios'                    
-          
-      - name: fix qt
-        run: find ${{ github.workspace }}/output/ios/ -name 'ios.conf' -exec sed -i '' 's/ios-simulator/iphonesimulator/g' {} \;
-      
-      - name: fix qt
-        run: find ${{ github.workspace }}/output/ios/ -name 'devices.py' -exec sed -i '' 's/\/usr\/bin\/python/\/usr\/bin\/python3/g' {} \;        
-
-      - name: fix qt
-        run: find ./ -name 'qdomyos-zwift-lib.pro' -exec sed -i '' 's/TARGET = qdomyos-zwift/TARGET = qdomyoszwift/g' {} \;                
-
-      - name: patching qt for bluetooth
-        run: cp qt-patches/ios/5.15.2/binary/*.* ${{ github.workspace }}/output/ios/Qt/5.15.2/ios/lib/
-
-      - name: Build
+      - name: Xcode
         run: |
-          cd src
-          echo "#define STRAVA_SECRET_KEY ${{ secrets.strava_secret_key }}" > secret.h
-          echo "#define PELOTON_SECRET_KEY ${{ secrets.peloton_secret_key }}" >> secret.h
-          echo "#define SMTP_USERNAME ${{ secrets.smtp_username }}" >> secret.h
-          echo "#define SMTP_PASSWORD ${{ secrets.smtp_password }}" >> secret.h
-          echo "#define SMTP_SERVER ${{ secrets.smtp_server }}" >> secret.h
-          echo "#define INTERVALSICU_CLIENT_ID ${{ secrets.intervalsicu_client_id }}" >> secret.h
-          echo "#define INTERVALSICU_CLIENT_SECRET ${{ secrets.intervalsicu_client_secret }}" >> secret.h
-          echo "${{ secrets.cesiumkey }}" >> inner_templates/googlemaps/cesium-key.js
-          cd ..
-          qmake CONFIG+=debug CONFIG+=iphonesimulator \
-            && make -j4
+          ls -d /Applications/Xcode*.app
+          # the newest Xcode; the scripts of Xcode Cloud use /Applications/Xcode.app
+          XC=$(ls -d /Applications/Xcode_*.app | sort -V | tail -n 1)
+          echo "newest: $XC"
+          sudo xcode-select -s "$XC/Contents/Developer"
+          if [ "$(readlink -f /Applications/Xcode.app)" != "$(readlink -f "$XC")" ]; then
+            sudo rm -rf /Applications/Xcode.app
+            sudo ln -s "$XC" /Applications/Xcode.app
+          fi
+          xcodebuild -version
+          xcrun simctl list runtimes
+
+      - name: Xcode Cloud scripts (ci_post_clone.sh, ci_pre_xcodebuild.sh)
+        if: env.BUILD == 'true'
+        run: |
+          # what Xcode Cloud gives the scripts: the repository path and /Volumes/workspace/repository
+          export CI_PRIMARY_REPOSITORY_PATH="$GITHUB_WORKSPACE"
+          echo "CI_PRIMARY_REPOSITORY_PATH=$GITHUB_WORKSPACE" >> $GITHUB_ENV
+          sudo mkdir -p /Volumes/workspace
+          sudo ln -sfn "$GITHUB_WORKSPACE" /Volumes/workspace/repository
+          cd build-qdomyos-zwift-Qt_5_15_2_for_iOS-Debug/ci_scripts
+          bash ci_post_clone.sh
+          # T-1119: make of ci_pre_xcodebuild.sh compiles the whole app for arm64 (91 and 103 min of the two runs
+          # measured), but only its generated files (moc, rcc, lrelease, qmlcachegen) go on: the committed project
+          # names no .o or .a of it, and xcodebuild compiles every source again for x86_64. So its compiler only
+          # copies one empty object; a call without -c goes to the real compiler. Not for a build whose arm64
+          # objects are used.
+          echo 'int qz_stub_object;' > /tmp/stub.c
+          xcrun --sdk iphoneos clang -arch arm64 -c /tmp/stub.c -o /tmp/stub.o
+          cat > /tmp/stub-cc <<'STUB'
+          #!/bin/bash
+          OUT=; COMPILE=; PREV=
+          for A in "$@"; do
+            if [ "$A" = "-c" ]; then COMPILE=1; fi
+            if [ "$PREV" = "-o" ]; then OUT="$A"; fi
+            PREV="$A"
+          done
+          if [ -n "$COMPILE" ] && [ -n "$OUT" ]; then
+            echo "$OUT" >> /tmp/stub-cc.txt
+            exec cp /tmp/stub.o "$OUT"
+          fi
+          exec xcrun --sdk iphoneos clang++ "$@"
+          STUB
+          chmod +x /tmp/stub-cc
+          : > /tmp/stub-cc.txt
+          MAKEFLAGS="CC=/tmp/stub-cc CXX=/tmp/stub-cc" bash ci_pre_xcodebuild.sh
+          echo "stub objects: $(wc -l < /tmp/stub-cc.txt)"
+
+      - name: xcodebuild for the simulator (Release, the committed project)
+        if: env.BUILD == 'true'
+        run: |
+          mkdir -p out
+          bash .github/scripts/build_ios_simulator.sh out/xcodebuild.log
+
+      - name: The .app of an earlier run
+        if: env.BUILD != 'true'
+        uses: actions/download-artifact@v4
+        with:
+          name: ios-cloud-sim
+          path: prev
+          run-id: ${{ inputs.app_run }}
+          github-token: ${{ github.token }}
+
+      - name: Find the app
+        id: app
+        run: |
+          mkdir -p out
+          if [ "$BUILD" = "true" ]; then
+            APP=$(find dd/Build/Products -maxdepth 2 -name '*.app' -type d -path '*iphonesimulator*' | grep -v -i watch | head -n 1)
+          else
+            mkdir -p appdir && ditto -x -k prev/app.zip appdir
+            APP=$(find appdir -maxdepth 1 -name '*.app' -type d | head -n 1)
+          fi
+          echo "app: $APP"
+          test -n "$APP"
+          PL="$APP/Info.plist"
+          BID=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$PL")
+          EXE=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleExecutable' "$PL")
+          echo "bundle id: $BID, executable: $EXE"
+          echo "CFBundleVersion: '$(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "$PL" 2>&1)'"
+          file "$APP/$EXE"
+          if [ "$BUILD" = "true" ]; then ditto -c -k --keepParent "$APP" out/app.zip; else cp prev/app.zip out/app.zip; fi
+          # T-791 (T-781 lesson 7): the commit of the .app - built here: this checkout; app_run: the file of that
+          # run (an older run without it - "unknown", find it by the chain of app_run)
+          if [ "$BUILD" = "true" ]; then
+            git rev-parse HEAD > out/app-rev.txt
+            FROM="built in this run"
+          else
+            if [ -s prev/app-rev.txt ]; then cp prev/app-rev.txt out/app-rev.txt; else echo unknown > out/app-rev.txt; fi
+            FROM="app_run ${{ inputs.app_run }}"
+          fi
+          echo "APP REV $(cat out/app-rev.txt) ($FROM; scenario $GITHUB_SHA)"
+          echo "APP REV \`$(cat out/app-rev.txt)\` ($FROM; scenario \`$GITHUB_SHA\`)" >> "$GITHUB_STEP_SUMMARY"
+          V=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "$PL" 2>/dev/null || true)
+          case "$V" in ''|*'$'*) /usr/libexec/PlistBuddy -c 'Set :CFBundleVersion 1' "$PL" 2>/dev/null || /usr/libexec/PlistBuddy -c 'Add :CFBundleVersion string 1' "$PL" ;; esac
+          # no --entitlements: SpringBoard of the simulator refuses an ad-hoc signed app with restricted
+          # entitlements such as HealthKit at every launch ("denied by service delegate (SBMainWorkspace)",
+          # T-851, lesson 2, run 47852571200)
+          codesign --force --deep --sign - "$APP"
+          echo "app=$APP" >> $GITHUB_OUTPUT
+          echo "bid=$BID" >> $GITHUB_OUTPUT
+
+      # T-785: the .app is kept at once - a run cancelled or timed out on the simulator kept nothing, and the
+      # next try had to build again (~80 min); the last step overwrites this artifact with the whole output
+      - name: Keep the app
+        if: env.BUILD == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ios-cloud-sim
+          path: |
+            out/app.zip
+            out/app-rev.txt
+
+      - name: Rosetta (the simulator slice of Qt 5.15.2 is x86_64)
+        run: softwareupdate --install-rosetta --agree-to-license || true
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: idb (taps and the accessibility tree)
+        run: |
+          if ! command -v idb_companion; then
+            curl -sSL -o idb.tar.gz https://github.com/facebook/idb/releases/download/v1.1.8/idb-companion.universal.tar.gz
+            sudo mkdir -p /usr/local/opt /usr/local/bin
+            sudo tar -xzf idb.tar.gz -C /usr/local/opt
+            sudo ln -sf /usr/local/opt/idb-companion.universal/bin/idb_companion /usr/local/bin/idb_companion
+          fi
+          idb_companion --version || true
+          python -m pip install fb-idb || true
+          echo "IDB=$(python -c 'import shutil; print(shutil.which("idb") or "idb")')" >> $GITHUB_ENV
+
+      - name: Run on a simulator
+        # a step limit, so that "Keep the output" still runs: boot up to 2 x 10 min + two walks (~30 min each)
+        timeout-minutes: 90
+        env:
+          APP: ${{ steps.app.outputs.app }}
+          BID: ${{ steps.app.outputs.bid }}
+          SIDE: ${{ inputs.side }}
+          WAIT: ${{ inputs.wait }}
+        run: |
+          set -x
+          mkdir -p out
+          UDID=$(xcrun simctl list devices available -j | python3 -c '
+          import json, sys
+          d = json.load(sys.stdin)["devices"]
+          for rt in sorted(d, reverse=True):
+              if "iOS" not in rt:
+                  continue
+              for dev in d[rt]:
+                  if dev["name"].startswith("iPhone"):
+                      print(dev["udid"]); sys.exit()
+          ')
+          echo "device: $UDID"
+          test -n "$UDID"
+          # T-510: the on-screen keyboard as on a phone - the simulator connects the Mac keyboard as a
+          # hardware one by default and then shows no keyboard on the screen
+          defaults write com.apple.iphonesimulator ConnectHardwareKeyboard -bool false
+          /usr/libexec/PlistBuddy -c "Add :DevicePreferences:$UDID:ConnectHardwareKeyboard bool false" ~/Library/Preferences/com.apple.iphonesimulator.plist || \
+            /usr/libexec/PlistBuddy -c "Set :DevicePreferences:$UDID:ConnectHardwareKeyboard false" ~/Library/Preferences/com.apple.iphonesimulator.plist || true
+          defaults read com.apple.iphonesimulator > out/simulator-prefs.txt 2>&1 || true
+          # T-785: in run 46411790073 bootstatus stood at "Status=4, isTerminal=NO" for 84 min - the boot is
+          # waited for 10 min at most, then the device is erased and booted once more
+          boot_wait() {
+            xcrun simctl bootstatus "$UDID" -b > "out/bootstatus-$1.txt" 2>&1 &
+            local pid=$! n=0
+            while kill -0 "$pid" 2>/dev/null; do
+              n=$((n + 1))
+              if [ "$n" -gt 600 ]; then kill "$pid" 2>/dev/null; tail -3 "out/bootstatus-$1.txt"; return 1; fi
+              sleep 1
+            done
+            wait "$pid"
+          }
+          xcrun simctl boot "$UDID"
+          if ! boot_wait 1; then
+            echo "!! the simulator did not boot in 10 min: erase and boot again"
+            xcrun simctl shutdown "$UDID" || true
+            xcrun simctl erase "$UDID"
+            xcrun simctl boot "$UDID"
+            boot_wait 2 || { echo "!! the simulator did not boot the second time"; exit 1; }
+          fi
+          QSD=com.robertoviola-cloud.qDomyos-Zwift
+          FAIL=0
+          xcrun simctl ui "$UDID" appearance light
+          for LOOK in classic modern; do
+            if [ "$LOOK" = modern ]; then MODERN=true; else MODERN=false; fi
+            xcrun simctl uninstall "$UDID" "$BID" || true
+            xcrun simctl install "$UDID" "$APP"
+            # QSettings on iOS = CFPreferences "com.<organizationDomain, dots as dashes>.<applicationName>" (main.cpp),
+            # in the app container; a last device closes the first-run wizard (homeform::firstRun)
+            DATA=$(xcrun simctl get_app_container "$UDID" "$BID" data)
+            mkdir -p "$DATA/Library/Preferences"
+            PREFS="$DATA/Library/Preferences/$QSD.plist"
+            # the case of T-1162: a new install still being set up, no machine, the test hook brings the bar;
+            # a last device closes the wizard (homeform::firstRun)
+            if [ "$LOOK" = modern ]; then KIND=5; else KIND=4; fi
+            /usr/libexec/PlistBuddy -c 'Add :bluetooth_lastdevice_name string OTHER' "$PREFS"
+            /usr/libexec/PlistBuddy -c "Add :t1162_fake_hint integer $KIND" "$PREFS"
+            /usr/libexec/PlistBuddy -c 'Add :t1162_fake_hint_name string TITAN-1234' "$PREFS"
+            /usr/libexec/PlistBuddy -c 'Add :log_debug_first_setup bool true' "$PREFS"
+            /usr/libexec/PlistBuddy -c "Add :log_debug_first_setup_since string $(date +%F)" "$PREFS"
+            # the question 'Try the new interface?' of a new install (PR 5868) would cover the classic home page
+            /usr/libexec/PlistBuddy -c 'Add :ui_modern_new_install_checked bool true' "$PREFS"
+            /usr/libexec/PlistBuddy -c 'Add :log_debug bool true' "$PREFS"
+            /usr/libexec/PlistBuddy -c "Add :ui_modern bool $MODERN" "$PREFS"
+            /usr/libexec/PlistBuddy -c 'Add :ui_theme_mode string light' "$PREFS"
+            plutil -p "$PREFS" > "out/defaults-$LOOK.txt" 2>&1 || true
+            grep -q "\"t1162_fake_hint\" => $KIND" "out/defaults-$LOOK.txt" || { echo "!! $LOOK: t1162_fake_hint not in the plist"; FAIL=1; }
+            grep -q '"log_debug_first_setup" => 1' "out/defaults-$LOOK.txt" || { echo "!! $LOOK: log_debug_first_setup not in the plist"; FAIL=1; }
+            grep -q "\"ui_modern\" => $([ "$MODERN" = true ] && echo 1 || echo 0)" "out/defaults-$LOOK.txt" || { echo "!! $LOOK: ui_modern not in the plist"; FAIL=1; }
+            xcrun simctl launch --terminate-running-process --stdout="$PWD/out/$LOOK.stdout.txt" --stderr="$PWD/out/$LOOK.stderr.txt" "$UDID" "$BID" || echo "launch failed: $?"
+            sleep "$WAIT"
+            # not running - no walk, only its logs: a walk over the empty simulator took 26 min a look (T-851,
+            # lesson 2, run 47852571200)
+            if ! xcrun simctl spawn "$UDID" launchctl list | grep -i "$BID"; then
+              echo "!! $LOOK: app not running - no walk"
+              FAIL=1
+              mkdir -p "out/logs-$LOOK"
+              find "$DATA" -name "debug-*.log" -exec cp {} "out/logs-$LOOK/" \; || true
+              continue
+            fi
+            # the notification question keeps the app inactive: the library closes it (iosnav dismiss_alerts)
+            # bash -e of the step: a failed walk must not end the step before the other look and the logs
+            RC=0
+            # the case of T-1162: the scenario of the task
+            python .github/ios_t1162.py "$IDB" "$UDID" out "$SIDE-$LOOK" "$LOOK" > "out/$LOOK.walk.txt" 2>&1 || RC=$?
+            cat "out/$LOOK.walk.txt"
+            [ "$RC" = 0 ] || { echo "!! $LOOK walk: code $RC (see $LOOK.walk.txt)"; FAIL=1; }
+            mkdir -p "out/logs-$LOOK"
+            find "$DATA" -name "debug-*.log" -exec cp {} "out/logs-$LOOK/" \; || true
+          done
+          xcrun simctl spawn "$UDID" log show --last 30m --style compact --predicate "process CONTAINS[c] 'qdomyos'" > out/syslog.txt 2>&1 || true
+          ls ~/Library/Logs/DiagnosticReports/ > out/crash-list.txt 2>&1 || true
+          cp ~/Library/Logs/DiagnosticReports/*qdomyos* out/ 2>/dev/null || true
+          for LOOK in classic modern; do
+            cat out/logs-$LOOK/debug-*.log 2>/dev/null | grep -a -i -E "qml|ReferenceError|TypeError|Unable to assign" | head -600 > "out/qml-log-$LOOK.txt" || true
+            # warnings and JS errors - not Debug: console.log of a page writes "Debug: qrc:/<file>.qml"
+            # (notes/ios-simulator-ci-2026-10-22.md, T-610 lesson 3). The case of T-1162: the bar, the ? button and the
+            # settings page are listed for the review
+            grep -a -E "ConsoleTypeHint.qml|SupportHelpButton.qml|/settings.qml" "out/qml-log-$LOOK.txt" | grep -a -E "Warning:|ReferenceError|TypeError" > "out/t1162-js-$LOOK.txt" || true
+            echo "$LOOK: QML warnings: $(wc -l < "out/t1162-js-$LOOK.txt")"; head -20 "out/t1162-js-$LOOK.txt"
+          done
+          ls out/*.png || true
+          exit $FAIL
+
+      - name: Keep the output
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ios-cloud-sim
+          path: out/
+          overwrite: true
