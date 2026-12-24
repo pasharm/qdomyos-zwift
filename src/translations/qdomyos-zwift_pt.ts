@@ -2856,17 +2856,6 @@ Deseja atualizar as configurações do QZ?</translation>
     </message>
 </context>
 <context>
-    <name>WebViewNotice</name>
-    <message>
-        <source>This page cannot be opened</source>
-        <translation>Não é possível abrir esta página</translation>
-    </message>
-    <message>
-        <source>This build of QZ has no web view to show the page.</source>
-        <translation>Esta versão do QZ não tem um componente para mostrar páginas web.</translation>
-    </message>
-</context>
-<context>
     <name>Wizard</name>
     <message>
         <source>Welcome to QZ</source>

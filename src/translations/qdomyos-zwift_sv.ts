@@ -2840,17 +2840,6 @@ Vill du uppdatera QZ-inställningarna?</translation>
     </message>
 </context>
 <context>
-    <name>WebViewNotice</name>
-    <message>
-        <source>This page cannot be opened</source>
-        <translation>Sidan kan inte öppnas</translation>
-    </message>
-    <message>
-        <source>This build of QZ has no web view to show the page.</source>
-        <translation>Den här versionen av QZ har ingen webbvy som kan visa sidan.</translation>
-    </message>
-</context>
-<context>
     <name>Wizard</name>
     <message>
         <source>Welcome to QZ</source>

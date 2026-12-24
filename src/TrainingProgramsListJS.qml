@@ -845,16 +845,8 @@ ColumnLayout {
                             // QML item, so it hides while the card-styled delete question is open
                             BusyIndicator {
                                 anchors.centerIn: parent
-                                visible: window.ui.modern && !previewWebView.pageLoaded && !webNotice.missing
+                                visible: window.ui.modern && !previewWebView.pageLoaded
                                 running: visible
-                            }
-
-                            // Only the reason: the rest of the page works without the preview
-                            WebViewNotice {
-                                id: webNotice
-                                view: previewWebView
-                                showTitle: false
-                                showBack: false
                             }
 
                             WebView {
@@ -874,7 +866,6 @@ ColumnLayout {
                                 // which asks for its program itself (below)
                                 url: "http://localhost:" + settings.value("template_inner_QZWS_port") + "/workoutpreview/preview.html"
                                     + window.ui.webThemeFragment()
-                                Component.onCompleted: webNotice.check()
                                 property bool pageLoaded: false
                                 // null (the modern look switched off) takes the theme off the page
                                 readonly property var pageTheme: window.ui.webTheme
