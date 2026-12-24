@@ -6,6 +6,7 @@
 #include <cmath>
 
 #include "metric.h"
+#include "sessionline.h"
 #include "qzsettings.h"
 #include "devices/cscbike/cscbike.h"
 
@@ -427,4 +428,98 @@ TEST_F(MetricPowerSpeedTest, DownhillGradeAndAbsoluteSpeedLimitsArePreserved) {
                      metric::calculateSpeedFromPower(0, -5, 30, 2, 0));
     EXPECT_DOUBLE_EQ(metric::calculateSpeedFromPower(10000, -5, 65, 60, 0), 70.0);
     EXPECT_DOUBLE_EQ(metric::calculateSpeedFromPower(10000, -5, 65, 60, 80), 70.0);
+}
+
+// A session with a line per second
+static QList<SessionLine> powerSession(const QList<int> &watts) {
+    QList<SessionLine> session;
+    for (int i = 0; i < watts.count(); i++) {
+        SessionLine line;
+        line.watt = watts.at(i);
+        line.elapsedTime = i + 1;
+        session.append(line);
+    }
+    return session;
+}
+
+static QList<int> steadyPower(int watt, int seconds) {
+    QList<int> watts;
+    for (int i = 0; i < seconds; i++)
+        watts.append(watt);
+    return watts;
+}
+
+TEST(MetricPowerPeakTest, SteadyPowerIsItsOwnPeak) {
+    QList<SessionLine> session = powerSession(steadyPower(200, 1500));
+
+    EXPECT_DOUBLE_EQ(metric::powerPeak(&session, 5), 200.0);
+    EXPECT_DOUBLE_EQ(metric::powerPeak(&session, 60), 200.0);
+    EXPECT_DOUBLE_EQ(metric::powerPeak(&session, 5 * 60), 200.0);
+    EXPECT_DOUBLE_EQ(metric::powerPeak(&session, 20 * 60), 200.0);
+}
+
+TEST(MetricPowerPeakTest, SprintIsAveragedOverTheWindow) {
+    // 5 s at 600 W inside a steady ride at 100 W: the first, a middle and the last place it can stand
+    for (int at : {0, 50, 95}) {
+        QList<int> watts = steadyPower(100, 100);
+        for (int i = 0; i < 5; i++)
+            watts[at + i] = 600;
+        QList<SessionLine> session = powerSession(watts);
+
+        EXPECT_DOUBLE_EQ(metric::powerPeak(&session, 5), 600.0) << at;
+        EXPECT_DOUBLE_EQ(metric::powerPeak(&session, 60), (5 * 600.0 + 55 * 100.0) / 60.0) << at;
+    }
+}
+
+TEST(MetricPowerPeakTest, RepeatedAndSkippedSecondsDoNotChangeThePeak) {
+    QList<SessionLine> session = powerSession(steadyPower(200, 100));
+    session[30].elapsedTime = 30;  // 30, 30, 32
+    session[60].elapsedTime = 62;  // 60, 62, 62
+
+    EXPECT_DOUBLE_EQ(metric::powerPeak(&session, 5), 200.0);
+}
+
+TEST(MetricPowerPeakTest, IdleStartDoesNotWidenTheWindow) {
+    // A minute before the first pedal stroke, the workout time stands still; then 100 W with 5 s at 600 W
+    QList<int> watts = steadyPower(0, 60) + steadyPower(100, 100) + steadyPower(600, 5) + steadyPower(100, 100);
+    QList<SessionLine> session = powerSession(watts);
+    for (int i = 0; i < session.count(); i++)
+        session[i].elapsedTime = i < 60 ? 0 : i - 59;
+
+    EXPECT_DOUBLE_EQ(metric::powerPeak(&session, 5), 600.0);
+}
+
+TEST(MetricPowerPeakTest, StoppedMachineCountsAsZeroPower) {
+    // 3 s at 300 W, 10 s stopped while the workout time stands still, then 3 s at 300 W again
+    QList<SessionLine> session = powerSession(steadyPower(300, 16));
+    for (int i = 3; i < 16; i++) {
+        session[i].watt = i < 13 ? 0 : 300;
+        session[i].elapsedTime = i < 13 ? 3 : i - 9;
+    }
+
+    EXPECT_DOUBLE_EQ(metric::powerPeak(&session, 5), 3 * 300.0 / 5.0);
+}
+
+TEST(MetricPowerPeakTest, ShorterThanTheWindowIsNotReported) {
+    QList<SessionLine> session;
+    EXPECT_DOUBLE_EQ(metric::powerPeak(&session, 5), -1.0);
+
+    session = powerSession(steadyPower(200, 299));
+    EXPECT_DOUBLE_EQ(metric::powerPeak(&session, 5 * 60), -1.0);
+    EXPECT_DOUBLE_EQ(metric::calculateVO2Max(&session), 0.0);
+
+    session = powerSession(steadyPower(200, 300));
+    EXPECT_DOUBLE_EQ(metric::powerPeak(&session, 5 * 60), 200.0);
+
+    // An idle machine adds lines, but the workout time stands still: still no 5 minutes of workout
+    for (SessionLine &line : session)
+        line.elapsedTime = qMin<uint32_t>(line.elapsedTime, 120);
+    EXPECT_DOUBLE_EQ(metric::powerPeak(&session, 5 * 60), -1.0);
+}
+
+TEST(MetricPowerPeakTest, WorkoutWithoutPowerDataHasZeroPeak) {
+    QList<SessionLine> session = powerSession(steadyPower(0, 400));
+
+    EXPECT_DOUBLE_EQ(metric::powerPeak(&session, 5), 0.0);
+    EXPECT_DOUBLE_EQ(metric::calculateVO2Max(&session), 0.0);
 }
