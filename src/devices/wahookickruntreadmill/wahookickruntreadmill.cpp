@@ -167,16 +167,19 @@ wahookickruntreadmill::FtmsTreadmillData wahookickruntreadmill::parseFtmsTreadmi
 }
 
 void wahookickruntreadmill::changeSpeed(double speed) {
-    // With Auto Resistance off the base class only records the request: a speed from an app must not be added
-    // to the pending one of a tile
-    if (autoResistanceEnable && requestSpeed >= 0) {
-        // Another command is already pending (not yet sent by update()).
-        // Accumulate from the pending speed rather than the (stale) telemetry speed.
-        double step = speed - currentSpeed().value();
-        requestSpeed = qMax(0.0, requestSpeed + step);
-        RequestedSpeed = requestSpeed;
-    } else {
-        treadmill::changeSpeed(speed);
+    // A stop of a moving belt waits here until the next update(). The heart rate control and the hold of the power on a
+    // new inclination count from the belt speed: without this they would replace the stop and the belt would run on.
+    if (autoResistanceEnable && requestSpeed == 0 && speed > 0 && currentSpeed().value() > 0) {
+        qDebug() << QStringLiteral("changeSpeed: a stop is waiting, ignored") << speed;
+        return;
+    }
+    treadmill::changeSpeed(speed);
+    // A stop has to reach the belt as 0. The base class applies the adjustments (T.Speed, speed offset) to it too: a
+    // positive one leaves the belt moving, a negative one gives a request update() drops, as does "-" on the Speed
+    // tile over a pending 0. With Auto Resistance off requestSpeed is left alone, -1 stays "no request".
+    if (autoResistanceEnable && (speed <= 0 || requestSpeed < 0)) {
+        requestSpeed = 0;
+        RequestedSpeed = 0;
     }
 }
 
