@@ -561,6 +561,7 @@ function process_arr(arr) {
     // leaves them to the page style, the modern look hides them.
     const showCards = (canvases, shown) => $(canvases).parent().each(function () {
         $(this).css({ height: shown ? '' : '0', marginTop: shown ? '' : '0' });
+        $(this).attr('aria-hidden', shown ? null : 'true'); // a screen reader finds a chart of height 0 too
         $(this).nextUntil('div').css('display', shown ? '' : 'none');
     });
     showCards('#canvasResistance, #canvasPelotonResistance', has_resistance_avg);
@@ -1293,7 +1294,9 @@ function process_arr(arr) {
 
     // a Peloton class only (instructor or Peloton targets): elsewhere it repeats the resistance in another scale;
     // height 0 like the heart rate chart, its image still goes to the mail; hidden from a screen reader the same way
-    var pelotonShown = (instructorName || '').length > 0 || pelotonreqresistance.some(function (p) { return p.y > 0; });
+    // ellipticals send no Peloton resistance: the chart would be empty in a class too
+    var pelotonShown = pelotonresistance.some(function (p) { return p.y !== undefined; }) &&
+        ((instructorName || '').length > 0 || pelotonreqresistance.some(function (p) { return p.y > 0; }));
     $('#pelotonBox').css({ height: pelotonShown ? '' : '0', overflow: 'hidden' }).attr('aria-hidden', pelotonShown ? null : 'true');
     ctx = document.getElementById('canvasPelotonResistance').getContext('2d');
     var pelotonresistanceChart = makeChart(ctx, config);
