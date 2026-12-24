@@ -167,6 +167,12 @@ wahookickruntreadmill::FtmsTreadmillData wahookickruntreadmill::parseFtmsTreadmi
 }
 
 void wahookickruntreadmill::changeSpeed(double speed) {
+    // A stop of a moving belt waits here until the next update(). The heart rate control and the hold of the power on a
+    // new inclination count from the belt speed: without this they would replace the stop and the belt would run on.
+    if (autoResistanceEnable && requestSpeed == 0 && speed > 0 && currentSpeed().value() > 0) {
+        qDebug() << QStringLiteral("changeSpeed: a stop is waiting, ignored") << speed;
+        return;
+    }
     treadmill::changeSpeed(speed);
     // A stop has to reach the belt as 0. The base class applies the adjustments (T.Speed, speed offset) to it too: a
     // positive one leaves the belt moving, a negative one gives a request update() drops, as does "-" on the Speed
