@@ -35,6 +35,7 @@ class WahooKickrRunPendingSpeed : public wahookickruntreadmill {
   public:
     WahooKickrRunPendingSpeed() : wahookickruntreadmill(true, true) {}
     double pendingSpeed() const { return requestSpeed; }
+    void setBeltSpeed(double speed) { Speed = speed; }
 };
 
 class WahooKickrRunPendingSpeedTest : public ::testing::Test {
@@ -56,4 +57,73 @@ TEST_F(WahooKickrRunPendingSpeedTest, IgnoresAppSpeedWhilePendingWithAutoResista
     device.setAutoResistance(false);
     device.changeSpeed(12.0);
     EXPECT_NEAR(device.pendingSpeed(), 8.5, 0.001);
+}
+
+// The Speed tile counts its step from the pending speed, so the second press already carries the first one
+TEST_F(WahooKickrRunPendingSpeedTest, SecondPressOfTheSpeedTileAddsOneStep) {
+    device.setBeltSpeed(8.0);
+    device.changeSpeed(8.5);
+    ASSERT_NEAR(device.requestedSpeed(), 8.5, 0.001);
+
+    device.changeSpeed(device.requestedSpeed() + 0.5);
+    EXPECT_NEAR(device.pendingSpeed(), 9.0, 0.001);
+    EXPECT_NEAR(device.lastRequestedSpeed().value(), 9.0, 0.001);
+    EXPECT_NEAR(device.lastRawSpeedRequested(), 9.0, 0.001);
+}
+
+// A preset, an app and a training program send the speed itself, not a step
+TEST_F(WahooKickrRunPendingSpeedTest, AbsoluteSpeedReplacesThePendingOne) {
+    device.changeSpeed(8.0);
+    device.changeSpeed(8.0);
+    EXPECT_NEAR(device.pendingSpeed(), 8.0, 0.001);
+
+    device.changeSpeed(5.0);
+    EXPECT_NEAR(device.pendingSpeed(), 5.0, 0.001);
+}
+
+// A negative request is not sent, so it must not replace a pending stop
+TEST_F(WahooKickrRunPendingSpeedTest, MinusOverAPendingStopKeepsTheStop) {
+    device.setBeltSpeed(0.5);
+    device.changeSpeed(0.0);
+    device.changeSpeed(device.requestedSpeed() - 0.5);
+    EXPECT_NEAR(device.pendingSpeed(), 0.0, 0.001);
+}
+
+TEST_F(WahooKickrRunPendingSpeedTest, StopWithANegativeTileOffsetReplacesThePendingSpeed) {
+    device.setBeltSpeed(8.0);
+    device.setDifficultOffset(-0.1);
+    device.changeSpeed(5.0);
+    device.changeSpeed(0.0);
+    EXPECT_NEAR(device.pendingSpeed(), 0.0, 0.001);
+    EXPECT_NEAR(device.lastRequestedSpeed().value(), 0.0, 0.001);
+}
+
+TEST_F(WahooKickrRunPendingSpeedTest, StopWithAPositiveTileOffsetReplacesThePendingSpeed) {
+    device.setBeltSpeed(8.0);
+    device.setDifficultOffset(0.1);
+    device.changeSpeed(5.0);
+    device.changeSpeed(0.0);
+    EXPECT_NEAR(device.pendingSpeed(), 0.0, 0.001);
+}
+
+// 0 minus an offset of 1 is -1, the value that means "no request"
+TEST_F(WahooKickrRunPendingSpeedTest, StopWithASpeedOffsetReplacesThePendingSpeed) {
+    settings.qsettings.setValue(QZSettings::speed_offset, 1.0);
+    device.setBeltSpeed(8.0);
+    device.changeSpeed(5.0);
+    device.changeSpeed(0.0);
+    EXPECT_NEAR(device.pendingSpeed(), 0.0, 0.001);
+}
+
+TEST_F(WahooKickrRunPendingSpeedTest, StopWithAutoResistanceOffMakesNoRequest) {
+    device.setAutoResistance(false);
+    device.changeSpeed(0.0);
+    EXPECT_NEAR(device.pendingSpeed(), -1.0, 0.001);
+}
+
+TEST_F(WahooKickrRunPendingSpeedTest, MaxSpeedLimitsARequestOverAPendingOne) {
+    settings.qsettings.setValue(QZSettings::treadmill_speed_max, 12.0);
+    device.changeSpeed(10.0);
+    device.changeSpeed(20.0);
+    EXPECT_NEAR(device.pendingSpeed(), 12.0, 0.001);
 }
