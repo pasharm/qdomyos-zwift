@@ -824,3 +824,75 @@ jobs:
 
 #      - name: Compile MacOS
 #        run: cd src; qmake; make -j4
+
+  # Test branch only. The script goes to .github/window_state_series.py. Indent as under "jobs:".
+  window-state-series:
+    runs-on: windows-2022
+    needs: [window-msvc2019-build]
+    if: ${{ !cancelled() }}
+    timeout-minutes: 130
+    permissions:
+      actions: read
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {platform: offscreen, starts: 600, minutes: 85}
+          - {platform: windows, starts: 0, minutes: 40}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download the build of this branch
+        uses: actions/download-artifact@v4
+        with:
+          name: windows-msvc2019-binary-no-python
+          path: branch
+      - name: Download master (control)
+        uses: actions/download-artifact@v4
+        with:
+          name: windows-msvc2019-binary-no-python
+          path: master
+          run-id: 51580914879
+          github-token: ${{ github.token }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Python packages
+        run: python -m pip install minidump aqtinstall
+      # windeployqt leaves the offscreen plugin out
+      - name: Get the offscreen plugin
+        if: matrix.platform == 'offscreen'
+        run: python -m aqt install-qt windows desktop 5.15.2 win64_msvc2019_64 --archives qtbase -O qt5
+      - name: Unpack
+        shell: pwsh
+        run: |
+          foreach ($n in "branch", "master") {
+            Get-ChildItem $n -Filter *.zip | ForEach-Object { Expand-Archive $_.FullName -DestinationPath "$n-out" }
+            $exe = Get-ChildItem "$n-out" -Recurse -Filter qdomyos-zwift.exe | Select-Object -First 1
+            if (-not $exe) { Write-Output "!! no exe in $n"; exit 1 }
+            if ("${{ matrix.platform }}" -eq "offscreen") {
+              Copy-Item "qt5/5.15.2/msvc2019_64/plugins/platforms/qoffscreen*.dll" (Join-Path $exe.DirectoryName "platforms") -ErrorAction Stop
+              $plugin = Join-Path $exe.DirectoryName "platforms/qoffscreend.dll"
+              if (-not (Test-Path $plugin)) { Write-Output "!! no $plugin"; exit 1 }
+            }
+            "$($n.ToUpper())=$($exe.DirectoryName)" | Out-File $env:GITHUB_ENV -Append -Encoding utf8
+          }
+      - name: Series of starts
+        shell: pwsh
+        run: |
+          python .github/window_state_series.py ${{ matrix.platform }} ${{ matrix.starts }} ${{ matrix.minutes }} "branch=$env:BRANCH" "master=$env:MASTER"
+          exit $LASTEXITCODE
+      - name: What Windows wrote about the crashes
+        if: always()
+        shell: pwsh
+        run: |
+          Get-WinEvent -FilterHashtable @{LogName='Application'; Id=1000,1001} -ErrorAction SilentlyContinue |
+            Where-Object { $_.Message -match 'qdomyos' } | Format-List TimeCreated, Id, Message |
+            Out-File "$env:RUNNER_TEMP/series-${{ matrix.platform }}/events.txt" -Encoding utf8
+          exit 0
+      - name: Upload the series and the dumps
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: window-state-series-${{ matrix.platform }}
+          path: ${{ runner.temp }}/series-${{ matrix.platform }}
