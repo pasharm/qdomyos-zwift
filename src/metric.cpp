@@ -591,75 +591,30 @@ double metric::calculateWeightLoss(double kcal) {
     return kcal / 7716.1854; // comes from 1 lbs = 3500 kcal. Converted to kg
 }
 
-struct IntervalBest {
-    double avg = 0;
-    int64_t start = 0;
-    int64_t stop = 0;
-};
-
-struct CompareBests {
-    // Sort by decreasing power and increasing start time.
-    bool operator()(const IntervalBest &a, const IntervalBest &b) const {
-        if (a.avg > b.avg)
-            return true;
-        if (b.avg > a.avg)
-            return false;
-        return a.start < b.start;
-    }
-};
-
+// The best average power over `seconds`, -1 when the workout is shorter. The session has a line per second, so the
+// window is counted in lines, as for the normalized power in qfit.cpp: elapsedTime repeats or skips a second now and
+// then, and stands still while the machine is stopped.
 double metric::powerPeak(QList<SessionLine> *session, int seconds) {
-    QList<IntervalBest> bests;
-    QList<IntervalBest> _results;
+    if (seconds <= 0 || session->count() < seconds || session->last().elapsedTime < (uint32_t)seconds)
+        return -1;
 
-    uint windowSize = seconds;
     double total = 0.0;
-    QList<const SessionLine *> window;
-
-    if (session->count() == 0)
-        return -1;
-
-           // ride is shorter than the window size!
-    if (windowSize > session->last().elapsedTime)
-        return -1;
-
-    int i = 0;
-    // We're looking for intervals with durations in [windowSizeSecs, windowSizeSecs + secsDelta).
-    foreach (SessionLine point, *session) {
-
-        total += point.watt;
-        window.append(&session->at(i));
-        double duration = window.last()->elapsedTime - window.first()->elapsedTime;
-
-        if (duration >= windowSize) {
-            double start = window.first()->elapsedTime;
-            double stop = window.last()->elapsedTime;
-            double avg = total / duration;
-            IntervalBest b;
-            b.start = start;
-            b.stop = stop;
-            b.avg = avg;
-            bests.append(b);
-
-            total -= window.first()->watt;
-            window.removeFirst();
-        }
-        i++;
+    double best = 0.0;
+    for (int i = 0; i < session->count(); i++) {
+        total += session->at(i).watt;
+        if (i >= seconds)
+            total -= session->at(i - seconds).watt;
+        if (i >= seconds - 1)
+            best = qMax(best, total);
     }
-
-    std::sort(bests.begin(), bests.end(), CompareBests());
-
-    if(bests.length() > 0)
-        return bests.first().avg;
-    else
-        return 0;
+    return best / seconds;
 }
 
 // VO2 (L/min) = 0.0108 x power (W) + 0.007 x body mass (kg)
 // power = 5 min peak power for a specific ride
 double metric::calculateVO2Max(QList<SessionLine> *session) {       
     double peak = powerPeak(session, 5*60);
-    // -1: shorter than 5 min; 0: no power data or no full window. The formula would still give about 7
+    // -1: shorter than 5 min; 0: no power data. The formula would still give about 7
     if (peak <= 0)
         return 0;
     QSettings settings;
