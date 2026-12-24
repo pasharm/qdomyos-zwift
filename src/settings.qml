@@ -20997,7 +20997,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                                     }
 
                                     Label {
-                                        text: qsTr("Not active while “%1” is on.").arg(settings.virtual_device_onlyheart ? qsTr("Virtual Heart Only") : qsTr("Virtual iFit"))
+                                        text: qsTr("Not active while “%1” is on.").arg(VirtualDeviceRules.bikePowerSensorOverriddenBy(settings) === "virtual_device_ifit" ? qsTr("Virtual iFit") : qsTr("Virtual Heart Only"))
                                         font.bold: true
                                         font.italic: true
                                         font.pixelSize: window.fontHint

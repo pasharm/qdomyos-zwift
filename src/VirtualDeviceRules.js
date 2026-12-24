@@ -23,8 +23,9 @@ function fakeRowerShownAsBike(settings, os) {
            (settings.garmin_bluetooth_compatibility && os === "ios")
 }
 
-// The setting that leaves "Bike Power Sensor" without any effect, "" if there is none (virtualbike.cpp, the only
-// reader). Not here: Virtual Echelon, the classic bridge of an Echelon bike uses the power sensor with it on
+// The mode that keeps the power of "Bike Power Sensor" from other apps, "" if there is none (virtualbike.cpp, the
+// only reader). Not here: Virtual Echelon, the classic bridge of an Echelon bike uses the power sensor with it on;
+// Virtual Tacx, it always sends the power
 function bikePowerSensorOverriddenBy(settings) {
     if (settings.virtual_device_onlyheart)
         return "virtual_device_onlyheart"

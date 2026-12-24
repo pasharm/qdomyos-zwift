@@ -95,6 +95,8 @@ TestCase {
             { tag: "iFit", set: { virtual_device_ifit: true }, by: "virtual_device_ifit" },
             { tag: "heart only and iFit", set: { virtual_device_onlyheart: true, virtual_device_ifit: true }, by: "virtual_device_onlyheart" },
             { tag: "Echelon", set: { virtual_device_echelon: true }, by: "" },
+            { tag: "Echelon and heart only", set: { virtual_device_echelon: true, virtual_device_onlyheart: true }, by: "virtual_device_onlyheart" },
+            { tag: "Tacx", set: { virtual_device_tacx: true }, by: "" },
             { tag: "Garmin", set: { garmin_bluetooth_compatibility: true }, by: "" },
             { tag: "cadence", set: { bike_cadence_sensor: true }, by: "" }
         ]
