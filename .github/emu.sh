@@ -190,6 +190,7 @@ help_case() {
   expect "$c-2-help" '^Close support request$' "the support window"
   tap_ui '^Close support request$' '^Rower$' 30 || { fail "check $c: the bar after the support window"; return 1; }
   shot "$c-3-back"
+  expect_not "$c-3-back" '^Close support request$' "the support window closed"
   expect "$c-3-back" "$T4" "the bar is there after the support window"
   tap_ui '^Not now$' "$HOME_RX" 20 --first || { fail "check $c: Not now"; return 1; }
   wait_gone "$ANY_BAR" 10 || fail "check $c: the bar stays after Not now"
