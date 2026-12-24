@@ -1011,6 +1011,27 @@ homeform::homeform(QQmlApplicationEngine *engine, bluetooth *bl) {
             [this](const QString &name) { consoleTypeHintFound(UnknownFtmsHint, name); });
     m_ftmsNoDataTimer.setInterval(1000);
     connect(&m_ftmsNoDataTimer, &QTimer::timeout, this, &homeform::ftmsNoDataCheck);
+    // TEST ONLY (T-1162): the emulator and the simulator have no FTMS machine; t1162_fake_hint=<homeform::FtmsHint>
+    // in qz.conf brings the bar 15 s after the start, kind 4 again every 15 s as the search does
+    {
+        QSettings t1162;
+        const int t1162Kind = t1162.value(QStringLiteral("t1162_fake_hint"), 0).toInt();
+        const QString t1162Name = t1162.value(QStringLiteral("t1162_fake_hint_name")).toString();
+        if (t1162Kind > 0) {
+            QTimer *t1162Timer = new QTimer(this);
+            t1162Timer->setInterval(15000);
+            connect(t1162Timer, &QTimer::timeout, this, [this, t1162Timer, t1162Kind, t1162Name]() {
+                qDebug() << "T-1162 test: fake hint" << t1162Kind << t1162Name;
+                if (t1162Kind == UnknownFtmsHint) {
+                    emit bluetoothManager->unknownFtmsMachineFound(t1162Name);
+                } else {
+                    t1162Timer->stop();
+                    consoleTypeHintFound(t1162Kind, t1162Name);
+                }
+            });
+            t1162Timer->start();
+        }
+    }
     connect(bluetoothManager, &bluetooth::ftmsAccessoryConnected, this, &homeform::ftmsAccessoryConnected);
     connect(bluetoothManager, &bluetooth::deviceConnected, this, &homeform::trainProgramSignals);
     connect(this, &homeform::workoutNameChanged, this->userTemplateManager,
