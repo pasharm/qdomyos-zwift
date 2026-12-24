@@ -103,6 +103,9 @@ class DeviceRegistry {
     /** @brief A Kettler RUN treadmill's advertised name: RUN 7, or RUN and two digits, with an optional space. */
     static bool isKettlerRunBleName(const QString &advertisedName);
 
+    /** @brief A name for the ZIPRO Notus driver (FB .. FC frames): RZ_TREAD and anything after it. */
+    static bool isZiproTreadmillBleName(const QString &advertisedName);
+
     /** @brief A Toorx protocol bike chosen in the settings (toorx_bike or one of its models), unless toorx_ftms. */
     static bool toorxBike(const QSettings &settings, bool toorx_ftms);
 };

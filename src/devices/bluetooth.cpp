@@ -3263,7 +3263,7 @@ void bluetooth::deviceDiscovered(const QBluetoothDeviceInfo &device) {
                 connect(octaneTreadmill, &octanetreadmill::inclinationChanged, this, &bluetooth::inclinationChanged);
                 octaneTreadmill->deviceDiscovered(b);
                 this->signalBluetoothDeviceConnected(octaneTreadmill);
-            } else if ((b.name().toUpper().startsWith(QLatin1String("RZ_TREADMIL"))) && !ziproTreadmill && filter) {
+            } else if (DeviceRegistry::isZiproTreadmillBleName(b.name()) && !ziproTreadmill && filter) {
                 this->setLastBluetoothDevice(b);
                 this->stopDiscovery();
                 ziproTreadmill = new ziprotreadmill(this->pollDeviceTime, noConsole, noHeartService);
