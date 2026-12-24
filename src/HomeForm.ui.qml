@@ -542,7 +542,9 @@ Page {
             // ("Looking for your equipment"); a stopped search is said by the heading too
             // ("Equipment not found" and what to do), so the line is not shown then. The line has
             // its own place under the buttons, so it comes and goes without moving the page
-            readonly property bool countdown: !page.searchStopped && page.searchStatus !== "" && page.connectingDevice === ""
+            // While the picked trainer is being connected the heading says so; with Bluetooth off it is hidden
+            readonly property bool countdown: !page.searchStopped && page.searchStatus !== ""
+                                              && (page.connectingDevice === "" || page.bluetoothOff)
                                               && page.searchStatus !== qsTranslate("homeform", "Searching for the device...")
             // with the top bar off it is not shown either: its place is under the controls.
             // It is the state of the buttons, so it stays with them while the tiles scroll
