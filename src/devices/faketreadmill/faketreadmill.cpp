@@ -79,12 +79,13 @@ void faketreadmill::update() {
         requestInclination = -100;
     }
     
-    if (!paused)
-        StepCount += 0.5;
-
     _ergTable.collectTreadmillData(Speed.value(), _watts, Inclination.value());
 
-    cadenceFromAppleWatch();
+    const bool sensorCadenceRecent =
+        lastCadenceSensorMs > 0 && QDateTime::currentMSecsSinceEpoch() - lastCadenceSensorMs < 3000;
+    // no steps on a belt that stands still; with a cadence from a watch or a sensor evaluateStepCount() counts them
+    if (!cadenceFromAppleWatch() && !sensorCadenceRecent && !paused && Speed.value() > 0)
+        StepCount += 0.5;
 
     // the Apple Watch cadence (iOS) or a speed sensor (Stryd) can set Speed again while paused
     if (!paused)
