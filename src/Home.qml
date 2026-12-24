@@ -679,7 +679,7 @@ HomeForm {
     function finish_stop() {
         rootItem.save_screenshot();
         if(CHARTJS)
-            stackView.push("ChartJsTest.qml")
+            stackView.push("ChartJsTest.qml", { mailOnLeave: OS_VERSION === "Other" })
         else
             stackView.push("ChartsEndWorkout.qml")
     }
