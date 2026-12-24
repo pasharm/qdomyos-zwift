@@ -821,7 +821,10 @@ class homeform : public QObject {
     void setMapsVisible(bool value);
     void setToastRequested(QString value) { m_toastRequested = value; emit toastRequestedChanged(value); }
     // a device changed a setting that only takes effect after a restart: say what changed and offer to restart now
-    void requestRestartToApply(QString message) { emit restartToApplyRequested(message); }
+    void requestRestartToApply(QString message) {
+        m_restartToApply = true;
+        emit restartToApplyRequested(message);
+    }
     // an FS- device looks like a bike (its advertisement says so, or it reports FTMS bike data like some FitShow
     // treadmills do): ask the user instead of switching
     void requestFitshowBikeQuestion() { emit fitshowBikeQuestionRequested(); }
@@ -1497,6 +1500,8 @@ public:
     QTimer m_ftmsNoDataTimer;
     int m_ftmsNoDataSeconds = 0;
     bool m_ftmsHintHome = true;
+    // a driver found the setting for the machine by itself, and it works after a restart: nothing to ask about it
+    bool m_restartToApply = false;
     void ftmsNoDataCheck();
     bool offerMachineWorksHint();
     bool openSupportEmail(const QString &subject, QString body, const QString &attachmentPath);

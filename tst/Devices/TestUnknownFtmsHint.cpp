@@ -28,6 +28,17 @@ TEST(UnknownFtmsHint, NothingWithoutFtmsOrName) {
     EXPECT_TRUE(bluetooth::unknownFtmsMachine({device("  ", ftms, -60)}, any).isEmpty());
 }
 
+// Android: Qt gives only the first service of the advertisement, FtmsScan.java the addresses with FTMS in it
+TEST(UnknownFtmsHint, FtmsNotTheFirstServiceOnAndroid) {
+    const QBluetoothUuid fitshow(quint16(0xfff0));
+    const QBluetoothDeviceInfo titan = device("TITAN-0001", fitshow, -60);
+    EXPECT_TRUE(bluetooth::unknownFtmsMachine({titan}, any).isEmpty());
+    EXPECT_TRUE(bluetooth::unknownFtmsMachine({titan}, any, {QStringLiteral("AA:BB:CC:DD:EE:FF")}).isEmpty());
+    EXPECT_EQ(bluetooth::unknownFtmsMachine({titan}, any, {titan.address().toString()}), QStringLiteral("TITAN-0001"));
+    EXPECT_TRUE(bluetooth::unknownFtmsMachine({device("WHIPR-0001", fitshow, -60)}, any,
+                                              {titan.address().toString()}).isEmpty());
+}
+
 TEST(UnknownFtmsHint, KnownNameIsNotAskedAbout) {
     EXPECT_TRUE(bluetooth::unknownFtmsMachine({device("WHIPR-0001", ftms, -60)}, any).isEmpty());
 }
