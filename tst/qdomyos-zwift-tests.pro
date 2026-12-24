@@ -65,6 +65,7 @@ SOURCES += \
         Devices/TestFtmsBikeResistance.cpp \
         Devices/TestBkoolBikeCadence.cpp \
         Devices/TestMyxBikeSensor.cpp \
+        Devices/TestKingsmithR2Table.cpp \
         Devices/TestYpooM5Control.cpp \
         Devices/TestYpooTreadmill.cpp \
         Devices/TestYpooM5Distance.cpp \

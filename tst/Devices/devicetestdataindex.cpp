@@ -1025,8 +1025,22 @@ void DeviceTestDataIndex::Initialize() {
         // KingSmith Walking Pad X21
         ->acceptDeviceNames({"KS-X21", "KS-HDSC-X21C","KS-HDSY-X21C","KS-NGCH-X21C","KS-NACH-X21C"}, DeviceNameComparison::StartsWithIgnoreCase)
 
+        // X23 King Smith
+        ->acceptDeviceName("KS-NACH-MXG", DeviceNameComparison::StartsWithIgnoreCase)
+
         // KingSmith Walking Pad G1
-        ->acceptDeviceName("KS-NGCH-G1C", DeviceNameComparison::StartsWithIgnoreCase);
+        ->acceptDeviceName("KS-NGCH-G1C", DeviceNameComparison::StartsWithIgnoreCase)
+
+        // from the KS Fit app model list, whole names only
+        ->acceptDeviceNames({"KS-C2", "KS-K9", "KS-NACH-GPC", "KS-NACH-G1E", "KS-NGCH-G1A"},
+                            DeviceNameComparison::IgnoreCase)
+        ->rejectDeviceName("KS-C21", DeviceNameComparison::IgnoreCase)
+        ->rejectDeviceName("KS-NACH-GPX", DeviceNameComparison::IgnoreCase)
+        ->configureSettingsWith([](const DeviceDiscoveryInfo &info, bool enable,
+                                   std::vector<DeviceDiscoveryInfo> &configurations) {
+            if (enable)
+                configurations.push_back(info);
+        });
 
     // KingSmith models from the KS Fit app model list on the FE00 protocol; KS-HT- rowers and the KS-H1 bike
     // are no longer taken by the "KS-H" treadmill prefix

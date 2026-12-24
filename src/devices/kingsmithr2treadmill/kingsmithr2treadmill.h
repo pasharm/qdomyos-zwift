@@ -46,6 +46,18 @@ class kingsmithr2treadmill : public treadmill {
     void setPaused(bool p) override;
     virtual bool canStartStop() override { return false; }
 
+    /**
+     * @brief A Bluetooth name this driver takes: read by bluetooth::deviceDiscovered() and DeviceRegistry.
+     * @param ftmsTreadmill The ftms_treadmill setting: a model with no log yet that is chosen there stays FTMS.
+     */
+    static bool isKingsmithR2Name(const QString &bluetoothName, const QString &ftmsTreadmill = QString());
+
+    /**
+     * @brief The encryption table of a console, calculated from its whole Bluetooth name (case-sensitive).
+     * @return The table, or an empty array for a name it isn't known to be right for: that one stays on ENCRYPT_TABLE.
+     */
+    static QByteArray encryptTableFromName(const QString &bluetoothName);
+
   private:
     const QByteArray PLAINTEXT_TABLE =
         QStringLiteral("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=").toUtf8();
@@ -63,6 +75,9 @@ class kingsmithr2treadmill : public treadmill {
         QStringLiteral("ZaCw4FGHIJqLhN+P8RVTU/WcY6ObDdefgEijklmnopQrsBuvMxXz1yA2t5079KS3=").toUtf8();
     const QByteArray ENCRYPT_TABLE_v7 =
         QStringLiteral("baCw4FGHIJqLhN+P9RVTU/WcY6OZDdefgEijklmnopQrsBuvMxXz1yA2t5078KS3=").toUtf8();
+
+    // used when no kingsmith_encrypt_* setting is on, see encryptTableFromName()
+    QByteArray nameEncryptTable = ENCRYPT_TABLE;
 
     double GetInclinationFromPacket(const QByteArray &packet);
     double GetKcalFromPacket(const QByteArray &packet);
@@ -107,6 +122,7 @@ class kingsmithr2treadmill : public treadmill {
     bool KS_NGCH_G1C = false;
     bool KS_NGCH_G1C_2 = false;
     bool KS_NACH_MXG = false;
+    bool serviceIdUnknown = false; // a model with no log yet: takes the service id that the console has
     KingsmithNativeSteps nativeSteps;
     double nativeCadence = 0;
 

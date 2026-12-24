@@ -2098,26 +2098,7 @@ void bluetooth::deviceDiscovered(const QBluetoothDeviceInfo &device) {
                 if (this->discoveryAgent && !this->discoveryAgent->isActive())
                     emit searchingStop();
                 this->signalBluetoothDeviceConnected(domyos);
-            } else if ((
-                           // Xiaomi k12 pro treadmill KS-ST-K12PRO
-                           b.name().toUpper().startsWith(QStringLiteral("KS-ST-K12PRO")) ||
-                           // KingSmith Walking Pad R2
-                           b.name().toUpper().startsWith(QStringLiteral("KS-R1AC")) ||
-                           b.name().toUpper().startsWith(QStringLiteral("KS-HC-R1AA")) ||
-                           b.name().toUpper().startsWith(QStringLiteral("KS-HC-R1AC")) ||
-                           // KingSmith Walking Pad X21
-                           b.name().toUpper().startsWith(QStringLiteral("KS-X21")) ||
-                           b.name().toUpper().startsWith(QStringLiteral("KS-HDSC-X21C")) ||
-                           b.name().toUpper().startsWith(QStringLiteral("KS-HDSY-X21C")) ||
-                           b.name().toUpper().startsWith(QStringLiteral("KS-NACH-X21C")) ||
-                           b.name().toUpper().startsWith(QStringLiteral("KS-NGCH-X21C")) ||
-
-                           // X23 King Smith
-                           b.name().toUpper().startsWith(QStringLiteral("KS-NACH-MXG")) ||
-
-                           // KingSmith Walking Pad G1
-                           b.name().toUpper().startsWith(QStringLiteral("KS-NGCH-G1C"))) &&
-                       !kingsmithR2Treadmill && filter) {
+            } else if (kingsmithr2treadmill::isKingsmithR2Name(b.name(), ftms_treadmill) && !kingsmithR2Treadmill && filter) {
                 this->setLastBluetoothDevice(b);
                 this->stopDiscovery();
                 kingsmithR2Treadmill = new kingsmithr2treadmill(this->pollDeviceTime, noConsole, noHeartService);
