@@ -42,6 +42,7 @@ SOURCES += \
         ToolTests/treadmillcaloriestests.cpp \
         ToolTests/strydbatterytoasttests.cpp \
         ToolTests/corospod2protocoltests.cpp \
+        ToolTests/datafoldertests.cpp \
         ToolTests/ksespinclinationtests.cpp \
         ToolTests/fitshowstartspeedgatetests.cpp \
         ToolTests/fitshowadvertisementtests.cpp \

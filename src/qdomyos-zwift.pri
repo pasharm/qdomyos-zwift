@@ -474,6 +474,7 @@ HEADERS += \
     $$PWD/ergtable.h \
     $$PWD/fitdatabaseprocessor.h \
     $$PWD/inclinationresistancetable.h \
+    $$PWD/datafolder.h \
     $$PWD/logwriter.h \
     $$PWD/fitbackupwriter.h \
     $$PWD/workoutsnapshot.h \
