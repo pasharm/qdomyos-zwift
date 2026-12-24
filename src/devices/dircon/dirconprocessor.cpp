@@ -404,7 +404,8 @@ void DirconProcessor::tcpDataAvailable() {
                 else if (pkt.Identifier != DPKT_MSGID_UNSOLICITED_CHARACTERISTIC_NOTIFICATION)
                     client->seq += 1;
             } else if (buflimit < DPKT_PARSE_ERROR) {
-                rembuf = -buflimit - DPKT_PARSE_ERROR;
+                // parse() returns DPKT_PARSE_ERROR - length: drop only this packet, the next one can be good
+                rembuf = DPKT_PARSE_ERROR - buflimit;
                 qDebug() << "Unexpected packet" << client->buffer.mid(0, rembuf).toHex();
             } else
                 rembuf = -1;
