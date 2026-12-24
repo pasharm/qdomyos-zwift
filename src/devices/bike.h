@@ -41,6 +41,7 @@ class bike : public bluetoothdevice {
      * Stepping from the reported value alone turned several quick taps into a single step.
      */
     double resistanceStepBase();
+    resistance_t currentResistanceRequest(bool up) override;
     uint8_t fanSpeed() override;
     double currentCrankRevolutions() override;
     uint16_t lastCrankEventTime() override;
@@ -68,8 +69,11 @@ class bike : public bluetoothdevice {
     // Virtual-shifting bikes add the gear modifier to resistance/power. A
     // device with a physical gearbox can opt out of that software offset.
     virtual bool applyGearModifier() const { return true; }
-    // false when currentResistance() is the level passed to changeResistance(), before the difficulty and the gears
+    // false when currentResistance() is the level passed to changeResistance(), before the difficulty and the gears, or
+    // when it has no fixed relation to it
     virtual bool currentResistanceIncludesGears() const { return true; }
+    // the difficulty in the level that reaches the bike: 1.0 when the driver writes the request without it
+    virtual double resistanceDifficult() { return difficult(); }
     double gearsZwiftRatio();
     void setSpeedLimit(double speed) { m_speedLimit = speed; }
     double speedLimit() { return m_speedLimit; }
@@ -103,7 +107,7 @@ class bike : public bluetoothdevice {
 
   public Q_SLOTS:
     void changeResistance(resistance_t res) override;
-    // moves the level the bike reports by step, e.g. from the heart rate PID
+    // moves the level the bike reports by step, e.g. from the heart rate PID or the buttons of the desktop window
     void changeResistanceByStep(int step);
     virtual void changeCadence(int16_t cad);
     void changePower(int32_t power) override;

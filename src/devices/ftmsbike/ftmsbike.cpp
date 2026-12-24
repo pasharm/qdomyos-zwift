@@ -952,6 +952,7 @@ void ftmsbike::update() {
         const bool bi9200ZwiftResistanceControl = shouldUseRelativeResistanceControl(
             physicalGearFeatureEnabled, resistance_lvl_mode, autoResistance(),
             virtualBike && virtualBike->ftmsDeviceConnected(), requestPower);
+        relativePhysicalGearControl = bi9200ZwiftResistanceControl;
         if (bi9200ZwiftResistanceControl) {
             if (desiredPhysicalResistance < 1) {
                 desiredPhysicalResistance = lastPhysicalGearResistance >= 1

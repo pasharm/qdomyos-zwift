@@ -31,6 +31,16 @@ void rower::changeResistance(resistance_t resistance) {
     RequestedResistance = (resistance * m_difficult) + gears();;
 }
 
+resistance_t rower::currentResistanceRequest(bool up) {
+    const resistance_t level = currentResistance().value();
+    // changeResistance() puts the last request back when the difficulty changes
+    if (lastRawRequestedResistanceValue != -1 || gears() == 0) {
+        return level;
+    }
+    return up ? resistanceRequestForStep(level - 1, 1, m_difficult, gears())
+              : resistanceRequestForStep(level, 0, m_difficult, gears());
+}
+
 void rower::changeResistanceByStep(int step) {
     const resistance_t level = currentResistance().value();
     const resistance_t request = resistanceRequestForStep(level, step, m_difficult, gears());

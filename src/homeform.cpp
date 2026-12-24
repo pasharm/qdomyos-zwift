@@ -7464,21 +7464,13 @@ void homeform::Plus(const QString &name) {
                 bluetoothManager->device()->deviceType() == ELLIPTICAL ||
                 bluetoothManager->device()->deviceType() == ROWING) {
 
+                const resistance_t request = bluetoothManager->device()->currentResistanceRequest(true);
                 bluetoothManager->device()->setDifficult(bluetoothManager->device()->difficult() + 0.03);
                 if (bluetoothManager->device()->difficult() == 0) {
                     bluetoothManager->device()->setDifficult(0.03);
                 }
 
-                if (bluetoothManager->device()->deviceType() == BIKE) {
-                    ((bike *)bluetoothManager->device())
-                        ->changeResistance(((bike *)bluetoothManager->device())->currentResistance().value());
-                } else if (bluetoothManager->device()->deviceType() == ROWING) {
-                    ((rower *)bluetoothManager->device())
-                        ->changeResistance(((rower *)bluetoothManager->device())->currentResistance().value());
-                } else if (bluetoothManager->device()->deviceType() == ELLIPTICAL) {
-                    ((elliptical *)bluetoothManager->device())
-                        ->changeResistance(((elliptical *)bluetoothManager->device())->currentResistance().value());
-                }
+                bluetoothManager->device()->changeResistance(request);
             }
         }
     } else if (name.contains(QStringLiteral("resistance")) || name.contains(QStringLiteral("peloton_resistance"))) {
@@ -7808,21 +7800,13 @@ void homeform::Minus(const QString &name) {
                 bluetoothManager->device()->deviceType() == ELLIPTICAL ||
                 bluetoothManager->device()->deviceType() == ROWING) {
 
+                const resistance_t request = bluetoothManager->device()->currentResistanceRequest(false);
                 bluetoothManager->device()->setDifficult(bluetoothManager->device()->difficult() - 0.03);
                 if (bluetoothManager->device()->difficult() == 0) {
                     bluetoothManager->device()->setDifficult(-0.03);
                 }
 
-                if (bluetoothManager->device()->deviceType() == BIKE) {
-                    ((bike *)bluetoothManager->device())
-                        ->changeResistance(((bike *)bluetoothManager->device())->currentResistance().value());
-                } else if (bluetoothManager->device()->deviceType() == ROWING) {
-                    ((rower *)bluetoothManager->device())
-                        ->changeResistance(((rower *)bluetoothManager->device())->currentResistance().value());
-                } else if (bluetoothManager->device()->deviceType() == ELLIPTICAL) {
-                    ((elliptical *)bluetoothManager->device())
-                        ->changeResistance(((elliptical *)bluetoothManager->device())->currentResistance().value());
-                }
+                bluetoothManager->device()->changeResistance(request);
             }
         }
     } else if (name.contains(QStringLiteral("resistance")) || name.contains(QStringLiteral("peloton_resistance"))) {

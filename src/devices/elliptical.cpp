@@ -120,6 +120,31 @@ void elliptical::changeResistance(resistance_t resistance) {
     requestResistance = resistance + gears();
     RequestedResistance = resistance + gears();
 }
+
+// changeResistance() doesn't apply the difficulty here, only the gears
+resistance_t elliptical::currentResistanceRequest(bool up) {
+    Q_UNUSED(up);
+    const resistance_t level = currentResistance().value();
+    if (!currentResistanceIncludesGears()) {
+        return level;
+    }
+    return resistanceRequestForStep(level, 0, 1.0, gears());
+}
+
+void elliptical::changeResistanceByStep(int step) {
+    const resistance_t level = currentResistance().value();
+    if (!currentResistanceIncludesGears()) {
+        changeResistance(level + step);
+        return;
+    }
+    const resistance_t request = resistanceRequestForStep(level, step, 1.0, gears());
+    if (step < 0 && request + gears() >= level) {
+        qDebug() << QStringLiteral("elliptical::changeResistanceByStep: the gears hold the level") << level << gears();
+        return;
+    }
+    changeResistance(request);
+}
+
 double elliptical::gears() { return m_gears; }
 void elliptical::setGears(double gears) {
     QSettings settings;
