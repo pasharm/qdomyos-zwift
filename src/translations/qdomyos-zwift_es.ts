@@ -2004,6 +2004,11 @@ Do you want to update QZ settings?</source>
         <translation>Cadencia</translation>
     </message>
     <message>
+        <source>Same count as the Cadence tile: steps of one foot or of both</source>
+        <extracomment>Workout editor, under the cadence field of a treadmill. The target has to be counted like the value of the Cadence tile of the home page: some sensors count the steps of one foot, others the steps of both. Keep it short.</extracomment>
+        <translation>Se cuenta igual que en el mosaico Cadencia: pasos de un pie o de ambos</translation>
+    </message>
+    <message>
         <source>Power</source>
         <translation>Potencia</translation>
     </message>

@@ -1968,6 +1968,11 @@ Haluatko päivittää QZ:n asetukset?</translation>
         <translation>Kadenssi</translation>
     </message>
     <message>
+        <source>Same count as the Cadence tile: steps of one foot or of both</source>
+        <extracomment>Workout editor, under the cadence field of a treadmill. The target has to be counted like the value of the Cadence tile of the home page: some sensors count the steps of one foot, others the steps of both. Keep it short.</extracomment>
+        <translation>Lasketaan kuten Kadenssi-ruudussa: yhden jalan tai molempien askeleet</translation>
+    </message>
+    <message>
         <source>Power</source>
         <translation>Teho</translation>
     </message>

@@ -609,6 +609,7 @@ double trainprogram::avgAzimuthNext300Meters() {
 void trainprogram::clearRows() {
     QMutexLocker(&this->schedulerMutex);
     rows.clear();
+    sendTreadmillCadence(-1);
 }
 
 void trainprogram::pelotonOCRprocessPendingDatagrams() {
@@ -994,6 +995,7 @@ void trainprogram::scheduler() {
                 setErgMode(true);
                 emit changePower(rows.at(0).power);
             }
+            sendTreadmillCadence(rows.at(0).cadence);
         } else if (bluetoothManager->device()->deviceType() == ROWING) {
             if (rows.at(0).forcespeed && rows.at(0).speed) {
                 qDebug() << QStringLiteral("trainprogram change speed") + QString::number(rows.at(0).speed);
@@ -1374,6 +1376,7 @@ void trainprogram::end() {
         restart();
     } else {
         started = false;
+        sendTreadmillCadence(-1);
         emit programFinished();
         if (settings
                 .value(QZSettings::trainprogram_stop_at_end, QZSettings::default_trainprogram_stop_at_end)
@@ -1528,6 +1531,16 @@ bool trainprogram::fitWorkoutMatchesDevice() const {
            workoutimport::isFitDeviceCompatible(loadedDeviceType, bluetoothManager->device()->deviceType());
 }
 
+// On a treadmill the cadence of a step is a target for the runner to compare with, not a command: a step without it
+// (-1), the end of the program and Stop take the previous one away
+void trainprogram::sendTreadmillCadence(int16_t cadence) {
+    if (!bluetoothManager || !bluetoothManager->device() || bluetoothManager->device()->deviceType() != TREADMILL)
+        return;
+    if (cadence > 0)
+        qDebug() << QStringLiteral("trainprogram target cadence ") + QString::number(cadence);
+    emit changeCadence(qMax<int16_t>(cadence, 0));
+}
+
 void trainprogram::applyCurrentStepSettings() {
     if (!bluetoothManager || !bluetoothManager->device() || currentStep >= (uint16_t)rows.length() ||
         !fitWorkoutMatchesDevice())
@@ -1578,6 +1591,7 @@ void trainprogram::applyCurrentStepSettings() {
             setErgMode(true);
             emit changePower(rows.at(currentStep).power);
         }
+        sendTreadmillCadence(rows.at(currentStep).cadence);
     } else if (bluetoothManager->device()->deviceType() == ROWING) {
         if (rows.at(currentStep).forcespeed && rows.at(currentStep).speed) {
             qDebug() << QStringLiteral("trainprogram change speed ") +
