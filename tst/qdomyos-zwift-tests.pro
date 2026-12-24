@@ -98,6 +98,7 @@ SOURCES += \
         Devices/TestKettlerClassicProtocol.cpp \
         Devices/TestFitPlusBikeResistance.cpp \
         Devices/TestTargetPowerOverride.cpp \
+        Devices/TestDirconServerPackets.cpp \
         Devices/TestExternalPowerErg.cpp \
         Devices/TestTargetPowerRelease.cpp \
         Devices/TestHeartZoneCounters.cpp \
