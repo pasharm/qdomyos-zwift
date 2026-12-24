@@ -23,6 +23,11 @@ bool DeviceRegistry::isKettlerRunBleName(const QString &advertisedName) {
             name.at(4).isDigit());
 }
 
+// The ZIPRO Notus advertises RZ_TreadMil.
+bool DeviceRegistry::isZiproTreadmillBleName(const QString &advertisedName) {
+    return advertisedName.startsWith(QStringLiteral("RZ_TREAD"), Qt::CaseInsensitive);
+}
+
 bool DeviceRegistry::toorxBike(const QSettings &settings, bool toorx_ftms) {
     return (settings.value(QZSettings::toorx_bike, QZSettings::default_toorx_bike).toBool() ||
             settings.value(QZSettings::jll_IC400_bike, QZSettings::default_jll_IC400_bike).toBool() ||
@@ -886,7 +891,7 @@ const std::vector<DeviceRegistry::Entry> &DeviceRegistry::entries() {
              return (c.upperName.startsWith(QLatin1String("ZR7")) || c.upperName.startsWith(QLatin1String("ZR8")));
          }},
         {QStringLiteral("ziprotreadmill"), TREADMILL, [](const Context &c) {
-             return (c.upperName.startsWith(QLatin1String("RZ_TREADMIL")));
+             return isZiproTreadmillBleName(c.name);
          }},
         {QStringLiteral("lifespanbike"), BIKE, [](const Context &c) {
              return (c.upperName.startsWith(QLatin1String("LIFESPAN"))) &&

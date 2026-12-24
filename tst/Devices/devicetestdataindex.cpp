@@ -1936,7 +1936,11 @@ void DeviceTestDataIndex::Initialize() {
     // Zipro Treadmill
     RegisterNewDeviceTestData(DeviceIndex::ZiproTreadmill)
         ->expectDevice<ziprotreadmill>()
-        ->acceptDeviceName("RZ_TREADMIL", DeviceNameComparison::StartsWithIgnoreCase);
+        ->acceptDeviceName("RZ_TreadMil", DeviceNameComparison::StartsWithIgnoreCase) // ZIPRO Notus, #1344
+        ->acceptDeviceName("RZ_TREAD", DeviceNameComparison::StartsWithIgnoreCase)
+        ->rejectDeviceName("RZ_TREA", DeviceNameComparison::IgnoreCase)
+        ->rejectDeviceName("RZ_", DeviceNameComparison::StartsWithIgnoreCase)
+        ->configureSettingsWith(noSettingsNeeded);
 
 
     // TODO: revisit
