@@ -4877,6 +4877,21 @@ This may take a few moments on first startup.</source>
         <extracomment>Button tile on the home page: covers QZ with a black layer during a workout (OLED screens); press and hold anywhere to remove it</extracomment>
         <translation>MÀN HÌNH ĐEN</translation>
     </message>
+    <message>
+        <source>Stroke Ratio</source>
+        <extracomment>Tile title (rower): time of the drive against time of the recovery, shown as 1:2.0</extracomment>
+        <translation>Tỷ lệ nhát chèo</translation>
+    </message>
+    <message>
+        <source>Meters per Stroke</source>
+        <extracomment>Tile title (rower): metres travelled in one stroke</extracomment>
+        <translation>Mét mỗi nhát chèo</translation>
+    </message>
+    <message>
+        <source>Drag Factor</source>
+        <extracomment>Tile title (rower): resistance of the flywheel as the Concept2 PM5 measures it, usually 90-140</extracomment>
+        <translation>Hệ số cản</translation>
+    </message>
 </context>
 <context>
     <name>main</name>
@@ -10554,6 +10569,30 @@ Mặc định: A = -0.96, B = 1.33</translation>
     <message>
         <source>A button tile that covers QZ with a black layer during a workout, for OLED screens. Press and hold anywhere for 1.5 seconds to remove it; it also goes away on Stop and at the end of a training program.</source>
         <translation>Ô dạng nút phủ một lớp đen lên QZ trong buổi tập, dành cho màn hình OLED. Nhấn giữ ở bất kỳ đâu trong 1.5 giây để gỡ bỏ; lớp này cũng biến mất khi nhấn Dừng và khi chương trình tập luyện kết thúc.</translation>
+    </message>
+    <message>
+        <source>Stroke Ratio</source>
+        <translation>Tỷ lệ nhát chèo</translation>
+    </message>
+    <message>
+        <source>Meters per Stroke</source>
+        <translation>Mét mỗi nhát chèo</translation>
+    </message>
+    <message>
+        <source>Drag Factor</source>
+        <translation>Hệ số cản</translation>
+    </message>
+    <message>
+        <source>(Concept2 PM5 only) Displays the drive time against the recovery time of the stroke. 1:2.0 means that the recovery took twice as long as the drive.</source>
+        <translation>(Chỉ Concept2 PM5) Hiển thị thời gian kéo so với thời gian hồi của nhát chèo. 1:2.0 nghĩa là thời gian hồi dài gấp đôi thời gian kéo.</translation>
+    </message>
+    <message>
+        <source>(Concept2 PM5 only) Displays how many meters one stroke takes you.</source>
+        <translation>(Chỉ Concept2 PM5) Hiển thị số mét đi được trong một nhát chèo.</translation>
+    </message>
+    <message>
+        <source>(Concept2 PM5 only) Displays the drag factor: the real resistance of the flywheel, which the damper lever changes.</source>
+        <translation>(Chỉ Concept2 PM5) Hiển thị hệ số cản (drag factor): lực cản thực của bánh đà, thay đổi bằng cần gạt damper.</translation>
     </message>
 </context>
 <context>

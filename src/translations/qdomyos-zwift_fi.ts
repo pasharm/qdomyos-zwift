@@ -4877,6 +4877,21 @@ This may take a few moments on first startup.</source>
         <extracomment>Button tile on the home page: covers QZ with a black layer during a workout (OLED screens); press and hold anywhere to remove it</extracomment>
         <translation>MUSTA NÄYTTÖ</translation>
     </message>
+    <message>
+        <source>Stroke Ratio</source>
+        <extracomment>Tile title (rower): time of the drive against time of the recovery, shown as 1:2.0</extracomment>
+        <translation>Vedon suhde</translation>
+    </message>
+    <message>
+        <source>Meters per Stroke</source>
+        <extracomment>Tile title (rower): metres travelled in one stroke</extracomment>
+        <translation>Metriä vedolla</translation>
+    </message>
+    <message>
+        <source>Drag Factor</source>
+        <extracomment>Tile title (rower): resistance of the flywheel as the Concept2 PM5 measures it, usually 90-140</extracomment>
+        <translation>Drag factor</translation>
+    </message>
 </context>
 <context>
     <name>main</name>
@@ -10554,6 +10569,30 @@ Oletus: A = -0.96, B = 1.33</translation>
     <message>
         <source>A button tile that covers QZ with a black layer during a workout, for OLED screens. Press and hold anywhere for 1.5 seconds to remove it; it also goes away on Stop and at the end of a training program.</source>
         <translation>Painikeruutu, joka peittää QZ:n mustalla tasolla harjoituksen aikana, OLED-näyttöjä varten. Poista se painamalla mitä tahansa kohtaa pitkään 1.5 sekunnin ajan; se katoaa myös Pysäytä-painikkeesta ja harjoitusohjelman päättyessä.</translation>
+    </message>
+    <message>
+        <source>Stroke Ratio</source>
+        <translation>Vedon suhde</translation>
+    </message>
+    <message>
+        <source>Meters per Stroke</source>
+        <translation>Metriä vedolla</translation>
+    </message>
+    <message>
+        <source>Drag Factor</source>
+        <translation>Drag factor</translation>
+    </message>
+    <message>
+        <source>(Concept2 PM5 only) Displays the drive time against the recovery time of the stroke. 1:2.0 means that the recovery took twice as long as the drive.</source>
+        <translation>(Vain Concept2 PM5) Näyttää vedon ajan suhteessa palautuksen aikaan. 1:2.0 tarkoittaa, että palautus kesti kaksi kertaa niin kauan kuin veto.</translation>
+    </message>
+    <message>
+        <source>(Concept2 PM5 only) Displays how many meters one stroke takes you.</source>
+        <translation>(Vain Concept2 PM5) Näyttää, montako metriä yhdellä vedolla etenee.</translation>
+    </message>
+    <message>
+        <source>(Concept2 PM5 only) Displays the drag factor: the real resistance of the flywheel, which the damper lever changes.</source>
+        <translation>(Vain Concept2 PM5) Näyttää drag factorin: vauhtipyörän todellisen vastuksen, jota säädetään ilmavastuksen vivulla.</translation>
     </message>
 </context>
 <context>

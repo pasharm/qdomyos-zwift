@@ -190,6 +190,11 @@ void ftmsrower::parseConcept2Data(const QBluetoothUuid &uuid, const QByteArray &
             pm5RowState = (uint8_t)newValue.at(9);
             pm5RowStateReceived = true; // Mark that we've received RowState at least once
 
+            // Byte 18: drag factor, 0 until the flywheel has been measured
+            if (newValue.length() >= 19 && (uint8_t)newValue.at(18) > 0) {
+                DragFactor = (uint8_t)newValue.at(18);
+            }
+
             emit debug(QStringLiteral("PM5 CE060031 RAW: ") + newValue.toHex(' ') +
                       QStringLiteral(" RowState: ") + QString::number(pm5RowState));
         }
@@ -272,7 +277,27 @@ void ftmsrower::parseConcept2Data(const QBluetoothUuid &uuid, const QByteArray &
                 double strokeLengthMeters = driveLengthRaw * 0.01;
                 StrokesLength = strokeLengthMeters;
             }
-            
+
+            // The PM5 sends every stroke twice, with the same stroke count (bytes 18-19): at the end of the drive,
+            // still with the recovery of the stroke before, and at the end of the recovery, with its own one
+            if (newValue.length() >= 20 && newValue != pm5LastStrokeData) {
+                if (newValue.mid(18, 2) != pm5LastStrokeData.mid(18, 2)) {
+                    // Bytes 10-11: distance of the stroke (little endian) in 0.01 m
+                    const uint16_t strokeDistance = ((uint8_t)newValue.at(11) << 8) | (uint8_t)newValue.at(10);
+                    if (strokeDistance > 0) {
+                        StrokesDistance = strokeDistance * 0.01;
+                    }
+                } else {
+                    // Byte 7: drive time, bytes 8-9: recovery time (little endian), both in 0.01 s
+                    const uint8_t driveTime = (uint8_t)newValue.at(7);
+                    const uint16_t recoveryTime = ((uint8_t)newValue.at(9) << 8) | (uint8_t)newValue.at(8);
+                    if (driveTime > 0 && recoveryTime > 0) {
+                        StrokesRatio = (double)recoveryTime / (double)driveTime;
+                    }
+                }
+                pm5LastStrokeData = newValue;
+            }
+
             emit debug(QStringLiteral("PM5 CE060035 RAW: ") + newValue.toHex(' ') +
                       QStringLiteral(" Stroke Length: ") + QString::number(StrokesLength.value()) +
                       QStringLiteral("m RowState: ") + QString::number(pm5RowState));

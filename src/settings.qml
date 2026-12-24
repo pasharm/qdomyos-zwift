@@ -3200,6 +3200,12 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
             property string console_type_hint_dismissed: ""
             property bool tile_black_screen_enabled: false
             property int tile_black_screen_order: 85
+            property bool tile_strokes_ratio_enabled: false
+            property int tile_strokes_ratio_order: 86
+            property bool tile_strokes_distance_enabled: false
+            property int tile_strokes_distance_order: 87
+            property bool tile_drag_factor_enabled: false
+            property int tile_drag_factor_order: 88
 
         }
 

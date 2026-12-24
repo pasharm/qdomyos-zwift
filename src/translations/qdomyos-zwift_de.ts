@@ -4893,6 +4893,21 @@ Beim ersten Start kann dies einen Moment dauern.</translation>
         <extracomment>Button tile on the home page: covers QZ with a black layer during a workout (OLED screens); press and hold anywhere to remove it</extracomment>
         <translation>SCHWARZBILD</translation>
     </message>
+    <message>
+        <source>Stroke Ratio</source>
+        <extracomment>Tile title (rower): time of the drive against time of the recovery, shown as 1:2.0</extracomment>
+        <translation>Schlagverhältnis</translation>
+    </message>
+    <message>
+        <source>Meters per Stroke</source>
+        <extracomment>Tile title (rower): metres travelled in one stroke</extracomment>
+        <translation>Meter pro Schlag</translation>
+    </message>
+    <message>
+        <source>Drag Factor</source>
+        <extracomment>Tile title (rower): resistance of the flywheel as the Concept2 PM5 measures it, usually 90-140</extracomment>
+        <translation>Drag-Faktor</translation>
+    </message>
 </context>
 <context>
     <name>main</name>
@@ -10593,6 +10608,30 @@ Standard: A = -0.96, B = 1.33</translation>
     <message>
         <source>A button tile that covers QZ with a black layer during a workout, for OLED screens. Press and hold anywhere for 1.5 seconds to remove it; it also goes away on Stop and at the end of a training program.</source>
         <translation>Eine Schaltflächen-Kachel, die QZ während des Trainings mit einer schwarzen Ebene abdeckt, für OLED-Bildschirme. Halten Sie eine beliebige Stelle 1,5 Sekunden lang gedrückt, um sie zu entfernen; sie verschwindet auch bei Stopp und am Ende eines Trainingsprogramms.</translation>
+    </message>
+    <message>
+        <source>Stroke Ratio</source>
+        <translation>Schlagverhältnis</translation>
+    </message>
+    <message>
+        <source>Meters per Stroke</source>
+        <translation>Meter pro Schlag</translation>
+    </message>
+    <message>
+        <source>Drag Factor</source>
+        <translation>Drag-Faktor</translation>
+    </message>
+    <message>
+        <source>(Concept2 PM5 only) Displays the drive time against the recovery time of the stroke. 1:2.0 means that the recovery took twice as long as the drive.</source>
+        <translation>(Nur Concept2 PM5) Zeigt die Zeit des Durchzugs im Verhältnis zur Zeit des Vorrollens. 1:2.0 bedeutet, dass das Vorrollen doppelt so lange gedauert hat wie der Durchzug.</translation>
+    </message>
+    <message>
+        <source>(Concept2 PM5 only) Displays how many meters one stroke takes you.</source>
+        <translation>(Nur Concept2 PM5) Zeigt, wie viele Meter ein Schlag bringt.</translation>
+    </message>
+    <message>
+        <source>(Concept2 PM5 only) Displays the drag factor: the real resistance of the flywheel, which the damper lever changes.</source>
+        <translation>(Nur Concept2 PM5) Zeigt den Drag-Faktor: den tatsächlichen Widerstand des Schwungrads, der sich mit dem Dämpferhebel ändert.</translation>
     </message>
 </context>
 <context>

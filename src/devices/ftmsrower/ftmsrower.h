@@ -97,6 +97,7 @@ class ftmsrower : public rower {
     PM5StrokeSource pm5StrokeSource = PM5StrokeSource::None;
     uint8_t pm5RowState = 0;
     bool pm5RowStateReceived = false;
+    QByteArray pm5LastStrokeData; // the last CE060035 packet
 
 #ifdef Q_OS_IOS
     lockscreen *h = 0;

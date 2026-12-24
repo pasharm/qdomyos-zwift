@@ -4885,6 +4885,21 @@ This may take a few moments on first startup.</source>
         <extracomment>Button tile on the home page: covers QZ with a black layer during a workout (OLED screens); press and hold anywhere to remove it</extracomment>
         <translation>ЧОРНИЙ ЕКРАН</translation>
     </message>
+    <message>
+        <source>Stroke Ratio</source>
+        <extracomment>Tile title (rower): time of the drive against time of the recovery, shown as 1:2.0</extracomment>
+        <translation>Гребок / відпочинок</translation>
+    </message>
+    <message>
+        <source>Meters per Stroke</source>
+        <extracomment>Tile title (rower): metres travelled in one stroke</extracomment>
+        <translation>Метрів за гребок</translation>
+    </message>
+    <message>
+        <source>Drag Factor</source>
+        <extracomment>Tile title (rower): resistance of the flywheel as the Concept2 PM5 measures it, usually 90-140</extracomment>
+        <translation>Драг-фактор</translation>
+    </message>
 </context>
 <context>
     <name>main</name>
@@ -10565,6 +10580,30 @@ Default: A = -0.96, B = 1.33</source>
     <message>
         <source>A button tile that covers QZ with a black layer during a workout, for OLED screens. Press and hold anywhere for 1.5 seconds to remove it; it also goes away on Stop and at the end of a training program.</source>
         <translation>Плитка-кнопка: під час тренування закриває QZ чорним шаром, для екранів OLED. Щоб прибрати шар, натисніть будь-де й утримуйте 1.5 секунди; він зникає і кнопкою «Стоп», і наприкінці програми тренування.</translation>
+    </message>
+    <message>
+        <source>Stroke Ratio</source>
+        <translation>Гребок / відпочинок</translation>
+    </message>
+    <message>
+        <source>Meters per Stroke</source>
+        <translation>Метрів за гребок</translation>
+    </message>
+    <message>
+        <source>Drag Factor</source>
+        <translation>Драг-фактор</translation>
+    </message>
+    <message>
+        <source>(Concept2 PM5 only) Displays the drive time against the recovery time of the stroke. 1:2.0 means that the recovery took twice as long as the drive.</source>
+        <translation>(Лише Concept2 PM5) Час гребка до часу відпочинку. 1:2.0 – відпочинок тривав удвічі довше за гребок.</translation>
+    </message>
+    <message>
+        <source>(Concept2 PM5 only) Displays how many meters one stroke takes you.</source>
+        <translation>(Лише Concept2 PM5) Скільки метрів ви проходите за один гребок.</translation>
+    </message>
+    <message>
+        <source>(Concept2 PM5 only) Displays the drag factor: the real resistance of the flywheel, which the damper lever changes.</source>
+        <translation>(Лише Concept2 PM5) Драг-фактор: справжній опір маховика, який змінює важіль демпфера.</translation>
     </message>
 </context>
 <context>

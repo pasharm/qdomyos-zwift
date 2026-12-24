@@ -3632,6 +3632,42 @@ class QZSettings {
     static constexpr int default_tile_black_screen_order = 85;
 
     /**
+     * @brief Enable the Stroke Ratio tile (rower, Concept2 PM5), off by default
+     */
+    static const QString tile_strokes_ratio_enabled;
+    static constexpr bool default_tile_strokes_ratio_enabled = false;
+
+    /**
+     * @brief Order of the Stroke Ratio tile
+     */
+    static const QString tile_strokes_ratio_order;
+    static constexpr int default_tile_strokes_ratio_order = 86;
+
+    /**
+     * @brief Enable the Meters per Stroke tile (rower, Concept2 PM5), off by default
+     */
+    static const QString tile_strokes_distance_enabled;
+    static constexpr bool default_tile_strokes_distance_enabled = false;
+
+    /**
+     * @brief Order of the Meters per Stroke tile
+     */
+    static const QString tile_strokes_distance_order;
+    static constexpr int default_tile_strokes_distance_order = 87;
+
+    /**
+     * @brief Enable the Drag Factor tile (rower, Concept2 PM5), off by default
+     */
+    static const QString tile_drag_factor_enabled;
+    static constexpr bool default_tile_drag_factor_enabled = false;
+
+    /**
+     * @brief Order of the Drag Factor tile
+     */
+    static const QString tile_drag_factor_order;
+    static constexpr int default_tile_drag_factor_order = 88;
+
+    /**
      * @brief Write the QSettings values using the constants from this namespace.
      * @param showDefaults Optionally indicates if the default should be shown with the key.
      */

@@ -1886,6 +1886,117 @@ ScrollView {
         }
 
         AccordionCheckElement {
+            id: strokesRatioEnabledAccordion
+            title: qsTr("Stroke Ratio")
+            linkedBoolSetting: "tile_strokes_ratio_enabled"
+            settings: settingsTilesPane.settings
+            card: true
+            description: qsTr("(Concept2 PM5 only) Displays the drive time against the recovery time of the stroke. 1:2.0 means that the recovery took twice as long as the drive.")
+            accordionContent: RowLayout {
+                spacing: 10
+                Label {
+                    id: labelStrokesRatioOrder
+                    text: qsTr("order index:")
+                    wrapMode: window.ui.modern ? Text.WordWrap : window.labelWrap
+                    Layout.fillWidth: true
+                    horizontalAlignment: window.ui.modern ? Text.AlignLeft : Text.AlignRight
+                }
+                UiComboBox {
+                    id: strokesRatioOrderTextField
+                    Accessible.name: strokesRatioEnabledAccordion.title + ", " + labelStrokesRatioOrder.text + " " + displayText
+                    model: rootItem.tile_order
+                    savedText: settings.tile_strokes_ratio_order
+                    Layout.fillHeight: false
+                    Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
+                    onActivated: {
+                        displayText = strokesRatioOrderTextField.currentValue
+                     }
+                }
+                UiButton {
+                    id: okStrokesRatioOrderButton
+                    text: qsTr("OK")
+                    enabled: strokesRatioOrderTextField.dirty
+                    Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
+                    onClicked: {settings.tile_strokes_ratio_order = strokesRatioOrderTextField.displayText; toast.show(qsTr("Setting saved!")); }
+                }
+            }
+        }
+
+        AccordionCheckElement {
+            id: strokesDistanceEnabledAccordion
+            title: qsTr("Meters per Stroke")
+            linkedBoolSetting: "tile_strokes_distance_enabled"
+            settings: settingsTilesPane.settings
+            card: true
+            description: qsTr("(Concept2 PM5 only) Displays how many meters one stroke takes you.")
+            accordionContent: RowLayout {
+                spacing: 10
+                Label {
+                    id: labelStrokesDistanceOrder
+                    text: qsTr("order index:")
+                    wrapMode: window.ui.modern ? Text.WordWrap : window.labelWrap
+                    Layout.fillWidth: true
+                    horizontalAlignment: window.ui.modern ? Text.AlignLeft : Text.AlignRight
+                }
+                UiComboBox {
+                    id: strokesDistanceOrderTextField
+                    Accessible.name: strokesDistanceEnabledAccordion.title + ", " + labelStrokesDistanceOrder.text + " " + displayText
+                    model: rootItem.tile_order
+                    savedText: settings.tile_strokes_distance_order
+                    Layout.fillHeight: false
+                    Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
+                    onActivated: {
+                        displayText = strokesDistanceOrderTextField.currentValue
+                     }
+                }
+                UiButton {
+                    id: okStrokesDistanceOrderButton
+                    text: qsTr("OK")
+                    enabled: strokesDistanceOrderTextField.dirty
+                    Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
+                    onClicked: {settings.tile_strokes_distance_order = strokesDistanceOrderTextField.displayText; toast.show(qsTr("Setting saved!")); }
+                }
+            }
+        }
+
+        AccordionCheckElement {
+            id: dragFactorEnabledAccordion
+            title: qsTr("Drag Factor")
+            linkedBoolSetting: "tile_drag_factor_enabled"
+            settings: settingsTilesPane.settings
+            card: true
+            description: qsTr("(Concept2 PM5 only) Displays the drag factor: the real resistance of the flywheel, which the damper lever changes.")
+            accordionContent: RowLayout {
+                spacing: 10
+                Label {
+                    id: labelDragFactorOrder
+                    text: qsTr("order index:")
+                    wrapMode: window.ui.modern ? Text.WordWrap : window.labelWrap
+                    Layout.fillWidth: true
+                    horizontalAlignment: window.ui.modern ? Text.AlignLeft : Text.AlignRight
+                }
+                UiComboBox {
+                    id: dragFactorOrderTextField
+                    Accessible.name: dragFactorEnabledAccordion.title + ", " + labelDragFactorOrder.text + " " + displayText
+                    model: rootItem.tile_order
+                    savedText: settings.tile_drag_factor_order
+                    Layout.fillHeight: false
+                    Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
+                    onActivated: {
+                        displayText = dragFactorOrderTextField.currentValue
+                     }
+                }
+                UiButton {
+                    id: okDragFactorOrderButton
+                    text: qsTr("OK")
+                    enabled: dragFactorOrderTextField.dirty
+                    Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
+                    onClicked: {settings.tile_drag_factor_order = dragFactorOrderTextField.displayText; toast.show(qsTr("Setting saved!")); }
+                }
+            }
+        }
+
+        AccordionCheckElement {
             id: targetSteeringAngleEnabledAccordion
             title: qsTr("Steering Angle")
             linkedBoolSetting: "tile_steering_angle_enabled"

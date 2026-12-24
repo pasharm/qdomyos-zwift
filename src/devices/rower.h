@@ -20,6 +20,12 @@ class rower : public bluetoothdevice {
     resistance_t currentResistanceRequest(bool up) override;
     virtual metric currentStrokesCount();
     virtual metric currentStrokesLength();
+    // the time of the recovery divided by the time of the drive; 0 when the rower does not send them
+    metric currentStrokesRatio();
+    // metres travelled in one stroke; 0 when the rower does not send them
+    metric currentStrokesDistance();
+    // drag factor of the flywheel; 0 when the rower does not send it
+    metric currentDragFactor();
     QTime currentPace() override;
     QTime averagePace() override;
     QTime maxPace() override;
@@ -68,6 +74,9 @@ class rower : public bluetoothdevice {
     metric RequestedSpeed;
     volatile double requestSpeed = -1;
     metric StrokesLength;
+    metric StrokesRatio;
+    metric StrokesDistance;
+    metric DragFactor;
     metric StrokesCount;
     uint16_t LastCrankEventTime = 0;
     resistance_t requestResistance = -1;

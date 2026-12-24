@@ -1282,6 +1282,9 @@ public:
     DataObject *lapElapsed;
     DataObject *weightLoss;
     DataObject *strokesLength;
+    DataObject *strokesRatio;
+    DataObject *strokesDistance;
+    DataObject *dragFactor;
     DataObject *strokesCount;
     DataObject *wattKg;
     DataObject *gears;

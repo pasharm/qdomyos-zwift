@@ -1408,8 +1408,14 @@ const QString QZSettings::console_type_hint_dismissed = QStringLiteral("console_
 const QString QZSettings::default_console_type_hint_dismissed = QStringLiteral("");
 const QString QZSettings::tile_black_screen_enabled = QStringLiteral("tile_black_screen_enabled");
 const QString QZSettings::tile_black_screen_order = QStringLiteral("tile_black_screen_order");
+const QString QZSettings::tile_strokes_ratio_enabled = QStringLiteral("tile_strokes_ratio_enabled");
+const QString QZSettings::tile_strokes_ratio_order = QStringLiteral("tile_strokes_ratio_order");
+const QString QZSettings::tile_strokes_distance_enabled = QStringLiteral("tile_strokes_distance_enabled");
+const QString QZSettings::tile_strokes_distance_order = QStringLiteral("tile_strokes_distance_order");
+const QString QZSettings::tile_drag_factor_enabled = QStringLiteral("tile_drag_factor_enabled");
+const QString QZSettings::tile_drag_factor_order = QStringLiteral("tile_drag_factor_order");
 
-const uint32_t allSettingsCount = 1094;
+const uint32_t allSettingsCount = 1100;
 
 QVariant allSettings[allSettingsCount][2] = {
     {QZSettings::cryptoKeySettingsProfiles, QZSettings::default_cryptoKeySettingsProfiles},
@@ -2532,6 +2538,12 @@ QVariant allSettings[allSettingsCount][2] = {
     {QZSettings::console_type_hint_dismissed, QZSettings::default_console_type_hint_dismissed},
     {QZSettings::tile_black_screen_enabled, QZSettings::default_tile_black_screen_enabled},
     {QZSettings::tile_black_screen_order, QZSettings::default_tile_black_screen_order},
+    {QZSettings::tile_strokes_ratio_enabled, QZSettings::default_tile_strokes_ratio_enabled},
+    {QZSettings::tile_strokes_ratio_order, QZSettings::default_tile_strokes_ratio_order},
+    {QZSettings::tile_strokes_distance_enabled, QZSettings::default_tile_strokes_distance_enabled},
+    {QZSettings::tile_strokes_distance_order, QZSettings::default_tile_strokes_distance_order},
+    {QZSettings::tile_drag_factor_enabled, QZSettings::default_tile_drag_factor_enabled},
+    {QZSettings::tile_drag_factor_order, QZSettings::default_tile_drag_factor_order},
 };
 
 void QZSettings::qDebugAllSettings(bool showDefaults) {

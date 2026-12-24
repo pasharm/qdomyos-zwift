@@ -4877,6 +4877,21 @@ This may take a few moments on first startup.</source>
         <extracomment>Button tile on the home page: covers QZ with a black layer during a workout (OLED screens); press and hold anywhere to remove it</extracomment>
         <translation>PANTALLA NEGRA</translation>
     </message>
+    <message>
+        <source>Stroke Ratio</source>
+        <extracomment>Tile title (rower): time of the drive against time of the recovery, shown as 1:2.0</extracomment>
+        <translation>Ràtio de palada</translation>
+    </message>
+    <message>
+        <source>Meters per Stroke</source>
+        <extracomment>Tile title (rower): metres travelled in one stroke</extracomment>
+        <translation>Metres per palada</translation>
+    </message>
+    <message>
+        <source>Drag Factor</source>
+        <extracomment>Tile title (rower): resistance of the flywheel as the Concept2 PM5 measures it, usually 90-140</extracomment>
+        <translation>Factor de resistència</translation>
+    </message>
 </context>
 <context>
     <name>main</name>
@@ -10554,6 +10569,30 @@ Per defecte: A = -0.96, B = 1.33</translation>
     <message>
         <source>A button tile that covers QZ with a black layer during a workout, for OLED screens. Press and hold anywhere for 1.5 seconds to remove it; it also goes away on Stop and at the end of a training program.</source>
         <translation>Rajola de botó que cobreix QZ amb una capa negra durant l’entrenament, per a pantalles OLED. Mantén premut a qualsevol lloc durant 1.5 segons per treure-la; també desapareix amb Atura i en acabar un programa d’entrenament.</translation>
+    </message>
+    <message>
+        <source>Stroke Ratio</source>
+        <translation>Ràtio de palada</translation>
+    </message>
+    <message>
+        <source>Meters per Stroke</source>
+        <translation>Metres per palada</translation>
+    </message>
+    <message>
+        <source>Drag Factor</source>
+        <translation>Factor de resistència</translation>
+    </message>
+    <message>
+        <source>(Concept2 PM5 only) Displays the drive time against the recovery time of the stroke. 1:2.0 means that the recovery took twice as long as the drive.</source>
+        <translation>(Només Concept2 PM5) Mostra el temps de tracció respecte al temps de recuperació de la palada. 1:2.0 vol dir que la recuperació ha durat el doble que la tracció.</translation>
+    </message>
+    <message>
+        <source>(Concept2 PM5 only) Displays how many meters one stroke takes you.</source>
+        <translation>(Només Concept2 PM5) Mostra quants metres avances amb una palada.</translation>
+    </message>
+    <message>
+        <source>(Concept2 PM5 only) Displays the drag factor: the real resistance of the flywheel, which the damper lever changes.</source>
+        <translation>(Només Concept2 PM5) Mostra el factor de resistència (drag factor): la resistència real del volant, que canvia amb la palanca del regulador d'aire.</translation>
     </message>
 </context>
 <context>

@@ -4877,6 +4877,21 @@ This may take a few moments on first startup.</source>
         <extracomment>Button tile on the home page: covers QZ with a black layer during a workout (OLED screens); press and hold anywhere to remove it</extracomment>
         <translation>黑色螢幕</translation>
     </message>
+    <message>
+        <source>Stroke Ratio</source>
+        <extracomment>Tile title (rower): time of the drive against time of the recovery, shown as 1:2.0</extracomment>
+        <translation>划槳節奏比</translation>
+    </message>
+    <message>
+        <source>Meters per Stroke</source>
+        <extracomment>Tile title (rower): metres travelled in one stroke</extracomment>
+        <translation>每槳公尺數</translation>
+    </message>
+    <message>
+        <source>Drag Factor</source>
+        <extracomment>Tile title (rower): resistance of the flywheel as the Concept2 PM5 measures it, usually 90-140</extracomment>
+        <translation>阻力係數</translation>
+    </message>
 </context>
 <context>
     <name>main</name>
@@ -10554,6 +10569,30 @@ Stryd 感測器請使用：A = -0.96, B = 1.33
     <message>
         <source>A button tile that covers QZ with a black layer during a workout, for OLED screens. Press and hold anywhere for 1.5 seconds to remove it; it also goes away on Stop and at the end of a training program.</source>
         <translation>按鈕資訊磚：訓練時以黑色圖層覆蓋 QZ，適用於 OLED 螢幕。在任意位置長按 1.5 秒即可移除；按下「停止」或訓練計畫結束時也會消失。</translation>
+    </message>
+    <message>
+        <source>Stroke Ratio</source>
+        <translation>划槳節奏比</translation>
+    </message>
+    <message>
+        <source>Meters per Stroke</source>
+        <translation>每槳公尺數</translation>
+    </message>
+    <message>
+        <source>Drag Factor</source>
+        <translation>阻力係數</translation>
+    </message>
+    <message>
+        <source>(Concept2 PM5 only) Displays the drive time against the recovery time of the stroke. 1:2.0 means that the recovery took twice as long as the drive.</source>
+        <translation>（僅限 Concept2 PM5）顯示拉槳時間與回槳時間之比。1:2.0 表示回槳時間是拉槳的兩倍。</translation>
+    </message>
+    <message>
+        <source>(Concept2 PM5 only) Displays how many meters one stroke takes you.</source>
+        <translation>（僅限 Concept2 PM5）顯示每划一槳前進的公尺數。</translation>
+    </message>
+    <message>
+        <source>(Concept2 PM5 only) Displays the drag factor: the real resistance of the flywheel, which the damper lever changes.</source>
+        <translation>（僅限 Concept2 PM5）顯示阻力係數 (drag factor)：飛輪的實際阻力，可用風門撥桿調節。</translation>
     </message>
 </context>
 <context>

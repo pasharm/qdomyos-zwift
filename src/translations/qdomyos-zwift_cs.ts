@@ -4885,6 +4885,21 @@ Při prvním spuštění to může chvíli trvat.</translation>
         <extracomment>Button tile on the home page: covers QZ with a black layer during a workout (OLED screens); press and hold anywhere to remove it</extracomment>
         <translation>ČERNÁ OBRAZOVKA</translation>
     </message>
+    <message>
+        <source>Stroke Ratio</source>
+        <extracomment>Tile title (rower): time of the drive against time of the recovery, shown as 1:2.0</extracomment>
+        <translation>Poměr záběru</translation>
+    </message>
+    <message>
+        <source>Meters per Stroke</source>
+        <extracomment>Tile title (rower): metres travelled in one stroke</extracomment>
+        <translation>Metry na záběr</translation>
+    </message>
+    <message>
+        <source>Drag Factor</source>
+        <extracomment>Tile title (rower): resistance of the flywheel as the Concept2 PM5 measures it, usually 90-140</extracomment>
+        <translation>Drag faktor</translation>
+    </message>
 </context>
 <context>
     <name>main</name>
@@ -10553,6 +10568,30 @@ Výchozí: A = -0.96, B = 1.33</translation>
     <message>
         <source>A button tile that covers QZ with a black layer during a workout, for OLED screens. Press and hold anywhere for 1.5 seconds to remove it; it also goes away on Stop and at the end of a training program.</source>
         <translation>Dlaždice-tlačítko, která během tréninku zakryje QZ černou vrstvou, pro displeje OLED. Vrstvu odstraníte dlouhým stisknutím kdekoli po dobu 1.5 sekundy; zmizí také po stisknutí Stop a na konci tréninkového programu.</translation>
+    </message>
+    <message>
+        <source>Stroke Ratio</source>
+        <translation>Poměr záběru</translation>
+    </message>
+    <message>
+        <source>Meters per Stroke</source>
+        <translation>Metry na záběr</translation>
+    </message>
+    <message>
+        <source>Drag Factor</source>
+        <translation>Drag faktor</translation>
+    </message>
+    <message>
+        <source>(Concept2 PM5 only) Displays the drive time against the recovery time of the stroke. 1:2.0 means that the recovery took twice as long as the drive.</source>
+        <translation>(Pouze Concept2 PM5) Zobrazuje dobu záběru vůči době návratu. 1:2.0 znamená, že návrat trval dvakrát déle než záběr.</translation>
+    </message>
+    <message>
+        <source>(Concept2 PM5 only) Displays how many meters one stroke takes you.</source>
+        <translation>(Pouze Concept2 PM5) Zobrazuje, kolik metrů ujedete na jeden záběr.</translation>
+    </message>
+    <message>
+        <source>(Concept2 PM5 only) Displays the drag factor: the real resistance of the flywheel, which the damper lever changes.</source>
+        <translation>(Pouze Concept2 PM5) Zobrazuje drag faktor: skutečný odpor setrvačníku, který se mění páčkou klapky.</translation>
     </message>
 </context>
 <context>

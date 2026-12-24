@@ -78,6 +78,9 @@ metric rower::lastRequestedPower() { return RequestedPower; }
 metric rower::currentResistance() { return Resistance; }
 metric rower::currentStrokesCount() { return StrokesCount; }
 metric rower::currentStrokesLength() { return StrokesLength; }
+metric rower::currentStrokesRatio() { return StrokesRatio; }
+metric rower::currentStrokesDistance() { return StrokesDistance; }
+metric rower::currentDragFactor() { return DragFactor; }
 uint8_t rower::fanSpeed() { return FanSpeed; }
 bool rower::connected() { return false; }
 uint16_t rower::watts() { return 0; }
@@ -107,6 +110,8 @@ QMap<QString, bluetoothdevice::WorkoutMetric> rower::workoutMetrics() {
     r.insert(QStringLiteral("pelotonresistance"), {&m_pelotonResistance, metric::RESUME_AVERAGE});
     r.insert(QStringLiteral("strokes"), {&StrokesCount, metric::RESUME_COUNTER});
     r.insert(QStringLiteral("strokeslength"), {&StrokesLength, metric::RESUME_AVERAGE});
+    r.insert(QStringLiteral("strokesratio"), {&StrokesRatio, metric::RESUME_AVERAGE});
+    r.insert(QStringLiteral("strokesdistance"), {&StrokesDistance, metric::RESUME_AVERAGE});
     return r;
 }
 
@@ -132,6 +137,9 @@ void rower::clearStats() {
     WeightLoss.clear(false);
     StrokesCount.clear(false);
     StrokesLength.clear(false);
+    StrokesRatio.clear(false);
+    StrokesDistance.clear(false);
+    DragFactor.clear(false);
 
     RequestedPelotonResistance.clear(false);
     RequestedResistance.clear(false);
@@ -171,6 +179,9 @@ void rower::setPaused(bool p) {
     RequestedPower.setPaused(p);
     StrokesCount.setPaused(p);
     StrokesLength.setPaused(p);
+    StrokesRatio.setPaused(p);
+    StrokesDistance.setPaused(p);
+    DragFactor.setPaused(p);
     WattKg.setPaused(p);
 
     for(int i=0; i<maxHeartZone(); i++) {
@@ -192,6 +203,9 @@ void rower::setLap() {
     WeightLoss.setLap(false);
     StrokesCount.setLap(false);
     StrokesLength.setLap(false);
+    StrokesRatio.setLap(false);
+    StrokesDistance.setLap(false);
+    DragFactor.setLap(false);
 
     RequestedPelotonResistance.setLap(false);
     RequestedResistance.setLap(false);

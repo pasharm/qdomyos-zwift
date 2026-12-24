@@ -4762,6 +4762,21 @@ The following questions will customize QZ for your equipment and goals.</source>
         <extracomment>Button tile on the home page: covers QZ with a black layer during a workout (OLED screens); press and hold anywhere to remove it</extracomment>
         <translation>شاشة سوداء</translation>
     </message>
+    <message>
+        <source>Stroke Ratio</source>
+        <extracomment>Tile title (rower): time of the drive against time of the recovery, shown as 1:2.0</extracomment>
+        <translation>نسبة الضربة</translation>
+    </message>
+    <message>
+        <source>Meters per Stroke</source>
+        <extracomment>Tile title (rower): metres travelled in one stroke</extracomment>
+        <translation>أمتار لكل ضربة</translation>
+    </message>
+    <message>
+        <source>Drag Factor</source>
+        <extracomment>Tile title (rower): resistance of the flywheel as the Concept2 PM5 measures it, usually 90-140</extracomment>
+        <translation>معامل السحب</translation>
+    </message>
 </context>
 <context>
     <name>main</name>
@@ -10164,6 +10179,30 @@ Default: A = -0.96, B = 1.33</source>
     <message>
         <source>A button tile that covers QZ with a black layer during a workout, for OLED screens. Press and hold anywhere for 1.5 seconds to remove it; it also goes away on Stop and at the end of a training program.</source>
         <translation>مربع على شكل زر يغطي QZ بطبقة سوداء أثناء التمرين، لشاشات OLED. اضغط مطولًا في أي مكان لمدة 1.5 ثانية لإزالتها؛ وتختفي أيضًا عند الضغط على إيقاف وعند انتهاء برنامج التدريب.</translation>
+    </message>
+    <message>
+        <source>Stroke Ratio</source>
+        <translation>نسبة الضربة</translation>
+    </message>
+    <message>
+        <source>Meters per Stroke</source>
+        <translation>أمتار لكل ضربة</translation>
+    </message>
+    <message>
+        <source>Drag Factor</source>
+        <translation>معامل السحب</translation>
+    </message>
+    <message>
+        <source>(Concept2 PM5 only) Displays the drive time against the recovery time of the stroke. 1:2.0 means that the recovery took twice as long as the drive.</source>
+        <translation>(Concept2 PM5 فقط) يعرض زمن السحب مقابل زمن الاسترداد في الضربة. 1:2.0 تعني أن الاسترداد استغرق ضعف زمن السحب.</translation>
+    </message>
+    <message>
+        <source>(Concept2 PM5 only) Displays how many meters one stroke takes you.</source>
+        <translation>(Concept2 PM5 فقط) يعرض عدد الأمتار المقطوعة في الضربة الواحدة.</translation>
+    </message>
+    <message>
+        <source>(Concept2 PM5 only) Displays the drag factor: the real resistance of the flywheel, which the damper lever changes.</source>
+        <translation>(Concept2 PM5 فقط) يعرض معامل السحب: المقاومة الفعلية للحدافة، ويغيّرها ذراع المخمّد.</translation>
     </message>
 </context>
 <context>

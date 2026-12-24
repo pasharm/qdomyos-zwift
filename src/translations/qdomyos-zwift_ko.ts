@@ -4882,6 +4882,21 @@ This may take a few moments on first startup.</source>
         <extracomment>Button tile on the home page: covers QZ with a black layer during a workout (OLED screens); press and hold anywhere to remove it</extracomment>
         <translation>검은 화면</translation>
     </message>
+    <message>
+        <source>Stroke Ratio</source>
+        <extracomment>Tile title (rower): time of the drive against time of the recovery, shown as 1:2.0</extracomment>
+        <translation>스트로크 비율</translation>
+    </message>
+    <message>
+        <source>Meters per Stroke</source>
+        <extracomment>Tile title (rower): metres travelled in one stroke</extracomment>
+        <translation>스트로크당 미터</translation>
+    </message>
+    <message>
+        <source>Drag Factor</source>
+        <extracomment>Tile title (rower): resistance of the flywheel as the Concept2 PM5 measures it, usually 90-140</extracomment>
+        <translation>드래그 팩터</translation>
+    </message>
 </context>
 <context>
     <name>main</name>
@@ -10550,6 +10565,30 @@ A와 B가 모두 0이면 QZ는 기본 공식 9.8 × 체중 × (경사도/100)을
     <message>
         <source>A button tile that covers QZ with a black layer during a workout, for OLED screens. Press and hold anywhere for 1.5 seconds to remove it; it also goes away on Stop and at the end of a training program.</source>
         <translation>운동 중 QZ를 검은 레이어로 덮는 버튼 타일로, OLED 화면용입니다. 아무 곳이나 1.5초 동안 길게 누르면 해제되며, [중지]를 누르거나 훈련 프로그램이 끝날 때도 사라집니다.</translation>
+    </message>
+    <message>
+        <source>Stroke Ratio</source>
+        <translation>스트로크 비율</translation>
+    </message>
+    <message>
+        <source>Meters per Stroke</source>
+        <translation>스트로크당 미터</translation>
+    </message>
+    <message>
+        <source>Drag Factor</source>
+        <translation>드래그 팩터</translation>
+    </message>
+    <message>
+        <source>(Concept2 PM5 only) Displays the drive time against the recovery time of the stroke. 1:2.0 means that the recovery took twice as long as the drive.</source>
+        <translation>(Concept2 PM5 전용) 스트로크의 드라이브 시간과 리커버리 시간의 비율을 표시합니다. 1:2.0은 리커버리가 드라이브보다 두 배 오래 걸렸다는 뜻입니다.</translation>
+    </message>
+    <message>
+        <source>(Concept2 PM5 only) Displays how many meters one stroke takes you.</source>
+        <translation>(Concept2 PM5 전용) 스트로크 한 번에 나아가는 거리를 미터로 표시합니다.</translation>
+    </message>
+    <message>
+        <source>(Concept2 PM5 only) Displays the drag factor: the real resistance of the flywheel, which the damper lever changes.</source>
+        <translation>(Concept2 PM5 전용) 드래그 팩터를 표시합니다. 플라이휠의 실제 저항이며 댐퍼 레버로 바뀝니다.</translation>
     </message>
 </context>
 <context>
