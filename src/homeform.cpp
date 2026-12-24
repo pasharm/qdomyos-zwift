@@ -8054,6 +8054,7 @@ void homeform::Start_inner(bool send_event_to_device) {
         setWatchAwake(true, !watchWorkoutStarted);
 
         if (stopped) {
+            emit newWorkoutStarting();
             trainProgram->restart();
             if (bluetoothManager->device()) {
 
