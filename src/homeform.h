@@ -663,6 +663,12 @@ class homeform : public QObject {
         fit_save_clicked();
     }
 
+    // The last workout has ended and is in a FIT file: one more Stop must not ask to rate and save it again.
+    // Stopped alone is not enough: at the end of a train program Stop() runs without the popup, nothing is saved yet
+    Q_INVOKABLE bool stoppedWorkoutSaved() const {
+        return stopped && WorkoutSnapshot::nothingNewSince(m_savedSeconds, Session);
+    }
+
     Q_INVOKABLE bool locationServices() {
         return m_locationServices;
     }

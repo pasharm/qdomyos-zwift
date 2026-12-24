@@ -681,12 +681,14 @@ HomeForm {
     }
 
     function stop_workout() {
+        // Read before Stop: a workout under way is always asked about, even if it was just saved from the menu
+        var askRating = rootItem.rpeFeelPopupEnabled() && !rootItem.stoppedWorkoutSaved();
         // Set before Stop, which asks about the clipboard workout. A question already open (the program has
         // ended by itself) stays: hiding it would answer No
-        window.workoutRatingPending = window.ui.modern && rootItem.rpeFeelPopupEnabled()
+        window.workoutRatingPending = window.ui.modern && askRating
                 && !rootItem.clipboardWorkoutDeletePromptRequested;
         stop_clicked();
-        if (rootItem.rpeFeelPopupEnabled()) {
+        if (askRating) {
             rpeFeelPopup.selectedRpe = 5;
             rpeFeelPopup.selectedFeel = 50;
             // A change of language rebuilds the list and moves it to the first item

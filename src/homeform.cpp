@@ -3006,7 +3006,7 @@ void homeform::aboutToQuit() {
         fit_save_clicked();
     }
     // Blocking: the process ends right after. Not saved (no equipment, no space): offered at the next start
-    if (m_savedSeconds > 0 && m_savedSeconds == WorkoutSnapshot::secondsWithData(Session)) {
+    if (WorkoutSnapshot::nothingNewSince(m_savedSeconds, Session)) {
         discardWorkoutSnapshot(Qt::BlockingQueuedConnection);
     } else if (!stopped) {
         // the minute since the last backup too

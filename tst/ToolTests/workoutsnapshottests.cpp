@@ -202,6 +202,27 @@ TEST(WorkoutSnapshotTest, IdleSecondsAreNotAWorkout) {
     EXPECT_EQ(1, WorkoutSnapshot::secondsWithData({idle, line(10, 2), idle}));
 }
 
+// With the RPE popup on, a second Stop ends the workout without asking only when this is true
+TEST(WorkoutSnapshotTest, OnlyAWorkoutWithNothingNewIsTakenForSaved) {
+    SessionLine idle = line(0, 3);
+    idle.watt = 0;
+    idle.cadence = 0;
+    const QList<SessionLine> workout = {line(10, 1), line(10, 2)};
+    const int saved = WorkoutSnapshot::secondsWithData(workout);
+
+    EXPECT_TRUE(WorkoutSnapshot::nothingNewSince(saved, workout));
+    EXPECT_TRUE(WorkoutSnapshot::nothingNewSince(saved, workout + QList<SessionLine>{idle}));
+
+    // not saved: a train program has ended, no equipment, or no space for the file
+    EXPECT_FALSE(WorkoutSnapshot::nothingNewSince(0, workout));
+    // saved from the menu, then the workout went on
+    EXPECT_FALSE(WorkoutSnapshot::nothingNewSince(saved, workout + QList<SessionLine>{line(10, 3)}));
+    // Start clears the session and the number
+    EXPECT_FALSE(WorkoutSnapshot::nothingNewSince(0, QList<SessionLine>()));
+    // no data at all: better one more file than none
+    EXPECT_FALSE(WorkoutSnapshot::nothingNewSince(0, QList<SessionLine>{idle}));
+}
+
 TEST(WorkoutSnapshotTest, TheTotalsGoOnFromTheInterruptedWorkout) {
     TestTreadmill a;
     ride(a);
