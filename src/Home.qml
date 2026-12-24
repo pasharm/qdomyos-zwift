@@ -663,7 +663,16 @@ HomeForm {
         }
     }
 
+    // A new workout has started since Stop, while the RPE question was still open: the data of the
+    // stopped one is gone, and its summary would show, and email, the new one
+    property bool startedSinceStop: false
+    Connections {
+        target: typeof rootItem !== "undefined" ? rootItem : null
+        function onNewWorkoutStarting() { startedSinceStop = true }
+    }
+
     function inner_stop() {
+        startedSinceStop = false;
         stop_clicked();
         if (rootItem.rpeFeelPopupEnabled()) {
             rpeFeelPopup.selectedRpe = 5;
@@ -677,9 +686,11 @@ HomeForm {
     }
 
     function finish_stop() {
+        if (startedSinceStop)
+            return;
         rootItem.save_screenshot();
         if(CHARTJS)
-            stackView.push("ChartJsTest.qml")
+            stackView.push("ChartJsTest.qml", { mailOnLeave: OS_VERSION === "Other" })
         else
             stackView.push("ChartsEndWorkout.qml")
     }
