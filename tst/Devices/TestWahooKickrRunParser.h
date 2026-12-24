@@ -121,6 +121,21 @@ TEST_F(WahooKickrRunPendingSpeedTest, StopWithAutoResistanceOffMakesNoRequest) {
     EXPECT_NEAR(device.pendingSpeed(), -1.0, 0.001);
 }
 
+// The heart rate control counts its step from the belt speed, not from the pending stop
+TEST_F(WahooKickrRunPendingSpeedTest, StepFromTheBeltSpeedKeepsThePendingStop) {
+    device.setBeltSpeed(10.0);
+    device.changeSpeed(0.0);
+    device.changeSpeed(10.2);
+    EXPECT_NEAR(device.pendingSpeed(), 0.0, 0.001);
+    EXPECT_NEAR(device.lastRequestedSpeed().value(), 0.0, 0.001);
+}
+
+TEST_F(WahooKickrRunPendingSpeedTest, PendingStopOfAStandingBeltDoesNotBlockTheStart) {
+    device.changeSpeed(0.0);
+    device.changeSpeed(8.0);
+    EXPECT_NEAR(device.pendingSpeed(), 8.0, 0.001);
+}
+
 TEST_F(WahooKickrRunPendingSpeedTest, MaxSpeedLimitsARequestOverAPendingOne) {
     settings.qsettings.setValue(QZSettings::treadmill_speed_max, 12.0);
     device.changeSpeed(10.0);
