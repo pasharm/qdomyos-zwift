@@ -1,7 +1,9 @@
 #include "trainprogramtestsuite.h"
 #include "devices/bike.h"
 #include "trainprogram.h"
+#include <QFile>
 #include <QTemporaryDir>
+#include <QThread>
 
 namespace {
 trainrow timedRow(int seconds) {
@@ -194,4 +196,37 @@ void TrainProgramTestSuite::test_WorkoutWithoutCoordinatesHasNoMapStart() {
     EXPECT_FALSE(device.mapCoordinate().isValid());
 
     empty.sendMapStart(nullptr); // no equipment: nothing to do, no crash
+}
+
+void TrainProgramTestSuite::test_EachLoadedGpxHasItsOwnIdForTheMap() {
+    QTemporaryDir dir;
+    ASSERT_TRUE(dir.isValid());
+    const QString path = dir.filePath(QStringLiteral("route.gpx"));
+    QFile file(path);
+    ASSERT_TRUE(file.open(QIODevice::WriteOnly));
+    file.write("<gpx/>");
+    file.close();
+    // the ids are times in ms: longer than a step of the system clock on Windows
+    const auto clockStep = []() { QThread::msleep(40); };
+
+    MapTestBike device;
+    EXPECT_EQ(device.currentGPXId(), 0) << "Without a GPX the map asks for nothing.";
+
+    device.setGPXFile(path);
+    const qint64 first = device.currentGPXId();
+    EXPECT_NE(first, 0);
+
+    clockStep();
+    device.setGPXFile(dir.filePath(QStringLiteral("missing.gpx")));
+    EXPECT_EQ(device.currentGPXId(), first) << "The file could not be read: the content stays, and so does the id.";
+
+    device.setGPXFile(path);
+    const qint64 second = device.currentGPXId();
+    EXPECT_NE(second, first) << "The same file opened again starts a new route.";
+
+    clockStep();
+    MapTestBike nextDevice;
+    nextDevice.setGPXFile(path);
+    EXPECT_NE(nextDevice.currentGPXId(), first) << "The map stays open when another device is connected.";
+    EXPECT_NE(nextDevice.currentGPXId(), second);
 }

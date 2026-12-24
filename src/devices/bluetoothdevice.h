@@ -508,6 +508,12 @@ class bluetoothdevice : public QObject {
      */
     QString currentGPXBase64() { return gpxBase64; }
 
+    /**
+     * @brief currentGPXId Tells one loaded GPX from another: another value after each setGPXFile() that read a file,
+     * the same file again too. 0 without a GPX.
+     */
+    qint64 currentGPXId() { return gpxId; }
+
     // in the future these 2 should be calculated inside the update_metrics()
 
     /**
@@ -864,6 +870,12 @@ class bluetoothdevice : public QObject {
      * @brief The currently loaded gpxBase64 GPS exchange data.
      */
     QString gpxBase64 = "";
+
+    /**
+     * @brief gpxId When gpxBase64 was loaded, in ms: see currentGPXId(). The time and not a counter, which would
+     * give the first GPX of the next device the number of the first one of this device.
+     */
+    qint64 gpxId = 0;
 
     /**
      * @brief gpxFileName The file path of the currently loaded GPS exchange data.

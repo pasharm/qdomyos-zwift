@@ -1147,6 +1147,7 @@ void TemplateInfoSenderBuilder::onGetGPXBase64(TemplateInfoSender *tempSender) {
         return;
     QJsonObject main;
     main[QStringLiteral("content")] = device->currentGPXBase64();
+    main[QStringLiteral("gpxId")] = device->currentGPXId();
     main[QStringLiteral("msg")] = QStringLiteral("R_getgpxbase64");
     QJsonDocument out(main);
     tempSender->send(out.toJson());
@@ -1162,6 +1163,8 @@ void TemplateInfoSenderBuilder::onGetLatLon(TemplateInfoSender *tempSender) {
                                       QString::number(position.altitude(), 'g', 18) + "," +
                                       QString::number(device->mapAzimuth(), 'g', 18) + "," +
                                       QString::number(device->mapAverageAzimuthNext300m());
+    // The GPX loaded now: a map that shows another one asks for the file (getgpxbase64)
+    main[QStringLiteral("gpxId")] = device->currentGPXId();
     main[QStringLiteral("msg")] = QStringLiteral("R_getlatlon");
     QJsonDocument out(main);
     tempSender->send(out.toJson());

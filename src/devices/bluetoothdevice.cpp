@@ -784,6 +784,7 @@ void bluetoothdevice::setGPXFile(QString filename) {
     if (input.open(QIODevice::ReadOnly)) {
         QByteArray asSaved = input.readAll();
         gpxBase64 = "data:@file/xml;base64," + asSaved.toBase64();
+        gpxId = QDateTime::currentMSecsSinceEpoch();
         input.close();
     }
 }

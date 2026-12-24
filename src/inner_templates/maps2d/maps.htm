@@ -78,11 +78,14 @@
         msg: 'getlatlon'
     }, function(msg) {
         if (msg.msg === 'R_getlatlon') {
-            return msg.content;
+            return msg;
         }
         return null;
     }, 15000, 3);
-    el.enqueue().then(process_latlon).catch(function(err) {
+    el.enqueue().then(function(msg) {
+        loadTrack(msg.gpxId);
+        process_latlon(msg.content);
+    }).catch(function(err) {
         console.error('Error is ' + err);
     });
     }
@@ -132,7 +135,7 @@
 	markers.getSource().addFeature(marker);
   
     // The GPX track of the workout with its start and finish, as the 3D map draws them (googlemaps/maps.htm):
-    // the same request, once when the page opens; QZ sends the whole file as "data:...;base64,<file>".
+    // the same request, once for each GPX (loadTrack); QZ sends the whole file as "data:...;base64,<file>".
     // The layer goes under the marker of the current place. One colour in both looks and themes: the tiles
     // stay light in the dark theme too, where the light accent of the app would not show on them
     const TRACK_COLOR = '#1565C0';
@@ -274,6 +277,24 @@
         source.addFeature(start);
     }
 
+    function clearTrack() {
+        track.getSource().clear();
+        passedFeature.getGeometry().setCoordinates([]);
+        trackPoints = [];
+        trackIndex = -1;
+        trackPlace = null;
+    }
+
+    // The map stays open for the whole run of QZ (GoogleMap.qml), while another GPX can be loaded: each answer
+    // with the place has the id of the GPX loaded now (0 without one), and the file is asked for when the map
+    // shows another one. One request at a time; when it fails, the next place asks again
+    let trackId = 0;
+    let trackLoading = false;
+
+    function loadTrack(id) {
+    if (id === trackId || trackLoading)
+        return;
+    trackLoading = true;
     // The "gpx_loop" setting first: it changes the line. A reply goes to every open page, so only the one
     // with this key is taken; no reply - the default of QZ, off
     let gpxLoop = new MainWSQueueElement({
@@ -295,16 +316,23 @@
             msg: 'getgpxbase64'
         }, function(msg) {
             if (msg.msg === 'R_getgpxbase64') {
-                return msg.content;
+                return msg;
             }
             return null;
         }, 15000, 3);
-        return gpx.enqueue().then(function(content) {
-            process_gpxbase64(content, loop);
+        return gpx.enqueue().then(function(msg) {
+            // The id of the file in this answer: it can be a newer one than the one asked for
+            trackId = msg.gpxId;
+            clearTrack();
+            if (msg.content)
+                process_gpxbase64(msg.content, loop);
         });
     }).catch(function(err) {
         console.error('Error is ' + err);
+    }).then(function() {
+        trackLoading = false;
     });
+    }
 
       setTimeout(a,0);
     </script>
