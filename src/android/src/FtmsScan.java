@@ -9,6 +9,7 @@ import android.bluetooth.le.ScanSettings;
 import android.os.Handler;
 import android.os.Looper;
 import android.os.ParcelUuid;
+import android.os.SystemClock;
 import android.text.TextUtils;
 
 import java.util.Collections;
@@ -27,29 +28,38 @@ public final class FtmsScan {
     private static final ParcelUuid FTMS = ParcelUuid.fromString("00001826-0000-1000-8000-00805f9b34fb");
     // QZ stops it earlier, with its own search (bluetooth::stopFtmsScan); this is for a search that never ends
     private static final long LIMIT_MS = 10 * 60 * 1000;
+    // Android 7.0 and later say nothing to the app about a start over the limit, and QZ counts only the starts of its
+    // own process, not those before it was opened again: a scan that heard nothing for this long may not run at all,
+    // so each next search of QZ starts it again
+    private static final long QUIET_MS = 30 * 1000;
 
     private static final Handler handler = new Handler(Looper.getMainLooper());
     private static final Runnable limit = FtmsScan::stop;
     private static final Set<String> found = new HashSet<>();
     private static ScanCallback callback;
+    private static long startedMs;
+    private static boolean heard; // something, by the scan that runs now
 
     private FtmsScan() { }
 
     /** True when a scan was started now: Android allows an app 5 starts in 30 s. False when it runs or can't. */
     public static synchronized boolean start() {
         if (callback != null) {
-            return false;
+            if (heard || SystemClock.elapsedRealtime() - startedMs < QUIET_MS) {
+                return false;
+            }
+            stop();
         }
         ScanCallback started = new ScanCallback() {
             @Override
             public void onScanResult(int callbackType, ScanResult result) {
-                add(result);
+                add(this, result);
             }
 
             @Override
             public void onBatchScanResults(List<ScanResult> results) {
                 for (ScanResult result : results) {
-                    add(result);
+                    add(this, result);
                 }
             }
 
@@ -73,6 +83,8 @@ public final class FtmsScan {
             return false;
         }
         callback = started;
+        startedMs = SystemClock.elapsedRealtime();
+        heard = false;
         handler.postDelayed(limit, LIMIT_MS);
         QLog.d(TAG, "scan started");
         return true;
@@ -101,7 +113,10 @@ public final class FtmsScan {
         return TextUtils.join(",", found);
     }
 
-    private static synchronized void add(ScanResult result) {
+    private static synchronized void add(ScanCallback which, ScanResult result) {
+        if (callback == which) {
+            heard = true;
+        }
         if (found.add(result.getDevice().getAddress())) {
             QLog.d(TAG, "FTMS advertised by " + result.getDevice().getAddress());
         }
