@@ -107,6 +107,11 @@ jobs:
         run: |
           bash .github/scripts/macos_intel_dmg_smoke_test.sh dist/QZ-macos-apple-silicon-trial.dmg macos-arm64-test-evidence arm64
 
+      - name: Place of the window, saved and not
+        if: always()
+        timeout-minutes: 10
+        run: python3 .github/window_state_mac.py src/qdomyos-zwift.app macos-arm64-test-evidence/window
+
       - name: Upload Apple Silicon smoke-test evidence
         if: always()
         uses: actions/upload-artifact@v4
