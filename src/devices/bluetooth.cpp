@@ -339,6 +339,12 @@ void bluetooth::finished() {
             return;
         }
         if (!device()) {
+            // from the second search on: it doesn't wait for the accessories before it connects a machine
+            if (!gymModeEnabled() && !ftmsMachineChosen()) {
+                const QString name = unknownFtmsMachine(devices, filterDevice);
+                if (!name.isEmpty())
+                    emit unknownFtmsMachineFound(name);
+            }
             const qint64 now = QDateTime::currentMSecsSinceEpoch();
             if (!rescanStartedMs)
                 rescanStartedMs = now;
@@ -1019,6 +1025,57 @@ bool bluetooth::advertisesFitnessMachine(const QList<QBluetoothUuid> &services) 
             return true;
     }
     return false;
+}
+
+bool bluetooth::advertisesFtms(const QList<QBluetoothUuid> &services) {
+    return services.contains(QBluetoothUuid(quint16(0x1826)));
+}
+
+bool bluetooth::ftmsMachineChosen() {
+    QSettings settings;
+    return !settings.value(QZSettings::ftms_bike, QZSettings::default_ftms_bike).toString()
+                .contains(QZSettings::default_ftms_bike) ||
+           !settings.value(QZSettings::ftms_treadmill, QZSettings::default_ftms_treadmill).toString()
+                .contains(QZSettings::default_ftms_treadmill) ||
+           !settings.value(QZSettings::ftms_rower, QZSettings::default_ftms_rower).toString()
+                .contains(QZSettings::default_ftms_rower) ||
+           !settings.value(QZSettings::ftms_elliptical, QZSettings::default_ftms_elliptical).toString()
+                .contains(QZSettings::default_ftms_elliptical);
+}
+
+bool bluetooth::ftmsMachineChosen(const QString &name) {
+    if (name.isEmpty())
+        return false;
+    QSettings settings;
+    const QStringList chosen = {
+        settings.value(QZSettings::ftms_bike, QZSettings::default_ftms_bike).toString(),
+        settings.value(QZSettings::ftms_treadmill, QZSettings::default_ftms_treadmill).toString(),
+        settings.value(QZSettings::ftms_rower, QZSettings::default_ftms_rower).toString(),
+        settings.value(QZSettings::ftms_elliptical, QZSettings::default_ftms_elliptical).toString(),
+    };
+    return chosen.contains(name, Qt::CaseInsensitive);
+}
+
+QString bluetooth::unknownFtmsMachine(const QList<QBluetoothDeviceInfo> &found, const QString &manualDevice) {
+    const bool anyDevice = manualDevice.isEmpty() || manualDevice.startsWith(QStringLiteral("Disabled"));
+    // the names of QZ's own virtual devices that advertise FTMS (virtualbike.cpp, virtualtreadmill.cpp). On Android
+    // the virtual device has the name of the phone, and can't be told from a machine
+    const QStringList virtualDevices = {QStringLiteral("QZ"), QStringLiteral("QZPI"),
+                                        QStringLiteral("QZ SMART TRAINER"), QStringLiteral("DomyosBridge")};
+    QString name;
+    qint16 strongest = 0;
+    for (const QBluetoothDeviceInfo &b : found) {
+        // weaker ones are someone else's machine
+        if (b.name().trimmed().isEmpty() || !advertisesFtms(b.serviceUuids()) || b.rssi() < unknownFtmsMinRssi ||
+            virtualDevices.contains(b.name(), Qt::CaseInsensitive) ||
+            (!anyDevice && b.name().compare(manualDevice, Qt::CaseInsensitive)) || DeviceRegistry::match(b))
+            continue;
+        if (name.isEmpty() || b.rssi() > strongest) {
+            name = b.name();
+            strongest = b.rssi();
+        }
+    }
+    return name;
 }
 
 void bluetooth::deviceDiscovered(const QBluetoothDeviceInfo &device) {

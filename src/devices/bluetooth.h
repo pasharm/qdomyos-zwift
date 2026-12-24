@@ -255,6 +255,16 @@ class bluetooth : public QObject, public SignalHandler {
     // Cadence, the Concept2 PM5 or Echelon service), as QZ's own virtual devices and most machines advertise next
     // to Heart Rate: such a device is not offered as a heart rate sensor (heartRateSensorScan()).
     static bool advertisesFitnessMachine(const QList<QBluetoothUuid> &services);
+    // FTMS (0x1826) only. Doesn't work on Windows, as deviceHasService()
+    static bool advertisesFtms(const QList<QBluetoothUuid> &services);
+    // Whether a machine is chosen in one of FTMS Bike, FTMS Treadmill, FTMS Rower and FTMS Elliptical
+    static bool ftmsMachineChosen();
+    // Whether one of these settings holds this very device
+    static bool ftmsMachineChosen(const QString &name);
+    // Among the devices found, the FTMS machine to ask about (homeform::UnknownFtmsHint): not known by its name
+    // (DeviceRegistry), not a virtual device of another QZ, and the strongest signal. With a Manual Device (the
+    // wizard saves the machine chosen there) only that one. Empty: none
+    static QString unknownFtmsMachine(const QList<QBluetoothDeviceInfo> &found, const QString &manualDevice);
     // Whether a heart rate sensor found nearby goes on the bar (homeform::heartRateSensorFound()): none chosen
     // (sensorChosen false), no heart rate, not hidden with Not now, and found by the search a tap on the heart rate
     // tile or the Bluetooth icon started (onTap) or by the background one with it on (backgroundSearch:
@@ -501,6 +511,7 @@ class bluetooth : public QObject, public SignalHandler {
     qint64 heartRateSensorScanStartedMs = 0;
     // weaker sensors are someone else's (another bike in the gym), not the user's own
     static constexpr int heartRateSensorSuggestMinRssi = -80;
+    static constexpr int unknownFtmsMinRssi = -80;
     // hrmDiscoveryAgent is the scan a tap on the heart rate tile or the Bluetooth icon started
     // (heartRateSensorSearch()), and how many sensors it offered
     bool hrmDiscoveryOnTap = false;
@@ -538,6 +549,8 @@ class bluetooth : public QObject, public SignalHandler {
     void deviceConnected(QBluetoothDeviceInfo b);
     void deviceFound(QString name);
     void manualDeviceNotFound(QString name);
+    // Nothing connected after two searches, and an FTMS machine nearby QZ doesn't know (unknownFtmsMachine())
+    void unknownFtmsMachineFound(const QString &name);
     void searchingStop();
     // A heart rate sensor nearby while none is chosen and no heart rate comes (heartRateSensorScan()).
     // address: the Bluetooth address, the device UUID on iOS; onTap: found by the search a tap started
