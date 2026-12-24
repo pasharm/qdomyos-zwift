@@ -51,13 +51,16 @@ UiPopup {
         // x and y, not anchors: the notice is created before the look is read from the settings, and an anchor
         // that becomes undefined leaves the text where the classic look had centred it
         x: control.snackbar ? 0 : Math.round((parent.width - width) / 2)
-        y: control.snackbar ? Math.round((parent.height - height) / 2) : 0
+        y: Math.round((parent.height - height) / 2)
         width: control.snackbar ? control.availableWidth : implicitWidth
 
         Label {
             id: noticeLabel
             width: control.snackbar || window.textScale !== 1 ? control.availableWidth : implicitWidth
             text: control.text
+            // Classic look: every line in the middle. The snackbar keeps the side of the script: undefined, not
+            // Text.AlignLeft, which would put Arabic and Hebrew at the left
+            horizontalAlignment: control.snackbar ? undefined : Text.AlignHCenter
             wrapMode: control.snackbar ? Text.WordWrap : window.labelWrap
             color: control.snackbar ? window.ui.bg : Material.foreground
             font.pixelSize: control.snackbar ? window.ui.fontLabel : control.font.pixelSize
