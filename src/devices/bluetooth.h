@@ -3,6 +3,7 @@
 
 #include <QBluetoothDeviceDiscoveryAgent>
 #include <QFile>
+#include <QHash>
 #include <QObject>
 #include <QtBluetooth/qlowenergyadvertisingdata.h>
 #include <QtBluetooth/qlowenergyadvertisingparameters.h>
@@ -271,9 +272,14 @@ class bluetooth : public QObject, public SignalHandler {
     static bool ftmsMachineChosen(const QString &name);
     // Among the devices found, the FTMS machine to ask about (homeform::UnknownFtmsHint): not known by its name
     // (DeviceRegistry), not a virtual device of another QZ or a SmartSpin2k, and the strongest signal. With a
-    // Manual Device (the wizard saves the machine chosen there) only that one. Empty: none
+    // Manual Device (the wizard saves the machine chosen there) only that one. Empty: none.
+    // strongestRssi: from keepStrongestRssi(); a device not in it goes by its own rssi(). Not measured - left out
     static QString unknownFtmsMachine(const QList<QBluetoothDeviceInfo> &found, const QString &manualDevice,
-                                      const QStringList &ftmsAddresses = QStringList());
+                                      const QStringList &ftmsAddresses = QStringList(),
+                                      const QHash<QString, qint16> &strongestRssi = QHash<QString, qint16>());
+    // Keeps the strongest signal of the device, by deviceAddress(). The measurements of one search are often 20 dB
+    // apart, so the first one alone may leave out a machine right next to the user
+    static void keepStrongestRssi(QHash<QString, qint16> &strongestRssi, const QBluetoothDeviceInfo &device);
     // Whether a heart rate sensor found nearby goes on the bar (homeform::heartRateSensorFound()): none chosen
     // (sensorChosen false), no heart rate, not hidden with Not now, and found by the search a tap on the heart rate
     // tile or the Bluetooth icon started (onTap) or by the background one with it on (backgroundSearch:
@@ -521,6 +527,8 @@ class bluetooth : public QObject, public SignalHandler {
     // weaker sensors are someone else's (another bike in the gym), not the user's own
     static constexpr int heartRateSensorSuggestMinRssi = -80;
     static constexpr int unknownFtmsMinRssi = -80;
+    // of each device since the list of the devices found was emptied, for unknownFtmsMachine()
+    QHash<QString, qint16> strongestRssi;
     // hrmDiscoveryAgent is the scan a tap on the heart rate tile or the Bluetooth icon started
     // (heartRateSensorSearch()), and how many sensors it offered
     bool hrmDiscoveryOnTap = false;

@@ -9,8 +9,9 @@ const QBluetoothUuid ftms(quint16(0x1826));
 const QString any = QStringLiteral("Disabled"); // Manual Device
 const QBluetoothUuid heartRate(QBluetoothUuid::HeartRate);
 
-QBluetoothDeviceInfo device(const QString &name, const QBluetoothUuid &service, qint16 rssi) {
-    QBluetoothDeviceInfo info(QBluetoothAddress(quint64(0x010203040506)), name, 0);
+QBluetoothDeviceInfo device(const QString &name, const QBluetoothUuid &service, qint16 rssi,
+                            quint64 address = 0x010203040506) {
+    QBluetoothDeviceInfo info(QBluetoothAddress(address), name, 0);
     info.setServiceUuids(QVector<QBluetoothUuid>{service});
     info.setRssi(rssi);
     return info;
@@ -61,6 +62,43 @@ TEST(UnknownFtmsHint, TheStrongestOfTheNearOnes) {
     EXPECT_FALSE(bluetooth::unknownFtmsMachine({device("TITAN-0001", ftms, -80)}, any).isEmpty());
     EXPECT_EQ(bluetooth::unknownFtmsMachine({device("TITAN-0001", ftms, -70), device("TITAN-0002", ftms, -50),
                                              device("TITAN-0003", ftms, -65)}, any),
+              QStringLiteral("TITAN-0002"));
+}
+
+// A search gives one device many measurements, often 20 dB apart: the strongest one counts, not the first or last
+TEST(UnknownFtmsHint, TheStrongestMeasurementOfTheSearch) {
+    QHash<QString, qint16> strongest;
+    for (int rssi : {-88, -76, -91})
+        bluetooth::keepStrongestRssi(strongest, device("TITAN-0001", ftms, rssi));
+    const QBluetoothDeviceInfo titan = device("TITAN-0001", ftms, -88); // as in the list of the devices found
+    EXPECT_TRUE(bluetooth::unknownFtmsMachine({titan}, any).isEmpty());
+    EXPECT_EQ(bluetooth::unknownFtmsMachine({titan}, any, {}, strongest), QStringLiteral("TITAN-0001"));
+
+    // of two machines too
+    const QBluetoothDeviceInfo other = device("TITAN-0002", ftms, -78, 0x010203040507);
+    bluetooth::keepStrongestRssi(strongest, other);
+    EXPECT_EQ(bluetooth::unknownFtmsMachine({titan, other}, any, {}, strongest), QStringLiteral("TITAN-0001"));
+    bluetooth::keepStrongestRssi(strongest, device("TITAN-0002", ftms, -70, 0x010203040507));
+    EXPECT_EQ(bluetooth::unknownFtmsMachine({titan, other}, any, {}, strongest), QStringLiteral("TITAN-0002"));
+}
+
+TEST(UnknownFtmsHint, AlwaysWeakIsNotAskedAbout) {
+    QHash<QString, qint16> strongest;
+    for (int rssi : {-95, -81, -88})
+        bluetooth::keepStrongestRssi(strongest, device("TITAN-0001", ftms, rssi));
+    EXPECT_TRUE(bluetooth::unknownFtmsMachine({device("TITAN-0001", ftms, -88)}, any, {}, strongest).isEmpty());
+}
+
+// 127 from the system and 0 in Qt: no measurement. It must not stay as the strongest one, nor count as near
+TEST(UnknownFtmsHint, NotMeasuredIsNotTheStrongest) {
+    QHash<QString, qint16> strongest;
+    for (int rssi : {127, -90, 0})
+        bluetooth::keepStrongestRssi(strongest, device("TITAN-0001", ftms, rssi));
+    EXPECT_EQ(strongest.size(), 1);
+    EXPECT_TRUE(bluetooth::unknownFtmsMachine({device("TITAN-0001", ftms, 127)}, any, {}, strongest).isEmpty());
+    EXPECT_TRUE(bluetooth::unknownFtmsMachine({device("TITAN-0001", ftms, 0)}, any).isEmpty());
+    EXPECT_EQ(bluetooth::unknownFtmsMachine({device("TITAN-0001", ftms, 127),
+                                             device("TITAN-0002", ftms, -60, 0x010203040507)}, any),
               QStringLiteral("TITAN-0002"));
 }
 
