@@ -120,8 +120,15 @@ TEST_F(FakeDeviceTests, BikeCadenceDoesNotJump) {
     EXPECT_EQ(device.currentCadence().value(), 0);
 }
 
+// A cadence sensor that has been silent for a minute
+class SilentSensorTreadmill : public faketreadmill {
+  public:
+    using faketreadmill::faketreadmill;
+    void silence() { lastCadenceSensorMs -= 60000; }
+};
+
 TEST_F(FakeDeviceTests, TreadmillCountsStepsOnlyOnAMovingBelt) {
-    faketreadmill device(true, true, true);
+    SilentSensorTreadmill device(true, true, true);
     for (int i = 0; i < 10; ++i)
         tick(device);
     EXPECT_EQ(device.currentStepCount().value(), 0) << "the belt stands still";
@@ -139,5 +146,13 @@ TEST_F(FakeDeviceTests, TreadmillCountsStepsOnlyOnAMovingBelt) {
         for (int i = 0; i < 10; ++i)
             tick(device);
         EXPECT_EQ(device.currentStepCount().value(), steps) << cadence;
+        // without the sensor the steps go on, and its next value does not count the same time again
+        device.silence();
+        for (int i = 0; i < 10; ++i)
+            tick(device);
+        EXPECT_EQ(device.currentCadence().value(), 0) << cadence << ", silent";
+        EXPECT_NEAR(device.currentStepCount().value(), steps + 5, 1e-6) << cadence << ", silent";
+        device.cadenceSensor(80);
+        EXPECT_NEAR(device.currentStepCount().value(), steps + 5, 1e-6) << cadence << ", back";
     }
 }
