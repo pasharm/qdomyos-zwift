@@ -575,14 +575,11 @@ void MainWindow::on_inclinationPlus_clicked() {
 void MainWindow::on_resistanceMinus_clicked() {
     if (bluetoothManager->device()) {
         if (bluetoothManager->device()->deviceType() == BIKE) {
-            ((bike *)bluetoothManager->device())
-                ->changeResistance(((bike *)bluetoothManager->device())->currentResistance().value() - 1);
+            ((bike *)bluetoothManager->device())->changeResistanceByStep(-1);
         } else if (bluetoothManager->device()->deviceType() == ROWING) {
-            ((rower *)bluetoothManager->device())
-                ->changeResistance(((rower *)bluetoothManager->device())->currentResistance().value() - 1);
+            ((rower *)bluetoothManager->device())->changeResistanceByStep(-1);
         } else if (bluetoothManager->device()->deviceType() == ELLIPTICAL) {
-            ((elliptical *)bluetoothManager->device())
-                ->changeResistance(((elliptical *)bluetoothManager->device())->currentResistance().value() - 1);
+            ((elliptical *)bluetoothManager->device())->changeResistanceByStep(-1);
         }
     }
 }
@@ -590,14 +587,11 @@ void MainWindow::on_resistanceMinus_clicked() {
 void MainWindow::on_resistancePlus_clicked() {
     if (bluetoothManager->device()) {
         if (bluetoothManager->device()->deviceType() == BIKE) {
-            ((bike *)bluetoothManager->device())
-                ->changeResistance(((bike *)bluetoothManager->device())->currentResistance().value() + 1);
+            ((bike *)bluetoothManager->device())->changeResistanceByStep(1);
         } else if (bluetoothManager->device()->deviceType() == ROWING) {
-            ((rower *)bluetoothManager->device())
-                ->changeResistance(((rower *)bluetoothManager->device())->currentResistance().value() + 1);
+            ((rower *)bluetoothManager->device())->changeResistanceByStep(1);
         } else if (bluetoothManager->device()->deviceType() == ELLIPTICAL) {
-            ((elliptical *)bluetoothManager->device())
-                ->changeResistance(((elliptical *)bluetoothManager->device())->currentResistance().value() + 1);
+            ((elliptical *)bluetoothManager->device())->changeResistanceByStep(1);
         }
     }
 }

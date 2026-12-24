@@ -1130,7 +1130,7 @@ void ftmsbike::update() {
         // Only the BI9200 and Domyos knob profile with physical-gear opt-in
         // and an active FTMS route use relative grade control. Other models
         // and opt-out sessions keep their legacy behavior.
-        const bool relativePhysicalGearControl = shouldUseRelativeResistanceControl(
+        relativePhysicalGearControl = shouldUseRelativeResistanceControl(
             physicalGearFeatureEnabled && !domyosKnob, resistance_lvl_mode, autoResistance(),
             virtualBike && virtualBike->ftmsDeviceConnected(), requestPower);
         if (domyosKnob) {

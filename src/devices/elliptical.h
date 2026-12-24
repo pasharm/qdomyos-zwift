@@ -15,6 +15,9 @@ class elliptical : public bluetoothdevice {
     metric lastRequestedSpeed() { return RequestedSpeed; }
     metric currentInclination() override;
     metric currentResistance() override;
+    resistance_t currentResistanceRequest(bool up) override;
+    // false when changeResistance() of the driver doesn't add the gears
+    virtual bool currentResistanceIncludesGears() const { return true; }
     virtual double requestedSpeed();
     uint8_t fanSpeed() override;
     double currentCrankRevolutions() override;
@@ -38,6 +41,8 @@ class elliptical : public bluetoothdevice {
   public Q_SLOTS:
     virtual void changeSpeed(double speed);
     void changeResistance(resistance_t res) override;
+    // moves the level the elliptical reports by step, e.g. from the buttons of the desktop window
+    void changeResistanceByStep(int step);
     void changeInclination(double grade, double inclination) override;
     virtual void changeCadence(int16_t cad);
     void changePower(int32_t power) override;

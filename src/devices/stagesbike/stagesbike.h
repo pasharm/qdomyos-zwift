@@ -41,6 +41,8 @@ class stagesbike : public bike {
     resistance_t maxResistance() override { return 100; }
     bool ergManagedBySS2K() override { return true; }
     bool inclinationAvailableBySoftware() override { return true; }
+    // the Elite brake level is the last request plus the gears, see update(); SmartSpin2k gets the usual one
+    double resistanceDifficult() override { return eliteService ? 1.0 : difficult(); }
 
     // MYX bike sensor (name "BKSNSR..."): a Cycling Power Measurement with every byte XOR 0xAA.
     // Shared by bluetooth::deviceDiscovered() and DeviceRegistry.
@@ -48,6 +50,7 @@ class stagesbike : public bike {
 
   private:
     friend class MyxBikeSensorReplayAccess;
+    friend class TargetResistanceGearsTestAccess;
     void processCharacteristic(const QBluetoothUuid &uuid, const QByteArray &rawValue);
     void writeCharacteristic(QLowEnergyService *service, QLowEnergyCharacteristic characteristic,
                                            uint8_t *data, uint8_t data_len, QString info, bool disable_log = false,

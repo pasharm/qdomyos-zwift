@@ -46,6 +46,10 @@ QTime bluetoothdevice::lapElapsedTime() {
 }
 
 metric bluetoothdevice::currentResistance() { return Resistance; }
+resistance_t bluetoothdevice::currentResistanceRequest(bool up) {
+    Q_UNUSED(up);
+    return currentResistance().value();
+}
 metric bluetoothdevice::currentCadence() { return Cadence; }
 double bluetoothdevice::currentCrankRevolutions() { return 0; }
 uint16_t bluetoothdevice::lastCrankEventTime() { return 0; }

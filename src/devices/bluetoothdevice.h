@@ -181,6 +181,13 @@ class bluetoothdevice : public QObject {
     virtual metric currentResistance();
 
     /**
+     * @brief currentResistanceRequest The value to pass to changeResistance() again when only the difficulty changes,
+     * from the + and - buttons of the Target Resistance tile. Call it before setDifficult().
+     * @param up true for the + button, false for the - one.
+     */
+    virtual resistance_t currentResistanceRequest(bool up);
+
+    /**
      * @brief currentCadence Gets a metric object to get and set the current cadence. Units: revolutions per minute
      */
     virtual metric currentCadence();
@@ -572,7 +579,7 @@ class bluetoothdevice : public QObject {
      * by step. changeResistance() multiplies its argument by the difficulty and adds the gears, so when the reported
      * level already includes both, passing level + step back would count them twice.
      * @param level The level the device reports, with the difficulty and the gears in it.
-     * @param step Levels to move, negative to go down.
+     * @param step Levels to move, negative to go down, 0 for the request that gives level itself.
      * @param difficult The difficulty gain, see difficult().
      * @param gears What changeResistance() adds for the gears.
      * @return The request, never below 0, so the level doesn't go below the gears.
