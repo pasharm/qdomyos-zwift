@@ -627,3 +627,54 @@ jobs:
 #          releaseBranch: prerelease
 
   # This workflow contains a single job called "build"
+
+  console-2025:
+    # Windows Server 2025 is build 26100, where consoleAllocationPolicy of the manifest works
+    runs-on: windows-2025
+    needs: [window-msvc2019-build, window-build]
+    if: ${{ !cancelled() }}
+    timeout-minutes: 25
+    permissions:
+      actions: read
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download the build without the manifest (control)
+        uses: actions/download-artifact@v4
+        with:
+          name: windows-msvc2019-binary-no-python
+          path: old
+          run-id: 51581196697
+          github-token: ${{ github.token }}
+      - name: Download MSVC
+        uses: actions/download-artifact@v4
+        with:
+          name: windows-msvc2019-binary-no-python
+          path: msvc
+      - name: Download MinGW
+        uses: actions/download-artifact@v4
+        with:
+          name: windows-binary-no-python
+          path: mingw
+      - name: Start QZ as Explorer does
+        shell: pwsh
+        env:
+          QT_OPENGL: software
+        run: |
+          reg add "HKCU\Software\Roberto Viola\qDomyos-Zwift" /v log_debug /t REG_SZ /d true /f
+          $bad = 0
+          foreach ($n in "old", "msvc", "mingw") {
+            Get-ChildItem $n -Filter *.zip | ForEach-Object { Expand-Archive $_.FullName -DestinationPath "$n-out" }
+            $exe = Get-ChildItem "$n-out" -Recurse -Filter qdomyos-zwift.exe | Select-Object -First 1
+            if (-not $exe) { Write-Output "!! no exe in $n"; $bad = 1; continue }
+            $kind = if ($n -eq "old") { "old" } else { "new" }
+            python .github/console_2025.py $exe.DirectoryName $n $kind
+            if ($LASTEXITCODE -ne 0) { $bad = 1 }
+          }
+          exit $bad
+      - name: Upload the checks
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: console-2025
+          path: ${{ runner.temp }}/console-*
