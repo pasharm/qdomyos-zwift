@@ -470,6 +470,7 @@ HEADERS += \
     $$PWD/fitbackupwriter.h \
     $$PWD/workoutsnapshot.h \
     $$PWD/filesearcher.h \
+    $$PWD/windowonscreen.h \
     $$PWD/osc.h \
     $$PWD/oscpp/client.hpp \
     $$PWD/oscpp/detail/endian.hpp \

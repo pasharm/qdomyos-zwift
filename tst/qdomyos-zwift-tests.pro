@@ -45,6 +45,7 @@ SOURCES += \
         ToolTests/targetzonetiletests.cpp \
         ToolTests/resistancepresettilelabeltests.cpp \
         ToolTests/sessionhistorytests.cpp \
+        ToolTests/windowonscreentests.cpp \
         ToolTests/workoutsnapshottests.cpp \
         ToolTests/testsettingstestsuite.cpp \
         ToolTests/testsettingssecuritytestsuite.cpp \
