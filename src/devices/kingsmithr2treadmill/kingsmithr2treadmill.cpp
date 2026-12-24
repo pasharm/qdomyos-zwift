@@ -14,6 +14,55 @@
 
 using namespace std::chrono_literals;
 
+// Models known only from the KS Fit app model list, no log yet. Whole names: KS-NACH- is also the start of FTMS models.
+static const QStringList &modelsWithoutLog() {
+    static const QStringList names = {QStringLiteral("KS-C2"), QStringLiteral("KS-K9"), QStringLiteral("KS-NACH-GPC"),
+                                      QStringLiteral("KS-NACH-G1E"), QStringLiteral("KS-NGCH-G1A")};
+    return names;
+}
+
+bool kingsmithr2treadmill::isKingsmithR2Name(const QString &bluetoothName, const QString &ftmsTreadmill) {
+    const QString name = bluetoothName.toUpper();
+    // Xiaomi k12 pro treadmill KS-ST-K12PRO
+    return name.startsWith(QStringLiteral("KS-ST-K12PRO")) ||
+           // KingSmith Walking Pad R2
+           name.startsWith(QStringLiteral("KS-R1AC")) || name.startsWith(QStringLiteral("KS-HC-R1AA")) ||
+           name.startsWith(QStringLiteral("KS-HC-R1AC")) ||
+           // KingSmith Walking Pad X21
+           name.startsWith(QStringLiteral("KS-X21")) || name.startsWith(QStringLiteral("KS-HDSC-X21C")) ||
+           name.startsWith(QStringLiteral("KS-HDSY-X21C")) || name.startsWith(QStringLiteral("KS-NACH-X21C")) ||
+           name.startsWith(QStringLiteral("KS-NGCH-X21C")) ||
+           // X23 King Smith
+           name.startsWith(QStringLiteral("KS-NACH-MXG")) ||
+           // KingSmith Walking Pad G1
+           name.startsWith(QStringLiteral("KS-NGCH-G1C")) ||
+           (modelsWithoutLog().contains(name) && name != ftmsTreadmill.toUpper());
+}
+
+QByteArray kingsmithr2treadmill::encryptTableFromName(const QString &bluetoothName) {
+    // KS-HC-R1AA, KS-HC-R1AC, KS-X21 and longer names are left out on purpose: the calculation gives them a table other
+    // than ENCRYPT_TABLE, which they use now, and there is no log to tell which one is right.
+    static const QStringList known = {QStringLiteral("KS-R1AC"),      QStringLiteral("KS-HDSY-X21C"),
+                                      QStringLiteral("KS-NGCH-X21C"), QStringLiteral("KS-HDSC-X21C"),
+                                      QStringLiteral("KS-NACH-X21C"), QStringLiteral("KS-NGCH-G1C"),
+                                      QStringLiteral("KS-NACH-MXG"),  QStringLiteral("KS-ST-K12PRO")};
+    if (!known.contains(bluetoothName) && !modelsWithoutLog().contains(bluetoothName))
+        return QByteArray();
+
+    // As in the KS Fit app: every table is this one with two symbols swapped, and the name says which two.
+    QByteArray table = QByteArrayLiteral("ZaCw4FGHIJqLhN+P9RVTU/WcY6ObDdefgEijklmnopQrsBuvMxXz1yA2t5078KS3=");
+    int sum = 0;
+    for (int i = 0; i < bluetoothName.length(); i++)
+        sum += i * bluetoothName.at(i).unicode();
+    sum &= 0xFF;
+    const int first = (sum / 64) * 16;
+    const int second = sum % 64;
+    const char symbol = table.at(first);
+    table[first] = table.at(second);
+    table[second] = symbol;
+    return table;
+}
+
 kingsmithr2treadmill::kingsmithr2treadmill(uint32_t pollDeviceTime, bool noConsole, bool noHeartService,
                                            double forceInitSpeed, double forceInitInclination) {
     m_watt.setType(metric::METRIC_WATT, deviceType());
@@ -79,7 +128,7 @@ void kingsmithr2treadmill::writeCharacteristic(const QString &data, const QStrin
         else if (settings.value(QZSettings::kingsmith_encrypt_g1_walking_pad, QZSettings::default_kingsmith_encrypt_g1_walking_pad).toBool())
             encrypted.append(ENCRYPT_TABLE_v6[idx]);
         else
-            encrypted.append(ENCRYPT_TABLE[idx]);
+            encrypted.append(nameEncryptTable.at(idx));
     }
     if (!disable_log) {
         emit debug(QStringLiteral(" >> plain: ") + data + QStringLiteral(" // ") + info);
@@ -296,7 +345,7 @@ void kingsmithr2treadmill::characteristicChanged(const QLowEnergyCharacteristic 
         else if (settings.value(QZSettings::kingsmith_encrypt_g1_walking_pad, QZSettings::default_kingsmith_encrypt_g1_walking_pad).toBool())
             idx = ENCRYPT_TABLE_v6.indexOf(ch);
         else
-            idx = ENCRYPT_TABLE.indexOf(ch);
+            idx = nameEncryptTable.indexOf(ch);
         decrypted.append(PLAINTEXT_TABLE[idx]);
     }
     buffer.clear();
@@ -511,6 +560,11 @@ void kingsmithr2treadmill::stateChanged(QLowEnergyService::ServiceState state) {
     } else if (KS_NGCH_G1C || KS_NACH_MXG || KS_NACH_X21C_2) {
         _gattWriteCharacteristicId = QBluetoothUuid(QStringLiteral("0001FED7-0000-1000-8000-00805f9b34fb"));
         _gattNotifyCharacteristicId = QBluetoothUuid(QStringLiteral("0001FED8-0000-1000-8000-00805f9b34fb"));
+    } else if (serviceIdUnknown) {
+        // service 00011234 has 0001FED7 and 0001FED8, service 00021234 has 0002FED7 and 0002FED8
+        const QString prefix = gattCommunicationChannelService->serviceUuid().toString().mid(1, 4);
+        _gattWriteCharacteristicId = QBluetoothUuid(prefix + QStringLiteral("FED7-0000-1000-8000-00805f9b34fb"));
+        _gattNotifyCharacteristicId = QBluetoothUuid(prefix + QStringLiteral("FED8-0000-1000-8000-00805f9b34fb"));
     }
 
     QMetaEnum metaEnum = QMetaEnum::fromType<QLowEnergyService::ServiceState>();
@@ -593,6 +647,12 @@ void kingsmithr2treadmill::serviceScanDone(void) {
         qDebug() << "KS_NGCH_G1C default service id not found";
         _gattCommunicationChannelServiceId = QBluetoothUuid(QStringLiteral("00021234-0000-1000-8000-00805f9b34fb"));
         gattCommunicationChannelService = m_control->createServiceObject(_gattCommunicationChannelServiceId);
+    } else if (gattCommunicationChannelService == nullptr && serviceIdUnknown) {
+        gattCommunicationChannelService = m_control->createServiceObject(
+            QBluetoothUuid(QStringLiteral("00011234-0000-1000-8000-00805f9b34fb")));
+        if (gattCommunicationChannelService == nullptr)
+            gattCommunicationChannelService = m_control->createServiceObject(
+                QBluetoothUuid(QStringLiteral("00021234-0000-1000-8000-00805f9b34fb")));
     }
     if (!gattCommunicationChannelService) {
         emit debug(QStringLiteral("Kingsmith BLE communication service not found; disconnecting and retrying"));
@@ -641,6 +701,10 @@ void kingsmithr2treadmill::deviceDiscovered(const QBluetoothDeviceInfo &device) 
             qDebug() << "KS-NACH-MXG workaround!";
             KS_NACH_MXG = true;
         }
+        serviceIdUnknown = modelsWithoutLog().contains(device.name().toUpper());
+        const QByteArray table = encryptTableFromName(device.name());
+        nameEncryptTable = table.isEmpty() ? ENCRYPT_TABLE : table;
+        qDebug() << "encryption table from the name (a kingsmith_encrypt setting wins):" << !table.isEmpty();
 
         m_control = QLowEnergyController::createCentral(bluetoothDevice, this);
         connect(m_control, &QLowEnergyController::serviceDiscovered, this, &kingsmithr2treadmill::serviceDiscovered);

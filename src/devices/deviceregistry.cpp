@@ -2,6 +2,7 @@
 
 #include "devices/dyacomodels.h"
 #include "devices/fitshowrower/fitshowrower.h"
+#include "devices/kingsmithr2treadmill/kingsmithr2treadmill.h"
 #include "devices/m3ibike/m3ibike.h"
 #include "devices/sportsplusbike/sportsplusbike.h"
 #include "devices/stagesbike/stagesbike.h"
@@ -337,19 +338,8 @@ const std::vector<DeviceRegistry::Entry> &DeviceRegistry::entries() {
                      c.settings.value(QZSettings::domyostreadmill_notfmts, QZSettings::default_domyostreadmill_notfmts)
                          .toBool());
          }},
-        {QStringLiteral("kingsmithr2treadmill"), TREADMILL, [](const Context &c) {
-             return (c.upperName.startsWith(QStringLiteral("KS-ST-K12PRO")) ||
-                     c.upperName.startsWith(QStringLiteral("KS-R1AC")) ||
-                     c.upperName.startsWith(QStringLiteral("KS-HC-R1AA")) ||
-                     c.upperName.startsWith(QStringLiteral("KS-HC-R1AC")) ||
-                     c.upperName.startsWith(QStringLiteral("KS-X21")) ||
-                     c.upperName.startsWith(QStringLiteral("KS-HDSC-X21C")) ||
-                     c.upperName.startsWith(QStringLiteral("KS-HDSY-X21C")) ||
-                     c.upperName.startsWith(QStringLiteral("KS-NACH-X21C")) ||
-                     c.upperName.startsWith(QStringLiteral("KS-NGCH-X21C")) ||
-                     c.upperName.startsWith(QStringLiteral("KS-NACH-MXG")) ||
-                     c.upperName.startsWith(QStringLiteral("KS-NGCH-G1C")));
-         }},
+        {QStringLiteral("kingsmithr2treadmill"), TREADMILL,
+         [](const Context &c) { return kingsmithr2treadmill::isKingsmithR2Name(c.name, c.ftms_treadmill); }},
         {QStringLiteral("kingsmithr1protreadmill"), TREADMILL, [](const Context &c) {
              return (c.upperName.startsWith(QStringLiteral("R1 PRO")) ||
                      c.upperName.startsWith(QStringLiteral("KINGSMITH")) ||
