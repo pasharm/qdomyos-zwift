@@ -681,8 +681,9 @@ Page {
                         // status to the edge of the area, this padding and the room above the
                         // capitals make the 24. It scrolls with the heading
                         topPadding: page.modernControlsShown ? 11 : 4
-                        text: page.connectingDevice !== "" ? qsTranslate("homeform", "Connecting to %1...").arg(page.connectingDevice)
-                              : emptyColumn.stopped ? qsTranslate("HomeForm.ui", "Equipment not found")
+                        // The picked trainer was not found and the search has stopped: what to do is said here
+                        text: emptyColumn.stopped ? qsTranslate("HomeForm.ui", "Equipment not found")
+                              : page.connectingDevice !== "" ? qsTranslate("homeform", "Connecting to %1...").arg(page.connectingDevice)
                                                     : qsTranslate("HomeForm.ui", "Looking for your equipment…")
                         horizontalAlignment: Text.AlignHCenter
                         wrapMode: Text.WordWrap
@@ -693,7 +694,7 @@ Page {
 
                     Label {
                         // Connecting to the picked trainer: nothing to turn on, the heading says it all
-                        visible: !page.bluetoothOff && page.connectingDevice === ""
+                        visible: !page.bluetoothOff && (page.connectingDevice === "" || emptyColumn.stopped)
                         width: parent.width
                         text: emptyColumn.stopped ? qsTranslate("HomeForm.ui", "Turn on your bike, treadmill or rower, then tap the Bluetooth icon at the top to search again.")
                                                  : qsTranslate("HomeForm.ui", "Turn on your bike, treadmill or rower: QZ connects to it automatically.")
