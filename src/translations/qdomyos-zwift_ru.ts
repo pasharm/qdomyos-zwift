@@ -2856,6 +2856,17 @@ Do you want to update QZ settings?</source>
     </message>
 </context>
 <context>
+    <name>WebViewNotice</name>
+    <message>
+        <source>This page cannot be opened</source>
+        <translation>Не удаётся открыть страницу</translation>
+    </message>
+    <message>
+        <source>This build of QZ has no web view to show the page.</source>
+        <translation>В этой сборке QZ нет компонента для показа веб-страниц.</translation>
+    </message>
+</context>
+<context>
     <name>Wizard</name>
     <message>
         <source>Welcome to QZ</source>
