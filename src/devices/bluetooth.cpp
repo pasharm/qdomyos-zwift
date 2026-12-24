@@ -170,8 +170,11 @@ bluetooth::bluetooth(bool logs, const QString &deviceName, bool noWriteResistanc
     dirconDiscovery->startDiscovery();
 
 #if !defined(WIN32) && !defined(Q_OS_IOS)
-    if (QBluetoothLocalDevice::allDevices().isEmpty()) {
-        debug(QStringLiteral("no bluetooth dongle found!"));
+    if (virtualdevice::noBluetoothAdapter()) {
+        noPermissionAtStart = virtualdevice::bluetoothPermissionDenied();
+        debug(noPermissionAtStart
+                  ? QStringLiteral("no Bluetooth: the Nearby devices permission is denied")
+                  : QStringLiteral("no bluetooth dongle found!"));
         // Fake and network devices come up in finished(), and without an adapter no scan ever calls it:
         // on Android emulators and Waydroid without Bluetooth the fake device never appeared.
         // No Bluetooth accessory can be found either, so finished() does not wait for one.
@@ -209,6 +212,7 @@ bluetooth::bluetooth(bool logs, const QString &deviceName, bool noWriteResistanc
                 [this](QBluetoothDeviceDiscoveryAgent::Error error) {
                     debug(QStringLiteral("BTLE scanning error ") + QString::number(error) + QStringLiteral(" ") +
                           discoveryAgent->errorString());
+                    stopFtmsScan(); // it would find nothing either: Bluetooth or the location is off
                     if (error == QBluetoothDeviceDiscoveryAgent::PoweredOffError) {
                         // Qt drops this start before it reaches Android: it is not one of the 5 per 30 s,
                         // or searchNow() would postpone the scan when Bluetooth is switched on
@@ -232,9 +236,11 @@ bluetooth::bluetooth(bool logs, const QString &deviceName, bool noWriteResistanc
         };
         QBluetoothLocalDevice *localDevice = new QBluetoothLocalDevice(this);
         connect(localDevice, &QBluetoothLocalDevice::hostModeStateChanged, this,
-                [bluetoothSwitchedOn](QBluetoothLocalDevice::HostMode mode) {
+                [this, bluetoothSwitchedOn](QBluetoothLocalDevice::HostMode mode) {
                     if (mode != QBluetoothLocalDevice::HostPoweredOff)
                         bluetoothSwitchedOn();
+                    else
+                        stopFtmsScan(); // Android drops it: the next search starts it again
                 });
         // Qt 5 learns about Bluetooth only from the scan mode broadcast, and switching Bluetooth on
         // from the quick settings may never send one: then the equipment was found only at the next
@@ -343,7 +349,8 @@ void bluetooth::finished() {
             if (!gymModeEnabled() && !ftmsMachineChosen()) {
                 // not filterDevice: the wizard may have saved another one since the start
                 const QString name = unknownFtmsMachine(
-                    devices, QSettings().value(QZSettings::filter_device, QZSettings::default_filter_device).toString());
+                    devices, QSettings().value(QZSettings::filter_device, QZSettings::default_filter_device).toString(),
+                    ftmsAdvertisers());
                 if (!name.isEmpty())
                     emit unknownFtmsMachineFound(name);
             }
@@ -356,6 +363,9 @@ void bluetooth::finished() {
                 debug(QStringLiteral("BTLE scanning stopped, no device found in 10 minutes"));
                 nextRescanMs = 0;
                 rescanStopped = true;
+#ifdef Q_OS_ANDROID
+                stopFtmsScan();
+#endif
                 return;
             }
             const int delayMs = qMin(3000 << qMin(rescanCount, 5), gymModeWindowOpen ? 10000 : 60000);
@@ -487,6 +497,22 @@ void bluetooth::pruneScanStarts(qint64 now) {
     while (!scanStartsMs.isEmpty() && now - scanStartsMs.first() > scanStartWindowMs)
         scanStartsMs.removeFirst();
 }
+
+#ifdef Q_OS_ANDROID
+void bluetooth::startFtmsScan() {
+    QSettings settings;
+    // with the search itself that is 3 starts at most: searchNow() and the heart rate sensors have the 4th
+    if (device() || scanStartsMs.size() >= 2 || gymModeEnabled() || ftmsMachineChosen() ||
+        !settings.value(QZSettings::log_debug_first_setup, QZSettings::default_log_debug_first_setup).toBool())
+        return;
+    if (QAndroidJniObject::callStaticMethod<jboolean>("org/cagnulen/qdomyoszwift/FtmsScan", "start", "()Z"))
+        scanStartsMs.append(QDateTime::currentMSecsSinceEpoch());
+}
+
+void bluetooth::stopFtmsScan() {
+    QAndroidJniObject::callStaticMethod<void>("org/cagnulen/qdomyoszwift/FtmsScan", "stop", "()V");
+}
+#endif
 
 int bluetooth::searchNow() {
     if (!useDiscovery || !discoveryAgent || device())
@@ -672,6 +698,9 @@ void bluetooth::startDiscovery() {
     if (discoveryAgent && !discoveryAgent->isActive()) {
         const qint64 now = QDateTime::currentMSecsSinceEpoch();
         pruneScanStarts(now);
+#ifdef Q_OS_ANDROID
+        startFtmsScan();
+#endif
         scanStartsMs.append(now);
     }
 
@@ -700,6 +729,9 @@ void bluetooth::startDiscovery() {
 void bluetooth::stopDiscovery() {
     if (dirconDiscovery)
         dirconDiscovery->stopDiscovery();
+#ifdef Q_OS_ANDROID
+    stopFtmsScan(); // no scan next to a connection
+#endif
     if (this->discoveryAgent)
         this->discoveryAgent->stop();
     else
@@ -1029,8 +1061,20 @@ bool bluetooth::advertisesFitnessMachine(const QList<QBluetoothUuid> &services) 
     return false;
 }
 
-bool bluetooth::advertisesFtms(const QList<QBluetoothUuid> &services) {
-    return services.contains(QBluetoothUuid(quint16(0x1826)));
+bool bluetooth::advertisesFtms(const QBluetoothDeviceInfo &device, const QStringList &ftmsAddresses) {
+    return device.serviceUuids().contains(QBluetoothUuid(quint16(0x1826))) ||
+           ftmsAddresses.contains(device.address().toString(), Qt::CaseInsensitive);
+}
+
+QStringList bluetooth::ftmsAdvertisers() {
+#ifdef Q_OS_ANDROID
+    const QString addresses = QAndroidJniObject::callStaticObjectMethod("org/cagnulen/qdomyoszwift/FtmsScan",
+                                                                        "addresses", "()Ljava/lang/String;")
+                                  .toString();
+    return addresses.isEmpty() ? QStringList() : addresses.split(QLatin1Char(','));
+#else
+    return QStringList();
+#endif
 }
 
 bool bluetooth::ftmsMachineChosen() {
@@ -1058,7 +1102,8 @@ bool bluetooth::ftmsMachineChosen(const QString &name) {
     return chosen.contains(name, Qt::CaseInsensitive);
 }
 
-QString bluetooth::unknownFtmsMachine(const QList<QBluetoothDeviceInfo> &found, const QString &manualDevice) {
+QString bluetooth::unknownFtmsMachine(const QList<QBluetoothDeviceInfo> &found, const QString &manualDevice,
+                                      const QStringList &ftmsAddresses) {
     const bool anyDevice = manualDevice.isEmpty() || manualDevice.startsWith(QStringLiteral("Disabled"));
     // the names of QZ's own virtual devices that advertise FTMS (virtualbike.cpp, virtualtreadmill.cpp). On Android
     // the virtual device has the name of the phone, and can't be told from a machine
@@ -1072,7 +1117,7 @@ QString bluetooth::unknownFtmsMachine(const QList<QBluetoothDeviceInfo> &found, 
     qint16 strongest = 0;
     for (const QBluetoothDeviceInfo &b : found) {
         // weaker ones are someone else's machine
-        if (b.name().trimmed().isEmpty() || !advertisesFtms(b.serviceUuids()) || b.rssi() < unknownFtmsMinRssi ||
+        if (b.name().trimmed().isEmpty() || !advertisesFtms(b, ftmsAddresses) || b.rssi() < unknownFtmsMinRssi ||
             virtualDevices.contains(b.name(), Qt::CaseInsensitive) ||
             accessories.contains(b.name(), Qt::CaseInsensitive) ||
             (!anyDevice && b.name().compare(manualDevice, Qt::CaseInsensitive)) || DeviceRegistry::match(b))

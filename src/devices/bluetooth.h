@@ -217,6 +217,9 @@ class bluetooth : public QObject, public SignalHandler {
     // Android: Bluetooth is off; the search starts by itself as soon as it is switched on (a search
     // started by a tap before the poll noticed it is on means it is on already)
     bool bluetoothOff() const { return bluetoothOffPoll.isActive() && !isSearching(); }
+    // Android 12 and newer: Nearby devices was not allowed when QZ started. There is no Bluetooth search
+    // in this run then, also if it is allowed meanwhile
+    bool startedWithoutPermission() const { return noPermissionAtStart; }
     // Gym mode: the trainer picked in the window, empty until then
     QString gymModeDevice() const { return gymModeSessionDevice; }
     // Gym mode: the window waits for the trainer to be picked; while it is open the pause between two
@@ -255,8 +258,13 @@ class bluetooth : public QObject, public SignalHandler {
     // Cadence, the Concept2 PM5 or Echelon service), as QZ's own virtual devices and most machines advertise next
     // to Heart Rate: such a device is not offered as a heart rate sensor (heartRateSensorScan()).
     static bool advertisesFitnessMachine(const QList<QBluetoothUuid> &services);
-    // FTMS (0x1826) only. Doesn't work on Windows, as deviceHasService()
-    static bool advertisesFtms(const QList<QBluetoothUuid> &services);
+    // FTMS (0x1826) only, among the services Qt gives or in the list of ftmsAdvertisers(). Doesn't work on Windows, as
+    // deviceHasService()
+    static bool advertisesFtms(const QBluetoothDeviceInfo &device, const QStringList &ftmsAddresses);
+    // Android: the addresses of the devices with FTMS anywhere in the advertisement (FtmsScan.java). Qt gives only the
+    // first service of a list there, and many machines have another one, as FFF0, before it. For the questions about a
+    // machine only (homeform::FtmsHint): the drivers are still picked by what Qt gives. Empty on the other systems
+    static QStringList ftmsAdvertisers();
     // Whether a machine is chosen in one of FTMS Bike, FTMS Treadmill, FTMS Rower and FTMS Elliptical
     static bool ftmsMachineChosen();
     // Whether one of these settings holds this very device
@@ -264,7 +272,8 @@ class bluetooth : public QObject, public SignalHandler {
     // Among the devices found, the FTMS machine to ask about (homeform::UnknownFtmsHint): not known by its name
     // (DeviceRegistry), not a virtual device of another QZ or a SmartSpin2k, and the strongest signal. With a
     // Manual Device (the wizard saves the machine chosen there) only that one. Empty: none
-    static QString unknownFtmsMachine(const QList<QBluetoothDeviceInfo> &found, const QString &manualDevice);
+    static QString unknownFtmsMachine(const QList<QBluetoothDeviceInfo> &found, const QString &manualDevice,
+                                      const QStringList &ftmsAddresses = QStringList());
     // Whether a heart rate sensor found nearby goes on the bar (homeform::heartRateSensorFound()): none chosen
     // (sensorChosen false), no heart rate, not hidden with Not now, and found by the search a tap on the heart rate
     // tile or the Bluetooth icon started (onTap) or by the background one with it on (backgroundSearch:
@@ -524,6 +533,7 @@ class bluetooth : public QObject, public SignalHandler {
     qint64 rescanStartedMs = 0;
     // Android: while Bluetooth is off, asks the adapter every 2 s whether it is on again
     QTimer bluetoothOffPoll;
+    bool noPermissionAtStart = false;
     QTimer rescanTimer;
     qint64 nextRescanMs = 0;
     bool rescanStopped = false;
@@ -532,6 +542,12 @@ class bluetooth : public QObject, public SignalHandler {
     static constexpr qint64 scanStartWindowMs = 30000;
     QList<qint64> scanStartsMs;
     void pruneScanStarts(qint64 now);
+#ifdef Q_OS_ANDROID
+    // The scan of ftmsAdvertisers(): one for the whole search, only while a new install is being set up, when the
+    // questions about a machine may come
+    void startFtmsScan();
+    void stopFtmsScan();
+#endif
     // The search of searchForDeviceList() with a device connected: what it finds is not connected
     bool deviceListScan = false;
 

@@ -1244,7 +1244,8 @@ homeform::homeform(QQmlApplicationEngine *engine, bluetooth *bl) {
     qDebug() << "getBluetoothName()" << bluetoothName;
 
     QRegularExpression regex("^[A-Za-z0-9 ]+$");
-    if(bluetoothName.length() > 9 || !regex.match(bluetoothName).hasMatch()) {
+    // empty: no adapter or no Nearby devices permission, there is no name to change
+    if(!bluetoothName.isEmpty() && (bluetoothName.length() > 9 || !regex.match(bluetoothName).hasMatch())) {
         setToastRequested(QObject::tr("Bluetooth name too long, change it to a 4 letters one in the android settings and use only A-Z or 0-9 characters"));
     }
     
@@ -2518,6 +2519,9 @@ void homeform::refresh_bluetooth_devices_clicked() {
 QString homeform::bluetoothSearchStatus() {
     if (!bluetoothManager || bluetoothManager->device())
         return QString();
+    // "Nearby devices" is the name of the permission in Android. Two short lines: a long one is cut
+    if (bluetoothManager->startedWithoutPermission())
+        return tr("Allow \"Nearby devices\"\nand restart QZ");
     // with Bluetooth off no Bluetooth search runs: the line said "Searching for the device..." (or the
     // start value "Connecting...") until it was switched on
     if (bluetoothManager->bluetoothOff())
@@ -2554,7 +2558,8 @@ bool homeform::bluetoothSearchStopped() {
 }
 
 bool homeform::bluetoothSearchOff() {
-    return bluetoothManager && !bluetoothManager->device() && bluetoothManager->bluetoothOff();
+    return bluetoothManager && !bluetoothManager->device() &&
+           (bluetoothManager->bluetoothOff() || bluetoothManager->startedWithoutPermission());
 }
 
 void homeform::bluetoothSearchNow() {
@@ -2773,8 +2778,10 @@ void homeform::ftmsNoDataCheck() {
         return;
     m_ftmsNoDataSeconds++;
     // once per stay on the home page: the timer goes on only to take the bar away. The driver may have turned FTMS
-    // Bike or FTMS Treadmill on by itself meanwhile, and asks to restart QZ (fitplusbike, fitshowtreadmill)
-    if (m_ftmsNoDataSeconds == ftmsNoDataSeconds && !bluetooth::ftmsMachineChosen())
+    // Bike, FTMS Treadmill or another setting on by itself meanwhile, and asks to restart QZ (fitplusbike,
+    // fitshowtreadmill)
+    if (m_ftmsNoDataSeconds == ftmsNoDataSeconds && !m_restartToApply && !bluetooth::ftmsMachineChosen() &&
+        bluetooth::advertisesFtms(bluetoothManager->device()->bluetoothDevice, bluetooth::ftmsAdvertisers()))
         consoleTypeHintFound(NoDataFtmsHint, bluetoothManager->device()->bluetoothDevice.name());
 }
 
@@ -3029,6 +3036,9 @@ bool homeform::composeMachineWorksEmail() {
                                   "QZ version: %4\nPlatform: %5\n")
                        .arg(chosen, name, services.join(QStringLiteral(", ")), QApplication::applicationVersion(),
                             QSysInfo::prettyProductName());
+#ifdef Q_OS_ANDROID
+    body += QStringLiteral("Android gives QZ only the first service of each list in the advertisement\n");
+#endif
     const QString attachmentPath = supportLogAttachment(body);
     return openSupportEmail(QStringLiteral("QZ new machine | %1 | %2").arg(name.left(60), chosen), body,
                             attachmentPath);
@@ -6782,7 +6792,7 @@ void homeform::deviceConnected(QBluetoothDeviceInfo b) {
     // names but ADIDAS... and MRK-T12-...)
     m_ftmsNoDataSeconds = 0;
     const bluetoothdevice *machine = bluetoothManager->device();
-    if (bluetooth::advertisesFtms(b.serviceUuids()) && !bluetooth::ftmsMachineChosen() &&
+    if (!bluetooth::ftmsMachineChosen() &&
         (qobject_cast<const trxappgateusbbike *>(machine) || qobject_cast<const fitplusbike *>(machine) ||
          qobject_cast<const fitshowtreadmill *>(machine)))
         m_ftmsNoDataTimer.start();
@@ -14542,7 +14552,11 @@ QString homeform::getBluetoothName()
         QAndroidJniObject name = bluetoothAdapter.callObjectMethod(
             "getName",
             "()Ljava/lang/String;");
-        
+        // getName() throws a SecurityException without the Nearby devices permission (Android 12+); Qt 5 leaves
+        // it pending and the next JNI call would abort QZ (QTBUG-122135, fixed in Qt 6.7.1)
+        if (clearAndroidJniException("BluetoothAdapter.getName()"))
+            return QString();
+
         if (name.isValid()) {
             return name.toString();
         }
