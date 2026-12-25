@@ -9,6 +9,17 @@
     </message>
 </context>
 <context>
+    <name>ChartTile</name>
+    <message>
+        <source>−%1 min</source>
+        <translation>−%1 хв</translation>
+    </message>
+    <message>
+        <source>now</source>
+        <translation>зараз</translation>
+    </message>
+</context>
+<context>
     <name>ChartsEndWorkoutForm.ui</name>
     <message>
         <source>Power</source>
@@ -94,6 +105,201 @@
     <message>
         <source>A very big thanks to&lt;br&gt;all the developers&lt;br&gt;(alphabetical sorted):</source>
         <translation>Величезна подяка&lt;br&gt;усім розробникам&lt;br&gt;(за абеткою):</translation>
+    </message>
+</context>
+<context>
+    <name>CurrentSetup</name>
+    <message>
+        <source>Current setup</source>
+        <translation>Поточна конфігурація</translation>
+    </message>
+    <message>
+        <source>Trainer</source>
+        <translation>Тренажер</translation>
+    </message>
+    <message>
+        <source>Sensors</source>
+        <translation>Датчики</translation>
+    </message>
+    <message>
+        <source>Virtual device</source>
+        <translation>Віртуальний пристрій</translation>
+    </message>
+    <message>
+        <source>Connections</source>
+        <translation>Підключення</translation>
+    </message>
+    <message>
+        <source>Bluetooth is off</source>
+        <translation>Bluetooth вимкнено</translation>
+    </message>
+    <message>
+        <source>Searching for the device...</source>
+        <translation>Пошук тренажера…</translation>
+    </message>
+    <message>
+        <source>Search stopped</source>
+        <translation>Пошук зупинено</translation>
+    </message>
+    <message>
+        <source>No trainer</source>
+        <translation>Немає тренажера</translation>
+    </message>
+    <message>
+        <source>No sensors</source>
+        <translation>Немає датчиків</translation>
+    </message>
+    <message>
+        <source>Wahoo direct connect</source>
+        <translation>Пряме під’єднання Wahoo</translation>
+    </message>
+    <message>
+        <source>Signed in</source>
+        <translation>Вхід виконано</translation>
+    </message>
+    <message>
+        <source>Not signed in</source>
+        <translation>Вхід не виконано</translation>
+    </message>
+    <message>
+        <source>No connections</source>
+        <translation>Немає підключень</translation>
+    </message>
+    <message>
+        <source>Bike</source>
+        <translation>Велотренажер</translation>
+    </message>
+    <message>
+        <source>Treadmill</source>
+        <translation>Бігова доріжка</translation>
+    </message>
+    <message>
+        <source>Elliptical</source>
+        <translation>Еліптичний тренажер</translation>
+    </message>
+    <message>
+        <source>Rower</source>
+        <translation>Гребний тренажер</translation>
+    </message>
+    <message>
+        <source>Stair Climber</source>
+        <translation>Степер</translation>
+    </message>
+    <message>
+        <source>Jump Rope</source>
+        <translation>Скакалка</translation>
+    </message>
+    <message>
+        <source>Connected</source>
+        <translation>Підключено</translation>
+    </message>
+    <message>
+        <source>Not connected</source>
+        <translation>Не підключено</translation>
+    </message>
+    <message>
+        <source>Simulated</source>
+        <translation>Імітація</translation>
+    </message>
+    <message>
+        <source>Connection unknown, last value %1</source>
+        <translation>Стан зв’язку невідомий, останнє значення %1</translation>
+    </message>
+    <message>
+        <source>Connection unknown</source>
+        <translation>Стан зв’язку невідомий</translation>
+    </message>
+    <message>
+        <source>Heart Rate</source>
+        <translation>Пульс</translation>
+    </message>
+    <message>
+        <source>Cadence</source>
+        <translation>Каденс</translation>
+    </message>
+    <message>
+        <source>Power</source>
+        <translation>Потужність</translation>
+    </message>
+    <message>
+        <source>Fan</source>
+        <translation>Вентилятор</translation>
+    </message>
+    <message>
+        <source>Waiting for the trainer</source>
+        <translation>Очікування тренажера</translation>
+    </message>
+    <message>
+        <source>It starts when a trainer is connected</source>
+        <translation>Запуститься, коли підключиться тренажер</translation>
+    </message>
+    <message>
+        <source>Not running</source>
+        <translation>Не запущено</translation>
+    </message>
+    <message>
+        <source>Only over Wi-Fi</source>
+        <translation>Лише через Wi-Fi</translation>
+    </message>
+    <message>
+        <source>App connected over Bluetooth</source>
+        <translation>Застосунок підключено через Bluetooth</translation>
+    </message>
+    <message>
+        <source>No app connected over Bluetooth</source>
+        <translation>Немає застосунків, підключених через Bluetooth</translation>
+    </message>
+    <message>
+        <source>Sent in the trainer data and as a separate service</source>
+        <translation>Передається в даних тренажера й окремою службою</translation>
+    </message>
+    <message>
+        <source>Sent in the trainer data, the separate service is not advertised</source>
+        <translation>Передається в даних тренажера, окрема служба не оголошується</translation>
+    </message>
+    <message>
+        <source>Sent only in the trainer data</source>
+        <translation>Передається лише в даних тренажера</translation>
+    </message>
+    <message>
+        <source>Sent only as a separate service</source>
+        <translation>Передається лише окремою службою</translation>
+    </message>
+    <message>
+        <source>Sent only as a separate service, which is not advertised</source>
+        <translation>Передається лише окремою службою, яка не оголошується</translation>
+    </message>
+    <message>
+        <source>Not sent</source>
+        <translation>Не передається</translation>
+    </message>
+    <message>
+        <source>The watch can use QZ as a foot pod</source>
+        <translation>Годинник може використовувати QZ як крокомір</translation>
+    </message>
+    <message>
+        <source>The watch can use QZ as a power meter</source>
+        <translation>Годинник може використовувати QZ як датчик потужності</translation>
+    </message>
+    <message>
+        <source>The watch cannot use it: turn on %1</source>
+        <translation>Годинник не може його використовувати: увімкніть «%1»</translation>
+    </message>
+    <message>
+        <source>Not used by this virtual device</source>
+        <translation>Цей віртуальний пристрій його не використовує</translation>
+    </message>
+    <message>
+        <source>App connections: %1</source>
+        <translation>Підключень застосунків: %1</translation>
+    </message>
+    <message>
+        <source>App connected</source>
+        <translation>Застосунок підключено</translation>
+    </message>
+    <message>
+        <source>No app connected</source>
+        <translation>Немає підключених застосунків</translation>
     </message>
 </context>
 <context>
@@ -4759,6 +4965,12 @@ This may take a few moments on first startup.</source>
         <translation>Не вдалося відкрити поштову програму</translation>
     </message>
     <message>
+        <source>Allow &quot;Nearby devices&quot;
+and restart QZ</source>
+        <translation>Дозвольте «Пристрої поблизу»
+і перезапустіть QZ</translation>
+    </message>
+    <message>
         <source>Bluetooth is off</source>
         <translation>Bluetooth вимкнено</translation>
     </message>
@@ -5149,6 +5361,10 @@ No: QZ keeps it as a treadmill and won&apos;t ask again (a rower can still be se
     <message>
         <source>Settings</source>
         <translation>Налаштування</translation>
+    </message>
+    <message>
+        <source>Current setup</source>
+        <translation>Поточна конфігурація</translation>
     </message>
     <message>
         <source>Try the new interface</source>
@@ -10612,6 +10828,34 @@ Default: A = -0.96, B = 1.33</source>
     <message>
         <source>Preset Speed 10</source>
         <translation>Пресет швидкості 10</translation>
+    </message>
+    <message>
+        <source>Pace (Bike)</source>
+        <translation>Темп (велотренажер)</translation>
+    </message>
+    <message>
+        <source>Current pace per mile or kilometer from the bike speed, with the average and maximum pace on the second line (Bike)</source>
+        <translation>Поточний темп на милю або кілометр за швидкістю велотренажера, у другому рядку – середній і найкращий темп (велотренажер)</translation>
+    </message>
+    <message>
+        <source>Chart style:</source>
+        <translation>Вигляд графіка:</translation>
+    </message>
+    <message>
+        <source>Minutes shown (all chart tiles):</source>
+        <translation>Показувати хвилин (усі графіки):</translation>
+    </message>
+    <message>
+        <source>Value and curve</source>
+        <translation>Число і крива</translation>
+    </message>
+    <message>
+        <source>Full tile chart</source>
+        <translation>Графік на всю плитку</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Вимк.</translation>
     </message>
 </context>
 <context>

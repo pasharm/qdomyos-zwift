@@ -9,6 +9,17 @@
     </message>
 </context>
 <context>
+    <name>ChartTile</name>
+    <message>
+        <source>−%1 min</source>
+        <translation>−%1 min</translation>
+    </message>
+    <message>
+        <source>now</source>
+        <translation>acum</translation>
+    </message>
+</context>
+<context>
     <name>ChartsEndWorkoutForm.ui</name>
     <message>
         <source>Power</source>
@@ -94,6 +105,201 @@
     <message>
         <source>A very big thanks to&lt;br&gt;all the developers&lt;br&gt;(alphabetical sorted):</source>
         <translation>Un mare mulțumesc&lt;br&gt;tuturor dezvoltatorilor&lt;br&gt;(în ordine alfabetică):</translation>
+    </message>
+</context>
+<context>
+    <name>CurrentSetup</name>
+    <message>
+        <source>Current setup</source>
+        <translation>Configurația curentă</translation>
+    </message>
+    <message>
+        <source>Trainer</source>
+        <translation>Aparat de fitness</translation>
+    </message>
+    <message>
+        <source>Sensors</source>
+        <translation>Senzori</translation>
+    </message>
+    <message>
+        <source>Virtual device</source>
+        <translation>Dispozitiv virtual</translation>
+    </message>
+    <message>
+        <source>Connections</source>
+        <translation>Conexiuni</translation>
+    </message>
+    <message>
+        <source>Bluetooth is off</source>
+        <translation>Bluetooth este dezactivat</translation>
+    </message>
+    <message>
+        <source>Searching for the device...</source>
+        <translation>Se caută dispozitivul...</translation>
+    </message>
+    <message>
+        <source>Search stopped</source>
+        <translation>Căutare oprită</translation>
+    </message>
+    <message>
+        <source>No trainer</source>
+        <translation>Niciun aparat de fitness</translation>
+    </message>
+    <message>
+        <source>No sensors</source>
+        <translation>Niciun senzor</translation>
+    </message>
+    <message>
+        <source>Wahoo direct connect</source>
+        <translation>Wahoo Direct Connect</translation>
+    </message>
+    <message>
+        <source>Signed in</source>
+        <translation>Autentificat</translation>
+    </message>
+    <message>
+        <source>Not signed in</source>
+        <translation>Neautentificat</translation>
+    </message>
+    <message>
+        <source>No connections</source>
+        <translation>Nicio conexiune</translation>
+    </message>
+    <message>
+        <source>Bike</source>
+        <translation>Bicicletă</translation>
+    </message>
+    <message>
+        <source>Treadmill</source>
+        <translation>Bandă de alergare</translation>
+    </message>
+    <message>
+        <source>Elliptical</source>
+        <translation>Eliptică</translation>
+    </message>
+    <message>
+        <source>Rower</source>
+        <translation>Aparat de vâslit</translation>
+    </message>
+    <message>
+        <source>Stair Climber</source>
+        <translation>Aparat de urcat scări</translation>
+    </message>
+    <message>
+        <source>Jump Rope</source>
+        <translation>Coardă de sărit</translation>
+    </message>
+    <message>
+        <source>Connected</source>
+        <translation>Conectat</translation>
+    </message>
+    <message>
+        <source>Not connected</source>
+        <translation>Neconectat</translation>
+    </message>
+    <message>
+        <source>Simulated</source>
+        <translation>Simulat</translation>
+    </message>
+    <message>
+        <source>Connection unknown, last value %1</source>
+        <translation>Starea conexiunii necunoscută, ultima valoare %1</translation>
+    </message>
+    <message>
+        <source>Connection unknown</source>
+        <translation>Starea conexiunii necunoscută</translation>
+    </message>
+    <message>
+        <source>Heart Rate</source>
+        <translation>Puls</translation>
+    </message>
+    <message>
+        <source>Cadence</source>
+        <translation>Cadență</translation>
+    </message>
+    <message>
+        <source>Power</source>
+        <translation>Putere</translation>
+    </message>
+    <message>
+        <source>Fan</source>
+        <translation>Ventilator</translation>
+    </message>
+    <message>
+        <source>Waiting for the trainer</source>
+        <translation>Se așteaptă aparatul de fitness</translation>
+    </message>
+    <message>
+        <source>It starts when a trainer is connected</source>
+        <translation>Pornește când este conectat un aparat de fitness</translation>
+    </message>
+    <message>
+        <source>Not running</source>
+        <translation>Nu rulează</translation>
+    </message>
+    <message>
+        <source>Only over Wi-Fi</source>
+        <translation>Doar prin Wi-Fi</translation>
+    </message>
+    <message>
+        <source>App connected over Bluetooth</source>
+        <translation>Aplicație conectată prin Bluetooth</translation>
+    </message>
+    <message>
+        <source>No app connected over Bluetooth</source>
+        <translation>Nicio aplicație conectată prin Bluetooth</translation>
+    </message>
+    <message>
+        <source>Sent in the trainer data and as a separate service</source>
+        <translation>Se trimite în datele aparatului și ca serviciu separat</translation>
+    </message>
+    <message>
+        <source>Sent in the trainer data, the separate service is not advertised</source>
+        <translation>Se trimite în datele aparatului; serviciul separat nu este anunțat</translation>
+    </message>
+    <message>
+        <source>Sent only in the trainer data</source>
+        <translation>Se trimite doar în datele aparatului</translation>
+    </message>
+    <message>
+        <source>Sent only as a separate service</source>
+        <translation>Se trimite doar ca serviciu separat</translation>
+    </message>
+    <message>
+        <source>Sent only as a separate service, which is not advertised</source>
+        <translation>Se trimite doar ca serviciu separat, care nu este anunțat</translation>
+    </message>
+    <message>
+        <source>Not sent</source>
+        <translation>Nu se trimite</translation>
+    </message>
+    <message>
+        <source>The watch can use QZ as a foot pod</source>
+        <translation>Ceasul poate folosi QZ ca senzor de pas</translation>
+    </message>
+    <message>
+        <source>The watch can use QZ as a power meter</source>
+        <translation>Ceasul poate folosi QZ ca senzor de putere</translation>
+    </message>
+    <message>
+        <source>The watch cannot use it: turn on %1</source>
+        <translation>Ceasul nu îl poate folosi: activează %1</translation>
+    </message>
+    <message>
+        <source>Not used by this virtual device</source>
+        <translation>Nu este folosit de acest dispozitiv virtual</translation>
+    </message>
+    <message>
+        <source>App connections: %1</source>
+        <translation>Conexiuni ale aplicațiilor: %1</translation>
+    </message>
+    <message>
+        <source>App connected</source>
+        <translation>Aplicație conectată</translation>
+    </message>
+    <message>
+        <source>No app connected</source>
+        <translation>Nicio aplicație conectată</translation>
     </message>
 </context>
 <context>
@@ -4705,6 +4911,12 @@ Următoarele întrebări vor adapta QZ la echipamentul și obiectivele tale.</tr
         <translation>QZ rulează</translation>
     </message>
     <message>
+        <source>Allow &quot;Nearby devices&quot;
+and restart QZ</source>
+        <translation>Permiteți „Dispozitive din apropiere”
+și reporniți QZ</translation>
+    </message>
+    <message>
         <source>Bluetooth is off</source>
         <translation>Bluetooth este dezactivat</translation>
     </message>
@@ -5283,6 +5495,10 @@ Dacă alegi Nu, QZ activează Fără protocolul diametrului roții (Setări &gt;
     <message>
         <source>Rower</source>
         <translation>Aparat de vâslit</translation>
+    </message>
+    <message>
+        <source>Current setup</source>
+        <translation>Configurația curentă</translation>
     </message>
     <message>
         <source>Try the new interface</source>
@@ -10512,6 +10728,34 @@ Implicit: A = -0.96, B = 1.33</translation>
     <message>
         <source>Preset Speed 10</source>
         <translation>Presetare viteză 10</translation>
+    </message>
+    <message>
+        <source>Pace (Bike)</source>
+        <translation>Ritm (bicicletă)</translation>
+    </message>
+    <message>
+        <source>Current pace per mile or kilometer from the bike speed, with the average and maximum pace on the second line (Bike)</source>
+        <translation>Ritmul curent pe milă sau kilometru din viteza bicicletei, cu ritmul mediu și cel maxim pe al doilea rând (bicicletă)</translation>
+    </message>
+    <message>
+        <source>Chart style:</source>
+        <translation>Stilul graficului:</translation>
+    </message>
+    <message>
+        <source>Minutes shown (all chart tiles):</source>
+        <translation>Minute afișate (toate graficele):</translation>
+    </message>
+    <message>
+        <source>Value and curve</source>
+        <translation>Valoare și curbă</translation>
+    </message>
+    <message>
+        <source>Full tile chart</source>
+        <translation>Grafic pe toată dala</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Dezactivat</translation>
     </message>
 </context>
 <context>

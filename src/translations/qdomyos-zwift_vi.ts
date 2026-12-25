@@ -9,6 +9,17 @@
     </message>
 </context>
 <context>
+    <name>ChartTile</name>
+    <message>
+        <source>−%1 min</source>
+        <translation>−%1 phút</translation>
+    </message>
+    <message>
+        <source>now</source>
+        <translation>hiện tại</translation>
+    </message>
+</context>
+<context>
     <name>ChartsEndWorkoutForm.ui</name>
     <message>
         <source>Power</source>
@@ -94,6 +105,201 @@
     <message>
         <source>A very big thanks to&lt;br&gt;all the developers&lt;br&gt;(alphabetical sorted):</source>
         <translation>Xin chân thành cảm ơn&lt;br&gt;tất cả nhà phát triển&lt;br&gt;(xếp theo bảng chữ cái):</translation>
+    </message>
+</context>
+<context>
+    <name>CurrentSetup</name>
+    <message>
+        <source>Current setup</source>
+        <translation>Cấu hình hiện tại</translation>
+    </message>
+    <message>
+        <source>Trainer</source>
+        <translation>Máy tập</translation>
+    </message>
+    <message>
+        <source>Sensors</source>
+        <translation>Cảm biến</translation>
+    </message>
+    <message>
+        <source>Virtual device</source>
+        <translation>Thiết bị ảo</translation>
+    </message>
+    <message>
+        <source>Connections</source>
+        <translation>Kết nối</translation>
+    </message>
+    <message>
+        <source>Bluetooth is off</source>
+        <translation>Bluetooth đang tắt</translation>
+    </message>
+    <message>
+        <source>Searching for the device...</source>
+        <translation>Đang tìm thiết bị...</translation>
+    </message>
+    <message>
+        <source>Search stopped</source>
+        <translation>Đã dừng tìm</translation>
+    </message>
+    <message>
+        <source>No trainer</source>
+        <translation>Không có máy tập</translation>
+    </message>
+    <message>
+        <source>No sensors</source>
+        <translation>Không có cảm biến</translation>
+    </message>
+    <message>
+        <source>Wahoo direct connect</source>
+        <translation>Kết nối trực tiếp Wahoo</translation>
+    </message>
+    <message>
+        <source>Signed in</source>
+        <translation>Đã đăng nhập</translation>
+    </message>
+    <message>
+        <source>Not signed in</source>
+        <translation>Chưa đăng nhập</translation>
+    </message>
+    <message>
+        <source>No connections</source>
+        <translation>Không có kết nối</translation>
+    </message>
+    <message>
+        <source>Bike</source>
+        <translation>Xe đạp</translation>
+    </message>
+    <message>
+        <source>Treadmill</source>
+        <translation>Máy chạy bộ</translation>
+    </message>
+    <message>
+        <source>Elliptical</source>
+        <translation>Máy elip</translation>
+    </message>
+    <message>
+        <source>Rower</source>
+        <translation>Máy chèo thuyền</translation>
+    </message>
+    <message>
+        <source>Stair Climber</source>
+        <translation>Máy leo cầu thang</translation>
+    </message>
+    <message>
+        <source>Jump Rope</source>
+        <translation>Dây nhảy</translation>
+    </message>
+    <message>
+        <source>Connected</source>
+        <translation>Đã kết nối</translation>
+    </message>
+    <message>
+        <source>Not connected</source>
+        <translation>Chưa kết nối</translation>
+    </message>
+    <message>
+        <source>Simulated</source>
+        <translation>Mô phỏng</translation>
+    </message>
+    <message>
+        <source>Connection unknown, last value %1</source>
+        <translation>Không rõ trạng thái kết nối, giá trị cuối %1</translation>
+    </message>
+    <message>
+        <source>Connection unknown</source>
+        <translation>Không rõ trạng thái kết nối</translation>
+    </message>
+    <message>
+        <source>Heart Rate</source>
+        <translation>Nhịp tim</translation>
+    </message>
+    <message>
+        <source>Cadence</source>
+        <translation>Guồng chân</translation>
+    </message>
+    <message>
+        <source>Power</source>
+        <translation>Công suất</translation>
+    </message>
+    <message>
+        <source>Fan</source>
+        <translation>Quạt</translation>
+    </message>
+    <message>
+        <source>Waiting for the trainer</source>
+        <translation>Đang chờ máy tập</translation>
+    </message>
+    <message>
+        <source>It starts when a trainer is connected</source>
+        <translation>Khởi động khi máy tập được kết nối</translation>
+    </message>
+    <message>
+        <source>Not running</source>
+        <translation>Không chạy</translation>
+    </message>
+    <message>
+        <source>Only over Wi-Fi</source>
+        <translation>Chỉ qua Wi-Fi</translation>
+    </message>
+    <message>
+        <source>App connected over Bluetooth</source>
+        <translation>Ứng dụng đã kết nối qua Bluetooth</translation>
+    </message>
+    <message>
+        <source>No app connected over Bluetooth</source>
+        <translation>Không có ứng dụng kết nối qua Bluetooth</translation>
+    </message>
+    <message>
+        <source>Sent in the trainer data and as a separate service</source>
+        <translation>Gửi trong dữ liệu của máy tập và qua dịch vụ riêng</translation>
+    </message>
+    <message>
+        <source>Sent in the trainer data, the separate service is not advertised</source>
+        <translation>Gửi trong dữ liệu của máy tập; dịch vụ riêng không được quảng bá</translation>
+    </message>
+    <message>
+        <source>Sent only in the trainer data</source>
+        <translation>Chỉ gửi trong dữ liệu của máy tập</translation>
+    </message>
+    <message>
+        <source>Sent only as a separate service</source>
+        <translation>Chỉ gửi qua dịch vụ riêng</translation>
+    </message>
+    <message>
+        <source>Sent only as a separate service, which is not advertised</source>
+        <translation>Chỉ gửi qua dịch vụ riêng, dịch vụ này không được quảng bá</translation>
+    </message>
+    <message>
+        <source>Not sent</source>
+        <translation>Không gửi</translation>
+    </message>
+    <message>
+        <source>The watch can use QZ as a foot pod</source>
+        <translation>Đồng hồ có thể dùng QZ làm cảm biến bước chân</translation>
+    </message>
+    <message>
+        <source>The watch can use QZ as a power meter</source>
+        <translation>Đồng hồ có thể dùng QZ làm máy đo công suất</translation>
+    </message>
+    <message>
+        <source>The watch cannot use it: turn on %1</source>
+        <translation>Đồng hồ không dùng được: hãy bật %1</translation>
+    </message>
+    <message>
+        <source>Not used by this virtual device</source>
+        <translation>Thiết bị ảo này không dùng</translation>
+    </message>
+    <message>
+        <source>App connections: %1</source>
+        <translation>Số kết nối ứng dụng: %1</translation>
+    </message>
+    <message>
+        <source>App connected</source>
+        <translation>Ứng dụng đã kết nối</translation>
+    </message>
+    <message>
+        <source>No app connected</source>
+        <translation>Không có ứng dụng kết nối</translation>
     </message>
 </context>
 <context>
@@ -4705,6 +4911,12 @@ Các câu hỏi sau sẽ giúp tùy chỉnh QZ theo thiết bị và mục tiêu
         <translation>QZ đang chạy</translation>
     </message>
     <message>
+        <source>Allow &quot;Nearby devices&quot;
+and restart QZ</source>
+        <translation>Cho phép &quot;Thiết bị ở gần&quot;
+rồi khởi động lại QZ</translation>
+    </message>
+    <message>
         <source>Bluetooth is off</source>
         <translation>Bluetooth đang tắt</translation>
     </message>
@@ -5283,6 +5495,10 @@ Nếu chọn Không, QZ sẽ bật Không dùng giao thức đường kính bán
     <message>
         <source>Rower</source>
         <translation>Máy chèo thuyền</translation>
+    </message>
+    <message>
+        <source>Current setup</source>
+        <translation>Cấu hình hiện tại</translation>
     </message>
     <message>
         <source>Try the new interface</source>
@@ -10512,6 +10728,34 @@ Mặc định: A = -0.96, B = 1.33</translation>
     <message>
         <source>Preset Speed 10</source>
         <translation>Tốc độ thiết lập sẵn 10</translation>
+    </message>
+    <message>
+        <source>Pace (Bike)</source>
+        <translation>Nhịp độ (xe đạp)</translation>
+    </message>
+    <message>
+        <source>Current pace per mile or kilometer from the bike speed, with the average and maximum pace on the second line (Bike)</source>
+        <translation>Nhịp độ hiện tại trên mỗi dặm hoặc km theo tốc độ xe đạp, dòng thứ hai là nhịp độ trung bình và cao nhất (xe đạp)</translation>
+    </message>
+    <message>
+        <source>Chart style:</source>
+        <translation>Kiểu biểu đồ:</translation>
+    </message>
+    <message>
+        <source>Minutes shown (all chart tiles):</source>
+        <translation>Số phút hiển thị (mọi biểu đồ):</translation>
+    </message>
+    <message>
+        <source>Value and curve</source>
+        <translation>Giá trị và đường cong</translation>
+    </message>
+    <message>
+        <source>Full tile chart</source>
+        <translation>Biểu đồ toàn ô</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Tắt</translation>
     </message>
 </context>
 <context>

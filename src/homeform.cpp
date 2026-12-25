@@ -1,4 +1,6 @@
 #include "homeform.h"
+#include "mywhooshlink.h"
+#include "devices/bike.h"
 #include <QTranslator>
 #include "devices/lifefitnesstreadmill/lifefitnessworkout.h"
 #include "devices/echelonconnectsport/echelonconnectsport.h"
@@ -11,6 +13,11 @@
 #include "ios/ios_floating_metrics.h"
 #endif
 #include "localipaddress.h"
+#include "devices/dircon/dirconmanager.h"
+#include "mqttpublisher.h"
+#include "virtualdevices/virtualbike.h"
+#include "virtualdevices/virtualrower.h"
+#include "virtualdevices/virtualtreadmill.h"
 #ifdef Q_OS_ANDROID
 #include "keepawakehelper.h"
 #include <jni.h>
@@ -519,6 +526,7 @@ void DataObject::setValue(const QString &v) {
 }
 void DataObject::setSecondLine(const QString &value) {
     m_secondLine = value;
+    m_averages.clear();
     emit secondLineChanged(m_secondLine);
 }
 void DataObject::setValueFontSize(int value) {
@@ -532,6 +540,31 @@ void DataObject::setValueFontColor(const QString &value) {
 void DataObject::setLargeButtonColor(const QString &color) {
     m_largeButtonColor = color;
     emit largeButtonColorChanged(m_largeButtonColor);
+}
+void DataObject::setChart(const QString &metric, bool full, int minutes) {
+    if (m_chartMetric == metric && m_chartFull == full && m_chartMinutes == minutes)
+        return;
+    m_chartMetric = metric;
+    m_chartFull = full;
+    m_chartMinutes = minutes;
+    emit chartChanged();
+}
+// "AVG: " of the second line as the label of the chart: "AVG"
+static QString statisticLabel(const QString &text) {
+    QString label = text.trimmed();
+    while (label.endsWith(QLatin1Char(':')) || label.endsWith(QChar(0xFF1A)))
+        label = label.left(label.length() - 1).trimmed();
+    return label;
+}
+void DataObject::setAverages(const QString &average, const QString &maximum, const QString &zone) {
+    m_secondLine = (zone.isEmpty() ? QObject::tr("AVG: ") : zone + QObject::tr(" AVG: ")) + average +
+                   QObject::tr(" MAX: ") + maximum;
+    m_averages = {{QStringLiteral("averageLabel"), statisticLabel(QObject::tr("AVG: "))},
+                  {QStringLiteral("average"), average},
+                  {QStringLiteral("maximumLabel"), statisticLabel(QObject::tr("MAX: "))},
+                  {QStringLiteral("maximum"), maximum},
+                  {QStringLiteral("zone"), zone}};
+    emit secondLineChanged(m_secondLine);
 }
 void DataObject::setLargeButtonLabel(const QString &label) {
     m_largeButtonLabel = label;
@@ -732,6 +765,14 @@ homeform::homeform(QQmlApplicationEngine *engine, bluetooth *bl) {
                                   QStringLiteral("0"), true, QStringLiteral("biggearsplus"), 48, labelFontSize, QStringLiteral("white"), QLatin1String(""), 0, true, "Gear +", QStringLiteral("red"));
     biggearsMinus = new DataObject(QString(), QStringLiteral("icons/icons/elevationgain.png"),
                                   QStringLiteral("0"), true, QStringLiteral("biggearsminus"), 48, labelFontSize, QStringLiteral("white"), QLatin1String(""), 0, true, "Gear -", QStringLiteral("green"));
+    steeringLeftButton = new DataObject(QString(), QStringLiteral("icons/icons/elevationgain.png"),
+                                       QStringLiteral("0"), false, QStringLiteral("steerleft"), 48, labelFontSize, QStringLiteral("white"), QLatin1String(""), 0, true, "←", QStringLiteral("#345c86"));
+    steeringRightButton = new DataObject(QString(), QStringLiteral("icons/icons/elevationgain.png"),
+                                        QStringLiteral("0"), false, QStringLiteral("steerright"), 48, labelFontSize, QStringLiteral("white"), QLatin1String(""), 0, true, "→", QStringLiteral("#345c86"));
+    navigationLeftButton = new DataObject(QString(), QStringLiteral("icons/icons/elevationgain.png"),
+                                       QStringLiteral("0"), false, QStringLiteral("navleft"), 48, labelFontSize, QStringLiteral("white"), QLatin1String(""), 0, true, "Nav ←", QStringLiteral("#46654d"));
+    navigationRightButton = new DataObject(QString(), QStringLiteral("icons/icons/elevationgain.png"),
+                                        QStringLiteral("0"), false, QStringLiteral("navright"), 48, labelFontSize, QStringLiteral("white"), QLatin1String(""), 0, true, "Nav →", QStringLiteral("#46654d"));
     autoVirtualShiftingCruise = new DataObject(QString(), QStringLiteral("icons/icons/speed.png"),
                                               QStringLiteral("0"), true, QStringLiteral("autoVirtualShiftingCruise"), 48, labelFontSize, QStringLiteral("white"), QLatin1String(""), 0, true, "Cruise", QStringLiteral("red"));
     autoVirtualShiftingClimb = new DataObject(QString(), QStringLiteral("icons/icons/inclination.png"),
@@ -1219,7 +1260,8 @@ homeform::homeform(QQmlApplicationEngine *engine, bluetooth *bl) {
     qDebug() << "getBluetoothName()" << bluetoothName;
 
     QRegularExpression regex("^[A-Za-z0-9 ]+$");
-    if(bluetoothName.length() > 9 || !regex.match(bluetoothName).hasMatch()) {
+    // empty: no adapter or no Nearby devices permission, there is no name to change
+    if(!bluetoothName.isEmpty() && (bluetoothName.length() > 9 || !regex.match(bluetoothName).hasMatch())) {
         setToastRequested(QObject::tr("Bluetooth name too long, change it to a 4 letters one in the android settings and use only A-Z or 0-9 characters"));
     }
     
@@ -2493,6 +2535,9 @@ void homeform::refresh_bluetooth_devices_clicked() {
 QString homeform::bluetoothSearchStatus() {
     if (!bluetoothManager || bluetoothManager->device())
         return QString();
+    // "Nearby devices" is the name of the permission in Android. Two short lines: a long one is cut
+    if (bluetoothManager->startedWithoutPermission())
+        return tr("Allow \"Nearby devices\"\nand restart QZ");
     // with Bluetooth off no Bluetooth search runs: the line said "Searching for the device..." (or the
     // start value "Connecting...") until it was switched on
     if (bluetoothManager->bluetoothOff())
@@ -2529,7 +2574,8 @@ bool homeform::bluetoothSearchStopped() {
 }
 
 bool homeform::bluetoothSearchOff() {
-    return bluetoothManager && !bluetoothManager->device() && bluetoothManager->bluetoothOff();
+    return bluetoothManager && !bluetoothManager->device() &&
+           (bluetoothManager->bluetoothOff() || bluetoothManager->startedWithoutPermission());
 }
 
 void homeform::bluetoothSearchNow() {
@@ -2826,6 +2872,230 @@ bool homeform::hasConnectedDevice() const {
     return bluetoothManager && bluetoothManager->device();
 }
 
+namespace {
+
+template <typename... Drivers> bool isOneOf(bluetoothdevice *device) {
+    return (dynamic_cast<Drivers *>(device) || ...);
+}
+
+// connected() of these drivers says nothing: it is always true (serial, USB, ANT+, ADB, the native iOS code) or
+// always the false of the base class
+bool connectionStateMissing(bluetoothdevice *device) {
+#ifdef Q_OS_IOS
+    if (isOneOf<eliteariafan, zwiftclickremote>(device))
+        return true;
+    if (isOneOf<echelonconnectsport>(device) &&
+        QSettings().value(QZSettings::ios_btdevice_native, QZSettings::default_ios_btdevice_native).toBool())
+        return true;
+#else
+    if (isOneOf<computrainerbike, kettlerusbbike, freebeatbike, csaferower, technogymmyruntreadmillrfcomm>(device))
+        return true;
+#endif
+    // looks for ConnectedState, which lasts only until the services are discovered: false during the ride
+    if (isOneOf<kettlerracersbike>(device))
+        return true;
+    return isOneOf<antbike, android_antbike, pelotonbike, nordictrackifitadbtreadmill, nordictrackifitadbbike,
+                   nordictrackifitadbelliptical, nordictrackifitadbrower, iconceptbike, iconceptelliptical,
+                   toorxtreadmill>(device);
+}
+
+CurrentSetup::Link linkOf(bluetoothdevice *device) {
+    if (isOneOf<fakebike, fakeelliptical, fakerower, faketreadmill>(device))
+        return CurrentSetup::Simulated;
+    if (connectionStateMissing(device))
+        return CurrentSetup::Unknown;
+    return device->connected() ? CurrentSetup::Connected : CurrentSetup::NotConnected;
+}
+
+} // namespace
+
+// Reads the live objects. The settings only tell which sensors are chosen, so that a chosen one that is not
+// connected is shown too; they never stand for something that works
+CurrentSetup::Snapshot homeform::currentSetupSnapshot() {
+    CurrentSetup::Snapshot setup;
+    if (!bluetoothManager)
+        return setup;
+
+    QSettings settings;
+    const auto isOn = [&settings](const QString &key, bool defaultValue) {
+        return settings.value(key, defaultValue).toBool();
+    };
+    bluetoothdevice *device = bluetoothManager->device();
+
+    if (device) {
+        setup.trainer = true;
+        setup.trainerType = device->deviceType();
+        setup.trainerName = device->bluetoothDevice.name();
+        setup.trainerLink = linkOf(device);
+    } else {
+        setup.trainerName = bluetoothManager->gymModeDevice();
+        if (bluetoothManager->startedWithoutPermission())
+            setup.search = CurrentSetup::NoPermission;
+        else if (bluetoothManager->bluetoothOff())
+            setup.search = CurrentSetup::BluetoothOff;
+        else if (bluetoothManager->isSearching() || bluetoothManager->nextSearchMs())
+            setup.search = CurrentSetup::Searching;
+    }
+
+    const auto accessories = bluetoothManager->accessories();
+    for (const auto &accessory : accessories) {
+        CurrentSetup::Sensor sensor;
+        sensor.kind = accessory.first;
+        sensor.name = accessory.second->bluetoothDevice.name();
+        sensor.link = linkOf(accessory.second);
+        setup.sensors.append(sensor);
+    }
+
+    // chosen in the settings, but not found yet
+    const auto addChosen = [&setup, &settings](CurrentSetup::SensorKind kind, const QString &key,
+                                               const QString &defaultValue, bool isTrainer) {
+        const QString name = settings.value(key, defaultValue).toString();
+        if (name.isEmpty() || name.startsWith(QStringLiteral("Disabled")))
+            return;
+        for (const CurrentSetup::Sensor &found : qAsConst(setup.sensors)) {
+            if (found.kind == kind)
+                return;
+        }
+        CurrentSetup::Sensor sensor;
+        sensor.kind = kind;
+        sensor.name = name;
+        sensor.isTrainer = isTrainer;
+        sensor.found = false;
+        setup.sensors.append(sensor);
+    };
+    const QString speedSensor =
+        settings.value(QZSettings::speed_sensor_name, QZSettings::default_speed_sensor_name).toString();
+    const bool speedSensorAsBike = isOn(QZSettings::speed_sensor_as_bike, QZSettings::default_speed_sensor_as_bike) &&
+                                   !speedSensor.isEmpty() && !speedSensor.startsWith(QStringLiteral("Disabled"));
+    addChosen(CurrentSetup::HeartRate, QZSettings::heart_rate_belt_name, QZSettings::default_heart_rate_belt_name,
+              false);
+    addChosen(CurrentSetup::Cadence, QZSettings::cadence_sensor_name, QZSettings::default_cadence_sensor_name,
+              !speedSensorAsBike &&
+                  (isOn(QZSettings::cadence_sensor_as_bike, QZSettings::default_cadence_sensor_as_bike) ||
+                   isOn(QZSettings::cadence_sensor_as_treadmill, QZSettings::default_cadence_sensor_as_treadmill)));
+    addChosen(CurrentSetup::Power, QZSettings::power_sensor_name, QZSettings::default_power_sensor_name,
+              isOn(QZSettings::power_sensor_as_bike, QZSettings::default_power_sensor_as_bike) ||
+                  isOn(QZSettings::power_sensor_as_treadmill, QZSettings::default_power_sensor_as_treadmill));
+    // with ss2k_peloton on bluetooth.cpp does not connect it
+    if (!isOn(QZSettings::ss2k_peloton, QZSettings::default_ss2k_peloton))
+        addChosen(CurrentSetup::SmartSpin2k, QZSettings::ftms_accessory_name, QZSettings::default_ftms_accessory_name,
+                  false);
+    addChosen(CurrentSetup::EliteRizer, QZSettings::elite_rizer_name, QZSettings::default_elite_rizer_name, false);
+    addChosen(CurrentSetup::EliteSterzo, QZSettings::elite_sterzo_smart_name,
+              QZSettings::default_elite_sterzo_smart_name, false);
+
+#if defined(Q_OS_ANDROID) || (defined(Q_OS_IOS) && !defined(IO_UNDER_QT))
+    // Heart rate that comes without a connection QZ can see: only its last value is known. The source is chosen as in
+    // bluetoothdevice::update_hr_from_external()
+    const auto addHeart = [&setup](CurrentSetup::SensorKind kind, int lastValue) {
+        CurrentSetup::Sensor sensor;
+        sensor.kind = kind;
+        sensor.link = CurrentSetup::Unknown;
+        sensor.lastValue = lastValue;
+        setup.sensors.append(sensor);
+    };
+    const bool noBelt = settings.value(QZSettings::heart_rate_belt_name, QZSettings::default_heart_rate_belt_name)
+                            .toString()
+                            .startsWith(QStringLiteral("Disabled"));
+    const bool garmin = noBelt && isOn(QZSettings::garmin_companion, QZSettings::default_garmin_companion);
+#endif
+#ifdef Q_OS_ANDROID
+    const bool ant = isOn(QZSettings::ant_heart, QZSettings::default_ant_heart);
+    if (ant)
+        addHeart(CurrentSetup::AntHeart, KeepAwakeHelper::heart());
+    if (garmin) {
+        addHeart(CurrentSetup::GarminHeart,
+                 QAndroidJniObject::callStaticMethod<jint>("org/cagnulen/qdomyoszwift/Garmin", "getHR", "()I"));
+    } else if (noBelt && !ant && wearHeartUsed) {
+        const int heart = QAndroidJniObject::callStaticMethod<jint>("org/cagnulen/qdomyoszwift/WearableController",
+                                                                    "getHeart", "()I");
+        if (heart > 0) // without a value there may be no watch at all
+            addHeart(CurrentSetup::WearHeart, heart);
+    }
+#elif defined(Q_OS_IOS) && !defined(IO_UNDER_QT)
+    lockscreen watch;
+    if (garmin)
+        addHeart(CurrentSetup::GarminHeart, watch.getHR());
+    else if (noBelt && watch.heartRate() > 0)
+        addHeart(CurrentSetup::AppleWatchHeart, int(watch.heartRate()));
+#endif
+
+    setup.virtualEnabled = isOn(QZSettings::virtual_device_enabled, QZSettings::default_virtual_device_enabled);
+    if (virtualdevice *virtualDevice = device ? device->VirtualDevice() : nullptr) {
+        setup.virtualKind = dynamic_cast<virtualbike *>(virtualDevice)        ? CurrentSetup::VirtualBike
+                            : dynamic_cast<virtualtreadmill *>(virtualDevice) ? CurrentSetup::VirtualTreadmill
+                            : dynamic_cast<virtualrower *>(virtualDevice)     ? CurrentSetup::VirtualRower
+                                                                              : CurrentSetup::UnknownVirtual;
+        setup.virtualProtocol = virtualDevice->protocol();
+        setup.virtualName = virtualDevice->advertisedName();
+        setup.virtualHeart = virtualDevice->heartRoute();
+        setup.virtualGarmin = virtualDevice->garminUse();
+#ifdef Q_OS_WIN
+        // Qt, 6 too, cannot advertise on Windows (qlowenergycontroller_winrt.cpp, startAdvertising)
+        setup.virtualProtocol.clear();
+#endif
+#ifdef Q_OS_ANDROID
+        if (!setup.virtualProtocol.isEmpty()) { // its Bluetooth is used
+            setup.virtualBluetoothOff = virtualdevice::bluetoothOff();
+            // the GATT server could not be opened, or bluetooth_relaxed stopped the data
+            setup.virtualStopped = !virtualDevice->connected();
+            QStringList ownLinks{device->bluetoothDevice.address().toString()};
+            for (const auto &accessory : accessories)
+                ownLinks << accessory.second->bluetoothDevice.address().toString();
+            setup.virtualLink =
+                CurrentSetup::appLink(virtualDevice->appLinks(), virtualdevice::linkedDevices(), ownLinks);
+        }
+#else
+        setup.virtualLink = !virtualDevice->appConnectionKnown() ? CurrentSetup::Unknown
+                            : virtualDevice->appConnected()      ? CurrentSetup::Connected
+                                                                 : CurrentSetup::NotConnected;
+#endif
+        if (const DirconManager *dircon = virtualDevice->dircon()) {
+            setup.dircon.used = true;
+            if (const DirconProcessor *service = dircon->serviceInUse()) {
+                setup.dircon.name = service->name();
+                setup.dircon.listening = service->isListening();
+                setup.dircon.clients = service->clientsCount();
+            }
+        }
+    }
+#ifdef Q_OS_IOS
+    // the drivers, but for the treadmills, then start the native virtual bike themselves
+    // (lockscreen::virtualbike_ios()), without an object, once the trainer is connected
+    else if (device && setup.trainerType != TREADMILL && setup.trainerLink != CurrentSetup::NotConnected &&
+             isOn(QZSettings::ios_peloton_workaround, QZSettings::default_ios_peloton_workaround) &&
+             isOn(QZSettings::bike_cadence_sensor, QZSettings::default_bike_cadence_sensor))
+        setup.virtualKind = CurrentSetup::UnknownVirtual;
+#endif
+
+    const MyWhooshLink *openBikeControl = MyWhooshLink::instance();
+    if (openBikeControl && openBikeControl->isEnabled()) {
+        setup.openBikeControl.used = true;
+        setup.openBikeControl.listening = openBikeControl->isRunning();
+        setup.openBikeControl.clients = openBikeControl->clientsCount();
+    }
+
+    // main.cpp makes it a child of the bluetooth object, when a host is set
+    if (const MQTTPublisher *mqtt = bluetoothManager->findChild<MQTTPublisher *>()) {
+        setup.mqtt = true;
+        setup.mqttHost = mqtt->host();
+        setup.mqttConnected = mqtt->isConnected();
+    }
+
+    setup.pelotonLogin = pelotonLogin();
+    return setup;
+}
+
+void homeform::updateCurrentSetup() {
+    if (!m_currentSetupShown)
+        return;
+    const QVariantList rows = CurrentSetup::rows(currentSetupSnapshot());
+    if (rows != m_currentSetup) {
+        m_currentSetup = rows;
+        emit currentSetupChanged();
+    }
+}
+
 bool homeform::supportDeviceConnected() const {
     return bluetoothManager && bluetoothManager->device() && bluetoothManager->device()->connected();
 }
@@ -2984,6 +3254,7 @@ homeform::~homeform() {
 }
 
 void homeform::aboutToQuit() {
+    releaseSteeringButtons();
     qDebug() << "homeform::aboutToQuit()";
 
 #ifdef Q_OS_ANDROID
@@ -3721,6 +3992,14 @@ void homeform::setTileNames() {
     gears->setName(tr("Gears"));
     biggearsPlus->setName(tr("GearsPlus"));
     biggearsMinus->setName(tr("GearsMinus"));
+    steeringLeftButton->setName(tr("Steer Left"));
+    steeringRightButton->setName(tr("Steer Right"));
+    steeringLeftButton->setLargeButtonLabel(QStringLiteral("←"));
+    steeringRightButton->setLargeButtonLabel(QStringLiteral("→"));
+    navigationLeftButton->setName(tr("Nav Left"));
+    navigationRightButton->setName(tr("Nav Right"));
+    navigationLeftButton->setLargeButtonLabel(tr("Nav Left"));
+    navigationRightButton->setLargeButtonLabel(tr("Nav Right"));
     autoVirtualShiftingCruise->setName(tr("Cruise"));
     autoVirtualShiftingClimb->setName(tr("Climb"));
     autoVirtualShiftingSprint->setName(tr("Sprint"));
@@ -3851,6 +4130,93 @@ void homeform::setTileNames() {
     }
 }
 
+QString homeform::tileChartStyle(const QString &charts, const QString &metric) {
+    for (const QString &entry : charts.split(QLatin1Char(','))) {
+        const QStringList parts = entry.split(QLatin1Char(':'));
+        if (parts.size() == 2 && parts.at(0) == metric &&
+            (parts.at(1) == QLatin1String("curve") || parts.at(1) == QLatin1String("full")))
+            return parts.at(1);
+    }
+    return QStringLiteral("off");
+}
+
+QString homeform::tileChartsWith(const QString &charts, const QString &metric, const QString &style) {
+    QStringList entries;
+    for (const QString &entry : charts.split(QLatin1Char(','))) {
+        if (!entry.isEmpty() && entry.split(QLatin1Char(':')).at(0) != metric)
+            entries.append(entry);
+    }
+    if (style != QLatin1String("off"))
+        entries.append(metric + QLatin1Char(':') + style);
+    return entries.join(QLatin1Char(','));
+}
+
+// The tiles that can show a chart: those with a history (SessionLine::history)
+void homeform::updateTileCharts() {
+    const struct {
+        DataObject *tile;
+        QString metric;
+    } tiles[] = {{watt, QStringLiteral("watt")},
+                 {heart, QStringLiteral("heart")},
+                 {cadence, QStringLiteral("cadence")},
+                 {speed, QStringLiteral("speed")},
+                 {inclination, QStringLiteral("inclination")},
+                 {resistance, QStringLiteral("resistance")},
+                 {peloton_resistance, QStringLiteral("peloton_resistance")}};
+    QSettings settings;
+    const QString charts = settings.value(QZSettings::tile_charts, QZSettings::default_tile_charts).toString();
+    const int minutes = settings.value(QZSettings::tile_chart_minutes, QZSettings::default_tile_chart_minutes).toInt();
+    for (const auto &entry : tiles) {
+        const QString style = tileChartStyle(charts, entry.metric);
+        entry.tile->setChart(style == QLatin1String("off") ? QString() : entry.metric, style == QLatin1String("full"),
+                             minutes);
+    }
+}
+
+double homeform::recordedTargetIncline(const QString &tileValue) {
+    bool requested = false;
+    const double incline = tileValue.toDouble(&requested);
+    return requested ? incline : -100;
+}
+
+QVariantList homeform::chartZones(const QList<double> &limits, const QStringList &colors) {
+    QVariantList zones;
+    for (int i = 0; i < colors.size() && i <= limits.size(); i++)
+        zones.append(QVariantMap{{QStringLiteral("from"), i == 0 ? 0.0 : limits.at(i - 1)},
+                                 {QStringLiteral("color"), colors.at(i)}});
+    return zones;
+}
+
+// The limits and the colours of update(): the FTP Zone tile and the Heart tile
+QVariantList homeform::chartZones(const QString &metric) {
+    QSettings settings;
+    if (metric == QLatin1String("watt")) {
+        const double ftpSetting = settings.value(QZSettings::ftp, QZSettings::default_ftp).toDouble();
+        if (ftpSetting <= 0)
+            return QVariantList();
+        QList<double> limits;
+        for (double percent : {56.0, 76.0, 91.0, 106.0, 121.0, 151.0})
+            limits.append(percent * ftpSetting / 100.0);
+        return chartZones(limits, {QStringLiteral("white"), QStringLiteral("limegreen"), QStringLiteral("gold"),
+                                   QStringLiteral("orange"), QStringLiteral("darkorange"), QStringLiteral("orangered"),
+                                   QStringLiteral("red")});
+    }
+    if (metric == QLatin1String("heart")) {
+        const double maxHeartRate = heartRateMax();
+        const double percents[] = {
+            settings.value(QZSettings::heart_rate_zone1, QZSettings::default_heart_rate_zone1).toDouble(),
+            settings.value(QZSettings::heart_rate_zone2, QZSettings::default_heart_rate_zone2).toDouble(),
+            settings.value(QZSettings::heart_rate_zone3, QZSettings::default_heart_rate_zone3).toDouble(),
+            settings.value(QZSettings::heart_rate_zone4, QZSettings::default_heart_rate_zone4).toDouble()};
+        QList<double> limits;
+        for (double percent : percents)
+            limits.append(percent * maxHeartRate / 100.0);
+        return chartZones(limits, {QStringLiteral("lightsteelblue"), QStringLiteral("green"), QStringLiteral("yellow"),
+                                   QStringLiteral("orange"), QStringLiteral("red")});
+    }
+    return QVariantList();
+}
+
 QString homeform::resistancePresetTileLabel(const QString &label, const QString &defaultLabel, double resistance) {
     if (label != defaultLabel) {
         return label;
@@ -3930,12 +4296,14 @@ QList<double> homeform::metricHistory(const QString &metric, int seconds) const 
 }
 
 void homeform::sortTiles() {
+    releaseSteeringButtons();
     // Language and units may have changed in the settings; a device renames some tiles below
     setTileNames();
 
     QList<QObject *> list;
     if (!fillTiles(list, false))
         return;
+    updateTileCharts();
     dataList = list;
 
     engine->rootContext()->setContextProperty(QStringLiteral("appModel"), QVariant::fromValue(dataList));
@@ -3948,7 +4316,8 @@ void homeform::addTile(QList<QObject *> &list, DataObject *tile, const QString &
 }
 
 // Edit mode of the home page (modern look): the tiles of this device type that are off.
-// One entry per settings key: the two gear tiles share theirs and are shown as one
+// One entry per settings key, except steering and navigation: preview both
+// directions of each pair. Either adds its pair.
 QVariantList homeform::hiddenTiles() {
     QList<QObject *> all;
     QVariantList out;
@@ -3962,7 +4331,8 @@ QVariantList homeform::hiddenTiles() {
         // a tile the device hides (visibleItem) would take an empty place once added
         if (key.isEmpty() || keys.contains(key) || !static_cast<DataObject *>(o)->visibleItem())
             continue;
-        keys.insert(key);
+        if (key != QZSettings::tile_steering_buttons_enabled && key != QZSettings::tile_navigation_buttons_enabled)
+            keys.insert(key);
         out.append(QVariant::fromValue(o));
     }
     return out;
@@ -5254,6 +5624,30 @@ bool homeform::fillTiles(QList<QObject *> &list, bool all) {
                 addTile(list, biggearsMinus, QZSettings::tile_biggears_enabled, QZSettings::tile_biggears_order);
             }
 
+            if (all || settings.value(QZSettings::tile_steering_buttons_enabled, QZSettings::default_tile_steering_buttons_enabled).toBool()) {
+                const int steeringOrder = qBound(1, settings.value(QZSettings::tile_steering_buttons_order, QZSettings::default_tile_steering_buttons_order).toInt(), 99);
+                if (steeringOrder == i + 1) {
+                    steeringLeftButton->setGridId(i);
+                    addTile(list, steeringLeftButton, QZSettings::tile_steering_buttons_enabled, QZSettings::tile_steering_buttons_order);
+                }
+                if (steeringOrder == i) {
+                    steeringRightButton->setGridId(i);
+                    addTile(list, steeringRightButton, QZSettings::tile_steering_buttons_enabled, QZSettings::tile_steering_buttons_order);
+                }
+            }
+
+            if (all || settings.value(QZSettings::tile_navigation_buttons_enabled, QZSettings::default_tile_navigation_buttons_enabled).toBool()) {
+                const int navigationOrder = qBound(1, settings.value(QZSettings::tile_navigation_buttons_order, QZSettings::default_tile_navigation_buttons_order).toInt(), 99);
+                if (navigationOrder == i + 1) {
+                    navigationLeftButton->setGridId(i);
+                    addTile(list, navigationLeftButton, QZSettings::tile_navigation_buttons_enabled, QZSettings::tile_navigation_buttons_order);
+                }
+                if (navigationOrder == i) {
+                    navigationRightButton->setGridId(i);
+                    addTile(list, navigationRightButton, QZSettings::tile_navigation_buttons_enabled, QZSettings::tile_navigation_buttons_order);
+                }
+            }
+
             // Automatic Virtual Shifting tiles
             if ((all || settings.value(QZSettings::tile_auto_virtual_shifting_cruise_enabled, QZSettings::default_tile_auto_virtual_shifting_cruise_enabled).toBool()) &&
                 settings.value(QZSettings::tile_auto_virtual_shifting_cruise_order, QZSettings::default_tile_auto_virtual_shifting_cruise_order).toInt() == i) {
@@ -5380,6 +5774,13 @@ bool homeform::fillTiles(QList<QObject *> &list, bool all) {
                 settings.value(QZSettings::tile_coretemperature_order, QZSettings::default_tile_coretemperature_order).toInt() == i) {
                 coreTemperature->setGridId(i);
                 addTile(list, coreTemperature, QZSettings::tile_coretemperature_enabled, QZSettings::tile_coretemperature_order);
+            }
+
+            // own keys, not tile_pace_*: the pace tile of the other device types is on by default
+            if ((all || settings.value(QZSettings::tile_bike_pace_enabled, QZSettings::default_tile_bike_pace_enabled).toBool()) &&
+                settings.value(QZSettings::tile_bike_pace_order, QZSettings::default_tile_bike_pace_order).toInt() == i) {
+                pace->setGridId(i);
+                addTile(list, pace, QZSettings::tile_bike_pace_enabled, QZSettings::tile_bike_pace_order);
             }
         }
     } else if (bluetoothManager->device()->deviceType() == ROWING) {
@@ -6538,6 +6939,8 @@ void homeform::moveTile(QString name, int newIndex, int oldIndex) {
             // These two tiles share the m_id "pace" with the pace tile, so the m_id can't tell them apart
             if (d == pace_last500m) return QZSettings::tile_pace_last500m_order;
             if (d == target_pace) return QZSettings::tile_target_pace_order;
+            // the pace tile has its own keys on bikes (tile_bike_pace_*): take the key addTile() stored for it
+            if (d == pace && !m_tileKeys.value(pace).second.isEmpty()) return m_tileKeys.value(pace).second;
             static const QHash<QString, QString> overrides = {
                 {QStringLiteral("avgWattLap"),          QStringLiteral("tile_avg_watt_lap_order")},
                 {QStringLiteral("joul"),                QStringLiteral("tile_jouls_order")},
@@ -6553,6 +6956,10 @@ void homeform::moveTile(QString name, int newIndex, int oldIndex) {
                 // both gear tiles use one key: sortTiles() puts them on two places next to each other
                 {QStringLiteral("biggearsplus"),        QStringLiteral("tile_biggears_order")},
                 {QStringLiteral("biggearsminus"),       QStringLiteral("tile_biggears_order")},
+                {QStringLiteral("steerleft"),           QZSettings::tile_steering_buttons_order},
+                {QStringLiteral("steerright"),          QZSettings::tile_steering_buttons_order},
+                {QStringLiteral("navleft"),             QZSettings::tile_navigation_buttons_order},
+                {QStringLiteral("navright"),            QZSettings::tile_navigation_buttons_order},
             };
             auto it = overrides.constFind(d->m_id);
             if (it != overrides.constEnd()) return it.value();
@@ -6585,7 +6992,29 @@ void homeform::moveTile(QString name, int newIndex, int oldIndex) {
             }
         }
 
-        // the second gear tile is written after the first one, so the shared key gets its place
+        // Steering buttons also share a single order key. Keep left before right.
+        if (order.contains(steeringLeftButton) && order.contains(steeringRightButton)) {
+            if (current == steeringLeftButton) {
+                order.removeOne(steeringRightButton);
+                order.insert(order.indexOf(steeringLeftButton) + 1, steeringRightButton);
+            } else {
+                order.removeOne(steeringLeftButton);
+                order.insert(order.indexOf(steeringRightButton), steeringLeftButton);
+            }
+        }
+
+        // Navigation buttons also share a single order key. Keep left before right.
+        if (order.contains(navigationLeftButton) && order.contains(navigationRightButton)) {
+            if (current == navigationLeftButton) {
+                order.removeOne(navigationRightButton);
+                order.insert(order.indexOf(navigationLeftButton) + 1, navigationRightButton);
+            } else {
+                order.removeOne(navigationLeftButton);
+                order.insert(order.indexOf(navigationRightButton), navigationLeftButton);
+            }
+        }
+
+        // The second tile of each pair is written last, so the shared key gets its place.
         for (int i = 0; i < order.size(); i++) {
             settings.setValue(orderKey(order.at(i)), i);
         }
@@ -6734,6 +7163,64 @@ void homeform::deviceFound(const QString &name) {
     }
     m_infoFoundDevice = name;
     emit infoChanged(info());
+}
+
+void homeform::steeringButtonPressed(const QString &name, bool pressed) {
+    // Navigation is an OpenBikeControl button, never a virtual steering angle.
+    if (name == QStringLiteral("navleft") || name == QStringLiteral("navright")) {
+        const bool navLeft = name == QStringLiteral("navleft");
+        bool &state = navLeft ? navigationLeftPressed : navigationRightPressed;
+        if (state == pressed)
+            return;
+        auto *link = MyWhooshLink::instance();
+        if (pressed && (!link || !link->isEnabled() || !bluetoothManager ||
+                        !bluetoothManager->device() || bluetoothManager->device()->deviceType() != BIKE))
+            return;
+        state = pressed;
+        if (link && link->isEnabled())
+            link->sendNavigation(navLeft ? MyWhooshLink::NavLeft : MyWhooshLink::NavRight, pressed);
+        return;
+    }
+    const bool left = name == QStringLiteral("steerleft");
+    if (!left && name != QStringLiteral("steerright"))
+        return;
+
+    bike *currentBike = nullptr;
+    if (bluetoothManager && bluetoothManager->device() && bluetoothManager->device()->deviceType() == BIKE)
+        currentBike = static_cast<bike *>(bluetoothManager->device());
+
+    if (pressed && currentBike != steeringButtonBike.data()) {
+        // Changing the steering bike must not release independent navigation buttons.
+        steeringButtonPressed(QStringLiteral("steerleft"), false);
+        steeringButtonPressed(QStringLiteral("steerright"), false);
+    }
+    if (pressed && !currentBike)
+        return;
+
+    bool &state = left ? steeringLeftPressed : steeringRightPressed;
+    if (state == pressed)
+        return;
+    state = pressed;
+
+    if (pressed)
+        steeringButtonBike = currentBike;
+
+    if (auto *link = MyWhooshLink::instance()) {
+        if (link->isEnabled())
+            link->sendSteering(left ? MyWhooshLink::SteerLeft : MyWhooshLink::SteerRight, pressed);
+    }
+
+    if (steeringButtonBike)
+        steeringButtonBike->setDashboardSteering(steeringLeftPressed, steeringRightPressed);
+    if (!steeringLeftPressed && !steeringRightPressed)
+        steeringButtonBike.clear();
+}
+
+void homeform::releaseSteeringButtons() {
+    steeringButtonPressed(QStringLiteral("steerleft"), false);
+    steeringButtonPressed(QStringLiteral("steerright"), false);
+    steeringButtonPressed(QStringLiteral("navleft"), false);
+    steeringButtonPressed(QStringLiteral("navright"), false);
 }
 
 void homeform::LargeButton(const QString &name) {
@@ -8561,6 +9048,7 @@ void homeform::update() {
     }
 
     updateAndroidNotification(settings);
+    updateCurrentSetup();
 
     if ((paused || stopped) &&
         settings.value(QZSettings::top_bar_enabled, QZSettings::default_top_bar_enabled).toBool()) {
@@ -8729,10 +9217,8 @@ void homeform::update() {
         emit signalChanged(signal());
         emit currentSpeedChanged(bluetoothManager->device()->currentSpeed().value());
         speed->setValue(QString::number(bluetoothManager->device()->currentSpeed().value() * unit_conversion, 'f', 1));
-        speed->setSecondLine(
-            QObject::tr("AVG: ") +
-            QString::number((bluetoothManager->device())->currentSpeed().average() * unit_conversion, 'f', 1) +
-            QObject::tr(" MAX: ") +
+        speed->setAverages(
+            QString::number((bluetoothManager->device())->currentSpeed().average() * unit_conversion, 'f', 1),
             QString::number((bluetoothManager->device())->currentSpeed().max() * unit_conversion, 'f', 1));
         // Heart rate display - show as percentage if enabled
         if (settings.value(QZSettings::tile_heart_show_as_percent, QZSettings::default_tile_heart_show_as_percent).toBool()) {
@@ -8962,10 +9448,8 @@ void homeform::update() {
 
         cadence = bluetoothManager->device()->currentCadence().value();
         this->cadence->setValue(QString::number(cadence));
-        this->cadence->setSecondLine(
-            QObject::tr("AVG: ") +
-            QString::number(((bike *)bluetoothManager->device())->currentCadence().average(), 'f', 0) +
-            QObject::tr(" MAX: ") +
+        this->cadence->setAverages(
+            QString::number(((bike *)bluetoothManager->device())->currentCadence().average(), 'f', 0),
             QString::number(((bike *)bluetoothManager->device())->currentCadence().max(), 'f', 0));
 
 
@@ -9056,10 +9540,8 @@ void homeform::update() {
                 this->target_power->setSecondLine(QStringLiteral(""));
             }
             this->inclination->setValue(QString::number(inclination, 'f', 1));
-            this->inclination->setSecondLine(
-                QObject::tr("AVG: ") +
-                QString::number(((treadmill *)bluetoothManager->device())->currentInclination().average(), 'f', 1) +
-                QObject::tr(" MAX: ") +
+            this->inclination->setAverages(
+                QString::number(((treadmill *)bluetoothManager->device())->currentInclination().average(), 'f', 1),
                 QString::number(((treadmill *)bluetoothManager->device())->currentInclination().max(), 'f', 1));
 
             this->stepCount->setValue(QString::number(
@@ -9262,10 +9744,8 @@ void homeform::update() {
             // the stair climber has no target pace: without this the tile kept its initial 0:00
             this->target_pace->setValue(QString(QChar(0x2013)));
             this->inclination->setValue(QString::number(inclination, 'f', 1));
-            this->inclination->setSecondLine(
-                QObject::tr("AVG: ") +
-                QString::number(((stairclimber *)bluetoothManager->device())->currentInclination().average(), 'f', 1) +
-                QObject::tr(" MAX: ") +
+            this->inclination->setAverages(
+                QString::number(((stairclimber *)bluetoothManager->device())->currentInclination().average(), 'f', 1),
                 QString::number(((stairclimber *)bluetoothManager->device())->currentInclination().max(), 'f', 1));
 
             this->stepCount->setValue(QString::number(
@@ -9347,16 +9827,19 @@ void homeform::update() {
             }
         } else if (bluetoothManager->device()->deviceType() == BIKE) {
 
+            // bike has no pace of its own: bluetoothdevice computes it from the speed
+            this->pace->setValue(paceOrDash(bluetoothManager->device()->currentPace()));
+            this->pace->setSecondLine(QObject::tr("AVG: ") + paceOrDash(bluetoothManager->device()->averagePace()) +
+                                      QObject::tr(" MAX: ") + paceOrDash(bluetoothManager->device()->maxPace()));
+
             bool pelotoncadence =
                 settings.value(QZSettings::bike_cadence_sensor, QZSettings::default_bike_cadence_sensor).toBool();
 
             if (!pelotoncadence) {
                 inclination = ((bike *)bluetoothManager->device())->currentInclination().value();
                 this->inclination->setValue(QString::number(inclination, 'f', 1));
-                this->inclination->setSecondLine(
-                    QObject::tr("AVG: ") +
-                    QString::number(((bike *)bluetoothManager->device())->currentInclination().average(), 'f', 1) +
-                    QObject::tr(" MAX: ") +
+                this->inclination->setAverages(
+                    QString::number(((bike *)bluetoothManager->device())->currentInclination().average(), 'f', 1),
                     QString::number(((bike *)bluetoothManager->device())->currentInclination().max(), 'f', 1));
             }
             if (bluetoothManager->externalInclination())
@@ -9414,15 +9897,11 @@ void homeform::update() {
             this->resistance->setValue(QString::number(resistance, 'f', 0));
             updateGearsValue();
 
-            this->resistance->setSecondLine(
-                QObject::tr("AVG: ") +
-                QString::number(((bike *)bluetoothManager->device())->currentResistance().average(), 'f', 0) +
-                QObject::tr(" MAX: ") +
+            this->resistance->setAverages(
+                QString::number(((bike *)bluetoothManager->device())->currentResistance().average(), 'f', 0),
                 QString::number(((bike *)bluetoothManager->device())->currentResistance().max(), 'f', 0));
-            this->peloton_resistance->setSecondLine(
-                QObject::tr("AVG: ") +
-                QString::number(((bike *)bluetoothManager->device())->pelotonResistance().average(), 'f', 0) +
-                QObject::tr(" MAX: ") +
+            this->peloton_resistance->setAverages(
+                QString::number(((bike *)bluetoothManager->device())->pelotonResistance().average(), 'f', 0),
                 QString::number(((bike *)bluetoothManager->device())->pelotonResistance().max(), 'f', 0));
             if (trainProgram && trainProgram->isStarted() && trainProgram->resistanceOffsetForTrainingProgram() != 0) {
                 this->target_resistance->setSecondLine(
@@ -9587,15 +10066,11 @@ void homeform::update() {
             }
             this->resistance->setValue(QString::number(resistance, 'f', 0));
 
-            this->resistance->setSecondLine(
-                QObject::tr("AVG: ") +
-                QString::number(((rower *)bluetoothManager->device())->currentResistance().average(), 'f', 0) +
-                QObject::tr(" MAX: ") +
+            this->resistance->setAverages(
+                QString::number(((rower *)bluetoothManager->device())->currentResistance().average(), 'f', 0),
                 QString::number(((rower *)bluetoothManager->device())->currentResistance().max(), 'f', 0));
-            this->peloton_resistance->setSecondLine(
-                QObject::tr("AVG: ") +
-                QString::number(((rower *)bluetoothManager->device())->pelotonResistance().average(), 'f', 0) +
-                QObject::tr(" MAX: ") +
+            this->peloton_resistance->setAverages(
+                QString::number(((rower *)bluetoothManager->device())->pelotonResistance().average(), 'f', 0),
                 QString::number(((rower *)bluetoothManager->device())->pelotonResistance().max(), 'f', 0));
             // the difficulty gain that the + and - buttons of the tile change (rower::changeResistance)
             this->target_resistance->setSecondLine(
@@ -9692,10 +10167,8 @@ void homeform::update() {
             this->target_peloton_resistance->setValue(QString::number(
                 ((elliptical *)bluetoothManager->device())->lastRequestedPelotonResistance().value(), 'f', 0));
             this->resistance->setValue(QString::number(resistance, 'f', 0));
-            this->peloton_resistance->setSecondLine(
-                QObject::tr("AVG: ") +
-                QString::number(((elliptical *)bluetoothManager->device())->pelotonResistance().average(), 'f', 0) +
-                QObject::tr(" MAX: ") +
+            this->peloton_resistance->setAverages(
+                QString::number(((elliptical *)bluetoothManager->device())->pelotonResistance().average(), 'f', 0),
                 QString::number(((elliptical *)bluetoothManager->device())->pelotonResistance().max(), 'f', 0));
             // the difficulty set by the + and - buttons of the tile; elliptical::changeResistance does not apply it,
             // only drivers that read difficult() do
@@ -9703,10 +10176,8 @@ void homeform::update() {
                 QString::number(qRound(bluetoothManager->device()->difficult() * 100.0)) + QLatin1Char('%'));
             inclination = ((elliptical *)bluetoothManager->device())->currentInclination().value();
             this->inclination->setValue(QString::number(inclination, 'f', 1));
-            this->inclination->setSecondLine(
-                QObject::tr("AVG: ") +
-                QString::number(((elliptical *)bluetoothManager->device())->currentInclination().average(), 'f', 1) +
-                QObject::tr(" MAX: ") +
+            this->inclination->setAverages(
+                QString::number(((elliptical *)bluetoothManager->device())->currentInclination().average(), 'f', 1),
                 QString::number(((elliptical *)bluetoothManager->device())->currentInclination().max(), 'f', 1));
 
             this->gears->setValue(QString::number(((elliptical *)bluetoothManager->device())->gears()));
@@ -9750,9 +10221,8 @@ void homeform::update() {
             elevation->setSecondLine("");
         }
 
-        watt->setSecondLine(
-            QObject::tr("AVG: ") + QString::number((bluetoothManager->device())->wattsMetric().average(), 'f', 0) +
-            QObject::tr(" MAX: ") + QString::number((bluetoothManager->device())->wattsMetric().max(), 'f', 0));
+        watt->setAverages(QString::number((bluetoothManager->device())->wattsMetric().average(), 'f', 0),
+                          QString::number((bluetoothManager->device())->wattsMetric().max(), 'f', 0));
 
         if (trainProgram) {
             int8_t lower_requested_peloton_resistance = trainProgram->currentRow().lower_requested_peloton_resistance;
@@ -10125,15 +10595,11 @@ void homeform::update() {
             double maxHR = heartRateMax();
             double avgHRPercent = ((bluetoothManager->device())->currentHeart().average() / maxHR) * 100.0;
             double maxHRPercent = ((bluetoothManager->device())->currentHeart().max() / maxHR) * 100.0;
-            heart->setSecondLine(Z + QObject::tr(" AVG: ") +
-                                 QString::number(avgHRPercent, 'f', 0) + "%" +
-                                 QObject::tr(" MAX: ") +
-                                 QString::number(maxHRPercent, 'f', 0) + "%");
+            heart->setAverages(QString::number(avgHRPercent, 'f', 0) + "%", QString::number(maxHRPercent, 'f', 0) + "%",
+                               Z);
         } else {
-            heart->setSecondLine(Z + QObject::tr(" AVG: ") +
-                                 QString::number((bluetoothManager->device())->currentHeart().average(), 'f', 0) +
-                                 QObject::tr(" MAX: ") +
-                                 QString::number((bluetoothManager->device())->currentHeart().max(), 'f', 0));
+            heart->setAverages(QString::number((bluetoothManager->device())->currentHeart().average(), 'f', 0),
+                               QString::number((bluetoothManager->device())->currentHeart().max(), 'f', 0), Z);
         }
 
         /*
@@ -10152,6 +10618,8 @@ void homeform::update() {
                         trainProgramTotalDistance->setText("N/A");
                 }
         */
+
+        updateTileCharts();
 
 #if defined(Q_OS_IOS) && !defined(IO_UNDER_QT)
         if (iosFloatingMetrics::running())
@@ -11117,7 +11585,7 @@ void homeform::update() {
                             lapTrigger, totalStrokes, avgStrokesRate, maxStrokesRate, avgStrokesLength,
                             bluetoothManager->device()->currentCordinate(), strideLength, groundContact, verticalOscillation, stepCount,
                             target_cadence->value().toDouble(), target_power->value().toDouble(), target_resistance->value().toDouble(),
-                            target_incline->value().toDouble(), targetSpeedKmh(bluetoothManager->device()),
+                            recordedTargetIncline(target_incline->value()), targetSpeedKmh(bluetoothManager->device()),
                             bluetoothManager->device()->CoreBodyTemperature.value(), bluetoothManager->device()->SkinTemperature.value(), bluetoothManager->device()->HeatStrainIndex.value(),
                             0.0, QList<double>());
                         
@@ -11159,7 +11627,7 @@ void homeform::update() {
                 lapTrigger, totalStrokes, avgStrokesRate, maxStrokesRate, avgStrokesLength,
                 bluetoothManager->device()->currentCordinate(), strideLength, groundContact, verticalOscillation, stepCount,
                 target_cadence->value().toDouble(), target_power->value().toDouble(), target_resistance->value().toDouble(),
-                target_incline->value().toDouble(), targetSpeedKmh(bluetoothManager->device()),
+                recordedTargetIncline(target_incline->value()), targetSpeedKmh(bluetoothManager->device()),
                 bluetoothManager->device()->CoreBodyTemperature.value(), bluetoothManager->device()->SkinTemperature.value(), bluetoothManager->device()->HeatStrainIndex.value(),
                 bluetoothManager->device()->currentHRV().value(),
                 bluetoothManager->device()->getRRIntervalsAndClear());
@@ -14370,7 +14838,11 @@ QString homeform::getBluetoothName()
         QAndroidJniObject name = bluetoothAdapter.callObjectMethod(
             "getName",
             "()Ljava/lang/String;");
-        
+        // getName() throws a SecurityException without the Nearby devices permission (Android 12+); Qt 5 leaves
+        // it pending and the next JNI call would abort QZ (QTBUG-122135, fixed in Qt 6.7.1)
+        if (clearAndroidJniException("BluetoothAdapter.getName()"))
+            return QString();
+
         if (name.isValid()) {
             return name.toString();
         }

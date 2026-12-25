@@ -143,6 +143,7 @@ SOURCES += \
     $$PWD/logwriter.cpp \
     $$PWD/fitbackupwriter.cpp \
     $$PWD/workoutsnapshot.cpp \
+    $$PWD/currentsetup.cpp \
     $$PWD/filesearcher.cpp \
     $$PWD/mqtt/qmqttauthenticationproperties.cpp \
     $$PWD/mqtt/qmqttclient.cpp \
@@ -469,6 +470,7 @@ HEADERS += \
     $$PWD/logwriter.h \
     $$PWD/fitbackupwriter.h \
     $$PWD/workoutsnapshot.h \
+    $$PWD/currentsetup.h \
     $$PWD/filesearcher.h \
     $$PWD/osc.h \
     $$PWD/oscpp/client.hpp \
@@ -1027,7 +1029,8 @@ TRANSLATIONS += \
     $$PWD/translations/qdomyos-zwift_no.ts \
     $$PWD/translations/qdomyos-zwift_da.ts \
     $$PWD/translations/qdomyos-zwift_he.ts \
-    $$PWD/translations/qdomyos-zwift_ca.ts
+    $$PWD/translations/qdomyos-zwift_ca.ts \
+    $$PWD/translations/qdomyos-zwift_bg.ts
 
 # Qt compiles .ts to .qm files before building the resource file.
 # .qm files are ignored by git and embedded through translations.qrc.

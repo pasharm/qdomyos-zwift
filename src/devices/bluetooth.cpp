@@ -170,8 +170,11 @@ bluetooth::bluetooth(bool logs, const QString &deviceName, bool noWriteResistanc
     dirconDiscovery->startDiscovery();
 
 #if !defined(WIN32) && !defined(Q_OS_IOS)
-    if (QBluetoothLocalDevice::allDevices().isEmpty()) {
-        debug(QStringLiteral("no bluetooth dongle found!"));
+    if (virtualdevice::noBluetoothAdapter()) {
+        noPermissionAtStart = virtualdevice::bluetoothPermissionDenied();
+        debug(noPermissionAtStart
+                  ? QStringLiteral("no Bluetooth: the Nearby devices permission is denied")
+                  : QStringLiteral("no bluetooth dongle found!"));
         // Fake and network devices come up in finished(), and without an adapter no scan ever calls it:
         // on Android emulators and Waydroid without Bluetooth the fake device never appeared.
         // No Bluetooth accessory can be found either, so finished() does not wait for one.
@@ -6006,6 +6009,43 @@ QList<DirconDeviceInfo> bluetooth::dirconDevices() const {
         return dirconDiscovery->discoveredDevices();
     }
     return QList<DirconDeviceInfo>();
+}
+
+QList<QPair<CurrentSetup::SensorKind, bluetoothdevice *>> bluetooth::accessories() const {
+    QList<QPair<CurrentSetup::SensorKind, bluetoothdevice *>> list;
+    const auto add = [&list](CurrentSetup::SensorKind kind, bluetoothdevice *device) {
+        if (device)
+            list.append(qMakePair(kind, device));
+    };
+
+    add(CurrentSetup::HeartRate, heartRateBelt);
+    add(CurrentSetup::Cadence, cadenceSensor);
+    add(CurrentSetup::Power, powerSensor);
+    add(CurrentSetup::Power, powerSensorRun);
+    add(CurrentSetup::Core, coreSensor);
+    add(CurrentSetup::Moxy, moxy5Sensor);
+    add(CurrentSetup::SmartSpin2k, ftmsAccessory);
+    add(CurrentSetup::EliteRizer, eliteRizer);
+    add(CurrentSetup::EliteSterzo, eliteSterzoSmart);
+    for (fitmetria_fanfit *fan : fitmetriaFanfit)
+        add(CurrentSetup::Fan, fan);
+    for (wahookickrheadwind *fan : wahookickrHeadWind)
+        add(CurrentSetup::Fan, fan);
+    for (eliteariafan *fan : eliteAriaFan)
+        add(CurrentSetup::Fan, fan);
+    add(CurrentSetup::ZwiftClick, zwiftClickRemote);
+    // the second generation of Zwift Click is in this list too
+    for (zwiftclickremote *remote : zwiftPlayDevice)
+        add(remote->bluetoothDevice.name().toUpper().startsWith(QStringLiteral("ZWIFT CLICK"))
+                ? CurrentSetup::ZwiftClick
+                : CurrentSetup::ZwiftPlay,
+            remote);
+    add(CurrentSetup::SramAxs, sramAXSController);
+    add(CurrentSetup::ShimanoDi2, shimanoDi2Controller);
+    add(CurrentSetup::CycplusBc2, cycplusBC2Controller);
+    add(CurrentSetup::Thinkrider, thinkriderController);
+    add(CurrentSetup::EliteSquare, eliteSquareController);
+    return list;
 }
 
 bluetoothdevice *bluetooth::device() {

@@ -9,6 +9,17 @@
     </message>
 </context>
 <context>
+    <name>ChartTile</name>
+    <message>
+        <source>−%1 min</source>
+        <translation>−%1 min</translation>
+    </message>
+    <message>
+        <source>now</source>
+        <translation>nå</translation>
+    </message>
+</context>
+<context>
     <name>ChartsEndWorkoutForm.ui</name>
     <message>
         <source>Power</source>
@@ -94,6 +105,201 @@
     <message>
         <source>A very big thanks to&lt;br&gt;all the developers&lt;br&gt;(alphabetical sorted):</source>
         <translation>En stor takk til&lt;br&gt;alle utviklerne&lt;br&gt;(i alfabetisk rekkefølge):</translation>
+    </message>
+</context>
+<context>
+    <name>CurrentSetup</name>
+    <message>
+        <source>Current setup</source>
+        <translation>Gjeldende oppsett</translation>
+    </message>
+    <message>
+        <source>Trainer</source>
+        <translation>Treningsapparat</translation>
+    </message>
+    <message>
+        <source>Sensors</source>
+        <translation>Sensorer</translation>
+    </message>
+    <message>
+        <source>Virtual device</source>
+        <translation>Virtuell enhet</translation>
+    </message>
+    <message>
+        <source>Connections</source>
+        <translation>Tilkoblinger</translation>
+    </message>
+    <message>
+        <source>Bluetooth is off</source>
+        <translation>Bluetooth er av</translation>
+    </message>
+    <message>
+        <source>Searching for the device...</source>
+        <translation>Søker etter enheten …</translation>
+    </message>
+    <message>
+        <source>Search stopped</source>
+        <translation>Søket er stoppet</translation>
+    </message>
+    <message>
+        <source>No trainer</source>
+        <translation>Ingen treningsapparat</translation>
+    </message>
+    <message>
+        <source>No sensors</source>
+        <translation>Ingen sensorer</translation>
+    </message>
+    <message>
+        <source>Wahoo direct connect</source>
+        <translation>Wahoo Direct Connect</translation>
+    </message>
+    <message>
+        <source>Signed in</source>
+        <translation>Logget inn</translation>
+    </message>
+    <message>
+        <source>Not signed in</source>
+        <translation>Ikke logget inn</translation>
+    </message>
+    <message>
+        <source>No connections</source>
+        <translation>Ingen tilkoblinger</translation>
+    </message>
+    <message>
+        <source>Bike</source>
+        <translation>Sykkel</translation>
+    </message>
+    <message>
+        <source>Treadmill</source>
+        <translation>Tredemølle</translation>
+    </message>
+    <message>
+        <source>Elliptical</source>
+        <translation>Ellipsemaskin</translation>
+    </message>
+    <message>
+        <source>Rower</source>
+        <translation>Romaskin</translation>
+    </message>
+    <message>
+        <source>Stair Climber</source>
+        <translation>Trappemaskin</translation>
+    </message>
+    <message>
+        <source>Jump Rope</source>
+        <translation>Hoppetau</translation>
+    </message>
+    <message>
+        <source>Connected</source>
+        <translation>Tilkoblet</translation>
+    </message>
+    <message>
+        <source>Not connected</source>
+        <translation>Ikke tilkoblet</translation>
+    </message>
+    <message>
+        <source>Simulated</source>
+        <translation>Simulert</translation>
+    </message>
+    <message>
+        <source>Connection unknown, last value %1</source>
+        <translation>Tilkoblingsstatus ukjent, siste verdi %1</translation>
+    </message>
+    <message>
+        <source>Connection unknown</source>
+        <translation>Tilkoblingsstatus ukjent</translation>
+    </message>
+    <message>
+        <source>Heart Rate</source>
+        <translation>Puls</translation>
+    </message>
+    <message>
+        <source>Cadence</source>
+        <translation>Kadens</translation>
+    </message>
+    <message>
+        <source>Power</source>
+        <translation>Effekt</translation>
+    </message>
+    <message>
+        <source>Fan</source>
+        <translation>Vifte</translation>
+    </message>
+    <message>
+        <source>Waiting for the trainer</source>
+        <translation>Venter på treningsapparatet</translation>
+    </message>
+    <message>
+        <source>It starts when a trainer is connected</source>
+        <translation>Starter når et treningsapparat er tilkoblet</translation>
+    </message>
+    <message>
+        <source>Not running</source>
+        <translation>Kjører ikke</translation>
+    </message>
+    <message>
+        <source>Only over Wi-Fi</source>
+        <translation>Bare via Wi-Fi</translation>
+    </message>
+    <message>
+        <source>App connected over Bluetooth</source>
+        <translation>App tilkoblet via Bluetooth</translation>
+    </message>
+    <message>
+        <source>No app connected over Bluetooth</source>
+        <translation>Ingen app tilkoblet via Bluetooth</translation>
+    </message>
+    <message>
+        <source>Sent in the trainer data and as a separate service</source>
+        <translation>Sendes i dataene fra treningsapparatet og som en egen tjeneste</translation>
+    </message>
+    <message>
+        <source>Sent in the trainer data, the separate service is not advertised</source>
+        <translation>Sendes i dataene fra treningsapparatet; den egne tjenesten annonseres ikke</translation>
+    </message>
+    <message>
+        <source>Sent only in the trainer data</source>
+        <translation>Sendes bare i dataene fra treningsapparatet</translation>
+    </message>
+    <message>
+        <source>Sent only as a separate service</source>
+        <translation>Sendes bare som en egen tjeneste</translation>
+    </message>
+    <message>
+        <source>Sent only as a separate service, which is not advertised</source>
+        <translation>Sendes bare som en egen tjeneste, som ikke annonseres</translation>
+    </message>
+    <message>
+        <source>Not sent</source>
+        <translation>Sendes ikke</translation>
+    </message>
+    <message>
+        <source>The watch can use QZ as a foot pod</source>
+        <translation>Klokken kan bruke QZ som fotpod</translation>
+    </message>
+    <message>
+        <source>The watch can use QZ as a power meter</source>
+        <translation>Klokken kan bruke QZ som effektmåler</translation>
+    </message>
+    <message>
+        <source>The watch cannot use it: turn on %1</source>
+        <translation>Klokken kan ikke bruke den: slå på %1</translation>
+    </message>
+    <message>
+        <source>Not used by this virtual device</source>
+        <translation>Brukes ikke av denne virtuelle enheten</translation>
+    </message>
+    <message>
+        <source>App connections: %1</source>
+        <translation>App-tilkoblinger: %1</translation>
+    </message>
+    <message>
+        <source>App connected</source>
+        <translation>App tilkoblet</translation>
+    </message>
+    <message>
+        <source>No app connected</source>
+        <translation>Ingen app tilkoblet</translation>
     </message>
 </context>
 <context>
@@ -4743,6 +4949,12 @@ Dette kan ta litt tid ved første oppstart.</translation>
         <translation>QZ kjører</translation>
     </message>
     <message>
+        <source>Allow &quot;Nearby devices&quot;
+and restart QZ</source>
+        <translation>Tillat &quot;Enheter i nærheten&quot;
+og start QZ på nytt</translation>
+    </message>
+    <message>
         <source>Bluetooth is off</source>
         <translation>Bluetooth er av</translation>
     </message>
@@ -5031,6 +5243,10 @@ Nei: QZ beholder den som tredemølle og spør ikke igjen (du kan fortsatt velge 
     <message>
         <source>Settings</source>
         <translation>Innstillinger</translation>
+    </message>
+    <message>
+        <source>Current setup</source>
+        <translation>Gjeldende oppsett</translation>
     </message>
     <message>
         <source>Try the new interface</source>
@@ -10584,6 +10800,34 @@ Standard: A = -0.96, B = 1.33</translation>
     <message>
         <source>Preset Speed 10</source>
         <translation>Forhåndsvalg for fart 10</translation>
+    </message>
+    <message>
+        <source>Pace (Bike)</source>
+        <translation>Tempo (sykkel)</translation>
+    </message>
+    <message>
+        <source>Current pace per mile or kilometer from the bike speed, with the average and maximum pace on the second line (Bike)</source>
+        <translation>Nåværende tempo per engelsk mil eller kilometer ut fra sykkelens hastighet, med gjennomsnittlig og maksimalt tempo på andre linje (sykkel)</translation>
+    </message>
+    <message>
+        <source>Chart style:</source>
+        <translation>Diagramstil:</translation>
+    </message>
+    <message>
+        <source>Minutes shown (all chart tiles):</source>
+        <translation>Viste minutter (alle diagrammer):</translation>
+    </message>
+    <message>
+        <source>Value and curve</source>
+        <translation>Verdi og kurve</translation>
+    </message>
+    <message>
+        <source>Full tile chart</source>
+        <translation>Diagram på hele flisen</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Av</translation>
     </message>
 </context>
 <context>

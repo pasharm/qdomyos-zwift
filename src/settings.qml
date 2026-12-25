@@ -3179,6 +3179,14 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
             property bool dkn_h2o_ar_tc174: false
             property double gears_max: 999.0
             property double gears_min: -999.0
+            property bool tile_bike_pace_enabled: false
+            property int tile_bike_pace_order: 86
+            property bool tile_steering_buttons_enabled: false
+            property int  tile_steering_buttons_order: 98
+            property bool tile_navigation_buttons_enabled: false
+            property int  tile_navigation_buttons_order: 96
+            property string tile_charts: ""
+            property int tile_chart_minutes: 5
 
         }
 
@@ -3288,7 +3296,8 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
             { label: qsTr("Norwegian"), value: "no" },
             { label: qsTr("Danish"), value: "da" },
             { label: qsTr("Hebrew"), value: "he" },
-            { label: qsTr("Catalan"), value: "ca" }
+            { label: qsTr("Catalan"), value: "ca" },
+            { label: qsTr("Bulgarian"), value: "bg" }
         ]
         // A language without enough of a translation in this build is not offered
         property var appLanguageOptions: {

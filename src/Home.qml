@@ -155,29 +155,32 @@ HomeForm {
         yesText: qsTr("Stop")
         noText: qsTr("Cancel")
         destructive: true
-        // Only a confirmed modern Stop needs a synchronous dismissal. Exclude
+        // Only a modern Stop needs a synchronous dismissal. Exclude
         // both the card and its dimmer from the window grab, without postponing
         // the normal Stop flow: saving the workout can open Health Connect on
         // Android before an asynchronous post-stop capture would run.
         property bool closeForCapture: false
         dim: modern && !closeForCapture
-        onYesClicked: {
+        function closeAndStop() {
+            // The native dialog of the classic look can still deliver a tap made meanwhile
+            answered = true;
             if (modern) {
                 var previousExit = exit;
                 closeForCapture = true;
                 try {
                     exit = null;
                     close();
-                    inner_stop();
+                    stop_workout();
                 } finally {
                     exit = previousExit;
                     closeForCapture = false;
                 }
             } else {
                 close();
-                inner_stop();
+                stop_workout();
             }
         }
+        onYesClicked: inner_stop()
         onNoClicked: close()
     }
 
@@ -367,6 +370,7 @@ HomeForm {
             } finally {
                 exit = previousExit;
                 closeForCapture = false;
+                window.workoutRatingPending = false;
             }
         }
 
@@ -483,7 +487,7 @@ HomeForm {
 
     Timer {
         interval: 2000; repeat: true
-        // only while a question about them is open: devices without GPS never report Location on
+        // only while the question is open or after its Yes: devices without GPS never report Location on
         running: !locationServicesOn && (locationServicesDialog.visible || locationServiceRequsted)
         onTriggered: locationServicesOn = rootItem.refreshLocationServices()
     }
@@ -515,26 +519,35 @@ HomeForm {
         visible: false
     }
 
+    // Only a start without the Nearby devices permission (Android 12+) needs a restart: main.cpp asks for
+    // it at the start, and no search runs until then, even once it is allowed. Otherwise the
+    // search starts by itself once Bluetooth and Location are on (refreshLocationServices()), and the
+    // question would only flash until the check above sees them on
+    readonly property bool restartQuestion: locationServiceRequsted && !locationServicesDeclined
+                                            && rootItem.bluetoothRestartNeeded()
+
     UiMessageDialog {
         text: qsTr("Restart the app")
         informativeText: qsTr("To apply the changes, you need to restart the app.\nWould you like to do that now?")
         buttons: (MessageDialog.Yes | MessageDialog.No)
+        // closed without an answer it would hold back the questions after it for the whole run
+        backAnswersNo: true
         onYesClicked: Qt.callLater(Qt.quit)
         onNoClicked: {
             this.visible = false;
-            // Location stays off for this run: the questions after it (locationQuestions) go on
+            // no search in this run: the questions after it (locationQuestions) go on
             locationServicesDeclined = true
         }
-        visible: locationServiceRequsted && !locationServicesOn
+        visible: restartQuestion
     }
 
-    // A Bluetooth/Location question is open or still to come: the permission question, "Restart the
-    // app" after its Yes (both while Location stays off), the reminder after its No. By the state the
+    // A Bluetooth/Location question is open or still to come: the permission question (while Location
+    // stays off), "Restart the app" after its Yes, the reminder after its No. By the state the
     // questions follow, not by their visible: one answer hides one and shows the next, and a
     // binding on both could see neither for a moment
-    readonly property bool locationQuestions: (!locationServicesOn && !locationServicesDeclined
-                                               && !settings.skipLocationServicesDialog)
-                                              || remindLocationServicesDialog.visible
+    readonly property bool locationQuestions: (!locationServicesOn && !locationServiceRequsted
+                                               && !locationServicesDeclined && !settings.skipLocationServicesDialog)
+                                              || restartQuestion || remindLocationServicesDialog.visible
 
     // Users who used QZ before the modern look became the look of a new install are asked once
     // (homeform::startModernForNewInstall()); the classic side menu offers it again (main.qml).
@@ -663,7 +676,24 @@ HomeForm {
         }
     }
 
+    // Every Stop with a summary comes here: the button, its confirmation, the console of the treadmill
+    // (homeform::StopFromDevice()), the web page and the shortcuts (checkStartStopFromWeb).
+    // The confirmation still open is answered by that Stop: left open, it was in the screenshot, and its
+    // late answer finished the same workout again (with the RPE popup on: a second FIT file, the uploads repeated)
     function inner_stop() {
+        if (rpeFeelPopup.visible)
+            stop_clicked(); // the answer to the card finishes the workout, keep what is chosen on it
+        else if (stopConfirmationDialog.visible)
+            stopConfirmationDialog.closeAndStop();
+        else
+            stop_workout();
+    }
+
+    function stop_workout() {
+        // Set before Stop, which asks about the clipboard workout. A question already open (the program has
+        // ended by itself) stays: hiding it would answer No
+        window.workoutRatingPending = window.ui.modern && rootItem.rpeFeelPopupEnabled()
+                && !rootItem.clipboardWorkoutDeletePromptRequested;
         stop_clicked();
         if (rootItem.rpeFeelPopupEnabled()) {
             rpeFeelPopup.selectedRpe = 5;
@@ -760,6 +790,7 @@ HomeForm {
         hiddenTileList = editMode && typeof rootItem !== "undefined" && rootItem ? rootItem.hiddenTiles() : []
     }
     onEditModeChanged: {
+        if (editMode && typeof rootItem !== "undefined" && rootItem) rootItem.releaseSteeringButtons()
         refreshHiddenTiles()
         tileInfoBadge = null
         // a place kept for a sort that has not come (the tile was not found) is not for a later one
@@ -1200,15 +1231,31 @@ HomeForm {
                                 anchors.left: hiddenIcon.visible ? hiddenIcon.right : hiddenCard.left
                                 anchors.leftMargin: (hiddenIcon.visible ? 6 : 12) * hiddenTile.zoom
                                 anchors.right: hiddenCard.right
-                                anchors.rightMargin: 8 + 28 + 4
+                                anchors.rightMargin: 8 + 28 + 4 + (hiddenChart.item ? hiddenChart.item.nameRoom : 0)
                                 anchors.verticalCenter: hiddenIcon.verticalCenter
                                 text: hiddenTile.presetType !== "" ? tilePresetName(hiddenTile.presetType)
                                                                    : hiddenTile.tile ? hiddenTile.tile.name : ""
                                 color: hiddenTile.cardInk
                                 font.pixelSize: 13 * hiddenTile.zoom
                                 font.weight: Font.Medium
+                                fontSizeMode: hiddenTile.tile && hiddenTile.tile.chartFull ? Text.HorizontalFit : Text.FixedSize
+                                minimumPixelSize: 10 * hiddenTile.zoom
+                                verticalAlignment: Text.AlignVCenter
                                 elide: Text.ElideRight
                                 Accessible.ignored: true
+                            }
+                            Loader {
+                                id: hiddenChart
+                                active: hiddenTile.tile ? hiddenTile.tile.chartMetric !== "" : false
+                                width: hiddenCard.width
+                                height: hiddenCard.height
+                                sourceComponent: ChartTile {
+                                    tile: hiddenTile.tile
+                                    zoom: hiddenTile.zoom
+                                    badges: true
+                                    sample: true
+                                    infoRoom: hiddenInfo.info !== null ? 38 * hiddenInfo.s : 0
+                                }
                             }
                             Text {
                                 id: hiddenValue
@@ -1216,6 +1263,7 @@ HomeForm {
                                 y: 34 * hiddenTile.zoom
                                 width: Math.max(40, hiddenCard.width - 20 * hiddenTile.zoom)
                                 height: 50 * hiddenTile.zoom
+                                visible: !hiddenChart.active
                                 text: !hiddenTile.tile ? "" : hiddenTile.tile.largeButton ? hiddenTile.tile.largeButtonLabel : hiddenTile.tile.value
                                 color: hiddenTile.cardInk
                                 horizontalAlignment: Text.AlignHCenter
@@ -1231,6 +1279,7 @@ HomeForm {
                                 anchors.horizontalCenter: hiddenCard.horizontalCenter
                                 width: hiddenCard.width - 16 * hiddenTile.zoom
                                 height: 26 * hiddenTile.zoom
+                                visible: !hiddenChart.active
                                 text: hiddenTile.tile && !hiddenTile.tile.largeButton ? hiddenTile.tile.secondLine : ""
                                 color: window.ui.textMuted
                                 horizontalAlignment: Text.AlignHCenter
@@ -1611,6 +1660,39 @@ HomeForm {
 
             visible: visibleItem
             Component.onCompleted: console.log("completed " + objectName)
+            readonly property bool steeringButton: identificator === "steerleft" || identificator === "steerright" || identificator === "navleft" || identificator === "navright"
+            property bool steeringHeld: false
+            function setSteeringHeld(held) {
+                if (!steeringButton || steeringHeld === held)
+                    return
+                if (held && (editMode || !visible))
+                    return
+                steeringHeld = held
+                if (typeof rootItem !== "undefined" && rootItem)
+                    rootItem.steeringButtonPressed(identificator, held)
+            }
+            function accessibleSteeringTap() {
+                if (editMode || steeringHeld)
+                    return
+                setSteeringHeld(true)
+                steeringTapTimer.restart()
+            }
+            Timer {
+                id: steeringTapTimer
+                interval: 250
+                repeat: false
+                onTriggered: id1.setSteeringHeld(false)
+            }
+            onVisibleChanged: { if (!visible) setSteeringHeld(false) }
+            Component.onDestruction: setSteeringHeld(false)
+            Connections {
+                target: Qt.application
+                function onStateChanged() {
+                    if (Qt.application.state !== Qt.ApplicationActive)
+                        id1.setSteeringHeld(false)
+                }
+            }
+
 
             // VoiceOver accessibility support. The search on the heart rate tile is its own button (heartTap): a press
             // action here would make every tile clickable for Android, also the ones that do nothing on a tap
@@ -1641,6 +1723,19 @@ HomeForm {
             Loader {
                 anchors.fill: parent
                 sourceComponent: window.ui.modern ? modernTileComponent : classicTileComponent
+            }
+
+            // The chart of a tile: the value, AVG, MAX and the curve on the card of either look, which keeps the icon,
+            // the name and the - and + buttons
+            Component {
+                id: chartTileComponent
+                ChartTile {
+                    tile: modelData
+                    zoom: settings.ui_zoom / 100
+                    badges: window.ui.modern && editMode
+                    // the "i" of the tile (modernInfo): its centre 20 from the edge, half of 28, 4 of air
+                    infoRoom: badges && tileInfo(modelData) !== null ? 38 * Math.min(1, Math.max(zoom, 0.75)) : 0
+                }
             }
 
             // The heart rate tile: a tap does what a tap on the Bluetooth icon does – with no machine yet it searches
@@ -1674,7 +1769,8 @@ HomeForm {
                 // Edit mode: the remove circle and the drag handle get smaller with a tile below 100 %, to
                 // 75 % at most - at a fixed size they covered each other and the value at 50-55 %
                 readonly property real badgeScale: Math.min(1, Math.max(zoom, 0.75))
-                readonly property bool zoned: !largeButton && valueFontColor !== "white"
+                // (with a chart the zones are under the curve)
+                readonly property bool zoned: !largeButton && valueFontColor !== "white" && chartMetric === ""
                 // A preset button: its type, name and icon, its fill and ink (tilePresetType() and the
                 // functions after it, shared with the cards of the tiles to add)
                 readonly property string presetType: tilePresetType(identificator, largeButton)
@@ -1729,12 +1825,17 @@ HomeForm {
                     anchors.leftMargin: (modernIcon.visible ? 6 : 12) * modernTile.zoom
                     anchors.right: modernCard.right
                     // edit mode: ends before the remove button (8 + 28 + 4)
-                    anchors.rightMargin: editMode ? 8 + 28 + 4 : 10 * modernTile.zoom
+                    // the full chart: before the value in the corner (ChartTile)
+                    anchors.rightMargin: (editMode ? 8 + 28 + 4 : 10 * modernTile.zoom) + (modernChart.item ? modernChart.item.nameRoom : 0)
                     anchors.verticalCenter: modernIcon.verticalCenter
                     text: name
                     color: window.ui.textMuted
                     font.pixelSize: 13 * modernTile.zoom
                     font.weight: Font.Medium
+                    // the full chart leaves less room: a long name shrinks before it is cut
+                    fontSizeMode: chartFull ? Text.HorizontalFit : Text.FixedSize
+                    minimumPixelSize: 10 * modernTile.zoom
+                    verticalAlignment: Text.AlignVCenter
                     elide: Text.ElideRight
                     visible: !largeButton
                     Accessible.ignored: true
@@ -1754,7 +1855,7 @@ HomeForm {
                     fontSizeMode: Text.Fit
                     minimumPointSize: 10
                     font.bold: true
-                    visible: !largeButton
+                    visible: !largeButton && chartMetric === ""
                     Accessible.ignored: true
                 }
 
@@ -1771,8 +1872,16 @@ HomeForm {
                     fontSizeMode: Text.Fit
                     minimumPointSize: 7
                     // T.Zone: "Return to app" takes the place of its "min-max W %" line
-                    visible: !largeButton && !modernRelease.visible
+                    visible: !largeButton && !modernRelease.visible && chartMetric === ""
                     Accessible.ignored: true
+                }
+
+                Loader {
+                    id: modernChart
+                    width: modernCard.width
+                    height: modernCard.height
+                    active: chartMetric !== ""
+                    sourceComponent: chartTileComponent
                 }
 
                 // "Return to app" in the second line of T.Power(W) (empty) and T.Zone, as on the classic tile
@@ -1912,7 +2021,7 @@ HomeForm {
                 RoundButton {
                     id: modernLargeButton
                     objectName: identificator
-                    autoRepeat: true
+                    autoRepeat: !id1.steeringButton
                     visible: largeButton
                     // edit mode: does nothing (tileButtonPressed); a screen reader says so
                     enabled: !editMode
@@ -1925,7 +2034,12 @@ HomeForm {
                     leftInset: 0
                     rightInset: 0
                     padding: 0
-                    onClicked: tileButtonPressed("large", objectName)
+                    onClicked: { if (!id1.steeringButton) tileButtonPressed("large", objectName) }
+                    onPressed: { if (id1.steeringButton) id1.setSteeringHeld(true) }
+                    onReleased: { if (id1.steeringButton) id1.setSteeringHeld(false) }
+                    onCanceled: { if (id1.steeringButton) id1.setSteeringHeld(false) }
+                    onEnabledChanged: { if (!enabled && id1.steeringButton) id1.setSteeringHeld(false) }
+                    onVisibleChanged: { if (!visible && id1.steeringButton) id1.setSteeringHeld(false) }
                     background: Rectangle {
                         radius: 16 * modernTile.zoom
                         color: modernTile.buttonFill
@@ -2015,10 +2129,10 @@ HomeForm {
                     }
 
                     Accessible.role: Accessible.Button
-                    Accessible.name: largeButtonLabel
+                    Accessible.name: id1.steeringButton ? name : largeButtonLabel
                     Accessible.description: (name || modernTile.presetName) + ": " + largeButtonLabel
                     Accessible.focusable: true
-                    Accessible.onPressAction: { tileButtonPressed("large", objectName) }
+                    Accessible.onPressAction: { if (id1.steeringButton) id1.accessibleSteeringTap(); else tileButtonPressed("large", objectName) }
                 }
 
                 // Edit mode: the drag handle in the bottom right corner, over the second
@@ -2207,7 +2321,7 @@ HomeForm {
                 fontSizeMode: Text.Fit
                 minimumPointSize: 10
                 font.bold: true
-                visible: !largeButton
+                visible: !largeButton && chartMetric === ""
 
                 // Ignore for VoiceOver - parent Item handles accessibility
                 Accessible.ignored: true
@@ -2230,10 +2344,17 @@ HomeForm {
                 minimumPointSize: 7
                 font.bold: false
                 // T.Zone: "Return to app" takes the place of its "min-max W %" line
-                visible: !largeButton && !targetPowerRelease.visible
+                visible: !largeButton && !targetPowerRelease.visible && chartMetric === ""
 
                 // Ignore for VoiceOver - parent Item handles accessibility
                 Accessible.ignored: true
+            }
+            Loader {
+                id: classicChart
+                width: rect.width
+                height: rect.height
+                active: chartMetric !== ""
+                sourceComponent: chartTileComponent
             }
             // shown in the second line of T.Power(W) (empty) and T.Zone while the tile overrides the app's resistance
             RoundButton {
@@ -2261,8 +2382,9 @@ HomeForm {
                 id: myText
                 anchors {
                     top: myIcon.top
-                    horizontalCenter: settings.theme_tile_icon_enabled ? undefined : parent.horizontalCenter
-                    left: settings.theme_tile_icon_enabled ? parent.left : undefined
+                    // the full chart: the value is in the right corner, the name keeps to the left of it (ChartTile)
+                    horizontalCenter: settings.theme_tile_icon_enabled || chartFull ? undefined : parent.horizontalCenter
+                    left: settings.theme_tile_icon_enabled || chartFull ? parent.left : undefined
                 }
                 font.bold: true
                 font.pointSize: labelFontSize
@@ -2270,9 +2392,12 @@ HomeForm {
                 minimumPointSize: 8
                 color: "white"
                 text: name
-                horizontalAlignment: settings.theme_tile_icon_enabled ? Text.AlignLeft : Text.AlignHCenter
-                anchors.leftMargin: settings.theme_tile_icon_enabled ? 55 * settings.ui_zoom / 100 : 0
-                width: Math.max(40, parent.width - (settings.theme_tile_icon_enabled ? 61 : 12) * settings.ui_zoom / 100)
+                horizontalAlignment: settings.theme_tile_icon_enabled || chartFull ? Text.AlignLeft : Text.AlignHCenter
+                anchors.leftMargin: (settings.theme_tile_icon_enabled ? 55 : chartFull ? 10 : 0) * settings.ui_zoom / 100
+                width: Math.max(chartFull ? 20 : 40, parent.width - (settings.theme_tile_icon_enabled ? 61 : chartFull ? 16 : 12) * settings.ui_zoom / 100
+                                    - (classicChart.item ? classicChart.item.nameRoom : 0))
+                // the full chart: a name too long at the smallest size is cut, not drawn over the value
+                elide: chartFull ? Text.ElideRight : Text.ElideNone
                 height: 40 * settings.ui_zoom / 100
                 anchors.topMargin: 20 * settings.ui_zoom / 100
                 visible: !largeButton
@@ -2323,10 +2448,14 @@ HomeForm {
                 Accessible.onPressAction: { tileButtonPressed("plus", objectName) }
             }
             RoundButton {
-                autoRepeat: true
+                autoRepeat: !id1.steeringButton
                 objectName: identificator
                 text: largeButtonLabel
-                onClicked: tileButtonPressed("large", objectName)
+                onClicked: { if (!id1.steeringButton) tileButtonPressed("large", objectName) }
+                onPressed: { if (id1.steeringButton) id1.setSteeringHeld(true) }
+                onReleased: { if (id1.steeringButton) id1.setSteeringHeld(false) }
+                onCanceled: { if (id1.steeringButton) id1.setSteeringHeld(false) }
+                onVisibleChanged: { if (!visible && id1.steeringButton) id1.setSteeringHeld(false) }
                 visible: largeButton
                 anchors.fill: rect
                       background: Rectangle {
@@ -2337,10 +2466,10 @@ HomeForm {
 
                 // VoiceOver accessibility
                 Accessible.role: Accessible.Button
-                Accessible.name: largeButtonLabel
+                Accessible.name: id1.steeringButton ? name : largeButtonLabel
                 Accessible.description: name + ": " + largeButtonLabel
                 Accessible.focusable: true
-                Accessible.onPressAction: { tileButtonPressed("large", objectName) }
+                Accessible.onPressAction: { if (id1.steeringButton) id1.accessibleSteeringTap(); else tileButtonPressed("large", objectName) }
             }
             }
             }

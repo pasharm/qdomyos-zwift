@@ -9,6 +9,17 @@
     </message>
 </context>
 <context>
+    <name>ChartTile</name>
+    <message>
+        <source>−%1 min</source>
+        <translation>−%1 λεπ.</translation>
+    </message>
+    <message>
+        <source>now</source>
+        <translation>τώρα</translation>
+    </message>
+</context>
+<context>
     <name>ChartsEndWorkoutForm.ui</name>
     <message>
         <source>Power</source>
@@ -94,6 +105,201 @@
     <message>
         <source>A very big thanks to&lt;br&gt;all the developers&lt;br&gt;(alphabetical sorted):</source>
         <translation>Ένα πολύ μεγάλο ευχαριστώ&lt;br&gt;σε όλους τους προγραμματιστές&lt;br&gt;(με αλφαβητική σειρά):</translation>
+    </message>
+</context>
+<context>
+    <name>CurrentSetup</name>
+    <message>
+        <source>Current setup</source>
+        <translation>Τρέχουσα διαμόρφωση</translation>
+    </message>
+    <message>
+        <source>Trainer</source>
+        <translation>Όργανο γυμναστικής</translation>
+    </message>
+    <message>
+        <source>Sensors</source>
+        <translation>Αισθητήρες</translation>
+    </message>
+    <message>
+        <source>Virtual device</source>
+        <translation>Εικονική συσκευή</translation>
+    </message>
+    <message>
+        <source>Connections</source>
+        <translation>Συνδέσεις</translation>
+    </message>
+    <message>
+        <source>Bluetooth is off</source>
+        <translation>Το Bluetooth είναι απενεργοποιημένο</translation>
+    </message>
+    <message>
+        <source>Searching for the device...</source>
+        <translation>Αναζήτηση συσκευής...</translation>
+    </message>
+    <message>
+        <source>Search stopped</source>
+        <translation>Η αναζήτηση σταμάτησε</translation>
+    </message>
+    <message>
+        <source>No trainer</source>
+        <translation>Κανένα όργανο</translation>
+    </message>
+    <message>
+        <source>No sensors</source>
+        <translation>Κανένας αισθητήρας</translation>
+    </message>
+    <message>
+        <source>Wahoo direct connect</source>
+        <translation>Απευθείας σύνδεση Wahoo</translation>
+    </message>
+    <message>
+        <source>Signed in</source>
+        <translation>Έγινε σύνδεση στον λογαριασμό</translation>
+    </message>
+    <message>
+        <source>Not signed in</source>
+        <translation>Δεν έγινε σύνδεση στον λογαριασμό</translation>
+    </message>
+    <message>
+        <source>No connections</source>
+        <translation>Καμία σύνδεση</translation>
+    </message>
+    <message>
+        <source>Bike</source>
+        <translation>Ποδήλατο</translation>
+    </message>
+    <message>
+        <source>Treadmill</source>
+        <translation>Διάδρομος</translation>
+    </message>
+    <message>
+        <source>Elliptical</source>
+        <translation>Ελλειπτικό</translation>
+    </message>
+    <message>
+        <source>Rower</source>
+        <translation>Κωπηλατικό</translation>
+    </message>
+    <message>
+        <source>Stair Climber</source>
+        <translation>Stepper</translation>
+    </message>
+    <message>
+        <source>Jump Rope</source>
+        <translation>Σχοινάκι</translation>
+    </message>
+    <message>
+        <source>Connected</source>
+        <translation>Συνδεδεμένη</translation>
+    </message>
+    <message>
+        <source>Not connected</source>
+        <translation>Μη συνδεδεμένη</translation>
+    </message>
+    <message>
+        <source>Simulated</source>
+        <translation>Προσομοίωση</translation>
+    </message>
+    <message>
+        <source>Connection unknown, last value %1</source>
+        <translation>Άγνωστη κατάσταση σύνδεσης, τελευταία τιμή %1</translation>
+    </message>
+    <message>
+        <source>Connection unknown</source>
+        <translation>Άγνωστη κατάσταση σύνδεσης</translation>
+    </message>
+    <message>
+        <source>Heart Rate</source>
+        <translation>Καρδιακοί παλμοί</translation>
+    </message>
+    <message>
+        <source>Cadence</source>
+        <translation>Συχνότητα</translation>
+    </message>
+    <message>
+        <source>Power</source>
+        <translation>Ισχύς</translation>
+    </message>
+    <message>
+        <source>Fan</source>
+        <translation>Ανεμιστήρας</translation>
+    </message>
+    <message>
+        <source>Waiting for the trainer</source>
+        <translation>Αναμονή για το όργανο</translation>
+    </message>
+    <message>
+        <source>It starts when a trainer is connected</source>
+        <translation>Ξεκινά όταν συνδεθεί όργανο γυμναστικής</translation>
+    </message>
+    <message>
+        <source>Not running</source>
+        <translation>Δεν εκτελείται</translation>
+    </message>
+    <message>
+        <source>Only over Wi-Fi</source>
+        <translation>Μόνο μέσω Wi-Fi</translation>
+    </message>
+    <message>
+        <source>App connected over Bluetooth</source>
+        <translation>Εφαρμογή συνδεδεμένη μέσω Bluetooth</translation>
+    </message>
+    <message>
+        <source>No app connected over Bluetooth</source>
+        <translation>Καμία εφαρμογή συνδεδεμένη μέσω Bluetooth</translation>
+    </message>
+    <message>
+        <source>Sent in the trainer data and as a separate service</source>
+        <translation>Αποστέλλονται στα δεδομένα του οργάνου και ως ξεχωριστή υπηρεσία</translation>
+    </message>
+    <message>
+        <source>Sent in the trainer data, the separate service is not advertised</source>
+        <translation>Αποστέλλονται στα δεδομένα του οργάνου· η ξεχωριστή υπηρεσία δεν ανακοινώνεται</translation>
+    </message>
+    <message>
+        <source>Sent only in the trainer data</source>
+        <translation>Αποστέλλονται μόνο στα δεδομένα του οργάνου</translation>
+    </message>
+    <message>
+        <source>Sent only as a separate service</source>
+        <translation>Αποστέλλονται μόνο ως ξεχωριστή υπηρεσία</translation>
+    </message>
+    <message>
+        <source>Sent only as a separate service, which is not advertised</source>
+        <translation>Αποστέλλονται μόνο ως ξεχωριστή υπηρεσία, που δεν ανακοινώνεται</translation>
+    </message>
+    <message>
+        <source>Not sent</source>
+        <translation>Δεν αποστέλλονται</translation>
+    </message>
+    <message>
+        <source>The watch can use QZ as a foot pod</source>
+        <translation>Το ρολόι μπορεί να χρησιμοποιεί το QZ ως αισθητήρα βηματισμού</translation>
+    </message>
+    <message>
+        <source>The watch can use QZ as a power meter</source>
+        <translation>Το ρολόι μπορεί να χρησιμοποιεί το QZ ως μετρητή ισχύος</translation>
+    </message>
+    <message>
+        <source>The watch cannot use it: turn on %1</source>
+        <translation>Το ρολόι δεν μπορεί να τον χρησιμοποιήσει: ενεργοποιήστε τη ρύθμιση %1</translation>
+    </message>
+    <message>
+        <source>Not used by this virtual device</source>
+        <translation>Δεν χρησιμοποιείται από αυτήν την εικονική συσκευή</translation>
+    </message>
+    <message>
+        <source>App connections: %1</source>
+        <translation>Συνδέσεις εφαρμογών: %1</translation>
+    </message>
+    <message>
+        <source>App connected</source>
+        <translation>Εφαρμογή συνδεδεμένη</translation>
+    </message>
+    <message>
+        <source>No app connected</source>
+        <translation>Καμία εφαρμογή συνδεδεμένη</translation>
     </message>
 </context>
 <context>
@@ -4705,6 +4911,12 @@ The following questions will customize QZ for your equipment and goals.</source>
         <translation>Το QZ εκτελείται</translation>
     </message>
     <message>
+        <source>Allow &quot;Nearby devices&quot;
+and restart QZ</source>
+        <translation>Επιτρέψτε «Συσκευές σε κοντινή απόσταση»
+και επανεκκινήστε το QZ</translation>
+    </message>
+    <message>
         <source>Bluetooth is off</source>
         <translation>Το Bluetooth είναι απενεργοποιημένο</translation>
     </message>
@@ -5283,6 +5495,10 @@ No: QZ turns on Without Wheel Diameter Protocol (Settings &gt; Bike Options &gt;
     <message>
         <source>Rower</source>
         <translation>Κωπηλατικό</translation>
+    </message>
+    <message>
+        <source>Current setup</source>
+        <translation>Τρέχουσα διαμόρφωση</translation>
     </message>
     <message>
         <source>Try the new interface</source>
@@ -10512,6 +10728,34 @@ Default: A = -0.96, B = 1.33</source>
     <message>
         <source>Preset Speed 10</source>
         <translation>Προκαθορισμένη ταχύτητα 10</translation>
+    </message>
+    <message>
+        <source>Pace (Bike)</source>
+        <translation>Ρυθμός (ποδήλατο)</translation>
+    </message>
+    <message>
+        <source>Current pace per mile or kilometer from the bike speed, with the average and maximum pace on the second line (Bike)</source>
+        <translation>Τρέχων ρυθμός ανά μίλι ή χιλιόμετρο από την ταχύτητα του ποδηλάτου, με τον μέσο και τον μέγιστο ρυθμό στη δεύτερη γραμμή (ποδήλατο)</translation>
+    </message>
+    <message>
+        <source>Chart style:</source>
+        <translation>Στυλ γραφήματος:</translation>
+    </message>
+    <message>
+        <source>Minutes shown (all chart tiles):</source>
+        <translation>Λεπτά που εμφανίζονται (όλα τα γραφήματα):</translation>
+    </message>
+    <message>
+        <source>Value and curve</source>
+        <translation>Τιμή και καμπύλη</translation>
+    </message>
+    <message>
+        <source>Full tile chart</source>
+        <translation>Γράφημα σε όλο το πλακίδιο</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Ανενεργό</translation>
     </message>
 </context>
 <context>
