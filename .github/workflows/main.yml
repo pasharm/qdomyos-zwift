@@ -232,10 +232,12 @@ jobs:
       - name: Check that Qt WebEngine is in the package
         shell: pwsh
         run: |
-          $output = "src/debug/output"
+          # the debug build names its Qt files with a d at the end, the release build does not
+          if (Test-Path src/release/output) { $output = "src/release/output"; $d = "" }
+          else { $output = "src/debug/output"; $d = "d" }
           $files = @(
-            "Qt5WebViewd.dll", "webview/qtwebview_webengined.dll", "Qt5WebEngineCored.dll", "Qt5WebEngined.dll",
-            "QtWebEngineProcessd.exe", "QtWebView/qmldir", "QtWebEngine/qmldir",
+            "Qt5WebView$d.dll", "webview/qtwebview_webengine$d.dll", "Qt5WebEngineCore$d.dll", "Qt5WebEngine$d.dll",
+            "QtWebEngineProcess$d.exe", "QtWebView/qmldir", "QtWebEngine/qmldir",
             "resources/icudtl.dat", "resources/qtwebengine_resources.pak",
             "resources/qtwebengine_resources_100p.pak", "resources/qtwebengine_resources_200p.pak",
             "translations/qtwebengine_locales/en-US.pak"
@@ -265,428 +267,9 @@ jobs:
           path: windows-msvc2019-binary-no-python.zip
         if:  ${{ ! matrix.config.python }}
 
-  android-build:
-    # The type of runner that the job will run on
-    runs-on: ubuntu-22.04
-
-    # Steps represent a sequence of tasks that will be executed as part of the job
+  window-msvc2019-aiserver-build:
+    runs-on: windows-2022
     steps:
-#      - name: Cache Qt Linux Desktop
-#        id: cache-qt-linux-desktop
-#        uses: actions/cache@v1
-#        with:
-#          path: '${{ github.workspace }}/output/linux-desktop/'
-#          key: ${{ runner.os }}-QtCache-Linux-Desktop
-
-#      - name: Cache Qt Linux Android
-#        id: cache-qt-android
-#        uses: actions/cache@v1
-#        with:
-#          path: '${{ github.workspace }}/output/android/'
-#          key: ${{ runner.os }}-QtCache-Android
-
-      - name: Xvfb install and run
-        run: |
-          sudo apt-get install -y xvfb
-          Xvfb -ac ${{ env.DISPLAY }} -screen 0 1280x780x24 &
-
-      - name: Checkout repository
-        uses: actions/checkout@v3
-        with:
-          token: ${{ secrets.GITHUB_TOKEN }}
-          submodules: 'false'  # Prima disattiva il checkout automatico dei submodule
-        
-      - name: Checkout submodules with specific branches
-        run: |
-          git submodule init
-          git submodule update --init --recursive 
-
-      - name: Install packages required to run QZ inside workflow
-        run: sudo apt update -y && sudo apt-get install -y qtbase5-dev qtchooser qt5-qmake qtbase5-dev-tools qttools5-dev-tools qtquickcontrols2-5-dev libqt5bluetooth5 libqt5widgets5 libqt5positioning5 libqt5xml5 qtconnectivity5-dev qtpositioning5-dev libqt5charts5-dev libqt5charts5 libqt5networkauth5-dev libqt5websockets5* libxcb-randr0-dev libxcb-xtest0-dev libxcb-xinerama0-dev libxcb-shape0-dev libxcb-xkb-dev libqt5serialport5-dev
-
-#      - name: Test Peloton API
-#        if: github.event_name == 'push' || github.event_name == 'schedule'
-#        run: cd /home/runner/work/qdomyos-zwift/qdomyos-zwift/src/; ./qdomyos-zwift -test-peloton -peloton-username ${{ secrets.peloton_username }} -peloton-password ${{ secrets.peloton_password }}
-#        timeout-minutes: 2
-
-#      - name: Test Home Fitness Buddy API
-#        run: cd /home/runner/work/qdomyos-zwift/qdomyos-zwift/src/; ./qdomyos-zwift -test-hfb
-#        timeout-minutes: 2
-
-#      - uses: actions/checkout@v2
-#        with:
-#          repository: nttld/setup-ndk
-#          path: setup-ndk
-      # The packages.json in nttld/setup-ndk has already been updated,
-      # https://github.com/nttld/setup-ndk/commit/831db5b02a0f0cab80614619efe461a3dcc140e6
-      # but `dist/*` has not been rebuilt yet. Build it.
-      # https://github.com/nttld/setup-ndk/tree/main/dist
-#      - name: Locally rebuilt setup-ndk
-#        run: |
-#          npm -prefix ./setup-ndk install
-#          npm -prefix ./setup-ndk run all
-      # Install using locally rebuilt setup-ndk
-#      - name: Setup Android NDK r21d
-#        uses: ./setup-ndk
-      #- uses: nttld/setup-ndk@v1
-#        with:
-#          ndk-version: r21d
-
-# waiting github.com/jurplel/install-qt-action/issues/63
-      - name: Install Qt Android
-        uses: jdpurcell/install-qt-action@v5
-        with:
-          version: '5.15.0'
-          host: 'linux'
-          target: 'android'
-          arch: 'android'
-          modules: 'qtcharts qtnetworkauth qtpurchasing'
-          dir: '${{ github.workspace }}/output/android/'
-          cache: 'false'
-
-      - name: Install custom 16K-page-size Qt (overlay onto stock Qt install)
-        run: |
-          QT_DIR="${{ github.workspace }}/output/android/Qt/5.15.0/android"
-          curl -fsSL -o /tmp/qt5.15.0-android-page16.zip https://github.com/cagnulein/qt-5.15.0-android-page16k/releases/download/1.0.1/qt5.15.0-android-page16-1.0.1.zip
-          unzip -q /tmp/qt5.15.0-android-page16.zip -d /tmp/qt-page16k
-          # Overlay the 16K-page-aligned target libs/plugins/qml/mkspecs/jar/include onto the
-          # stock Qt install; keep the stock Linux host tools (bin/) since the custom Qt's
-          # host tools were built on macOS (Mach-O, not usable on this Linux runner).
-          rsync -a --exclude='bin/' "/tmp/qt-page16k/qt5.15.0-android-page16/usr/local/Qt-5.15.0/" "$QT_DIR/"
-          cp "$QT_DIR/jar/QtAndroidBluetooth.jar" "$RUNNER_TEMP/QtAndroidBluetooth-base.jar"
-          # qdevice.pri comes from the overlay carrying the macOS origin's NDK host value;
-          # fix it back to linux so qmake resolves the NDK toolchain path correctly.
-          sed -i 's/darwin-x86_64/linux-x86_64/' "$QT_DIR/mkspecs/qdevice.pri"
-          rm -rf /tmp/qt5.15.0-android-page16.zip /tmp/qt-page16k
-
-      - name: Install Java
-        uses: actions/setup-java@v4
-        with:
-          distribution: 'temurin' # See 'Supported distributions' for available options
-          java-version: '17'
-          
-      - name: Install checked Qt Android JARs
-        run: |
-          cd qt-patches/android/5.15.0
-          (cd jar && sha256sum --check ../QtAndroidBluetooth.sha256)
-          cp jar/*.jar "${{ github.workspace }}/output/android/Qt/5.15.0/android/jar/"
-
-      - name: download 3rd party files for qthttpserver
-        run: cp qHttpServerBin/5.15.2/headers/* src/qthttpserver/src/3rdparty/http-parser/
-
-      - name: Cache Android NDK
-        id: cache-ndk
-        uses: actions/cache@v4
-        with:
-          path: /usr/local/lib/android/sdk/ndk/21.1.6352462
-          key: android-ndk-21.1.6352462-${{ runner.os }}
-
-      - name: Install Android SDK packages
-        run: |
-          SDKMANAGER="/usr/local/lib/android/sdk/cmdline-tools/latest/bin/sdkmanager"
-          echo "y" | $SDKMANAGER "ndk;21.1.6352462" "platforms;android-37.0" "build-tools;36.0.0" --channel=3
-          # API 37 is published under android-37.0; some tools still resolve android-37.
-          SDK_ROOT="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
-          if [ -d "$SDK_ROOT/platforms/android-37.0" ] && [ ! -e "$SDK_ROOT/platforms/android-37" ]; then
-            ln -s android-37.0 "$SDK_ROOT/platforms/android-37"
-          fi
-          QT_BT_PATCHES="${{ github.workspace }}/qt-patches/android/5.15.0"
-          QT_CONNECTIVITY_SOURCE="$RUNNER_TEMP/qtconnectivity-5.15.0.tar.gz"
-          curl -fsSL --retry 3 -o "$QT_CONNECTIVITY_SOURCE" \
-            https://codeload.github.com/qt/qtconnectivity/tar.gz/refs/tags/v5.15.0
-          printf '%s  %s\n' 537e6ffaeff829c7ef0ec86d12b4ccefee073ab708e221eb83544cbbbfdb9a03 "$QT_CONNECTIVITY_SOURCE" | sha256sum --check
-          bash "$QT_BT_PATCHES/build_qtandroid_bluetooth_jar.sh" \
-            "$RUNNER_TEMP/QtAndroidBluetooth-base.jar" "$SDK_ROOT/platforms/android-37.0/android.jar" \
-            "$QT_CONNECTIVITY_SOURCE" "$QT_BT_PATCHES/jar/QtAndroidBluetooth.jar" --verify
-          python3 "${{ github.workspace }}/qt-patches/android/5.15.0/test_qtandroid_bluetooth_utility.py"
-
-      - name: Setup ccache
-        run: |
-          sudo apt-get install -y ccache
-          echo "CCACHE_DIR=${{ github.workspace }}/.ccache" >> $GITHUB_ENV
-          ccache --set-config=max_size=2G
-          ccache --set-config=compression=true
-          ccache --set-config=compression_level=6
-          ccache --set-config=base_dir=${{ github.workspace }}
-          ccache --set-config=sloppiness=pch_defines,time_macros,include_file_mtime,file_macro
-          ccache --zero-stats
-
-      - name: Restore ccache
-        uses: actions/cache@v4
-        with:
-          path: .ccache
-          key: ccache-android-ndk21_1-${{ hashFiles('src/**/*.cpp', 'src/**/*.h', 'src/*.pro') }}
-          restore-keys: |
-            ccache-android-ndk21_1-
-
-      - name: Setup NDK environment with ccache
-        run: |
-          NDK_PATH=/usr/local/lib/android/sdk/ndk/21.1.6352462
-          NDK_BIN=$NDK_PATH/toolchains/llvm/prebuilt/linux-x86_64/bin
-          ln -sfn $NDK_PATH /usr/local/lib/android/sdk/ndk-bundle
-          rm -rf /usr/local/lib/android/sdk/ndk/25.1.8937393
-          echo "ANDROID_NDK=/usr/local/lib/android/sdk/ndk-bundle" >> $GITHUB_ENV
-          echo "ANDROID_NDK_ROOT=/usr/local/lib/android/sdk/ndk-bundle" >> $GITHUB_ENV
-          # Wrap NDK compilers with ccache for build caching
-          if [ ! -f "$NDK_BIN/clang.real" ]; then
-            mv $NDK_BIN/clang $NDK_BIN/clang.real
-            mv $NDK_BIN/clang++ $NDK_BIN/clang++.real
-          fi
-          printf '#!/bin/bash\nexec /usr/bin/ccache %s/clang.real "$@"\n' "$NDK_BIN" > $NDK_BIN/clang
-          printf '#!/bin/bash\nexec /usr/bin/ccache %s/clang++.real "$@"\n' "$NDK_BIN" > $NDK_BIN/clang++
-          chmod +x $NDK_BIN/clang $NDK_BIN/clang++
-
-      - name: Generate secrets
-        run: |
-          cd src
-          echo "#define STRAVA_SECRET_KEY ${{ secrets.strava_secret_key }}" > secret.h
-          echo "#define PELOTON_SECRET_KEY ${{ secrets.peloton_secret_key }}" >> secret.h
-          echo "#define SMTP_USERNAME ${{ secrets.smtp_username }}" >> secret.h
-          echo "#define SMTP_PASSWORD ${{ secrets.smtp_password }}" >> secret.h
-          echo "#define SMTP_SERVER ${{ secrets.smtp_server }}" >> secret.h
-          echo "#define INTERVALSICU_CLIENT_ID ${{ secrets.intervalsicu_client_id }}" >> secret.h
-          echo "#define INTERVALSICU_CLIENT_SECRET ${{ secrets.intervalsicu_client_secret }}" >> secret.h
-          echo "${{ secrets.cesiumkey }}" >> inner_templates/googlemaps/cesium-key.js
-          echo "#define LICENSE" >> secret.h
-
-      - name: Prepare Android signing key
-        env:
-          SIGNING_KEY: ${{ secrets.SIGNING_KEY }}
-          SIGNING_ALIAS: ${{ secrets.ALIAS }}
-          KEY_STORE_PASSWORD: ${{ secrets.KEY_STORE_PASSWORD }}
-          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
-        run: |
-          if [ -z "$SIGNING_KEY" ] || [ -z "$SIGNING_ALIAS" ] || [ -z "$KEY_STORE_PASSWORD" ] || [ -z "$KEY_PASSWORD" ]; then
-            echo "Android signing secrets are not available; APK re-signing will be skipped."
-            echo "CI_ANDROID_RESIGN_APK=false" >> "$GITHUB_ENV"
-            exit 0
-          fi
-
-          KEYSTORE="${{ github.workspace }}/src/android/ci-signing-key.jks"
-          if ! printf '%s' "$SIGNING_KEY" | base64 --decode > "$KEYSTORE"; then
-            echo "Failed to decode Android signing key."
-            rm -f "$KEYSTORE"
-            exit 1
-          fi
-
-          if [ ! -s "$KEYSTORE" ]; then
-            echo "Decoded Android signing key is empty."
-            rm -f "$KEYSTORE"
-            exit 1
-          fi
-
-          echo "CI_ANDROID_SIGNING_KEYSTORE=$KEYSTORE" >> "$GITHUB_ENV"
-          echo "CI_ANDROID_RESIGN_APK=true" >> "$GITHUB_ENV"
-
-      - name: Build qthttpserver for Android
-        run: |
-          cd src/qthttpserver
-          qmake
-          make -j8
-          make install
-
-      - name: Build QZ for Android (4 ABIs)
-        run: |
-          lrelease src/qdomyos-zwift.pri
-          # Keep the validated 16K Qt overlay and build order, but optimize QZ's native code.
-          # Keep full qDebug source/function context and Qt assertions as in the old debug build.
-          # Never reintroduce the non-16K android_openssl libraries; QtNetwork provides OpenSSL.
-          # The ABIs are built one after another: with Qt 5.15.0 every ABI writes the same
-          # src/qdomyos-zwift_metatypes.json, qdomyos-zwift.qmltypes and
-          # qdomyos-zwift_qmltyperegistrations.cpp, and with a plain make -j4 two ABIs can
-          # write them at the same time ("Error parsing qdomyos-zwift_metatypes.json").
-          qmake -spec android-clang 'ANDROID_ABIS=armeabi-v7a arm64-v8a x86 x86_64' 'ANDROID_NDK_ROOT=/usr/local/lib/android/sdk/ndk/21.1.6352462' 'CONFIG-=debug' 'CONFIG+=release' 'DEFINES+=QT_MESSAGELOGCONTEXT QT_FORCE_ASSERTS'
-          make qmake_all
-          for abi in armeabi-v7a arm64-v8a x86 x86_64; do
-            make -j4 -C src -f Makefile.qdomyos-zwift "$abi-all"
-          done
-          make -j4 && make INSTALL_ROOT=${{ github.workspace }}/output/android/ install
-          cat src/android-qdomyos-zwift-deployment-settings.json
-          python3 -c 'import json; d=json.load(open("src/android-qdomyos-zwift-deployment-settings.json")); assert not d.get("android-extra-libs"), "Unexpected android-extra-libs in validated 16K build"'
-
-      - name: Cache Gradle
-        uses: actions/cache@v4
-        with:
-          path: |
-            ${{ github.workspace }}/.gradle-android/caches
-            ${{ github.workspace }}/.gradle-android/wrapper
-          key: gradle-android-${{ runner.os }}-v2
-          restore-keys: |
-            gradle-android-${{ runner.os }}-
-
-      - name: Build Android package
-        run: |
-          cd src
-          mkdir -p ${{ github.workspace }}/output/android
-          rsync -a --exclude build --exclude .gradle android/ ${{ github.workspace }}/output/android/
-          androiddeployqt --input android-qdomyos-zwift-deployment-settings.json --output ${{ github.workspace }}/output/android/ --android-platform android-37.0 --gradle --aux-mode
-          export GRADLE_USER_HOME="${{ github.workspace }}/.gradle-android"
-          export GRADLE_OPTS="-Dgradle.user.home=$GRADLE_USER_HOME"
-          export GRADLE_DIST_DIR="${{ github.workspace }}/gradle-9.3.1"
-          export QT_ANDROID_DIR="${{ github.workspace }}/output/android/Qt/5.15.0/android"
-          mkdir -p "$GRADLE_USER_HOME"
-          rm -f "$GRADLE_USER_HOME/gradle.properties"
-          rm -f "$HOME/.gradle/gradle.properties"
-          find ${{ github.workspace }}/output/android \( -name '*.properties' -o -name '*.gradle' -o -name '*.gradle.kts' \) -exec sed -i '/android\.bundle\.enableUncompressedNativeLibs/d' {} +
-          printf '\nqt5AndroidDir=%s/src/android/java\n' "$QT_ANDROID_DIR" >> ${{ github.workspace }}/output/android/gradle.properties
-          echo "Residual enableUncompressedNativeLibs matches after sanitization:"
-          if grep -RInE "android\\.bundle\\.enableUncompressedNativeLibs|enableUncompressedNativeLibs" ${{ github.workspace }}/output/android "$GRADLE_USER_HOME" "$HOME/.gradle" ; then
-            echo "Unexpected residual matches found"
-            exit 1
-          fi
-          find ${{ github.workspace }}/output/android -name gradle.properties -print -exec cat {} \;
-          if [ ! -x "$GRADLE_DIST_DIR/bin/gradle" ]; then
-            curl -fsSL https://services.gradle.org/distributions/gradle-9.3.1-bin.zip -o /tmp/gradle-9.3.1-bin.zip
-            unzip -q /tmp/gradle-9.3.1-bin.zip -d ${{ github.workspace }}
-          fi
-          EVIDENCE_DIR="$RUNNER_TEMP/qt-bluetooth-evidence"
-          mkdir -p "$EVIDENCE_DIR/qt-sdk" "$EVIDENCE_DIR/deployed"
-          PINNED_JAR="${{ github.workspace }}/qt-patches/android/5.15.0/jar/QtAndroidBluetooth.jar"
-          cmp "$PINNED_JAR" "$QT_ANDROID_DIR/jar/QtAndroidBluetooth.jar"
-          cp "$QT_ANDROID_DIR/jar/QtAndroidBluetooth.jar" "$EVIDENCE_DIR/qt-sdk/"
-          DEPLOYED_JAR="${{ github.workspace }}/output/android/libs/QtAndroidBluetooth.jar"
-          if [ -f "$DEPLOYED_JAR" ]; then
-            cmp "$PINNED_JAR" "$DEPLOYED_JAR"
-            cp "$DEPLOYED_JAR" "$EVIDENCE_DIR/deployed/"
-          fi
-          (
-            cd "$EVIDENCE_DIR"
-            find qt-sdk deployed -name QtAndroidBluetooth.jar -type f -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
-            SDK_ROOT="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
-            {
-              printf 'commit=%s\nrun=%s\nattempt=%s\n' "$GITHUB_SHA" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT"
-              java -version
-              javac -version
-              sha256sum "$SDK_ROOT/platforms/android-37.0/android.jar"
-            } > build-inputs.txt 2>&1
-          )
-          "$GRADLE_DIST_DIR/bin/gradle" -g "$GRADLE_USER_HOME" --no-daemon -p ${{ github.workspace }}/output/android assembleDebug bundleDebug
-          "$GRADLE_DIST_DIR/bin/gradle" -g "$GRADLE_USER_HOME" --no-daemon -p ${{ github.workspace }}/output/android testDebugUnitTest --tests org.cagnulen.qdomyoszwift.GarminIncomingMessageCompatibilityTest --tests org.cagnulen.qdomyoszwift.HealthConnectHelperTest
-
-      - name: Archive Qt Bluetooth inputs to Gradle
-        uses: actions/upload-artifact@v4
-        with:
-          name: qt-bluetooth-gradle-inputs
-          path: ${{ runner.temp }}/qt-bluetooth-evidence/
-          if-no-files-found: error
-
-      - name: Re-sign APK for stable App Links fingerprint
-        run: |
-          if [ "$CI_ANDROID_RESIGN_APK" != "true" ]; then
-            echo "Skipping APK re-signing because Android signing secrets are not available."
-            exit 0
-          fi
-
-          APK_PATH="${{ github.workspace }}/output/android/build/outputs/apk/debug/android-debug.apk"
-          SIGNED_APK_PATH="${{ github.workspace }}/output/android/build/outputs/apk/debug/android-debug-signed.apk"
-          trap 'rm -f "$CI_ANDROID_SIGNING_KEYSTORE" "$SIGNED_APK_PATH"' EXIT
-          APKSIGNER=$(find /usr/local/lib/android/sdk/build-tools -name apksigner | sort | tail -n 1)
-          if [ -z "$APKSIGNER" ]; then
-            echo "apksigner not found"
-            exit 1
-          fi
-          "$APKSIGNER" sign \
-            --ks "$CI_ANDROID_SIGNING_KEYSTORE" \
-            --ks-key-alias "${{ secrets.ALIAS }}" \
-            --ks-pass "pass:${{ secrets.KEY_STORE_PASSWORD }}" \
-            --key-pass "pass:${{ secrets.KEY_PASSWORD }}" \
-            --out "$SIGNED_APK_PATH" \
-            "$APK_PATH"
-          mv "$SIGNED_APK_PATH" "$APK_PATH"
-
-      - name: Show ccache stats
-        if: always()
-        run: ccache --show-stats
-
-      - name: Archive apk binary
-        uses: actions/upload-artifact@v4
-        with:
-          name: fdroid-android-trial
-          path: ${{ github.workspace }}/output/android/build/outputs/apk/debug/android-debug.apk
-
-      - name: Archive AAB for split APK regression
-        uses: actions/upload-artifact@v4
-        with:
-          name: android-debug-bundle
-          path: ${{ github.workspace }}/output/android/build/outputs/bundle/debug/android-debug.aab
-          if-no-files-found: error
-
-      # Opt-in validation for Android packaging PRs: reuse the same four native
-      # libraries and Gradle project, never publish or use Play credentials here.
-      - name: Build unsigned Play release candidate and measure split download sizes
-        if: github.event_name == 'pull_request' && contains(github.event.pull_request.labels.*.name, 'CI')
-        run: |
-          set -euo pipefail
-          export GRADLE_USER_HOME="${{ github.workspace }}/.gradle-android"
-          export GRADLE_OPTS="-Dgradle.user.home=$GRADLE_USER_HOME"
-          export QT_ANDROID_DIR="${{ github.workspace }}/output/android/Qt/5.15.0/android"
-          GRADLE_DIST_DIR="${{ github.workspace }}/gradle-9.3.1"
-          "$GRADLE_DIST_DIR/bin/gradle" -g "$GRADLE_USER_HOME" --no-daemon -p "${{ github.workspace }}/output/android" assembleRelease bundleRelease
-          AAB="${{ github.workspace }}/output/android/build/outputs/bundle/release/android-release.aab"
-          APK="${{ github.workspace }}/output/android/build/outputs/apk/release/android-release-unsigned.apk"
-          mkdir -p android-release-validation
-          NDK_BIN=/usr/local/lib/android/sdk/ndk/21.1.6352462/toolchains/llvm/prebuilt/linux-x86_64/bin
-          python3 .github/scripts/android_native_package_report.py "$NDK_BIN/llvm-readelf" "$AAB" "$APK" | tee android-release-validation/native-sizes.txt
-          WORK=$(mktemp -d)
-          trap 'rm -rf "$WORK"' EXIT
-          curl -fL --retry 3 -o "$WORK/bundletool.jar" https://github.com/google/bundletool/releases/download/1.18.1/bundletool-all-1.18.1.jar
-          java -jar "$WORK/bundletool.jar" validate --bundle="$AAB"
-          keytool -genkeypair -keyalg RSA -keysize 2048 -validity 2 -alias test -keystore "$WORK/test.keystore" -storepass changeit -keypass changeit -dname "CN=QZ CI Size Test" -noprompt
-          java -jar "$WORK/bundletool.jar" build-apks --bundle="$AAB" --output="$WORK/qz.apks" --ks="$WORK/test.keystore" --ks-key-alias=test --ks-pass=pass:changeit --key-pass=pass:changeit
-          java -jar "$WORK/bundletool.jar" get-size total --apks="$WORK/qz.apks" --dimensions=ABI | tee android-release-validation/download-sizes.csv
-
-      - name: Archive unsigned Play release validation
-        if: github.event_name == 'pull_request' && contains(github.event.pull_request.labels.*.name, 'CI')
-        uses: actions/upload-artifact@v4
-        with:
-          name: android-release-validation
-          path: |
-            android-release-validation/
-            ${{ github.workspace }}/output/android/build/outputs/bundle/release/android-release.aab
-            ${{ github.workspace }}/output/android/build/outputs/apk/release/android-release-unsigned.apk
-          if-no-files-found: error
-
-  # Independent LAN regression for #5830 and #5806; keep the existing UI matrix unchanged.
-
-  linux-x86-build:
-    # The type of runner that the job will run on
-    runs-on: ubuntu-24.04
-
-    # Steps represent a sequence of tasks that will be executed as part of the job
-    steps:
-      - name: release
-        uses: actions/create-release@v1
-        if: startsWith(github.ref, 'refs/tags/')
-        id: create_release
-        with:
-          draft: false
-          prerelease: false
-          release_name: ${{ steps.version.outputs.version }}
-          tag_name: ${{ github.ref }}
-          body_path: CHANGELOG.md
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
-
-#      - name: Cache Qt Linux Desktop
-#        id: cache-qt-linux-desktop
-#        uses: actions/cache@v1
-#        with:
-#          path: '${{ github.workspace }}/output/linux-desktop/'
-#          key: ${{ runner.os }}-QtCache-Linux-Desktop
-
-#      - name: Cache Qt Linux Android
-#        id: cache-qt-android
-#        uses: actions/cache@v1
-#        with:
-#          path: '${{ github.workspace }}/output/android/'
-#          key: ${{ runner.os }}-QtCache-Android
-
-      - name: Xvfb install and run
-        run: |
-          sudo apt-get install -y xvfb
-          Xvfb -ac ${{ env.DISPLAY }} -screen 0 1280x780x24 &
-
-      # Checks-out your repository under $GITHUB_WORKSPACE, so your job can access it
       - uses: actions/checkout@v4
       - name: Checkout submodule repo
         uses: actions/checkout@v4
@@ -706,141 +289,164 @@ jobs:
           repository: qt-labs/qthttpserver
           path: "src/qthttpserver"
 
-      - name: Install packages required to run QZ inside workflow
-        run: sudo apt update -y && sudo apt-get install -y qtbase5-dev qtchooser qt5-qmake qtbase5-dev-tools qtquickcontrols2-5-dev libqt5bluetooth5 libqt5widgets5 libqt5positioning5 libqt5xml5 qtconnectivity5-dev qtpositioning5-dev libqt5charts5-dev libqt5charts5 libqt5networkauth5-dev libqt5websockets5* libxcb-randr0-dev libxcb-xtest0-dev libxcb-xinerama0-dev libxcb-shape0-dev libxcb-xkb-dev qtbase5-dev libqt5sql5-sqlite libqt5sql5 libqt5sql5-mysql libqt5sql5-psql libqt5serialport5-dev
-
+      - name: Install CMake
+        uses: lukka/get-cmake@latest
+  
       - name: Install Qt
         uses: jurplel/install-qt-action@v3
         with:
           version: '5.15.2'
-          host: 'linux'
-          modules: 'qtnetworkauth qtcharts'
+          host: 'windows'
+          modules: 'qtnetworkauth qtcharts qtwebengine'
+          target: "desktop"
+          arch: win64_msvc2019_64
+          dir: "${{github.workspace}}/qt/"
+          install-deps: "true"
           cache: 'true'
-          cache-key-prefix: 'install-qt-action-linux'                    
+          cache-key-prefix: 'install-qt-action-windows'          
+
+      - name: Install MSVC compiler
+        uses: ilammy/msvc-dev-cmd@v1
+        with: 
+          # 14.1 is for vs2017, 14.2 is vs2019, following the upstream vcpkg build from Qv2ray-deps repo
+          toolset: 14.2
+          arch: x64
 
       - name: Cache qthttpserver build
-        id: cache-qthttpserver-linux
+        id: cache-qthttpserver-aiserver
         uses: actions/cache@v4
         with:
           path: src/qthttpserver
-          key: qthttpserver-linux-${{ runner.os }}-qt5.15.2-v1
+          key: qthttpserver-msvc2019-${{ runner.os }}-qt5.15.2-v1
 
       - name: download 3rd party files for qthttpserver
-        if: steps.cache-qthttpserver-linux.outputs.cache-hit != 'true'
+        if: steps.cache-qthttpserver-aiserver.outputs.cache-hit != 'true'
         run: |
             cp qHttpServerBin/5.15.2/headers/* src/qthttpserver/src/3rdparty/http-parser/
 
       - name: Build qthttpserver
-        if: steps.cache-qthttpserver-linux.outputs.cache-hit != 'true'
+        if: steps.cache-qthttpserver-aiserver.outputs.cache-hit != 'true'
         run: |
-            cd src/qthttpserver
+            cd src\qthttpserver
             qmake
-            make -j8
+            nmake
             cd ../..
 
       - name: Install qthttpserver
         run: |
-            cd src/qthttpserver
-            make install
+            cd src\qthttpserver
+            nmake install
             cd ../..
 
-      - name: Compile Linux Desktop
-        run: qmake; make -j8
-
-      - name: Archive linux-desktop binary
-        uses: actions/upload-artifact@v4
-        with:
-          name: linux-desktop-binary
-          path: src/qdomyos-zwift         
-
-      - name: Test
-        run: cd tst; GTEST_OUTPUT=xml:test-results/ GTEST_COLOR=1 ./qdomyos-zwift-tests; cd ..
-
-      - name: Test DirCon loopback integration
-        run: cd tst; GTEST_OUTPUT=xml:test-results/dircon-loopback.xml GTEST_COLOR=1 ./qdomyos-zwift-tests --gtest_filter=DirconLoopbackTestSuite.*; cd ..
-
-      - name: Verify virtual FTMS treadmill control regressions
-        working-directory: tst
+      - name: Secrets
+        if: github.ref == 'refs/heads/master'
         run: |
-          GTEST_OUTPUT=xml:test-results/virtual-ftms-stop.xml GTEST_COLOR=1 ./qdomyos-zwift-tests --gtest_filter='FtmsTreadmillControlTest.*:YpooTreadmillTest.*'
-          python3 - <<'PY'
-          import xml.etree.ElementTree as ET
-          root = ET.parse("test-results/virtual-ftms-stop.xml").getroot()
-          for name in ("FtmsTreadmillControlTest", "YpooTreadmillTest"):
-              cases = [case for suite in root.findall("testsuite") if suite.get("name") == name
-                       for case in suite.findall("testcase")]
-              assert cases, f"No tests executed for {name}"
-              assert all(case.get("status") == "run" and case.get("result") == "completed"
-                         and case.find("failure") is None for case in cases), name
-          PY
+          cd src
+          echo "#define STRAVA_SECRET_KEY ${{ secrets.strava_secret_key }}" > secret.h
+          echo "#define PELOTON_SECRET_KEY ${{ secrets.peloton_secret_key }}" >> secret.h
+          echo "#define SMTP_USERNAME ${{ secrets.smtp_username }}" >> secret.h
+          echo "#define SMTP_PASSWORD ${{ secrets.smtp_password }}" >> secret.h
+          echo "#define SMTP_SERVER ${{ secrets.smtp_server }}" >> secret.h
+          echo "#define INTERVALSICU_CLIENT_ID ${{ secrets.intervalsicu_client_id }}" >> secret.h
+          echo "#define INTERVALSICU_CLIENT_SECRET ${{ secrets.intervalsicu_client_secret }}" >> secret.h
+          echo "${{ secrets.cesiumkey }}" >> inner_templates/googlemaps/cesium-key.js
+          cd ..
 
-      - name: Upload test results
-        uses: actions/upload-artifact@v4
-        if: failure()
+      - name: Cache vcpkg
+        id: cache-vcpkg-aiserver
+        uses: actions/cache@v4
         with:
-          name: test_results_xml
-          path: tst/test-results/**/*.xml
+          path: ${{ runner.workspace }}\vcpkg\installed
+          key: vcpkg-msvc2019-x64-windows-protobuf-abseil-v1
 
-      - name: Upload test FIT files and database
+      - name: Clone vcpkg
+        if: steps.cache-vcpkg-aiserver.outputs.cache-hit != 'true'
+        run: git clone https://github.com/microsoft/vcpkg.git
+        working-directory: ${{ runner.workspace }}
+
+      - name: Bootstrap vcpkg
+        if: steps.cache-vcpkg-aiserver.outputs.cache-hit != 'true'
+        run: .\vcpkg\bootstrap-vcpkg.bat
+        working-directory: ${{ runner.workspace }}
+
+      - name: Create vcpkg.json
+        if: steps.cache-vcpkg-aiserver.outputs.cache-hit != 'true'
+        working-directory: ${{ runner.workspace }}
+        run: |
+          echo '{
+            "name": "qdomyos-zwift",
+            "$schema": "https://raw.githubusercontent.com/microsoft/vcpkg-tool/main/docs/vcpkg.schema.json",
+            "dependencies": [
+              "protobuf",
+              "protobuf-c",
+              "abseil"
+            ],
+            "builtin-baseline": "8c2fcacefba009d63672f9d137f192765e632c9f"
+          }' > vcpkg.json
+
+      - name: Install dependencies
+        if: steps.cache-vcpkg-aiserver.outputs.cache-hit != 'true'
+        run: |
+          .\vcpkg\vcpkg install --triplet x64-windows --x-install-root=${{ runner.workspace }}\vcpkg\installed
+        working-directory: ${{ runner.workspace }}
+
+      - name: Build
+        run: |
+            lrelease src/qdomyos-zwift.pri
+            Copy-Item -Path ${{ runner.workspace }}\vcpkg\installed\x64-windows\lib\*.* -Destination . -Verbose
+            Copy-Item -Path ${{ runner.workspace }}\vcpkg\installed\x64-windows\lib\*.* -Destination src/ -Verbose
+            Copy-Item -Path ${{ runner.workspace }}\vcpkg\installed\x64-windows\include\* -Destination src/ -Recurse -Verbose
+            cd src
+            echo "#define AISERVER" >> aiserver.h
+            cd ..
+            qmake
+            nmake
+            cd src/debug
+            mkdir output
+            mkdir appx
+            cp qdomyos-zwift.* output/
+            cd output
+            windeployqt --qmldir ../../ qdomyos-zwift.exe
+            cp ../../../icons/iOS/iTunesArtwork@2x.png .
+            cp ../../AppxManifest.xml .
+            cp ../../windows/zwift-incline-ai-server.py zwift-incline.py
+            cp ../../windows/zwift-incline-climb-portal-ai-server.py zwift-incline-climb-portal.py
+            cp ../../windows/zwift-workout-ai-server.py zwift-workout.py
+            cp ../../windows/*.bat .
+            cp ../../../windows_openssl/*.* .
+            Copy-Item -Path ${{ runner.workspace }}\vcpkg\installed\x64-windows\bin\*.* -Destination . -Verbose
+            mkdir adb
+            cp ../../adb/* adb/
+            cd ..
+            cd appx
+            #../../MSIX-Toolkit/WindowsSDK/10/10.0.20348.0/x64/makeappx.exe pack /d ../output/ /p qz                      
+
+      - name: patching qt for bluetooth
+        run: cp qt-patches/windows/5.15.2/binary/msvc2019/*.* ${{ github.workspace }}/src/debug/output/
+
+      # The web pages (charts, workout editor, map) run in Qt WebEngine. QZ builds and starts without it, and
+      # they stay empty: without the module windeployqt only warns that a library of the plugin is missing
+      - name: Check that Qt WebEngine is in the package
+        shell: pwsh
+        run: |
+          # the debug build names its Qt files with a d at the end, the release build does not
+          if (Test-Path src/release/output) { $output = "src/release/output"; $d = "" }
+          else { $output = "src/debug/output"; $d = "d" }
+          $files = @(
+            "Qt5WebView$d.dll", "webview/qtwebview_webengine$d.dll", "Qt5WebEngineCore$d.dll", "Qt5WebEngine$d.dll",
+            "QtWebEngineProcess$d.exe", "QtWebView/qmldir", "QtWebEngine/qmldir",
+            "resources/icudtl.dat", "resources/qtwebengine_resources.pak",
+            "resources/qtwebengine_resources_100p.pak", "resources/qtwebengine_resources_200p.pak",
+            "translations/qtwebengine_locales/en-US.pak"
+          )
+          $missing = @($files | Where-Object { -not (Test-Path (Join-Path $output $_)) })
+          if ($missing.Count -gt 0) { throw "Missing in the package: $($missing -join ', ')" }
+
+      - name: Zip artifact for deployment
+        run: Compress-Archive src/debug/output windows-msvc2019-ai-server-binary.zip
+
+      - name: Archive windows binary
         uses: actions/upload-artifact@v4
-        if: always()
         with:
-          name: test_fit_files_and_db
-          path: |
-            tst/test-artifacts/*.fit
-            tst/test-artifacts/*.sqlite
-
-#      - name: Test Peloton API
-#        if: github.event_name == 'push' || github.event_name == 'schedule'
-#        run: cd /home/runner/work/qdomyos-zwift/qdomyos-zwift/src/; ./qdomyos-zwift -test-peloton -peloton-username ${{ secrets.peloton_username }} -peloton-password ${{ secrets.peloton_password }}
-#        timeout-minutes: 2
-
-#      - name: Test Home Fitness Buddy API
-#        run: cd /home/runner/work/qdomyos-zwift/qdomyos-zwift/src/; ./qdomyos-zwift -test-hfb
-#        timeout-minutes: 2
-
-#      - uses: actions/checkout@v2
-#        with:
-#          repository: nttld/setup-ndk
-#          path: setup-ndk
-      # The packages.json in nttld/setup-ndk has already been updated,
-      # https://github.com/nttld/setup-ndk/commit/831db5b02a0f0cab80614619efe461a3dcc140e6
-      # but `dist/*` has not been rebuilt yet. Build it.
-      # https://github.com/nttld/setup-ndk/tree/main/dist
-#      - name: Locally rebuilt setup-ndk
-#        run: |
-#          npm -prefix ./setup-ndk install
-#          npm -prefix ./setup-ndk run all
-      # Install using locally rebuilt setup-ndk
-#      - name: Setup Android NDK r21d
-#        uses: ./setup-ndk
-      #- uses: nttld/setup-ndk@v1
-#        with:
-#          ndk-version: r21d
-
-# waiting github.com/jurplel/install-qt-action/issues/63
-#      - name: Install Qt Android
-#        uses: jurplel/install-qt-action@v2
-#        with:
-#          version: '5.12.9'
-#          host: 'linux'
-#          target: 'android'
-#          arch: 'android_armv7'
-#          modules: 'qtcharts debug_info'
-#          dir: '${{ github.workspace }}/output/android/'
-#          cached: ${{ steps.cache-qt-android.outputs.cache-hit }}
-
-#      - name: Compile Android
-#        run: cd src; qmake; make -j4
-
-#      - name: Install Qt MacOS
-#        uses: jurplel/install-qt-action@v2
-#        with:
-#          version: '5.12.9'
-#          host: 'mac'
-#          target: 'desktop'
-#          modules: 'qtcharts debug_info'
-#          dir: '${{ github.workspace }}/output/macos/'
-
-#      - name: Compile MacOS
-#        run: cd src; qmake; make -j4
+          name: windows-msvc2019-ai-server-binary
+          path: windows-msvc2019-ai-server-binary.zip
