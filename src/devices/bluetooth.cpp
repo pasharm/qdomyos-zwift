@@ -3162,9 +3162,7 @@ void bluetooth::deviceDiscovered(const QBluetoothDeviceInfo &device) {
                         b.name().toUpper().startsWith(QStringLiteral("FIT-RW-")) || // Sportstech PROwer (e.g. FIT-RW-5500)
                         b.name().toUpper().startsWith(QStringLiteral("YS_R1PLUS")) || // Yesoul R1 Plus
                         b.name().toUpper().startsWith(QStringLiteral("YS_R1_")) ||    // Yesoul R1
-                        b.name().toUpper().startsWith(QStringLiteral("MRK-CRYDN-")) ||
-                        b.name().toUpper().startsWith(QStringLiteral("MRK-R06-")) ||
-						b.name().toUpper().startsWith(QStringLiteral("MRK-R15-")) ||
+                        DeviceRegistry::isMerachFtmsRowerBleName(b.name()) ||
                         (b.name().toUpper().startsWith(QStringLiteral("MRK-R11S-")) && !iconsole_rower) ||
                         b.name().toUpper().startsWith(QStringLiteral("YOROTO-RW-")) ||
                         b.name().toUpper().startsWith(QStringLiteral("SF-RW")) ||

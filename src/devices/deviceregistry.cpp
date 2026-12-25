@@ -23,6 +23,20 @@ bool DeviceRegistry::isKettlerRunBleName(const QString &advertisedName) {
             name.at(4).isDigit());
 }
 
+// Merach rowers for the FTMS driver. R26 is from user logs; R11 and Q3 only from manuals that say to choose FTMS.
+// Not here: R28 and R02 (fitplusrower), R11S (also depends on iconsole_rower). An MRK- name without a rule of its
+// own goes to fitplusbike.
+bool DeviceRegistry::isMerachFtmsRowerBleName(const QString &advertisedName) {
+    static const QStringList prefixes = {QStringLiteral("MRK-CRYDN-"), QStringLiteral("MRK-R06-"),
+                                         QStringLiteral("MRK-R15-"),   QStringLiteral("MRK-R26-"),
+                                         QStringLiteral("MRK-R11-"),   QStringLiteral("MRK-Q3-")};
+    for (const QString &prefix : prefixes) {
+        if (advertisedName.startsWith(prefix, Qt::CaseInsensitive))
+            return true;
+    }
+    return false;
+}
+
 bool DeviceRegistry::toorxBike(const QSettings &settings, bool toorx_ftms) {
     return (settings.value(QZSettings::toorx_bike, QZSettings::default_toorx_bike).toBool() ||
             settings.value(QZSettings::jll_IC400_bike, QZSettings::default_jll_IC400_bike).toBool() ||
@@ -849,9 +863,7 @@ const std::vector<DeviceRegistry::Entry> &DeviceRegistry::entries() {
                      c.upperName.startsWith(QStringLiteral("FIT-RW-")) ||
                      c.upperName.startsWith(QStringLiteral("YS_R1PLUS")) ||
                      c.upperName.startsWith(QStringLiteral("YS_R1_")) ||
-                     c.upperName.startsWith(QStringLiteral("MRK-CRYDN-")) ||
-                     c.upperName.startsWith(QStringLiteral("MRK-R06-")) ||
-                     c.upperName.startsWith(QStringLiteral("MRK-R15-")) ||
+                     isMerachFtmsRowerBleName(c.name) ||
                      (c.upperName.startsWith(QStringLiteral("MRK-R11S-")) && !c.iconsole_rower) ||
                      c.upperName.startsWith(QStringLiteral("YOROTO-RW-")) ||
                      c.upperName.startsWith(QStringLiteral("SF-RW")) ||

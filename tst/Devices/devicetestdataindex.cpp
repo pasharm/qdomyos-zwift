@@ -422,22 +422,64 @@ void DeviceTestDataIndex::Initialize() {
     // debug-Wed_Sep_9_22_16_00_2026.log.txt reported MRK-R28-6B51.
     RegisterNewDeviceTestData(DeviceIndex::FitPlusRower_MRK_R28)
         ->expectDevice<fitplusrower>()
-        ->acceptDeviceName("MRK-R28-6B51", DeviceNameComparison::Exact);
+        ->acceptDeviceName("MRK-R28-6B51", DeviceNameComparison::IgnoreCase)
+        ->configureSettingsWith([](const DeviceDiscoveryInfo &info, bool enable,
+                                   std::vector<DeviceDiscoveryInfo> &configurations) {
+            if (enable)
+                configurations.push_back(info);
+        });
 
     // FitPlus Rower - Merach R02 (observed BLE name in the support log)
     RegisterNewDeviceTestData(DeviceIndex::FitPlusRower_MRK_R02)
         ->expectDevice<fitplusrower>()
-        ->acceptDeviceName("MRK-R02-73C2", DeviceNameComparison::Exact);
+        ->acceptDeviceName("MRK-R02-73C2", DeviceNameComparison::IgnoreCase)
+        ->configureSettingsWith([](const DeviceDiscoveryInfo &info, bool enable,
+                                   std::vector<DeviceDiscoveryInfo> &configurations) {
+            if (enable)
+                configurations.push_back(info);
+        });
 
     // FitPlus MRK
     RegisterNewDeviceTestData(DeviceIndex::FitPlusBike_MRK_NoSettings)
         ->expectDevice<fitplusbike>()
         ->acceptDeviceName("MRK-", DeviceNameComparison::StartsWith)
+        ->acceptDeviceName("MRK-S02-0B8D", DeviceNameComparison::Exact)
         ->rejectDeviceName("MRK-R28-", DeviceNameComparison::StartsWithIgnoreCase)
         ->rejectDeviceName("MRK-R02-", DeviceNameComparison::StartsWithIgnoreCase)
+        ->rejectDeviceName("MRK-R26-", DeviceNameComparison::StartsWithIgnoreCase)
+        ->configureSettingsWith([](const DeviceDiscoveryInfo &info, bool enable,
+                                   std::vector<DeviceDiscoveryInfo> &configurations) {
+            if (enable)
+                configurations.push_back(info);
+        })
         ->excluding<ftmsbike>()
         ->excluding<fitplusrower>()
         ->excluding<snodebike>();
+
+    // Merach FTMS rowers
+    RegisterNewDeviceTestData(DeviceIndex::FTMSRower_MRK)
+        ->expectDevice<ftmsrower>()
+        ->acceptDeviceNames({"MRK-R26-CC9F", "MRK-R11-", "MRK-Q3-", "MRK-CRYDN-1876", "MRK-R06-BDB1",
+                             "MRK-R15-0830", "MRK-R11S-1176"},
+                            DeviceNameComparison::StartsWithIgnoreCase)
+        ->rejectDeviceName("MRK-S02-0B8D", DeviceNameComparison::StartsWithIgnoreCase)  // bikes
+        ->rejectDeviceName("MRK-S28-3D4F", DeviceNameComparison::StartsWithIgnoreCase)
+        ->rejectDeviceName("MRK-E27-", DeviceNameComparison::StartsWithIgnoreCase)      // elliptical
+        ->rejectDeviceName("MRK-R28-6B51", DeviceNameComparison::StartsWithIgnoreCase)  // fitplusrower
+        ->rejectDeviceName("MRK-R26", DeviceNameComparison::StartsWithIgnoreCase)       // no dash after the model
+        ->configureSettingsWith([](const DeviceDiscoveryInfo &info, bool enable,
+                                   std::vector<DeviceDiscoveryInfo> &configurations) {
+            if (enable) {
+                configurations.push_back(info);
+                return;
+            }
+            // chosen by name as an FTMS bike or treadmill: not opened as a rower
+            for (const QString &key : {QZSettings::ftms_bike, QZSettings::ftms_treadmill}) {
+                DeviceDiscoveryInfo chosen(info);
+                chosen.setValue(key, info.DeviceName());
+                configurations.push_back(chosen);
+            }
+        });
 
     // FitShow FS
     RegisterNewDeviceTestData(DeviceIndex::FitShowFS)
