@@ -117,6 +117,9 @@ class DirconProcessor : public QObject {
     // the Bluetooth icon no longer restarts DirCon. Returns how many there are: 0 means DirCon is off.
     static int restartAll();
     bool hasClients() const { return !clientsMap.isEmpty(); }
+    int clientsCount() const { return clientsMap.size(); }
+    bool isListening() const { return server && server->isListening(); }
+    const QString &name() const { return serverName; }
   private slots:
     void tcpDataAvailable();
     void tcpDisconnected();
