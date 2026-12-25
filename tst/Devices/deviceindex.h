@@ -164,6 +164,7 @@ public:
     DEFINE_DEVICE(SoleFTMSEllipticalModels, "Sole FTMS Elliptical Models");
     DEFINE_DEVICE(SoleFTMSBikeModels, "Sole FTMS Bike Models");
     DEFINE_DEVICE(SoleFTMSRower, "Sole FTMS Rower");
+    DEFINE_DEVICE(SperaxTreadmill, "Sperax Treadmill");
     DEFINE_DEVICE(SpiritTreadmill, "Spirit Treadmill");
     DEFINE_DEVICE(SportsPlusBike, "Sports Plus Bike");
     DEFINE_DEVICE(SportsPlusRower, "Sports Plus Rower");

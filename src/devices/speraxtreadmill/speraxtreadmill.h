@@ -46,6 +46,10 @@ class speraxtreadmill : public treadmill {
     // any other packet.
     static QByteArray statusFrame(const QByteArray &packet);
 
+    // The P3 Max belt command "run" at this speed (km/h x 10), with the incline of the last status: the command
+    // always carries both. Empty while there is no status, because the incline is not known yet.
+    static QByteArray p3MaxRunFrame(int speed, const QByteArray &lastStatus);
+
   private:
     double GetSpeedFromPacket(const QByteArray &packet);
     double GetInclinationFromPacket(const QByteArray &packet);
@@ -73,6 +77,7 @@ class speraxtreadmill : public treadmill {
 
     bool initDone = false;
     bool initRequest = false;
+    bool p3Max = false;
 
 #ifdef Q_OS_IOS
     lockscreen *h = 0;

@@ -1439,6 +1439,29 @@ void DeviceTestDataIndex::Initialize() {
         ->acceptDeviceName("E35", DeviceNameComparison::StartsWithIgnoreCase)
         ->configureSettingsWith(QBluetoothUuid((quint16)0x1826), false);
 
+    // Sperax treadmills with the F5..FA protocol; F1 and RM-01 are FTMS (horizontreadmill)
+    RegisterNewDeviceTestData(DeviceIndex::SperaxTreadmill)
+        ->expectDevice<speraxtreadmill>()
+        ->acceptDeviceNames({"SPERAX_RM01", "SPERAX_RM-02", "SPERAX_P3MAX"}, DeviceNameComparison::StartsWithIgnoreCase)
+        ->rejectDeviceName("SPERAX_F1", DeviceNameComparison::StartsWithIgnoreCase)
+        ->rejectDeviceName("SPERAX_RM-01", DeviceNameComparison::StartsWithIgnoreCase)
+        ->rejectDeviceName("SPERAX_P3PRO", DeviceNameComparison::StartsWithIgnoreCase)
+        ->configureSettingsWith([](const DeviceDiscoveryInfo &info, bool enable,
+                                   std::vector<DeviceDiscoveryInfo> &configurations) {
+            if (enable) {
+                configurations.push_back(info);
+                return;
+            }
+            // a P3 Max chosen by name in an FTMS setting keeps that choice
+            if (!info.DeviceName().startsWith("SPERAX_P3MAX", Qt::CaseInsensitive))
+                return;
+            for (const QString &key : {QZSettings::ftms_treadmill, QZSettings::ftms_bike}) {
+                DeviceDiscoveryInfo chosen(info);
+                chosen.setValue(key, info.DeviceName());
+                configurations.push_back(chosen);
+            }
+        });
+
     // Sole F80 Treadmill
     RegisterNewDeviceTestData(DeviceIndex::SoleF80Treadmill)
         ->expectDevice<solef80treadmill>()        

@@ -23,6 +23,14 @@ bool DeviceRegistry::isKettlerRunBleName(const QString &advertisedName) {
             name.at(4).isDigit());
 }
 
+// The P3 Max has no FTMS service, but a machine the user chose by name in an FTMS setting stays with that choice.
+bool DeviceRegistry::isSperaxBleName(const QString &advertisedName, const QStringList &ftmsChoices) {
+    return advertisedName.startsWith(QStringLiteral("SPERAX_RM01"), Qt::CaseInsensitive) ||
+           advertisedName.startsWith(QStringLiteral("SPERAX_RM-02"), Qt::CaseInsensitive) ||
+           (advertisedName.startsWith(QStringLiteral("SPERAX_P3MAX"), Qt::CaseInsensitive) &&
+            !ftmsChoices.contains(advertisedName, Qt::CaseInsensitive));
+}
+
 bool DeviceRegistry::toorxBike(const QSettings &settings, bool toorx_ftms) {
     return (settings.value(QZSettings::toorx_bike, QZSettings::default_toorx_bike).toBool() ||
             settings.value(QZSettings::jll_IC400_bike, QZSettings::default_jll_IC400_bike).toBool() ||
@@ -420,8 +428,7 @@ const std::vector<DeviceRegistry::Entry> &DeviceRegistry::entries() {
                     c.ftms_treadmill.contains(QZSettings::default_ftms_treadmill);
          }},
         {QStringLiteral("speraxtreadmill"), TREADMILL, [](const Context &c) {
-             return (c.upperName.startsWith(QStringLiteral("SPERAX_RM01")) ||
-                     c.upperName.startsWith(QStringLiteral("SPERAX_RM-02")));
+             return isSperaxBleName(c.name, {c.ftms_treadmill, c.ftms_bike, c.ftms_rower, c.ftms_elliptical});
          }},
         {QStringLiteral("lifefitnesstreadmill"), TREADMILL, [](const Context &c) {
              return (c.upperName.startsWith(QStringLiteral("LF")) && (c.name.length() == 18 || c.name.length() == 15));

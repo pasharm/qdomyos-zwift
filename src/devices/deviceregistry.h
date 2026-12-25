@@ -7,6 +7,7 @@
 #include <QBluetoothUuid>
 #include <QSettings>
 #include <QString>
+#include <QStringList>
 
 #include <functional>
 #include <vector>
@@ -102,6 +103,9 @@ class DeviceRegistry {
 
     /** @brief A Kettler RUN treadmill's advertised name: RUN 7, or RUN and two digits, with an optional space. */
     static bool isKettlerRunBleName(const QString &advertisedName);
+
+    /** @brief A Sperax treadmill of the F5..FA protocol; P3 Max only if not chosen in an FTMS setting (ftmsChoices). */
+    static bool isSperaxBleName(const QString &advertisedName, const QStringList &ftmsChoices);
 
     /** @brief A Toorx protocol bike chosen in the settings (toorx_bike or one of its models), unless toorx_ftms. */
     static bool toorxBike(const QSettings &settings, bool toorx_ftms);

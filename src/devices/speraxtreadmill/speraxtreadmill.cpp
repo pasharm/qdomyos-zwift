@@ -75,7 +75,48 @@ void speraxtreadmill::writeCharacteristic(const QLowEnergyCharacteristic charact
     }
 }
 
+QByteArray speraxtreadmill::p3MaxRunFrame(int speed, const QByteArray &lastStatus) {
+    if (lastStatus.isEmpty())
+        return QByteArray();
+
+    // whatever the belt state: after a pause sent by the vendor app the console reports 0 here
+    const int incline = qBound(0, (int)(uint8_t)lastStatus.at(18), 10);
+    QByteArray frame;
+    for (int b : {0xf5, 0x0a, 0x00, 0x15, 0x01, speed, incline})
+        frame.append((char)b);
+
+    // CRC-16, reflected polynomial 0xA327, init 0xFFFF, over the bytes before the stuffing, low byte first
+    uint16_t crc = 0xffff;
+    for (int i = 0; i < frame.length(); i++) {
+        crc ^= (uint8_t)frame.at(i);
+        for (int bit = 0; bit < 8; bit++)
+            crc = (crc & 1) ? (crc >> 1) ^ 0xa327 : crc >> 1;
+    }
+
+    // speed and incline are always below 0xF0, so only the checksum can need the stuffing
+    for (int b : {crc & 0xff, crc >> 8}) {
+        if (b >= 0xf0) {
+            frame.append((char)0xf0);
+            b &= 0x0f;
+        }
+        frame.append((char)b);
+    }
+    frame.append((char)0xfa);
+    frame[1] = (char)frame.length();
+    return frame;
+}
+
 void speraxtreadmill::forceSpeed(double requestSpeed) {
+    if (p3Max) {
+        if (requestSpeed <= 0)
+            return;
+        // the range in the hello response of the console; only km/h was seen in the captures
+        QByteArray frame = p3MaxRunFrame(qBound(5, qRound(requestSpeed * 10.0), 120), lastPacket);
+        writeCharacteristic(gattWriteCharacteristic, (uint8_t *)frame.data(), frame.length(),
+                            QStringLiteral("forceSpeed speed=") + QString::number(requestSpeed), false, false);
+        return;
+    }
+
     // Convert km/h to internal speed value (multiply by 10 and convert to integer)
     int speedValue = static_cast<int>(requestSpeed * 10);
 
@@ -579,7 +620,15 @@ void speraxtreadmill::update() {
         update_metrics(true, watts(settings.value(QZSettings::weight, QZSettings::default_weight).toFloat()));
 
         {
-            if (requestSpeed != -1) {
+            // The incline of the P3 Max is not known before its first status: speed and start wait for it, a stop
+            // does not, and it cancels them.
+            const bool waitStatus = p3Max && lastPacket.isEmpty();
+            if (waitStatus && requestStop != -1) {
+                requestSpeed = -1;
+                requestStart = -1;
+            }
+
+            if (requestSpeed != -1 && !waitStatus) {
                 if (requestSpeed != currentSpeed().value() && requestSpeed >= 0 && requestSpeed <= 22) {
                     emit debug(QStringLiteral("writing speed ") + QString::number(requestSpeed));
                     forceSpeed(requestSpeed);
@@ -596,7 +645,7 @@ void speraxtreadmill::update() {
                 }
                 requestInclination = -100;
             }
-            else if (requestStart != -1) {
+            else if (requestStart != -1 && !waitStatus) {
                 emit debug(QStringLiteral("starting..."));
                 if (lastSpeed == 0.0) {
 
@@ -607,7 +656,15 @@ void speraxtreadmill::update() {
                 emit tapeStarted();
 
                 uint8_t start[] = {0xf5, 0x0a, 0x00, 0x15, 0x01, 0x02, 0x00, 0xbe, 0x98, 0xfa};
-                writeCharacteristic(gattWriteCharacteristic, start, sizeof(start), QStringLiteral("start"), false, false);
+                if (p3Max) {
+                    // the same command, with the incline
+                    QByteArray frame = p3MaxRunFrame(2, lastPacket);
+                    writeCharacteristic(gattWriteCharacteristic, (uint8_t *)frame.data(), frame.length(),
+                                        QStringLiteral("start"), false, false);
+                } else {
+                    writeCharacteristic(gattWriteCharacteristic, start, sizeof(start), QStringLiteral("start"), false,
+                                        false);
+                }
             }
             else if (requestStop != -1) {
                 emit debug(QStringLiteral("stopping... ") + paused);              
@@ -666,7 +723,7 @@ void speraxtreadmill::characteristicChanged(const QLowEnergyCharacteristic &char
     // lastState = value.at(0);
 
     double speed = GetSpeedFromPacket(value);
-    double incline = 0;
+    double incline = GetInclinationFromPacket(value);
     StepCount = (double)((uint8_t)value.at(16)) + (((double)(uint8_t)value.at(15)) * 256.0);
     qDebug() << "Current Step: " << StepCount.value();
 
@@ -768,16 +825,26 @@ double speraxtreadmill::GetSpeedFromPacket(const QByteArray &packet) {
 
 double speraxtreadmill::GetInclinationFromPacket(const QByteArray &packet) {
 
-    return 0;
+    return p3Max ? (uint8_t)packet.at(18) : 0;
 }
 
 void speraxtreadmill::btinit(bool startTape) {
     uint8_t initData1[] = {0xf5, 0x07, 0x00, 0x01, 0x26, 0xd8, 0xfa};
     uint8_t initData2[] = {0xf5, 0x09, 0x00, 0x13, 0x01, 0x00, 0x89, 0xb8, 0xfa};
 
+    // a status of the previous connection may be outdated
+    lastPacket.clear();
+    // a speed or a start asked before the connection was lost must not start the belt now; a stop is kept
+    if (p3Max) {
+        requestSpeed = -1;
+        requestStart = -1;
+    }
+
     writeCharacteristic(gattWriteCharacteristic, initData1, sizeof(initData1), QStringLiteral("init"), false, false);
     writeCharacteristic(gattWriteCharacteristic, initData1, sizeof(initData1), QStringLiteral("init"), false, false);
-    writeCharacteristic(gattWriteCharacteristic, initData2, sizeof(initData2), QStringLiteral("init"), false, false);
+    // command 0x13 is in none of the P3 Max captures of the vendor app
+    if (!p3Max)
+        writeCharacteristic(gattWriteCharacteristic, initData2, sizeof(initData2), QStringLiteral("init"), false, false);
 
 
     if (startTape) {
@@ -879,6 +946,7 @@ void speraxtreadmill::deviceDiscovered(const QBluetoothDeviceInfo &device) {
     {
 
         bluetoothDevice = device;
+        p3Max = device.name().startsWith(QStringLiteral("SPERAX_P3MAX"), Qt::CaseInsensitive);
         m_control = QLowEnergyController::createCentral(bluetoothDevice, this);
         connect(m_control, &QLowEnergyController::serviceDiscovered, this, &speraxtreadmill::serviceDiscovered);
         connect(m_control, &QLowEnergyController::discoveryFinished, this, &speraxtreadmill::serviceScanDone);
