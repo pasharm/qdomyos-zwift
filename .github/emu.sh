@@ -11,6 +11,8 @@
 #   h3 horizontal, classic: landscape and back while minimized, opened in both
 #   h4 horizontal, classic: minimized for 7 min (Chromium freezes a hidden page after 1-5 min), then the question
 #   h5 horizontal, classic, three buttons: limits only
+#   h6, h7 below API 30, instead of h1-h5 (no gesture navigation, no page): the window opens, minimized by the
+#      button, a touch under it reaches Settings, dragged to the left edge, opened at the same frame, dropped on the "x"
 . .github/lib.sh
 . .github/qz.sh
 
@@ -299,8 +301,63 @@ limits_case() {
   limits "$1"
 }
 
+# old_case <case> <key=value ...>: Android older than 11
+old_case() {
+  local c=$1 i rest after w h x y wx wy ww wh sw sh tx ty f0 f1 t
+  window_at 40 700 || return 1
+  # shellcheck disable=SC2086
+  start_case "$c" $CONF_D "${@:2}" || return 1
+  for i in 1 2 3 4 5 6 7 8 9 10 11 12; do [ -n "$(get window)" ] && break; emu_sleep 2; done
+  adb shell am force-stop com.android.settings < /dev/null
+  adb shell am start -a android.settings.SETTINGS < /dev/null > /dev/null 2>&1
+  emu_sleep 6
+  rest=$(get window)
+  say "   $c: at rest $(all)"
+  snap "$c-1-rest"
+  if [ -z "$rest" ]; then
+    adb shell dumpsys window windows < /dev/null > "$c-windows.txt"
+    fail "$c: no floating window"
+    return 1
+  fi
+  read -r _ ww wh wx wy _ <<< "$rest"
+  minimize "$c" || return 1
+  snap "$c-2-bubble"
+  case "$(get window)" in *"alpha=0.0 touch=no"*) ok "$c" "minimized: $(all)" ;;
+    *) fail "check $c: the minimized window: $(all)" ;; esac
+  # to the left edge, low; the place of the "x" is looked up during the drag
+  read -r sw sh <<< "$(frame_wh)"
+  read -r _ w h x y _ <<< "$(get bubble)"
+  adb shell input swipe $((x + w / 2)) $((y + h / 2)) $((w / 2)) $((sh / 2 + 200)) 4000 < /dev/null &  # emu-check: ok the overlay frames are compared
+  sleep 2; t=$(get target); wait $!
+  emu_sleep 2
+  read -r _ w h x y _ <<< "$(get bubble)"
+  if [ -n "${x:-}" ] && [ "$x" -ge 0 ] && [ "$x" -le "$(dp 8)" ] && [ "$y" -ge 0 ] && [ $((y + h)) -le "$sh" ]; then
+    ok "$c" "dragged to the left edge: $(get bubble), the x during the drag: $t"
+  else fail "check $c: dragged to the left: $(all)"; fi
+  # a touch under the transparent window, right of the bubble
+  read -r tx ty <<< "$(row_under $((wx + ww / 3)) "$wy" $((wx + ww)) $((wy + wh)))"
+  if [ -n "${ty:-}" ]; then
+    f0=$(focus); touch_at "$tx" "$ty"; emu_sleep 2; f1=$(focus); snap "$c-3-under"
+    if [ "$f0" != "$f1" ]; then ok "$c" "the touch at $tx,$ty reached Settings: $f0 -> $f1"
+    else fail "check $c: the touch at $tx,$ty did not reach Settings: $f0"; fi
+  else fail "$c: no row of Settings under the window"; fi
+  expand "$c" || return 1
+  emu_sleep 7
+  after=$(get window); snap "$c-4-expanded"
+  if [ "$after" = "$rest" ]; then ok "$c" "expanded: $after"; else fail "check $c: expanded $after, before $rest"; fi
+  minimize "$c" || return 1
+  read -r _ w h x y _ <<< "$(get bubble)"
+  read -r _ tx ty wx wy _ <<< "$t"
+  [ -n "${wy:-}" ] || { fail "$c: the x was not seen during the drag"; return 1; }
+  adb shell input swipe $((x + w / 2)) $((y + h / 2)) $((wx + tx / 2)) $((wy + ty / 2)) 3000 < /dev/null &  # emu-check: ok the drop on the x is checked by the overlays
+  sleep 2.2; snap "$c-5-target"; wait $!
+  emu_sleep 4
+  if [ -z "$(all)" ] && tail -n 20000 full_logcat.txt | grep -a -q 'Floating window closed from its bubble' &&
+    [ -n "$(adb shell pidof "$PKG" < /dev/null | tr -d '\r')" ]; then ok "$c" "dropped on the x: closed, no overlay is left, QZ runs"
+  else fail "check $c: dropped on the x: $(all)"; snap "$c-5-left"; fi
+}
+
 emu_init
-[ "${EMU_API:-0}" -ge 30 ] || proves_nothing "API $EMU_API: this scenario is for API 30+"
 node -e 'process.exit(typeof WebSocket === "function" ? 0 : 1)' || proves_nothing "node $(node --version) has no WebSocket"
 DEN=$(adb shell wm density < /dev/null | tr -d '\r' | tail -n 1 | grep -o '[0-9]*$')
 case "$DEN" in ''|*[!0-9]*) proves_nothing "no density: '$DEN'" ;; esac
@@ -315,6 +372,15 @@ for side in h; do
   adb shell settings put secure secure_overlay_settings 1 < /dev/null
   [ "$(adb shell settings get secure secure_overlay_settings < /dev/null | tr -d "[:space:]")" = 1 ] ||
     proves_nothing "secure_overlay_settings not written"
+  if [ "${EMU_API:-0}" -lt 30 ]; then
+    # shellcheck disable=SC2086
+    {
+      old_case "${side}6" $H ui_modern=false
+      old_case "${side}7" $V ui_modern=true
+    }
+    adb shell am force-stop "$PKG" < /dev/null > /dev/null 2>&1
+    continue
+  fi
   nav_mode gesture || proves_nothing "no gesture navigation"
   # shellcheck disable=SC2086
   {

@@ -6,6 +6,21 @@ python overlays.py <density dpi>
 import sys
 
 PACKAGE = "org.cagnulen.qdomyoszwift"
+# below API 26 the window is a TYPE_TOAST (2005) one, FloatingWindowGFG LAYOUT_TYPE; the number or the name, by API
+TYPES = ("APPLICATION_OVERLAY", "2038", "TOAST", "2005")
+
+
+def word(text, key):
+    """the value after key up to a space or a brace, "" without the key"""
+    return text.split(key, 1)[1].split()[0].rstrip("}") if key in text else ""
+
+
+def not_touchable(attrs):
+    """FLAG_NOT_TOUCHABLE 0x10: by name, or in the hex flags of the old dumps (fl=#1000118)"""
+    flags = word(attrs, " fl=#")
+    return bool(int(flags, 16) & 0x10) if flags else "NOT_TOUCHABLE" in attrs
+
+
 side = round(64 * int(sys.argv[1]) / 160)
 blocks, current = [], []
 for line in sys.stdin.read().splitlines():
@@ -17,7 +32,7 @@ blocks.append(current)
 found = []
 for block in blocks:
     text = "\n".join(block)
-    if PACKAGE not in text or "ty=APPLICATION_OVERLAY" not in text:
+    if PACKAGE not in text or word(text, " ty=") not in TYPES:
         continue
     frame = None
     for mark in ("mFrame=[", " frame=["):
@@ -29,9 +44,9 @@ for block in blocks:
             frame = (x2 - x1, y2 - y1, x1, y1)
     if frame is None:
         continue
-    attrs = text.split("mAttrs={", 1)[1].split("Requested ", 1)[0]
-    alpha = attrs.split("alpha=", 1)[1].split()[0].rstrip("}") if "alpha=" in attrs else "1.0"
-    touch = "NOT_TOUCHABLE" not in attrs
+    attrs = text.split("mAttrs=", 1)[1].split("Requested ", 1)[0]
+    alpha = word(attrs, " alpha=") or "1.0"
+    touch = not not_touchable(attrs)
     small = frame[0] == side and frame[1] == side
     kind = "window" if not small else ("bubble" if touch else "target")
     shown = "yes" if "isOnScreen=true" in text else "no"
