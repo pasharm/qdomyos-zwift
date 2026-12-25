@@ -866,6 +866,26 @@ void DeviceTestDataIndex::Initialize() {
                 configurations.push_back(info);
         });
 
+    // Merach UltraWalk W60, not taken when the user chose it as another FTMS machine.
+    RegisterNewDeviceTestData(DeviceIndex::HorizonTreadmill_MerachW60)
+        ->expectDevice<horizontreadmill>()
+        ->acceptDeviceNames({"MR-W60.2-", "MR-W60.4-"}, DeviceNameComparison::StartsWithIgnoreCase)
+        ->acceptDeviceName("MR-W60.2-0093", DeviceNameComparison::IgnoreCase)
+        ->rejectDeviceName("MR-W60", DeviceNameComparison::IgnoreCase)
+        ->rejectDeviceName("W60.2-0093_Audio", DeviceNameComparison::IgnoreCase) // its audio module
+        ->configureSettingsWith([](const DeviceDiscoveryInfo &info, bool enable,
+                                   std::vector<DeviceDiscoveryInfo> &configurations) {
+            if (enable) {
+                configurations.push_back(info);
+                return;
+            }
+            for (const QString &key : {QZSettings::ftms_bike, QZSettings::ftms_rower, QZSettings::ftms_elliptical}) {
+                DeviceDiscoveryInfo chosen(info);
+                chosen.setValue(key, info.DeviceName());
+                configurations.push_back(chosen);
+            }
+        });
+
     // Horizon Treadmill (Toorx)
     RegisterNewDeviceTestData(DeviceIndex::HorizonTreadmill_Toorx)
         ->expectDevice<horizontreadmill>()        

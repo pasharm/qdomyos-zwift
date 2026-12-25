@@ -74,6 +74,7 @@ SOURCES += \
         Devices/TestParagonXTelemetry.cpp \
         Devices/TestHorizonT20204.cpp \
         Devices/TestHorizonTreadmillHeartRate.cpp \
+        Devices/TestMerachW60.cpp \
         Devices/TestTreadmillHeartRate.cpp \
         Devices/TestTreadmillCadence.cpp \
         Devices/TestTrxAppGateUsBellipticalParser.cpp \

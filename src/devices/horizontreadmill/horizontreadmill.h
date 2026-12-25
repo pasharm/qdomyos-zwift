@@ -71,6 +71,7 @@ class horizontreadmill : public treadmill {
     // cannot be created without a controller.
     friend class HorizonTreadmillHeartRateTestAccess;
     friend class HorizonT20204TestAccess;
+    friend class MerachW60TestAccess;
     friend class TreadmillCadenceTestAccess;
     void processCharacteristic(const QBluetoothUuid &uuid, const QByteArray &newValue);
 
@@ -194,6 +195,7 @@ class horizontreadmill : public treadmill {
     bool WT_TREADMILL = false;
     bool THERUN_T15 = false;
     bool MERACH_TREADMILL = false;
+    bool MERACH_W60 = false;
 
     void testProfileCRC();
     void updateProfileCRC();

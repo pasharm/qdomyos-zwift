@@ -23,6 +23,18 @@ bool DeviceRegistry::isKettlerRunBleName(const QString &advertisedName) {
             name.at(4).isDigit());
 }
 
+// MR-W60.2-0093 is an observed name. MR-W60.4- comes from the name list of a phone app only.
+bool DeviceRegistry::isMerachW60BleName(const QString &advertisedName) {
+    return advertisedName.startsWith(QStringLiteral("MR-W60."), Qt::CaseInsensitive);
+}
+
+bool DeviceRegistry::isMerachW60Treadmill(const QString &advertisedName, const QString &ftmsBike,
+                                          const QString &ftmsRower, const QString &ftmsElliptical) {
+    return isMerachW60BleName(advertisedName) && advertisedName.compare(ftmsBike, Qt::CaseInsensitive) &&
+           advertisedName.compare(ftmsRower, Qt::CaseInsensitive) &&
+           advertisedName.compare(ftmsElliptical, Qt::CaseInsensitive);
+}
+
 bool DeviceRegistry::toorxBike(const QSettings &settings, bool toorx_ftms) {
     return (settings.value(QZSettings::toorx_bike, QZSettings::default_toorx_bike).toBool() ||
             settings.value(QZSettings::jll_IC400_bike, QZSettings::default_jll_IC400_bike).toBool() ||
@@ -508,6 +520,7 @@ const std::vector<DeviceRegistry::Entry> &DeviceRegistry::entries() {
                      c.upperName.startsWith(QStringLiteral("TRUE 1000")) || (c.upperName.startsWith("SCHWINN 810")) ||
                      (c.upperName.startsWith("URTM")) || (c.upperName.startsWith("SYWP")) ||
                      (c.upperName.startsWith("SCHWINN 510T")) || (c.upperName.startsWith("MRK-T")) ||
+                     isMerachW60Treadmill(c.name, c.ftms_bike, c.ftms_rower, c.ftms_elliptical) ||
                      (c.upperName.startsWith("SF-T")) || c.upperName.startsWith(QStringLiteral("KS-MC")) ||
                      c.upperName.startsWith(QStringLiteral("FOCUS M3")) ||
                      c.upperName.startsWith(QStringLiteral("ANPIUS-")) ||

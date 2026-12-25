@@ -1,6 +1,7 @@
 #include "horizontreadmill.h"
 #include "paragonxtelemetry.h"
 #include "homeform.h"
+#include "devices/deviceregistry.h"
 #include "devices/ftmsbike/ftmsbike.h"
 #include "virtualdevices/virtualbike.h"
 #include "virtualdevices/virtualtreadmill.h"
@@ -1105,8 +1106,11 @@ void horizontreadmill::update() {
             if (requestInclination < minInclination)
                 requestInclination = minInclination;
             else {
-                // the treadmill accepts only .5 steps
-                requestInclination = std::llround(requestInclination * 2) / 2.0;
+                // the treadmill accepts only .5 steps, the Merach W60 whole percents up to its maximum
+                if (MERACH_W60)
+                    requestInclination = qMin<double>(std::llround(requestInclination), maxInclination);
+                else
+                    requestInclination = std::llround(requestInclination * 2) / 2.0;
                 if (moovio_lynx_konect_2_0) {
                     const double currentInclinationValue = currentInclination().value();
                     requestInclination = requestInclination > currentInclinationValue ? qCeil(requestInclination)
@@ -1712,6 +1716,20 @@ void horizontreadmill::setDirectDistance(double treadmillDistance, bool incremen
     lastDirectDistance = treadmillDistance;
 }
 
+// The Merach W60 sets bit 0 (More Data, no speed in this frame) in every 0x2ACD frame and sends the speed anyway.
+// Only a frame exactly as long as its other fields really has no speed.
+static bool merachW60FrameHasSpeed(const QByteArray &frame) {
+    // field sizes for the flag bits 1 to 13; bit 13 is reserved in FTMS, the W60 sends its step count and one byte more
+    static const int fieldSizes[] = {2, 3, 4, 4, 1, 1, 5, 1, 1, 2, 2, 4, 3};
+    const int flags = ((uint8_t)frame.at(1) << 8) | (uint8_t)frame.at(0);
+    int lengthWithoutSpeed = 2;
+    for (int bit = 1; bit <= 13; bit++) {
+        if (flags & (1 << bit))
+            lengthWithoutSpeed += fieldSizes[bit - 1];
+    }
+    return frame.length() >= 4 && frame.length() != lengthWithoutSpeed;
+}
+
 void horizontreadmill::characteristicChanged(const QLowEnergyCharacteristic &characteristic,
                                              const QByteArray &newValue) {
     processCharacteristic(characteristic.uuid(), newValue);
@@ -2169,7 +2187,7 @@ void horizontreadmill::processCharacteristic(const QBluetoothUuid &uuid, const Q
         index += 2;
         const double miles_conversion = 0.621371;
 
-        if (!Flags.moreData) {
+        if (!Flags.moreData || (MERACH_W60 && merachW60FrameHasSpeed(newValue))) {
             double speed = ((double)(((uint16_t)((uint8_t)newValue.at(index + 1)) << 8) |
                                      (uint16_t)((uint8_t)newValue.at(index)))) /
                            100.0;
@@ -3142,6 +3160,10 @@ void horizontreadmill::deviceDiscovered(const QBluetoothDeviceInfo &device) {
         } else if (device.name().toUpper().startsWith(QStringLiteral("MRK-T"))) {
             qDebug() << QStringLiteral("MERACH treadmill workaround ON!");
             MERACH_TREADMILL = true;
+        } else if (DeviceRegistry::isMerachW60BleName(device.name())) {
+            qDebug() << QStringLiteral("MERACH W60 treadmill workaround ON!");
+            MERACH_W60 = true;
+            maxInclination = 12.0;
         } else if (device.name().toUpper().startsWith(QStringLiteral("WT")) && device.name().length() == 5) {
             qDebug() << QStringLiteral("WT treadmill found");
             WT_TREADMILL = true;
@@ -4027,7 +4049,7 @@ double horizontreadmill::minStepInclination() {
         return 1.0;
     QSettings settings;
     bool toorx_ftms_treadmill = settings.value(QZSettings::toorx_ftms_treadmill, QZSettings::default_toorx_ftms_treadmill).toBool();
-    if (kettler_treadmill || T01 || trx3500_treadmill || toorx_ftms_treadmill || sole_tt8_treadmill || ICONCEPT_FTMS_treadmill || SW_TREADMILL || sole_s77_treadmill || FIT || T3G_PRO || T3G_ELITE || run_bt_treadmill)
+    if (kettler_treadmill || T01 || trx3500_treadmill || toorx_ftms_treadmill || sole_tt8_treadmill || ICONCEPT_FTMS_treadmill || SW_TREADMILL || sole_s77_treadmill || FIT || T3G_PRO || T3G_ELITE || run_bt_treadmill || MERACH_W60)
         return 1.0;
     else
         return 0.5;
