@@ -544,7 +544,14 @@ void QLowEnergyControllerPrivateWinRTNew::registerForValueChanges(const QBluetoo
         if (QBluetoothUuid(guuid) == charUuid)
             return;
     }
+    const ComPtr<IBluetoothLEDevice> device = mDevice;
     ComPtr<IGattCharacteristic> characteristic = getNativeCharacteristic(serviceUuid, charUuid);
+    // getNativeCharacteristic() handles events while it waits: a characteristic of a connection that
+    // was lost in it would keep the one of the next connection from being registered
+    if (mDevice.Get() != device.Get()) {
+        qCDebug(QT_BT_WINRT) << "Connection lost while registering" << charUuid;
+        return;
+    }
     if (!characteristic) {
         qCDebug(QT_BT_WINRT).nospace() << "Could not obtain native characteristic " << charUuid
                              << " from service " << serviceUuid << ". Qt will not be able to signal"
@@ -935,6 +942,10 @@ void QLowEnergyControllerPrivateWinRTNew::discoverServiceDetails(const QBluetoot
                              QStringLiteral("Could not register for value changes in Xaml thread: %1").arg(hr));
             return;
         }
+
+        // The connection was lost while the characteristics were registered: the service is invalid
+        if (serviceList.value(service) != pointer)
+            return;
 
         pointer->setState(QLowEnergyService::ServiceDiscovered);
     });
@@ -1551,10 +1562,10 @@ void QLowEnergyControllerPrivateWinRTNew::handleCharacteristicChanged(
 
 void QLowEnergyControllerPrivateWinRTNew::handleServiceHandlerError(const QString &error)
 {
+    qCWarning(QT_BT_WINRT) << "Error while discovering services:" << error;
     if (state != QLowEnergyController::DiscoveringState)
         return;
 
-    qCWarning(QT_BT_WINRT) << "Error while discovering services:" << error;
     setState(QLowEnergyController::UnconnectedState);
     setError(QLowEnergyController::ConnectionError);
 }
