@@ -491,3 +491,93 @@ TEST(RacerSRegistryTest, PrefersRacerSBleWhenServiceIsAdvertised) {
         EXPECT_EQ(entry->id, QStringLiteral("kettlerracersbike"));
     }
 }
+
+static QString registryDriver(const QString &name) {
+    const auto *entry = DeviceRegistry::match(QBluetoothDeviceInfo(QBluetoothUuid(), name, 0));
+    return entry ? entry->id : QStringLiteral("none");
+}
+
+// Names from manuals and open source projects, with the names next to them: check the exact driver of each one.
+TEST(NamesFromManualsRegistryTest, NamesGoToTheirDrivers) {
+    const std::vector<std::pair<QString, QString>> expected = {
+        {QStringLiteral("Mobvoi WTM"), QStringLiteral("horizontreadmill")},
+        {QStringLiteral("Mobvoi WTMP"), QStringLiteral("horizontreadmill")},
+        {QStringLiteral("MOBVOI WMTP"), QStringLiteral("horizontreadmill")},
+        {QStringLiteral("LIKESPORTING-Linker"), QStringLiteral("horizontreadmill")},
+        {QStringLiteral("JOROTO-F10"), QStringLiteral("horizontreadmill")},
+        {QStringLiteral("JOROTO-BK-0617"), QStringLiteral("cscbike")},
+        {QStringLiteral("JOROTO-JH30PRO"), QStringLiteral("ftmsbike")},
+        {QStringLiteral("YSD-T200"), QStringLiteral("horizontreadmill")},
+        {QStringLiteral("YSD-EM1"), QStringLiteral("ypooelliptical")},
+        {QStringLiteral("YSD-RM1"), QStringLiteral("ftmsrower")},
+        {QStringLiteral("MARATHON"), QStringLiteral("horizontreadmill")},
+        {QStringLiteral("MARATHON-1234"), QStringLiteral("horizontreadmill")},
+        {QStringLiteral("MARATHON-A"), QStringLiteral("none")},
+        {QStringLiteral("MARATHON-A1B2"), QStringLiteral("none")},
+        {QStringLiteral("Marathon"), QStringLiteral("none")},
+        {QStringLiteral("WS300"), QStringLiteral("horizontreadmill")},
+        {QStringLiteral("WS3000"), QStringLiteral("none")},
+        {QStringLiteral("Rogue Echo Bike V3 123456"), QStringLiteral("ftmsbike")},
+        {QStringLiteral("Rogue Echo Bike V3 12345"), QStringLiteral("none")},
+        {QStringLiteral("ECHO_BIKE_1234"), QStringLiteral("ftmsbike")},
+        {QStringLiteral("ROGUE CONSOLE 1"), QStringLiteral("ftmsrower")},
+        {QStringLiteral("MUOV-1A2B3"), QStringLiteral("ftmsbike")},
+        {QStringLiteral("JC303"), QStringLiteral("ftmsbike")},
+        {QStringLiteral("JC305"), QStringLiteral("ftmsbike")},
+        {QStringLiteral("JC306"), QStringLiteral("ftmsbike")},
+        {QStringLiteral("JC308"), QStringLiteral("ftmsbike")},
+        {QStringLiteral("JC309"), QStringLiteral("ftmsbike")},
+        {QStringLiteral("JC312"), QStringLiteral("ftmsbike")},
+        {QStringLiteral("JC317"), QStringLiteral("ftmsbike")},
+        {QStringLiteral("JC318"), QStringLiteral("ftmsbike")},
+        {QStringLiteral("JC310"), QStringLiteral("none")},
+        {QStringLiteral("XEBEX-AR2-60980"), QStringLiteral("ftmsrower")},
+        {QStringLiteral("XEBEX"), QStringLiteral("none")},
+        {QStringLiteral("ACEZOE P30"), QStringLiteral("fitshowtreadmill")},
+        {QStringLiteral("ACEZOE S40"), QStringLiteral("fitshowtreadmill")},
+        {QStringLiteral("JK15F"), QStringLiteral("fitshowtreadmill")},
+        {QStringLiteral("JK16F"), QStringLiteral("fitshowtreadmill")},
+        {QStringLiteral("JK15"), QStringLiteral("none")},
+    };
+    TestSettings testSettings(QStringLiteral("qz-test-org"), QStringLiteral("qz-test-names-from-manuals"));
+    testSettings.activate();
+    testSettings.qsettings.clear();
+    testSettings.qsettings.sync();
+    for (const auto &e : expected)
+        EXPECT_STREQ(qPrintable(registryDriver(e.first)), qPrintable(e.second)) << qPrintable(e.first);
+}
+
+TEST(NamesFromManualsRegistryTest, ManualChoiceWinsOverTheName) {
+    const std::vector<std::pair<QString, QString>> expected = {
+        {QZSettings::ftms_bike, QStringLiteral("ftmsbike")},
+        {QZSettings::ftms_treadmill, QStringLiteral("horizontreadmill")},
+        {QZSettings::ftms_rower, QStringLiteral("ftmsrower")},
+        {QZSettings::ftms_elliptical, QStringLiteral("ypooelliptical")},
+    };
+    TestSettings testSettings(QStringLiteral("qz-test-org"), QStringLiteral("qz-test-names-from-manuals"));
+    testSettings.activate();
+    for (const QString &name : {QStringLiteral("Mobvoi WTM"), QStringLiteral("WS300"), QStringLiteral("JC312"),
+                                QStringLiteral("XEBEX-AR2-60980"), QStringLiteral("JK15F")}) {
+        for (const auto &e : expected) {
+            testSettings.qsettings.clear();
+            testSettings.qsettings.setValue(e.first, name);
+            testSettings.qsettings.sync();
+            EXPECT_STREQ(qPrintable(registryDriver(name)), qPrintable(e.second))
+                << qPrintable(name) << " chosen in " << qPrintable(e.first);
+        }
+    }
+    testSettings.qsettings.clear();
+}
+
+// The older Dyaco treadmill names are not part of that rule: they win over a manual choice, as before.
+TEST(NamesFromManualsRegistryTest, OlderDyacoTreadmillKeepsItsDriver) {
+    TestSettings testSettings(QStringLiteral("qz-test-org"), QStringLiteral("qz-test-names-from-manuals"));
+    testSettings.activate();
+    for (const QString &name : {QStringLiteral("TRX1000"), QStringLiteral("F60 - 1A2B")}) {
+        testSettings.qsettings.clear();
+        testSettings.qsettings.setValue(QZSettings::ftms_bike, name);
+        testSettings.qsettings.sync();
+        EXPECT_STREQ(qPrintable(registryDriver(name)), "horizontreadmill") << qPrintable(name);
+    }
+    testSettings.qsettings.clear();
+}

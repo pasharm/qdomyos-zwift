@@ -23,6 +23,61 @@ bool DeviceRegistry::isKettlerRunBleName(const QString &advertisedName) {
             name.at(4).isDigit());
 }
 
+bool DeviceRegistry::isChosenAsFtms(const QString &advertisedName, const QString &ftmsBike,
+                                    const QString &ftmsTreadmill, const QString &ftmsRower,
+                                    const QString &ftmsElliptical) {
+    return !advertisedName.compare(ftmsBike, Qt::CaseInsensitive) ||
+           !advertisedName.compare(ftmsTreadmill, Qt::CaseInsensitive) ||
+           !advertisedName.compare(ftmsRower, Qt::CaseInsensitive) ||
+           !advertisedName.compare(ftmsElliptical, Qt::CaseInsensitive);
+}
+
+// A prefix only where the source shows that the end of the name varies; otherwise the whole name.
+bool DeviceRegistry::isFtmsTreadmillModelName(const QString &advertisedName) {
+    return advertisedName.startsWith(QStringLiteral("MOBVOI WTM"), Qt::CaseInsensitive) || // Mobvoi WTM, Mobvoi WTMP
+           !advertisedName.compare(QStringLiteral("LIKESPORTING-Linker"), Qt::CaseInsensitive) ||
+           !advertisedName.compare(QStringLiteral("JOROTO-F10"), Qt::CaseInsensitive) ||
+           !advertisedName.compare(QStringLiteral("YSD-T200"), Qt::CaseInsensitive) || // Yosuda
+           // XTERRA (Dyaco), "WS300" or "WS300 - XXXX"; not in dyacoFtmsTreadmills(), where the name wins over a
+           // manual choice
+           isDyacoModelName(advertisedName, {QStringLiteral("WS300")}) ||
+           // Trax Marathon, in capitals as in its manual; MARATHON-A... is the speaker of the same treadmill
+           (advertisedName.startsWith(QStringLiteral("MARATHON")) &&
+            !advertisedName.startsWith(QStringLiteral("MARATHON-A")));
+}
+
+bool DeviceRegistry::isFtmsBikeModelName(const QString &advertisedName) {
+    if (advertisedName.startsWith(QStringLiteral("MUOV-"), Qt::CaseInsensitive))
+        return true;
+    // Rogue Echo Bike with the M2 console: the prefix and a 6-digit serial number
+    const QString rogue = QStringLiteral("ROGUE ECHO BIKE V3 ");
+    if (advertisedName.startsWith(rogue, Qt::CaseInsensitive)) {
+        const QString serial = advertisedName.mid(rogue.length());
+        for (const QChar c : serial) {
+            if (!c.isDigit())
+                return false;
+        }
+        return serial.length() == 6;
+    }
+    // Wenoker: JC312 is in a screenshot of its manual, the other models are assumed to follow it
+    static const QStringList wenoker = {QStringLiteral("JC303"), QStringLiteral("JC305"), QStringLiteral("JC306"),
+                                        QStringLiteral("JC308"), QStringLiteral("JC309"), QStringLiteral("JC312"),
+                                        QStringLiteral("JC317"), QStringLiteral("JC318")};
+    return wenoker.contains(advertisedName, Qt::CaseInsensitive);
+}
+
+// XEBEX-AR2-60980. Not XEBEX alone: the brand sells bikes and treadmills too.
+bool DeviceRegistry::isFtmsRowerModelName(const QString &advertisedName) {
+    return advertisedName.startsWith(QStringLiteral("XEBEX-AR"), Qt::CaseInsensitive);
+}
+
+// The manuals name only the FitShow app. If the treadmill has FTMS as well, the driver moves it to ftms_treadmill.
+bool DeviceRegistry::isFitShowTreadmillModelName(const QString &advertisedName) {
+    static const QStringList models = {QStringLiteral("ACEZOE P30"), QStringLiteral("ACEZOE S40"),
+                                       QStringLiteral("JK15F"), QStringLiteral("JK16F")}; // JK: Redliro
+    return models.contains(advertisedName, Qt::CaseInsensitive);
+}
+
 bool DeviceRegistry::toorxBike(const QSettings &settings, bool toorx_ftms) {
     return (settings.value(QZSettings::toorx_bike, QZSettings::default_toorx_bike).toBool() ||
             settings.value(QZSettings::jll_IC400_bike, QZSettings::default_jll_IC400_bike).toBool() ||
@@ -127,6 +182,7 @@ DeviceRegistry::Context::Context(const QBluetoothDeviceInfo &device)
     }
     isConfiguredFtmsRowerDevice =
         !ftms_rower.contains(QZSettings::default_ftms_rower) && !name.compare(ftms_rower, Qt::CaseInsensitive);
+    isChosenAsFtms = DeviceRegistry::isChosenAsFtms(name, ftms_bike, ftms_treadmill, ftms_rower, ftms_elliptical);
     isIonFitnessBike = QRegularExpression(QStringLiteral("^FI\\d+\\s+ION$"), QRegularExpression::CaseInsensitiveOption)
                            .match(name)
                            .hasMatch();
@@ -588,6 +644,7 @@ const std::vector<DeviceRegistry::Entry> &DeviceRegistry::entries() {
                      (c.upperName.startsWith(QStringLiteral("F89")) && !c.sole_inclination) ||
                      (c.upperName.startsWith(QStringLiteral("F80")) && !c.sole_inclination) ||
                      isDyacoModelName(c.name, dyacoFtmsTreadmills()) ||
+                     (!c.isChosenAsFtms && isFtmsTreadmillModelName(c.name)) ||
                      (c.upperName.startsWith(QStringLiteral("ANPLUS-"))) ||
                      (c.upperName.startsWith(QStringLiteral("RUN BT-"))) ||
                      (c.upperName.startsWith(QStringLiteral("X-T"))) ||
@@ -747,6 +804,7 @@ const std::vector<DeviceRegistry::Entry> &DeviceRegistry::entries() {
                      (c.upperName.startsWith("ZUMO")) || (c.upperName.startsWith("XS08-")) ||
                      (c.upperName.startsWith("B94")) || (c.upperName.startsWith("STAGES BIKE")) ||
                      isDyacoModelName(c.name, dyacoFtmsBikes()) ||
+                     (!c.isChosenAsFtms && isFtmsBikeModelName(c.name)) ||
                      (c.upperName.startsWith("NERO")) || (c.upperName.startsWith("SUITO")) ||
                      (c.upperName.startsWith("D2RIDE")) || (c.upperName.startsWith("DIRETO X")) ||
                      (c.upperName.startsWith("MERACH-667-")) || (c.upperName.startsWith("USDC-D700-")) ||
@@ -863,6 +921,7 @@ const std::vector<DeviceRegistry::Entry> &DeviceRegistry::entries() {
                      c.upperName.startsWith(QStringLiteral("DFIT-L-R")) ||
                      c.upperName.startsWith(QStringLiteral("AIRBORNE-")) ||
                      isDyacoModelName(c.name, dyacoFtmsRowers()) ||
+                     (!c.isChosenAsFtms && isFtmsRowerModelName(c.name)) ||
                      !c.name.compare(c.ftms_rower, Qt::CaseInsensitive) ||
                      (c.upperName.startsWith(QStringLiteral("PM5")) && c.upperName.endsWith(QStringLiteral("ROW"))));
          }},
@@ -1148,6 +1207,7 @@ const std::vector<DeviceRegistry::Entry> &DeviceRegistry::entries() {
                      (c.name.startsWith(QStringLiteral("SW")) && c.name.length() == 15 && c.name.indexOf('-') == 10) ||
                      (c.upperName.startsWith(QStringLiteral("WINFITA"))) ||
                      c.upperName.startsWith(QStringLiteral("TUNTURI T80-")) ||
+                     (!c.isChosenAsFtms && isFitShowTreadmillModelName(c.name)) ||
                      (c.upperName.startsWith(QStringLiteral("SW-BLE"))) ||
                      (c.name.startsWith(QStringLiteral("BF70")))) &&
                     !c.isConfiguredFtmsRowerDevice && !c.iconsole_elliptical;

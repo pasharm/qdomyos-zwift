@@ -1373,6 +1373,8 @@ void bluetooth::deviceDiscovered(const QBluetoothDeviceInfo &device) {
             const bool isConfiguredFtmsRowerDevice =
                 !ftms_rower.contains(QZSettings::default_ftms_rower) &&
                 !deviceName.compare(ftms_rower, Qt::CaseInsensitive);
+            const bool isChosenAsFtms =
+                DeviceRegistry::isChosenAsFtms(deviceName, ftms_bike, ftms_treadmill, ftms_rower, ftms_elliptical);
             const bool isIonFitnessBike =
                 QRegularExpression(QStringLiteral("^FI\\d+\\s+ION$"), QRegularExpression::CaseInsensitiveOption)
                     .match(deviceName)
@@ -2542,6 +2544,7 @@ void bluetooth::deviceDiscovered(const QBluetoothDeviceInfo &device) {
                         (b.name().toUpper().startsWith(QStringLiteral("F89")) && !sole_inclination) ||       // FMTS
                         (b.name().toUpper().startsWith(QStringLiteral("F80")) && !sole_inclination) ||       // FMTS
                         isDyacoModelName(b.name(), dyacoFtmsTreadmills()) || // Dyaco (Sole/Spirit/Xterra) FTMS treadmills
+                        (!isChosenAsFtms && DeviceRegistry::isFtmsTreadmillModelName(b.name())) || // Mobvoi WTM, Joroto F10, Trax Marathon...
                         (b.name().toUpper().startsWith(QStringLiteral("ANPLUS-"))) ||                        // FTMS
 						(b.name().toUpper().startsWith(QStringLiteral("RUN BT-"))) ||                        // FTMS
                         (b.name().toUpper().startsWith(QStringLiteral("X-T"))) ||                            // FTMS (X-T421)
@@ -2902,6 +2905,7 @@ void bluetooth::deviceDiscovered(const QBluetoothDeviceInfo &device) {
                         (b.name().toUpper().startsWith("ZUMO")) || (b.name().toUpper().startsWith("XS08-")) ||
                         (b.name().toUpper().startsWith("B94")) || (b.name().toUpper().startsWith("STAGES BIKE")) ||
                         isDyacoModelName(b.name(), dyacoFtmsBikes()) || // Dyaco (Sole/Spirit/Xterra) FTMS bikes
+                        (!isChosenAsFtms && DeviceRegistry::isFtmsBikeModelName(b.name())) || // Rogue Echo Bike M2, MUOV, Wenoker
                         (b.name().toUpper().startsWith("NERO")) || (b.name().toUpper().startsWith("SUITO")) || (b.name().toUpper().startsWith("D2RIDE")) ||
                         (b.name().toUpper().startsWith("DIRETO X")) || (b.name().toUpper().startsWith("MERACH-667-")) ||
                         (b.name().toUpper().startsWith("USDC-D700-")) ||
@@ -3176,6 +3180,7 @@ void bluetooth::deviceDiscovered(const QBluetoothDeviceInfo &device) {
                         b.name().toUpper().startsWith(QStringLiteral("DFIT-L-R")) ||
                         b.name().toUpper().startsWith(QStringLiteral("AIRBORNE-")) || // Oxygen Fitness Airborne FTMS rower
                         isDyacoModelName(b.name(), dyacoFtmsRowers()) || // Dyaco (Sole/Spirit/Xterra) FTMS rowers
+                        (!isChosenAsFtms && DeviceRegistry::isFtmsRowerModelName(b.name())) || // Xebex Air Rower
                         !b.name().compare(ftms_rower, Qt::CaseInsensitive) ||
                         (b.name().toUpper().startsWith(QStringLiteral("PM5")) &&
                          b.name().toUpper().endsWith(QStringLiteral("ROW")))) &&
@@ -4022,6 +4027,7 @@ void bluetooth::deviceDiscovered(const QBluetoothDeviceInfo &device) {
                          b.name().indexOf('-') == 10) || // FitShow SW fingerprint: SW5731CAXI-0061
                         (b.name().toUpper().startsWith(QStringLiteral("WINFITA"))) || //  also FTMS
                         b.name().toUpper().startsWith(QStringLiteral("TUNTURI T80-")) ||   // FTMS
+                        (!isChosenAsFtms && DeviceRegistry::isFitShowTreadmillModelName(b.name())) || // Acezoe, Redliro
                         (b.name().toUpper().startsWith(QStringLiteral("SW-BLE"))) ||       // FTMS
                         (b.name().startsWith(QStringLiteral("BF70")))) &&
                        !fitshowTreadmill && !ftmsRower && !isConfiguredFtmsRowerDevice &&

@@ -44,6 +44,7 @@ class DeviceRegistry {
         bool isRI009R = false;
         bool isTrxAppGateUsbBikeTC = false;
         bool isDrumFit = false;
+        bool isChosenAsFtms = false;
 
         // Settings, with the names of deviceDiscovered()'s locals.
         QString ftmsAccessoryName;
@@ -102,6 +103,25 @@ class DeviceRegistry {
 
     /** @brief A Kettler RUN treadmill's advertised name: RUN 7, or RUN and two digits, with an optional space. */
     static bool isKettlerRunBleName(const QString &advertisedName);
+
+    /** @brief The user chose this name as an FTMS bike, treadmill, rower or elliptical: the choice wins over the names
+     * below. */
+    static bool isChosenAsFtms(const QString &advertisedName, const QString &ftmsBike, const QString &ftmsTreadmill,
+                               const QString &ftmsRower, const QString &ftmsElliptical);
+
+    // Machines known from manuals and open source projects, without a QZ log.
+
+    /** @brief A treadmill for the generic FTMS driver (horizontreadmill), by its advertised name. */
+    static bool isFtmsTreadmillModelName(const QString &advertisedName);
+
+    /** @brief A bike for the generic FTMS driver (ftmsbike), by its advertised name. */
+    static bool isFtmsBikeModelName(const QString &advertisedName);
+
+    /** @brief A rower for the generic FTMS driver (ftmsrower), by its advertised name. */
+    static bool isFtmsRowerModelName(const QString &advertisedName);
+
+    /** @brief A treadmill for the FitShow driver (fitshowtreadmill), by its advertised name. */
+    static bool isFitShowTreadmillModelName(const QString &advertisedName);
 
     /** @brief A Toorx protocol bike chosen in the settings (toorx_bike or one of its models), unless toorx_ftms. */
     static bool toorxBike(const QSettings &settings, bool toorx_ftms);

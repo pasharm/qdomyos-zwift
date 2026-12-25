@@ -800,6 +800,80 @@ void DeviceTestDataIndex::Initialize() {
         ->acceptDeviceNames({"YOSUDA-RM", "FEIER-RM", "NICEDAY-RM", "YSD-RM"}, DeviceNameComparison::StartsWithIgnoreCase)
         ->acceptDeviceNames({"PM5ROW","PM5XROW","SF-RW"}, DeviceNameComparison::IgnoreCase);
 
+    // Names from manuals and open source projects: found with no settings, but a manual choice of another FTMS type
+    // (one configuration for each key) wins over the name.
+    auto unlessChosenAs = [](const QStringList &keys) {
+        return [keys](const DeviceDiscoveryInfo &info, bool enable,
+                      std::vector<DeviceDiscoveryInfo> &configurations) -> void {
+            if (enable) {
+                configurations.push_back(info);
+                return;
+            }
+            for (const QString &key : keys) {
+                DeviceDiscoveryInfo chosen(info);
+                chosen.setValue(key, info.DeviceName());
+                configurations.push_back(chosen);
+            }
+        };
+    };
+
+    // Mobvoi, Likesporting, Joroto, Yosuda, XTERRA and Trax treadmills (FTMS)
+    RegisterNewDeviceTestData(DeviceIndex::HorizonTreadmill_FromManuals)
+        ->expectDevice<horizontreadmill>()
+        ->acceptDeviceName("Mobvoi WTM", DeviceNameComparison::StartsWithIgnoreCase)
+        ->acceptDeviceNames({"Mobvoi WTMP", "LIKESPORTING-Linker", "JOROTO-F10", "YSD-T200", "WS300", "WS300 - 1A2B"},
+                            DeviceNameComparison::IgnoreCase)
+        ->acceptDeviceName("MARATHON", DeviceNameComparison::StartsWith) // Trax, in capitals only
+        ->acceptDeviceName("MARATHON-1234", DeviceNameComparison::StartsWith)
+        ->rejectDeviceName("MARATHON-A", DeviceNameComparison::StartsWith) // the speaker of the same treadmill
+        ->rejectDeviceName("LIKESPORTING-Linker2", DeviceNameComparison::IgnoreCase)
+        ->rejectDeviceName("JOROTO-F100", DeviceNameComparison::IgnoreCase)
+        ->rejectDeviceName("JOROTO-BK-0617", DeviceNameComparison::IgnoreCase) // cscbike
+        ->rejectDeviceName("YSD-T2000", DeviceNameComparison::IgnoreCase)
+        ->rejectDeviceName("WS3000", DeviceNameComparison::IgnoreCase)
+        ->rejectDeviceName("WS300 - 1A2", DeviceNameComparison::IgnoreCase)
+        ->configureSettingsWith(
+            unlessChosenAs({QZSettings::ftms_bike, QZSettings::ftms_rower, QZSettings::ftms_elliptical}));
+
+    // Rogue Echo Bike with the M2 console, MUOV and Wenoker bikes (FTMS)
+    RegisterNewDeviceTestData(DeviceIndex::FTMSBikeFromManuals)
+        ->expectDevice<ftmsbike>()
+        ->acceptDeviceName("MUOV-", DeviceNameComparison::StartsWithIgnoreCase)
+        ->acceptDeviceNames({"Rogue Echo Bike V3 123456", "JC303", "JC305", "JC306", "JC308", "JC309", "JC312",
+                             "JC317", "JC318"},
+                            DeviceNameComparison::IgnoreCase)
+        ->rejectDeviceName("Rogue Echo Bike V3 ", DeviceNameComparison::IgnoreCase)
+        ->rejectDeviceName("Rogue Echo Bike V3 12345", DeviceNameComparison::IgnoreCase)
+        ->rejectDeviceName("Rogue Echo Bike V3 1234567", DeviceNameComparison::IgnoreCase)
+        ->rejectDeviceName("Rogue Echo Bike V3 12345A", DeviceNameComparison::IgnoreCase)
+        ->rejectDeviceName("Rogue Console 1", DeviceNameComparison::IgnoreCase) // ftmsrower
+        ->rejectDeviceName("JC310", DeviceNameComparison::IgnoreCase)
+        ->rejectDeviceName("JC3120", DeviceNameComparison::IgnoreCase)
+        ->configureSettingsWith(
+            unlessChosenAs({QZSettings::ftms_treadmill, QZSettings::ftms_rower, QZSettings::ftms_elliptical}))
+        ->excluding(ftmsBikeConfigureExclusions);
+
+    // Xebex Air Rower (FTMS)
+    RegisterNewDeviceTestData(DeviceIndex::FTMSRowerXebex)
+        ->expectDevice<ftmsrower>()
+        ->acceptDeviceName("XEBEX-AR", DeviceNameComparison::StartsWithIgnoreCase)
+        ->acceptDeviceName("XEBEX-AR2-60980", DeviceNameComparison::IgnoreCase)
+        ->rejectDeviceName("XEBEX", DeviceNameComparison::IgnoreCase)
+        ->rejectDeviceName("XEBEX-B", DeviceNameComparison::StartsWithIgnoreCase)
+        ->configureSettingsWith(
+            unlessChosenAs({QZSettings::ftms_bike, QZSettings::ftms_treadmill, QZSettings::ftms_elliptical}));
+
+    // Acezoe and Redliro treadmills (FitShow app); chosen as FTMS Treadmill, they go to horizontreadmill
+    RegisterNewDeviceTestData(DeviceIndex::FitShowFromManuals)
+        ->expectDevice<fitshowtreadmill>()
+        ->acceptDeviceNames({"ACEZOE P30", "ACEZOE S40", "JK15F", "JK16F"}, DeviceNameComparison::IgnoreCase)
+        ->rejectDeviceName("ACEZOE", DeviceNameComparison::IgnoreCase)
+        ->rejectDeviceName("ACEZOE P300", DeviceNameComparison::IgnoreCase)
+        ->rejectDeviceName("JK15", DeviceNameComparison::IgnoreCase)
+        ->rejectDeviceName("JK15F-R", DeviceNameComparison::IgnoreCase)
+        ->configureSettingsWith(unlessChosenAs({QZSettings::ftms_bike, QZSettings::ftms_treadmill,
+                                                QZSettings::ftms_rower, QZSettings::ftms_elliptical}));
+
     // Horizon GR7 Bike
     RegisterNewDeviceTestData(DeviceIndex::HorizonGR7Bike)
         ->expectDevice<horizongr7bike>()
