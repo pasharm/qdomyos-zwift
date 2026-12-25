@@ -39,6 +39,7 @@ SOURCES += \
         ToolTests/treadmillcaloriestests.cpp \
         ToolTests/strydbatterytoasttests.cpp \
         ToolTests/corospod2protocoltests.cpp \
+        ToolTests/datafoldertests.cpp \
         ToolTests/ksespinclinationtests.cpp \
         ToolTests/fitshowstartspeedgatetests.cpp \
         ToolTests/fitshowadvertisementtests.cpp \
@@ -46,7 +47,7 @@ SOURCES += \
         ToolTests/resistancepresettilelabeltests.cpp \
         ToolTests/sessionhistorytests.cpp \
         ToolTests/workoutsnapshottests.cpp \
-        ToolTests/datafoldertests.cpp \
+        ToolTests/currentsetuptests.cpp \
         ToolTests/testsettingstestsuite.cpp \
         ToolTests/testsettingssecuritytestsuite.cpp \
         ToolTests/profilesettingsdecrypttests.cpp \
