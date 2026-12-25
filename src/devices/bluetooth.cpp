@@ -505,7 +505,9 @@ void bluetooth::startFtmsScan() {
     if (device() || scanStartsMs.size() >= 2 || gymModeEnabled() || ftmsMachineChosen() ||
         !settings.value(QZSettings::log_debug_first_setup, QZSettings::default_log_debug_first_setup).toBool())
         return;
-    if (QAndroidJniObject::callStaticMethod<jboolean>("org/cagnulen/qdomyoszwift/FtmsScan", "start", "()Z"))
+    if (QAndroidJniObject::callStaticMethod<jboolean>("org/cagnulen/qdomyoszwift/FtmsScan", "start",
+                                                      "(Landroid/content/Context;)Z",
+                                                      QtAndroid::androidContext().object()))
         scanStartsMs.append(QDateTime::currentMSecsSinceEpoch());
 }
 

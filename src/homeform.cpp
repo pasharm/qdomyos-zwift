@@ -6788,8 +6788,8 @@ void homeform::deviceConnected(QBluetoothDeviceInfo b) {
         connect(horizon, &horizontreadmill::consoleTypeHintFound, this, &homeform::consoleTypeHintFound,
                 Qt::UniqueConnection);
     // an FTMS machine connected by its name with a driver of another protocol: in the logs of the issues these
-    // three got no data from some of them, and one of the FTMS settings takes such a machine from them (all their
-    // names but ADIDAS... and MRK-T12-...)
+    // three got no data from some of them, and the FTMS setting of its type takes such a machine from them (all their
+    // names but ADIDAS<digits> with FTMS Bike and MRK-T12-... with FTMS Treadmill)
     m_ftmsNoDataSeconds = 0;
     const bluetoothdevice *machine = bluetoothManager->device();
     if (!bluetooth::ftmsMachineChosen() &&

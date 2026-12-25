@@ -6,6 +6,8 @@ import android.bluetooth.le.ScanCallback;
 import android.bluetooth.le.ScanFilter;
 import android.bluetooth.le.ScanResult;
 import android.bluetooth.le.ScanSettings;
+import android.content.Context;
+import android.content.SharedPreferences;
 import android.os.Handler;
 import android.os.Looper;
 import android.os.ParcelUuid;
@@ -28,28 +30,33 @@ public final class FtmsScan {
     private static final ParcelUuid FTMS = ParcelUuid.fromString("00001826-0000-1000-8000-00805f9b34fb");
     // QZ stops it earlier, with its own search (bluetooth::stopFtmsScan); this is for a search that never ends
     private static final long LIMIT_MS = 10 * 60 * 1000;
-    // Android 7.0 and later say nothing to the app about a start over the limit, and QZ counts only the starts of its
-    // own process, not those before it was opened again: a scan that heard nothing for this long may not run at all,
-    // so each next search of QZ starts it again
-    private static final long QUIET_MS = 30 * 1000;
+    // Android 7.0 and later refuse the scans of an app after 5 in 30 s without telling it, and count those before the
+    // app was opened again too. So no start here this soon after the last one, also the last one of the previous run:
+    // the search of QZ itself would be refused. And a scan that heard nothing for so long may have been refused: the
+    // next search starts it again
+    private static final long PAUSE_MS = 30 * 1000;
+    private static final String LAST_START = "last_start"; // SystemClock.elapsedRealtime()
 
     private static final Handler handler = new Handler(Looper.getMainLooper());
     private static final Runnable limit = FtmsScan::stop;
     private static final Set<String> found = new HashSet<>();
     private static ScanCallback callback;
-    private static long startedMs;
     private static boolean heard; // something, by the scan that runs now
 
     private FtmsScan() { }
 
-    /** True when a scan was started now: Android allows an app 5 starts in 30 s. False when it runs or can't. */
-    public static synchronized boolean start() {
-        if (callback != null) {
-            if (heard || SystemClock.elapsedRealtime() - startedMs < QUIET_MS) {
-                return false;
-            }
-            stop();
+    /** True when a scan was started now: Android allows an app 5 starts in 30 s. False when it runs, or not now. */
+    public static synchronized boolean start(Context context) {
+        if (callback != null && heard) {
+            return false;
         }
+        SharedPreferences starts = context.getSharedPreferences(TAG, Context.MODE_PRIVATE);
+        long now = SystemClock.elapsedRealtime();
+        long last = starts.getLong(LAST_START, -PAUSE_MS);
+        if (last <= now && now - last < PAUSE_MS) { // later than now: from before a restart of the phone
+            return false;
+        }
+        stop();
         ScanCallback started = new ScanCallback() {
             @Override
             public void onScanResult(int callbackType, ScanResult result) {
@@ -83,8 +90,8 @@ public final class FtmsScan {
             return false;
         }
         callback = started;
-        startedMs = SystemClock.elapsedRealtime();
         heard = false;
+        starts.edit().putLong(LAST_START, now).apply();
         handler.postDelayed(limit, LIMIT_MS);
         QLog.d(TAG, "scan started");
         return true;
