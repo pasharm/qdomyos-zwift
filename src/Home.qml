@@ -2049,12 +2049,21 @@ HomeForm {
             Component.onCompleted: console.log("completed " + objectName)
             readonly property bool steeringButton: identificator === "steerleft" || identificator === "steerright" || identificator === "navleft" || identificator === "navright"
             property bool steeringHeld: false
+            // Let go already, by a key or by a screen reader's tap: steeringTapTimer releases the button
+            property bool steeringLetGo: false
             function setSteeringHeld(held) {
-                if (!steeringButton || steeringHeld === held)
+                if (!steeringButton)
+                    return
+                steeringLetGo = false
+                if (steeringHeld === held)
                     return
                 if (held && (editMode || !visible))
                     return
                 steeringHeld = held
+                if (held)
+                    steeringTapTimer.restart()
+                else
+                    steeringTapTimer.stop()
                 if (typeof rootItem !== "undefined" && rootItem)
                     rootItem.steeringButtonPressed(identificator, held)
             }
@@ -2062,13 +2071,21 @@ HomeForm {
                 if (editMode || steeringHeld)
                     return
                 setSteeringHeld(true)
-                steeringTapTimer.restart()
+                steeringLetGo = true
+            }
+            // TalkBack presses a button with the space key, down and up at once (main.cpp,
+            // pressWithSpace()): a key let go before steeringTapTimer ends leaves the release to it, so
+            // the button is held as long as by accessibleSteeringTap(). A finger's release does not
+            // wait. Keys.onReleased of the button comes before its onReleased
+            function releaseSteering() {
+                if (!steeringLetGo || !steeringTapTimer.running)
+                    setSteeringHeld(false)
             }
             Timer {
                 id: steeringTapTimer
                 interval: 250
                 repeat: false
-                onTriggered: id1.setSteeringHeld(false)
+                onTriggered: { if (id1.steeringLetGo) id1.setSteeringHeld(false) }
             }
             onVisibleChanged: { if (!visible) setSteeringHeld(false) }
             Component.onDestruction: setSteeringHeld(false)
@@ -2550,7 +2567,8 @@ HomeForm {
                     padding: 0
                     onClicked: { if (!id1.steeringButton) tileButtonPressed("large", objectName) }
                     onPressed: { if (id1.steeringButton) id1.setSteeringHeld(true) }
-                    onReleased: { if (id1.steeringButton) id1.setSteeringHeld(false) }
+                    Keys.onReleased: (event) => { if (event.key === Qt.Key_Space) id1.steeringLetGo = true }
+                    onReleased: { if (id1.steeringButton) id1.releaseSteering() }
                     onCanceled: { if (id1.steeringButton) id1.setSteeringHeld(false) }
                     onEnabledChanged: { if (!enabled && id1.steeringButton) id1.setSteeringHeld(false) }
                     onVisibleChanged: { if (!visible && id1.steeringButton) id1.setSteeringHeld(false) }
@@ -2959,7 +2977,8 @@ HomeForm {
                 text: largeButtonLabel
                 onClicked: { if (!id1.steeringButton) tileButtonPressed("large", objectName) }
                 onPressed: { if (id1.steeringButton) id1.setSteeringHeld(true) }
-                onReleased: { if (id1.steeringButton) id1.setSteeringHeld(false) }
+                Keys.onReleased: (event) => { if (event.key === Qt.Key_Space) id1.steeringLetGo = true }
+                onReleased: { if (id1.steeringButton) id1.releaseSteering() }
                 onCanceled: { if (id1.steeringButton) id1.setSteeringHeld(false) }
                 onVisibleChanged: { if (!visible && id1.steeringButton) id1.setSteeringHeld(false) }
                 visible: largeButton
