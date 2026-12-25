@@ -92,6 +92,13 @@ virtualtreadmill::virtualtreadmill(bluetoothdevice *t, bool noHeartService) {
         h->virtualtreadmill_zwift_ios(garmin_bluetooth_compatibility, bike_cadence_sensor, noHeartService);
         if (forwardControlPointWrites)
             h->virtualtreadmill_enableControlPointForwarding(control.speedRange, control.inclineRange);
+        m_protocol = garmin_bluetooth_compatibility ? QStringLiteral("Speed and Cadence") : QStringLiteral("FTMS");
+        m_advertisedName = QStringLiteral("QZ");
+        m_appConnectionKnown = false;
+        m_heartRoute.inData = !garmin_bluetooth_compatibility;
+        m_heartRoute.service = !garmin_bluetooth_compatibility && !noHeartService;
+        if (garmin_bluetooth_compatibility)
+            m_garminUse = CurrentSetup::GarminFootPod;
     } else
 #endif
 #endif
@@ -452,6 +459,19 @@ virtualtreadmill::virtualtreadmill(bluetoothdevice *t, bool noHeartService) {
                 serviceDataHR.addCharacteristic(charDataHR);
             }
 
+        m_protocol = echelon       ? QStringLiteral("Echelon")
+                     : RSCEnable() ? QStringLiteral("Speed and Cadence")
+                                   : QStringLiteral("FTMS");
+        m_advertisedName = echelon ? echelonAdvertisingName : nameOnAir(advertisingData.localName());
+        // Echelon has the heart rate in echelonWriteStatus(), and treadmillProvider() then leaves the service silent
+        m_heartRoute.inData = echelon || (ftmsServiceEnable() && ftmsDataSent(t->deviceType()));
+        m_heartRoute.service = !echelon && !noHeartService;
+#ifdef Q_OS_ANDROID
+        m_heartRoute.advertised = false; // BleAdvertiser.java leaves it out
+#endif
+        if (settings.value(QZSettings::garmin_bluetooth_compatibility, QZSettings::default_garmin_bluetooth_compatibility).toBool())
+            m_garminUse = garminFootPod() ? CurrentSetup::GarminFootPod : CurrentSetup::GarminNotUsed;
+
         //! [Start Advertising]
         leController = QLowEnergyController::createPeripheral();
         Q_ASSERT(leController);
@@ -491,6 +511,7 @@ virtualtreadmill::virtualtreadmill(bluetoothdevice *t, bool noHeartService) {
         if (noHeartService == false) {
             serviceHR = leController->addService(serviceDataHR);
         }
+        followApps({serviceFTMS, serviceRSC, serviceWahoo, serviceEchelon, serviceEchelonDFU, serviceHR});
 
         if (serviceFTMS)
             QObject::connect(serviceFTMS, &QLowEnergyService::characteristicChanged, this,
@@ -864,6 +885,7 @@ void virtualtreadmill::reconnect() {
     if (noHeartService == false) {
         serviceHR = leController->addService(serviceDataHR);
     }
+    followApps({serviceFTMS, serviceRSC, serviceWahoo, serviceEchelon, serviceEchelonDFU, serviceHR});
 
     QLowEnergyAdvertisingParameters pars;
     pars.setInterval(100, 100);
