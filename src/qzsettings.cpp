@@ -1419,8 +1419,9 @@ const QString QZSettings::tile_bike_pace_order = QStringLiteral("tile_bike_pace_
 const QString QZSettings::tile_charts = QStringLiteral("tile_charts");
 const QString QZSettings::default_tile_charts = QLatin1String("");
 const QString QZSettings::tile_chart_minutes = QStringLiteral("tile_chart_minutes");
+const QString QZSettings::chart_auto_advance_seconds = QStringLiteral("chart_auto_advance_seconds");
 
-const uint32_t allSettingsCount = 1104;
+const uint32_t allSettingsCount = 1105;
 
 QVariant allSettings[allSettingsCount][2] = {
     {QZSettings::cryptoKeySettingsProfiles, QZSettings::default_cryptoKeySettingsProfiles},
@@ -2553,6 +2554,7 @@ QVariant allSettings[allSettingsCount][2] = {
     {QZSettings::tile_bike_pace_order, QZSettings::default_tile_bike_pace_order},
     {QZSettings::tile_charts, QZSettings::default_tile_charts},
     {QZSettings::tile_chart_minutes, QZSettings::default_tile_chart_minutes},
+    {QZSettings::chart_auto_advance_seconds, QZSettings::default_chart_auto_advance_seconds},
 };
 
 void QZSettings::qDebugAllSettings(bool showDefaults) {
