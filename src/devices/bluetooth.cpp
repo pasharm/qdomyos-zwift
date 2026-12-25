@@ -344,10 +344,13 @@ void bluetooth::finished() {
         if (!device()) {
             // from the second search on: it doesn't wait for the accessories before it connects a machine
             if (!gymModeEnabled() && !ftmsMachineChosen()) {
+                const QStringList ftmsAddresses = ftmsAdvertisers();
+                if (!ftmsAddresses.isEmpty()) // for the log: "Found new device" has the first one of each list
+                    debug(QStringLiteral("FTMS advertised by ") + ftmsAddresses.join(QStringLiteral(", ")));
                 // not filterDevice: the wizard may have saved another one since the start
                 const QString name = unknownFtmsMachine(
                     devices, QSettings().value(QZSettings::filter_device, QZSettings::default_filter_device).toString(),
-                    ftmsAdvertisers(), strongestRssi);
+                    ftmsAddresses, strongestRssi);
                 if (!name.isEmpty())
                     emit unknownFtmsMachineFound(name);
             }
