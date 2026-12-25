@@ -97,6 +97,201 @@
     </message>
 </context>
 <context>
+    <name>CurrentSetup</name>
+    <message>
+        <source>Current setup</source>
+        <translation>मौजूदा सेटअप</translation>
+    </message>
+    <message>
+        <source>Trainer</source>
+        <translation>ट्रेनर</translation>
+    </message>
+    <message>
+        <source>Sensors</source>
+        <translation>सेंसर</translation>
+    </message>
+    <message>
+        <source>Virtual device</source>
+        <translation>वर्चुअल डिवाइस</translation>
+    </message>
+    <message>
+        <source>Connections</source>
+        <translation>कनेक्शन</translation>
+    </message>
+    <message>
+        <source>Bluetooth is off</source>
+        <translation>Bluetooth बंद है</translation>
+    </message>
+    <message>
+        <source>Searching for the device...</source>
+        <translation>डिवाइस खोजा जा रहा है...</translation>
+    </message>
+    <message>
+        <source>Search stopped</source>
+        <translation>खोज रुक गई</translation>
+    </message>
+    <message>
+        <source>No trainer</source>
+        <translation>कोई ट्रेनर नहीं</translation>
+    </message>
+    <message>
+        <source>No sensors</source>
+        <translation>कोई सेंसर नहीं</translation>
+    </message>
+    <message>
+        <source>Wahoo direct connect</source>
+        <translation>Wahoo डायरेक्ट कनेक्ट</translation>
+    </message>
+    <message>
+        <source>Signed in</source>
+        <translation>साइन इन है</translation>
+    </message>
+    <message>
+        <source>Not signed in</source>
+        <translation>साइन इन नहीं है</translation>
+    </message>
+    <message>
+        <source>No connections</source>
+        <translation>कोई कनेक्शन नहीं</translation>
+    </message>
+    <message>
+        <source>Bike</source>
+        <translation>साइकिल</translation>
+    </message>
+    <message>
+        <source>Treadmill</source>
+        <translation>ट्रेडमिल</translation>
+    </message>
+    <message>
+        <source>Elliptical</source>
+        <translation>एलिप्टिकल</translation>
+    </message>
+    <message>
+        <source>Rower</source>
+        <translation>रोइंग मशीन</translation>
+    </message>
+    <message>
+        <source>Stair Climber</source>
+        <translation>स्टेयर क्लाइंबर</translation>
+    </message>
+    <message>
+        <source>Jump Rope</source>
+        <translation>रस्सी कूद</translation>
+    </message>
+    <message>
+        <source>Connected</source>
+        <translation>कनेक्ट है</translation>
+    </message>
+    <message>
+        <source>Not connected</source>
+        <translation>कनेक्ट नहीं है</translation>
+    </message>
+    <message>
+        <source>Simulated</source>
+        <translation>सिम्युलेटेड</translation>
+    </message>
+    <message>
+        <source>Connection unknown, last value %1</source>
+        <translation>कनेक्शन की स्थिति अज्ञात, अंतिम मान %1</translation>
+    </message>
+    <message>
+        <source>Connection unknown</source>
+        <translation>कनेक्शन की स्थिति अज्ञात</translation>
+    </message>
+    <message>
+        <source>Heart Rate</source>
+        <translation>हृदय गति</translation>
+    </message>
+    <message>
+        <source>Cadence</source>
+        <translation>कैडेंस</translation>
+    </message>
+    <message>
+        <source>Power</source>
+        <translation>पावर</translation>
+    </message>
+    <message>
+        <source>Fan</source>
+        <translation>पंखा</translation>
+    </message>
+    <message>
+        <source>Waiting for the trainer</source>
+        <translation>ट्रेनर की प्रतीक्षा है</translation>
+    </message>
+    <message>
+        <source>It starts when a trainer is connected</source>
+        <translation>ट्रेनर कनेक्ट होने पर शुरू होता है</translation>
+    </message>
+    <message>
+        <source>Not running</source>
+        <translation>चालू नहीं है</translation>
+    </message>
+    <message>
+        <source>Only over Wi-Fi</source>
+        <translation>केवल Wi-Fi पर</translation>
+    </message>
+    <message>
+        <source>App connected over Bluetooth</source>
+        <translation>ऐप Bluetooth से कनेक्ट है</translation>
+    </message>
+    <message>
+        <source>No app connected over Bluetooth</source>
+        <translation>कोई ऐप Bluetooth से कनेक्ट नहीं है</translation>
+    </message>
+    <message>
+        <source>Sent in the trainer data and as a separate service</source>
+        <translation>ट्रेनर के डेटा में और अलग सेवा के रूप में भेजी जाती है</translation>
+    </message>
+    <message>
+        <source>Sent in the trainer data, the separate service is not advertised</source>
+        <translation>ट्रेनर के डेटा में भेजी जाती है, अलग सेवा विज्ञापित नहीं होती</translation>
+    </message>
+    <message>
+        <source>Sent only in the trainer data</source>
+        <translation>केवल ट्रेनर के डेटा में भेजी जाती है</translation>
+    </message>
+    <message>
+        <source>Sent only as a separate service</source>
+        <translation>केवल अलग सेवा के रूप में भेजी जाती है</translation>
+    </message>
+    <message>
+        <source>Sent only as a separate service, which is not advertised</source>
+        <translation>केवल अलग सेवा के रूप में भेजी जाती है, जो विज्ञापित नहीं होती</translation>
+    </message>
+    <message>
+        <source>Not sent</source>
+        <translation>नहीं भेजी जाती</translation>
+    </message>
+    <message>
+        <source>The watch can use QZ as a foot pod</source>
+        <translation>घड़ी QZ को फ़ुट पॉड के रूप में इस्तेमाल कर सकती है</translation>
+    </message>
+    <message>
+        <source>The watch can use QZ as a power meter</source>
+        <translation>घड़ी QZ को पावर मीटर के रूप में इस्तेमाल कर सकती है</translation>
+    </message>
+    <message>
+        <source>The watch cannot use it: turn on %1</source>
+        <translation>घड़ी इसका इस्तेमाल नहीं कर सकती: %1 चालू करें</translation>
+    </message>
+    <message>
+        <source>Not used by this virtual device</source>
+        <translation>यह वर्चुअल डिवाइस इसका इस्तेमाल नहीं करता</translation>
+    </message>
+    <message>
+        <source>App connections: %1</source>
+        <translation>ऐप कनेक्शन: %1</translation>
+    </message>
+    <message>
+        <source>App connected</source>
+        <translation>ऐप कनेक्ट है</translation>
+    </message>
+    <message>
+        <source>No app connected</source>
+        <translation>कोई ऐप कनेक्ट नहीं है</translation>
+    </message>
+</context>
+<context>
     <name>DeviceComboBox</name>
     <message>
         <source>recognized as a bike</source>
@@ -4679,6 +4874,12 @@ The following questions will customize QZ for your equipment and goals.</source>
         <translation>QZ चल रहा है</translation>
     </message>
     <message>
+        <source>Allow &quot;Nearby devices&quot;
+and restart QZ</source>
+        <translation>&quot;आस-पास मौजूद डिवाइस&quot; की अनुमति दें
+और QZ को फिर से शुरू करें</translation>
+    </message>
+    <message>
         <source>Bluetooth is off</source>
         <translation>Bluetooth बंद है</translation>
     </message>
@@ -5221,6 +5422,10 @@ No: QZ turns on Without Wheel Diameter Protocol (Settings &gt; Bike Options &gt;
     <message>
         <source>Rower</source>
         <translation>रोइंग मशीन</translation>
+    </message>
+    <message>
+        <source>Current setup</source>
+        <translation>मौजूदा सेटअप</translation>
     </message>
     <message>
         <source>Try the new interface</source>
@@ -8272,6 +8477,10 @@ Default: A = -0.96, B = 1.33</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Not active while “%1” is on.</source>
+        <translation>“%1” चालू रहने पर यह काम नहीं करता।</translation>
+    </message>
+    <message>
         <source>Force Virtual Treadmill</source>
         <translation type="unfinished"></translation>
     </message>
@@ -8478,6 +8687,10 @@ Default: A = -0.96, B = 1.33</source>
     <message>
         <source>To row, turn on the Target Power tile in Tiles Options and press + on the T.Power(W) tile on the main screen.</source>
         <translation>रोइंग के लिए, टाइल विकल्प में लक्ष्य पावर टाइल चालू करें और मुख्य स्क्रीन पर T.Power(W) टाइल पर + दबाएँ।</translation>
+    </message>
+    <message>
+        <source>Other apps see a bike while “%1” is off.</source>
+        <translation>“%1” बंद रहने पर दूसरे ऐप QZ को बाइक के रूप में देखते हैं।</translation>
     </message>
     <message>
         <source>iOS Heart Caching</source>
@@ -10419,6 +10632,14 @@ Default: A = -0.96, B = 1.33</source>
     <message>
         <source>Preset Speed 10</source>
         <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Pace (Bike)</source>
+        <translation>पेस (बाइक)</translation>
+    </message>
+    <message>
+        <source>Current pace per mile or kilometer from the bike speed, with the average and maximum pace on the second line (Bike)</source>
+        <translation>बाइक की गति से प्रति मील या किलोमीटर मौजूदा पेस, दूसरी पंक्ति में औसत और अधिकतम पेस (बाइक)</translation>
     </message>
 </context>
 <context>

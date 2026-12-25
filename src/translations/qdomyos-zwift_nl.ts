@@ -97,6 +97,201 @@
     </message>
 </context>
 <context>
+    <name>CurrentSetup</name>
+    <message>
+        <source>Current setup</source>
+        <translation>Huidige configuratie</translation>
+    </message>
+    <message>
+        <source>Trainer</source>
+        <translation>Trainingstoestel</translation>
+    </message>
+    <message>
+        <source>Sensors</source>
+        <translation>Sensoren</translation>
+    </message>
+    <message>
+        <source>Virtual device</source>
+        <translation>Virtueel apparaat</translation>
+    </message>
+    <message>
+        <source>Connections</source>
+        <translation>Verbindingen</translation>
+    </message>
+    <message>
+        <source>Bluetooth is off</source>
+        <translation>Bluetooth staat uit</translation>
+    </message>
+    <message>
+        <source>Searching for the device...</source>
+        <translation>Apparaat zoeken…</translation>
+    </message>
+    <message>
+        <source>Search stopped</source>
+        <translation>Zoeken gestopt</translation>
+    </message>
+    <message>
+        <source>No trainer</source>
+        <translation>Geen trainingstoestel</translation>
+    </message>
+    <message>
+        <source>No sensors</source>
+        <translation>Geen sensoren</translation>
+    </message>
+    <message>
+        <source>Wahoo direct connect</source>
+        <translation>Wahoo Direct Connect</translation>
+    </message>
+    <message>
+        <source>Signed in</source>
+        <translation>Ingelogd</translation>
+    </message>
+    <message>
+        <source>Not signed in</source>
+        <translation>Niet ingelogd</translation>
+    </message>
+    <message>
+        <source>No connections</source>
+        <translation>Geen verbindingen</translation>
+    </message>
+    <message>
+        <source>Bike</source>
+        <translation>Fiets</translation>
+    </message>
+    <message>
+        <source>Treadmill</source>
+        <translation>Loopband</translation>
+    </message>
+    <message>
+        <source>Elliptical</source>
+        <translation>Crosstrainer</translation>
+    </message>
+    <message>
+        <source>Rower</source>
+        <translation>Roeimachine</translation>
+    </message>
+    <message>
+        <source>Stair Climber</source>
+        <translation>Stepper</translation>
+    </message>
+    <message>
+        <source>Jump Rope</source>
+        <translation>Springtouw</translation>
+    </message>
+    <message>
+        <source>Connected</source>
+        <translation>Verbonden</translation>
+    </message>
+    <message>
+        <source>Not connected</source>
+        <translation>Niet verbonden</translation>
+    </message>
+    <message>
+        <source>Simulated</source>
+        <translation>Gesimuleerd</translation>
+    </message>
+    <message>
+        <source>Connection unknown, last value %1</source>
+        <translation>Verbindingsstatus onbekend, laatste waarde %1</translation>
+    </message>
+    <message>
+        <source>Connection unknown</source>
+        <translation>Verbindingsstatus onbekend</translation>
+    </message>
+    <message>
+        <source>Heart Rate</source>
+        <translation>Hartslag</translation>
+    </message>
+    <message>
+        <source>Cadence</source>
+        <translation>Cadans</translation>
+    </message>
+    <message>
+        <source>Power</source>
+        <translation>Vermogen</translation>
+    </message>
+    <message>
+        <source>Fan</source>
+        <translation>Ventilator</translation>
+    </message>
+    <message>
+        <source>Waiting for the trainer</source>
+        <translation>Wacht op het trainingstoestel</translation>
+    </message>
+    <message>
+        <source>It starts when a trainer is connected</source>
+        <translation>Start zodra een trainingstoestel is verbonden</translation>
+    </message>
+    <message>
+        <source>Not running</source>
+        <translation>Niet actief</translation>
+    </message>
+    <message>
+        <source>Only over Wi-Fi</source>
+        <translation>Alleen via wifi</translation>
+    </message>
+    <message>
+        <source>App connected over Bluetooth</source>
+        <translation>App verbonden via Bluetooth</translation>
+    </message>
+    <message>
+        <source>No app connected over Bluetooth</source>
+        <translation>Geen app verbonden via Bluetooth</translation>
+    </message>
+    <message>
+        <source>Sent in the trainer data and as a separate service</source>
+        <translation>Verzonden in de gegevens van het toestel en als aparte service</translation>
+    </message>
+    <message>
+        <source>Sent in the trainer data, the separate service is not advertised</source>
+        <translation>Verzonden in de gegevens van het toestel; de aparte service wordt niet aangekondigd</translation>
+    </message>
+    <message>
+        <source>Sent only in the trainer data</source>
+        <translation>Alleen verzonden in de gegevens van het toestel</translation>
+    </message>
+    <message>
+        <source>Sent only as a separate service</source>
+        <translation>Alleen verzonden als aparte service</translation>
+    </message>
+    <message>
+        <source>Sent only as a separate service, which is not advertised</source>
+        <translation>Alleen verzonden als aparte service, die niet wordt aangekondigd</translation>
+    </message>
+    <message>
+        <source>Not sent</source>
+        <translation>Niet verzonden</translation>
+    </message>
+    <message>
+        <source>The watch can use QZ as a foot pod</source>
+        <translation>Het horloge kan QZ als footpod gebruiken</translation>
+    </message>
+    <message>
+        <source>The watch can use QZ as a power meter</source>
+        <translation>Het horloge kan QZ als vermogensmeter gebruiken</translation>
+    </message>
+    <message>
+        <source>The watch cannot use it: turn on %1</source>
+        <translation>Het horloge kan dit niet gebruiken: zet %1 aan</translation>
+    </message>
+    <message>
+        <source>Not used by this virtual device</source>
+        <translation>Niet gebruikt door dit virtuele apparaat</translation>
+    </message>
+    <message>
+        <source>App connections: %1</source>
+        <translation>App-verbindingen: %1</translation>
+    </message>
+    <message>
+        <source>App connected</source>
+        <translation>App verbonden</translation>
+    </message>
+    <message>
+        <source>No app connected</source>
+        <translation>Geen app verbonden</translation>
+    </message>
+</context>
+<context>
     <name>DeviceComboBox</name>
     <message>
         <source>recognized as a bike</source>
@@ -4748,6 +4943,12 @@ Bij de eerste start kan dit even duren.</translation>
         <translation>Kan geen e-mailapp openen</translation>
     </message>
     <message>
+        <source>Allow &quot;Nearby devices&quot;
+and restart QZ</source>
+        <translation>Sta &quot;Apparaten in de buurt&quot; toe
+en herstart QZ</translation>
+    </message>
+    <message>
         <source>Bluetooth is off</source>
         <translation>Bluetooth staat uit</translation>
     </message>
@@ -5036,6 +5237,10 @@ Nee: QZ houdt het als loopband en vraagt het niet opnieuw (een roeitrainer kun j
     <message>
         <source>Settings</source>
         <translation>Instellingen</translation>
+    </message>
+    <message>
+        <source>Current setup</source>
+        <translation>Huidige configuratie</translation>
     </message>
     <message>
         <source>Try the new interface</source>
@@ -8562,6 +8767,10 @@ Standaard: A = -0.96, B = 1.33</translation>
         <translation>Als dit is ingeschakeld, gebruikt de virtuele roeitrainer het Concept2 PM5-protocol in plaats van FTMS. Zo werkt hij met apps zoals MyWhoosh die alleen PM5-roeitrainers ondersteunen. Standaard: uit.</translation>
     </message>
     <message>
+        <source>Not active while “%1” is on.</source>
+        <translation>Werkt niet zolang ‘%1’ is ingeschakeld.</translation>
+    </message>
+    <message>
         <source>Force Virtual Treadmill</source>
         <translation>Virtuele loopband forceren</translation>
     </message>
@@ -8772,6 +8981,10 @@ Standaard: A = -0.96, B = 1.33</translation>
     <message>
         <source>To row, turn on the Target Power tile in Tiles Options and press + on the T.Power(W) tile on the main screen.</source>
         <translation>Om te roeien zet je de tegel ‘Doelvermogen’ aan in Tegelopties en druk je op + op de tegel ‘Doelvermogen (W)’ op het hoofdscherm.</translation>
+    </message>
+    <message>
+        <source>Other apps see a bike while “%1” is off.</source>
+        <translation>Andere apps zien QZ als fiets zolang ‘%1’ is uitgeschakeld.</translation>
     </message>
     <message>
         <source>iOS Heart Caching</source>
@@ -10589,6 +10802,14 @@ Standaard: A = -0.96, B = 1.33</translation>
     <message>
         <source>Preset Speed 10</source>
         <translation>Voorinstelling snelheid 10</translation>
+    </message>
+    <message>
+        <source>Pace (Bike)</source>
+        <translation>Tempo (fiets)</translation>
+    </message>
+    <message>
+        <source>Current pace per mile or kilometer from the bike speed, with the average and maximum pace on the second line (Bike)</source>
+        <translation>Huidig tempo per mijl of kilometer op basis van de fietssnelheid, met het gemiddelde en maximale tempo op de tweede regel (fiets)</translation>
     </message>
 </context>
 <context>

@@ -97,6 +97,201 @@
     </message>
 </context>
 <context>
+    <name>CurrentSetup</name>
+    <message>
+        <source>Current setup</source>
+        <translation>Jelenlegi összeállítás</translation>
+    </message>
+    <message>
+        <source>Trainer</source>
+        <translation>Edzőgép</translation>
+    </message>
+    <message>
+        <source>Sensors</source>
+        <translation>Érzékelők</translation>
+    </message>
+    <message>
+        <source>Virtual device</source>
+        <translation>Virtuális eszköz</translation>
+    </message>
+    <message>
+        <source>Connections</source>
+        <translation>Kapcsolatok</translation>
+    </message>
+    <message>
+        <source>Bluetooth is off</source>
+        <translation>A Bluetooth ki van kapcsolva</translation>
+    </message>
+    <message>
+        <source>Searching for the device...</source>
+        <translation>Eszköz keresése...</translation>
+    </message>
+    <message>
+        <source>Search stopped</source>
+        <translation>A keresés leállt</translation>
+    </message>
+    <message>
+        <source>No trainer</source>
+        <translation>Nincs edzőgép</translation>
+    </message>
+    <message>
+        <source>No sensors</source>
+        <translation>Nincs érzékelő</translation>
+    </message>
+    <message>
+        <source>Wahoo direct connect</source>
+        <translation>Wahoo közvetlen csatlakozás</translation>
+    </message>
+    <message>
+        <source>Signed in</source>
+        <translation>Bejelentkezve</translation>
+    </message>
+    <message>
+        <source>Not signed in</source>
+        <translation>Nincs bejelentkezve</translation>
+    </message>
+    <message>
+        <source>No connections</source>
+        <translation>Nincs kapcsolat</translation>
+    </message>
+    <message>
+        <source>Bike</source>
+        <translation>Kerékpár</translation>
+    </message>
+    <message>
+        <source>Treadmill</source>
+        <translation>Futópad</translation>
+    </message>
+    <message>
+        <source>Elliptical</source>
+        <translation>Elliptikus tréner</translation>
+    </message>
+    <message>
+        <source>Rower</source>
+        <translation>Evezőpad</translation>
+    </message>
+    <message>
+        <source>Stair Climber</source>
+        <translation>Lépcsőzőgép</translation>
+    </message>
+    <message>
+        <source>Jump Rope</source>
+        <translation>Ugrókötél</translation>
+    </message>
+    <message>
+        <source>Connected</source>
+        <translation>Csatlakoztatva</translation>
+    </message>
+    <message>
+        <source>Not connected</source>
+        <translation>Nincs csatlakoztatva</translation>
+    </message>
+    <message>
+        <source>Simulated</source>
+        <translation>Szimulált</translation>
+    </message>
+    <message>
+        <source>Connection unknown, last value %1</source>
+        <translation>A kapcsolat állapota ismeretlen, utolsó érték: %1</translation>
+    </message>
+    <message>
+        <source>Connection unknown</source>
+        <translation>A kapcsolat állapota ismeretlen</translation>
+    </message>
+    <message>
+        <source>Heart Rate</source>
+        <translation>Pulzus</translation>
+    </message>
+    <message>
+        <source>Cadence</source>
+        <translation>Kadencia</translation>
+    </message>
+    <message>
+        <source>Power</source>
+        <translation>Teljesítmény</translation>
+    </message>
+    <message>
+        <source>Fan</source>
+        <translation>Ventilátor</translation>
+    </message>
+    <message>
+        <source>Waiting for the trainer</source>
+        <translation>Várakozás az edzőgépre</translation>
+    </message>
+    <message>
+        <source>It starts when a trainer is connected</source>
+        <translation>Az edzőgép csatlakozásakor indul</translation>
+    </message>
+    <message>
+        <source>Not running</source>
+        <translation>Nem fut</translation>
+    </message>
+    <message>
+        <source>Only over Wi-Fi</source>
+        <translation>Csak Wi-Fin</translation>
+    </message>
+    <message>
+        <source>App connected over Bluetooth</source>
+        <translation>Alkalmazás csatlakoztatva Bluetoothon</translation>
+    </message>
+    <message>
+        <source>No app connected over Bluetooth</source>
+        <translation>Nincs Bluetoothon csatlakozó alkalmazás</translation>
+    </message>
+    <message>
+        <source>Sent in the trainer data and as a separate service</source>
+        <translation>Elküldve az edzőgép adataiban és külön szolgáltatásként</translation>
+    </message>
+    <message>
+        <source>Sent in the trainer data, the separate service is not advertised</source>
+        <translation>Elküldve az edzőgép adataiban; a külön szolgáltatás nincs meghirdetve</translation>
+    </message>
+    <message>
+        <source>Sent only in the trainer data</source>
+        <translation>Csak az edzőgép adataiban elküldve</translation>
+    </message>
+    <message>
+        <source>Sent only as a separate service</source>
+        <translation>Csak külön szolgáltatásként elküldve</translation>
+    </message>
+    <message>
+        <source>Sent only as a separate service, which is not advertised</source>
+        <translation>Csak külön szolgáltatásként elküldve, amely nincs meghirdetve</translation>
+    </message>
+    <message>
+        <source>Not sent</source>
+        <translation>Nincs elküldve</translation>
+    </message>
+    <message>
+        <source>The watch can use QZ as a foot pod</source>
+        <translation>Az óra lépésérzékelőként használhatja a QZ-t</translation>
+    </message>
+    <message>
+        <source>The watch can use QZ as a power meter</source>
+        <translation>Az óra teljesítménymérőként használhatja a QZ-t</translation>
+    </message>
+    <message>
+        <source>The watch cannot use it: turn on %1</source>
+        <translation>Az óra nem tudja használni: kapcsolja be ezt: %1</translation>
+    </message>
+    <message>
+        <source>Not used by this virtual device</source>
+        <translation>Ez a virtuális eszköz nem használja</translation>
+    </message>
+    <message>
+        <source>App connections: %1</source>
+        <translation>Alkalmazáskapcsolatok: %1</translation>
+    </message>
+    <message>
+        <source>App connected</source>
+        <translation>Alkalmazás csatlakoztatva</translation>
+    </message>
+    <message>
+        <source>No app connected</source>
+        <translation>Nincs csatlakozó alkalmazás</translation>
+    </message>
+</context>
+<context>
     <name>DeviceComboBox</name>
     <message>
         <source>recognized as a bike</source>
@@ -4732,6 +4927,12 @@ Az első indításkor ez eltarthat néhány pillanatig.</translation>
         <translation>A QZ fut</translation>
     </message>
     <message>
+        <source>Allow &quot;Nearby devices&quot;
+and restart QZ</source>
+        <translation>Engedélyezze: „Közeli eszközök”,
+majd indítsa újra a QZ-t</translation>
+    </message>
+    <message>
         <source>Bluetooth is off</source>
         <translation>A Bluetooth ki van kapcsolva</translation>
     </message>
@@ -5020,6 +5221,10 @@ Nem: a QZ futópadként kezeli tovább, és többé nem kérdez rá (az evezőg�
     <message>
         <source>Settings</source>
         <translation>Beállítások</translation>
+    </message>
+    <message>
+        <source>Current setup</source>
+        <translation>Jelenlegi összeállítás</translation>
     </message>
     <message>
         <source>Try the new interface</source>
@@ -8514,6 +8719,10 @@ Alapértelmezett: A = -0.96, B = 1.33</translation>
         <translation>Ha be van kapcsolva, a virtuális evezőgép az FTMS helyett a Concept2 PM5 protokollt használja. Ez kompatibilitást biztosít az olyan alkalmazásokkal, mint a MyWhoosh, amelyek csak a PM5-evezőgépeket támogatják. Alapértelmezett: ki.</translation>
     </message>
     <message>
+        <source>Not active while “%1” is on.</source>
+        <translation>Nem működik, amíg ez be van kapcsolva: „%1”.</translation>
+    </message>
+    <message>
         <source>Force Virtual Treadmill</source>
         <translation>Mindig virtuális futópad</translation>
     </message>
@@ -8724,6 +8933,10 @@ Alapértelmezett: A = -0.96, B = 1.33</translation>
     <message>
         <source>To row, turn on the Target Power tile in Tiles Options and press + on the T.Power(W) tile on the main screen.</source>
         <translation>Az evezéshez kapcsolja be a Célteljesítmény csempét a Csempék beállításaiban, majd nyomja meg a + gombot a főképernyő Céltelj.(W) csempéjén.</translation>
+    </message>
+    <message>
+        <source>Other apps see a bike while “%1” is off.</source>
+        <translation>A többi alkalmazás kerékpárnak látja a QZ-t, amíg ez ki van kapcsolva: „%1”.</translation>
     </message>
     <message>
         <source>iOS Heart Caching</source>
@@ -10565,6 +10778,14 @@ Alapértelmezett: A = -0.96, B = 1.33</translation>
     <message>
         <source>Preset Speed 10</source>
         <translation>10. előbeállított sebesség</translation>
+    </message>
+    <message>
+        <source>Pace (Bike)</source>
+        <translation>Tempó (kerékpár)</translation>
+    </message>
+    <message>
+        <source>Current pace per mile or kilometer from the bike speed, with the average and maximum pace on the second line (Bike)</source>
+        <translation>Aktuális tempó mérföldenként vagy kilométerenként a kerékpár sebességéből, a második sorban az átlagos és a legjobb tempó (kerékpár)</translation>
     </message>
 </context>
 <context>

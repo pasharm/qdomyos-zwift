@@ -1,5 +1,6 @@
 #ifndef HOMEFORM_H
 #define HOMEFORM_H
+#include <QPointer>
 
 #include "PathController.h"
 #include "bluetooth.h"
@@ -247,6 +248,8 @@ class homeform : public QObject {
     // only bike data: {hint: trxappgateusbtreadmill::ConsoleTypeHint or horizontreadmill::BikeDataConsoleTypeHint,
     // name, ftms: Toorx FTMS Bike is worth a try (iConsole only)}; empty: no hint
     Q_PROPERTY(QVariantMap consoleTypeHint READ consoleTypeHint NOTIFY consoleTypeHintChanged)
+    // The rows of the "Current setup" page, see CurrentSetup::rows(); kept up to date while the page is shown
+    Q_PROPERTY(QVariantList currentSetup READ currentSetup NOTIFY currentSetupChanged)
     Q_PROPERTY(bool targetPowerReleaseVisible READ targetPowerReleaseVisible NOTIFY targetPowerReleaseVisibleChanged)
 
     // workout preview
@@ -289,7 +292,8 @@ class homeform : public QObject {
     Q_INVOKABLE QString bluetoothSearchStatus();
     // The search has given up and waits for a tap on the Bluetooth icon; false once connected
     Q_INVOKABLE bool bluetoothSearchStopped();
-    // Android: Bluetooth is off, the status line says so; false once connected
+    // Android: Bluetooth is off or Nearby devices was denied at the start, the status line says so;
+    // false once connected
     Q_INVOKABLE bool bluetoothSearchOff();
     // says a toast to the screen reader (TalkBack, VoiceOver), when one is on
     Q_INVOKABLE void announceForAccessibility(const QString &text);
@@ -298,8 +302,8 @@ class homeform : public QObject {
     // Tap on the Bluetooth icon: search right away, or when Android allows it again (with a toast saying when)
     Q_INVOKABLE void bluetoothSearchNow();
     // Seconds to the next automatic search, the countdown of the status line; 0 while a search runs
-    // or is about to start, -1 with none running or due (stopped, Bluetooth off, a scan that failed)
-    // and once connected
+    // or is about to start, -1 with none running or due (stopped, Bluetooth off, Nearby devices denied,
+    // a scan that failed) and once connected
     Q_INVOKABLE int bluetoothNextSearchSeconds();
     // Gym mode window opened or closed: see bluetooth::setGymModeWindowOpen()
     Q_INVOKABLE void setGymModeWindowOpen(bool open) {
@@ -353,6 +357,13 @@ class homeform : public QObject {
     // "Not now" (dontAskAgain false): the sensors offered now are not offered again until QZ restarts;
     // "Don't ask again" (dontAskAgain true): heart_rate_belt_suggest off as well
     Q_INVOKABLE void heartRateSensorSuggestionDismiss(bool dontAskAgain);
+
+    QVariantList currentSetup() const { return m_currentSetup; }
+    // The "Current setup" page is shown or left: update() reads the live state only for it
+    Q_INVOKABLE void setCurrentSetupShown(bool shown) {
+        m_currentSetupShown = shown;
+        updateCurrentSetup();
+    }
 
     QVariantMap consoleTypeHint() const { return m_consoleTypeHint; }
     // The hint closes on any answer: a button that opens the settings, "Not now" (dontAskAgain false: shown again
@@ -673,12 +684,17 @@ class homeform : public QObject {
         return m_locationServices;
     }
 
-    // Asks Android again: Bluetooth and Location may be switched on after the app started
+    // Asks Android again: Bluetooth and Location may be switched on after the app started. Then the search
+    // starts: on Android 11 and earlier a scan with Location off fails, and only a tap on the
+    // Bluetooth icon or the gym mode window starts it again
     Q_INVOKABLE bool refreshLocationServices() {
 #ifdef Q_OS_ANDROID
+        const bool wereOn = m_locationServices;
         m_locationServices = QAndroidJniObject::callStaticMethod<jboolean>(
             "org/cagnulen/qdomyoszwift/LocationHelper", "start", "(Landroid/content/Context;)Z",
             QtAndroid::androidContext().object());
+        if (m_locationServices && !wereOn && bluetoothManager)
+            bluetoothManager->searchNow();
 #endif
         return m_locationServices;
     }
@@ -689,6 +705,9 @@ class homeform : public QObject {
                                                   "(Landroid/content/Context;)V", QtAndroid::androidContext().object());
 #endif
     }
+
+    // QZ started without the Nearby devices permission: no Bluetooth search until a restart
+    Q_INVOKABLE bool bluetoothRestartNeeded() { return bluetoothManager && bluetoothManager->startedWithoutPermission(); }
 
     homeform(QQmlApplicationEngine *engine, bluetooth *bl);
     ~homeform();
@@ -1061,6 +1080,8 @@ public:
     Q_INVOKABLE void keyboardPlus(const QString &name) { Plus(name); }
     Q_INVOKABLE void keyboardMinus(const QString &name) { Minus(name); }
     Q_INVOKABLE void keyboardLargeButton(const QString &name) { LargeButton(name); }
+    Q_INVOKABLE void steeringButtonPressed(const QString &name, bool pressed);
+    Q_INVOKABLE void releaseSteeringButtons();
     Q_INVOKABLE bool handleKeyboardShortcut(const QString &sequence);
     Q_INVOKABLE void setNativeShortcutCaptureSuspended(bool suspended) {
         m_nativeShortcutCaptureSuspended = suspended;
@@ -1283,6 +1304,15 @@ public:
     DataObject *gears;
     DataObject *biggearsPlus;
     DataObject *biggearsMinus;
+    DataObject *steeringLeftButton;
+    DataObject *steeringRightButton;
+    DataObject *navigationLeftButton;
+    DataObject *navigationRightButton;
+    bool navigationLeftPressed = false;
+    bool navigationRightPressed = false;
+    bool steeringLeftPressed = false;
+    bool steeringRightPressed = false;
+    QPointer<bike> steeringButtonBike;
     DataObject *remaningTimeTrainingProgramCurrentRow;
     DataObject *nextRows;
     DataObject *mets;
@@ -1503,6 +1533,10 @@ public:
     bool m_modernOfferRequested = false;
     QVariantList m_heartRateSensorSuggestions;
     QVariantMap m_consoleTypeHint;
+    QVariantList m_currentSetup;
+    bool m_currentSetupShown = false;
+    CurrentSetup::Snapshot currentSetupSnapshot();
+    void updateCurrentSetup();
     bool m_heartRateSensorOfferOnTap = false;
     QSet<QString> heartRateSensorsDismissed; // addresses
     QString m_garminWorkoutPromptName = QStringLiteral("");
@@ -1858,6 +1892,7 @@ public:
     void unfinishedWorkoutRequestedChanged();
     void heartRateSensorSuggestionsChanged();
     void consoleTypeHintChanged();
+    void currentSetupChanged();
     // The bar's answer saved in QSettings from here: a QML page open meanwhile (settings, wizard) holds its own
     // Settings copy of these keys, which does not read QSettings again, so it takes the new value from these
     void heartRateSensorChosenFromOffer(const QString &name);

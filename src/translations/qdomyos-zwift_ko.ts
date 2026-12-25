@@ -97,6 +97,201 @@
     </message>
 </context>
 <context>
+    <name>CurrentSetup</name>
+    <message>
+        <source>Current setup</source>
+        <translation>현재 구성</translation>
+    </message>
+    <message>
+        <source>Trainer</source>
+        <translation>운동 기기</translation>
+    </message>
+    <message>
+        <source>Sensors</source>
+        <translation>센서</translation>
+    </message>
+    <message>
+        <source>Virtual device</source>
+        <translation>가상 기기</translation>
+    </message>
+    <message>
+        <source>Connections</source>
+        <translation>연결</translation>
+    </message>
+    <message>
+        <source>Bluetooth is off</source>
+        <translation>Bluetooth가 꺼져 있습니다</translation>
+    </message>
+    <message>
+        <source>Searching for the device...</source>
+        <translation>기기를 검색하는 중…</translation>
+    </message>
+    <message>
+        <source>Search stopped</source>
+        <translation>검색이 중지됨</translation>
+    </message>
+    <message>
+        <source>No trainer</source>
+        <translation>운동 기기 없음</translation>
+    </message>
+    <message>
+        <source>No sensors</source>
+        <translation>센서 없음</translation>
+    </message>
+    <message>
+        <source>Wahoo direct connect</source>
+        <translation>Wahoo 직접 연결</translation>
+    </message>
+    <message>
+        <source>Signed in</source>
+        <translation>로그인됨</translation>
+    </message>
+    <message>
+        <source>Not signed in</source>
+        <translation>로그인되지 않음</translation>
+    </message>
+    <message>
+        <source>No connections</source>
+        <translation>연결 없음</translation>
+    </message>
+    <message>
+        <source>Bike</source>
+        <translation>자전거</translation>
+    </message>
+    <message>
+        <source>Treadmill</source>
+        <translation>러닝머신</translation>
+    </message>
+    <message>
+        <source>Elliptical</source>
+        <translation>일립티컬</translation>
+    </message>
+    <message>
+        <source>Rower</source>
+        <translation>로잉머신</translation>
+    </message>
+    <message>
+        <source>Stair Climber</source>
+        <translation>스텝퍼</translation>
+    </message>
+    <message>
+        <source>Jump Rope</source>
+        <translation>줄넘기</translation>
+    </message>
+    <message>
+        <source>Connected</source>
+        <translation>연결됨</translation>
+    </message>
+    <message>
+        <source>Not connected</source>
+        <translation>연결되지 않음</translation>
+    </message>
+    <message>
+        <source>Simulated</source>
+        <translation>시뮬레이션</translation>
+    </message>
+    <message>
+        <source>Connection unknown, last value %1</source>
+        <translation>연결 상태 알 수 없음, 마지막 값 %1</translation>
+    </message>
+    <message>
+        <source>Connection unknown</source>
+        <translation>연결 상태 알 수 없음</translation>
+    </message>
+    <message>
+        <source>Heart Rate</source>
+        <translation>심박수</translation>
+    </message>
+    <message>
+        <source>Cadence</source>
+        <translation>케이던스</translation>
+    </message>
+    <message>
+        <source>Power</source>
+        <translation>파워</translation>
+    </message>
+    <message>
+        <source>Fan</source>
+        <translation>선풍기</translation>
+    </message>
+    <message>
+        <source>Waiting for the trainer</source>
+        <translation>운동 기기 대기 중</translation>
+    </message>
+    <message>
+        <source>It starts when a trainer is connected</source>
+        <translation>운동 기기가 연결되면 시작됩니다</translation>
+    </message>
+    <message>
+        <source>Not running</source>
+        <translation>실행 중이 아님</translation>
+    </message>
+    <message>
+        <source>Only over Wi-Fi</source>
+        <translation>Wi-Fi로만</translation>
+    </message>
+    <message>
+        <source>App connected over Bluetooth</source>
+        <translation>Bluetooth로 앱 연결됨</translation>
+    </message>
+    <message>
+        <source>No app connected over Bluetooth</source>
+        <translation>Bluetooth로 연결된 앱 없음</translation>
+    </message>
+    <message>
+        <source>Sent in the trainer data and as a separate service</source>
+        <translation>운동 기기 데이터와 별도 서비스로 전송됨</translation>
+    </message>
+    <message>
+        <source>Sent in the trainer data, the separate service is not advertised</source>
+        <translation>운동 기기 데이터로 전송됨, 별도 서비스는 알리지 않음</translation>
+    </message>
+    <message>
+        <source>Sent only in the trainer data</source>
+        <translation>운동 기기 데이터로만 전송됨</translation>
+    </message>
+    <message>
+        <source>Sent only as a separate service</source>
+        <translation>별도 서비스로만 전송됨</translation>
+    </message>
+    <message>
+        <source>Sent only as a separate service, which is not advertised</source>
+        <translation>별도 서비스로만 전송됨, 이 서비스는 알리지 않음</translation>
+    </message>
+    <message>
+        <source>Not sent</source>
+        <translation>전송되지 않음</translation>
+    </message>
+    <message>
+        <source>The watch can use QZ as a foot pod</source>
+        <translation>시계가 QZ를 풋팟으로 사용할 수 있음</translation>
+    </message>
+    <message>
+        <source>The watch can use QZ as a power meter</source>
+        <translation>시계가 QZ를 파워미터로 사용할 수 있음</translation>
+    </message>
+    <message>
+        <source>The watch cannot use it: turn on %1</source>
+        <translation>시계가 사용할 수 없음: %1 켜기</translation>
+    </message>
+    <message>
+        <source>Not used by this virtual device</source>
+        <translation>이 가상 기기에서는 사용되지 않음</translation>
+    </message>
+    <message>
+        <source>App connections: %1</source>
+        <translation>앱 연결 수: %1</translation>
+    </message>
+    <message>
+        <source>App connected</source>
+        <translation>앱 연결됨</translation>
+    </message>
+    <message>
+        <source>No app connected</source>
+        <translation>연결된 앱 없음</translation>
+    </message>
+</context>
+<context>
     <name>DeviceComboBox</name>
     <message>
         <source>recognized as a bike</source>
@@ -4748,6 +4943,12 @@ This may take a few moments on first startup.</source>
         <translation>이메일 앱을 열 수 없습니다</translation>
     </message>
     <message>
+        <source>Allow &quot;Nearby devices&quot;
+and restart QZ</source>
+        <translation>&apos;근처 기기&apos; 권한을 허용하고
+QZ를 다시 시작하세요</translation>
+    </message>
+    <message>
         <source>Bluetooth is off</source>
         <translation>Bluetooth가 꺼져 있습니다</translation>
     </message>
@@ -5036,6 +5237,10 @@ No: QZ keeps it as a treadmill and won&apos;t ask again (a rower can still be se
     <message>
         <source>Settings</source>
         <translation>설정</translation>
+    </message>
+    <message>
+        <source>Current setup</source>
+        <translation>현재 구성</translation>
     </message>
     <message>
         <source>Try the new interface</source>
@@ -8562,6 +8767,10 @@ A와 B가 모두 0이면 QZ는 기본 공식 9.8 × 체중 × (경사도/100)을
         <translation>켜면 가상 로잉 머신이 FTMS 대신 Concept2 PM5 프로토콜을 사용합니다. PM5 로잉 머신만 지원하는 MyWhoosh 같은 앱과 호환됩니다. 기본값: 꺼짐.</translation>
     </message>
     <message>
+        <source>Not active while “%1” is on.</source>
+        <translation>“%1”이(가) 켜져 있는 동안에는 작동하지 않습니다.</translation>
+    </message>
+    <message>
         <source>Force Virtual Treadmill</source>
         <translation>항상 가상 트레드밀</translation>
     </message>
@@ -8772,6 +8981,10 @@ A와 B가 모두 0이면 QZ는 기본 공식 9.8 × 체중 × (경사도/100)을
     <message>
         <source>To row, turn on the Target Power tile in Tiles Options and press + on the T.Power(W) tile on the main screen.</source>
         <translation>로잉하려면 타일 옵션에서 목표 파워 타일을 켜고 메인 화면의 목표 파워(W) 타일에서 +를 누르세요.</translation>
+    </message>
+    <message>
+        <source>Other apps see a bike while “%1” is off.</source>
+        <translation>“%1”이(가) 꺼져 있는 동안 다른 앱은 QZ를 자전거로 인식합니다.</translation>
     </message>
     <message>
         <source>iOS Heart Caching</source>
@@ -10589,6 +10802,14 @@ A와 B가 모두 0이면 QZ는 기본 공식 9.8 × 체중 × (경사도/100)을
     <message>
         <source>Preset Speed 10</source>
         <translation>속도 프리셋 10</translation>
+    </message>
+    <message>
+        <source>Pace (Bike)</source>
+        <translation>페이스(자전거)</translation>
+    </message>
+    <message>
+        <source>Current pace per mile or kilometer from the bike speed, with the average and maximum pace on the second line (Bike)</source>
+        <translation>자전거 속도로 계산한 마일 또는 킬로미터당 현재 페이스, 두 번째 줄에 평균 및 최고 페이스(자전거)</translation>
     </message>
 </context>
 <context>

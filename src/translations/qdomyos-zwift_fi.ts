@@ -97,6 +97,201 @@
     </message>
 </context>
 <context>
+    <name>CurrentSetup</name>
+    <message>
+        <source>Current setup</source>
+        <translation>Nykyinen kokoonpano</translation>
+    </message>
+    <message>
+        <source>Trainer</source>
+        <translation>Harjoituslaite</translation>
+    </message>
+    <message>
+        <source>Sensors</source>
+        <translation>Anturit</translation>
+    </message>
+    <message>
+        <source>Virtual device</source>
+        <translation>Virtuaalilaite</translation>
+    </message>
+    <message>
+        <source>Connections</source>
+        <translation>Yhteydet</translation>
+    </message>
+    <message>
+        <source>Bluetooth is off</source>
+        <translation>Bluetooth on pois päältä</translation>
+    </message>
+    <message>
+        <source>Searching for the device...</source>
+        <translation>Etsitään laitetta…</translation>
+    </message>
+    <message>
+        <source>Search stopped</source>
+        <translation>Haku pysäytetty</translation>
+    </message>
+    <message>
+        <source>No trainer</source>
+        <translation>Ei harjoituslaitetta</translation>
+    </message>
+    <message>
+        <source>No sensors</source>
+        <translation>Ei antureita</translation>
+    </message>
+    <message>
+        <source>Wahoo direct connect</source>
+        <translation>Wahoo Direct Connect</translation>
+    </message>
+    <message>
+        <source>Signed in</source>
+        <translation>Kirjautunut sisään</translation>
+    </message>
+    <message>
+        <source>Not signed in</source>
+        <translation>Ei kirjautunut sisään</translation>
+    </message>
+    <message>
+        <source>No connections</source>
+        <translation>Ei yhteyksiä</translation>
+    </message>
+    <message>
+        <source>Bike</source>
+        <translation>Kuntopyörä</translation>
+    </message>
+    <message>
+        <source>Treadmill</source>
+        <translation>Juoksumatto</translation>
+    </message>
+    <message>
+        <source>Elliptical</source>
+        <translation>Crosstrainer</translation>
+    </message>
+    <message>
+        <source>Rower</source>
+        <translation>Soutulaite</translation>
+    </message>
+    <message>
+        <source>Stair Climber</source>
+        <translation>Porraskone</translation>
+    </message>
+    <message>
+        <source>Jump Rope</source>
+        <translation>Hyppynaru</translation>
+    </message>
+    <message>
+        <source>Connected</source>
+        <translation>Yhdistetty</translation>
+    </message>
+    <message>
+        <source>Not connected</source>
+        <translation>Ei yhdistetty</translation>
+    </message>
+    <message>
+        <source>Simulated</source>
+        <translation>Simuloitu</translation>
+    </message>
+    <message>
+        <source>Connection unknown, last value %1</source>
+        <translation>Yhteyden tila tuntematon, viimeisin arvo %1</translation>
+    </message>
+    <message>
+        <source>Connection unknown</source>
+        <translation>Yhteyden tila tuntematon</translation>
+    </message>
+    <message>
+        <source>Heart Rate</source>
+        <translation>Syke</translation>
+    </message>
+    <message>
+        <source>Cadence</source>
+        <translation>Kadenssi</translation>
+    </message>
+    <message>
+        <source>Power</source>
+        <translation>Teho</translation>
+    </message>
+    <message>
+        <source>Fan</source>
+        <translation>Tuuletin</translation>
+    </message>
+    <message>
+        <source>Waiting for the trainer</source>
+        <translation>Odottaa harjoituslaitetta</translation>
+    </message>
+    <message>
+        <source>It starts when a trainer is connected</source>
+        <translation>Käynnistyy, kun harjoituslaite on yhdistetty</translation>
+    </message>
+    <message>
+        <source>Not running</source>
+        <translation>Ei käynnissä</translation>
+    </message>
+    <message>
+        <source>Only over Wi-Fi</source>
+        <translation>Vain Wi-Fin kautta</translation>
+    </message>
+    <message>
+        <source>App connected over Bluetooth</source>
+        <translation>Sovellus yhdistetty Bluetoothilla</translation>
+    </message>
+    <message>
+        <source>No app connected over Bluetooth</source>
+        <translation>Ei sovellusta yhdistettynä Bluetoothilla</translation>
+    </message>
+    <message>
+        <source>Sent in the trainer data and as a separate service</source>
+        <translation>Lähetetään harjoituslaitteen tiedoissa ja erillisenä palveluna</translation>
+    </message>
+    <message>
+        <source>Sent in the trainer data, the separate service is not advertised</source>
+        <translation>Lähetetään harjoituslaitteen tiedoissa; erillistä palvelua ei mainosteta</translation>
+    </message>
+    <message>
+        <source>Sent only in the trainer data</source>
+        <translation>Lähetetään vain harjoituslaitteen tiedoissa</translation>
+    </message>
+    <message>
+        <source>Sent only as a separate service</source>
+        <translation>Lähetetään vain erillisenä palveluna</translation>
+    </message>
+    <message>
+        <source>Sent only as a separate service, which is not advertised</source>
+        <translation>Lähetetään vain erillisenä palveluna, jota ei mainosteta</translation>
+    </message>
+    <message>
+        <source>Not sent</source>
+        <translation>Ei lähetetä</translation>
+    </message>
+    <message>
+        <source>The watch can use QZ as a foot pod</source>
+        <translation>Kello voi käyttää QZ:aa jalka-anturina</translation>
+    </message>
+    <message>
+        <source>The watch can use QZ as a power meter</source>
+        <translation>Kello voi käyttää QZ:aa tehomittarina</translation>
+    </message>
+    <message>
+        <source>The watch cannot use it: turn on %1</source>
+        <translation>Kello ei voi käyttää sitä: ota käyttöön %1</translation>
+    </message>
+    <message>
+        <source>Not used by this virtual device</source>
+        <translation>Tämä virtuaalilaite ei käytä sitä</translation>
+    </message>
+    <message>
+        <source>App connections: %1</source>
+        <translation>Sovellusyhteyksiä: %1</translation>
+    </message>
+    <message>
+        <source>App connected</source>
+        <translation>Sovellus yhdistetty</translation>
+    </message>
+    <message>
+        <source>No app connected</source>
+        <translation>Ei yhdistettyä sovellusta</translation>
+    </message>
+</context>
+<context>
     <name>DeviceComboBox</name>
     <message>
         <source>recognized as a bike</source>
@@ -4694,6 +4889,12 @@ Seuraavien kysymysten avulla QZ mukautetaan laitteeseesi ja tavoitteisiisi.</tra
         <translation>QZ on käynnissä</translation>
     </message>
     <message>
+        <source>Allow &quot;Nearby devices&quot;
+and restart QZ</source>
+        <translation>Salli &quot;Lähellä olevat laitteet&quot;
+ja käynnistä QZ uudelleen</translation>
+    </message>
+    <message>
         <source>Bluetooth is off</source>
         <translation>Bluetooth on pois päältä</translation>
     </message>
@@ -5272,6 +5473,10 @@ Jos valitset Ei, QZ ottaa käyttöön asetuksen ”Ilman pyörän halkaisijaa k�
     <message>
         <source>Rower</source>
         <translation>Soutulaite</translation>
+    </message>
+    <message>
+        <source>Current setup</source>
+        <translation>Nykyinen kokoonpano</translation>
     </message>
     <message>
         <source>Try the new interface</source>
@@ -8342,6 +8547,10 @@ Oletus: A = -0.96, B = 1.33</translation>
         <translation>Kun asetus on käytössä, virtuaalinen soutulaite käyttää FTMS:n sijaan Concept2 PM5 -protokollaa. Näin se toimii myös sovellusten kanssa, jotka tukevat vain PM5-soutulaitteita, kuten MyWhoosh. Oletus: pois.</translation>
     </message>
     <message>
+        <source>Not active while “%1” is on.</source>
+        <translation>Ei toimi, kun ”%1” on käytössä.</translation>
+    </message>
+    <message>
         <source>Force Virtual Treadmill</source>
         <translation>Pakota virtuaalinen juoksumatto</translation>
     </message>
@@ -8552,6 +8761,10 @@ Oletus: A = -0.96, B = 1.33</translation>
     <message>
         <source>To row, turn on the Target Power tile in Tiles Options and press + on the T.Power(W) tile on the main screen.</source>
         <translation>Soutaaksesi ota Tavoiteteho-ruutu käyttöön Ruutujen asetuksissa ja paina + päänäytön Tavoiteteho (W) -ruudussa.</translation>
+    </message>
+    <message>
+        <source>Other apps see a bike while “%1” is off.</source>
+        <translation>Muut sovellukset näkevät QZ:n kuntopyöränä, kun ”%1” on pois käytöstä.</translation>
     </message>
     <message>
         <source>iOS Heart Caching</source>
@@ -10493,6 +10706,14 @@ Oletus: A = -0.96, B = 1.33</translation>
     <message>
         <source>Preset Speed 10</source>
         <translation>Esiasetettu nopeus 10</translation>
+    </message>
+    <message>
+        <source>Pace (Bike)</source>
+        <translation>Vauhti (pyörä)</translation>
+    </message>
+    <message>
+        <source>Current pace per mile or kilometer from the bike speed, with the average and maximum pace on the second line (Bike)</source>
+        <translation>Nykyinen vauhti mailia tai kilometriä kohden pyörän nopeudesta, toisella rivillä keskimääräinen ja suurin vauhti (pyörä)</translation>
     </message>
 </context>
 <context>
