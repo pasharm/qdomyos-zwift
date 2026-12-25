@@ -97,6 +97,201 @@
     </message>
 </context>
 <context>
+    <name>CurrentSetup</name>
+    <message>
+        <source>Current setup</source>
+        <translation>Aktuelle Konfiguration</translation>
+    </message>
+    <message>
+        <source>Trainer</source>
+        <translation>Trainingsgerät</translation>
+    </message>
+    <message>
+        <source>Sensors</source>
+        <translation>Sensoren</translation>
+    </message>
+    <message>
+        <source>Virtual device</source>
+        <translation>Virtuelles Gerät</translation>
+    </message>
+    <message>
+        <source>Connections</source>
+        <translation>Verbindungen</translation>
+    </message>
+    <message>
+        <source>Bluetooth is off</source>
+        <translation>Bluetooth ist aus</translation>
+    </message>
+    <message>
+        <source>Searching for the device...</source>
+        <translation>Suche nach dem Gerät...</translation>
+    </message>
+    <message>
+        <source>Search stopped</source>
+        <translation>Suche gestoppt</translation>
+    </message>
+    <message>
+        <source>No trainer</source>
+        <translation>Kein Trainingsgerät</translation>
+    </message>
+    <message>
+        <source>No sensors</source>
+        <translation>Keine Sensoren</translation>
+    </message>
+    <message>
+        <source>Wahoo direct connect</source>
+        <translation>Wahoo-Direktverbindung</translation>
+    </message>
+    <message>
+        <source>Signed in</source>
+        <translation>Angemeldet</translation>
+    </message>
+    <message>
+        <source>Not signed in</source>
+        <translation>Nicht angemeldet</translation>
+    </message>
+    <message>
+        <source>No connections</source>
+        <translation>Keine Verbindungen</translation>
+    </message>
+    <message>
+        <source>Bike</source>
+        <translation>Fahrrad</translation>
+    </message>
+    <message>
+        <source>Treadmill</source>
+        <translation>Laufband</translation>
+    </message>
+    <message>
+        <source>Elliptical</source>
+        <translation>Crosstrainer</translation>
+    </message>
+    <message>
+        <source>Rower</source>
+        <translation>Rudergerät</translation>
+    </message>
+    <message>
+        <source>Stair Climber</source>
+        <translation>Stepper</translation>
+    </message>
+    <message>
+        <source>Jump Rope</source>
+        <translation>Springseil</translation>
+    </message>
+    <message>
+        <source>Connected</source>
+        <translation>Verbunden</translation>
+    </message>
+    <message>
+        <source>Not connected</source>
+        <translation>Nicht verbunden</translation>
+    </message>
+    <message>
+        <source>Simulated</source>
+        <translation>Simuliert</translation>
+    </message>
+    <message>
+        <source>Connection unknown, last value %1</source>
+        <translation>Verbindungsstatus unbekannt, letzter Wert %1</translation>
+    </message>
+    <message>
+        <source>Connection unknown</source>
+        <translation>Verbindungsstatus unbekannt</translation>
+    </message>
+    <message>
+        <source>Heart Rate</source>
+        <translation>Herzfrequenz</translation>
+    </message>
+    <message>
+        <source>Cadence</source>
+        <translation>Trittfrequenz</translation>
+    </message>
+    <message>
+        <source>Power</source>
+        <translation>Leistung</translation>
+    </message>
+    <message>
+        <source>Fan</source>
+        <translation>Ventilator</translation>
+    </message>
+    <message>
+        <source>Waiting for the trainer</source>
+        <translation>Wartet auf das Trainingsgerät</translation>
+    </message>
+    <message>
+        <source>It starts when a trainer is connected</source>
+        <translation>Startet, sobald ein Trainingsgerät verbunden ist</translation>
+    </message>
+    <message>
+        <source>Not running</source>
+        <translation>Läuft nicht</translation>
+    </message>
+    <message>
+        <source>Only over Wi-Fi</source>
+        <translation>Nur über WLAN</translation>
+    </message>
+    <message>
+        <source>App connected over Bluetooth</source>
+        <translation>App über Bluetooth verbunden</translation>
+    </message>
+    <message>
+        <source>No app connected over Bluetooth</source>
+        <translation>Keine App über Bluetooth verbunden</translation>
+    </message>
+    <message>
+        <source>Sent in the trainer data and as a separate service</source>
+        <translation>Wird in den Gerätedaten und als eigener Dienst gesendet</translation>
+    </message>
+    <message>
+        <source>Sent in the trainer data, the separate service is not advertised</source>
+        <translation>Wird in den Gerätedaten gesendet, der eigene Dienst wird nicht angekündigt</translation>
+    </message>
+    <message>
+        <source>Sent only in the trainer data</source>
+        <translation>Wird nur in den Gerätedaten gesendet</translation>
+    </message>
+    <message>
+        <source>Sent only as a separate service</source>
+        <translation>Wird nur als eigener Dienst gesendet</translation>
+    </message>
+    <message>
+        <source>Sent only as a separate service, which is not advertised</source>
+        <translation>Wird nur als eigener Dienst gesendet, der nicht angekündigt wird</translation>
+    </message>
+    <message>
+        <source>Not sent</source>
+        <translation>Wird nicht gesendet</translation>
+    </message>
+    <message>
+        <source>The watch can use QZ as a foot pod</source>
+        <translation>Die Uhr kann QZ als Fußsensor nutzen</translation>
+    </message>
+    <message>
+        <source>The watch can use QZ as a power meter</source>
+        <translation>Die Uhr kann QZ als Leistungsmesser nutzen</translation>
+    </message>
+    <message>
+        <source>The watch cannot use it: turn on %1</source>
+        <translation>Die Uhr kann ihn nicht nutzen: %1 einschalten</translation>
+    </message>
+    <message>
+        <source>Not used by this virtual device</source>
+        <translation>Wird von diesem virtuellen Gerät nicht genutzt</translation>
+    </message>
+    <message>
+        <source>App connections: %1</source>
+        <translation>App-Verbindungen: %1</translation>
+    </message>
+    <message>
+        <source>App connected</source>
+        <translation>App verbunden</translation>
+    </message>
+    <message>
+        <source>No app connected</source>
+        <translation>Keine App verbunden</translation>
+    </message>
+</context>
+<context>
     <name>DeviceComboBox</name>
     <message>
         <source>recognized as a bike</source>
@@ -4767,6 +4962,12 @@ Beim ersten Start kann dies einen Moment dauern.</translation>
         <translation>E-Mail-Anwendung konnte nicht geöffnet werden</translation>
     </message>
     <message>
+        <source>Allow &quot;Nearby devices&quot;
+and restart QZ</source>
+        <translation>„Geräte in der Nähe“ zulassen
+und QZ neu starten</translation>
+    </message>
+    <message>
         <source>Bluetooth is off</source>
         <translation>Bluetooth ist aus</translation>
     </message>
@@ -5157,6 +5358,10 @@ Nein: QZ behandelt es weiter als Laufband und fragt nicht erneut (ein Rudergerä
     <message>
         <source>Settings</source>
         <translation>Einstellungen</translation>
+    </message>
+    <message>
+        <source>Current setup</source>
+        <translation>Aktuelle Konfiguration</translation>
     </message>
     <message>
         <source>Try the new interface</source>
@@ -10640,6 +10845,14 @@ Standard: A = -0.96, B = 1.33</translation>
     <message>
         <source>Preset Speed 10</source>
         <translation>Voreingestellte Geschwindigkeit 10</translation>
+    </message>
+    <message>
+        <source>Pace (Bike)</source>
+        <translation>Tempo (Fahrrad)</translation>
+    </message>
+    <message>
+        <source>Current pace per mile or kilometer from the bike speed, with the average and maximum pace on the second line (Bike)</source>
+        <translation>Aktuelles Tempo pro Meile oder Kilometer aus der Geschwindigkeit des Fahrrads, in der zweiten Zeile Durchschnitts- und Höchsttempo (Fahrrad)</translation>
     </message>
 </context>
 <context>
