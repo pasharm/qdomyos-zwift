@@ -257,10 +257,12 @@ jobs:
       - name: Check that Qt WebEngine is in the package
         shell: pwsh
         run: |
-          $output = "src/release/output"
+          # the debug build names its Qt files with a d at the end, the release build does not
+          if (Test-Path src/release/output) { $output = "src/release/output"; $d = "" }
+          else { $output = "src/debug/output"; $d = "d" }
           $files = @(
-            "Qt5WebView.dll", "webview/qtwebview_webengine.dll", "Qt5WebEngineCore.dll", "Qt5WebEngine.dll",
-            "QtWebEngineProcess.exe", "QtWebView/qmldir", "QtWebEngine/qmldir",
+            "Qt5WebView$d.dll", "webview/qtwebview_webengine$d.dll", "Qt5WebEngineCore$d.dll", "Qt5WebEngine$d.dll",
+            "QtWebEngineProcess$d.exe", "QtWebView/qmldir", "QtWebEngine/qmldir",
             "resources/icudtl.dat", "resources/qtwebengine_resources.pak",
             "resources/qtwebengine_resources_100p.pak", "resources/qtwebengine_resources_200p.pak",
             "translations/qtwebengine_locales/en-US.pak"
@@ -475,10 +477,12 @@ jobs:
       - name: Check that Qt WebEngine is in the package
         shell: pwsh
         run: |
-          $output = "src/release/output"
+          # the debug build names its Qt files with a d at the end, the release build does not
+          if (Test-Path src/release/output) { $output = "src/release/output"; $d = "" }
+          else { $output = "src/debug/output"; $d = "d" }
           $files = @(
-            "Qt5WebView.dll", "webview/qtwebview_webengine.dll", "Qt5WebEngineCore.dll", "Qt5WebEngine.dll",
-            "QtWebEngineProcess.exe", "QtWebView/qmldir", "QtWebEngine/qmldir",
+            "Qt5WebView$d.dll", "webview/qtwebview_webengine$d.dll", "Qt5WebEngineCore$d.dll", "Qt5WebEngine$d.dll",
+            "QtWebEngineProcess$d.exe", "QtWebView/qmldir", "QtWebEngine/qmldir",
             "resources/icudtl.dat", "resources/qtwebengine_resources.pak",
             "resources/qtwebengine_resources_100p.pak", "resources/qtwebengine_resources_200p.pak",
             "translations/qtwebengine_locales/en-US.pak"
