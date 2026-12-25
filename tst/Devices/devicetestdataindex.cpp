@@ -1857,6 +1857,35 @@ void DeviceTestDataIndex::Initialize() {
         ->rejectDeviceName("XQ0101118141", DeviceNameComparison::IgnoreCase)
         ->configureSettingsWith(noSettingsNeeded);
 
+    // AssaultBike, Joroto X2 PRO and Tunturi FitCycle 50i (FTMS), names from the logs of #1746, #3380, #4405 and #4701
+    RegisterNewDeviceTestData(DeviceIndex::FTMSBikeNamesFromLogs)
+        ->expectDevice<ftmsbike>()
+        ->acceptDeviceNames({"ASSAULTBIKE ", "JOROTO-X2PRO", "FITCYCLE 50I"}, DeviceNameComparison::StartsWithIgnoreCase)
+        ->acceptDeviceNames({"AssaultBike 005029", "AssaultBike 160141", "FitCycle 50i-008"},
+                            DeviceNameComparison::IgnoreCase)
+        // Assault treadmills keep their drivers
+        ->rejectDeviceName("Assault Treadmill 216286", DeviceNameComparison::IgnoreCase)
+        ->rejectDeviceName("ASSAULTRUNNER", DeviceNameComparison::StartsWithIgnoreCase)
+        // other Joroto machines: a CSC bike and a rower
+        ->rejectDeviceName("JOROTO-BK-0617", DeviceNameComparison::IgnoreCase)
+        ->rejectDeviceName("JOROTO-MR280PRO", DeviceNameComparison::IgnoreCase)
+        // another FitCycle 50i console, trxappgateusbbike
+        ->rejectDeviceName("TUN B50i00353", DeviceNameComparison::IgnoreCase)
+        ->configureSettingsWith([](const DeviceDiscoveryInfo &info, bool enable,
+                                   std::vector<DeviceDiscoveryInfo> &configurations) {
+            if (enable) {
+                configurations.push_back(info);
+                return;
+            }
+            // chosen by hand as another FTMS machine: the choice wins over the name
+            for (const QString &key : {QZSettings::ftms_treadmill, QZSettings::ftms_rower, QZSettings::ftms_elliptical}) {
+                DeviceDiscoveryInfo chosen(info);
+                chosen.setValue(key, info.DeviceName());
+                configurations.push_back(chosen);
+            }
+        })
+        ->excluding(ftmsBikeConfigureExclusions);
+
     // Bodytone Active Bike 300/350/400/500 (FTMS); AB500SMS exact or AB500SMS-, as in ftmsbike.cpp
     RegisterNewDeviceTestData(DeviceIndex::BodytoneActiveBike)
         ->expectDevice<ftmsbike>()

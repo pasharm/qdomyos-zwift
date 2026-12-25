@@ -191,6 +191,7 @@ public:
     DEFINE_DEVICE(XcxBike, "XCX Bike");
     DEFINE_DEVICE(VolavaBike, "Volava Bike");
     DEFINE_DEVICE(VolavaFTMSBike, "Volava FTMS Bike");
+    DEFINE_DEVICE(FTMSBikeNamesFromLogs, "FTMS Bike names from logs");
     DEFINE_DEVICE(BodytoneActiveBike, "Bodytone Active Bike");
     DEFINE_DEVICE(BodyBikeSmartPlus, "BODY BIKE Smart+");
     DEFINE_DEVICE(MyxBikeSensor, "MYX Bike Sensor");

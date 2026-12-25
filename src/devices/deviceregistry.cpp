@@ -23,6 +23,13 @@ bool DeviceRegistry::isKettlerRunBleName(const QString &advertisedName) {
             name.at(4).isDigit());
 }
 
+// Names from users' logs. "ASSAULT TREADMILL " and ASSAULTRUNNER are treadmills with their own entries.
+bool DeviceRegistry::isFtmsBikeBleName(const QString &advertisedName) {
+    return advertisedName.startsWith(QStringLiteral("ASSAULTBIKE "), Qt::CaseInsensitive) || // AssaultBike 160141
+           advertisedName.startsWith(QStringLiteral("JOROTO-X2PRO"), Qt::CaseInsensitive) ||
+           advertisedName.startsWith(QStringLiteral("FITCYCLE 50I"), Qt::CaseInsensitive); // Tunturi, FitCycle 50i-008
+}
+
 bool DeviceRegistry::toorxBike(const QSettings &settings, bool toorx_ftms) {
     return (settings.value(QZSettings::toorx_bike, QZSettings::default_toorx_bike).toBool() ||
             settings.value(QZSettings::jll_IC400_bike, QZSettings::default_jll_IC400_bike).toBool() ||
@@ -728,6 +735,7 @@ const std::vector<DeviceRegistry::Entry> &DeviceRegistry::entries() {
                      (c.upperName.startsWith("L-") && c.name.length() == 11) ||
                      (c.upperName.startsWith("DMASUN-") && c.upperName.endsWith("-BIKE")) ||
                      (c.upperName.startsWith(QStringLiteral("JOROTO-JH30PRO"))) ||
+                     isFtmsBikeBleName(c.name) ||
                      (c.upperName.startsWith(QStringLiteral("FIT-BK-"))) || (c.upperName.startsWith("VFSPINBIKE")) ||
                      (c.upperName.startsWith("RIVO COG")) || (c.upperName.startsWith("RAVE")) ||
                      (c.upperName.startsWith("TOPUTURE-")) || (c.upperName.startsWith("TOPUTURE TEB")) ||
