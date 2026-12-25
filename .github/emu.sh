@@ -113,17 +113,19 @@ begin() {
 minimize() {
   local w h x y i
   for i in 1 2 3; do
+    [ -n "$(get bubble)" ] && break   # it came after the look of the last try
     read -r _ w h x y _ <<< "$(get window)"
     [ -n "${w:-}" ] || { fail "$1: no window to minimize"; return 1; }
     adb shell "input tap $((x + w / 2)) $((y + 3)); sleep 1; input tap $((x + $(dp 20))) $((y + $(dp 20)))" < /dev/null
     emu_sleep 2
-    if [ -n "$(get bubble)" ]; then
-      [ "$i" = 1 ] || near minimize "$1: at try $i"
-      page 'window.__gap = 0; window.__n0 = window.__n; 1' > /dev/null
-      return 0
-    fi
+    [ -n "$(get bubble)" ] && break
     emu_sleep 6
   done
+  if [ -n "$(get bubble)" ]; then
+    [ "$i" = 1 ] || near minimize "$1: at try $i"
+    page 'window.__gap = 0; window.__n0 = window.__n; 1' > /dev/null
+    return 0
+  fi
   fail "$1: no bubble after a touch on the button: $(all)"
   snap "$1-no-bubble"
   return 1
@@ -153,8 +155,9 @@ for n in E.parse(sys.argv[1]).iter('node'):
     if n.get('clickable') != 'true' or 'settings' not in (n.get('package') or ''):
         continue
     a, b, c, d = map(int, n.get('bounds')[1:-1].replace('][', ',').split(','))
-    x, y = (max(a, x1) + min(c, x2)) // 2, (b + d) // 2
-    if max(a, x1) < min(c, x2) and y1 < y < y2 and d - b < 500:
+    t, u = max(b, y1), min(d, y2)   # the part of the row under the window
+    x, y = (max(a, x1) + min(c, x2)) // 2, (t + u) // 2
+    if max(a, x1) < min(c, x2) and u - t >= 40 and d - b < 500:
         print(x, y)
         break
 PY
