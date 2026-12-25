@@ -354,6 +354,7 @@ ColumnLayout {
                      anchors.leftMargin: 5
                      text: "←"
                      Accessible.name: qsTr("Parent folder")
+                     Accessible.onPressAction: clicked()
                      onClicked: folderModel.folder = folderModel.parentFolder
                 }
             }

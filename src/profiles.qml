@@ -447,6 +447,7 @@ ColumnLayout {
             id: addProfileButton
             text: "+"
             Accessible.name: qsTr("New profile")
+            Accessible.onPressAction: clicked()
             Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
             onClicked: {
                 console.log("folder is " + rootItem.getWritableAppDir() + 'profiles')
@@ -456,6 +457,7 @@ ColumnLayout {
         Button {
             id: saveProfileNameButton
             text: qsTr("Save")
+            Accessible.onPressAction: clicked()
             Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
             onClicked: {
                 console.log("folder is " + rootItem.getWritableAppDir() + 'profiles')
@@ -618,6 +620,7 @@ ColumnLayout {
             id: searchButton
             height: 50
             text: qsTr("Other folders")
+            Accessible.onPressAction: clicked()
             onClicked: {
                 console.log("folder is " + rootItem.getWritableAppDir() + 'training')
                 if (Qt.platform.os === "android") {
