@@ -41,6 +41,9 @@ class heartratebelt : public treadmill {
     QDateTime createdTime = QDateTime::currentDateTime();
     // The sensor has the Garmin service: a Garmin device, as a rule a watch broadcasting heart rate
     bool garminWatch = false;
+    // Connected or waited for by bluetooth::reconnectHeartRateBelt() (a tap, a choice in the settings), not by itself
+    // at the start: when it sends nothing, the heart rate of the machine is offered
+    bool requestedByUser = false;
     // Another sensor was chosen: disconnects without the automatic reconnection
     void disconnectForGood();
 
