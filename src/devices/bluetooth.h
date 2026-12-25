@@ -262,9 +262,10 @@ class bluetooth : public QObject, public SignalHandler {
     // FTMS (0x1826) only, among the services Qt gives or in the list of ftmsAdvertisers(). Doesn't work on Windows, as
     // deviceHasService()
     static bool advertisesFtms(const QBluetoothDeviceInfo &device, const QStringList &ftmsAddresses);
-    // Android: the addresses of the devices with FTMS anywhere in the advertisement (FtmsScan.java). Qt gives only the
-    // first service of a list there, and many machines have another one, as FFF0, before it. For the questions about a
-    // machine only (homeform::FtmsHint): the drivers are still picked by what Qt gives. Empty on the other systems
+    // Android: the addresses of the devices with FTMS anywhere in the advertisement, from the same search
+    // (qt-patches/android/5.15.0/0010). Qt gives only the first service of a list there, and many machines have
+    // another one, as FFF0, before it. For the questions about a machine only (homeform::FtmsHint): the drivers are
+    // still picked by what Qt gives. Empty on the other systems
     static QStringList ftmsAdvertisers();
     // Whether a machine is chosen in one of FTMS Bike, FTMS Treadmill, FTMS Rower and FTMS Elliptical
     static bool ftmsMachineChosen();
@@ -550,12 +551,6 @@ class bluetooth : public QObject, public SignalHandler {
     static constexpr qint64 scanStartWindowMs = 30000;
     QList<qint64> scanStartsMs;
     void pruneScanStarts(qint64 now);
-#ifdef Q_OS_ANDROID
-    // The scan of ftmsAdvertisers(): one for the whole search, only while a new install is being set up, when the
-    // questions about a machine may come
-    void startFtmsScan();
-    void stopFtmsScan();
-#endif
     // The search of searchForDeviceList() with a device connected: what it finds is not connected
     bool deviceListScan = false;
 

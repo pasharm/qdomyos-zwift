@@ -212,7 +212,6 @@ bluetooth::bluetooth(bool logs, const QString &deviceName, bool noWriteResistanc
                 [this](QBluetoothDeviceDiscoveryAgent::Error error) {
                     debug(QStringLiteral("BTLE scanning error ") + QString::number(error) + QStringLiteral(" ") +
                           discoveryAgent->errorString());
-                    stopFtmsScan(); // it would find nothing either: Bluetooth or the location is off
                     if (error == QBluetoothDeviceDiscoveryAgent::PoweredOffError) {
                         // Qt drops this start before it reaches Android: it is not one of the 5 per 30 s,
                         // or searchNow() would postpone the scan when Bluetooth is switched on
@@ -236,11 +235,9 @@ bluetooth::bluetooth(bool logs, const QString &deviceName, bool noWriteResistanc
         };
         QBluetoothLocalDevice *localDevice = new QBluetoothLocalDevice(this);
         connect(localDevice, &QBluetoothLocalDevice::hostModeStateChanged, this,
-                [this, bluetoothSwitchedOn](QBluetoothLocalDevice::HostMode mode) {
+                [bluetoothSwitchedOn](QBluetoothLocalDevice::HostMode mode) {
                     if (mode != QBluetoothLocalDevice::HostPoweredOff)
                         bluetoothSwitchedOn();
-                    else
-                        stopFtmsScan(); // Android drops it: the next search starts it again
                 });
         // Qt 5 learns about Bluetooth only from the scan mode broadcast, and switching Bluetooth on
         // from the quick settings may never send one: then the equipment was found only at the next
@@ -363,9 +360,6 @@ void bluetooth::finished() {
                 debug(QStringLiteral("BTLE scanning stopped, no device found in 10 minutes"));
                 nextRescanMs = 0;
                 rescanStopped = true;
-#ifdef Q_OS_ANDROID
-                stopFtmsScan();
-#endif
                 return;
             }
             const int delayMs = qMin(3000 << qMin(rescanCount, 5), gymModeWindowOpen ? 10000 : 60000);
@@ -497,24 +491,6 @@ void bluetooth::pruneScanStarts(qint64 now) {
     while (!scanStartsMs.isEmpty() && now - scanStartsMs.first() > scanStartWindowMs)
         scanStartsMs.removeFirst();
 }
-
-#ifdef Q_OS_ANDROID
-void bluetooth::startFtmsScan() {
-    QSettings settings;
-    // with the search itself that is 3 starts at most: searchNow() and the heart rate sensors have the 4th
-    if (device() || scanStartsMs.size() >= 2 || gymModeEnabled() || ftmsMachineChosen() ||
-        !settings.value(QZSettings::log_debug_first_setup, QZSettings::default_log_debug_first_setup).toBool())
-        return;
-    if (QAndroidJniObject::callStaticMethod<jboolean>("org/cagnulen/qdomyoszwift/FtmsScan", "start",
-                                                      "(Landroid/content/Context;)Z",
-                                                      QtAndroid::androidContext().object()))
-        scanStartsMs.append(QDateTime::currentMSecsSinceEpoch());
-}
-
-void bluetooth::stopFtmsScan() {
-    QAndroidJniObject::callStaticMethod<void>("org/cagnulen/qdomyoszwift/FtmsScan", "stop", "()V");
-}
-#endif
 
 int bluetooth::searchNow() {
     if (!useDiscovery || !discoveryAgent || device())
@@ -700,9 +676,6 @@ void bluetooth::startDiscovery() {
     if (discoveryAgent && !discoveryAgent->isActive()) {
         const qint64 now = QDateTime::currentMSecsSinceEpoch();
         pruneScanStarts(now);
-#ifdef Q_OS_ANDROID
-        startFtmsScan();
-#endif
         scanStartsMs.append(now);
     }
 
@@ -731,9 +704,6 @@ void bluetooth::startDiscovery() {
 void bluetooth::stopDiscovery() {
     if (dirconDiscovery)
         dirconDiscovery->stopDiscovery();
-#ifdef Q_OS_ANDROID
-    stopFtmsScan(); // no scan next to a connection
-#endif
     if (this->discoveryAgent)
         this->discoveryAgent->stop();
     else
@@ -1070,9 +1040,10 @@ bool bluetooth::advertisesFtms(const QBluetoothDeviceInfo &device, const QString
 
 QStringList bluetooth::ftmsAdvertisers() {
 #ifdef Q_OS_ANDROID
-    const QString addresses = QAndroidJniObject::callStaticObjectMethod("org/cagnulen/qdomyoszwift/FtmsScan",
-                                                                        "addresses", "()Ljava/lang/String;")
-                                  .toString();
+    const QString addresses =
+        QAndroidJniObject::callStaticObjectMethod("org/qtproject/qt5/android/bluetooth/QtBluetoothLE",
+                                                  "fitnessMachineAddresses", "()Ljava/lang/String;")
+            .toString();
     return addresses.isEmpty() ? QStringList() : addresses.split(QLatin1Char(','));
 #else
     return QStringList();
