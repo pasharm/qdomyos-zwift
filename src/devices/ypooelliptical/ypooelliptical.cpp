@@ -86,6 +86,13 @@ void ypooelliptical::forceResistance(resistance_t requestResistance) {
         write[1] = ((uint16_t)requestResistance * 10) & 0xFF;
         if (SOLE_E25) // Dyaco ellipticals: cap instead of wrapping above level 25, as the vendor app does
             write[1] = (uint8_t)qMin<uint16_t>((uint16_t)requestResistance * 10, 255);
+        if (FEIER) { // two bytes for the level, as the vendor app does: one byte wraps above level 25
+            const uint16_t level = (uint16_t)qMin(requestResistance, maxResistance()) * 10;
+            uint8_t write16[] = {FTMS_SET_TARGET_RESISTANCE_LEVEL, (uint8_t)(level & 0xFF), (uint8_t)(level >> 8)};
+            writeCharacteristic(&gattFTMSWriteCharControlPointId, gattFTMSService, write16, sizeof(write16),
+                                QStringLiteral("forceResistance ") + QString::number(requestResistance));
+            return;
+        }
         writeCharacteristic(&gattFTMSWriteCharControlPointId, gattFTMSService, write, sizeof(write),
                             QStringLiteral("forceResistance ") + QString::number(requestResistance));
     } else {
@@ -202,6 +209,9 @@ void ypooelliptical::update() {
             } else if(requestResistance < 1) {
                 requestResistance = 1;
             }
+            // otherwise a higher request is written again and again while the console is already at level 32
+            if (FEIER && requestResistance > maxResistance())
+                requestResistance = maxResistance();
 
             if (requestResistance != currentResistance().value()) {
                 auto virtualBike = dynamic_cast<virtualbike *>(this->VirtualDevice());
@@ -497,8 +507,10 @@ void ypooelliptical::processCharacteristic(const QBluetoothUuid &uuid, const QBy
         
         if (Flags.resistanceLvl) {
             if (!ensurePacketBytes(2, "resistanceLvl")) return;
+            // FEIER sends 0.1 units: scaled before it is stored, or the raw value stays in the average and the maximum
             Resistance = ((double)(((uint16_t)((uint8_t)lastPacket.at(index + 1)) << 8) |
-                                   (uint16_t)((uint8_t)lastPacket.at(index))));
+                                   (uint16_t)((uint8_t)lastPacket.at(index)))) /
+                         (FEIER ? 10.0 : 1.0);
             
             // FTMS Spec Compliant Machines (0.1 Resolution, so 50 = 5.0)
             if(TRUE_ELLIPTICAL) {
@@ -716,7 +728,8 @@ void ypooelliptical::processCharacteristic(const QBluetoothUuid &uuid, const QBy
         // Resistance Level (if resistanceLvl flag)
         if (Flags2AD2.resistanceLvl) {
             Resistance = ((double)(((uint16_t)((uint8_t)newvalue.at(index + 1)) << 8) |
-                                  (uint16_t)((uint8_t)newvalue.at(index))));
+                                  (uint16_t)((uint8_t)newvalue.at(index)))) /
+                         (FEIER ? 10.0 : 1.0);
             emit debug(QStringLiteral("Current Resistance (2AD2): ") + QString::number(Resistance.value()));
             index += 2;
         } else {

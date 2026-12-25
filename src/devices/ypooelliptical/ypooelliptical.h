@@ -43,14 +43,17 @@ class ypooelliptical : public elliptical {
     double minStepInclination() override;
     bool inclinationSeparatedFromResistance() override;
     bool inclinationAvailableByHardware() override;
+    resistance_t maxResistance() override { return FEIER ? feier_max_resistance : elliptical::maxResistance(); }
 
   private:
     // The heart rate regression tests feed notifications by UUID: a QLowEnergyCharacteristic with a UUID cannot
     // be created without a controller. They also select the FTMS elliptical mode (FTMS).
     friend class TreadmillHeartRateTestAccess;
+    friend class YpooEllipticalResistanceTestAccess;
     void processCharacteristic(const QBluetoothUuid &uuid, const QByteArray &newValue);
 
-    void writeCharacteristic(QLowEnergyCharacteristic* characteristic, QLowEnergyService *service, uint8_t *data, uint8_t data_len, const QString &info, bool disable_log = false,
+    // virtual: the resistance tests record the command instead of writing it
+    virtual void writeCharacteristic(QLowEnergyCharacteristic* characteristic, QLowEnergyService *service, uint8_t *data, uint8_t data_len, const QString &info, bool disable_log = false,
                              bool wait_for_response = false);
     void startDiscover();
     uint16_t watts();
@@ -77,6 +80,7 @@ class ypooelliptical : public elliptical {
     int8_t bikeResistanceOffset = 4;
     double bikeResistanceGain = 1.0;
     const uint8_t max_resistance = 72; // 24;
+    const uint8_t feier_max_resistance = 32; // the limit of the vendor app
     const uint8_t default_resistance = 6;
     metric instantCadence;
 
