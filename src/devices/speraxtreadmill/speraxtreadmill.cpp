@@ -658,7 +658,8 @@ void speraxtreadmill::characteristicChanged(const QLowEnergyCharacteristic &char
     emit debug(QStringLiteral(" << ") + QString::number(value.length()) + QStringLiteral(" ") + value.toHex(' '));
     emit packetReceived();
 
-    if (newValue.length() < 24)
+    value = statusFrame(newValue);
+    if (value.isEmpty())
         return;
 
     lastPacket = value;
@@ -666,7 +667,7 @@ void speraxtreadmill::characteristicChanged(const QLowEnergyCharacteristic &char
 
     double speed = GetSpeedFromPacket(value);
     double incline = 0;
-    StepCount = (double)((uint8_t)newValue.at(16)) + (((double)(uint8_t)newValue.at(15)) * 256.0);
+    StepCount = (double)((uint8_t)value.at(16)) + (((double)(uint8_t)value.at(15)) * 256.0);
     qDebug() << "Current Step: " << StepCount.value();
 
 #ifdef Q_OS_ANDROID
@@ -737,9 +738,30 @@ void speraxtreadmill::characteristicChanged(const QLowEnergyCharacteristic &char
     firstCharacteristicChanged = false;
 }
 
+QByteArray speraxtreadmill::statusFrame(const QByteArray &packet) {
+    if (packet.length() < 24 || (uint8_t)packet.at(0) != 0xf5)
+        return QByteArray();
+
+    // Between F5 and FA the console sends every byte 0xF0-0xFF as F0 0n: a counter or the checksum can make the
+    // frame longer and move the fields that follow.
+    QByteArray frame;
+    for (int i = 0; i < packet.length(); i++) {
+        if ((uint8_t)packet.at(i) == 0xf0 && i + 1 < packet.length()) {
+            i++;
+            frame.append((char)(0xf0 | (uint8_t)packet.at(i)));
+        } else {
+            frame.append(packet.at(i));
+        }
+    }
+
+    if (frame.length() < 24 || frame.at(3) != 0x19)
+        return QByteArray();
+    return frame;
+}
+
 double speraxtreadmill::GetSpeedFromPacket(const QByteArray &packet) {
 
-    uint8_t convertedData = (uint8_t)packet.at(17 + (packet.length() - 24));
+    uint8_t convertedData = (uint8_t)packet.at(17);
     double data = ((double)(convertedData) / 10.0);
     return data;
 }

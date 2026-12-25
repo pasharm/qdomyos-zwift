@@ -42,6 +42,10 @@ class speraxtreadmill : public treadmill {
     bool connected() override;
     double minStepInclination() override;
 
+    // A status frame (type 0x19) with its byte stuffing undone, so that every field has a fixed offset; empty for
+    // any other packet.
+    static QByteArray statusFrame(const QByteArray &packet);
+
   private:
     double GetSpeedFromPacket(const QByteArray &packet);
     double GetInclinationFromPacket(const QByteArray &packet);

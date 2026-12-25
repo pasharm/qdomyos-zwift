@@ -64,6 +64,7 @@ SOURCES += \
         Devices/TestEchelonUnlock.cpp \
         Devices/TestFitProProtocol.cpp \
         Devices/TestNautilusTreadmillParser.cpp \
+        Devices/TestSperaxTreadmill.cpp \
         Devices/TestFtmsBikeResistance.cpp \
         Devices/TestBkoolBikeCadence.cpp \
         Devices/TestMyxBikeSensor.cpp \
