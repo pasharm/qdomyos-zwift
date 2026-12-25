@@ -74,7 +74,7 @@ jobs:
         with:
           version: '5.15.2'
           host: 'windows'
-          modules: 'qtnetworkauth qtcharts'
+          modules: 'qtnetworkauth qtcharts qtwebengine'
           target: "desktop"
           arch: win64_msvc2019_64
           dir: "${{github.workspace}}/qt/"
@@ -226,6 +226,24 @@ jobs:
 
       - name: patching qt for bluetooth
         run: cp qt-patches/windows/5.15.2/binary/msvc2019/*.* ${{ github.workspace }}/src/debug/output/
+
+      # The web pages (charts, workout editor, map) run in Qt WebEngine. QZ builds and starts without it, and
+      # they stay empty: without the module windeployqt only warns that a library of the plugin is missing
+      - name: Check that Qt WebEngine is in the package
+        shell: pwsh
+        run: |
+          # the debug build names its Qt files with a d at the end, the release build does not
+          if (Test-Path src/release/output) { $output = "src/release/output"; $d = "" }
+          else { $output = "src/debug/output"; $d = "d" }
+          $files = @(
+            "Qt5WebView$d.dll", "webview/qtwebview_webengine$d.dll", "Qt5WebEngineCore$d.dll", "Qt5WebEngine$d.dll",
+            "QtWebEngineProcess$d.exe", "QtWebView/qmldir", "QtWebEngine/qmldir",
+            "resources/icudtl.dat", "resources/qtwebengine_resources.pak",
+            "resources/qtwebengine_resources_100p.pak", "resources/qtwebengine_resources_200p.pak",
+            "translations/qtwebengine_locales/en-US.pak"
+          )
+          $missing = @($files | Where-Object { -not (Test-Path (Join-Path $output $_)) })
+          if ($missing.Count -gt 0) { throw "Missing in the package: $($missing -join ', ')" }
 
       - name: Zip artifact for deployment
         run: Compress-Archive src/debug/output windows-msvc2019-binary.zip
