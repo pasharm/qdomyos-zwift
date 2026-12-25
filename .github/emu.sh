@@ -106,6 +106,8 @@ begin() {
   [ "$(page 'window.__n > 0')" = true ] || { fail "$c: no messages from QZ on the page"; return 1; }
   say "   $c: at rest $(all)"
   snap "$c-1-rest"
+  case "$(get window)" in *"shown=yes"*) ;;
+    *) fail "$c: the window is not on the screen, the app under it hides it: $(all)"; return 1 ;; esac
 }
 
 # minimize <case>: a touch on the edge of the window (2dp around the page, so no panel of the page opens) shows the
@@ -309,6 +311,10 @@ for side in h; do
   say "== $side: start"
   install_apk apk-head/android-debug.apk
   adb shell appops set "$PKG" SYSTEM_ALERT_WINDOW allow < /dev/null > /dev/null 2>&1
+  # Settings hides the windows of other apps over itself unless this is 1 (HideNonSystemOverlayMixin, run 51840024689)
+  adb shell settings put secure secure_overlay_settings 1 < /dev/null
+  [ "$(adb shell settings get secure secure_overlay_settings < /dev/null | tr -d "[:space:]")" = 1 ] ||
+    proves_nothing "secure_overlay_settings not written"
   nav_mode gesture || proves_nothing "no gesture navigation"
   # shellcheck disable=SC2086
   {
