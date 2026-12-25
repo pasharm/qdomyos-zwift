@@ -1,6 +1,7 @@
 #include "horizontreadmill.h"
 #include "paragonxtelemetry.h"
 #include "homeform.h"
+#include "devices/deviceregistry.h"
 #include "devices/ftmsbike/ftmsbike.h"
 #include "virtualdevices/virtualbike.h"
 #include "virtualdevices/virtualtreadmill.h"
@@ -1055,6 +1056,8 @@ void horizontreadmill::update() {
             // updateDisplay(elapsed);
         }
 
+        kingsmithUpdate();
+
         // this treadmill can't go below 1
         if(mobvoi_tmp_treadmill && requestSpeed < 1)
             requestSpeed = -1;
@@ -1205,8 +1208,10 @@ void horizontreadmill::update() {
                 if (domyos_tc_treadmill)
                     domyos_tc_ftms_control_requested = true;
                 uint8_t write[] = {FTMS_REQUEST_CONTROL};
-                writeCharacteristic(gattFTMSService, gattWriteCharControlPointId, write, sizeof(write),
-                                    "requestControl", false, false);
+                kingsmithStopTime = 0;
+                if (!kingsmithUnlock())
+                    writeCharacteristic(gattFTMSService, gattWriteCharControlPointId, write, sizeof(write),
+                                        "requestControl", false, false);
                 write[0] = {FTMS_START_RESUME};
                 writeCharacteristic(gattFTMSService, gattWriteCharControlPointId, write, sizeof(write),
                                     "start simulation", false, false);
@@ -1275,7 +1280,9 @@ void horizontreadmill::update() {
             } else if (gattFTMSService) {
                 if (domyos_tc_treadmill)
                     domyos_tc_ftms_control_requested = false;
-                if (requestPause == -1) {
+                if (kingsmithMc21()) {
+                    kingsmithStop(false);
+                } else if (requestPause == -1) {
                     uint8_t writeS[] = {FTMS_STOP_PAUSE, 0x01};
 
                     writeCharacteristic(gattFTMSService, gattWriteCharControlPointId, writeS, sizeof(writeS),
@@ -1333,6 +1340,103 @@ bool horizontreadmill::checkIfForceSpeedNeeding(double requestSpeed) {
 // example frame: 55aa320003050400532c00150000
 bool horizontreadmill::domyosTcNeedsFtmsPreamble() {
     return !domyos_tc_treadmill || !domyos_tc_ftms_control_requested || rawSpeed.value() == 0.0;
+}
+
+QByteArray horizontreadmill::kingsmithUnlockFrame(const QString &deviceName) {
+    if (!DeviceRegistry::isKingsmithMc21BleName(deviceName))
+        return QByteArray();
+    QByteArray frame;
+    frame.append(char(0x01));
+    frame.append(char(0x00));
+    const QString code = deviceName.right(6);
+    for (const QChar &c : code) {
+        bool ok = false;
+        const int digit = QString(c).toInt(&ok, 16);
+        if (!ok)
+            return QByteArray();
+        frame.append(char(digit));
+    }
+    return frame;
+}
+
+bool horizontreadmill::kingsmithMc21() {
+    return gattWriteCharControlPointIdYpooMiniPro.isValid() && !kingsmithUnlockFrame(bluetoothDevice.name()).isEmpty();
+}
+
+// The KingSmith MC-21 refuses FTMS commands with 80 xx 05 (Control Not Permitted) until it gets its unlock code.
+// As the KS Fit app, before each command: the code, then Request Control (the treadmill refuses it with 80 00 04 or
+// doesn't answer, and takes the command). False, with nothing written, for any other treadmill.
+bool horizontreadmill::kingsmithUnlock() {
+    if (!kingsmithMc21())
+        return false;
+    QByteArray unlock = kingsmithUnlockFrame(bluetoothDevice.name());
+    writeCharacteristic(gattFTMSService, gattWriteCharControlPointIdYpooMiniPro,
+                        reinterpret_cast<uint8_t *>(unlock.data()), unlock.length(), "kingsmithUnlock", false, false);
+    uint8_t write[] = {FTMS_REQUEST_CONTROL};
+    writeCharacteristic(gattFTMSService, gattWriteCharControlPointId, write, sizeof(write), "requestControl", false,
+                        false);
+    return true;
+}
+
+// KS Fit pauses a moving MC-21 and sends Stop only once the belt is at rest. The state is set before the writes: a
+// Start or a speed that arrives while they run is newer than this stop.
+void horizontreadmill::kingsmithStop(bool repeated) {
+    const bool pause = repeated || requestPause != -1;
+    if (!repeated)
+        requestPause = -1;
+    requestSpeed = -1;
+    kingsmithStartSpeed = -1;
+    lastStart = 0;
+    kingsmithStopTime = QDateTime::currentMSecsSinceEpoch();
+    kingsmithStopRepeats = repeated ? kingsmithStopRepeats + 1 : 0;
+    kingsmithUnlock();
+    uint8_t write[] = {FTMS_STOP_PAUSE, 0x01};
+    if (pause || kingsmithMoving)
+        write[1] = 0x02;
+    writeCharacteristic(gattFTMSService, gattWriteCharControlPointId, write, sizeof(write), QStringLiteral("stop"),
+                        false, true);
+}
+
+// Called before the requests of update() are sent
+void horizontreadmill::kingsmithUpdate() {
+    if (!kingsmithMc21())
+        return;
+    const qint64 now = QDateTime::currentMSecsSinceEpoch();
+    if (requestStart != -1)
+        kingsmithStopTime = 0;
+    if (requestStop != -1 || kingsmithStopTime != 0) { // no speed before a stop or while the belt slows down
+        requestSpeed = -1;
+        kingsmithStartSpeed = -1;
+    }
+
+    // KS Fit sends a speed only to a moving belt: after Start keep it for the first movement, at rest drop it
+    if (kingsmithMoving) {
+        if (requestSpeed == -1)
+            requestSpeed = kingsmithStartSpeed;
+        kingsmithStartSpeed = -1;
+    } else {
+        if (requestStart == -1 && (lastStart == 0 || now > lastStart + 10000))
+            kingsmithStartSpeed = -1;
+        else if (requestSpeed != -1)
+            kingsmithStartSpeed = requestSpeed;
+        requestSpeed = -1;
+    }
+
+    // The treadmill ignored 2 of the 12 Pause commands in the KS Fit captures, and the belt can start a few seconds
+    // after Start: if it still moves 4 s after a stop, pause it again, 3 times at most
+    if (requestStop != -1 || kingsmithStopTime == 0)
+        return;
+    if (kingsmithMoving && now > kingsmithStopTime + 4000) {
+        if (kingsmithStopRepeats >= 3) {
+            kingsmithStopTime = 0;
+        } else {
+            kingsmithStop(true);
+            if (requestStart == -1)
+                requestSpeed = -1; // it came while the writes ran, the belt slows down
+        }
+    } else if (!kingsmithMoving && now > kingsmithStopTime + 5000) {
+        kingsmithStopTime = 0;
+    }
 }
 
 void horizontreadmill::forceSpeed(double requestSpeed) {
@@ -1396,7 +1500,8 @@ void horizontreadmill::forceSpeed(double requestSpeed) {
         }
     } else if (gattFTMSService) {
         // for the Tecnogym Myrun
-        if(!anplus_treadmill && !trx3500_treadmill && !wellfit_treadmill && !mobvoi_tmp_treadmill && !SW_TREADMILL && !ICONCEPT_FTMS_treadmill && !YPOO_MINI_PRO && !RENPHO_RQ004 && !T3G_PRO && !T3G_ELITE && !FS_TREADMILL && !SF_TREADMILL && domyosTcNeedsFtmsPreamble()) {
+        // The KingSmith MC-21 gets no Start/Resume here, like in KS Fit: it would restart a paused belt.
+        if(!kingsmithUnlock() && !anplus_treadmill && !trx3500_treadmill && !wellfit_treadmill && !mobvoi_tmp_treadmill && !SW_TREADMILL && !ICONCEPT_FTMS_treadmill && !YPOO_MINI_PRO && !RENPHO_RQ004 && !T3G_PRO && !T3G_ELITE && !FS_TREADMILL && !SF_TREADMILL && domyosTcNeedsFtmsPreamble()) {
             if (domyos_tc_treadmill)
                 domyos_tc_ftms_control_requested = true;
             uint8_t write[] = {FTMS_REQUEST_CONTROL};
@@ -1433,6 +1538,8 @@ void horizontreadmill::forceSpeed(double requestSpeed) {
 
 // example frame: 55aa3800030603005d0b0a0000
 void horizontreadmill::forceIncline(double requestIncline) {
+    if (kingsmithMc21())
+        return; // no incline: 0x2AD5 is 0 to 0 in the captures
     if (gattCustomService && HORIZON_T202_04) {
         horizonT20204ForceIncline(requestIncline);
         return;
@@ -1811,6 +1918,10 @@ void horizontreadmill::processCharacteristic(const QBluetoothUuid &uuid, const Q
             }
         }
     }
+
+    // for the MC-21, also when the metrics are ignored below
+    if (uuid == QBluetoothUuid((quint16)0x2ACD) && newValue.length() >= 4 && !(newValue.at(0) & 0x01))
+        kingsmithMoving = newValue.at(2) != 0 || newValue.at(3) != 0;
 
     if (isPaused() && settings
                           .value(QZSettings::horizon_treadmill_suspend_stats_pause,
@@ -2740,7 +2851,8 @@ void horizontreadmill::stateChanged(QLowEnergyService::ServiceState state) {
                     // some treadmills doesn't have the control point and also are Cross Trainer devices so i need
                     // anyway to get the FTMS Service at least
                     gattFTMSService = s;
-                } else if(c.uuid() == _YpooMiniProCharId && (YPOO_MINI_PRO || RENPHO_RQ004)) {
+                } else if(c.uuid() == _YpooMiniProCharId &&
+                          (YPOO_MINI_PRO || RENPHO_RQ004 || !kingsmithUnlockFrame(bluetoothDevice.name()).isEmpty())) {
                     qDebug() << QStringLiteral("YPOO MINI PRO Control Point found");
                     gattWriteCharControlPointIdYpooMiniPro = c;
                 }

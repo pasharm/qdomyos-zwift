@@ -105,6 +105,13 @@ class DeviceRegistry {
 
     /** @brief A Toorx protocol bike chosen in the settings (toorx_bike or one of its models), unless toorx_ftms. */
     static bool toorxBike(const QSettings &settings, bool toorx_ftms);
+
+    /** @brief The KingSmith MC-21 family by the KS Fit app: KS-MC21, KS-SMC21C (MC-21) and ZP-ZEALR1 (Zeal R1). */
+    static bool isKingsmithMc21BleName(const QString &advertisedName);
+
+    /** @brief A KingSmith MC-21, unless the user chose it as ftms_bike, ftms_rower or ftms_elliptical. */
+    static bool isKingsmithMc21Treadmill(const QString &advertisedName, const QString &ftmsBike,
+                                         const QString &ftmsRower, const QString &ftmsElliptical);
 };
 
 #endif // DEVICEREGISTRY_H

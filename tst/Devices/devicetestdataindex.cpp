@@ -1066,6 +1066,18 @@ void DeviceTestDataIndex::Initialize() {
         ->acceptDeviceNames({"KS-HD-Z1", "KS-HD-R3P", "KS-HD-MX16"}, DeviceNameComparison::StartsWithIgnoreCase)
         ->configureSettingsWith(QBluetoothUuid((quint16)0x1826));
 
+    // KingSmith MC-21 and Zeal R1 names from the KS Fit app, not taken when the user chose the device as an FTMS bike
+    RegisterNewDeviceTestData(DeviceIndex::KingsmithMc21Treadmill)
+        ->expectDevice<horizontreadmill>()
+        ->acceptDeviceNames({"KS-SMC21C", "ZP-ZEALR1"}, DeviceNameComparison::StartsWithIgnoreCase)
+        ->configureSettingsWith([](const DeviceDiscoveryInfo &info, bool enable,
+                                   std::vector<DeviceDiscoveryInfo> &configurations) {
+            DeviceDiscoveryInfo config(info);
+            if (!enable)
+                config.setValue(QZSettings::ftms_bike, info.DeviceName());
+            configurations.push_back(config);
+        });
+
     // KingSmith FTMS bikes from the KS Fit app model list
     RegisterNewDeviceTestData(DeviceIndex::KingsmithFTMSBike)
         ->expectDevice<ftmsbike>()

@@ -37,6 +37,20 @@ bool DeviceRegistry::toorxBike(const QSettings &settings, bool toorx_ftms) {
            !toorx_ftms;
 }
 
+// KS-MC21 is an observed name. KS-SMC21C and ZP-ZEALR1 come from the name list of the KS Fit app only.
+bool DeviceRegistry::isKingsmithMc21BleName(const QString &advertisedName) {
+    return advertisedName.startsWith(QStringLiteral("KS-MC21"), Qt::CaseInsensitive) ||
+           advertisedName.startsWith(QStringLiteral("KS-SMC21C"), Qt::CaseInsensitive) ||
+           advertisedName.startsWith(QStringLiteral("ZP-ZEALR1"), Qt::CaseInsensitive);
+}
+
+bool DeviceRegistry::isKingsmithMc21Treadmill(const QString &advertisedName, const QString &ftmsBike,
+                                              const QString &ftmsRower, const QString &ftmsElliptical) {
+    return isKingsmithMc21BleName(advertisedName) && advertisedName.compare(ftmsBike, Qt::CaseInsensitive) &&
+           advertisedName.compare(ftmsRower, Qt::CaseInsensitive) &&
+           advertisedName.compare(ftmsElliptical, Qt::CaseInsensitive);
+}
+
 static QString advertisedName(const QBluetoothDeviceInfo &device) {
 #ifdef Q_OS_ANDROID
     // as in bluetooth::deviceDiscovered(): yesoul bikes on Android 13 advertise no name, only their manufacturer data
@@ -518,6 +532,7 @@ const std::vector<DeviceRegistry::Entry> &DeviceRegistry::entries() {
                      (c.upperName.startsWith(QStringLiteral("KS-AP-"))) ||
                      (c.upperName.startsWith(QStringLiteral("KS-NG-"))) ||
                      (c.upperName.startsWith(QStringLiteral("KS-ESP-"))) ||
+                     isKingsmithMc21Treadmill(c.name, c.ftms_bike, c.ftms_rower, c.ftms_elliptical) ||
                      (c.upperName.startsWith(QStringLiteral("KS-HD-")) &&
                       c.hasService(QBluetoothUuid((quint16)0x1826))) ||
                      c.upperName.startsWith(QStringLiteral("KS-NACH-X18F3")) ||

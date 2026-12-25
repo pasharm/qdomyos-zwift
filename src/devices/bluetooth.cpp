@@ -2473,6 +2473,7 @@ void bluetooth::deviceDiscovered(const QBluetoothDeviceInfo &device) {
                         (b.name().toUpper().startsWith(QStringLiteral("KS-AP-"))) ||                        // Kingsmith WalkingPad R3 Hybrid+
                         (b.name().toUpper().startsWith(QStringLiteral("KS-NG-"))) ||                        // Kingsmith X218 / Walking Pad
                         (b.name().toUpper().startsWith(QStringLiteral("KS-ESP-"))) ||                       // KingSmith treadmill
+                        DeviceRegistry::isKingsmithMc21Treadmill(b.name(), ftms_bike, ftms_rower, ftms_elliptical) ||
                         (b.name().toUpper().startsWith(QStringLiteral("KS-HD-")) &&
                          deviceHasService(b, QBluetoothUuid((quint16)0x1826))) || // KingSmith FTMS, else kingsmithr1protreadmill
                         // KingSmith FTMS treadmills and walking pads, names from the KS Fit app model list

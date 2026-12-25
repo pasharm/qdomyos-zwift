@@ -58,6 +58,10 @@ class horizontreadmill : public treadmill {
     static bool sendsOnlyBikeData(const QList<QBluetoothUuid> &ftmsCharacteristics, const QString &deviceName,
                                   const QString &ftmsTreadmill);
 
+    // What the KS Fit app writes to d18d2c10 before each command to a KingSmith MC-21: 01 00 and the last six
+    // characters of its name as hexadecimal digits, one per byte. Empty for another name or another ending
+    static QByteArray kingsmithUnlockFrame(const QString &deviceName);
+
   private:
     void writeCharacteristic(QLowEnergyService *service, QLowEnergyCharacteristic characteristic, uint8_t *data,
                              uint8_t data_len, QString info, bool disable_log = false, bool wait_for_response = false);
@@ -170,6 +174,15 @@ class horizontreadmill : public treadmill {
     // Tracks the attempted FTMS control/start preamble, not an acknowledged grant.
     bool domyos_tc_ftms_control_requested = false;
     bool domyosTcNeedsFtmsPreamble();
+    bool kingsmithMc21();
+    bool kingsmithUnlock();
+    void kingsmithStop(bool repeated);
+    void kingsmithUpdate();
+    double kingsmithStartSpeed = -1; // requested after Start, before the belt moves
+    qint64 kingsmithStopTime = 0;    // 0: no stop or pause to watch
+    int kingsmithStopRepeats = 0;
+    bool kingsmithMoving = false;
+    friend class KingsmithMc21TestAccess;
     friend class DomyosTcFtmsControlTestAccess;
     bool domyos_treadmill_ts100 = false;
     bool SW_TREADMILL = false;
