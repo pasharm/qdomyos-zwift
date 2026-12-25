@@ -10604,6 +10604,14 @@ Výchozí: A = -0.96, B = 1.33</translation>
         <source>(Concept2 PM5 only) Displays the drag factor: the real resistance of the flywheel, which the damper lever changes.</source>
         <translation>(Pouze Concept2 PM5) Zobrazuje drag faktor: skutečný odpor setrvačníku, který se mění páčkou klapky.</translation>
     </message>
+    <message>
+        <source>Pace (Bike)</source>
+        <translation>Tempo (kolo)</translation>
+    </message>
+    <message>
+        <source>Current pace per mile or kilometer from the bike speed, with the average and maximum pace on the second line (Bike)</source>
+        <translation>Aktuální tempo na míli nebo kilometr podle rychlosti kola, na druhém řádku průměrné a maximální tempo (kolo)</translation>
+    </message>
 </context>
 <context>
     <name>settings-treadmill-inclination-override</name>

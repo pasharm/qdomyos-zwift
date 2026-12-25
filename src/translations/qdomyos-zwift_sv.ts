@@ -10612,6 +10612,14 @@ Standard: A = -0.96, B = 1.33</translation>
         <source>(Concept2 PM5 only) Displays the drag factor: the real resistance of the flywheel, which the damper lever changes.</source>
         <translation>(Bara Concept2 PM5) Visar drag factor: svänghjulets verkliga motstånd, som ändras med spjällreglaget.</translation>
     </message>
+    <message>
+        <source>Pace (Bike)</source>
+        <translation>Tempo (cykel)</translation>
+    </message>
+    <message>
+        <source>Current pace per mile or kilometer from the bike speed, with the average and maximum pace on the second line (Bike)</source>
+        <translation>Aktuellt tempo per engelsk mil eller kilometer utifrån cykelns hastighet, med genomsnittligt och högsta tempo på andra raden (cykel)</translation>
+    </message>
 </context>
 <context>
     <name>settings-treadmill-inclination-override</name>

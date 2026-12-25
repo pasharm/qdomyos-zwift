@@ -10605,6 +10605,14 @@ Default: A = -0.96, B = 1.33</source>
         <source>(Concept2 PM5 only) Displays the drag factor: the real resistance of the flywheel, which the damper lever changes.</source>
         <translation>(Μόνο Concept2 PM5) Εμφανίζει το drag factor: την πραγματική αντίσταση του σφονδύλου, που αλλάζει με τον μοχλό του αποσβεστήρα.</translation>
     </message>
+    <message>
+        <source>Pace (Bike)</source>
+        <translation>Ρυθμός (ποδήλατο)</translation>
+    </message>
+    <message>
+        <source>Current pace per mile or kilometer from the bike speed, with the average and maximum pace on the second line (Bike)</source>
+        <translation>Τρέχων ρυθμός ανά μίλι ή χιλιόμετρο από την ταχύτητα του ποδηλάτου, με τον μέσο και τον μέγιστο ρυθμό στη δεύτερη γραμμή (ποδήλατο)</translation>
+    </message>
 </context>
 <context>
     <name>settings-treadmill-inclination-override</name>

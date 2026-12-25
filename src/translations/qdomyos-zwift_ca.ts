@@ -10605,6 +10605,14 @@ Per defecte: A = -0.96, B = 1.33</translation>
         <source>(Concept2 PM5 only) Displays the drag factor: the real resistance of the flywheel, which the damper lever changes.</source>
         <translation>(Només Concept2 PM5) Mostra el factor de resistència (drag factor): la resistència real del volant, que canvia amb la palanca del regulador d'aire.</translation>
     </message>
+    <message>
+        <source>Pace (Bike)</source>
+        <translation>Ritme (bicicleta)</translation>
+    </message>
+    <message>
+        <source>Current pace per mile or kilometer from the bike speed, with the average and maximum pace on the second line (Bike)</source>
+        <translation>Ritme actual per milla o quilòmetre a partir de la velocitat de la bicicleta, amb el ritme mitjà i el màxim a la segona línia (bicicleta)</translation>
+    </message>
 </context>
 <context>
     <name>settings-treadmill-inclination-override</name>

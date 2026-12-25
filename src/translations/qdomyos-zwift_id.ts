@@ -10605,6 +10605,14 @@ Bawaan: A = -0.96, B = 1.33</translation>
         <source>(Concept2 PM5 only) Displays the drag factor: the real resistance of the flywheel, which the damper lever changes.</source>
         <translation>(Khusus Concept2 PM5) Menampilkan drag factor: hambatan sebenarnya dari roda gila, yang diubah dengan tuas damper.</translation>
     </message>
+    <message>
+        <source>Pace (Bike)</source>
+        <translation>Laju (sepeda)</translation>
+    </message>
+    <message>
+        <source>Current pace per mile or kilometer from the bike speed, with the average and maximum pace on the second line (Bike)</source>
+        <translation>Laju saat ini per mil atau kilometer dari kecepatan sepeda, dengan laju rata-rata dan maksimum di baris kedua (sepeda)</translation>
+    </message>
 </context>
 <context>
     <name>settings-treadmill-inclination-override</name>

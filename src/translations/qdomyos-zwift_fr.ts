@@ -10664,6 +10664,14 @@ Par défaut : A = -0.96, B = 1.33</translation>
         <source>(Concept2 PM5 only) Displays the drag factor: the real resistance of the flywheel, which the damper lever changes.</source>
         <translation>(Concept2 PM5 uniquement) Affiche le drag factor : la résistance réelle du volant d'inertie, que le levier du volet modifie.</translation>
     </message>
+    <message>
+        <source>Pace (Bike)</source>
+        <translation>Allure (vélo)</translation>
+    </message>
+    <message>
+        <source>Current pace per mile or kilometer from the bike speed, with the average and maximum pace on the second line (Bike)</source>
+        <translation>Allure actuelle par mile ou kilomètre d’après la vitesse du vélo, avec l’allure moyenne et maximale sur la deuxième ligne (Vélo)</translation>
+    </message>
 </context>
 <context>
     <name>settings-treadmill-inclination-override</name>

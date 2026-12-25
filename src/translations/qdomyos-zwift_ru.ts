@@ -10616,6 +10616,14 @@ Default: A = -0.96, B = 1.33</source>
         <source>(Concept2 PM5 only) Displays the drag factor: the real resistance of the flywheel, which the damper lever changes.</source>
         <translation>(Только Concept2 PM5) Драг-фактор: настоящее сопротивление маховика, которое меняет рычаг демпфера.</translation>
     </message>
+    <message>
+        <source>Pace (Bike)</source>
+        <translation>Темп (велотренажёр)</translation>
+    </message>
+    <message>
+        <source>Current pace per mile or kilometer from the bike speed, with the average and maximum pace on the second line (Bike)</source>
+        <translation>Текущий темп на милю или километр по скорости велотренажёра, во второй строке – средний и лучший темп (велотренажёр)</translation>
+    </message>
 </context>
 <context>
     <name>settings-treadmill-inclination-override</name>

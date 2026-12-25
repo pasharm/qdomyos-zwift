@@ -1414,8 +1414,10 @@ const QString QZSettings::tile_strokes_distance_enabled = QStringLiteral("tile_s
 const QString QZSettings::tile_strokes_distance_order = QStringLiteral("tile_strokes_distance_order");
 const QString QZSettings::tile_drag_factor_enabled = QStringLiteral("tile_drag_factor_enabled");
 const QString QZSettings::tile_drag_factor_order = QStringLiteral("tile_drag_factor_order");
+const QString QZSettings::tile_bike_pace_enabled = QStringLiteral("tile_bike_pace_enabled");
+const QString QZSettings::tile_bike_pace_order = QStringLiteral("tile_bike_pace_order");
 
-const uint32_t allSettingsCount = 1100;
+const uint32_t allSettingsCount = 1102;
 
 QVariant allSettings[allSettingsCount][2] = {
     {QZSettings::cryptoKeySettingsProfiles, QZSettings::default_cryptoKeySettingsProfiles},
@@ -2544,6 +2546,8 @@ QVariant allSettings[allSettingsCount][2] = {
     {QZSettings::tile_strokes_distance_order, QZSettings::default_tile_strokes_distance_order},
     {QZSettings::tile_drag_factor_enabled, QZSettings::default_tile_drag_factor_enabled},
     {QZSettings::tile_drag_factor_order, QZSettings::default_tile_drag_factor_order},
+    {QZSettings::tile_bike_pace_enabled, QZSettings::default_tile_bike_pace_enabled},
+    {QZSettings::tile_bike_pace_order, QZSettings::default_tile_bike_pace_order},
 };
 
 void QZSettings::qDebugAllSettings(bool showDefaults) {

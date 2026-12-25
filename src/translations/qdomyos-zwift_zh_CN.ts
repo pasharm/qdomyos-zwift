@@ -10677,6 +10677,14 @@ Default: A = -0.96, B = 1.33</source>
         <source>(Concept2 PM5 only) Displays the drag factor: the real resistance of the flywheel, which the damper lever changes.</source>
         <translation>(仅限 Concept2 PM5) 显示阻力系数 (drag factor)：飞轮的实际阻力，可用风门拨杆调节。</translation>
     </message>
+    <message>
+        <source>Pace (Bike)</source>
+        <translation>配速（单车）</translation>
+    </message>
+    <message>
+        <source>Current pace per mile or kilometer from the bike speed, with the average and maximum pace on the second line (Bike)</source>
+        <translation>根据单车速度计算的当前每英里或每公里配速，第二行显示平均配速和最快配速（单车）</translation>
+    </message>
 </context>
 <context>
     <name>settings-treadmill-inclination-override</name>

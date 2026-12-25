@@ -10604,6 +10604,14 @@ Varsayılan: A = -0.96, B = 1.33</translation>
         <source>(Concept2 PM5 only) Displays the drag factor: the real resistance of the flywheel, which the damper lever changes.</source>
         <translation>(Yalnızca Concept2 PM5) Drag faktörünü gösterir: volanın gerçek direnci; damper koluyla değişir.</translation>
     </message>
+    <message>
+        <source>Pace (Bike)</source>
+        <translation>Tempo (bisiklet)</translation>
+    </message>
+    <message>
+        <source>Current pace per mile or kilometer from the bike speed, with the average and maximum pace on the second line (Bike)</source>
+        <translation>Bisiklet hızından mil veya kilometre başına güncel tempo, ikinci satırda ortalama ve en yüksek tempo (bisiklet)</translation>
+    </message>
 </context>
 <context>
     <name>settings-treadmill-inclination-override</name>

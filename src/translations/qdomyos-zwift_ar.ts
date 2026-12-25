@@ -10215,6 +10215,14 @@ Default: A = -0.96, B = 1.33</source>
         <source>(Concept2 PM5 only) Displays the drag factor: the real resistance of the flywheel, which the damper lever changes.</source>
         <translation>(Concept2 PM5 فقط) يعرض معامل السحب: المقاومة الفعلية للحدافة، ويغيّرها ذراع المخمّد.</translation>
     </message>
+    <message>
+        <source>Pace (Bike)</source>
+        <translation>الوتيرة (دراجة)</translation>
+    </message>
+    <message>
+        <source>Current pace per mile or kilometer from the bike speed, with the average and maximum pace on the second line (Bike)</source>
+        <translation>الوتيرة الحالية لكل ميل أو كيلومتر محسوبة من سرعة الدراجة، مع متوسط الوتيرة وأقصاها في السطر الثاني (دراجة)</translation>
+    </message>
 </context>
 <context>
     <name>settings-treadmill-inclination-override</name>

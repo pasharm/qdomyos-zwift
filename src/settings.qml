@@ -3206,6 +3206,8 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
             property int tile_strokes_distance_order: 87
             property bool tile_drag_factor_enabled: false
             property int tile_drag_factor_order: 88
+            property bool tile_bike_pace_enabled: false
+            property int tile_bike_pace_order: 86
 
         }
 

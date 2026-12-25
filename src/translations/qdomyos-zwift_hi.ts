@@ -10215,6 +10215,14 @@ Default: A = -0.96, B = 1.33</source>
         <source>(Concept2 PM5 only) Displays the drag factor: the real resistance of the flywheel, which the damper lever changes.</source>
         <translation>(केवल Concept2 PM5) ड्रैग फ़ैक्टर दिखाता है: फ़्लाईव्हील का वास्तविक प्रतिरोध, जो डैम्पर लीवर से बदलता है।</translation>
     </message>
+    <message>
+        <source>Pace (Bike)</source>
+        <translation>पेस (बाइक)</translation>
+    </message>
+    <message>
+        <source>Current pace per mile or kilometer from the bike speed, with the average and maximum pace on the second line (Bike)</source>
+        <translation>बाइक की गति से प्रति मील या किलोमीटर मौजूदा पेस, दूसरी पंक्ति में औसत और अधिकतम पेस (बाइक)</translation>
+    </message>
 </context>
 <context>
     <name>settings-treadmill-inclination-override</name>

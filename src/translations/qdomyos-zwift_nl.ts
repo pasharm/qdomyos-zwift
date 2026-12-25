@@ -10604,6 +10604,14 @@ Standaard: A = -0.96, B = 1.33</translation>
         <source>(Concept2 PM5 only) Displays the drag factor: the real resistance of the flywheel, which the damper lever changes.</source>
         <translation>(Alleen Concept2 PM5) Toont de dragfactor: de werkelijke weerstand van het vliegwiel, die u met de hendel van de luchtklep verandert.</translation>
     </message>
+    <message>
+        <source>Pace (Bike)</source>
+        <translation>Tempo (fiets)</translation>
+    </message>
+    <message>
+        <source>Current pace per mile or kilometer from the bike speed, with the average and maximum pace on the second line (Bike)</source>
+        <translation>Huidig tempo per mijl of kilometer op basis van de fietssnelheid, met het gemiddelde en maximale tempo op de tweede regel (fiets)</translation>
+    </message>
 </context>
 <context>
     <name>settings-treadmill-inclination-override</name>
