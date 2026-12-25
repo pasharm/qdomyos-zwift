@@ -23,6 +23,10 @@ bool DeviceRegistry::isKettlerRunBleName(const QString &advertisedName) {
             name.at(4).isDigit());
 }
 
+bool DeviceRegistry::isMokFitnessBikeBleName(const QString &advertisedName) {
+    return advertisedName.startsWith(QStringLiteral("MOKFITNESS-S10"), Qt::CaseInsensitive);
+}
+
 bool DeviceRegistry::toorxBike(const QSettings &settings, bool toorx_ftms) {
     return (settings.value(QZSettings::toorx_bike, QZSettings::default_toorx_bike).toBool() ||
             settings.value(QZSettings::jll_IC400_bike, QZSettings::default_jll_IC400_bike).toBool() ||
@@ -759,6 +763,7 @@ const std::vector<DeviceRegistry::Entry> &DeviceRegistry::entries() {
                      !c.name.compare(QStringLiteral("AB500SMS"), Qt::CaseInsensitive) ||
                      (c.upperName.startsWith("UBIKE FTMS")) || (c.upperName.startsWith("INRIDE")) ||
                      (c.upperName.startsWith("INCONDI")) || (c.upperName.startsWith("YPBM") && c.name.length() == 10) ||
+                     isMokFitnessBikeBleName(c.name) ||
                      (QRegularExpression(QStringLiteral("^XQ\\d{10}$"), QRegularExpression::CaseInsensitiveOption)
                           .match(c.name)
                           .hasMatch() &&

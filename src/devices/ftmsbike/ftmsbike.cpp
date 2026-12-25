@@ -1317,12 +1317,21 @@ void ftmsbike::update() {
                      static_cast<resistance_t>(applyGearModifier() ? gearsModifier() : 0);
             }
 
+            // MOK Fitness doesn't answer the grade frames (0x11) forwarded to it: send the resistance QZ calculated
+            // for the app's grade, unless the app holds a power target. A 0 W target stays until the next grade.
+            const bool mokFitnessGrade =
+                MOK_FITNESS && requestResistance != -1 &&
+                (requestPower == -1 ||
+                 (requestPower == 0 && !settings.value(QZSettings::zwift_erg, QZSettings::default_zwift_erg).toBool()));
+            if (mokFitnessGrade)
+                rR = qBound<resistance_t>(1, rR, max_resistance);
+
             if (rR != currentResistance().value() || lastGearValue != gears()) {
                 bool ergModeNotSupported = (requestPower > 0 && !ergModeSupported);
                 qDebug() << QStringLiteral("writing resistance ") << requestResistance << ergModeNotSupported << requestPower << resistance_lvl_mode;
                 // if the FTMS is connected, the ftmsCharacteristicChanged event will do all the stuff because it's a
                 // FTMS bike. This condition handles the peloton requests
-                if (((virtualBike && !virtualBike->ftmsDeviceConnected()) || !virtualBike || resistance_lvl_mode || ergModeNotSupported) &&
+                if (((virtualBike && !virtualBike->ftmsDeviceConnected()) || !virtualBike || resistance_lvl_mode || ergModeNotSupported || mokFitnessGrade) &&
                     (requestPower == 0 || requestPower == -1 || resistance_lvl_mode || ergModeNotSupported)) {
                     if (DOMYOS) {
                         QDateTime now = QDateTime::currentDateTime();

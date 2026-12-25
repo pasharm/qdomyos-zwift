@@ -581,6 +581,20 @@ void DeviceTestDataIndex::Initialize() {
         })
         ->excluding(ftmsBikeConfigureExclusions);
 
+    // FTMS Bike MOK Fitness: MOKFITNESS-S10 is the S10 Ultra from issue 4844. Other MOK Fitness names are unknown.
+    RegisterNewDeviceTestData(DeviceIndex::FTMSBikeMokFitness)
+        ->expectDevice<ftmsbike>()
+        ->acceptDeviceName("MOKFITNESS-S10", DeviceNameComparison::StartsWithIgnoreCase)
+        ->rejectDeviceName("MOKFITNESS-S1", DeviceNameComparison::IgnoreCase)
+        ->rejectDeviceName("MOKFITNESS-T10", DeviceNameComparison::StartsWithIgnoreCase)
+        ->rejectDeviceName("MOKFITNESS", DeviceNameComparison::IgnoreCase)
+        ->configureSettingsWith([](const DeviceDiscoveryInfo &info, bool enable,
+                                   std::vector<DeviceDiscoveryInfo> &configurations) {
+            if (enable)
+                configurations.push_back(info);
+        })
+        ->excluding(ftmsBikeConfigureExclusions);
+
     // FTMS Bike Pooboo: bike names from the ThinkFIT app list (HaoBoo-75FB is the Pooboo D262 from issue 2219)
     RegisterNewDeviceTestData(DeviceIndex::FTMSBikePooboo)
         ->expectDevice<ftmsbike>()

@@ -638,6 +638,12 @@ class FtmsBikeSimulationReplayTestAccess {
         // Exact FTMS callback shared by the BLE 2AD9 and 0003 handlers.
         return v.receiveBleFtmsFrame(QLowEnergyCharacteristic(), raw, reply, true);
     }
+    static int receiveBleFrame(virtualbike &v, const QByteArray &frame) {
+        QByteArray reply;
+        return v.receiveBleFtmsFrame(QLowEnergyCharacteristic(), frame, reply, true);
+    }
+    // virtualbike::bikeProvider() repeats the last power target without a new frame
+    static void repeatPower(virtualbike &v, uint16_t power) { v.writeP2AD9->changePower(power); }
     static void receiveBleGear(virtualbike &v, const QByteArray &protobuf) {
         // The BLE handler dispatches the same ratio bytes after its 4-byte prefix.
         v.writeP0003->handleZwiftGear(protobuf.mid(4));
@@ -934,6 +940,101 @@ TEST_F(FtmsSimulationGearReplayTest, NativeZwiftProtobufRatioChangesReplayConver
     EXPECT_EQ(0, v->whenLastFTMSFrameReceived());
     EXPECT_TRUE(Access::pendingReplay(device, true).isEmpty());
     EXPECT_DOUBLE_EQ(-100, device.pendingInclination());
+}
+
+// Issue 4844: in a free ride the resistance for the app's grade never reached the MOK Fitness bike, until the first
+// ERG target. currentResistance() shows the level: forceResistance() stores it for this bike.
+class MokFitnessGradeTest : public FtmsSimulationGearReplayTest {
+  protected:
+    virtualbike *v = nullptr;
+
+    void SetUp() override {
+        FtmsSimulationGearReplayTest::SetUp();
+        v = setupTransport();
+        device.deviceDiscovered(QBluetoothDeviceInfo(QBluetoothAddress(QStringLiteral("00:11:22:33:44:55")),
+                                                     QStringLiteral("MOKFITNESS-S10"), 0));
+        settings.qsettings.setValue(QZSettings::virtualbike_forceresistance, true);
+        settings.qsettings.setValue(QZSettings::zwift_erg_filter_down, -1.0); // 0 W ridden: let a 0 W target through
+    }
+    void app(const char *hex) {
+        ASSERT_EQ(CP_OK, Access::receiveBleFrame(*v, QByteArray::fromHex(hex)));
+    }
+    void tickLevel(int level) {
+        Access::tick(device);
+        EXPECT_EQ(level, device.currentResistance().value());
+    }
+};
+
+TEST_F(MokFitnessGradeTest, FollowsTheAppGrade) {
+    app("1100003f003533"); // +0.63%, as MyWhoosh sends it in the issue's log
+    tickLevel(2);
+    app("110000f4013533"); // +5%
+    tickLevel(9);
+    app("110000b80b3533"); // +30% would be 46
+    tickLevel(32);
+    app("11000018fc3533"); // -10%
+    tickLevel(1);
+    app("0432"); // resistance level 5.0
+    tickLevel(5);
+    // the Zwift hub protocol, +1.98%
+    ASSERT_EQ(CP_OK, Access::receiveBleLoad(*v, QByteArray::fromHex("042203108c03"),
+                                            QByteArray::fromHex("116901c6003228")));
+    tickLevel(4);
+}
+
+TEST_F(MokFitnessGradeTest, FollowsTheGradeAfterErg) {
+    app("05c100"); // 193 W
+    tickLevel(1); // no cadence: the lowest level
+    app("110000f4013533");
+    tickLevel(9);
+}
+
+TEST_F(MokFitnessGradeTest, ZeroPowerKeepsTheLevelUntilTheNextGrade) {
+    app("110000f4013533");
+    tickLevel(9);
+    app("050000");
+    ASSERT_EQ(1, device.pendingResistance());
+    tickLevel(9);
+    Access::repeatPower(*v, 0);
+    ASSERT_EQ(1, device.pendingResistance());
+    tickLevel(9);
+    app("110000c8003533"); // +2%
+    tickLevel(4);
+}
+
+TEST_F(MokFitnessGradeTest, FollowsTheIosBridge) {
+    bool erg = false;
+    // the bridge hands over only the first frame of a tick: a request control can hide the grade written after it
+    Access::receiveIos(*v, QByteArray::fromHex("00"), 500, erg);
+    tickLevel(9);
+    Access::receiveIos(*v, QByteArray::fromHex("05c100"), 0, erg);
+    tickLevel(1);
+    Access::receiveIos(*v, QByteArray::fromHex("050000"), 0, erg);
+    tickLevel(1);
+    Access::receiveIos(*v, QByteArray::fromHex("110000f4013533"), 500, erg);
+    tickLevel(9);
+}
+
+TEST_F(MokFitnessGradeTest, GearsAloneSendNothing) {
+    app("00"); // the app is connected, no grade yet
+    device.setGears(2);
+    tickLevel(0);
+    device.setGears(0);
+    tickLevel(0);
+    app("110000f4013533");
+    tickLevel(9);
+    device.setAutoResistance(false);
+    device.setGears(2);
+    tickLevel(9);
+}
+
+TEST_F(FtmsSimulationGearReplayTest, OtherFtmsBikesOnlyGetTheForwardedGrade) {
+    auto *v = setupTransport(); // SUITO
+    settings.qsettings.setValue(QZSettings::virtualbike_forceresistance, true);
+    ASSERT_EQ(CP_OK, Access::receiveBleFrame(*v, QByteArray::fromHex("110000f4013533")));
+    expectWrite("110000f4013533");
+    Access::tick(device);
+    EXPECT_TRUE(device.writes.isEmpty());
 }
 
 TEST_F(FtmsSimulationGearReplayTest, CapturedTacxFluxSConsecutiveZwiftRatiosWithoutGrade) {
