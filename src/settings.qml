@@ -3208,6 +3208,8 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
             property int tile_drag_factor_order: 88
             property bool tile_bike_pace_enabled: false
             property int tile_bike_pace_order: 86
+            property string tile_charts: ""
+            property int tile_chart_minutes: 5
 
         }
 
