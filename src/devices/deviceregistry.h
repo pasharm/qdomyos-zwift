@@ -105,6 +105,9 @@ class DeviceRegistry {
 
     /** @brief A Toorx protocol bike chosen in the settings (toorx_bike or one of its models), unless toorx_ftms. */
     static bool toorxBike(const QSettings &settings, bool toorx_ftms);
+
+    /** @brief A Toputure treadmill's advertised name (FTMS), unless the user chose it as ftms_bike or ftms_rower. */
+    static bool isToputureTreadmill(const QString &advertisedName, const QString &ftmsBike, const QString &ftmsRower);
 };
 
 #endif // DEVICEREGISTRY_H

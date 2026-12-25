@@ -37,6 +37,18 @@ bool DeviceRegistry::toorxBike(const QSettings &settings, bool toorx_ftms) {
            !toorx_ftms;
 }
 
+// Names from the manuals: "Toputure TP6", "Toputure TP7", "Toputure TP8", "TP2" and "TP4".
+bool DeviceRegistry::isToputureTreadmill(const QString &advertisedName, const QString &ftmsBike,
+                                         const QString &ftmsRower) {
+    if (!advertisedName.compare(ftmsBike, Qt::CaseInsensitive) ||
+        !advertisedName.compare(ftmsRower, Qt::CaseInsensitive))
+        return false;
+    const QString name = advertisedName.toUpper();
+    return name.startsWith(QStringLiteral("TOPUTURETP6")) || name.startsWith(QStringLiteral("TOPUTURE TP6")) ||
+           name.startsWith(QStringLiteral("TOPUTURE TP7")) || name.startsWith(QStringLiteral("TOPUTURE TP8")) ||
+           name == QStringLiteral("TP2") || name == QStringLiteral("TP4");
+}
+
 static QString advertisedName(const QBluetoothDeviceInfo &device) {
 #ifdef Q_OS_ANDROID
     // as in bluetooth::deviceDiscovered(): yesoul bikes on Android 13 advertise no name, only their manufacturer data
@@ -591,7 +603,7 @@ const std::vector<DeviceRegistry::Entry> &DeviceRegistry::entries() {
                      (c.upperName.startsWith(QStringLiteral("ANPLUS-"))) ||
                      (c.upperName.startsWith(QStringLiteral("RUN BT-"))) ||
                      (c.upperName.startsWith(QStringLiteral("X-T"))) ||
-                     (c.upperName.startsWith(QStringLiteral("ToputureTP6"))) ||
+                     isToputureTreadmill(c.name, c.ftms_bike, c.ftms_rower) ||
                      (c.upperName.startsWith(QStringLiteral("TC-"))) ||
                      c.upperName.startsWith(QStringLiteral("TM XP_")) ||
                      c.upperName.startsWith(QStringLiteral("THERUN T15")) ||

@@ -866,6 +866,31 @@ void DeviceTestDataIndex::Initialize() {
                 configurations.push_back(info);
         });
 
+    // Toputure treadmills (FTMS), not taken when the user chose the device as an FTMS bike or rower.
+    RegisterNewDeviceTestData(DeviceIndex::HorizonTreadmill_Toputure)
+        ->expectDevice<horizontreadmill>()
+        ->acceptDeviceNames({"ToputureTP6", "Toputure TP6", "Toputure TP7", "Toputure TP8"},
+                            DeviceNameComparison::StartsWithIgnoreCase)
+        ->acceptDeviceNames({"TP2", "TP4"}, DeviceNameComparison::IgnoreCase)
+        ->rejectDeviceName("TP20", DeviceNameComparison::IgnoreCase)
+        ->rejectDeviceName("Toputure", DeviceNameComparison::IgnoreCase)
+        ->rejectDeviceName("Toputure TEB5", DeviceNameComparison::IgnoreCase) // the bikes, ftmsbike
+        ->rejectDeviceName("Toputure TBE5", DeviceNameComparison::IgnoreCase)
+        ->rejectDeviceName("Toputure-TEB4", DeviceNameComparison::IgnoreCase)
+        ->rejectDeviceName("Sport02-0690", DeviceNameComparison::IgnoreCase) // the second module of a TEB5
+        ->configureSettingsWith([](const DeviceDiscoveryInfo &info, bool enable,
+                                   std::vector<DeviceDiscoveryInfo> &configurations) {
+            if (enable) {
+                configurations.push_back(info);
+                return;
+            }
+            for (const QString &key : {QZSettings::ftms_bike, QZSettings::ftms_rower}) {
+                DeviceDiscoveryInfo chosen(info);
+                chosen.setValue(key, info.DeviceName());
+                configurations.push_back(chosen);
+            }
+        });
+
     // Horizon Treadmill (Toorx)
     RegisterNewDeviceTestData(DeviceIndex::HorizonTreadmill_Toorx)
         ->expectDevice<horizontreadmill>()        
