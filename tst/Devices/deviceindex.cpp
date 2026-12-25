@@ -77,7 +77,7 @@ DEFINE_DEVICE(FTMSBike3, "FTMS Bike 3");
 DEFINE_DEVICE(FTMSBikeHorizon5R, "FTMS Bike Horizon 5.0R");
 DEFINE_DEVICE(FTMSKICKRCORE, "FTMS KICKR CORE");
 DEFINE_DEVICE(FTMSRower, "FTMS Rower");
-DEFINE_DEVICE(FTMSRowerXebex, "FTMS Rower Xebex");
+DEFINE_DEVICE(FTMSRowerFromManuals, "FTMS Rower names from manuals");
 DEFINE_DEVICE(FakeBike, "Fake Bike");
 DEFINE_DEVICE(FakeElliptical, "Fake Elliptical");
 DEFINE_DEVICE(FakeRower, "Fake Rower");

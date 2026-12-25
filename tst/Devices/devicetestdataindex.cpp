@@ -853,13 +853,16 @@ void DeviceTestDataIndex::Initialize() {
             unlessChosenAs({QZSettings::ftms_treadmill, QZSettings::ftms_rower, QZSettings::ftms_elliptical}))
         ->excluding(ftmsBikeConfigureExclusions);
 
-    // Xebex Air Rower (FTMS)
-    RegisterNewDeviceTestData(DeviceIndex::FTMSRowerXebex)
+    // Xebex Air Rower and Mobi rowers (FTMS)
+    RegisterNewDeviceTestData(DeviceIndex::FTMSRowerFromManuals)
         ->expectDevice<ftmsrower>()
         ->acceptDeviceName("XEBEX-AR", DeviceNameComparison::StartsWithIgnoreCase)
         ->acceptDeviceName("XEBEX-AR2-60980", DeviceNameComparison::IgnoreCase)
         ->rejectDeviceName("XEBEX", DeviceNameComparison::IgnoreCase)
         ->rejectDeviceName("XEBEX-B", DeviceNameComparison::StartsWithIgnoreCase)
+        ->acceptDeviceName("MB-MRH-", DeviceNameComparison::StartsWithIgnoreCase)
+        ->rejectDeviceName("MB-MRH", DeviceNameComparison::IgnoreCase)
+        ->rejectDeviceName("MB-EP-", DeviceNameComparison::StartsWithIgnoreCase) // Mobi elliptical, not FTMS
         ->configureSettingsWith(
             unlessChosenAs({QZSettings::ftms_bike, QZSettings::ftms_treadmill, QZSettings::ftms_elliptical}));
 

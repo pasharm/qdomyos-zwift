@@ -533,6 +533,9 @@ TEST(NamesFromManualsRegistryTest, NamesGoToTheirDrivers) {
         {QStringLiteral("JC310"), QStringLiteral("none")},
         {QStringLiteral("XEBEX-AR2-60980"), QStringLiteral("ftmsrower")},
         {QStringLiteral("XEBEX"), QStringLiteral("none")},
+        {QStringLiteral("MB-MRH-1A2B3C4D"), QStringLiteral("ftmsrower")},
+        {QStringLiteral("MB-EP-123456"), QStringLiteral("none")}, // the ellipticals of the same brand
+        {QStringLiteral("MB-MRH"), QStringLiteral("none")},
         {QStringLiteral("ACEZOE P30"), QStringLiteral("fitshowtreadmill")},
         {QStringLiteral("ACEZOE S40"), QStringLiteral("fitshowtreadmill")},
         {QStringLiteral("JK15F"), QStringLiteral("fitshowtreadmill")},
@@ -557,7 +560,8 @@ TEST(NamesFromManualsRegistryTest, ManualChoiceWinsOverTheName) {
     TestSettings testSettings(QStringLiteral("qz-test-org"), QStringLiteral("qz-test-names-from-manuals"));
     testSettings.activate();
     for (const QString &name : {QStringLiteral("Mobvoi WTM"), QStringLiteral("WS300"), QStringLiteral("JC312"),
-                                QStringLiteral("XEBEX-AR2-60980"), QStringLiteral("JK15F")}) {
+                                QStringLiteral("XEBEX-AR2-60980"), QStringLiteral("MB-MRH-1A2B3C4D"),
+                                QStringLiteral("JK15F")}) {
         for (const auto &e : expected) {
             testSettings.qsettings.clear();
             testSettings.qsettings.setValue(e.first, name);

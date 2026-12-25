@@ -3180,7 +3180,7 @@ void bluetooth::deviceDiscovered(const QBluetoothDeviceInfo &device) {
                         b.name().toUpper().startsWith(QStringLiteral("DFIT-L-R")) ||
                         b.name().toUpper().startsWith(QStringLiteral("AIRBORNE-")) || // Oxygen Fitness Airborne FTMS rower
                         isDyacoModelName(b.name(), dyacoFtmsRowers()) || // Dyaco (Sole/Spirit/Xterra) FTMS rowers
-                        (!isChosenAsFtms && DeviceRegistry::isFtmsRowerModelName(b.name())) || // Xebex Air Rower
+                        (!isChosenAsFtms && DeviceRegistry::isFtmsRowerModelName(b.name())) || // Xebex Air Rower, Mobi
                         !b.name().compare(ftms_rower, Qt::CaseInsensitive) ||
                         (b.name().toUpper().startsWith(QStringLiteral("PM5")) &&
                          b.name().toUpper().endsWith(QStringLiteral("ROW")))) &&

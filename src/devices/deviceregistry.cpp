@@ -66,9 +66,10 @@ bool DeviceRegistry::isFtmsBikeModelName(const QString &advertisedName) {
     return wenoker.contains(advertisedName, Qt::CaseInsensitive);
 }
 
-// XEBEX-AR2-60980. Not XEBEX alone: the brand sells bikes and treadmills too.
+// XEBEX-AR2-60980 and the Mobi MB-MRH-1A2B3C4D. Not XEBEX or MB- alone: the brands sell other machines too.
 bool DeviceRegistry::isFtmsRowerModelName(const QString &advertisedName) {
-    return advertisedName.startsWith(QStringLiteral("XEBEX-AR"), Qt::CaseInsensitive);
+    return advertisedName.startsWith(QStringLiteral("XEBEX-AR"), Qt::CaseInsensitive) ||
+           advertisedName.startsWith(QStringLiteral("MB-MRH-"), Qt::CaseInsensitive);
 }
 
 // The manuals name only the FitShow app. If the treadmill has FTMS as well, the driver moves it to ftms_treadmill.
