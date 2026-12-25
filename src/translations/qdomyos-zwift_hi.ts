@@ -3067,6 +3067,16 @@ Do you want to update QZ settings?</source>
         <extracomment>Workout editor, &quot;HR PID actuator&quot; option: use the global &quot;PID HR actuator&quot; setting.</extracomment>
         <translation>डिफ़ॉल्ट</translation>
     </message>
+    <message>
+        <source>Switch charts automatically</source>
+        <extracomment>Read by the screen reader for the play button of a full screen chart: the charts then change by themselves.</extracomment>
+        <translation>चार्ट अपने आप बदलें</translation>
+    </message>
+    <message>
+        <source>Stop switching charts automatically</source>
+        <extracomment>Read by the screen reader for the pause button of a full screen chart.</extracomment>
+        <translation>चार्ट का अपने आप बदलना रोकें</translation>
+    </message>
 </context>
 <context>
     <name>Wizard</name>
@@ -9519,6 +9529,14 @@ Default: A = -0.96, B = 1.33</source>
     <message>
         <source>Use Console Gears</source>
         <translation>कंसोल गियर का उपयोग करें</translation>
+    </message>
+    <message>
+        <source>Automatic Chart Switching (seconds):</source>
+        <translation>चार्ट का अपने आप बदलना (सेकंड):</translation>
+    </message>
+    <message>
+        <source>How long each full screen chart stays before the next one, from 1 to 60 seconds. To start the switching, open a chart full screen and tap the play button in the top right corner. Default is 5.</source>
+        <translation>पूर्ण स्क्रीन में हर चार्ट अगले चार्ट से पहले कितनी देर दिखे, 1 से 60 सेकंड। शुरू करने के लिए, कोई चार्ट पूर्ण स्क्रीन में खोलें और ऊपर दाएँ कोने में प्ले बटन पर टैप करें। डिफ़ॉल्ट 5 है।</translation>
     </message>
 </context>
 <context>

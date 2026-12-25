@@ -3067,6 +3067,16 @@ Do you want to update QZ settings?</source>
         <extracomment>Workout editor, &quot;HR PID actuator&quot; option: use the global &quot;PID HR actuator&quot; setting.</extracomment>
         <translation>افتراضي</translation>
     </message>
+    <message>
+        <source>Switch charts automatically</source>
+        <extracomment>Read by the screen reader for the play button of a full screen chart: the charts then change by themselves.</extracomment>
+        <translation>تبديل المخططات تلقائيًا</translation>
+    </message>
+    <message>
+        <source>Stop switching charts automatically</source>
+        <extracomment>Read by the screen reader for the pause button of a full screen chart.</extracomment>
+        <translation>إيقاف التبديل التلقائي للمخططات</translation>
+    </message>
 </context>
 <context>
     <name>Wizard</name>
@@ -9519,6 +9529,14 @@ Default: A = -0.96, B = 1.33</source>
     <message>
         <source>Use Console Gears</source>
         <translation>استخدام تروس وحدة التحكم</translation>
+    </message>
+    <message>
+        <source>Automatic Chart Switching (seconds):</source>
+        <translation>التبديل التلقائي للمخططات (بالثواني):</translation>
+    </message>
+    <message>
+        <source>How long each full screen chart stays before the next one, from 1 to 60 seconds. To start the switching, open a chart full screen and tap the play button in the top right corner. Default is 5.</source>
+        <translation>مدة بقاء كل مخطط بملء الشاشة قبل الانتقال إلى التالي، من 1 إلى 60 ثانية. لبدء التبديل، افتح مخططًا بملء الشاشة واضغط على زر التشغيل في الزاوية العلوية اليمنى. القيمة الافتراضية 5.</translation>
     </message>
 </context>
 <context>

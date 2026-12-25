@@ -2745,6 +2745,16 @@ Bạn có muốn cập nhật cài đặt QZ không?</translation>
         <translation>Vuốt sang trái hoặc phải để đổi biểu đồ</translation>
     </message>
     <message>
+        <source>Switch charts automatically</source>
+        <extracomment>Read by the screen reader for the play button of a full screen chart: the charts then change by themselves.</extracomment>
+        <translation>Tự động chuyển biểu đồ</translation>
+    </message>
+    <message>
+        <source>Stop switching charts automatically</source>
+        <extracomment>Read by the screen reader for the pause button of a full screen chart.</extracomment>
+        <translation>Dừng tự động chuyển biểu đồ</translation>
+    </message>
+    <message>
         <source>A workout named {name} already exists. Replace it?</source>
         <translation>Đã có bài tập tên {name}. Thay thế bài tập đó?</translation>
     </message>
@@ -7265,6 +7275,14 @@ Nếu chọn Không, QZ sẽ bật Không dùng giao thức đường kính bán
     <message>
         <source>On the Charts page, on the live chart of the main screen and in the charts of the workout email, draw the power, cadence and speed lines as a moving average over the chosen window instead of the raw second-by-second values. On the live chart it is the average of the last seconds up to each point. Auto: 3 seconds during the workout; after Stop 3 seconds plus 2 for every full 30 minutes of the workout, up to 15. Averages, maximums, zones, the power distribution and the FIT file still use the raw values. Default is Off.</source>
         <translation>Trên trang Biểu đồ, biểu đồ trực tiếp của màn hình chính và biểu đồ trong email buổi tập, vẽ các đường công suất, guồng chân và tốc độ dưới dạng trung bình trượt trong khoảng thời gian đã chọn thay cho giá trị thô từng giây. Trên biểu đồ trực tiếp, đó là trung bình của những giây cuối tính đến mỗi điểm. Tự động: 3 giây khi tập; sau khi Dừng, 3 giây cộng thêm 2 cho mỗi 30 phút tập đầy đủ, tối đa 15. Giá trị trung bình, tối đa, vùng, phân bố công suất và tệp FIT vẫn dùng giá trị thô. Mặc định là Tắt.</translation>
+    </message>
+    <message>
+        <source>Automatic Chart Switching (seconds):</source>
+        <translation>Tự động chuyển biểu đồ (giây):</translation>
+    </message>
+    <message>
+        <source>How long each full screen chart stays before the next one, from 1 to 60 seconds. To start the switching, open a chart full screen and tap the play button in the top right corner. Default is 5.</source>
+        <translation>Thời gian mỗi biểu đồ hiển thị toàn màn hình trước khi sang biểu đồ tiếp theo, từ 1 đến 60 giây. Để bắt đầu, hãy mở một biểu đồ toàn màn hình rồi chạm vào nút phát ở góc trên bên phải. Mặc định là 5.</translation>
     </message>
     <message>
         <source>iOS Live Activity Left Metric:</source>
