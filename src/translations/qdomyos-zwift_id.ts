@@ -10496,6 +10496,14 @@ Bawaan: A = -0.96, B = 1.33</translation>
         <source>A button tile that covers QZ with a black layer during a workout, for OLED screens. Press and hold anywhere for 1.5 seconds to remove it; it also goes away on Stop and at the end of a training program.</source>
         <translation>Ubin tombol yang menutupi QZ dengan lapisan hitam selama latihan, untuk layar OLED. Tekan lama di mana saja selama 1.5 detik untuk menghilangkannya; lapisan ini juga hilang saat Hentikan ditekan dan di akhir program latihan.</translation>
     </message>
+    <message>
+        <source>Pace (Bike)</source>
+        <translation>Laju (sepeda)</translation>
+    </message>
+    <message>
+        <source>Current pace per mile or kilometer from the bike speed, with the average and maximum pace on the second line (Bike)</source>
+        <translation>Laju saat ini per mil atau kilometer dari kecepatan sepeda, dengan laju rata-rata dan maksimum di baris kedua (sepeda)</translation>
+    </message>
 </context>
 <context>
     <name>settings-treadmill-inclination-override</name>

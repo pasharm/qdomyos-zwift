@@ -10496,6 +10496,14 @@ Implicit: A = -0.96, B = 1.33</translation>
         <source>A button tile that covers QZ with a black layer during a workout, for OLED screens. Press and hold anywhere for 1.5 seconds to remove it; it also goes away on Stop and at the end of a training program.</source>
         <translation>Un panou-buton care acoperă QZ cu un strat negru în timpul antrenamentului, pentru ecrane OLED. Apasă lung oriunde timp de 1.5 secunde pentru a-l elimina; dispare și la Oprește și la finalul unui program de antrenament.</translation>
     </message>
+    <message>
+        <source>Pace (Bike)</source>
+        <translation>Ritm (bicicletă)</translation>
+    </message>
+    <message>
+        <source>Current pace per mile or kilometer from the bike speed, with the average and maximum pace on the second line (Bike)</source>
+        <translation>Ritmul curent pe milă sau kilometru din viteza bicicletei, cu ritmul mediu și cel maxim pe al doilea rând (bicicletă)</translation>
+    </message>
 </context>
 <context>
     <name>settings-treadmill-inclination-override</name>

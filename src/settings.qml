@@ -3192,6 +3192,8 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
             property string console_type_hint_dismissed: ""
             property bool tile_black_screen_enabled: false
             property int tile_black_screen_order: 85
+            property bool tile_bike_pace_enabled: false
+            property int tile_bike_pace_order: 86
 
         }
 

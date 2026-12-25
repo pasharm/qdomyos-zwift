@@ -10495,6 +10495,14 @@ Varsayılan: A = -0.96, B = 1.33</translation>
         <source>A button tile that covers QZ with a black layer during a workout, for OLED screens. Press and hold anywhere for 1.5 seconds to remove it; it also goes away on Stop and at the end of a training program.</source>
         <translation>Antrenman sırasında QZ&apos;yi siyah bir katmanla kaplayan düğme kutucuğu; OLED ekranlar için. Kaldırmak için herhangi bir yere 1.5 saniye uzun basın; Durdur&apos;a basıldığında ve antrenman programı sona erdiğinde de kaybolur.</translation>
     </message>
+    <message>
+        <source>Pace (Bike)</source>
+        <translation>Tempo (bisiklet)</translation>
+    </message>
+    <message>
+        <source>Current pace per mile or kilometer from the bike speed, with the average and maximum pace on the second line (Bike)</source>
+        <translation>Bisiklet hızından mil veya kilometre başına güncel tempo, ikinci satırda ortalama ve en yüksek tempo (bisiklet)</translation>
+    </message>
 </context>
 <context>
     <name>settings-treadmill-inclination-override</name>

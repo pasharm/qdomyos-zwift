@@ -10492,6 +10492,14 @@ Domyślnie: A = -0.96, B = 1.33</translation>
         <source>A button tile that covers QZ with a black layer during a workout, for OLED screens. Press and hold anywhere for 1.5 seconds to remove it; it also goes away on Stop and at the end of a training program.</source>
         <translation>Kafelek-przycisk, który podczas treningu zakrywa QZ czarną warstwą, do ekranów OLED. Przytrzymaj w dowolnym miejscu przez 1.5 sekundy, aby ją usunąć; znika też po naciśnięciu Stop i na końcu programu treningowego.</translation>
     </message>
+    <message>
+        <source>Pace (Bike)</source>
+        <translation>Tempo (rower)</translation>
+    </message>
+    <message>
+        <source>Current pace per mile or kilometer from the bike speed, with the average and maximum pace on the second line (Bike)</source>
+        <translation>Bieżące tempo na milę lub kilometr z prędkości roweru, w drugim wierszu tempo średnie i maksymalne (rower)</translation>
+    </message>
 </context>
 <context>
     <name>settings-treadmill-inclination-override</name>

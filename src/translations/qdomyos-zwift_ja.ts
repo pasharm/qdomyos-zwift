@@ -10572,6 +10572,14 @@ AとBの両方が0の場合、QZはデフォルトの計算式（9.8 × 体重 �
         <source>A button tile that covers QZ with a black layer during a workout, for OLED screens. Press and hold anywhere for 1.5 seconds to remove it; it also goes away on Stop and at the end of a training program.</source>
         <translation>ワークアウト中にQZを黒いレイヤーで覆うボタンタイルです（OLED画面向け）。どこでも1.5秒間長押しすると解除されます。ストップを押したときや、トレーニングプログラムの終了時にも消えます。</translation>
     </message>
+    <message>
+        <source>Pace (Bike)</source>
+        <translation>ペース（バイク）</translation>
+    </message>
+    <message>
+        <source>Current pace per mile or kilometer from the bike speed, with the average and maximum pace on the second line (Bike)</source>
+        <translation>バイクの速度から求めた1マイルまたは1キロメートルあたりの現在のペース。2行目に平均ペースと最高ペース（バイク）</translation>
+    </message>
 </context>
 <context>
     <name>settings-treadmill-inclination-override</name>

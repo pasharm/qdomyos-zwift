@@ -10495,6 +10495,14 @@ Výchozí: A = -0.96, B = 1.33</translation>
         <source>A button tile that covers QZ with a black layer during a workout, for OLED screens. Press and hold anywhere for 1.5 seconds to remove it; it also goes away on Stop and at the end of a training program.</source>
         <translation>Dlaždice-tlačítko, která během tréninku zakryje QZ černou vrstvou, pro displeje OLED. Vrstvu odstraníte dlouhým stisknutím kdekoli po dobu 1.5 sekundy; zmizí také po stisknutí Stop a na konci tréninkového programu.</translation>
     </message>
+    <message>
+        <source>Pace (Bike)</source>
+        <translation>Tempo (kolo)</translation>
+    </message>
+    <message>
+        <source>Current pace per mile or kilometer from the bike speed, with the average and maximum pace on the second line (Bike)</source>
+        <translation>Aktuální tempo na míli nebo kilometr podle rychlosti kola, na druhém řádku průměrné a maximální tempo (kolo)</translation>
+    </message>
 </context>
 <context>
     <name>settings-treadmill-inclination-override</name>

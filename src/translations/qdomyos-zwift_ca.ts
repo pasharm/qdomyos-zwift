@@ -10496,6 +10496,14 @@ Per defecte: A = -0.96, B = 1.33</translation>
         <source>A button tile that covers QZ with a black layer during a workout, for OLED screens. Press and hold anywhere for 1.5 seconds to remove it; it also goes away on Stop and at the end of a training program.</source>
         <translation>Rajola de botó que cobreix QZ amb una capa negra durant l’entrenament, per a pantalles OLED. Mantén premut a qualsevol lloc durant 1.5 segons per treure-la; també desapareix amb Atura i en acabar un programa d’entrenament.</translation>
     </message>
+    <message>
+        <source>Pace (Bike)</source>
+        <translation>Ritme (bicicleta)</translation>
+    </message>
+    <message>
+        <source>Current pace per mile or kilometer from the bike speed, with the average and maximum pace on the second line (Bike)</source>
+        <translation>Ritme actual per milla o quilòmetre a partir de la velocitat de la bicicleta, amb el ritme mitjà i el màxim a la segona línia (bicicleta)</translation>
+    </message>
 </context>
 <context>
     <name>settings-treadmill-inclination-override</name>

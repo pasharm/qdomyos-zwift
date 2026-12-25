@@ -10568,6 +10568,14 @@ Default: A = -0.96, B = 1.33</source>
         <source>A button tile that covers QZ with a black layer during a workout, for OLED screens. Press and hold anywhere for 1.5 seconds to remove it; it also goes away on Stop and at the end of a training program.</source>
         <translation>按钮卡片：训练时用黑色图层覆盖 QZ，适用于 OLED 屏幕。在任意位置长按 1.5 秒即可移除；按“停止”或训练计划结束时也会消失。</translation>
     </message>
+    <message>
+        <source>Pace (Bike)</source>
+        <translation>配速（单车）</translation>
+    </message>
+    <message>
+        <source>Current pace per mile or kilometer from the bike speed, with the average and maximum pace on the second line (Bike)</source>
+        <translation>根据单车速度计算的当前每英里或每公里配速，第二行显示平均配速和最快配速（单车）</translation>
+    </message>
 </context>
 <context>
     <name>settings-treadmill-inclination-override</name>

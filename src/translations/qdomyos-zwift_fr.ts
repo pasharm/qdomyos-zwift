@@ -10555,6 +10555,14 @@ Par défaut : A = -0.96, B = 1.33</translation>
         <source>A button tile that covers QZ with a black layer during a workout, for OLED screens. Press and hold anywhere for 1.5 seconds to remove it; it also goes away on Stop and at the end of a training program.</source>
         <translation>Une tuile bouton qui recouvre QZ d&apos;un calque noir pendant l&apos;entraînement, pour les écrans OLED. Maintenez appuyé n&apos;importe où pendant 1,5 seconde pour le retirer ; il disparaît aussi avec Arrêter et à la fin d&apos;un programme d&apos;entraînement.</translation>
     </message>
+    <message>
+        <source>Pace (Bike)</source>
+        <translation>Allure (vélo)</translation>
+    </message>
+    <message>
+        <source>Current pace per mile or kilometer from the bike speed, with the average and maximum pace on the second line (Bike)</source>
+        <translation>Allure actuelle par mile ou kilomètre d’après la vitesse du vélo, avec l’allure moyenne et maximale sur la deuxième ligne (Vélo)</translation>
+    </message>
 </context>
 <context>
     <name>settings-treadmill-inclination-override</name>

@@ -10496,6 +10496,14 @@ Mặc định: A = -0.96, B = 1.33</translation>
         <source>A button tile that covers QZ with a black layer during a workout, for OLED screens. Press and hold anywhere for 1.5 seconds to remove it; it also goes away on Stop and at the end of a training program.</source>
         <translation>Ô dạng nút phủ một lớp đen lên QZ trong buổi tập, dành cho màn hình OLED. Nhấn giữ ở bất kỳ đâu trong 1.5 giây để gỡ bỏ; lớp này cũng biến mất khi nhấn Dừng và khi chương trình tập luyện kết thúc.</translation>
     </message>
+    <message>
+        <source>Pace (Bike)</source>
+        <translation>Nhịp độ (xe đạp)</translation>
+    </message>
+    <message>
+        <source>Current pace per mile or kilometer from the bike speed, with the average and maximum pace on the second line (Bike)</source>
+        <translation>Nhịp độ hiện tại trên mỗi dặm hoặc km theo tốc độ xe đạp, dòng thứ hai là nhịp độ trung bình và cao nhất (xe đạp)</translation>
+    </message>
 </context>
 <context>
     <name>settings-treadmill-inclination-override</name>

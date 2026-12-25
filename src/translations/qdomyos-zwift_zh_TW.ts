@@ -10496,6 +10496,14 @@ Stryd 感測器請使用：A = -0.96, B = 1.33
         <source>A button tile that covers QZ with a black layer during a workout, for OLED screens. Press and hold anywhere for 1.5 seconds to remove it; it also goes away on Stop and at the end of a training program.</source>
         <translation>按鈕資訊磚：訓練時以黑色圖層覆蓋 QZ，適用於 OLED 螢幕。在任意位置長按 1.5 秒即可移除；按下「停止」或訓練計畫結束時也會消失。</translation>
     </message>
+    <message>
+        <source>Pace (Bike)</source>
+        <translation>配速（單車）</translation>
+    </message>
+    <message>
+        <source>Current pace per mile or kilometer from the bike speed, with the average and maximum pace on the second line (Bike)</source>
+        <translation>依單車速度計算的目前每英里或每公里配速，第二行顯示平均配速與最快配速（單車）</translation>
+    </message>
 </context>
 <context>
     <name>settings-treadmill-inclination-override</name>
