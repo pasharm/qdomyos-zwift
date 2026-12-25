@@ -491,6 +491,7 @@ Page {
                     Accessible.name: qsTr("Lap")
                     Accessible.description: qsTr("Record a new lap")
                     Accessible.focusable: true
+                    Accessible.onPressAction: if (lap.enabled) lap.clicked()
                 }
                 ColorOverlay {
                     anchors.fill: lap
