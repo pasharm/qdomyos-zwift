@@ -917,16 +917,16 @@ void QLowEnergyControllerPrivateWinRTNew::discoverServiceDetails(const QBluetoot
     connect(worker, &QWinRTLowEnergyServiceHandlerNew::errorOccured,
             this, &QLowEnergyControllerPrivateWinRTNew::handleServiceHandlerError);
     connect(worker, &QWinRTLowEnergyServiceHandlerNew::charListObtained, this,
-            [this, reactOnDiscoveryError](const QBluetoothUuid &service, QHash<QLowEnergyHandle,
+            [this, reactOnDiscoveryError, pointer](const QBluetoothUuid &service, QHash<QLowEnergyHandle,
             QLowEnergyServicePrivate::CharData> charList, QVector<QBluetoothUuid> indicateChars,
             QLowEnergyHandle startHandle, QLowEnergyHandle endHandle) {
-        if (!serviceList.contains(service)) {
+        // Also when QZ is connected again already: these are the characteristics of the old connection
+        if (serviceList.value(service) != pointer) {
             qCWarning(QT_BT_WINRT)
                     << "Discovery complete for unknown service:" << service.toString();
             return;
         }
 
-        QSharedPointer<QLowEnergyServicePrivate> pointer = serviceList.value(service);
         pointer->startHandle = startHandle;
         pointer->endHandle = endHandle;
         pointer->characteristicList = charList;
