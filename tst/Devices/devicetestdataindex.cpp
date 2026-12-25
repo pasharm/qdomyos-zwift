@@ -1,3 +1,4 @@
+#include "deviceregistry.h"
 #include "devicetestdataindex.h"
 #include "deviceindex.h"
 
@@ -596,6 +597,32 @@ void DeviceTestDataIndex::Initialize() {
                                    std::vector<DeviceDiscoveryInfo> &configurations) {
             if (enable)
                 configurations.push_back(info);
+        })
+        ->excluding(ftmsBikeConfigureExclusions);
+
+    // TrueKinetix TrueBike and TrueTrainer: the TRUE prefix must not send them to the TRUE Fitness treadmill driver.
+    RegisterNewDeviceTestData(DeviceIndex::FTMSBikeTrueKinetix)
+        ->expectDevice<ftmsbike>()
+        ->acceptDeviceName("TrueBike 2161", DeviceNameComparison::IgnoreCase)
+        ->acceptDeviceNames({"TrueBike", "TrueTrainer"}, DeviceNameComparison::StartsWithIgnoreCase)
+        ->rejectDeviceName("True250", DeviceNameComparison::IgnoreCase) // TRUE PS800 treadmill, truetreadmill
+        ->rejectDeviceName("True Treadmill 0000", DeviceNameComparison::IgnoreCase) // horizontreadmill
+        ->rejectDeviceName("True Elliptical 671", DeviceNameComparison::IgnoreCase) // ypooelliptical
+        ->configureSettingsWith([](const DeviceDiscoveryInfo &info, bool enable,
+                                   std::vector<DeviceDiscoveryInfo> &configurations) {
+            DeviceDiscoveryInfo config(info);
+            if (enable) {
+                configurations.push_back(config);
+                // also when the user has chosen it as FTMS Bike; another name chosen there is an ftmsbike too
+                if (DeviceRegistry::isTrueKinetixBleName(info.DeviceName())) {
+                    config.setValue(QZSettings::ftms_bike, info.DeviceName());
+                    configurations.push_back(config);
+                }
+            } else {
+                // chosen as FTMS Treadmill, the manual choice wins
+                config.setValue(QZSettings::ftms_treadmill, info.DeviceName());
+                configurations.push_back(config);
+            }
         })
         ->excluding(ftmsBikeConfigureExclusions);
 
@@ -1667,7 +1694,17 @@ void DeviceTestDataIndex::Initialize() {
     RegisterNewDeviceTestData(DeviceIndex::TrueTreadmill)
         ->expectDevice<truetreadmill>()
         ->acceptDeviceNames({"TRUE", "ASSAULT TREADMILL "}, DeviceNameComparison::StartsWithIgnoreCase)
-        ->acceptDeviceName("WDWAY", DeviceNameComparison::StartsWithIgnoreCase, 8); // WdWay179
+        ->acceptDeviceName("True250", DeviceNameComparison::IgnoreCase) // TRUE PS800
+        ->acceptDeviceName("WDWAY", DeviceNameComparison::StartsWithIgnoreCase, 8) // WdWay179
+        ->rejectDeviceName("TrueBike 2161", DeviceNameComparison::IgnoreCase) // TrueKinetix, ftmsbike
+        ->rejectDeviceName("TrueTrainer", DeviceNameComparison::StartsWithIgnoreCase)
+        ->rejectDeviceName("True Treadmill 0000", DeviceNameComparison::IgnoreCase) // horizontreadmill
+        ->rejectDeviceName("True Elliptical 671", DeviceNameComparison::IgnoreCase) // ypooelliptical
+        ->configureSettingsWith([](const DeviceDiscoveryInfo &info, bool enable,
+                                   std::vector<DeviceDiscoveryInfo> &configurations) {
+            if (enable)
+                configurations.push_back(info);
+        });
 
     // True Treadmill 2
     RegisterNewDeviceTestData(DeviceIndex::TrueTreadmill2)

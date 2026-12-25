@@ -23,6 +23,12 @@ bool DeviceRegistry::isKettlerRunBleName(const QString &advertisedName) {
             name.at(4).isDigit());
 }
 
+// "TrueBike 2161" is an observed name; the maker says TrueTrainer and a number for the trainer.
+bool DeviceRegistry::isTrueKinetixBleName(const QString &advertisedName) {
+    return advertisedName.startsWith(QStringLiteral("TRUEBIKE"), Qt::CaseInsensitive) ||
+           advertisedName.startsWith(QStringLiteral("TRUETRAINER"), Qt::CaseInsensitive);
+}
+
 bool DeviceRegistry::toorxBike(const QSettings &settings, bool toorx_ftms) {
     return (settings.value(QZSettings::toorx_bike, QZSettings::default_toorx_bike).toBool() ||
             settings.value(QZSettings::jll_IC400_bike, QZSettings::default_jll_IC400_bike).toBool() ||
@@ -383,7 +389,7 @@ const std::vector<DeviceRegistry::Entry> &DeviceRegistry::entries() {
                     c.ftms_bike.contains(QZSettings::default_ftms_bike);
          }},
         {QStringLiteral("truetreadmill"), TREADMILL, [](const Context &c) {
-             return ((c.upperName.startsWith(QStringLiteral("TRUE")) &&
+             return ((c.upperName.startsWith(QStringLiteral("TRUE")) && !isTrueKinetixBleName(c.name) &&
                       !(c.upperName.startsWith(QStringLiteral("TRUE TREADMILL ")) &&
                         c.name.length() > QStringLiteral("TRUE TREADMILL ").length() &&
                         QRegularExpression(QStringLiteral("TRUE TREADMILL \\d{3,}$")).match(c.upperName).hasMatch()) &&
@@ -758,7 +764,8 @@ const std::vector<DeviceRegistry::Entry> &DeviceRegistry::entries() {
                      (c.upperName.startsWith("AB400S-")) || (c.upperName.startsWith("AB500SMS-")) ||
                      !c.name.compare(QStringLiteral("AB500SMS"), Qt::CaseInsensitive) ||
                      (c.upperName.startsWith("UBIKE FTMS")) || (c.upperName.startsWith("INRIDE")) ||
-                     (c.upperName.startsWith("INCONDI")) || (c.upperName.startsWith("YPBM") && c.name.length() == 10) ||
+                     (c.upperName.startsWith("INCONDI")) || isTrueKinetixBleName(c.name) ||
+                     (c.upperName.startsWith("YPBM") && c.name.length() == 10) ||
                      (QRegularExpression(QStringLiteral("^XQ\\d{10}$"), QRegularExpression::CaseInsensitiveOption)
                           .match(c.name)
                           .hasMatch() &&

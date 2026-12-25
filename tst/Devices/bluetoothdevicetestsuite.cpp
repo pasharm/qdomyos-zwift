@@ -491,3 +491,43 @@ TEST(RacerSRegistryTest, PrefersRacerSBleWhenServiceIsAdvertised) {
         EXPECT_EQ(entry->id, QStringLiteral("kettlerracersbike"));
     }
 }
+
+// The TRUE prefix is shared by TRUE Fitness machines and by TrueKinetix: check the exact driver of each name.
+TEST(TrueKinetixRegistryTest, TrueNamesKeepTheirDrivers) {
+    const std::vector<std::pair<QString, QString>> expected = {
+        {QStringLiteral("TrueBike 2161"), QStringLiteral("ftmsbike")},
+        {QStringLiteral("TrueTrainer 100"), QStringLiteral("ftmsbike")},
+        {QStringLiteral("True250"), QStringLiteral("truetreadmill")},
+        {QStringLiteral("True Treadmill 0000"), QStringLiteral("horizontreadmill")},
+        {QStringLiteral("True Elliptical 671"), QStringLiteral("ypooelliptical")},
+    };
+    TestSettings testSettings(QStringLiteral("qz-test-org"), QStringLiteral("qz-test-truekinetix"));
+    testSettings.activate();
+    testSettings.qsettings.clear();
+    for (const auto &e : expected) {
+        const auto *entry = DeviceRegistry::match(QBluetoothDeviceInfo(QBluetoothUuid(), e.first, 0));
+        ASSERT_NE(entry, nullptr) << qPrintable(e.first);
+        EXPECT_EQ(entry->id, e.second) << qPrintable(e.first);
+    }
+}
+
+TEST(TrueKinetixRegistryTest, ManualChoiceWinsOverTheName) {
+    const QString name = QStringLiteral("TrueBike 2161");
+    const QBluetoothDeviceInfo info(QBluetoothUuid(), name, 0);
+    const std::vector<std::pair<QString, QString>> expected = {
+        {QZSettings::ftms_bike, QStringLiteral("ftmsbike")},
+        {QZSettings::ftms_treadmill, QStringLiteral("horizontreadmill")},
+        {QZSettings::ftms_rower, QStringLiteral("ftmsrower")},
+    };
+    for (const auto &e : expected) {
+        TestSettings testSettings(QStringLiteral("qz-test-org"), QStringLiteral("qz-test-truekinetix"));
+        testSettings.activate();
+        testSettings.qsettings.clear();
+        testSettings.qsettings.setValue(e.first, name);
+        testSettings.qsettings.sync();
+        const auto *entry = DeviceRegistry::match(info);
+        testSettings.qsettings.clear();
+        ASSERT_NE(entry, nullptr) << qPrintable(e.first);
+        EXPECT_EQ(entry->id, e.second) << qPrintable(e.first);
+    }
+}

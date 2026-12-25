@@ -2220,6 +2220,7 @@ void bluetooth::deviceDiscovered(const QBluetoothDeviceInfo &device) {
                     emit searchingStop();
                 this->signalBluetoothDeviceConnected(shuaA5Treadmill);
             } else if (((b.name().toUpper().startsWith(QStringLiteral("TRUE")) &&
+                        !DeviceRegistry::isTrueKinetixBleName(b.name()) &&
                         !(b.name().toUpper().startsWith(QStringLiteral("TRUE TREADMILL ")) &&
                           b.name().length() > QStringLiteral("TRUE TREADMILL ").length() &&
                           QRegularExpression(QStringLiteral("TRUE TREADMILL \\d{3,}$")).match(b.name().toUpper()).hasMatch()) &&
@@ -2914,6 +2915,7 @@ void bluetooth::deviceDiscovered(const QBluetoothDeviceInfo &device) {
                         (b.name().toUpper().startsWith("AB500SMS-")) || !b.name().compare(QStringLiteral("AB500SMS"), Qt::CaseInsensitive) || // Bodytone Active Bike 500, as in ftmsbike.cpp
                         (b.name().toUpper().startsWith("UBIKE FTMS")) || (b.name().toUpper().startsWith("INRIDE")) ||
                         (b.name().toUpper().startsWith("INCONDI")) || // inCondi S150i
+                        DeviceRegistry::isTrueKinetixBleName(b.name()) || // TrueKinetix TrueBike (FTMS) and TrueTrainer (FTMS assumed, no log)
                         (b.name().toUpper().startsWith("YPBM") && b.name().length() == 10) ||
                         (QRegularExpression(QStringLiteral("^XQ\\d{10}$"), QRegularExpression::CaseInsensitiveOption)
                              .match(b.name())
