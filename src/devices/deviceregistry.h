@@ -105,6 +105,9 @@ class DeviceRegistry {
 
     /** @brief A Toorx protocol bike chosen in the settings (toorx_bike or one of its models), unless toorx_ftms. */
     static bool toorxBike(const QSettings &settings, bool toorx_ftms);
+
+    /** @brief A Hammer HyRace S bike, by its whole advertised name. */
+    static bool isHyRaceSBleName(const QString &advertisedName);
 };
 
 #endif // DEVICEREGISTRY_H

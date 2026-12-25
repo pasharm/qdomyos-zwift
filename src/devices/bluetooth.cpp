@@ -2729,6 +2729,7 @@ void bluetooth::deviceDiscovered(const QBluetoothDeviceInfo &device) {
                 this->signalBluetoothDeviceConnected(kettlerRacerSBike);
             } else if (((b.name().startsWith("FS-") && hammerRacerS && !fitshow_rower) ||
                         b.name().toUpper().startsWith("HS-5000L") ||
+                        DeviceRegistry::isHyRaceSBleName(b.name()) || // Hammer HyRace S
                         (b.name().toUpper().startsWith(QStringLiteral("ICONSOLE+")) && toorx_ftms ) ||
                         (b.name().toUpper().startsWith("DI") && b.name().length() == 2) || // Elite smart trainer #1682
                         (b.name().toUpper().startsWith("AS6-")) ||                         // ART.IS Cross AS6 (ChangYow SM5081E BLE)

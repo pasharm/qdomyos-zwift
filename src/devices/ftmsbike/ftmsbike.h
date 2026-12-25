@@ -336,6 +336,7 @@ class ftmsbike : public bike {
     bool MRK_S36C = false;
     bool HAMMER = false;
     bool HS_5000L = false;
+    bool HYRACE_S = false;
     bool H9115 = false;
     bool DRUMFIT = false;
     bool YPBM = false;

@@ -581,6 +581,30 @@ void DeviceTestDataIndex::Initialize() {
         })
         ->excluding(ftmsBikeConfigureExclusions);
 
+    // FTMS Bike Hammer HyRace S: the name from the log of issue 4313, with the same subscription and start as HS-5000L.
+    RegisterNewDeviceTestData(DeviceIndex::FTMSBikeHyRaceS)
+        ->expectDevice<ftmsbike>()
+        ->acceptDeviceName("HYRACE S", DeviceNameComparison::IgnoreCase)
+        ->rejectDeviceName("HYRACE", DeviceNameComparison::IgnoreCase)
+        ->rejectDeviceName("HYRACE S2", DeviceNameComparison::IgnoreCase)
+        ->configureSettingsWith([](const DeviceDiscoveryInfo &info, bool enable,
+                                   std::vector<DeviceDiscoveryInfo> &configurations) {
+            if (enable) {
+                // with and without the Hammer Racer S setting, which was on in that log
+                for (bool hammerRacerS : {false, true}) {
+                    DeviceDiscoveryInfo config(info);
+                    config.setValue(QZSettings::hammer_racer_s, hammerRacerS);
+                    configurations.push_back(config);
+                }
+                return;
+            }
+            // chosen by hand as an FTMS treadmill: the choice wins over the name
+            DeviceDiscoveryInfo chosen(info);
+            chosen.setValue(QZSettings::ftms_treadmill, info.DeviceName());
+            configurations.push_back(chosen);
+        })
+        ->excluding(ftmsBikeConfigureExclusions);
+
     // FTMS Bike Pooboo: bike names from the ThinkFIT app list (HaoBoo-75FB is the Pooboo D262 from issue 2219)
     RegisterNewDeviceTestData(DeviceIndex::FTMSBikePooboo)
         ->expectDevice<ftmsbike>()

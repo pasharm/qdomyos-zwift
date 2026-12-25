@@ -37,6 +37,11 @@ bool DeviceRegistry::toorxBike(const QSettings &settings, bool toorx_ftms) {
            !toorx_ftms;
 }
 
+// The only name seen in a log, so no prefix match.
+bool DeviceRegistry::isHyRaceSBleName(const QString &advertisedName) {
+    return advertisedName.compare(QStringLiteral("HYRACE S"), Qt::CaseInsensitive) == 0;
+}
+
 static QString advertisedName(const QBluetoothDeviceInfo &device) {
 #ifdef Q_OS_ANDROID
     // as in bluetooth::deviceDiscovered(): yesoul bikes on Android 13 advertise no name, only their manufacturer data
@@ -644,6 +649,7 @@ const std::vector<DeviceRegistry::Entry> &DeviceRegistry::entries() {
         {QStringLiteral("ftmsbike"), BIKE, [](const Context &c) {
              return ((c.name.startsWith("FS-") && c.hammerRacerS && !c.fitshow_rower) ||
                      c.upperName.startsWith("HS-5000L") ||
+                     isHyRaceSBleName(c.name) ||
                      (c.upperName.startsWith(QStringLiteral("ICONSOLE+")) && c.toorx_ftms) ||
                      (c.upperName.startsWith("DI") && c.name.length() == 2) || (c.upperName.startsWith("AS6-")) ||
                      (c.upperName.startsWith("DHZ-")) || (c.upperName.startsWith("MKSM")) ||

@@ -1,5 +1,6 @@
 #include "ftmsbike.h"
 #include "devices/cscbike/cscbike.h"
+#include "devices/deviceregistry.h"
 #include "devices/dyacomodels.h"
 #include "horizon5r_defaults.h"
 #include "speedracex_defaults.h"
@@ -2730,7 +2731,7 @@ void ftmsbike::stateChanged(QLowEnergyService::ServiceState state) {
             }
             
             if (settings.value(QZSettings::hammer_racer_s, QZSettings::default_hammer_racer_s).toBool() ||
-                HS_5000L || SCH_190U || SCH_290R || DOMYOS || SMB1 || FIT_BK || USDC_D700 || WLT_BK || H9115 || DRUMFIT) {
+                HS_5000L || HYRACE_S || SCH_190U || SCH_290R || DOMYOS || SMB1 || FIT_BK || USDC_D700 || WLT_BK || H9115 || DRUMFIT) {
                 QBluetoothUuid ftmsService((quint16)0x1826);
                 if (s->serviceUuid() != ftmsService) {
                     qDebug() << QStringLiteral("restricted FTMS bike wants to be subscribed only to FTMS service in order "
@@ -2821,7 +2822,7 @@ void ftmsbike::stateChanged(QLowEnergyService::ServiceState state) {
 
     if (gattFTMSService && gattWriteCharControlPointId.isValid() &&
         (settings.value(QZSettings::hammer_racer_s, QZSettings::default_hammer_racer_s).toBool() ||
-         HS_5000L || SCH_290R || SMB1 || FIT_BK || WLT_BK || H9115 || DRUMFIT)) {
+         HS_5000L || HYRACE_S || SCH_290R || SMB1 || FIT_BK || WLT_BK || H9115 || DRUMFIT)) {
         init();
     }
 
@@ -3384,6 +3385,9 @@ void ftmsbike::deviceDiscovered(const QBluetoothDeviceInfo &device) {
         } else if (device.name().toUpper().startsWith("HS-5000L")) {
             qDebug() << QStringLiteral("HS-5000L found");
             HS_5000L = true;
+        } else if (DeviceRegistry::isHyRaceSBleName(device.name())) {
+            qDebug() << QStringLiteral("HYRACE S found");
+            HYRACE_S = true;
         } else if(device.name().toUpper().startsWith("HAMMER")) {
             qDebug() << QStringLiteral("HAMMER found");
             HAMMER = true;
