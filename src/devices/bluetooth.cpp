@@ -287,6 +287,18 @@ void bluetooth::signalBluetoothDeviceConnected(bluetoothdevice *b) { emit this->
 
 void bluetooth::onHomeformReady() {
     homeformLoaded = true;
+#if !defined(Q_OS_ANDROID) && !defined(Q_OS_IOS)
+    // On a desktop the devices found before this were only collected (deviceDiscovered()). Windows can report
+    // a device only once in a search, so they are gone through now: one call goes through the whole list
+    if (!devices.isEmpty()) {
+        QTimer::singleShot(0, this, [this]() {
+            if (!device() && !devices.isEmpty()) {
+                const QBluetoothDeviceInfo found = devices.constLast(); // a copy: the call changes the list
+                deviceDiscovered(found);
+            }
+        });
+    }
+#endif
 #ifndef Q_OS_IOS
     if (useDiscovery && !gymModeEnabled() &&
         !QSettings().value(QZSettings::volava_usb_serialport,
