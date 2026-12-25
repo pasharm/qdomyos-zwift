@@ -2535,6 +2535,8 @@ void horizontreadmill::processCharacteristic(const QBluetoothUuid &uuid, const Q
                                      nowMs - lastDeviceHeartMs < 3000;
             update_hr_from_external(!deviceHeartRecent);
         }
+    } else {
+        rememberUnusedDeviceHeart(heart);
     }
 
     cadenceFromAppleWatch();
