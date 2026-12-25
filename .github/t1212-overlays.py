@@ -32,7 +32,7 @@ blocks.append(current)
 found = []
 for block in blocks:
     text = "\n".join(block)
-    if PACKAGE not in text or word(text, " ty=") not in TYPES:
+    if PACKAGE not in text or word(text, " ty=") not in TYPES or (block and " Toast}" in block[0]):
         continue
     frame = None
     for mark in ("mFrame=[", " frame=["):
@@ -49,7 +49,10 @@ for block in blocks:
     touch = not not_touchable(attrs)
     small = frame[0] == side and frame[1] == side
     kind = "window" if not small else ("bubble" if touch else "target")
-    shown = "yes" if "isOnScreen=true" in text else "no"
+    hidden = any(k in text for k in ("mPolicyVisibility=false", "mAppOpVisibility=false", "mPermanentlyHidden=true"))
+    # Android 7 and 8 do not print isOnScreen
+    on = "isOnScreen=true" in text or ("isOnScreen=" not in text and "mHasSurface=true" in text and not hidden)
+    shown = "yes" if on else "no"
     found.append((kind, "%s %d %d %d %d alpha=%s touch=%s shown=%s"
                   % ((kind,) + frame + (alpha, "yes" if touch else "no", shown))))
 for _, line in sorted(found, reverse=True):

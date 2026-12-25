@@ -147,10 +147,14 @@ page_alive() {
   fail "check $1: the page was without messages: $r"
 }
 
+# closed_lines: how many times the log says that the window was closed from its bubble
+closed_lines() { grep -a -c 'Floating window closed from its bubble' full_logcat.txt; }
+
 # row_under <x1> <y1> <x2> <y2>: the middle of a row of Settings there
 row_under() {
-  adb shell uiautomator dump /sdcard/t1212.xml < /dev/null > /dev/null 2>&1
-  adb exec-out cat /sdcard/t1212.xml < /dev/null > t1212-settings.xml
+  adb shell rm -f /data/local/tmp/t1212.xml < /dev/null   # not the tree of the last case
+  adb shell uiautomator dump /data/local/tmp/t1212.xml < /dev/null > /dev/null 2>&1
+  adb exec-out cat /data/local/tmp/t1212.xml < /dev/null > t1212-settings.xml
   "$EMU_PY" - t1212-settings.xml "$@" <<'PY'
 import sys
 import xml.etree.ElementTree as E
@@ -202,7 +206,7 @@ limits() {
 
 # full_case <case> <key=value ...>
 full_case() {
-  local c=$1 rest w h x y wx wy ww wh tx ty f0 f1 f2 after sw sh bottom
+  local c=$1 rest w h x y wx wy ww wh tx ty f0 f1 f2 after sw sh bottom closed
   begin "$@" || return 1
   rest=$(get window)
   read -r _ ww wh wx wy _ <<< "$rest"
@@ -241,10 +245,11 @@ full_case() {
   minimize "$c" || return 1
   read -r _ bottom <<< "$(bars)"
   read -r _ w h x y _ <<< "$(get bubble)"
+  closed=$(closed_lines)
   adb shell input swipe $((x + w / 2)) $((y + h / 2)) $((sw / 2)) $((bottom - $(dp 56))) 3000 < /dev/null &  # emu-check: ok the drop on the x is checked by the overlays
   sleep 2.2; snap "$c-5-target"; wait $!
   emu_sleep 4
-  if [ -z "$(all)" ] && tail -n 20000 full_logcat.txt | grep -a -q 'Floating window closed from its bubble' &&
+  if [ -z "$(all)" ] && [ "$(closed_lines)" -gt "$closed" ] &&
     [ -n "$(adb shell pidof "$PKG" < /dev/null | tr -d '\r')" ]; then ok "$c" "dropped on the x: closed, no overlay is left, QZ runs"
   else fail "check $c: dropped on the x: $(all)"; snap "$c-5-left"; fi
   adb forward --remove "tcp:$PORT" < /dev/null > /dev/null 2>&1
@@ -303,7 +308,7 @@ limits_case() {
 
 # old_case <case> <key=value ...>: Android older than 11
 old_case() {
-  local c=$1 i rest after w h x y wx wy ww wh sw sh tx ty f0 f1 t
+  local c=$1 i rest after w h x y wx wy ww wh sw sh tx ty f0 f1 t closed
   window_at 40 700 || return 1
   # shellcheck disable=SC2086
   start_case "$c" $CONF_D "${@:2}" || return 1
@@ -314,11 +319,9 @@ old_case() {
   rest=$(get window)
   say "   $c: at rest $(all)"
   snap "$c-1-rest"
-  if [ -z "$rest" ]; then
-    adb shell dumpsys window windows < /dev/null > "$c-windows.txt"
-    fail "$c: no floating window"
-    return 1
-  fi
+  mkdir -p dumps; adb shell dumpsys window windows < /dev/null > "dumps/$c-windows.txt"
+  [ -n "$rest" ] || { fail "$c: no floating window"; return 1; }
+  case "$rest" in *"shown=yes"*) ;; *) fail "$c: the window is hidden: $rest"; return 1 ;; esac
   read -r _ ww wh wx wy _ <<< "$rest"
   minimize "$c" || return 1
   snap "$c-2-bubble"
@@ -328,7 +331,9 @@ old_case() {
   read -r sw sh <<< "$(frame_wh)"
   read -r _ w h x y _ <<< "$(get bubble)"
   adb shell input swipe $((x + w / 2)) $((y + h / 2)) $((w / 2)) $((sh / 2 + 200)) 4000 < /dev/null &  # emu-check: ok the overlay frames are compared
-  sleep 2; t=$(get target); wait $!
+  sleep 1; t=""
+  for i in 1 2 3 4 5 6 7 8; do t=$(get target); [ -n "$t" ] && break; sleep 0.4; done
+  wait $!
   emu_sleep 2
   read -r _ w h x y _ <<< "$(get bubble)"
   if [ -n "${x:-}" ] && [ "$x" -ge 0 ] && [ "$x" -le "$(dp 8)" ] && [ "$y" -ge 0 ] && [ $((y + h)) -le "$sh" ]; then
@@ -349,10 +354,11 @@ old_case() {
   read -r _ w h x y _ <<< "$(get bubble)"
   read -r _ tx ty wx wy _ <<< "$t"
   [ -n "${wy:-}" ] || { fail "$c: the x was not seen during the drag"; return 1; }
+  closed=$(closed_lines)
   adb shell input swipe $((x + w / 2)) $((y + h / 2)) $((wx + tx / 2)) $((wy + ty / 2)) 3000 < /dev/null &  # emu-check: ok the drop on the x is checked by the overlays
   sleep 2.2; snap "$c-5-target"; wait $!
   emu_sleep 4
-  if [ -z "$(all)" ] && tail -n 20000 full_logcat.txt | grep -a -q 'Floating window closed from its bubble' &&
+  if [ -z "$(all)" ] && [ "$(closed_lines)" -gt "$closed" ] &&
     [ -n "$(adb shell pidof "$PKG" < /dev/null | tr -d '\r')" ]; then ok "$c" "dropped on the x: closed, no overlay is left, QZ runs"
   else fail "check $c: dropped on the x: $(all)"; snap "$c-5-left"; fi
 }
