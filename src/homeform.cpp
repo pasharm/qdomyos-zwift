@@ -2296,7 +2296,9 @@ void homeform::resumeUnfinishedWorkout(const QString &equipmentName) {
     }
 
     // What was recorded before the answer: a workout under way is joined to the interrupted one. Anything else is
-    // dropped: a stopped workout is saved already, the seconds of an idle machine are nothing to keep
+    // dropped: a stopped workout is saved, the seconds of an idle machine are nothing to keep
+    if (stopped)
+        saveUnratedWorkout();
     if (stopped || !m_sessionHasData) {
         dev->clearStats();
         Session.clear();
@@ -8029,6 +8031,9 @@ void homeform::Start_inner(bool send_event_to_device) {
             videoPlaybackHalfPlayer->pause();
         }
     } else {
+        // Started by the console, a remote, the web page... with the RPE/feel popup still open
+        if (stopped)
+            saveUnratedWorkout();
 #ifdef Q_OS_IOS
 #ifndef IO_UNDER_QT
         // Keep QZ active in background only when the user explicitly enables it.
@@ -8135,6 +8140,30 @@ void homeform::PauseFromDevice() {
     Start_inner(false);  // false = don't send command back to device
 }
 
+// The stopped workout still waits for the answer to the RPE/feel popup, and what comes next clears it: saved
+// without the rating. The popup is closed first, its answer would save again. The uploads wait for the network with
+// an event loop of their own, so they start after the caller
+void homeform::saveUnratedWorkout() {
+    invokeHome("close_rating");
+    if (m_ratingPending && !Session.isEmpty() && !stoppedWorkoutSaved() && writeFitFile())
+        QTimer::singleShot(0, this, &homeform::uploadFitFile);
+    m_ratingPending = false;
+}
+
+// A treadmill that has not moved: Stop() ignores it, and there is no workout to ask about
+bool homeform::nothingToStop() const {
+    auto *device = bluetoothManager ? bluetoothManager->device() : nullptr;
+    return device && device->deviceType() == TREADMILL && device->currentSpeed().value() == 0.0 &&
+           QTime(0, 0, 0, 0).secsTo(device->elapsedTime()) == 0;
+}
+
+bool homeform::invokeHome(const char *function) {
+    QObject *home = engine && !engine->rootObjects().isEmpty()
+                        ? engine->rootObjects().constFirst()->findChild<QObject *>(QStringLiteral("home"))
+                        : nullptr;
+    return home && QMetaObject::invokeMethod(home, function, Qt::DirectConnection);
+}
+
 void homeform::StopFromDevice() {
     qDebug() << QStringLiteral("Physical stop button pressed on device - stopping app");
 
@@ -8147,18 +8176,14 @@ void homeform::StopFromDevice() {
     if (m_resumeHeld && device->currentSpeed().value() == 0.0)
         return;
 
-    if (device->deviceType() == TREADMILL && device->currentSpeed().value() == 0.0 &&
-        QTime(0, 0, 0, 0).secsTo(device->elapsedTime()) == 0)
+    if (nothingToStop())
         return;
 
     // Home.qml::inner_stop() invokes the normal Stop() slot, then displays the
     // workout summary (or the optional RPE/feel dialog). Calling Stop() alone
     // saves the session but misses that UI flow. Physical Stop is definitive,
     // so there is no need for an additional confirmation dialog.
-    QObject *home = engine && !engine->rootObjects().isEmpty()
-                        ? engine->rootObjects().constFirst()->findChild<QObject *>(QStringLiteral("home"))
-                        : nullptr;
-    if (home && QMetaObject::invokeMethod(home, "inner_stop", Qt::DirectConnection))
+    if (invokeHome("inner_stop"))
         return;
 
     qWarning() << QStringLiteral("Physical stop: Home.qml unavailable, saving workout without summary");
@@ -8181,6 +8206,11 @@ void homeform::StopRequested() {
 }
 
 void homeform::StopFromTrainProgram(bool paused) {
+    // With the RPE/feel popup on, the workout is saved only by its answer: Stop() alone would leave it unsaved
+    if (!stopped && !nothingToStop() &&
+        QSettings().value(QZSettings::rpe_feel_popup_enabled, QZSettings::default_rpe_feel_popup_enabled).toBool() &&
+        invokeHome("inner_stop"))
+        return;
     Stop();
 }
 
@@ -8274,6 +8304,8 @@ void homeform::Stop() {
         // which writes the FIT file (with RPE/feel embedded) and triggers the uploads.
         // QZ closed before the answer: the next start finds the whole workout
         storeWorkoutSnapshot(Qt::QueuedConnection);
+        m_ratingPending = true;
+        m_stoppedNames = currentWorkoutNames();
     }
 
     if (bluetoothManager->device()) {
@@ -12269,50 +12301,50 @@ static void healthConnectWriteWorkout(const QList<SessionLine> &session, bluetoo
 #endif
 
 void homeform::fit_save_clicked() {
+    if (writeFitFile())
+        uploadFitFile();
+}
+
+homeform::WorkoutNames homeform::currentWorkoutNames() const {
+    WorkoutNames n;
+    n.activity = stravaPelotonActivityName;
+    n.instructor = stravaPelotonInstructorName;
+    n.sport = stravaPelotonWorkoutType;
+    n.programFile = lastTrainProgramFileSaved;
+    if (pelotonHandler && !pelotonHandler->current_ride_id.isEmpty()) {
+        n.pelotonRideId = pelotonHandler->current_ride_id;
+        n.pelotonUrl = pelotonHandler->getPelotonWorkoutUrl();
+    } else {
+        n.pelotonRideId = m_resumedPelotonRideId;
+        n.pelotonUrl = m_resumedPelotonUrl;
+    }
+    return n;
+}
+
+bool homeform::writeFitFile() {
 
     bluetoothdevice *dev = bluetoothManager->device();
     if (dev) {
         QString filename = fitFileNameFor(QDateTime::currentDateTime());
 
+        // while the popup was open another Peloton class may have come
+        const WorkoutNames names = m_ratingPending ? m_stoppedNames : currentWorkoutNames();
         QString workoutName = "";
-        if (!stravaPelotonActivityName.isEmpty() && !stravaPelotonInstructorName.isEmpty())
-            workoutName = stravaPelotonActivityName + " - " + stravaPelotonInstructorName;
+        if (!names.activity.isEmpty() && !names.instructor.isEmpty())
+            workoutName = names.activity + " - " + names.instructor;
 
-        // Determine workout source and metadata
-        QString workoutSource = "QZ";
-        QString pelotonWorkoutId = "";
-        QString pelotonUrl = "";
-        QString trainingProgramFile = "";
-        
-        if (pelotonHandler && !pelotonHandler->current_ride_id.isEmpty()) {
-            workoutSource = "PELOTON";
-            pelotonWorkoutId = pelotonHandler->current_ride_id;
-            pelotonUrl = pelotonHandler->getPelotonWorkoutUrl();
-            if (!lastTrainProgramFileSaved.isEmpty()) {
-                trainingProgramFile = lastTrainProgramFileSaved;
-            }
-        } else {
-            if (!m_resumedPelotonRideId.isEmpty()) {
-                workoutSource = "PELOTON";
-                pelotonWorkoutId = m_resumedPelotonRideId;
-                pelotonUrl = m_resumedPelotonUrl;
-            }
-            // For non-Peloton workouts, use the session XML file if available
-            if (!lastTrainProgramFileSaved.isEmpty()) {
-                trainingProgramFile = lastTrainProgramFileSaved;
-            }
-        }
-        
         qfit::save(filename, Session, dev->deviceType(),
                    fitProcessFlag(dev),
-                   stravaPelotonWorkoutType, workoutName, dev->bluetoothDevice.name(),
-                   workoutSource, pelotonWorkoutId, pelotonUrl, trainingProgramFile,
-                   m_workoutRpe, m_workoutFeel);
+                   names.sport, workoutName, dev->bluetoothDevice.name(),
+                   names.pelotonRideId.isEmpty() ? "QZ" : "PELOTON", names.pelotonRideId, names.pelotonUrl,
+                   names.programFile, m_workoutRpe, m_workoutFeel);
         lastFitFileSaved = filename;
+        m_savedNames = names;
         // also when saved from the menu and the workout goes on: storeWorkoutSnapshot() waits for a new second
         if (fitFileIsWhole(filename)) {
             m_savedSeconds = WorkoutSnapshot::secondsWithData(Session);
             discardWorkoutSnapshot(Qt::QueuedConnection);
+            m_ratingPending = false;
         }
 
         // Process the newly saved file immediately and refresh workout model
@@ -12335,34 +12367,40 @@ void homeform::fit_save_clicked() {
                 settings.setValue(QZSettings::log_debug_first_setup, false);
             }
         }
+        return true;
+    }
+    return false;
+}
 
-        if (!settings.value(QZSettings::strava_accesstoken, QZSettings::default_strava_accesstoken)
-                 .toString()
-                 .isEmpty()) {
+void homeform::uploadFitFile() {
+    QSettings settings;
 
-            QString mode = settings.value(QZSettings::strava_upload_mode, QZSettings::default_strava_upload_mode).toString();
-            if(mode.startsWith("Always")) { // always
-                strava_upload_file_prepare();
-            } else if(mode.startsWith("Request")) {
-                setStravaUploadRequested(true);
-                emit stravaUploadRequestedChanged(true);
-            }
+    if (!settings.value(QZSettings::strava_accesstoken, QZSettings::default_strava_accesstoken)
+             .toString()
+             .isEmpty()) {
+
+        QString mode = settings.value(QZSettings::strava_upload_mode, QZSettings::default_strava_upload_mode).toString();
+        if(mode.startsWith("Always")) { // always
+            strava_upload_file_prepare();
+        } else if(mode.startsWith("Request")) {
+            setStravaUploadRequested(true);
+            emit stravaUploadRequestedChanged(true);
         }
+    }
 
-        // Garmin Connect upload (if enabled)
-        bool garmin_enabled = settings.value(QZSettings::garmin_upload_enabled, QZSettings::default_garmin_upload_enabled).toBool();
-        if (garmin_enabled && !settings.value(QZSettings::garmin_email, QZSettings::default_garmin_email).toString().isEmpty()) {
-            garmin_upload_file_prepare();
-        }
+    // Garmin Connect upload (if enabled)
+    bool garmin_enabled = settings.value(QZSettings::garmin_upload_enabled, QZSettings::default_garmin_upload_enabled).toBool();
+    if (garmin_enabled && !settings.value(QZSettings::garmin_email, QZSettings::default_garmin_email).toString().isEmpty()) {
+        garmin_upload_file_prepare();
+    }
 
-        // Intervals.icu upload (OAuth)
-        bool intervalsicu_enabled = settings.value(QZSettings::intervalsicu_upload_enabled, QZSettings::default_intervalsicu_upload_enabled).toBool();
+    // Intervals.icu upload (OAuth)
+    bool intervalsicu_enabled = settings.value(QZSettings::intervalsicu_upload_enabled, QZSettings::default_intervalsicu_upload_enabled).toBool();
 
-        if (intervalsicu_enabled) {
-            // Check for access token
-            if (!settings.value(QZSettings::intervalsicu_accesstoken, QZSettings::default_intervalsicu_accesstoken).toString().isEmpty()) {
-                intervalsicu_upload_file_prepare();
-            }
+    if (intervalsicu_enabled) {
+        // Check for access token
+        if (!settings.value(QZSettings::intervalsicu_accesstoken, QZSettings::default_intervalsicu_accesstoken).toString().isEmpty()) {
+            intervalsicu_upload_file_prepare();
         }
     }
 }
@@ -12640,6 +12678,10 @@ void homeform::strava_refreshtoken() {
 
 bool homeform::strava_upload_file(const QByteArray &data, const QString &remotename) {
 
+    // the names of the workout in the file: a new one may have started since it was saved
+    const bool lastSaved = remotename == lastFitFileSaved;
+    const WorkoutNames names = lastSaved ? m_savedNames : currentWorkoutNames();
+
     strava_refreshtoken();
 
     QSettings settings;
@@ -12679,13 +12721,13 @@ bool homeform::strava_upload_file(const QByteArray &data, const QString &remoten
     // use metadata config if the user selected it
     QString activityName =
         QStringLiteral(" ") + settings.value(QZSettings::strava_suffix, QZSettings::default_strava_suffix).toString();
-    if (!stravaPelotonActivityName.isEmpty()) {
-        activityName = stravaPelotonActivityName + QStringLiteral(" - ") + stravaPelotonInstructorName + activityName;
+    if (!names.activity.isEmpty()) {
+        activityName = names.activity + QStringLiteral(" - ") + names.instructor + activityName;
         if (pelotonHandler &&
             settings.value(QZSettings::peloton_description_link, QZSettings::default_peloton_description_link).toBool())
             activityDescription =
                 QStringLiteral("https://members.onepeloton.com/classes/cycling?modal=classDetailsModal&classId=") +
-                pelotonHandler->current_ride_id;
+                names.pelotonRideId;
     } else {
         QString activityLabel = QStringLiteral("Ride");
         if (bluetoothManager && bluetoothManager->device()) {
@@ -15139,6 +15181,10 @@ void homeform::intervalsicu_upload_file_prepare() {
 }
 
 bool homeform::intervalsicu_upload_file(const QByteArray &data, const QString &remotename) {
+    // as in strava_upload_file()
+    const bool lastSaved = remotename == lastFitFileSaved;
+    const WorkoutNames names = lastSaved ? m_savedNames : currentWorkoutNames();
+
     intervalsicu_refreshtoken();
 
     QSettings settings;
@@ -15175,8 +15221,8 @@ bool homeform::intervalsicu_upload_file(const QByteArray &data, const QString &r
     }
 
     QString activityName;
-    if (!stravaPelotonActivityName.isEmpty()) {
-        activityName = stravaPelotonActivityName + QStringLiteral(" - ") + stravaPelotonInstructorName;
+    if (!names.activity.isEmpty()) {
+        activityName = names.activity + QStringLiteral(" - ") + names.instructor;
     } else {
         if (bluetoothManager && bluetoothManager->device()) {
             if (bluetoothManager->device()->deviceType() == TREADMILL) {

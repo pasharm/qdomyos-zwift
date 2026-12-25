@@ -664,7 +664,7 @@ class homeform : public QObject {
     }
 
     // The last workout has ended and is in a FIT file: one more Stop must not ask to rate and save it again.
-    // Stopped alone is not enough: at the end of a train program Stop() runs without the popup, nothing is saved yet
+    // Stopped alone is not enough: the answer to the popup may be still to come, nothing is saved yet
     Q_INVOKABLE bool stoppedWorkoutSaved() const {
         return stopped && WorkoutSnapshot::nothingNewSince(m_savedSeconds, Session);
     }
@@ -1384,6 +1384,27 @@ public:
     bool m_nextLineAfterInterruption = false;
     // seconds with data of Session when it was last saved: nothing recorded since, nothing to continue
     int m_savedSeconds = 0;
+    // Stop() has left the saving of the workout to the answer to the RPE/feel popup
+    bool m_ratingPending = false;
+    void saveUnratedWorkout();
+    bool nothingToStop() const;
+    // the two halves of fit_save_clicked(): the first is false when there is no equipment
+    bool writeFitFile();
+    void uploadFitFile();
+    // What a workout is called in its FIT file and in the uploads
+    struct WorkoutNames {
+        QString activity;
+        QString instructor;
+        FIT_SPORT sport = FIT_SPORT_INVALID;
+        QString pelotonRideId;
+        QString pelotonUrl;
+        QString programFile;
+    };
+    WorkoutNames currentWorkoutNames() const;
+    WorkoutNames m_stoppedNames; // of the workout that waits for the answer to the popup
+    WorkoutNames m_savedNames;   // of the workout in lastFitFileSaved
+    // Calls a function of Home.qml; false when it isn't there
+    bool invokeHome(const char *function);
     // the Peloton class of the continued workout: the handler of this run knows nothing of it
     QString m_resumedPelotonRideId;
     QString m_resumedPelotonUrl;

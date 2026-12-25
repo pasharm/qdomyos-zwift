@@ -213,7 +213,7 @@ TEST(WorkoutSnapshotTest, OnlyAWorkoutWithNothingNewIsTakenForSaved) {
     EXPECT_TRUE(WorkoutSnapshot::nothingNewSince(saved, workout));
     EXPECT_TRUE(WorkoutSnapshot::nothingNewSince(saved, workout + QList<SessionLine>{idle}));
 
-    // not saved: a train program has ended, no equipment, or no space for the file
+    // not saved: the RPE popup is not answered yet, no equipment, or no space for the file
     EXPECT_FALSE(WorkoutSnapshot::nothingNewSince(0, workout));
     // saved from the menu, then the workout went on
     EXPECT_FALSE(WorkoutSnapshot::nothingNewSince(saved, workout + QList<SessionLine>{line(10, 3)}));

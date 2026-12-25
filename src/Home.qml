@@ -667,8 +667,22 @@ HomeForm {
         }
     }
 
+    // The workout the card asks about is saved without the answer (homeform::saveUnratedWorkout()). Closed at
+    // once: a tap during the exit transition would save the new workout
+    function close_rating() {
+        var previousExit = rpeFeelPopup.exit;
+        try {
+            rpeFeelPopup.exit = null;
+            rpeFeelPopup.close();
+        } finally {
+            rpeFeelPopup.exit = previousExit;
+            window.workoutRatingPending = false;
+        }
+    }
+
     // Every Stop with a summary comes here: the button, its confirmation, the console of the treadmill
-    // (homeform::StopFromDevice()), the web page and the shortcuts (checkStartStopFromWeb).
+    // (homeform::StopFromDevice()), the end of a train program with the RPE popup on
+    // (homeform::StopFromTrainProgram()), the web page and the shortcuts (checkStartStopFromWeb).
     // The confirmation still open is answered by that Stop: left open, it was in the screenshot, and its
     // late answer finished the same workout again (with the RPE popup on: a second FIT file, the uploads repeated)
     function inner_stop() {
@@ -683,8 +697,8 @@ HomeForm {
     function stop_workout() {
         // Read before Stop: a workout under way is always asked about, even if it was just saved from the menu
         var askRating = rootItem.rpeFeelPopupEnabled() && !rootItem.stoppedWorkoutSaved();
-        // Set before Stop, which asks about the clipboard workout. A question already open (the program has
-        // ended by itself) stays: hiding it would answer No
+        // Set before Stop, which asks about the clipboard workout. A question already open stays: hiding it
+        // would answer No
         window.workoutRatingPending = window.ui.modern && askRating
                 && !rootItem.clipboardWorkoutDeletePromptRequested;
         stop_clicked();
