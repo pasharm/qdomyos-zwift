@@ -32,15 +32,17 @@ snap() { adb exec-out screencap -p < /dev/null > "$1.png"; }
 touch_at() { adb shell input tap "$1" "$2" < /dev/null; emu_sleep 2; }  # emu-check: ok the overlay frames are compared
 drag() { adb shell input swipe "$1" "$2" "$3" "$4" "${5:-900}" < /dev/null; emu_sleep 2; }  # emu-check: ok the overlay frames are compared
 focus() { adb shell dumpsys window < /dev/null | tr -d '\r' | grep -m1 mCurrentFocus | sed 's/.* //'; }
-# bars: the bottom of the status bar and the top of the navigation bar, px of the screen
+# bars: the bottom of the status bar and the top of the navigation bar as the apps get them, px of the screen. The
+# window of the navigation bar is higher than that with gestures (Android 16: frame 48dp, inset 24dp)
 bars() {
-  adb shell dumpsys window windows < /dev/null | tr -d '\r' | awk '
+  local top sw sh nav=24
+  read -r sw sh <<< "$(frame_wh)"
+  [ "$(adb shell settings get secure navigation_mode < /dev/null | tr -d '\r')" = 0 ] && nav=48
+  top=$(adb shell dumpsys window windows < /dev/null | tr -d '\r' | awk '
     /^  Window #/ {w=$0}
-    /[^a-zA-Z]frame=\[/ && (w ~ /StatusBar/ || w ~ /NavigationBar/) && !done[w] {
-      s=$0; sub(/.*[^a-zA-Z]frame=\[/, "", s); split(s, a, /[^0-9-]+/)
-      if (w ~ /StatusBar/) top=a[4]; else bottom=a[2]
-      done[w]=1 }
-    END {printf "%d %d", top, bottom}'
+    /[^a-zA-Z]frame=\[/ && w ~ /StatusBar/ && !done {
+      s=$0; sub(/.*[^a-zA-Z]frame=\[/, "", s); split(s, a, /[^0-9-]+/); print a[4]; done=1 }')
+  echo "${top:-0} $((sh - $(dp $nav)))"
 }
 ok() { say "check $1: $2: OK"; }
 
@@ -95,6 +97,7 @@ begin() {
   start_case "$c" $CONF_D "$@" || return 1
   for i in 1 2 3 4 5 6 7 8 9 10 11 12; do [ -n "$(get window)" ] && break; emu_sleep 2; done
   [ -n "$(get window)" ] || { fail "$c: no floating window"; snap "$c-0-no-window"; return 1; }
+  adb shell am force-stop com.android.settings < /dev/null
   adb shell am start -a android.settings.SETTINGS < /dev/null > /dev/null 2>&1
   emu_sleep 5
   connect "$c" || return 1
@@ -105,29 +108,64 @@ begin() {
   snap "$c-1-rest"
 }
 
-# minimize <case>: a touch on the window shows the button, a touch on the button minimizes
+# minimize <case>: a touch on the edge of the window (2dp around the page, so no panel of the page opens) shows the
+# drag margins and the button for 5 s, a touch on the button minimizes
 minimize() {
-  local w h x y by
-  read -r _ w h x y _ <<< "$(get window)"
-  touch_at $((x + w / 2)) $((y + h - $(dp 12)))
-  snap "$1-button"
-  read -r _ w h x y _ <<< "$(get window)"
-  by=$((y + $(dp 20)))
-  # the controls panel is open over the bar: the button is on the bar
-  [ "$(page '(function(){var p=document.getElementById("controls-panel");return !!p&&getComputedStyle(p).display==="block"&&typeof toggleControlsPanel==="function"})()')" = true ] &&
-    by=$((y + h - $(dp 70)))
-  touch_at $((x + $(dp 20))) "$by"
-  [ -n "$(get bubble)" ] && return 0
-  fail "$1: no bubble after a touch on the button at $((x + $(dp 20))),$by: $(all)"
+  local w h x y i
+  for i in 1 2 3; do
+    read -r _ w h x y _ <<< "$(get window)"
+    [ -n "${w:-}" ] || { fail "$1: no window to minimize"; return 1; }
+    adb shell "input tap $((x + w / 2)) $((y + 3)); sleep 1; input tap $((x + $(dp 20))) $((y + $(dp 20)))" < /dev/null
+    emu_sleep 2
+    if [ -n "$(get bubble)" ]; then
+      [ "$i" = 1 ] || near minimize "$1: at try $i"
+      page 'window.__gap = 0; window.__n0 = window.__n; 1' > /dev/null
+      return 0
+    fi
+    emu_sleep 6
+  done
+  fail "$1: no bubble after a touch on the button: $(all)"
   snap "$1-no-bubble"
   return 1
+}
+
+# page_alive <case>: messages came while minimized and still come. The time since the last one counts too: a page that
+# stands has no next message to measure the pause with
+page_alive() {
+  local r
+  r=$(page 'window.__n === undefined ? "gone" : [window.__n - window.__n0, Math.max(window.__gap, Date.now() - window.__last)].join(" ")')
+  say "   $1: messages while minimized and the longest pause, ms: $r"
+  case "$r" in
+    [1-9]*" "[0-9]*) [ "${r#* }" -lt 15000 ] && { ok "$1" "the page got messages while minimized"; return 0; } ;;
+  esac
+  fail "check $1: the page was without messages: $r"
+}
+
+# row_under <x1> <y1> <x2> <y2>: the middle of a row of Settings there
+row_under() {
+  adb shell uiautomator dump /sdcard/t1212.xml < /dev/null > /dev/null 2>&1
+  adb exec-out cat /sdcard/t1212.xml < /dev/null > t1212-settings.xml
+  "$EMU_PY" - t1212-settings.xml "$@" <<'PY'
+import sys
+import xml.etree.ElementTree as E
+x1, y1, x2, y2 = map(int, sys.argv[2:])
+for n in E.parse(sys.argv[1]).iter('node'):
+    if n.get('clickable') != 'true' or 'settings' not in (n.get('package') or ''):
+        continue
+    a, b, c, d = map(int, n.get('bounds')[1:-1].replace('][', ',').split(','))
+    x, y = (max(a, x1) + min(c, x2)) // 2, (b + d) // 2
+    if max(a, x1) < min(c, x2) and y1 < y < y2 and d - b < 500:
+        print(x, y)
+        break
+PY
 }
 
 expand() {
   local w h x y
   read -r _ w h x y _ <<< "$(get bubble)"
+  [ -n "${w:-}" ] || { fail "$1: no bubble to touch: $(all)"; return 1; }
   touch_at $((x + w / 2)) $((y + h / 2))
-  [ -z "$(get bubble)" ] && return 0
+  case "$(get window)" in *"alpha=1.0 touch=yes"*) [ -z "$(get bubble)" ] && return 0 ;; esac
   fail "$1: a touch on the bubble did not open the window: $(all)"
   return 1
 }
@@ -149,7 +187,7 @@ limits() {
     say "   $c: dragged to the $side: ${w}x$h at $x,$y"
     if [ "$y" -ge "$top" ] && [ $((y + h)) -le "$bottom" ]; then ok "$c" "$side: $y..$((y + h)) between the bars $top..$bottom"
     else fail "check $c: $side: $y..$((y + h)) is not between the bars $top..$bottom"; fi
-    if [ "$side" = left ]; then x=$x; else x=$((sw - x - w)); fi
+    [ "$side" = left ] || x=$((sw - x - w))
     if [ "$x" -ge 0 ] && [ "$x" -le "$(dp 8)" ]; then ok "$c" "$side: $x px from the edge"
     else fail "check $c: $side: $x px from the edge"; fi
   done
@@ -157,10 +195,10 @@ limits() {
 
 # full_case <case> <key=value ...>
 full_case() {
-  local c=$1 rest w h x y tx ty f0 f1 f2 after sw sh bottom
+  local c=$1 rest w h x y wx wy ww wh tx ty f0 f1 f2 after sw sh bottom
   begin "$@" || return 1
   rest=$(get window)
-  read -r _ w h x y _ <<< "$rest"; tx=$((x + w / 2)); ty=$((y + h / 2))
+  read -r _ ww wh wx wy _ <<< "$rest"
   minimize "$c" || return 1
   snap "$c-2-bubble"
   say "   $c: minimized $(all)"
@@ -168,27 +206,30 @@ full_case() {
     *) fail "check $c: the minimized window: $(get window)" ;; esac
   limits "$c"
   # a touch under the transparent window; the bubble is out of the way (limits left it at the bottom right)
+  read -r tx ty <<< "$(row_under "$wx" "$wy" $((wx + ww)) $((wy + wh)))"
+  [ -n "${ty:-}" ] || { fail "$c: no row of Settings under the window"; return 1; }
   f0=$(focus); touch_at "$tx" "$ty"; emu_sleep 2; f1=$(focus); snap "$c-3-under"
   if [ "$f0" != "$f1" ]; then ok "$c" "the touch at $tx,$ty reached Settings: $f0 -> $f1"
   else fail "check $c: the touch at $tx,$ty did not reach Settings: $f0"; fi
   # the back gesture: from the edge over the bubble - no, beside it - yes (the control)
   read -r sw sh <<< "$(frame_wh)"
-  read -r _ w h x y _ <<< "$(get bubble)"
-  drag $((sw - 3)) $((y + h / 2)) $((sw / 3)) $((y + h / 2)) 250; f2=$(focus)
+  # the bubble to the middle of the edge first: Android has no back gesture at the very bottom
+  read -r _ w h x y _ <<< "$(get bubble)"; drag $((x + w / 2)) $((y + h / 2)) $((sw - w / 2)) $((sh / 2))
+  read -r _ w h x y _ <<< "$(get bubble)"; tx=$((x + w - 6))
+  say "   $c: the bubble at the edge: $(get bubble), the swipes from x $tx"
+  drag "$tx" $((y + h / 2)) $((sw / 3)) $((y + h / 2)) 250; f2=$(focus)
   if [ "$f2" = "$f1" ]; then ok "$c" "a drag from the edge over the bubble is not the back gesture"
   else fail "check $c: a drag from the edge over the bubble went back: $f1 -> $f2"; fi
   say "   $c: after that drag $(all)"
   read -r _ w h x y _ <<< "$(get bubble)"
-  ty=$((sh / 3)); drag $((sw - 3)) "$ty" $((sw / 3)) "$ty" 250; f2=$(focus)
+  ty=$((sh / 4)); drag "$tx" "$ty" $((sw / 3)) "$ty" 250; f2=$(focus)
   if [ "$f2" != "$f1" ]; then ok "$c" "control: the same swipe beside the bubble goes back"
   else fail "check $c: control: the swipe beside the bubble did not go back: $f2 - the check above proves nothing"; fi
   expand "$c" || return 1
   emu_sleep 7
   after=$(get window); snap "$c-4-expanded"
   if [ "$after" = "$rest" ]; then ok "$c" "expanded: $after"; else fail "check $c: expanded $after, before $rest"; fi
-  say "   $c: messages $(page 'window.__n'), the longest pause $(page 'window.__gap') ms"
-  if [ "$(page 'window.__gap < 15000')" = true ]; then ok "$c" "the page got messages while minimized"
-  else fail "check $c: the page was without messages for $(page 'window.__gap') ms"; fi
+  page_alive "$c"
   # dropped on the "x": 24dp over the navigation bar, 64dp high
   minimize "$c" || return 1
   read -r _ bottom <<< "$(bars)"
@@ -196,7 +237,8 @@ full_case() {
   adb shell input swipe $((x + w / 2)) $((y + h / 2)) $((sw / 2)) $((bottom - $(dp 56))) 3000 < /dev/null &  # emu-check: ok the drop on the x is checked by the overlays
   sleep 2.2; snap "$c-5-target"; wait $!
   emu_sleep 4
-  if [ -z "$(all)" ]; then ok "$c" "dropped on the x: no overlay is left"
+  if [ -z "$(all)" ] && tail -n 20000 full_logcat.txt | grep -a -q 'Floating window closed from its bubble' &&
+    [ -n "$(adb shell pidof "$PKG" < /dev/null | tr -d '\r')" ]; then ok "$c" "dropped on the x: closed, no overlay is left, QZ runs"
   else fail "check $c: dropped on the x: $(all)"; snap "$c-5-left"; fi
   adb forward --remove "tcp:$PORT" < /dev/null > /dev/null 2>&1
 }
@@ -205,10 +247,13 @@ rotate_case() {
   local c=$1 b sw sh w h x y
   begin "$@" || return 1
   minimize "$c" || return 1
+  # low on the portrait screen, below the bottom of the landscape one
+  read -r sw sh <<< "$(frame_wh)"; read -r _ w h x y _ <<< "$(get bubble)"
+  drag $((x + w / 2)) $((y + h / 2)) $((sw - w / 2)) $((sh * 3 / 4)); say "   $c: low $(get bubble)"
   rotate land "$c" || return 1
   read -r sw sh <<< "$(frame_wh)"; b=$(get bubble); read -r _ w h x y _ <<< "$b"
   snap "$c-2-land"; say "   $c: landscape ${sw}x$sh $(all)"
-  if [ -n "$b" ] && [ "$x" -ge 0 ] && [ $((x + w)) -le "$sw" ] && [ "$y" -ge 0 ] && [ $((y + h)) -le "$sh" ]; then ok "$c" "landscape: the bubble is on the screen, $b"
+  if [ -n "$b" ] && [ "$x" -ge 0 ] && [ $((x + w)) -le "$sw" ] && [ "$y" -ge 0 ] && [ $((y + h)) -le $((sh - $(dp 24))) ]; then ok "$c" "landscape: the bubble is on the screen, $b"
   else fail "check $c: landscape: the bubble '$b' of ${sw}x$sh"; fi
   expand "$c" || return 1
   read -r _ w h x y _ <<< "$(get window)"; snap "$c-3-land-open"
@@ -228,16 +273,17 @@ long_case() {
   local c=$1 i
   begin "$@" || return 1
   minimize "$c" || return 1
-  page 'window.__gap = 0; window.__askAt = Date.now() + 420000' > /dev/null
+  page 'window.__askAt = Date.now() + 420000' > /dev/null
   for i in 1 2 3 4 5 6 7 8 9 10 11 12 13 14; do emu_sleep 30; done
   emu_sleep 12
   snap "$c-2-question"
   say "   $c: after 7 min: messages $(page 'window.__n'), the longest pause $(page 'window.__gap') ms, asked $(page 'window.__asked > 0'), $(all)"
   if [ "$(page 'window.__asked > 0 && window.__gap < 15000')" = true ]; then ok "$c" "the page was alive for 7 min and got the question"
   else fail "check $c: the page was not alive while minimized"; fi
+  page_alive "$c"
   expand "$c" || return 1
   snap "$c-3-opened"
-  if [ "$(page 'document.querySelectorAll("#overlay button").length > 0 && document.getElementById("overlay").getBoundingClientRect().height > 0')" = true ]; then ok "$c" "opened with the question"
+  if [ "$(page 'document.querySelectorAll("#overlay button").length > 0 && [].every.call(document.querySelectorAll("#overlay button"), function (b) { var r = b.getBoundingClientRect(); return r.height > 0 && r.bottom <= innerHeight; })')" = true ]; then ok "$c" "opened with the question"
   else fail "check $c: no question on the opened window"; fi
   adb forward --remove "tcp:$PORT" < /dev/null > /dev/null 2>&1
 }
@@ -253,6 +299,7 @@ emu_init
 node -e 'process.exit(typeof WebSocket === "function" ? 0 : 1)' || proves_nothing "node $(node --version) has no WebSocket"
 DEN=$(adb shell wm density < /dev/null | tr -d '\r' | tail -n 1 | grep -o '[0-9]*$')
 case "$DEN" in ''|*[!0-9]*) proves_nothing "no density: '$DEN'" ;; esac
+adb shell svc power stayon true < /dev/null
 logcat_start
 for side in h; do
   side_on "$side" apk-head/android-debug.apk || continue
