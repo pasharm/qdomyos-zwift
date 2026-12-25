@@ -103,6 +103,9 @@ class DeviceRegistry {
     /** @brief A Kettler RUN treadmill's advertised name: RUN 7, or RUN and two digits, with an optional space. */
     static bool isKettlerRunBleName(const QString &advertisedName);
 
+    /** @brief A TrueKinetix TrueBike (FTMS) or TrueTrainer (FTMS assumed, no log), not a TRUE Fitness machine. */
+    static bool isTrueKinetixBleName(const QString &advertisedName);
+
     /** @brief A Toorx protocol bike chosen in the settings (toorx_bike or one of its models), unless toorx_ftms. */
     static bool toorxBike(const QSettings &settings, bool toorx_ftms);
 };
