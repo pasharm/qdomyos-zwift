@@ -121,6 +121,7 @@ SOURCES += \
         Devices/TestHrPidResistanceStep.cpp \
         Devices/TestTargetResistanceGears.cpp \
         Devices/TestHeartZoneCounters.cpp \
+        Devices/TestComputrainerInclination.cpp \
         Devices/TestPausePower.cpp \
         Devices/TestWattKgAfterStop.cpp \
         Devices/TestRowerWorkoutCounters.cpp \
