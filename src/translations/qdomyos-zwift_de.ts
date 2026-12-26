@@ -5373,6 +5373,10 @@ und QZ neu starten</translation>
         <source>Cadence (spm)</source>
         <translation>Kadenz (spm)</translation>
     </message>
+    <message>
+        <source>T.Cadence(spm)</source>
+        <translation>T.Kadenz(spm)</translation>
+    </message>
 </context>
 <context>
     <name>main</name>

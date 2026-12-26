@@ -5357,6 +5357,10 @@ i reinicia QZ</translation>
         <source>Cadence (spm)</source>
         <translation>Cadència (ppm)</translation>
     </message>
+    <message>
+        <source>T.Cadence(spm)</source>
+        <translation>Cadència obj. (ppm)</translation>
+    </message>
 </context>
 <context>
     <name>main</name>

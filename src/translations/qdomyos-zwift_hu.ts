@@ -5361,6 +5361,10 @@ majd indítsa újra a QZ-t</translation>
         <source>Cadence (spm)</source>
         <translation>Kadencia (spm)</translation>
     </message>
+    <message>
+        <source>T.Cadence(spm)</source>
+        <translation>Célkad.(spm)</translation>
+    </message>
 </context>
 <context>
     <name>main</name>

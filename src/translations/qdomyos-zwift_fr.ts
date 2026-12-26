@@ -5373,6 +5373,10 @@ et redémarrez QZ</translation>
         <source>Cadence (spm)</source>
         <translation>Cadence (pas/min)</translation>
     </message>
+    <message>
+        <source>T.Cadence(spm)</source>
+        <translation>Cadence C.(pas/min)</translation>
+    </message>
 </context>
 <context>
     <name>main</name>

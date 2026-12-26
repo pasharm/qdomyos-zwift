@@ -5365,6 +5365,10 @@ a restartujte QZ</translation>
         <source>Cadence (spm)</source>
         <translation>Kadence (kr/min)</translation>
     </message>
+    <message>
+        <source>T.Cadence(spm)</source>
+        <translation>Cíl. kadence (kr/min)</translation>
+    </message>
 </context>
 <context>
     <name>main</name>

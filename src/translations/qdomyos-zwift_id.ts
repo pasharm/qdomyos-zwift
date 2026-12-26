@@ -5357,6 +5357,10 @@ lalu mulai ulang QZ</translation>
         <source>Cadence (spm)</source>
         <translation>Kadens (spm)</translation>
     </message>
+    <message>
+        <source>T.Cadence(spm)</source>
+        <translation>T.kadens (spm)</translation>
+    </message>
 </context>
 <context>
     <name>main</name>

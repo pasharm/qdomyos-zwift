@@ -5357,6 +5357,10 @@ rồi khởi động lại QZ</translation>
         <source>Cadence (spm)</source>
         <translation>Guồng chân (spm)</translation>
     </message>
+    <message>
+        <source>T.Cadence(spm)</source>
+        <translation>Guồng chân mục tiêu (spm)</translation>
+    </message>
 </context>
 <context>
     <name>main</name>

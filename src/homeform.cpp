@@ -4365,6 +4365,7 @@ void homeform::setTileNames() {
     target_resistance->setName(tr("Target R."));
     target_peloton_resistance->setName(tr("T.Peloton R(%)"));
     target_cadence->setName(tr("T.Cadence(rpm)"));
+    target_cadence->setIcon(QStringLiteral("icons/icons/cadence.png"));
     target_power->setName(tr("T.Power(W)"));
     target_zone->setName(tr("T.Zone"));
     target_speed->setName(tr("T.Speed (%1/h)").arg(unit));
@@ -4798,6 +4799,8 @@ bool homeform::fillTiles(QList<QObject *> &list, bool all) {
         // steps, not the turns of a crank
         cadence->setName(tr("Cadence (spm)"));
         cadence->setIcon(QStringLiteral("icons/icons/steps.png"));
+        target_cadence->setName(tr("T.Cadence(spm)"));
+        target_cadence->setIcon(QStringLiteral("icons/icons/steps.png"));
         for (int i = 0; i < 100; i++) {
             if ((all || settings.value(QZSettings::tile_speed_enabled, true).toBool()) &&
                 settings.value(QZSettings::tile_speed_order, 0).toInt() == i) {

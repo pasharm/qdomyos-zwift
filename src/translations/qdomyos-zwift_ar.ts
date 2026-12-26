@@ -5242,6 +5242,10 @@ and restart QZ</source>
         <source>Cadence (spm)</source>
         <translation>الإيقاع (خطوة/د)</translation>
     </message>
+    <message>
+        <source>T.Cadence(spm)</source>
+        <translation>الإيقاع المستهدف (خطوة/د)</translation>
+    </message>
 </context>
 <context>
     <name>main</name>

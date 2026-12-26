@@ -5326,6 +5326,10 @@ i ponovno pokrenite QZ</translation>
         <source>Cadence (spm)</source>
         <translation>Kadenca (kor/min)</translation>
     </message>
+    <message>
+        <source>T.Cadence(spm)</source>
+        <translation>Cilj. kad. (kor/min)</translation>
+    </message>
 </context>
 <context>
     <name>main</name>

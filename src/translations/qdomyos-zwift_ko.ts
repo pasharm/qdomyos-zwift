@@ -5362,6 +5362,10 @@ QZ를 다시 시작하세요</translation>
         <source>Cadence (spm)</source>
         <translation>케이던스 (spm)</translation>
     </message>
+    <message>
+        <source>T.Cadence(spm)</source>
+        <translation>목표 케이던스(spm)</translation>
+    </message>
 </context>
 <context>
     <name>main</name>

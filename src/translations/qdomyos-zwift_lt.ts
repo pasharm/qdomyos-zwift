@@ -5326,6 +5326,10 @@ ir paleiskite QZ iš naujo</translation>
         <source>Cadence (spm)</source>
         <translation>Kadencija (žing./min)</translation>
     </message>
+    <message>
+        <source>T.Cadence(spm)</source>
+        <translation>Tiksl. kadencija (žing./min)</translation>
+    </message>
 </context>
 <context>
     <name>main</name>

@@ -5326,6 +5326,10 @@ ja taaskäivitage QZ</translation>
         <source>Cadence (spm)</source>
         <translation>Kadents (s/min)</translation>
     </message>
+    <message>
+        <source>T.Cadence(spm)</source>
+        <translation>Sihtkadents (s/min)</translation>
+    </message>
 </context>
 <context>
     <name>main</name>

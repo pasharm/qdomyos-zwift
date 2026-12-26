@@ -3662,10 +3662,6 @@ The following questions will customize QZ for your equipment and goals.</source>
         <source>Garmin watch</source>
         <translation>Часовник Garmin</translation>
     </message>
-    <message>
-            <source>Cadence (spm)</source>
-            <translation>Каданс (кр./мин)</translation>
-        </message>
 </context>
 <context>
     <name>WorkoutEditor</name>
@@ -5325,6 +5321,14 @@ and restart QZ</source>
         <source>Drag Factor</source>
         <extracomment>Tile title (rower): resistance of the flywheel as the Concept2 PM5 measures it, usually 90-140</extracomment>
         <translation>Драг фактор</translation>
+    </message>
+    <message>
+        <source>Cadence (spm)</source>
+        <translation>Каданс (кр./мин)</translation>
+    </message>
+    <message>
+        <source>T.Cadence(spm)</source>
+        <translation>Целеви каданс (кр./мин)</translation>
     </message>
 </context>
 <context>
