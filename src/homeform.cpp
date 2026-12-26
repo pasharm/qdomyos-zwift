@@ -2996,6 +2996,18 @@ bool homeform::hasConnectedDevice() const {
     return bluetoothManager && bluetoothManager->device();
 }
 
+// Not QAccessible::isActive(): on Android Qt turns that on for any accessibility service (a password
+// manager too), and on iOS once for the whole session. Only TalkBack turns touch exploration on
+bool homeform::touchExplorationActive() const {
+#ifdef Q_OS_ANDROID
+    return QAndroidJniObject::callStaticMethod<jboolean>(
+        "org/cagnulen/qdomyoszwift/CustomQtActivity", "touchExplorationOn", "(Landroid/content/Context;)Z",
+        QtAndroid::androidActivity().object<jobject>());
+#else
+    return false;
+#endif
+}
+
 // A notice has nothing to press, so no focus goes to it (main.cpp, findPopupFocus) and it is not read:
 // the text is announced instead. The classic texts break their lines with <br>: read as plain text
 void homeform::announceNotice(const QString &text) {
