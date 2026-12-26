@@ -51,6 +51,15 @@ to_app() {
   case $c in *-big) lb=--land-below ;; esac
   # shellcheck disable=SC2086
   tap_ui '^Next$' '^Apple Watch(, .+)?$' $lb || { fail "$c: no heart rate step"; return 1; }
+  # at 170 % the classic page of master may end above its Next (seen on iOS, T-1250): on by the watch, to the same
+  # step; the survey shows whether Next is there
+  if [ -n "$lb" ]; then
+    survey_page "$c-heart" 6
+    scroll_top
+    bottom "$c" '^Apple Watch(, .+)?$' || return 1
+    tap_ui '^Apple Watch(, .+)?$' '^Peloton$' || { fail "$c: no app step"; return 1; }
+    return 0
+  fi
   bottom "$c" '^Next$' || return 1
   tap_ui '^Next$' '^Peloton$' || { fail "$c: no app step"; return 1; }
 }
@@ -176,13 +185,27 @@ row() {
   the_end $c
 }
 
-# big <look>: text at 170 %, the longest name of an app
+# large_card <case>: the text is really large. The card of the guide is 269 px high at 100 % (560 dpi, both looks,
+# API 30 and 35, run 51963108161, where 1.7 in place of 170 left the text as it was and every label check passed)
+large_card() {
+  local y h
+  y=$(grep -o 'content-desc="In Rouvy, look for [^>]*' "dumps/$1-rouvy-1.xml" | grep -o 'bounds="[^"]*"' \
+    | tr -c '0-9\n' ' ' | head -1)
+  # shellcheck disable=SC2086
+  set -- "$1" $y
+  h=$(( ${5:-0} - ${3:-0} ))
+  if [ "$h" -gt 320 ]; then say "check $1: the card is $h px high, 269 at 100 %: OK"
+  else fail "check $1: the card is $h px high: the text is not at 170 %"; fi
+}
+
+# big <look>: text at 170 %, the longest name of an app. ui_text_scale is in per cent
 big() {
   local c="h$1-big"
-  walk "$c" "$1" Bike ui_text_scale_system=false ui_text_scale=1.7 || return 1
+  walk "$c" "$1" Bike ui_text_scale_system=false ui_text_scale=170 || return 1
   survey_page "$c-apps" 12
   scroll_top
   guide "$c" Rouvy rouvy "$AVANTI" "$TWICE" || return 1
+  large_card "$c"
   again "$c" || return 1
   guide "$c" 'TrainingPeaks Virtual' tpv "$TPV" "$TPV_AS"
 }
