@@ -15,6 +15,10 @@ def prepare(ui, case):
     shell("svc", "wifi", "disable")
     shell("svc", "data", "disable")
     assert shell("settings", "get", "global", "airplane_mode_on") == "1"
+    # Granted, Health Connect does not ask after Stop (if this image allows the grant)
+    for name in ("EXERCISE", "DISTANCE", "TOTAL_CALORIES_BURNED", "HEART_RATE", "POWER", "SPEED",
+                 "CYCLING_PEDALING_CADENCE", "ELEVATION_GAINED", "STEPS", "STEPS_CADENCE", "HEART_RATE_VARIABILITY"):
+        shell("pm", "grant", PKG, "android.permission.health.WRITE_" + name, check=False)
     ui.configure(f"""[General]
 ui_modern={str(case[0] == 'modern').lower()}
 ui_modern_new_install_checked=true
@@ -137,11 +141,15 @@ def sent_files(names):
 
 
 def close_health_connect():
+    # Its window comes 2-3 s after Stop: the focus alone can still be QZ. The log tells whether the request is over.
+    log = adb("logcat", "-d").decode(errors="replace")
+    started = log.count("HealthConnectHelper: Health Connect permission request started")
+    finished = log.count("HealthConnectPermissionActivity: Health Connect permission request finished")
     focus = next((line for line in shell("dumpsys", "window").splitlines() if "mCurrentFocus" in line), "")
     if "healthconnect.controller" in focus:
         shell("input", "keyevent", "KEYCODE_BACK")
         return False
-    return True
+    return started == finished and "CustomQtActivity" in focus
 
 
 def fit_names():
@@ -153,12 +161,15 @@ def automatic(ui, action, visible, tap):
     per_workout = [1, 1, 1] if action == "always" else [0, 1, 1]
     tap("Stop")
     wait_for(lambda: uploads() == per_workout, "uploads of the first workout", 60)
+    time.sleep(4)
     assert wait_for(close_health_connect, "QZ on top", 30)
+    time.sleep(3)
     ui.shot("first-saved")
     web_command("start")
     time.sleep(8)
     web_command("stop")
     wait_for(lambda: uploads() == [2 * n for n in per_workout], "uploads of the second workout", 60)
+    time.sleep(4)
     assert wait_for(close_health_connect, "QZ on top", 30)
     time.sleep(3)
     ui.shot("second-saved")
