@@ -5,6 +5,9 @@
 #include <string>
 
 #include "Tools/testsettings.h"
+#include "characteristics/characteristicnotifier2a53.h"
+#include "characteristics/characteristicnotifier2ad2.h"
+#include "devices/bike.h"
 #include "devices/horizontreadmill/horizontreadmill.h"
 #include "devices/proformtreadmill/proformtreadmill.h"
 #include "devices/ypootreadmill/ypootreadmill.h"
@@ -176,4 +179,106 @@ TEST_F(HorizonRscCadenceTest, WithoutASelectedSensorRscIsUsedAsBefore) {
     device.cadenceSensor(85);
     Access::feedRsc(device, 70);
     EXPECT_DOUBLE_EQ(device.currentCadence().value(), 70);
+}
+
+// --- Doubling Cadence for Run offered when the cadence does not match the speed (CadenceHint.qml) ---
+
+TEST(TreadmillCadenceMismatch, HalfAndTwiceTheUsualCadence) {
+    // a real walk at 6.1 km/h: RSC sent 60 for about 120 steps per minute
+    EXPECT_EQ(treadmill::cadenceMismatch(6.1, 60), treadmill::HalfCadence);
+    EXPECT_EQ(treadmill::cadenceMismatch(6.1, 120), treadmill::NoCadenceMismatch);
+    EXPECT_EQ(treadmill::cadenceMismatch(6.1, 240), treadmill::DoubleCadence);
+    // a slow walk and a run
+    EXPECT_EQ(treadmill::cadenceMismatch(3.0, 45), treadmill::HalfCadence);
+    EXPECT_EQ(treadmill::cadenceMismatch(3.0, 90), treadmill::NoCadenceMismatch);
+    EXPECT_EQ(treadmill::cadenceMismatch(10.0, 85), treadmill::HalfCadence);
+    EXPECT_EQ(treadmill::cadenceMismatch(10.0, 170), treadmill::NoCadenceMismatch);
+    EXPECT_EQ(treadmill::cadenceMismatch(10.0, 340), treadmill::DoubleCadence);
+    // 340 as it arrives from a running power sensor
+    EXPECT_EQ(treadmill::cadenceMismatch(10.0, 255), treadmill::DoubleCadence);
+    // jogging slowly with quick short steps, and a sprint
+    EXPECT_EQ(treadmill::cadenceMismatch(4.0, 185), treadmill::NoCadenceMismatch);
+    EXPECT_EQ(treadmill::cadenceMismatch(20.0, 230), treadmill::NoCadenceMismatch);
+    // standing, stepping on the belt, no cadence
+    EXPECT_EQ(treadmill::cadenceMismatch(0, 60), treadmill::NoCadenceMismatch);
+    EXPECT_EQ(treadmill::cadenceMismatch(2.9, 20), treadmill::NoCadenceMismatch);
+    EXPECT_EQ(treadmill::cadenceMismatch(6.1, 0), treadmill::NoCadenceMismatch);
+}
+
+TEST_F(HorizonRscCadenceTest, HalfTheCadenceIsReportedAfterThirtySeconds) {
+    horizontreadmill device(false, false);
+    Access::feedSpeed(device);
+    Access::feedRsc(device, 58);
+    EXPECT_TRUE(device.cadenceFromRsc());
+    EXPECT_FALSE(device.cadenceDoubled());
+    for (int second = 1; second < 30; ++second)
+        EXPECT_EQ(device.checkCadenceAgainstSpeed(), treadmill::NoCadenceMismatch) << second;
+    EXPECT_EQ(device.checkCadenceAgainstSpeed(), treadmill::HalfCadence);
+    // a matching cadence in between starts the count again
+    Access::feedRsc(device, 116);
+    EXPECT_EQ(device.checkCadenceAgainstSpeed(), treadmill::NoCadenceMismatch);
+    Access::feedRsc(device, 58);
+    EXPECT_EQ(device.checkCadenceAgainstSpeed(), treadmill::NoCadenceMismatch);
+}
+
+TEST_F(HorizonRscCadenceTest, DoublingFixesTheCadenceAndIsNotOfferedAgain) {
+    settings.qsettings.setValue(QZSettings::powr_sensor_running_cadence_double, true);
+    horizontreadmill device(false, false);
+    Access::feedSpeed(device);
+    Access::feedRsc(device, 58);
+    EXPECT_DOUBLE_EQ(device.currentCadence().value(), 116);
+    EXPECT_TRUE(device.cadenceDoubled());
+    for (int second = 0; second < 40; ++second)
+        EXPECT_EQ(device.checkCadenceAgainstSpeed(), treadmill::NoCadenceMismatch);
+    // the sensor counts both legs already: turning it off is offered
+    Access::feedRsc(device, 116);
+    for (int second = 1; second < 30; ++second)
+        EXPECT_EQ(device.checkCadenceAgainstSpeed(), treadmill::NoCadenceMismatch);
+    EXPECT_EQ(device.checkCadenceAgainstSpeed(), treadmill::DoubleCadence);
+}
+
+TEST_F(HorizonRscCadenceTest, OtherSourcesAreNotOfferedTheRscSetting) {
+    horizontreadmill device(false, false);
+    Access::feedSpeed(device);
+    device.cadenceSensor(58); // a cadence sensor, not RSC: the setting does not change it
+    EXPECT_FALSE(device.cadenceFromRsc());
+    for (int second = 0; second < 40; ++second)
+        EXPECT_EQ(device.checkCadenceAgainstSpeed(), treadmill::NoCadenceMismatch);
+}
+
+// 0x2A53 to a Garmin watch, which doubles the cadence it gets
+TEST_F(HorizonRscCadenceTest, GarminWatchGetsADoubledCadenceOnce) {
+    settings.qsettings.setValue(QZSettings::powr_sensor_running_cadence_double, true);
+    horizontreadmill device(false, false);
+    // 6.1 km/h: below 120 the cadence is taken for the one of one leg
+    device.speedSensor(6.1);
+    Access::feedRsc(device, 58);
+    device.speedSensor(6.1);
+    ASSERT_DOUBLE_EQ(device.currentCadence().value(), 116);
+    CharacteristicNotifier2A53 notifier(&device, nullptr, true);
+    QByteArray value;
+    notifier.notify(value);
+    EXPECT_EQ(uint8_t(value.at(3)), 58);
+
+    // without the setting the cadence of one leg goes on as before
+    settings.qsettings.setValue(QZSettings::powr_sensor_running_cadence_double, false);
+    Access::feedRsc(device, 58);
+    device.speedSensor(6.1);
+    value.clear();
+    notifier.notify(value);
+    EXPECT_EQ(uint8_t(value.at(3)), 58);
+}
+
+// Indoor Bike Data (0x2AD2) has the cadence in half revolutions: Doubling Cadence for Run changes it for a run only
+TEST_F(HorizonRscCadenceTest, DoublingForARunLeavesTheCadenceOfABike) {
+    for (bool doubling : {false, true}) {
+        settings.qsettings.setValue(QZSettings::powr_sensor_running_cadence_double, doubling);
+        bike device;
+        device.cadenceSensor(90);
+        ASSERT_DOUBLE_EQ(device.currentCadence().value(), 90);
+        CharacteristicNotifier2AD2 notifier(&device);
+        QByteArray value;
+        notifier.notify(value);
+        EXPECT_EQ(uint8_t(value.at(4)) | (uint8_t(value.at(5)) << 8), 180) << doubling;
+    }
 }

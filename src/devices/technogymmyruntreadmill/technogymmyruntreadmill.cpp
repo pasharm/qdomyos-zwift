@@ -443,6 +443,7 @@ void technogymmyruntreadmill::processCharacteristic(const QBluetoothUuid &uuid, 
         double cadence = (uint8_t)newValue.at(3) * cadence_multiplier;
 
         Cadence = cadence;
+        rscCadenceReceived();
         emit cadenceChanged(cadence);
         emit debug(QStringLiteral("Current Cadence: ") + QString::number(cadence));
     }

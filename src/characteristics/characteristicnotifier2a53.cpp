@@ -8,14 +8,15 @@ int CharacteristicNotifier2A53::notify(QByteArray &value) {
     BLUETOOTH_TYPE dt = Bike->deviceType();
     const double speedKmh = Bike->currentSpeed().value();
     const bool running = speedKmh >= 7.0;
-    uint8_t cadence = Bike->currentCadence().value();
+    uint8_t cadence = qMin(Bike->currentCadence().value(), 255.0);
     if (garminFootPod) {
         // A Garmin watch takes the cadence only from the foot pod and doubles it: 170 sent is shown as 340.
         // Without a cadence source it would show 0, so estimate it from the speed.
         double stepsPerMinute = Bike->currentCadence().value();
         if (stepsPerMinute <= 0 && speedKmh >= 0.5) {
             stepsPerMinute = running ? 150.0 + 2.5 * speedKmh : 80.0 + 6.0 * speedKmh;
-        } else if (stepsPerMinute > 0 && stepsPerMinute < (speedKmh > 6.0 ? 120.0 : 60.0)) {
+        } else if (stepsPerMinute > 0 && stepsPerMinute < (speedKmh > 6.0 ? 120.0 : 60.0) &&
+                   !(dt == TREADMILL && static_cast<treadmill *>(Bike)->cadenceDoubled())) {
             // Per-leg cadence, as in treadmill::evaluateStepCount()
             stepsPerMinute *= 2;
         }

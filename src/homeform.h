@@ -271,6 +271,9 @@ class homeform : public QObject {
     // only bike data: {hint: trxappgateusbtreadmill::ConsoleTypeHint or horizontreadmill::BikeDataConsoleTypeHint,
     // name, ftms: Toorx FTMS Bike is worth a try (iConsole only)}; empty: no hint
     Q_PROPERTY(QVariantMap consoleTypeHint READ consoleTypeHint NOTIFY consoleTypeHintChanged)
+    // The cadence of a treadmill is about half or twice the usual one for its speed, and Doubling Cadence for Run
+    // fixes it: {hint: treadmill::CadenceMismatch, cadence}; empty: no hint
+    Q_PROPERTY(QVariantMap cadenceHint READ cadenceHint NOTIFY cadenceHintChanged)
     // The rows of the "Current setup" page, see CurrentSetup::rows(); kept up to date while the page is shown
     Q_PROPERTY(QVariantList currentSetup READ currentSetup NOTIFY currentSetupChanged)
     Q_PROPERTY(bool targetPowerReleaseVisible READ targetPowerReleaseVisible NOTIFY targetPowerReleaseVisibleChanged)
@@ -408,6 +411,12 @@ class homeform : public QObject {
     // console_type_hint_dismissed: the names separated by ","
     static bool consoleTypeHintDismissed(const QString &dismissed, const QString &deviceName);
     static QString consoleTypeHintDismissedWith(const QString &dismissed, const QString &deviceName);
+
+    QVariantMap cadenceHint() const { return m_cadenceHint; }
+    // Half the cadence: Doubling Cadence for Run and Half Cadence on Strava on. Twice: the doubling off
+    Q_INVOKABLE void cadenceHintAccept();
+    // "Not now" (shown again in the next workout) or "Don't ask again"
+    Q_INVOKABLE void cadenceHintDismiss(bool dontAskAgain);
 
     // The text of a resistance preset tile. The default label ("Res. 10", the same in qzsettings.cpp and
     // settings.qml) is English: while the user keeps it, the tile shows the resistance it sets in the language
@@ -1566,6 +1575,11 @@ public:
     bool m_modernOfferRequested = false;
     QVariantList m_heartRateSensorSuggestions;
     QVariantMap m_consoleTypeHint;
+    QVariantMap m_cadenceHint;
+    bool m_cadenceHintAsked = false; // in this workout
+    bool m_cadenceHintAskedBeforeStart = false;
+    void updateCadenceHint();
+    void closeCadenceHint();
     QVariantList m_currentSetup;
     bool m_currentSetupShown = false;
     CurrentSetup::Snapshot currentSetupSnapshot();
@@ -1935,6 +1949,7 @@ public:
     void heartRateSensorSuggestionsChanged();
     void machineHeartRateOfferChanged();
     void consoleTypeHintChanged();
+    void cadenceHintChanged();
     void currentSetupChanged();
     // The bar's answer saved in QSettings from here: a QML page open meanwhile (settings, wizard) holds its own
     // Settings copy of these keys, which does not read QSettings again, so it takes the new value from these
@@ -1944,6 +1959,9 @@ public:
     void heartRateSensorOfferTurnedOff();
     // the same for Don't ask again of the console type bar (console_type_hint_dismissed, the new list)
     void consoleTypeHintDismissedSaved(const QString &dismissed);
+    // the same for the cadence bar: its two switches, and Don't ask again
+    void cadenceDoublingSaved(bool on);
+    void cadenceHintTurnedOff();
     void targetPowerReleaseVisibleChanged(bool value);
     void generalPopupVisibleChanged(bool value);
     void pelotonPopupVisibleChanged(bool value);
