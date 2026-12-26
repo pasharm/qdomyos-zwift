@@ -3907,7 +3907,7 @@ Tālākie jautājumi palīdzēs pielāgot QZ jūsu aprīkojumam un mērķiem.</t
     </message>
     <message>
         <source>Odometer (%1)</source>
-        <translation>Veiktais attālums (%1)</translation>
+        <translation>Attālums (%1)</translation>
     </message>
     <message>
         <source>Pace (m/%1)</source>
@@ -4214,7 +4214,7 @@ Tālākie jautājumi palīdzēs pielāgot QZ jūsu aprīkojumam un mērķiem.</t
     </message>
     <message>
         <source>Odometer (m)</source>
-        <translation>Veiktais attālums (m)</translation>
+        <translation>Attālums (m)</translation>
     </message>
     <message>
         <source>Pace (m/500m)</source>
@@ -4349,7 +4349,7 @@ Tālākie jautājumi palīdzēs pielāgot QZ jūsu aprīkojumam un mērķiem.</t
     </message>
     <message>
         <source>kilometers per hour</source>
-        <translation>kilometri stundā</translation>
+        <translation> kilometri stundā</translation>
     </message>
     <message>
         <source>, Max speed </source>
@@ -4393,7 +4393,7 @@ Tālākie jautājumi palīdzēs pielāgot QZ jūsu aprīkojumam un mērķiem.</t
     </message>
     <message>
         <source>kilometers</source>
-        <translation>kilometri</translation>
+        <translation> kilometri</translation>
     </message>
     <message>
         <source> miles</source>
@@ -4497,16 +4497,16 @@ Tālākie jautājumi palīdzēs pielāgot QZ jūsu aprīkojumam un mērķiem.</t
     </message>
     <message>
         <source>, average watt for kilograms</source>
-        <translation>, vidējie vati uz kilogramu</translation>
+        <translation>, vidējie vati uz kilogramu </translation>
     </message>
     <message>
         <source>, max watt for kilograms</source>
-        <translation>, maksimālie vati uz kilogramu</translation>
+        <translation>, maksimālie vati uz kilogramu </translation>
     </message>
     <message>
         <source>speed changed to</source>
         <extracomment>Text-to-speech: spoken before the new speed value, e.g. &quot;speed changed to&quot; + &quot;12.5&quot; + &quot; kilometers per hour&quot;. Must read naturally when the number follows.</extracomment>
-        <translation>ātrums mainīts uz</translation>
+        <translation>ātrums mainīts uz </translation>
     </message>
     <message>
         <source>Start pressed</source>
