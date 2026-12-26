@@ -4557,6 +4557,23 @@ The following questions will customize QZ for your equipment and goals.</source>
         <translation>O treino continuará quando o equipamento estiver conectado.</translation>
     </message>
     <message>
+        <source>Workout resumed, the treadmill is moving</source>
+        <translation>Treino retomado, a esteira está em movimento</translation>
+    </message>
+    <message>
+        <source>The treadmill is moving, but the workout is paused</source>
+        <translation>A esteira está em movimento, mas o treino está pausado</translation>
+    </message>
+    <message>
+        <source>Workout alerts</source>
+        <extracomment>Android: name of the notification category in the system settings of the app</extracomment>
+        <translation>Alertas de treino</translation>
+    </message>
+    <message>
+        <source>Resume</source>
+        <translation>Retomar</translation>
+    </message>
+    <message>
         <source>The workout file could not be opened.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -7509,6 +7526,14 @@ Please enter it below:</source>
     <message>
         <source>Turn this on to have QZ go into Pause mode upon opening when using a treadmill. This is for treadmills only. Default is off.</source>
         <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Auto Resume when the Belt Moves</source>
+        <translation>Retomar automaticamente quando a cinta se mover</translation>
+    </message>
+    <message>
+        <source>Turn this on to have QZ resume the workout by itself when the belt stopped and moves again. With this off, QZ only reminds you that the workout is paused. This setting does not end a pause you set yourself. Some treadmills resume on their own whichever way this is set. Default is off.</source>
+        <translation>Ative para que o QZ retome o treino sozinho quando a cinta tiver parado e voltar a se mover. Com a opção desativada, o QZ apenas lembra que o treino está pausado. Esta configuração não encerra uma pausa feita por você. Algumas esteiras retomam sozinhas, seja qual for esta configuração. O padrão é desativado.</translation>
     </message>
     <message>
         <source>Direct Distance from Treadmill</source>

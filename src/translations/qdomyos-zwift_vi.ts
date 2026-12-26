@@ -4572,6 +4572,23 @@ Các câu hỏi sau sẽ giúp tùy chỉnh QZ theo thiết bị và mục tiêu
         <translation>Buổi tập sẽ tiếp tục khi thiết bị được kết nối.</translation>
     </message>
     <message>
+        <source>Workout resumed, the treadmill is moving</source>
+        <translation>Buổi tập đã tiếp tục, máy chạy bộ đang chạy</translation>
+    </message>
+    <message>
+        <source>The treadmill is moving, but the workout is paused</source>
+        <translation>Máy chạy bộ đang chạy nhưng buổi tập đang tạm dừng</translation>
+    </message>
+    <message>
+        <source>Workout alerts</source>
+        <extracomment>Android: name of the notification category in the system settings of the app</extracomment>
+        <translation>Cảnh báo buổi tập</translation>
+    </message>
+    <message>
+        <source>Resume</source>
+        <translation>Tiếp tục</translation>
+    </message>
+    <message>
         <source>The workout file could not be opened.</source>
         <translation>Không mở được tệp buổi tập.</translation>
     </message>
@@ -7591,6 +7608,14 @@ Vui lòng nhập mã bên dưới:</translation>
     <message>
         <source>Turn this on to have QZ go into Pause mode upon opening when using a treadmill. This is for treadmills only. Default is off.</source>
         <translation>Bật để QZ chuyển sang tạm dừng ngay khi mở, nếu dùng máy chạy bộ. Chỉ dành cho máy chạy bộ. Mặc định: tắt.</translation>
+    </message>
+    <message>
+        <source>Auto Resume when the Belt Moves</source>
+        <translation>Tự động tiếp tục khi băng chạy chuyển động</translation>
+    </message>
+    <message>
+        <source>Turn this on to have QZ resume the workout by itself when the belt stopped and moves again. With this off, QZ only reminds you that the workout is paused. This setting does not end a pause you set yourself. Some treadmills resume on their own whichever way this is set. Default is off.</source>
+        <translation>Bật để QZ tự tiếp tục buổi tập khi băng chạy đã dừng rồi chuyển động lại. Khi tắt, QZ chỉ nhắc rằng buổi tập đang tạm dừng. Cài đặt này không kết thúc lần tạm dừng do bạn tự bấm. Một số máy chạy bộ tự tiếp tục bất kể cài đặt này. Mặc định: tắt.</translation>
     </message>
     <message>
         <source>Direct Distance from Treadmill</source>

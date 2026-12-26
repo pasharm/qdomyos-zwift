@@ -3,6 +3,7 @@
 #include <QPointer>
 
 #include "PathController.h"
+#include "beltmovingonpause.h"
 #include "bluetooth.h"
 #include "fit_profile.hpp"
 #include "fitdatabaseprocessor.h"
@@ -21,6 +22,7 @@
 #include "workoutsnapshot.h"
 #include "fitbackupwriter.h"
 #include <QChart>
+#include <QElapsedTimer>
 #include <QColor>
 #include <QGraphicsScene>
 #include <QMediaPlayer>
@@ -1522,6 +1524,15 @@ public:
     bool stopped = false;
     bool lapTrigger = false;
 
+    // A workout began and has not been stopped, even if its time still stands at 0
+    bool m_workoutStarted = false;
+    // The pause was set by the treadmill, see autoPaused()
+    bool m_autoPaused = false;
+    QElapsedTimer m_autoPauseClock;
+    BeltMovingOnPause m_beltMoving;
+    // The reminder is an Android notification, still to be taken away
+    bool m_workoutAlertShown = false;
+
     // Automatic Virtual Shifting variables
     QDateTime automaticShiftingGearUpStartTime = QDateTime::currentDateTime();
     QDateTime automaticShiftingGearDownStartTime = QDateTime::currentDateTime();
@@ -1732,6 +1743,13 @@ public:
     bool getDevice();
     bool getLap();
     void Start_inner(bool send_event_to_device);
+    bool nothingToResume();
+    void autoPaused();
+    void autoResumeCheck(double speed);
+    void remindPaused(const QString &message);
+    void cancelWorkoutAlert();
+    void endAutoPause();
+    Q_INVOKABLE void resumeFromWorkoutAlert();
 
     void speak(const QString &text);
     QTextToSpeech m_speech;

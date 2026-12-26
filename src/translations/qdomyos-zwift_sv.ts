@@ -4598,6 +4598,23 @@ Det kan ta en stund vid första starten.</translation>
         <translation>Träningspasset fortsätter när utrustningen är ansluten.</translation>
     </message>
     <message>
+        <source>Workout resumed, the treadmill is moving</source>
+        <translation>Träningen fortsätter, löpbandet rör sig</translation>
+    </message>
+    <message>
+        <source>The treadmill is moving, but the workout is paused</source>
+        <translation>Löpbandet rör sig, men träningen är pausad</translation>
+    </message>
+    <message>
+        <source>Workout alerts</source>
+        <extracomment>Android: name of the notification category in the system settings of the app</extracomment>
+        <translation>Träningsaviseringar</translation>
+    </message>
+    <message>
+        <source>Resume</source>
+        <translation>Fortsätt</translation>
+    </message>
+    <message>
         <source>The workout file could not be opened.</source>
         <translation>Det gick inte att öppna träningsfilen.</translation>
     </message>
@@ -7771,6 +7788,14 @@ Ange den nedan:</translation>
     <message>
         <source>Turn this on to have QZ go into Pause mode upon opening when using a treadmill. This is for treadmills only. Default is off.</source>
         <translation>Slå på om du vill att QZ ska gå till pausläge vid start när du använder ett löpband. Gäller endast löpband. Standard: av.</translation>
+    </message>
+    <message>
+        <source>Auto Resume when the Belt Moves</source>
+        <translation>Fortsätt automatiskt när bandet rör sig</translation>
+    </message>
+    <message>
+        <source>Turn this on to have QZ resume the workout by itself when the belt stopped and moves again. With this off, QZ only reminds you that the workout is paused. This setting does not end a pause you set yourself. Some treadmills resume on their own whichever way this is set. Default is off.</source>
+        <translation>Slå på om du vill att QZ själv ska fortsätta träningen när bandet har stannat och rör sig igen. När det är av påminner QZ bara om att träningen är pausad. Den här inställningen avslutar inte en paus som du har satt själv. Vissa löpband fortsätter av sig själva oavsett den här inställningen. Standard: av.</translation>
     </message>
     <message>
         <source>Direct Distance from Treadmill</source>

@@ -4736,6 +4736,23 @@ This may take a few moments on first startup.</source>
         <translation>Тренування продовжиться, коли підключиться тренажер.</translation>
     </message>
     <message>
+        <source>Workout resumed, the treadmill is moving</source>
+        <translation>Тренування продовжено, доріжка рухається</translation>
+    </message>
+    <message>
+        <source>The treadmill is moving, but the workout is paused</source>
+        <translation>Доріжка рухається, а тренування на паузі</translation>
+    </message>
+    <message>
+        <source>Workout alerts</source>
+        <extracomment>Android: name of the notification category in the system settings of the app</extracomment>
+        <translation>Сповіщення про тренування</translation>
+    </message>
+    <message>
+        <source>Resume</source>
+        <translation>Продовжити</translation>
+    </message>
+    <message>
         <source>The workout history database could not be opened.</source>
         <translation>Не вдалося відкрити базу історії тренувань.</translation>
     </message>
@@ -8063,6 +8080,14 @@ Please enter it below:</source>
     <message>
         <source>Turn this on to have QZ go into Pause mode upon opening when using a treadmill. This is for treadmills only. Default is off.</source>
         <translation>Увімкніть, щоб після запуску QZ одразу переходив у режим паузи, якщо використовується бігова доріжка. Лише для бігових доріжок. Типово вимкнено.</translation>
+    </message>
+    <message>
+        <source>Auto Resume when the Belt Moves</source>
+        <translation>Автопродовження, коли полотно рушило</translation>
+    </message>
+    <message>
+        <source>Turn this on to have QZ resume the workout by itself when the belt stopped and moves again. With this off, QZ only reminds you that the workout is paused. This setting does not end a pause you set yourself. Some treadmills resume on their own whichever way this is set. Default is off.</source>
+        <translation>Увімкніть, щоб QZ сам продовжував тренування, коли полотно зупинилося і знову рушило. Коли вимкнено, QZ лише нагадує, що тренування на паузі. Паузу, поставлену вами, це налаштування не знімає. Деякі доріжки продовжують самі за будь-якого значення налаштування. Типово вимкнено.</translation>
     </message>
     <message>
         <source>Direct Distance from Treadmill</source>

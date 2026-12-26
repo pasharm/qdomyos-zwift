@@ -471,6 +471,7 @@ HEADERS += \
     $$PWD/fitbackupwriter.h \
     $$PWD/workoutsnapshot.h \
     $$PWD/currentsetup.h \
+    $$PWD/beltmovingonpause.h \
     $$PWD/filesearcher.h \
     $$PWD/osc.h \
     $$PWD/oscpp/client.hpp \
@@ -1144,6 +1145,7 @@ DISTFILES += \
    android/src/FloatingWindowGFG.java \
    android/src/ForegroundService.java \
    android/src/NotificationClient.java \
+   android/src/WorkoutAlert.java \
    android/src/QZAdbRemote.java \
         android/src/ScanRecordResult.java \
         android/src/NativeScanCallback.java \

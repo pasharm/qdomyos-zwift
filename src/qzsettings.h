@@ -3809,6 +3809,12 @@ class QZSettings {
     static constexpr int default_chart_auto_advance_seconds = 5;
 
     /**
+     * @brief A pause the treadmill set by itself, when the belt stopped, ends when the belt moves again
+     */
+    static const QString treadmill_auto_resume;
+    static constexpr bool default_treadmill_auto_resume = false;
+
+    /**
      * @brief Write the QSettings values using the constants from this namespace.
      * @param showDefaults Optionally indicates if the default should be shown with the key.
      */

@@ -4744,6 +4744,23 @@ Cela peut prendre quelques instants au premier démarrage.</translation>
         <translation>L'entraînement continuera dès que l'équipement sera connecté.</translation>
     </message>
     <message>
+        <source>Workout resumed, the treadmill is moving</source>
+        <translation>Entraînement repris, le tapis de course est en marche</translation>
+    </message>
+    <message>
+        <source>The treadmill is moving, but the workout is paused</source>
+        <translation>Le tapis de course est en marche, mais l&apos;entraînement est en pause</translation>
+    </message>
+    <message>
+        <source>Workout alerts</source>
+        <extracomment>Android: name of the notification category in the system settings of the app</extracomment>
+        <translation>Alertes d’entraînement</translation>
+    </message>
+    <message>
+        <source>Resume</source>
+        <translation>Reprendre</translation>
+    </message>
+    <message>
         <source>The workout history database could not be opened.</source>
         <translation>Impossible d&apos;ouvrir la base de données de l&apos;historique des entraînements.</translation>
     </message>
@@ -8111,6 +8128,14 @@ Veuillez le saisir ci-dessous :</translation>
     <message>
         <source>Turn this on to have QZ go into Pause mode upon opening when using a treadmill. This is for treadmills only. Default is off.</source>
         <translation>Activez ceci pour que QZ passe en mode Pause à l&apos;ouverture lors de l&apos;utilisation d&apos;un tapis de course. Ceci est uniquement pour les tapis de course. Par défaut, c&apos;est désactivé.</translation>
+    </message>
+    <message>
+        <source>Auto Resume when the Belt Moves</source>
+        <translation>Reprise automatique quand le tapis se remet en marche</translation>
+    </message>
+    <message>
+        <source>Turn this on to have QZ resume the workout by itself when the belt stopped and moves again. With this off, QZ only reminds you that the workout is paused. This setting does not end a pause you set yourself. Some treadmills resume on their own whichever way this is set. Default is off.</source>
+        <translation>Activez ceci pour que QZ reprenne seul l&apos;entraînement lorsque le tapis s&apos;est arrêté et se remet en marche. Désactivé, QZ vous rappelle seulement que l&apos;entraînement est en pause. Ce réglage ne met pas fin à une pause que vous avez lancée. Certains tapis de course reprennent d&apos;eux-mêmes quel que soit ce réglage. Par défaut, c&apos;est désactivé.</translation>
     </message>
     <message>
         <source>Direct Distance from Treadmill</source>

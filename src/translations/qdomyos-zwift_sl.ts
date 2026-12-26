@@ -4702,6 +4702,23 @@ Naslednja vprašanja bodo QZ prilagodila vaši opremi in ciljem.</translation>
         <translation>Vadba se nadaljuje, ko se naprava poveže.</translation>
     </message>
     <message>
+        <source>Workout resumed, the treadmill is moving</source>
+        <translation>Vadba se nadaljuje, steza se premika</translation>
+    </message>
+    <message>
+        <source>The treadmill is moving, but the workout is paused</source>
+        <translation>Steza se premika, vadba pa je v premoru</translation>
+    </message>
+    <message>
+        <source>Workout alerts</source>
+        <extracomment>Android: name of the notification category in the system settings of the app</extracomment>
+        <translation>Opozorila o vadbi</translation>
+    </message>
+    <message>
+        <source>Resume</source>
+        <translation>Nadaljuj</translation>
+    </message>
+    <message>
         <source>The workout history database could not be opened.</source>
         <translation>Zbirke podatkov zgodovine vadb ni bilo mogoče odpreti.</translation>
     </message>
@@ -7999,6 +8016,14 @@ Vnesite jo spodaj:</translation>
     <message>
         <source>Turn this on to have QZ go into Pause mode upon opening when using a treadmill. This is for treadmills only. Default is off.</source>
         <translation>Vklopite, da gre QZ ob zagonu s tekalno stezo v premor. Velja samo za tekalne steze. Privzeto: izklopljeno.</translation>
+    </message>
+    <message>
+        <source>Auto Resume when the Belt Moves</source>
+        <translation>Samodejno nadaljevanje ob premiku traku</translation>
+    </message>
+    <message>
+        <source>Turn this on to have QZ resume the workout by itself when the belt stopped and moves again. With this off, QZ only reminds you that the workout is paused. This setting does not end a pause you set yourself. Some treadmills resume on their own whichever way this is set. Default is off.</source>
+        <translation>Vklopite, da QZ sam nadaljuje vadbo, ko se je trak ustavil in se spet premakne. Ko je izklopljeno, QZ le opomni, da je vadba v premoru. Nastavitev ne konča premora, ki ste ga vklopili sami. Nekatere steze nadaljujejo same ne glede na to nastavitev. Privzeto: izklopljeno.</translation>
     </message>
     <message>
         <source>Direct Distance from Treadmill</source>

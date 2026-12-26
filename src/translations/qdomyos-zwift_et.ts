@@ -4702,6 +4702,23 @@ Järgmised küsimused kohandavad QZ teie varustuse ja eesmärkide järgi.</trans
         <translation>Treening jätkub, kui seade on ühendatud.</translation>
     </message>
     <message>
+        <source>Workout resumed, the treadmill is moving</source>
+        <translation>Treening jätkub, jooksulint liigub</translation>
+    </message>
+    <message>
+        <source>The treadmill is moving, but the workout is paused</source>
+        <translation>Jooksulint liigub, kuid treening on pausil</translation>
+    </message>
+    <message>
+        <source>Workout alerts</source>
+        <extracomment>Android: name of the notification category in the system settings of the app</extracomment>
+        <translation>Treeningu teavitused</translation>
+    </message>
+    <message>
+        <source>Resume</source>
+        <translation>Jätka</translation>
+    </message>
+    <message>
         <source>The workout history database could not be opened.</source>
         <translation>Treeningute ajaloo andmebaasi ei õnnestunud avada.</translation>
     </message>
@@ -7999,6 +8016,14 @@ Sisestage see allpool:</translation>
     <message>
         <source>Turn this on to have QZ go into Pause mode upon opening when using a treadmill. This is for treadmills only. Default is off.</source>
         <translation>Lülitage sisse, et QZ läheks jooksulindi kasutamisel avamisel pausirežiimi. Kehtib ainult jooksulintidele. Vaikimisi: väljas.</translation>
+    </message>
+    <message>
+        <source>Auto Resume when the Belt Moves</source>
+        <translation>Automaatne jätkamine lindi liikumisel</translation>
+    </message>
+    <message>
+        <source>Turn this on to have QZ resume the workout by itself when the belt stopped and moves again. With this off, QZ only reminds you that the workout is paused. This setting does not end a pause you set yourself. Some treadmills resume on their own whichever way this is set. Default is off.</source>
+        <translation>Lülitage sisse, et QZ jätkaks treeningut ise, kui lint on peatunud ja hakkab uuesti liikuma. Kui see on väljas, tuletab QZ ainult meelde, et treening on pausil. See seade ei lõpeta pausi, mille panite ise. Mõned jooksulindid jätkavad ise olenemata sellest seadest. Vaikimisi: väljas.</translation>
     </message>
     <message>
         <source>Direct Distance from Treadmill</source>

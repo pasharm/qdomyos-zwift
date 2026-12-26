@@ -1442,6 +1442,7 @@
 		876BFC9F27BE35D8001D7645 /* moc_bowflext216treadmill.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = moc_bowflext216treadmill.cpp; sourceTree = "<group>"; };
 		87D1100A2F00000100D11001 /* workoutsnapshot.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = workoutsnapshot.h; path = ../src/workoutsnapshot.h; sourceTree = SOURCE_ROOT; };
 		87D1138A2F00000100D11001 /* currentsetup.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = currentsetup.h; path = ../src/currentsetup.h; sourceTree = SOURCE_ROOT; };
+		87D1138A2F00000100D39901 /* beltmovingonpause.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = beltmovingonpause.h; path = ../src/beltmovingonpause.h; sourceTree = SOURCE_ROOT; };
 		87D1100A2F00000100D11002 /* workoutsnapshot.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = workoutsnapshot.cpp; path = ../src/workoutsnapshot.cpp; sourceTree = SOURCE_ROOT; };
 		87D1138A2F00000100D11002 /* currentsetup.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = currentsetup.cpp; path = ../src/currentsetup.cpp; sourceTree = SOURCE_ROOT; };
 		876C646E2E74139F00F1BEC0 /* fitbackupwriter.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = fitbackupwriter.h; path = ../src/fitbackupwriter.h; sourceTree = SOURCE_ROOT; };
@@ -2586,6 +2587,7 @@
 				87BA10122F0000010000BA02 /* ios_floating_metrics.mm */,
 				87D1100A2F00000100D11001 /* workoutsnapshot.h */,
 				87D1138A2F00000100D11001 /* currentsetup.h */,
+				87D1138A2F00000100D39901 /* beltmovingonpause.h */,
 				87D1100A2F00000100D11002 /* workoutsnapshot.cpp */,
 				87D1138A2F00000100D11002 /* currentsetup.cpp */,
 				876C646E2E74139F00F1BEC0 /* fitbackupwriter.h */,

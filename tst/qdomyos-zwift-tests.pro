@@ -38,6 +38,7 @@ SOURCES += \
         ToolTests/treadmillrunnclosedlooptests.cpp \
         ToolTests/treadmillcaloriestests.cpp \
         ToolTests/strydbatterytoasttests.cpp \
+        ToolTests/beltmovingonpausetests.cpp \
         ToolTests/corospod2protocoltests.cpp \
         ToolTests/ksespinclinationtests.cpp \
         ToolTests/fitshowstartspeedgatetests.cpp \

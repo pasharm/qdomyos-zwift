@@ -4744,6 +4744,23 @@ Isso pode levar alguns instantes na primeira inicialização.</translation>
         <translation>O treino continuará quando o equipamento estiver conectado.</translation>
     </message>
     <message>
+        <source>Workout resumed, the treadmill is moving</source>
+        <translation>Treino retomado, a esteira está em movimento</translation>
+    </message>
+    <message>
+        <source>The treadmill is moving, but the workout is paused</source>
+        <translation>A esteira está em movimento, mas o treino está pausado</translation>
+    </message>
+    <message>
+        <source>Workout alerts</source>
+        <extracomment>Android: name of the notification category in the system settings of the app</extracomment>
+        <translation>Avisos de treino</translation>
+    </message>
+    <message>
+        <source>Resume</source>
+        <translation>Retomar</translation>
+    </message>
+    <message>
         <source>The workout history database could not be opened.</source>
         <translation>Não foi possível abrir o banco de dados do histórico de treinos.</translation>
     </message>
@@ -8140,6 +8157,14 @@ Insira-o abaixo:</translation>
     <message>
         <source>Turn this on to have QZ go into Pause mode upon opening when using a treadmill. This is for treadmills only. Default is off.</source>
         <translation>Ative isso para que o QZ entre no modo Pausa ao abrir ao usar esteira. Isso é apenas para esteiras. Padrão é desativado.</translation>
+    </message>
+    <message>
+        <source>Auto Resume when the Belt Moves</source>
+        <translation>Retomar automaticamente quando a lona se mover</translation>
+    </message>
+    <message>
+        <source>Turn this on to have QZ resume the workout by itself when the belt stopped and moves again. With this off, QZ only reminds you that the workout is paused. This setting does not end a pause you set yourself. Some treadmills resume on their own whichever way this is set. Default is off.</source>
+        <translation>Ative isso para que o QZ retome o treino sozinho quando a lona tiver parado e voltar a se mover. Desativado, o QZ apenas lembra que o treino está pausado. Esta opção não encerra uma pausa feita por você. Algumas esteiras retomam sozinhas, qualquer que seja esta opção. Padrão é desativado.</translation>
     </message>
     <message>
         <source>Direct Distance from Treadmill</source>
