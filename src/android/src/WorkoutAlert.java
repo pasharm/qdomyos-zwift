@@ -31,8 +31,10 @@ public class WorkoutAlert extends BroadcastReceiver {
             return;
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             // high: the alert also drops down over the app on the screen. Creating it again only updates its name
-            manager.createNotificationChannel(
-                    new NotificationChannel(CHANNEL_ID, channelName, NotificationManager.IMPORTANCE_HIGH));
+            NotificationChannel channel =
+                    new NotificationChannel(CHANNEL_ID, channelName, NotificationManager.IMPORTANCE_HIGH);
+            channel.enableVibration(true);
+            manager.createNotificationChannel(channel);
         }
 
         // the same launch as the app icon, see ForegroundService.build()

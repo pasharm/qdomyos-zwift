@@ -9028,7 +9028,8 @@ void homeform::remindPaused(const QString &message) {
         QAndroidJniObject javaChannel = QAndroidJniObject::fromString(tr("Workout alerts"));
         QAndroidJniObject javaTitle = QAndroidJniObject::fromString(title);
         QAndroidJniObject javaText = QAndroidJniObject::fromString(message);
-        QAndroidJniObject javaResume = QAndroidJniObject::fromString(tr("Resume"));
+        // a translation may hold shorter variants after U+009C, for the home page button: only QML picks one
+        QAndroidJniObject javaResume = QAndroidJniObject::fromString(tr("Resume").split(QChar(0x9C)).first());
         QAndroidJniObject::callStaticMethod<void>(
             "org/cagnulen/qdomyoszwift/WorkoutAlert", "show",
             "(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
