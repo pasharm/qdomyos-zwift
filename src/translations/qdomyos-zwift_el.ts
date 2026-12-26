@@ -10041,8 +10041,8 @@ Default: A = -0.96, B = 1.33</source>
         <translation>Ταχύτητα</translation>
     </message>
     <message>
-        <source>order index:</source>
-        <translation>αριθμός σειράς:</translation>
+        <source>Order index:</source>
+        <translation>Αριθμός σειράς:</translation>
     </message>
     <message>
         <source>OK</source>
@@ -10455,16 +10455,16 @@ Default: A = -0.96, B = 1.33</source>
         <translation>Προκαθορισμένη αντίσταση 1</translation>
     </message>
     <message>
-        <source>value:</source>
-        <translation>τιμή:</translation>
+        <source>Value:</source>
+        <translation>Τιμή:</translation>
     </message>
     <message>
-        <source>label:</source>
-        <translation>ετικέτα:</translation>
+        <source>Label:</source>
+        <translation>Ετικέτα:</translation>
     </message>
     <message>
-        <source>color:</source>
-        <translation>χρώμα:</translation>
+        <source>Color:</source>
+        <translation>Χρώμα:</translation>
     </message>
     <message>
         <source>Please choose a color</source>
@@ -10539,8 +10539,8 @@ Default: A = -0.96, B = 1.33</source>
         <translation>Προκαθορισμένη ζώνη ισχύος 1</translation>
     </message>
     <message>
-        <source>zone value:</source>
-        <translation>τιμή ζώνης:</translation>
+        <source>Zone value:</source>
+        <translation>Τιμή ζώνης:</translation>
     </message>
     <message>
         <source>Preset Power Zone 2</source>

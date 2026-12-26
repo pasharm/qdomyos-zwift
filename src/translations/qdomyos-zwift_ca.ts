@@ -10041,8 +10041,8 @@ Per defecte: A = -0.96, B = 1.33</translation>
         <translation>Velocitat</translation>
     </message>
     <message>
-        <source>order index:</source>
-        <translation>índex d’ordre:</translation>
+        <source>Order index:</source>
+        <translation>Índex d’ordre:</translation>
     </message>
     <message>
         <source>OK</source>
@@ -10455,16 +10455,16 @@ Per defecte: A = -0.96, B = 1.33</translation>
         <translation>Resistència predefinida 1</translation>
     </message>
     <message>
-        <source>value:</source>
-        <translation>valor:</translation>
+        <source>Value:</source>
+        <translation>Valor:</translation>
     </message>
     <message>
-        <source>label:</source>
-        <translation>etiqueta:</translation>
+        <source>Label:</source>
+        <translation>Etiqueta:</translation>
     </message>
     <message>
-        <source>color:</source>
-        <translation>color:</translation>
+        <source>Color:</source>
+        <translation>Color:</translation>
     </message>
     <message>
         <source>Please choose a color</source>
@@ -10539,8 +10539,8 @@ Per defecte: A = -0.96, B = 1.33</translation>
         <translation>Zona de potència predefinida 1</translation>
     </message>
     <message>
-        <source>zone value:</source>
-        <translation>valor de zona:</translation>
+        <source>Zone value:</source>
+        <translation>Valor de zona:</translation>
     </message>
     <message>
         <source>Preset Power Zone 2</source>

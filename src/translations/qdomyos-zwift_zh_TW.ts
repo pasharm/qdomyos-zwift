@@ -10041,7 +10041,7 @@ Stryd 感測器請使用：A = -0.96, B = 1.33
         <translation>速度</translation>
     </message>
     <message>
-        <source>order index:</source>
+        <source>Order index:</source>
         <translation>排序索引：</translation>
     </message>
     <message>
@@ -10455,15 +10455,15 @@ Stryd 感測器請使用：A = -0.96, B = 1.33
         <translation>預設阻力 1</translation>
     </message>
     <message>
-        <source>value:</source>
+        <source>Value:</source>
         <translation>值：</translation>
     </message>
     <message>
-        <source>label:</source>
+        <source>Label:</source>
         <translation>標籤：</translation>
     </message>
     <message>
-        <source>color:</source>
+        <source>Color:</source>
         <translation>顏色：</translation>
     </message>
     <message>
@@ -10539,7 +10539,7 @@ Stryd 感測器請使用：A = -0.96, B = 1.33
         <translation>預設功率區間 1</translation>
     </message>
     <message>
-        <source>zone value:</source>
+        <source>Zone value:</source>
         <translation>區間值：</translation>
     </message>
     <message>
