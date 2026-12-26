@@ -7,7 +7,6 @@ import QtQuick.Window 2.15
 import QtQuick.Controls 2.15
 import QtQuick.Controls.Material 2.0
 import Qt.labs.settings 1.0
-import QtQuick.Dialogs 1.0
 import Qt.labs.platform 1.1
 import AndroidStatusBar 1.0
 import QtQuick 2.12 as Quick212
@@ -9831,74 +9830,52 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                                 onClicked: settings.theme_tile_icon_enabled = checked
                             }
 
-                            RowLayout {
+                            UiSettingsRow {
                                 spacing: 10
                                 Label {
+                                    Layout.columnSpan: parent.stackedRow ? parent.columns : 1
                                     text: qsTr("Background Color:")
-                                    wrapMode: window.ui.modern ? Text.WordWrap : window.labelWrap
+                                    wrapMode: Text.Wrap
                                     Layout.fillWidth: true
                                 }
-                                SettingsTextField {
+                                ColorComboBox {
                                       id: backgroundColorTextField
                                       savedText: settings.theme_background_color
                                       Layout.fillHeight: false
                                       Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
-                                      onActiveFocusChanged: if(this.focus) this.cursorPosition = this.text.length
-                                      onPressed: {
-                                          if(OS_VERSION !== "Android") backgroundColorDialog.visible = true
-                                      }
+                                    name: qsTr("Background Color:")
                                 }
                                 UiButton {
                                     id: okBackgroundColor
                                     text: qsTr("OK")
                                     enabled: backgroundColorTextField.dirty
                                     Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
-                                    onClicked: { settings.theme_background_color = backgroundColorTextField.text; toast.show(qsTr("Setting saved!")); }
-                                }
-                                ColorDialog {
-                                    id: backgroundColorDialog
-                                    title: qsTr("Please choose a color")
-                                    onAccepted: {
-                                        backgroundColorTextField.text = this.color
-                                        visible = false;
-                                    }
-                                    onRejected: visible = false;
+                                    onClicked: { settings.theme_background_color = backgroundColorTextField.value; toast.show(qsTr("Setting saved!")); }
                                 }
                             }
 
-                            RowLayout {
+                            UiSettingsRow {
                                 spacing: 10
                                 Label {
+                                    Layout.columnSpan: parent.stackedRow ? parent.columns : 1
                                     id: labelBackgroundColor
                                     text: qsTr("Tiles Background Color:")
-                                    wrapMode: window.ui.modern ? Text.WordWrap : window.labelWrap
+                                    wrapMode: Text.Wrap
                                     Layout.fillWidth: true
                                 }
-                                SettingsTextField {
+                                ColorComboBox {
                                       id: tilebackgroundColorTextField
                                       savedText: settings.theme_tile_background_color
                                       Layout.fillHeight: false
                                       Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
-                                      onActiveFocusChanged: if(this.focus) this.cursorPosition = this.text.length
-                                      onPressed: {
-                                          if(OS_VERSION !== "Android") tilebackgroundColorDialog.visible = true
-                                      }
+                                    name: qsTr("Tiles Background Color:")
                                 }
                                 UiButton {
                                     id: oktileBackgroundColor
                                     text: qsTr("OK")
                                     enabled: tilebackgroundColorTextField.dirty
                                     Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
-                                    onClicked: { settings.theme_tile_background_color = tilebackgroundColorTextField.text; toast.show(qsTr("Setting saved!")); }
-                                }
-                                ColorDialog {
-                                    id: tilebackgroundColorDialog
-                                    title: qsTr("Please choose a color")
-                                    onAccepted: {
-                                        tilebackgroundColorTextField.text = this.color
-                                        visible = false;
-                                    }
-                                    onRejected: visible = false;
+                                    onClicked: { settings.theme_tile_background_color = tilebackgroundColorTextField.value; toast.show(qsTr("Setting saved!")); }
                                 }
                             }
 
@@ -9916,73 +9893,51 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                                 onClicked: settings.theme_tile_shadow_enabled = checked
                             }
 
-                            RowLayout {
+                            UiSettingsRow {
                                 spacing: 10
                                 Label {
+                                    Layout.columnSpan: parent.stackedRow ? parent.columns : 1
                                     text: qsTr("Tiles Shadow Color:")
-                                    wrapMode: window.ui.modern ? Text.WordWrap : window.labelWrap
+                                    wrapMode: Text.Wrap
                                     Layout.fillWidth: true
                                 }
-                                SettingsTextField {
+                                ColorComboBox {
                                       id: tileShadowColorTextField
                                       savedText: settings.theme_tile_shadow_color
                                       Layout.fillHeight: false
                                       Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
-                                      onActiveFocusChanged: if(this.focus) this.cursorPosition = this.text.length
-                                      onPressed: {
-                                          if(OS_VERSION !== "Android") tileShadowColorDialog.visible = true
-                                      }
+                                    name: qsTr("Tiles Shadow Color:")
                                 }
                                 UiButton {
                                     id: oktileShadowColor
                                     text: qsTr("OK")
                                     enabled: tileShadowColorTextField.dirty
                                     Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
-                                    onClicked: { settings.theme_tile_shadow_color = tileShadowColorTextField.text; toast.show(qsTr("Setting saved!")); }
-                                }
-                                ColorDialog {
-                                    id: tileShadowColorDialog
-                                    title: qsTr("Please choose a color")
-                                    onAccepted: {
-                                        tileShadowColorTextField.text = this.color
-                                        visible = false;
-                                    }
-                                    onRejected: visible = false;
+                                    onClicked: { settings.theme_tile_shadow_color = tileShadowColorTextField.value; toast.show(qsTr("Setting saved!")); }
                                 }
                             }
 
-                            RowLayout {
+                            UiSettingsRow {
                                 spacing: 10
                                 Label {
+                                    Layout.columnSpan: parent.stackedRow ? parent.columns : 1
                                     text: qsTr("Statusbar Background Color:")
-                                    wrapMode: window.ui.modern ? Text.WordWrap : window.labelWrap
+                                    wrapMode: Text.Wrap
                                     Layout.fillWidth: true
                                 }
-                                SettingsTextField {
+                                ColorComboBox {
                                       id: statusbarbackgroundColorTextField
                                       savedText: settings.theme_status_bar_background_color
                                       Layout.fillHeight: false
                                       Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
-                                      onActiveFocusChanged: if(this.focus) this.cursorPosition = this.text.length
-                                      onPressed: {
-                                          if(OS_VERSION !== "Android") statusbarbackgroundColorDialog.visible = true
-                                      }
+                                    name: qsTr("Statusbar Background Color:")
                                 }
                                 UiButton {
                                     id: okStatusbarBackgroundColor
                                     text: qsTr("OK")
                                     enabled: statusbarbackgroundColorTextField.dirty
                                     Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
-                                    onClicked: { settings.theme_status_bar_background_color = statusbarbackgroundColorTextField.text; toast.show(qsTr("Setting saved!")); }
-                                }
-                                ColorDialog {
-                                    id: statusbarbackgroundColorDialog
-                                    title: qsTr("Please choose a color")
-                                    onAccepted: {
-                                        statusbarbackgroundColorTextField.text = this.color
-                                        visible = false;
-                                    }
-                                    onRejected: visible = false;
+                                    onClicked: { settings.theme_status_bar_background_color = statusbarbackgroundColorTextField.value; toast.show(qsTr("Setting saved!")); }
                                 }
                             }
 

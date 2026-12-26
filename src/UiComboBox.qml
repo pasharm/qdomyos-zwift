@@ -88,6 +88,13 @@ T.ComboBox {
         return -1
     }
 
+    // ColorComboBox: the colour of the swatch before the text of an item by its raw value, "" - an item with the
+    // sign # instead (a code of one's own). null - no swatches, the list as before
+    property var swatchOf: null
+    readonly property real swatchRoom: swatchOf ? (modern ? 40 : 36) : 0
+    // the room left of the text in the box itself, for its own swatch
+    property real boxInset: 0
+
     // Width of the widest item, measured when the list opens (#5236); with fitWidestItem also when the
     // box is created and when its items or font change
     property real widestItem: 0
@@ -204,6 +211,7 @@ T.ComboBox {
         width: ListView.view.width
         // Modern: exactly the height the list is cut by (itemHeight, whole pixels of the text)
         height: control.modern ? control.itemHeight : implicitHeight
+        leftPadding: padding + control.swatchRoom
         text: control.labelFor(control.textRole ? (Array.isArray(control.model) ? modelData[control.textRole] : model[control.textRole]) : modelData)
         // Screen reader: Qt 5.15 gives a MenuItem no accessible action (Qt 6.5 does), so on
         // Android its node is not clickable and a TalkBack touch on an item went to the whole
@@ -229,6 +237,16 @@ T.ComboBox {
                 control.downItemIndex = index
             else if (control.downItemIndex === index)
                 control.downItemIndex = -1
+        }
+
+        // swatchOf: the colour of the item left of its text
+        Loader {
+            active: !!control.swatchOf
+            x: menuItem.padding + (control.modern ? 4 : 0)
+            y: (menuItem.height - height) / 2
+            sourceComponent: ColorSwatch {
+                value: control.swatchOf(control.textAt(index))
+            }
         }
 
         // Material's MenuItem background; modern (Material 3 menu): a rounded block inset from
@@ -317,7 +335,7 @@ T.ComboBox {
 
     contentItem: T.TextField {
         padding: 6
-        leftPadding: control.editable ? 2 : control.mirrored ? 0 : (control.modern ? 16 : 12)
+        leftPadding: (control.editable ? 2 : control.mirrored ? 0 : (control.modern ? 16 : 12)) + control.boxInset
         rightPadding: control.editable ? 2 : control.mirrored ? (control.modern ? 16 : 12) : 0
 
         text: control.editable ? control.editText : control.displayText
@@ -391,7 +409,7 @@ T.ComboBox {
         // As wide as the longest item (long labels were cut off), not narrower than the field
         // and kept inside the window; the height from the item count, the ListView builds its
         // items lazily (#5236)
-        width: Math.min(Math.max(control.width, control.widestItem + 32 + leftPadding + rightPadding),
+        width: Math.min(Math.max(control.width, control.widestItem + 32 + control.swatchRoom + leftPadding + rightPadding),
                         control.Window.width - leftMargin - rightMargin)
         height: {
             var room = control.Window.height - topMargin - bottomMargin

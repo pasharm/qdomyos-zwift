@@ -50,6 +50,69 @@
     </message>
 </context>
 <context>
+    <name>ColorComboBox</name>
+    <message>
+        <source>Other color…</source>
+        <translation>Друг цвят…</translation>
+    </message>
+    <message>
+        <source>White</source>
+        <translation>Бяло</translation>
+    </message>
+    <message>
+        <source>Grey</source>
+        <translation>Сиво</translation>
+    </message>
+    <message>
+        <source>Black</source>
+        <translation>Черно</translation>
+    </message>
+    <message>
+        <source>Gold</source>
+        <translation>Златисто</translation>
+    </message>
+    <message>
+        <source>Orange</source>
+        <translation>Оранжево</translation>
+    </message>
+    <message>
+        <source>Dark orange</source>
+        <translation>Тъмнооранжево</translation>
+    </message>
+    <message>
+        <source>Orange red</source>
+        <translation>Оранжево-червено</translation>
+    </message>
+    <message>
+        <source>Red</source>
+        <translation>Червено</translation>
+    </message>
+    <message>
+        <source>Pink</source>
+        <translation>Розово</translation>
+    </message>
+    <message>
+        <source>Purple</source>
+        <translation>Лилаво</translation>
+    </message>
+    <message>
+        <source>Blue</source>
+        <translation>Синьо</translation>
+    </message>
+    <message>
+        <source>Turquoise</source>
+        <translation>Тюркоазено</translation>
+    </message>
+    <message>
+        <source>Lime green</source>
+        <translation>Лаймовозелено</translation>
+    </message>
+    <message>
+        <source>color code</source>
+        <translation>код на цвета</translation>
+    </message>
+</context>
+<context>
     <name>ConsoleTypeHint</name>
     <message>
         <source>%1 says it is a bike or an elliptical, not a treadmill. Which one is it?</source>
