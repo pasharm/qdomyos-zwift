@@ -50,6 +50,69 @@
     </message>
 </context>
 <context>
+    <name>ColorComboBox</name>
+    <message>
+        <source>Other color…</source>
+        <translation>Druga barva…</translation>
+    </message>
+    <message>
+        <source>White</source>
+        <translation>Bela</translation>
+    </message>
+    <message>
+        <source>Grey</source>
+        <translation>Siva</translation>
+    </message>
+    <message>
+        <source>Black</source>
+        <translation>Črna</translation>
+    </message>
+    <message>
+        <source>Gold</source>
+        <translation>Zlata</translation>
+    </message>
+    <message>
+        <source>Orange</source>
+        <translation>Oranžna</translation>
+    </message>
+    <message>
+        <source>Dark orange</source>
+        <translation>Temno oranžna</translation>
+    </message>
+    <message>
+        <source>Orange red</source>
+        <translation>Oranžno rdeča</translation>
+    </message>
+    <message>
+        <source>Red</source>
+        <translation>Rdeča</translation>
+    </message>
+    <message>
+        <source>Pink</source>
+        <translation>Rožnata</translation>
+    </message>
+    <message>
+        <source>Purple</source>
+        <translation>Vijolična</translation>
+    </message>
+    <message>
+        <source>Blue</source>
+        <translation>Modra</translation>
+    </message>
+    <message>
+        <source>Turquoise</source>
+        <translation>Turkizna</translation>
+    </message>
+    <message>
+        <source>Lime green</source>
+        <translation>Limetno zelena</translation>
+    </message>
+    <message>
+        <source>color code</source>
+        <translation>koda barve</translation>
+    </message>
+</context>
+<context>
     <name>ConsoleTypeHint</name>
     <message>
         <source>%1 says it is a bike or an elliptical, not a treadmill. Which one is it?</source>

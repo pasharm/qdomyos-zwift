@@ -1,6 +1,5 @@
 import QtQuick 2.7
 import QtQml 2.15
-import QtQuick.Dialogs 1.0
 import QtQuick.Layouts 1.3
 import QtQuick.Controls 2.15
 import QtQuick.Controls.Material 2.0
@@ -2406,41 +2405,28 @@ ScrollView {
                         onClicked: {settings.tile_preset_resistance_1_label = presetResistance1LabelTextField.displayText; toast.show(qsTr("Setting saved!")); }
                     }
                 }
-					 RowLayout {
+					 UiSettingsRow {
 					     Label {
+						      Layout.columnSpan: parent.stackedRow ? parent.columns : 1
 						      id: labelPresetResistance1Color
 								text: qsTr("Color:")
 								wrapMode: window.ui.modern ? Text.WordWrap : window.labelWrap
 								Layout.fillWidth: true
-								horizontalAlignment: Text.AlignRight
+								horizontalAlignment: parent.stackedRow ? Text.AlignLeft : Text.AlignRight
 								}
-						  ColorDialog {
-						      id: colorPresetResistance1
-								title: qsTr("Please choose a color")
-								onAccepted: {
-								    presetResistance1ColorTextField.text = colorPresetResistance1.color
-									}
-								onRejected: {
-
-                        }
-						  }
-						  SettingsTextField {
+						  ColorComboBox {
 						      id: presetResistance1ColorTextField
-						      Accessible.name: presetResistance1EnabledAccordion.title + ", " + labelPresetResistance1Color.text + " " + text
+						      name: presetResistance1EnabledAccordion.title + ", " + labelPresetResistance1Color.text
 								savedText: settings.tile_preset_resistance_1_color
 								Layout.fillHeight: false
 								Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
-								onActiveFocusChanged: if(this.focus) this.cursorPosition = this.text.length
-								onPressed: {
-                                    if(OS_VERSION !== "Android") colorPresetResistance1.visible = true
-								}
 						  }
 						  UiButton {
 						      id: okPresetResistance1ColorButton
 								text: qsTr("OK")
 								enabled: presetResistance1ColorTextField.dirty
 								Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
-								onClicked: {settings.tile_preset_resistance_1_color = presetResistance1ColorTextField.displayText; toast.show(qsTr("Setting saved!")); }
+								onClicked: {settings.tile_preset_resistance_1_color = presetResistance1ColorTextField.value; toast.show(qsTr("Setting saved!")); }
 						  }
 					 }
             }
@@ -2528,41 +2514,28 @@ ScrollView {
                         onClicked: {settings.tile_preset_resistance_2_label = presetResistance2LabelTextField.displayText; toast.show(qsTr("Setting saved!")); }
                     }
                 }
-					 RowLayout {
+					 UiSettingsRow {
 					     Label {
+						      Layout.columnSpan: parent.stackedRow ? parent.columns : 1
 						      id: labelPresetResistance2Color
 								text: qsTr("Color:")
 								wrapMode: window.ui.modern ? Text.WordWrap : window.labelWrap
 								Layout.fillWidth: true
-								horizontalAlignment: Text.AlignRight
+								horizontalAlignment: parent.stackedRow ? Text.AlignLeft : Text.AlignRight
 								}
-						  ColorDialog {
-						      id: colorPresetResistance2
-								title: qsTr("Please choose a color")
-								onAccepted: {
-								    presetResistance2ColorTextField.text = colorPresetResistance2.color
-									}
-								onRejected: {
-
-                        }
-						  }
-						  SettingsTextField {
+						  ColorComboBox {
 						      id: presetResistance2ColorTextField
-						      Accessible.name: presetResistance2EnabledAccordion.title + ", " + labelPresetResistance2Color.text + " " + text
+						      name: presetResistance2EnabledAccordion.title + ", " + labelPresetResistance2Color.text
 								savedText: settings.tile_preset_resistance_2_color
 								Layout.fillHeight: false
 								Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
-								onActiveFocusChanged: if(this.focus) this.cursorPosition = this.text.length
-								onPressed: {
-                                    if(OS_VERSION !== "Android") colorPresetResistance2.visible = true
-								}
 						  }
 						  UiButton {
 						      id: okPresetResistance2ColorButton
 								text: qsTr("OK")
 								enabled: presetResistance2ColorTextField.dirty
 								Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
-								onClicked: {settings.tile_preset_resistance_2_color = presetResistance2ColorTextField.displayText; toast.show(qsTr("Setting saved!")); }
+								onClicked: {settings.tile_preset_resistance_2_color = presetResistance2ColorTextField.value; toast.show(qsTr("Setting saved!")); }
 						  }
 					 }
             }
@@ -2650,41 +2623,28 @@ ScrollView {
                         onClicked: {settings.tile_preset_resistance_3_label = presetResistance3LabelTextField.displayText; toast.show(qsTr("Setting saved!")); }
                     }
                 }
-					 RowLayout {
+					 UiSettingsRow {
 					     Label {
+						      Layout.columnSpan: parent.stackedRow ? parent.columns : 1
 						      id: labelPresetResistance3Color
 								text: qsTr("Color:")
 								wrapMode: window.ui.modern ? Text.WordWrap : window.labelWrap
 								Layout.fillWidth: true
-								horizontalAlignment: Text.AlignRight
+								horizontalAlignment: parent.stackedRow ? Text.AlignLeft : Text.AlignRight
 								}
-						  ColorDialog {
-						      id: colorPresetResistance3
-								title: qsTr("Please choose a color")
-								onAccepted: {
-								    presetResistance3ColorTextField.text = colorPresetResistance3.color
-									}
-								onRejected: {
-
-                        }
-						  }
-						  SettingsTextField {
+						  ColorComboBox {
 						      id: presetResistance3ColorTextField
-						      Accessible.name: presetResistance3EnabledAccordion.title + ", " + labelPresetResistance3Color.text + " " + text
+						      name: presetResistance3EnabledAccordion.title + ", " + labelPresetResistance3Color.text
 								savedText: settings.tile_preset_resistance_3_color
 								Layout.fillHeight: false
 								Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
-								onActiveFocusChanged: if(this.focus) this.cursorPosition = this.text.length
-								onPressed: {
-                                    if(OS_VERSION !== "Android") colorPresetResistance3.visible = true
-								}
 						  }
 						  UiButton {
 						      id: okPresetResistance3ColorButton
 								text: qsTr("OK")
 								enabled: presetResistance3ColorTextField.dirty
 								Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
-								onClicked: {settings.tile_preset_resistance_3_color = presetResistance3ColorTextField.displayText; toast.show(qsTr("Setting saved!")); }
+								onClicked: {settings.tile_preset_resistance_3_color = presetResistance3ColorTextField.value; toast.show(qsTr("Setting saved!")); }
 						  }
 					 }
             }
@@ -2772,41 +2732,28 @@ ScrollView {
                         onClicked: {settings.tile_preset_resistance_4_label = presetResistance4LabelTextField.displayText; toast.show(qsTr("Setting saved!")); }
                     }
                 }
-					 RowLayout {
+					 UiSettingsRow {
 					     Label {
+						      Layout.columnSpan: parent.stackedRow ? parent.columns : 1
 						      id: labelPresetResistance4Color
 								text: qsTr("Color:")
 								wrapMode: window.ui.modern ? Text.WordWrap : window.labelWrap
 								Layout.fillWidth: true
-								horizontalAlignment: Text.AlignRight
+								horizontalAlignment: parent.stackedRow ? Text.AlignLeft : Text.AlignRight
 								}
-						  ColorDialog {
-						      id: colorPresetResistance4
-								title: qsTr("Please choose a color")
-								onAccepted: {
-								    presetResistance4ColorTextField.text = colorPresetResistance4.color
-									}
-								onRejected: {
-
-                        }
-						  }
-						  SettingsTextField {
+						  ColorComboBox {
 						      id: presetResistance4ColorTextField
-						      Accessible.name: presetResistance4EnabledAccordion.title + ", " + labelPresetResistance4Color.text + " " + text
+						      name: presetResistance4EnabledAccordion.title + ", " + labelPresetResistance4Color.text
 								savedText: settings.tile_preset_resistance_4_color
 								Layout.fillHeight: false
 								Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
-								onActiveFocusChanged: if(this.focus) this.cursorPosition = this.text.length
-								onPressed: {
-                                    if(OS_VERSION !== "Android") colorPresetResistance4.visible = true
-								}
 						  }
 						  UiButton {
 						      id: okPresetResistance4ColorButton
 								text: qsTr("OK")
 								enabled: presetResistance4ColorTextField.dirty
 								Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
-								onClicked: {settings.tile_preset_resistance_4_color = presetResistance4ColorTextField.displayText; toast.show(qsTr("Setting saved!")); }
+								onClicked: {settings.tile_preset_resistance_4_color = presetResistance4ColorTextField.value; toast.show(qsTr("Setting saved!")); }
 						  }
 					 }
             }
@@ -2894,41 +2841,28 @@ ScrollView {
                         onClicked: {settings.tile_preset_resistance_5_label = presetResistance5LabelTextField.displayText; toast.show(qsTr("Setting saved!")); }
                     }
                 }
-					 RowLayout {
+					 UiSettingsRow {
 					     Label {
+						      Layout.columnSpan: parent.stackedRow ? parent.columns : 1
 						      id: labelPresetResistance5Color
 								text: qsTr("Color:")
 								wrapMode: window.ui.modern ? Text.WordWrap : window.labelWrap
 								Layout.fillWidth: true
-								horizontalAlignment: Text.AlignRight
+								horizontalAlignment: parent.stackedRow ? Text.AlignLeft : Text.AlignRight
 								}
-						  ColorDialog {
-						      id: colorPresetResistance5
-								title: qsTr("Please choose a color")
-								onAccepted: {
-								    presetResistance5ColorTextField.text = colorPresetResistance5.color
-									}
-								onRejected: {
-
-                        }
-						  }
-						  SettingsTextField {
+						  ColorComboBox {
 						      id: presetResistance5ColorTextField
-						      Accessible.name: presetResistance5EnabledAccordion.title + ", " + labelPresetResistance5Color.text + " " + text
+						      name: presetResistance5EnabledAccordion.title + ", " + labelPresetResistance5Color.text
 								savedText: settings.tile_preset_resistance_5_color
 								Layout.fillHeight: false
 								Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
-								onActiveFocusChanged: if(this.focus) this.cursorPosition = this.text.length
-								onPressed: {
-                                    if(OS_VERSION !== "Android") colorPresetResistance5.visible = true
-								}
 						  }
 						  UiButton {
 						      id: okPresetResistance5ColorButton
 								text: qsTr("OK")
 								enabled: presetResistance5ColorTextField.dirty
 								Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
-								onClicked: {settings.tile_preset_resistance_5_color = presetResistance5ColorTextField.displayText; toast.show(qsTr("Setting saved!")); }
+								onClicked: {settings.tile_preset_resistance_5_color = presetResistance5ColorTextField.value; toast.show(qsTr("Setting saved!")); }
 						  }
 					 }
             }
@@ -3020,41 +2954,28 @@ ScrollView {
                         onClicked: {settings.tile_preset_speed_1_label = presetSpeed1LabelTextField.displayText; toast.show(qsTr("Setting saved!")); }
                     }
                 }
-					 RowLayout {
+					 UiSettingsRow {
 					     Label {
+						      Layout.columnSpan: parent.stackedRow ? parent.columns : 1
 						      id: labelPresetSpeed1Color
 								text: qsTr("Color:")
 								wrapMode: window.ui.modern ? Text.WordWrap : window.labelWrap
 								Layout.fillWidth: true
-								horizontalAlignment: Text.AlignRight
+								horizontalAlignment: parent.stackedRow ? Text.AlignLeft : Text.AlignRight
 								}
-						  ColorDialog {
-						      id: colorPresetSpeed1
-								title: qsTr("Please choose a color")
-								onAccepted: {
-								    presetSpeed1ColorTextField.text = colorPresetSpeed1.color
-									}
-								onRejected: {
-
-                        }
-						  }
-						  SettingsTextField {
+						  ColorComboBox {
 						      id: presetSpeed1ColorTextField
-						      Accessible.name: presetSpeed1EnabledAccordion.title + ", " + labelPresetSpeed1Color.text + " " + text
+						      name: presetSpeed1EnabledAccordion.title + ", " + labelPresetSpeed1Color.text
 								savedText: settings.tile_preset_speed_1_color
 								Layout.fillHeight: false
 								Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
-								onActiveFocusChanged: if(this.focus) this.cursorPosition = this.text.length
-								onPressed: {
-                                    if(OS_VERSION !== "Android") colorPresetSpeed1.visible = true
-								}
 						  }
 						  UiButton {
 						      id: okPresetSpeed1ColorButton
 								text: qsTr("OK")
 								enabled: presetSpeed1ColorTextField.dirty
 								Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
-								onClicked: {settings.tile_preset_speed_1_color = presetSpeed1ColorTextField.displayText; toast.show(qsTr("Setting saved!")); }
+								onClicked: {settings.tile_preset_speed_1_color = presetSpeed1ColorTextField.value; toast.show(qsTr("Setting saved!")); }
 						  }
 					 }
             }
@@ -3146,41 +3067,28 @@ ScrollView {
                         onClicked: {settings.tile_preset_speed_2_label = presetSpeed2LabelTextField.displayText; toast.show(qsTr("Setting saved!")); }
                     }
                 }
-					 RowLayout {
+					 UiSettingsRow {
 					     Label {
+						      Layout.columnSpan: parent.stackedRow ? parent.columns : 1
 						      id: labelPresetSpeed2Color
 								text: qsTr("Color:")
 								wrapMode: window.ui.modern ? Text.WordWrap : window.labelWrap
 								Layout.fillWidth: true
-								horizontalAlignment: Text.AlignRight
+								horizontalAlignment: parent.stackedRow ? Text.AlignLeft : Text.AlignRight
 								}
-						  ColorDialog {
-						      id: colorPresetSpeed2
-								title: qsTr("Please choose a color")
-								onAccepted: {
-								    presetSpeed2ColorTextField.text = colorPresetSpeed2.color
-									}
-								onRejected: {
-
-                        }
-						  }
-						  SettingsTextField {
+						  ColorComboBox {
 						      id: presetSpeed2ColorTextField
-						      Accessible.name: presetSpeed2EnabledAccordion.title + ", " + labelPresetSpeed2Color.text + " " + text
+						      name: presetSpeed2EnabledAccordion.title + ", " + labelPresetSpeed2Color.text
 								savedText: settings.tile_preset_speed_2_color
 								Layout.fillHeight: false
 								Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
-								onActiveFocusChanged: if(this.focus) this.cursorPosition = this.text.length
-								onPressed: {
-                                    if(OS_VERSION !== "Android") colorPresetSpeed2.visible = true
-								}
 						  }
 						  UiButton {
 						      id: okPresetSpeed2ColorButton
 								text: qsTr("OK")
 								enabled: presetSpeed2ColorTextField.dirty
 								Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
-								onClicked: {settings.tile_preset_speed_2_color = presetSpeed2ColorTextField.displayText; toast.show(qsTr("Setting saved!")); }
+								onClicked: {settings.tile_preset_speed_2_color = presetSpeed2ColorTextField.value; toast.show(qsTr("Setting saved!")); }
 						  }
 					 }
             }
@@ -3272,41 +3180,28 @@ ScrollView {
                         onClicked: {settings.tile_preset_speed_3_label = presetSpeed3LabelTextField.displayText; toast.show(qsTr("Setting saved!")); }
                     }
                 }
-					 RowLayout {
+					 UiSettingsRow {
 					     Label {
+						      Layout.columnSpan: parent.stackedRow ? parent.columns : 1
 						      id: labelPresetSpeed3Color
 								text: qsTr("Color:")
 								wrapMode: window.ui.modern ? Text.WordWrap : window.labelWrap
 								Layout.fillWidth: true
-								horizontalAlignment: Text.AlignRight
+								horizontalAlignment: parent.stackedRow ? Text.AlignLeft : Text.AlignRight
 								}
-						  ColorDialog {
-						      id: colorPresetSpeed3
-								title: qsTr("Please choose a color")
-								onAccepted: {
-								    presetSpeed3ColorTextField.text = colorPresetSpeed3.color
-									}
-								onRejected: {
-
-                        }
-						  }
-						  SettingsTextField {
+						  ColorComboBox {
 						      id: presetSpeed3ColorTextField
-						      Accessible.name: presetSpeed3EnabledAccordion.title + ", " + labelPresetSpeed3Color.text + " " + text
+						      name: presetSpeed3EnabledAccordion.title + ", " + labelPresetSpeed3Color.text
 								savedText: settings.tile_preset_speed_3_color
 								Layout.fillHeight: false
 								Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
-								onActiveFocusChanged: if(this.focus) this.cursorPosition = this.text.length
-								onPressed: {
-                                    if(OS_VERSION !== "Android") colorPresetSpeed3.visible = true
-								}
 						  }
 						  UiButton {
 						      id: okPresetSpeed3ColorButton
 								text: qsTr("OK")
 								enabled: presetSpeed3ColorTextField.dirty
 								Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
-								onClicked: {settings.tile_preset_speed_3_color = presetSpeed3ColorTextField.displayText; toast.show(qsTr("Setting saved!")); }
+								onClicked: {settings.tile_preset_speed_3_color = presetSpeed3ColorTextField.value; toast.show(qsTr("Setting saved!")); }
 						  }
 					 }
             }
@@ -3398,41 +3293,28 @@ ScrollView {
                         onClicked: {settings.tile_preset_speed_4_label = presetSpeed4LabelTextField.displayText; toast.show(qsTr("Setting saved!")); }
                     }
                 }
-					 RowLayout {
+					 UiSettingsRow {
 					     Label {
+						      Layout.columnSpan: parent.stackedRow ? parent.columns : 1
 						      id: labelPresetSpeed4Color
 								text: qsTr("Color:")
 								wrapMode: window.ui.modern ? Text.WordWrap : window.labelWrap
 								Layout.fillWidth: true
-								horizontalAlignment: Text.AlignRight
+								horizontalAlignment: parent.stackedRow ? Text.AlignLeft : Text.AlignRight
 								}
-						  ColorDialog {
-						      id: colorPresetSpeed4
-								title: qsTr("Please choose a color")
-								onAccepted: {
-								    presetSpeed4ColorTextField.text = colorPresetSpeed4.color
-									}
-								onRejected: {
-
-                        }
-						  }
-						  SettingsTextField {
+						  ColorComboBox {
 						      id: presetSpeed4ColorTextField
-						      Accessible.name: presetSpeed4EnabledAccordion.title + ", " + labelPresetSpeed4Color.text + " " + text
+						      name: presetSpeed4EnabledAccordion.title + ", " + labelPresetSpeed4Color.text
 								savedText: settings.tile_preset_speed_4_color
 								Layout.fillHeight: false
 								Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
-								onActiveFocusChanged: if(this.focus) this.cursorPosition = this.text.length
-								onPressed: {
-                                    if(OS_VERSION !== "Android") colorPresetSpeed4.visible = true
-								}
 						  }
 						  UiButton {
 						      id: okPresetSpeed4ColorButton
 								text: qsTr("OK")
 								enabled: presetSpeed4ColorTextField.dirty
 								Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
-								onClicked: {settings.tile_preset_speed_4_color = presetSpeed4ColorTextField.displayText; toast.show(qsTr("Setting saved!")); }
+								onClicked: {settings.tile_preset_speed_4_color = presetSpeed4ColorTextField.value; toast.show(qsTr("Setting saved!")); }
 						  }
 					 }
             }
@@ -3524,41 +3406,28 @@ ScrollView {
                         onClicked: {settings.tile_preset_speed_5_label = presetSpeed5LabelTextField.displayText; toast.show(qsTr("Setting saved!")); }
                     }
                 }
-					 RowLayout {
+					 UiSettingsRow {
 					     Label {
+						      Layout.columnSpan: parent.stackedRow ? parent.columns : 1
 						      id: labelPresetSpeed5Color
 								text: qsTr("Color:")
 								wrapMode: window.ui.modern ? Text.WordWrap : window.labelWrap
 								Layout.fillWidth: true
-								horizontalAlignment: Text.AlignRight
+								horizontalAlignment: parent.stackedRow ? Text.AlignLeft : Text.AlignRight
 								}
-						  ColorDialog {
-						      id: colorPresetSpeed5
-								title: qsTr("Please choose a color")
-								onAccepted: {
-								    presetSpeed5ColorTextField.text = colorPresetSpeed5.color
-									}
-								onRejected: {
-
-                        }
-						  }
-						  SettingsTextField {
+						  ColorComboBox {
 						      id: presetSpeed5ColorTextField
-						      Accessible.name: presetSpeed5EnabledAccordion.title + ", " + labelPresetSpeed5Color.text + " " + text
+						      name: presetSpeed5EnabledAccordion.title + ", " + labelPresetSpeed5Color.text
 								savedText: settings.tile_preset_speed_5_color
 								Layout.fillHeight: false
 								Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
-								onActiveFocusChanged: if(this.focus) this.cursorPosition = this.text.length
-								onPressed: {
-                                    if(OS_VERSION !== "Android") colorPresetSpeed5.visible = true
-								}
 						  }
 						  UiButton {
 						      id: okPresetSpeed5ColorButton
 								text: qsTr("OK")
 								enabled: presetSpeed5ColorTextField.dirty
 								Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
-								onClicked: {settings.tile_preset_speed_5_color = presetSpeed5ColorTextField.displayText; toast.show(qsTr("Setting saved!")); }
+								onClicked: {settings.tile_preset_speed_5_color = presetSpeed5ColorTextField.value; toast.show(qsTr("Setting saved!")); }
 						  }
 					 }
             }
@@ -3646,41 +3515,28 @@ ScrollView {
                         onClicked: {settings.tile_preset_inclination_1_label = presetInclination1LabelTextField.displayText; toast.show(qsTr("Setting saved!")); }
                     }
                 }
-					 RowLayout {
+					 UiSettingsRow {
 					     Label {
+						      Layout.columnSpan: parent.stackedRow ? parent.columns : 1
 						      id: labelPresetInclination1Color
 								text: qsTr("Color:")
 								wrapMode: window.ui.modern ? Text.WordWrap : window.labelWrap
 								Layout.fillWidth: true
-								horizontalAlignment: Text.AlignRight
+								horizontalAlignment: parent.stackedRow ? Text.AlignLeft : Text.AlignRight
 								}
-						  ColorDialog {
-						      id: colorPresetInclination1
-								title: qsTr("Please choose a color")
-								onAccepted: {
-								    presetInclination1ColorTextField.text = colorPresetInclination1.color
-									}
-								onRejected: {
-
-                        }
-						  }
-						  SettingsTextField {
+						  ColorComboBox {
 						      id: presetInclination1ColorTextField
-						      Accessible.name: presetInclination1EnabledAccordion.title + ", " + labelPresetInclination1Color.text + " " + text
+						      name: presetInclination1EnabledAccordion.title + ", " + labelPresetInclination1Color.text
 								savedText: settings.tile_preset_inclination_1_color
 								Layout.fillHeight: false
 								Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
-								onActiveFocusChanged: if(this.focus) this.cursorPosition = this.text.length
-								onPressed: {
-                                    if(OS_VERSION !== "Android") colorPresetInclination1.visible = true
-								}
 						  }
 						  UiButton {
 						      id: okPresetInclination1ColorButton
 								text: qsTr("OK")
 								enabled: presetInclination1ColorTextField.dirty
 								Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
-								onClicked: {settings.tile_preset_inclination_1_color = presetInclination1ColorTextField.displayText; toast.show(qsTr("Setting saved!")); }
+								onClicked: {settings.tile_preset_inclination_1_color = presetInclination1ColorTextField.value; toast.show(qsTr("Setting saved!")); }
 						  }
 					 }
             }
@@ -3769,41 +3625,28 @@ ScrollView {
                     }
                 }
             }
-				RowLayout {
+				UiSettingsRow {
 				    Label {
+					     Layout.columnSpan: parent.stackedRow ? parent.columns : 1
 					     id: labelPresetInclination2Color
 						  text: qsTr("Color:")
 						  wrapMode: window.ui.modern ? Text.WordWrap : window.labelWrap
 						  Layout.fillWidth: true
-						  horizontalAlignment: Text.AlignRight
+						  horizontalAlignment: parent.stackedRow ? Text.AlignLeft : Text.AlignRight
 						  }
-						ColorDialog {
-						  id: colorPresetInclination2
-						  title: qsTr("Please choose a color")
-						  onAccepted: {
-						      presetInclination2ColorTextField.text = colorPresetInclination2.color
-							  }
-						  onRejected: {
-
-                    }
-						}
-					 SettingsTextField {
+					 ColorComboBox {
 					     id: presetInclination2ColorTextField
-					     Accessible.name: presetInclination2EnabledAccordion.title + ", " + labelPresetInclination2Color.text + " " + text
+					     name: presetInclination2EnabledAccordion.title + ", " + labelPresetInclination2Color.text
 						  savedText: settings.tile_preset_inclination_2_color
 						  Layout.fillHeight: false
 						  Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
-						  onActiveFocusChanged: if(this.focus) this.cursorPosition = this.text.length
-						  onPressed: {
-                              if(OS_VERSION !== "Android") colorPresetInclination2.visible = true
-						  }
 						}
 					 UiButton {
 					     id: okPresetInclination2ColorButton
 						  text: qsTr("OK")
 						  enabled: presetInclination2ColorTextField.dirty
 						  Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
-						  onClicked: {settings.tile_preset_inclination_2_color = presetInclination2ColorTextField.displayText; toast.show(qsTr("Setting saved!")); }
+						  onClicked: {settings.tile_preset_inclination_2_color = presetInclination2ColorTextField.value; toast.show(qsTr("Setting saved!")); }
 						}
 					}
         }
@@ -3890,41 +3733,28 @@ ScrollView {
                         onClicked: {settings.tile_preset_inclination_3_label = presetInclination3LabelTextField.displayText; toast.show(qsTr("Setting saved!")); }
                     }
                 }
-					 RowLayout {
+					 UiSettingsRow {
 					     Label {
+						      Layout.columnSpan: parent.stackedRow ? parent.columns : 1
 						      id: labelPresetInclination3Color
 								text: qsTr("Color:")
 								wrapMode: window.ui.modern ? Text.WordWrap : window.labelWrap
 								Layout.fillWidth: true
-								horizontalAlignment: Text.AlignRight
+								horizontalAlignment: parent.stackedRow ? Text.AlignLeft : Text.AlignRight
 								}
-						  ColorDialog {
-						      id: colorPresetInclination3
-								title: qsTr("Please choose a color")
-								onAccepted: {
-								    presetInclination3ColorTextField.text = colorPresetInclination3.color
-									}
-								onRejected: {
-
-                        }
-						  }
-						  SettingsTextField {
+						  ColorComboBox {
 						      id: presetInclination3ColorTextField
-						      Accessible.name: presetInclination3EnabledAccordion.title + ", " + labelPresetInclination3Color.text + " " + text
+						      name: presetInclination3EnabledAccordion.title + ", " + labelPresetInclination3Color.text
 								savedText: settings.tile_preset_inclination_3_color
 								Layout.fillHeight: false
 								Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
-								onActiveFocusChanged: if(this.focus) this.cursorPosition = this.text.length
-								onPressed: {
-                                    if(OS_VERSION !== "Android") colorPresetInclination3.visible = true
-								}
 						  }
 						  UiButton {
 						      id: okPresetInclination3ColorButton
 								text: qsTr("OK")
 								enabled: presetInclination3ColorTextField.dirty
 								Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
-								onClicked: {settings.tile_preset_inclination_3_color = presetInclination3ColorTextField.displayText; toast.show(qsTr("Setting saved!")); }
+								onClicked: {settings.tile_preset_inclination_3_color = presetInclination3ColorTextField.value; toast.show(qsTr("Setting saved!")); }
 						  }
 					 }
             }
@@ -4012,41 +3842,28 @@ ScrollView {
                         onClicked: {settings.tile_preset_inclination_4_label = presetInclination4LabelTextField.displayText; toast.show(qsTr("Setting saved!")); }
                     }
 						}
-					 RowLayout {
+					 UiSettingsRow {
 					     Label {
+						      Layout.columnSpan: parent.stackedRow ? parent.columns : 1
 						      id: labelPresetInclination4Color
 								text: qsTr("Color:")
 								wrapMode: window.ui.modern ? Text.WordWrap : window.labelWrap
 								Layout.fillWidth: true
-								horizontalAlignment: Text.AlignRight
+								horizontalAlignment: parent.stackedRow ? Text.AlignLeft : Text.AlignRight
 								}
-						  ColorDialog {
-						      id: colorPresetInclination4
-								title: qsTr("Please choose a color")
-								onAccepted: {
-								    presetInclination4ColorTextField.text = colorPresetInclination4.color
-									}
-								onRejected: {
-
-                        }
-						  }
-						  SettingsTextField {
+						  ColorComboBox {
 						      id: presetInclination4ColorTextField
-						      Accessible.name: presetInclination4EnabledAccordion.title + ", " + labelPresetInclination4Color.text + " " + text
+						      name: presetInclination4EnabledAccordion.title + ", " + labelPresetInclination4Color.text
 								savedText: settings.tile_preset_inclination_4_color
 								Layout.fillHeight: false
 								Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
-								onActiveFocusChanged: if(this.focus) this.cursorPosition = this.text.length
-								onPressed: {
-                                    if(OS_VERSION !== "Android") colorPresetInclination4.visible = true
-								}
 						  }
 						  UiButton {
 						      id: okPresetInclination4ColorButton
 								text: qsTr("OK")
 								enabled: presetInclination4ColorTextField.dirty
 								Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
-								onClicked: {settings.tile_preset_inclination_4_color = presetInclination4ColorTextField.displayText; toast.show(qsTr("Setting saved!")); }
+								onClicked: {settings.tile_preset_inclination_4_color = presetInclination4ColorTextField.value; toast.show(qsTr("Setting saved!")); }
 						  }
 					 }
             }
@@ -4134,41 +3951,28 @@ ScrollView {
                         onClicked: {settings.tile_preset_inclination_5_label = presetInclination5LabelTextField.displayText; toast.show(qsTr("Setting saved!")); }
                     }
                 }
-					 RowLayout {
+					 UiSettingsRow {
 					     Label {
+						      Layout.columnSpan: parent.stackedRow ? parent.columns : 1
 						      id: labelPresetInclination5Color
 								text: qsTr("Color:")
 								wrapMode: window.ui.modern ? Text.WordWrap : window.labelWrap
 								Layout.fillWidth: true
-								horizontalAlignment: Text.AlignRight
+								horizontalAlignment: parent.stackedRow ? Text.AlignLeft : Text.AlignRight
 								}
-						  ColorDialog {
-						      id: colorPresetInclination5
-								title: qsTr("Please choose a color")
-								onAccepted: {
-								    presetInclination5ColorTextField.text = colorPresetInclination5.color
-									}
-								onRejected: {
-
-                        }
-						  }
-						  SettingsTextField {
+						  ColorComboBox {
 						      id: presetInclination5ColorTextField
-						      Accessible.name: presetInclination5EnabledAccordion.title + ", " + labelPresetInclination5Color.text + " " + text
+						      name: presetInclination5EnabledAccordion.title + ", " + labelPresetInclination5Color.text
 								savedText: settings.tile_preset_inclination_5_color
 								Layout.fillHeight: false
 								Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
-								onActiveFocusChanged: if(this.focus) this.cursorPosition = this.text.length
-								onPressed: {
-                                    if(OS_VERSION !== "Android") colorPresetInclination5.visible = true
-								}
 						  }
 						  UiButton {
 						      id: okPresetInclination5ColorButton
 								text: qsTr("OK")
 								enabled: presetInclination5ColorTextField.dirty
 								Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
-								onClicked: {settings.tile_preset_inclination_5_color = presetInclination5ColorTextField.displayText; toast.show(qsTr("Setting saved!")); }
+								onClicked: {settings.tile_preset_inclination_5_color = presetInclination5ColorTextField.value; toast.show(qsTr("Setting saved!")); }
 						  }
 					 }
             }
@@ -4249,39 +4053,28 @@ ScrollView {
                         onClicked: {settings.tile_preset_powerzone_1_label = presetPowerZone1Label.text; toast.show(qsTr("Setting saved!")); }
                     }
                 }
-                RowLayout {
+                UiSettingsRow {
                     Label {
+                        Layout.columnSpan: parent.stackedRow ? parent.columns : 1
                         id: labelPresetPowerzone1Color
                         text: qsTr("Color:")
                         wrapMode: window.ui.modern ? Text.WordWrap : Text.NoWrap
                         Layout.fillWidth: true
-                        horizontalAlignment: Text.AlignRight
+                        horizontalAlignment: parent.stackedRow ? Text.AlignLeft : Text.AlignRight
                     }
-                    ColorDialog {
-                        id: colorPresetPowerzone1
-                        title: qsTr("Please choose a color")
-                        onAccepted: {
-                            presetPowerzone1ColorTextField.text = colorPresetPowerzone1.color
-                        }
-                        onRejected: {}
-                    }
-                    SettingsTextField {
+                    ColorComboBox {
                         id: presetPowerzone1ColorTextField
-                        Accessible.name: presetPowerZone1EnabledAccordion.title + ", " + labelPresetPowerzone1Color.text + " " + text
+                        name: presetPowerZone1EnabledAccordion.title + ", " + labelPresetPowerzone1Color.text
                         savedText: settings.tile_preset_powerzone_1_color
                         Layout.fillHeight: false
                         Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
-                        onActiveFocusChanged: if(this.focus) this.cursorPosition = this.text.length
-                        onPressed: {
-                            if(OS_VERSION !== "Android") colorPresetPowerzone1.visible = true
-                        }
                     }
                     UiButton {
                         id: okPresetPowerzone1ColorButton
                         text: qsTr("OK")
                         enabled: presetPowerzone1ColorTextField.dirty
                         Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
-                        onClicked: {settings.tile_preset_powerzone_1_color = presetPowerzone1ColorTextField.displayText; toast.show(qsTr("Setting saved!")); }
+                        onClicked: {settings.tile_preset_powerzone_1_color = presetPowerzone1ColorTextField.value; toast.show(qsTr("Setting saved!")); }
                     }
                 }                
             }
@@ -4363,39 +4156,28 @@ ScrollView {
                         onClicked: {settings.tile_preset_powerzone_2_label = presetPowerZone2Label.text; toast.show(qsTr("Setting saved!")); }
                     }
                 }
-                RowLayout {
+                UiSettingsRow {
                     Label {
+                        Layout.columnSpan: parent.stackedRow ? parent.columns : 1
                         id: labelPresetPowerzone2Color
                         text: qsTr("Color:")
                         wrapMode: window.ui.modern ? Text.WordWrap : Text.NoWrap
                         Layout.fillWidth: true
-                        horizontalAlignment: Text.AlignRight
+                        horizontalAlignment: parent.stackedRow ? Text.AlignLeft : Text.AlignRight
                     }
-                    ColorDialog {
-                        id: colorPresetPowerzone2
-                        title: qsTr("Please choose a color")
-                        onAccepted: {
-                            presetPowerzone2ColorTextField.text = colorPresetPowerzone2.color
-                        }
-                        onRejected: {}
-                    }
-                    SettingsTextField {
+                    ColorComboBox {
                         id: presetPowerzone2ColorTextField
-                        Accessible.name: presetPowerZone2EnabledAccordion.title + ", " + labelPresetPowerzone2Color.text + " " + text
+                        name: presetPowerZone2EnabledAccordion.title + ", " + labelPresetPowerzone2Color.text
                         savedText: settings.tile_preset_powerzone_2_color
                         Layout.fillHeight: false
                         Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
-                        onActiveFocusChanged: if(this.focus) this.cursorPosition = this.text.length
-                        onPressed: {
-                            if(OS_VERSION !== "Android") colorPresetPowerzone2.visible = true
-                        }
                     }
                     UiButton {
                         id: okPresetPowerzone2ColorButton
                         text: qsTr("OK")
                         enabled: presetPowerzone2ColorTextField.dirty
                         Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
-                        onClicked: {settings.tile_preset_powerzone_2_color = presetPowerzone2ColorTextField.displayText; toast.show(qsTr("Setting saved!")); }
+                        onClicked: {settings.tile_preset_powerzone_2_color = presetPowerzone2ColorTextField.value; toast.show(qsTr("Setting saved!")); }
                     }
                 }                
             }
@@ -4477,39 +4259,28 @@ ScrollView {
                         onClicked: {settings.tile_preset_powerzone_3_label = presetPowerZone3Label.text; toast.show(qsTr("Setting saved!")); }
                     }
                 }
-                RowLayout {
+                UiSettingsRow {
                     Label {
+                        Layout.columnSpan: parent.stackedRow ? parent.columns : 1
                         id: labelPresetPowerzone3Color
                         text: qsTr("Color:")
                         wrapMode: window.ui.modern ? Text.WordWrap : Text.NoWrap
                         Layout.fillWidth: true
-                        horizontalAlignment: Text.AlignRight
+                        horizontalAlignment: parent.stackedRow ? Text.AlignLeft : Text.AlignRight
                     }
-                    ColorDialog {
-                        id: colorPresetPowerzone3
-                        title: qsTr("Please choose a color")
-                        onAccepted: {
-                            presetPowerzone3ColorTextField.text = colorPresetPowerzone3.color
-                        }
-                        onRejected: {}
-                    }
-                    SettingsTextField {
+                    ColorComboBox {
                         id: presetPowerzone3ColorTextField
-                        Accessible.name: presetPowerZone3EnabledAccordion.title + ", " + labelPresetPowerzone3Color.text + " " + text
+                        name: presetPowerZone3EnabledAccordion.title + ", " + labelPresetPowerzone3Color.text
                         savedText: settings.tile_preset_powerzone_3_color
                         Layout.fillHeight: false
                         Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
-                        onActiveFocusChanged: if(this.focus) this.cursorPosition = this.text.length
-                        onPressed: {
-                            if(OS_VERSION !== "Android") colorPresetPowerzone3.visible = true
-                        }
                     }
                     UiButton {
                         id: okPresetPowerzone3ColorButton
                         text: qsTr("OK")
                         enabled: presetPowerzone3ColorTextField.dirty
                         Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
-                        onClicked: {settings.tile_preset_powerzone_3_color = presetPowerzone3ColorTextField.displayText; toast.show(qsTr("Setting saved!")); }
+                        onClicked: {settings.tile_preset_powerzone_3_color = presetPowerzone3ColorTextField.value; toast.show(qsTr("Setting saved!")); }
                     }
                 }                
             }
@@ -4591,39 +4362,28 @@ ScrollView {
                         onClicked: {settings.tile_preset_powerzone_4_label = presetPowerZone4Label.text; toast.show(qsTr("Setting saved!")); }
                     }
                 }
-                RowLayout {
+                UiSettingsRow {
                     Label {
+                        Layout.columnSpan: parent.stackedRow ? parent.columns : 1
                         id: labelPresetPowerzone4Color
                         text: qsTr("Color:")
                         wrapMode: window.ui.modern ? Text.WordWrap : Text.NoWrap
                         Layout.fillWidth: true
-                        horizontalAlignment: Text.AlignRight
+                        horizontalAlignment: parent.stackedRow ? Text.AlignLeft : Text.AlignRight
                     }
-                    ColorDialog {
-                        id: colorPresetPowerzone4
-                        title: qsTr("Please choose a color")
-                        onAccepted: {
-                            presetPowerzone4ColorTextField.text = colorPresetPowerzone4.color
-                        }
-                        onRejected: {}
-                    }
-                    SettingsTextField {
+                    ColorComboBox {
                         id: presetPowerzone4ColorTextField
-                        Accessible.name: presetPowerZone4EnabledAccordion.title + ", " + labelPresetPowerzone4Color.text + " " + text
+                        name: presetPowerZone4EnabledAccordion.title + ", " + labelPresetPowerzone4Color.text
                         savedText: settings.tile_preset_powerzone_4_color
                         Layout.fillHeight: false
                         Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
-                        onActiveFocusChanged: if(this.focus) this.cursorPosition = this.text.length
-                        onPressed: {
-                            if(OS_VERSION !== "Android") colorPresetPowerzone4.visible = true
-                        }
                     }
                     UiButton {
                         id: okPresetPowerzone4ColorButton
                         text: qsTr("OK")
                         enabled: presetPowerzone4ColorTextField.dirty
                         Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
-                        onClicked: {settings.tile_preset_powerzone_4_color = presetPowerzone4ColorTextField.displayText; toast.show(qsTr("Setting saved!")); }
+                        onClicked: {settings.tile_preset_powerzone_4_color = presetPowerzone4ColorTextField.value; toast.show(qsTr("Setting saved!")); }
                     }
                 }
             }
@@ -4705,39 +4465,28 @@ ScrollView {
                         onClicked: {settings.tile_preset_powerzone_5_label = presetPowerZone5Label.text; toast.show(qsTr("Setting saved!")); }
                     }
                 }
-                RowLayout {
+                UiSettingsRow {
                     Label {
+                        Layout.columnSpan: parent.stackedRow ? parent.columns : 1
                         id: labelPresetPowerzone5Color
                         text: qsTr("Color:")
                         wrapMode: window.ui.modern ? Text.WordWrap : Text.NoWrap
                         Layout.fillWidth: true
-                        horizontalAlignment: Text.AlignRight
+                        horizontalAlignment: parent.stackedRow ? Text.AlignLeft : Text.AlignRight
                     }
-                    ColorDialog {
-                        id: colorPresetPowerzone5
-                        title: qsTr("Please choose a color")
-                        onAccepted: {
-                            presetPowerzone5ColorTextField.text = colorPresetPowerzone5.color
-                        }
-                        onRejected: {}
-                    }
-                    SettingsTextField {
+                    ColorComboBox {
                         id: presetPowerzone5ColorTextField
-                        Accessible.name: presetPowerZone5EnabledAccordion.title + ", " + labelPresetPowerzone5Color.text + " " + text
+                        name: presetPowerZone5EnabledAccordion.title + ", " + labelPresetPowerzone5Color.text
                         savedText: settings.tile_preset_powerzone_5_color
                         Layout.fillHeight: false
                         Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
-                        onActiveFocusChanged: if(this.focus) this.cursorPosition = this.text.length
-                        onPressed: {
-                            if(OS_VERSION !== "Android") colorPresetPowerzone5.visible = true
-                        }
                     }
                     UiButton {
                         id: okPresetPowerzone5ColorButton
                         text: qsTr("OK")
                         enabled: presetPowerzone5ColorTextField.dirty
                         Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
-                        onClicked: {settings.tile_preset_powerzone_5_color = presetPowerzone5ColorTextField.displayText; toast.show(qsTr("Setting saved!")); }
+                        onClicked: {settings.tile_preset_powerzone_5_color = presetPowerzone5ColorTextField.value; toast.show(qsTr("Setting saved!")); }
                     }
                 }
             }
@@ -4819,39 +4568,28 @@ ScrollView {
                         onClicked: {settings.tile_preset_powerzone_6_label = presetPowerZone6Label.text; toast.show(qsTr("Setting saved!")); }
                     }
                 }
-                RowLayout {
+                UiSettingsRow {
                     Label {
+                        Layout.columnSpan: parent.stackedRow ? parent.columns : 1
                         id: labelPresetPowerzone6Color
                         text: qsTr("Color:")
                         wrapMode: window.ui.modern ? Text.WordWrap : Text.NoWrap
                         Layout.fillWidth: true
-                        horizontalAlignment: Text.AlignRight
+                        horizontalAlignment: parent.stackedRow ? Text.AlignLeft : Text.AlignRight
                     }
-                    ColorDialog {
-                        id: colorPresetPowerzone6
-                        title: qsTr("Please choose a color")
-                        onAccepted: {
-                            presetPowerzone6ColorTextField.text = colorPresetPowerzone6.color
-                        }
-                        onRejected: {}
-                    }
-                    SettingsTextField {
+                    ColorComboBox {
                         id: presetPowerzone6ColorTextField
-                        Accessible.name: presetPowerZone6EnabledAccordion.title + ", " + labelPresetPowerzone6Color.text + " " + text
+                        name: presetPowerZone6EnabledAccordion.title + ", " + labelPresetPowerzone6Color.text
                         savedText: settings.tile_preset_powerzone_6_color
                         Layout.fillHeight: false
                         Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
-                        onActiveFocusChanged: if(this.focus) this.cursorPosition = this.text.length
-                        onPressed: {
-                            if(OS_VERSION !== "Android") colorPresetPowerzone6.visible = true
-                        }
                     }
                     UiButton {
                         id: okPresetPowerzone6ColorButton
                         text: qsTr("OK")
                         enabled: presetPowerzone6ColorTextField.dirty
                         Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
-                        onClicked: {settings.tile_preset_powerzone_6_color = presetPowerzone6ColorTextField.displayText; toast.show(qsTr("Setting saved!")); }
+                        onClicked: {settings.tile_preset_powerzone_6_color = presetPowerzone6ColorTextField.value; toast.show(qsTr("Setting saved!")); }
                     }
                 }
             }
@@ -4934,39 +4672,28 @@ ScrollView {
                         onClicked: {settings.tile_preset_powerzone_7_label = presetPowerZone7Label.text; toast.show(qsTr("Setting saved!")); }
                     }
                 }
-                RowLayout {
+                UiSettingsRow {
                     Label {
+                        Layout.columnSpan: parent.stackedRow ? parent.columns : 1
                         id: labelPresetPowerzone7Color
                         text: qsTr("Color:")
                         wrapMode: window.ui.modern ? Text.WordWrap : Text.NoWrap
                         Layout.fillWidth: true
-                        horizontalAlignment: Text.AlignRight
+                        horizontalAlignment: parent.stackedRow ? Text.AlignLeft : Text.AlignRight
                     }
-                    ColorDialog {
-                        id: colorPresetPowerzone7
-                        title: qsTr("Please choose a color")
-                        onAccepted: {
-                            presetPowerzone7ColorTextField.text = colorPresetPowerzone7.color
-                        }
-                        onRejected: {}
-                    }
-                    SettingsTextField {
+                    ColorComboBox {
                         id: presetPowerzone7ColorTextField
-                        Accessible.name: presetPowerZone7EnabledAccordion.title + ", " + labelPresetPowerzone7Color.text + " " + text
+                        name: presetPowerZone7EnabledAccordion.title + ", " + labelPresetPowerzone7Color.text
                         savedText: settings.tile_preset_powerzone_7_color
                         Layout.fillHeight: false
                         Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
-                        onActiveFocusChanged: if(this.focus) this.cursorPosition = this.text.length
-                        onPressed: {
-                            if(OS_VERSION !== "Android") colorPresetPowerzone7.visible = true
-                        }
                     }
                     UiButton {
                         id: okPresetPowerzone7ColorButton
                         text: qsTr("OK")
                         enabled: presetPowerzone7ColorTextField.dirty
                         Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
-                        onClicked: {settings.tile_preset_powerzone_7_color = presetPowerzone7ColorTextField.displayText; toast.show(qsTr("Setting saved!")); }
+                        onClicked: {settings.tile_preset_powerzone_7_color = presetPowerzone7ColorTextField.value; toast.show(qsTr("Setting saved!")); }
                     }
                 }
             }
