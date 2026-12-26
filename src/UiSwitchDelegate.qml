@@ -11,7 +11,7 @@ import QtQuick.Controls.Material.impl 2.12
 // Material 3 switch in the modern look.
 // Screen reader: as with the stock one, the caller gives it its press action (Qt 5.15 gives a
 // SwitchDelegate none), e.g. Accessible.onPressAction: { toggle(); clicked(); } - not here, both
-// would run and turn it twice
+// would run and turn it twice. IndicatorOnlySwitch has its own: none in its callers
 T.SwitchDelegate {
     id: control
 
