@@ -6101,6 +6101,22 @@ Open the permission screen?</source>
         <translation>Каталанский</translation>
     </message>
     <message>
+        <source>Croatian</source>
+        <translation>Хорватский</translation>
+    </message>
+    <message>
+        <source>Lithuanian</source>
+        <translation>Литовский</translation>
+    </message>
+    <message>
+        <source>Latvian</source>
+        <translation>Латышский</translation>
+    </message>
+    <message>
+        <source>Estonian</source>
+        <translation>Эстонский</translation>
+    </message>
+    <message>
         <source>Slovenian</source>
         <translation>Словенский</translation>
     </message>

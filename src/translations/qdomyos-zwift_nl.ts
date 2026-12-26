@@ -6101,6 +6101,22 @@ Het scherm met de toestemming openen?</translation>
         <translation>Catalaans</translation>
     </message>
     <message>
+        <source>Croatian</source>
+        <translation>Kroatisch</translation>
+    </message>
+    <message>
+        <source>Lithuanian</source>
+        <translation>Litouws</translation>
+    </message>
+    <message>
+        <source>Latvian</source>
+        <translation>Lets</translation>
+    </message>
+    <message>
+        <source>Estonian</source>
+        <translation>Estisch</translation>
+    </message>
+    <message>
         <source>Slovenian</source>
         <translation>Sloveens</translation>
     </message>

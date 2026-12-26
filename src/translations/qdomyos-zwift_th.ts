@@ -6090,6 +6090,22 @@ Open the permission screen?</source>
         <translation>ภาษาคาตาลัน</translation>
     </message>
     <message>
+        <source>Croatian</source>
+        <translation>โครเอเชีย</translation>
+    </message>
+    <message>
+        <source>Lithuanian</source>
+        <translation>ลิทัวเนีย</translation>
+    </message>
+    <message>
+        <source>Latvian</source>
+        <translation>ลัตเวีย</translation>
+    </message>
+    <message>
+        <source>Estonian</source>
+        <translation>เอสโตเนีย</translation>
+    </message>
+    <message>
         <source>Slovenian</source>
         <translation>สโลวีเนีย</translation>
     </message>

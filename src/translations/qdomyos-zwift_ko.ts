@@ -6098,6 +6098,22 @@ Open the permission screen?</source>
         <translation>카탈루냐어</translation>
     </message>
     <message>
+        <source>Croatian</source>
+        <translation>크로아티아어</translation>
+    </message>
+    <message>
+        <source>Lithuanian</source>
+        <translation>리투아니아어</translation>
+    </message>
+    <message>
+        <source>Latvian</source>
+        <translation>라트비아어</translation>
+    </message>
+    <message>
+        <source>Estonian</source>
+        <translation>에스토니아어</translation>
+    </message>
+    <message>
         <source>Slovenian</source>
         <translation>슬로베니아어</translation>
     </message>

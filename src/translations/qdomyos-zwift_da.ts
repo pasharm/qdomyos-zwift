@@ -6101,6 +6101,22 @@ Vil du åbne skærmen med tilladelsen?</translation>
         <translation>Catalansk</translation>
     </message>
     <message>
+        <source>Croatian</source>
+        <translation>Kroatisk</translation>
+    </message>
+    <message>
+        <source>Lithuanian</source>
+        <translation>Litauisk</translation>
+    </message>
+    <message>
+        <source>Latvian</source>
+        <translation>Lettisk</translation>
+    </message>
+    <message>
+        <source>Estonian</source>
+        <translation>Estisk</translation>
+    </message>
+    <message>
         <source>Slovenian</source>
         <translation>Slovensk</translation>
     </message>

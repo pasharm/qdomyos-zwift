@@ -7391,6 +7391,22 @@ Open the permission screen?</source>
         <translation>加泰罗尼亚语</translation>
     </message>
     <message>
+        <source>Croatian</source>
+        <translation>克罗地亚语</translation>
+    </message>
+    <message>
+        <source>Lithuanian</source>
+        <translation>立陶宛语</translation>
+    </message>
+    <message>
+        <source>Latvian</source>
+        <translation>拉脱维亚语</translation>
+    </message>
+    <message>
+        <source>Estonian</source>
+        <translation>爱沙尼亚语</translation>
+    </message>
+    <message>
         <source>Slovenian</source>
         <translation>斯洛文尼亚语</translation>
     </message>

@@ -6097,6 +6097,22 @@ Open the permission screen?</source>
         <translation>Katalanska</translation>
     </message>
     <message>
+        <source>Croatian</source>
+        <translation>Kroatiska</translation>
+    </message>
+    <message>
+        <source>Lithuanian</source>
+        <translation>Litauiska</translation>
+    </message>
+    <message>
+        <source>Latvian</source>
+        <translation>Lettiska</translation>
+    </message>
+    <message>
+        <source>Estonian</source>
+        <translation>Estniska</translation>
+    </message>
+    <message>
         <source>Slovenian</source>
         <translation>Slovenska</translation>
     </message>

@@ -6098,6 +6098,22 @@ Otworzyć ekran uprawnienia?</translation>
         <translation>Kataloński</translation>
     </message>
     <message>
+        <source>Croatian</source>
+        <translation>Chorwacki</translation>
+    </message>
+    <message>
+        <source>Lithuanian</source>
+        <translation>Litewski</translation>
+    </message>
+    <message>
+        <source>Latvian</source>
+        <translation>Łotewski</translation>
+    </message>
+    <message>
+        <source>Estonian</source>
+        <translation>Estoński</translation>
+    </message>
+    <message>
         <source>Slovenian</source>
         <translation>Słoweński</translation>
     </message>

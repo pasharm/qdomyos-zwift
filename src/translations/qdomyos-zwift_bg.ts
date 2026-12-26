@@ -6044,6 +6044,22 @@ Open the permission screen?</source>
         <translation>Каталонски</translation>
     </message>
     <message>
+        <source>Croatian</source>
+        <translation>Хърватски</translation>
+    </message>
+    <message>
+        <source>Lithuanian</source>
+        <translation>Литовски</translation>
+    </message>
+    <message>
+        <source>Latvian</source>
+        <translation>Латвийски</translation>
+    </message>
+    <message>
+        <source>Estonian</source>
+        <translation>Естонски</translation>
+    </message>
+    <message>
         <source>Search settings</source>
         <translation>Търси настройки</translation>
     </message>

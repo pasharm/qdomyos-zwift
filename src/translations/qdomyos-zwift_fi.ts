@@ -6090,6 +6090,22 @@ Avataanko käyttöoikeusnäyttö?</translation>
         <translation>Katalaani</translation>
     </message>
     <message>
+        <source>Croatian</source>
+        <translation>Kroatia</translation>
+    </message>
+    <message>
+        <source>Lithuanian</source>
+        <translation>Liettua</translation>
+    </message>
+    <message>
+        <source>Latvian</source>
+        <translation>Latvia</translation>
+    </message>
+    <message>
+        <source>Estonian</source>
+        <translation>Viro</translation>
+    </message>
+    <message>
         <source>Slovenian</source>
         <translation>Sloveeni</translation>
     </message>

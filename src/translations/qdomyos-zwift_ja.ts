@@ -7275,6 +7275,22 @@ Open the permission screen?</source>
         <translation>カタルーニャ語</translation>
     </message>
     <message>
+        <source>Croatian</source>
+        <translation>クロアチア語</translation>
+    </message>
+    <message>
+        <source>Lithuanian</source>
+        <translation>リトアニア語</translation>
+    </message>
+    <message>
+        <source>Latvian</source>
+        <translation>ラトビア語</translation>
+    </message>
+    <message>
+        <source>Estonian</source>
+        <translation>エストニア語</translation>
+    </message>
+    <message>
         <source>Slovenian</source>
         <translation>スロベニア語</translation>
     </message>
