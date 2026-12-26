@@ -73,6 +73,14 @@ class DataObject : public QObject {
     Q_PROPERTY(QString plusName READ plusName NOTIFY plusNameChanged)
     Q_PROPERTY(QString minusName READ minusName NOTIFY minusNameChanged)
     Q_PROPERTY(QString identificator READ identificator NOTIFY identificatorChanged)
+    // AVG and MAX of the second line on their own, for the chart of the tile: averageLabel, average, maximumLabel,
+    // maximum, zone. Empty for a tile without them
+    Q_PROPERTY(QVariantMap averages READ averages NOTIFY secondLineChanged)
+    // The metric of the chart on the tile for homeform::metricHistory(), empty: the tile has no chart
+    Q_PROPERTY(QString chartMetric READ chartMetric NOTIFY chartChanged)
+    // the chart over the whole tile, not a curve under the value
+    Q_PROPERTY(bool chartFull READ chartFull NOTIFY chartChanged)
+    Q_PROPERTY(int chartMinutes READ chartMinutes NOTIFY chartChanged)
 
   public:
     DataObject(const QString &name, const QString &icon, const QString &value, bool writable, const QString &id,
@@ -91,6 +99,9 @@ class DataObject : public QObject {
     void setGridId(int id);
     void setLargeButtonColor(const QString &color);
     void setLargeButtonLabel(const QString &label);
+    void setChart(const QString &metric, bool full, int minutes);
+    // The second line "AVG: ... MAX: ...", after the zone if there is one
+    void setAverages(const QString &average, const QString &maximum, const QString &zone = QString());
     QString name() { return m_name; }
     QString icon() { return m_icon; }
     QString value() { return m_value; }
@@ -107,6 +118,10 @@ class DataObject : public QObject {
     bool largeButton() { return m_largeButton; }
     QString largeButtonLabel() { return m_largeButtonLabel; }
     QString largeButtonColor() { return m_largeButtonColor; }
+    QVariantMap averages() { return m_averages; }
+    QString chartMetric() { return m_chartMetric; }
+    bool chartFull() { return m_chartFull; }
+    int chartMinutes() { return m_chartMinutes; }
 
     QString m_id;
     QString m_name;
@@ -122,6 +137,10 @@ class DataObject : public QObject {
     bool m_largeButton = false;
     QString m_largeButtonLabel = QLatin1String("");
     QString m_largeButtonColor = QZSettings::default_tile_preset_resistance_1_color;
+    QVariantMap m_averages;
+    QString m_chartMetric;
+    bool m_chartFull = false;
+    int m_chartMinutes = QZSettings::default_tile_chart_minutes;
 
   signals:
     void valueChanged(QString value);
@@ -140,6 +159,7 @@ class DataObject : public QObject {
     void largeButtonChanged(bool value);
     void largeButtonLabelChanged(QString value);
     void largeButtonColorChanged(QString value);
+    void chartChanged();
 };
 
 class homeform : public QObject {
@@ -244,10 +264,15 @@ class homeform : public QObject {
     Q_PROPERTY(QVariantList heartRateSensorSuggestions READ heartRateSensorSuggestions NOTIFY
                    heartRateSensorSuggestionsChanged)
     Q_PROPERTY(bool heartRateSensorOfferOnTap READ heartRateSensorOfferOnTap NOTIFY heartRateSensorSuggestionsChanged)
+    // the chosen sensor was not found or is silent and the machine sends a heart rate: {text, spoken} for the same
+    // bar, else empty. text has the heart rate of now, spoken the one of the moment the bar appeared
+    Q_PROPERTY(QVariantMap machineHeartRateOffer READ machineHeartRateOffer NOTIFY machineHeartRateOfferChanged)
     // an iConsole console QZ connected as a treadmill says it is a bike or an elliptical, or a Matrix console sends
     // only bike data: {hint: trxappgateusbtreadmill::ConsoleTypeHint or horizontreadmill::BikeDataConsoleTypeHint,
     // name, ftms: Toorx FTMS Bike is worth a try (iConsole only)}; empty: no hint
     Q_PROPERTY(QVariantMap consoleTypeHint READ consoleTypeHint NOTIFY consoleTypeHintChanged)
+    // The rows of the "Current setup" page, see CurrentSetup::rows(); kept up to date while the page is shown
+    Q_PROPERTY(QVariantList currentSetup READ currentSetup NOTIFY currentSetupChanged)
     Q_PROPERTY(bool targetPowerReleaseVisible READ targetPowerReleaseVisible NOTIFY targetPowerReleaseVisibleChanged)
 
     // workout preview
@@ -342,6 +367,8 @@ class homeform : public QObject {
     Q_INVOKABLE void reconnectHeartRateBelt(const QString &name = QString()) {
         if (name.isEmpty() && bluetoothManager && bluetoothManager->device())
             heartRateSensorsDismissed.clear();
+        // another search or another choice: its own answer comes
+        withdrawMachineHeartRateOffer(QStringLiteral("the sensor is searched again"));
         if (bluetoothManager)
             bluetoothManager->reconnectHeartRateBelt(name);
         startWearHeart(name);
@@ -355,6 +382,24 @@ class homeform : public QObject {
     // "Not now" (dontAskAgain false): the sensors offered now are not offered again until QZ restarts;
     // "Don't ask again" (dontAskAgain true): heart_rate_belt_suggest off as well
     Q_INVOKABLE void heartRateSensorSuggestionDismiss(bool dontAskAgain);
+
+    QVariantMap machineHeartRateOffer() const { return m_machineHeartRateOffer; }
+    // The sensor chosen (sensorName) was not found or (found true) was connected and sends no heart rate: when the
+    // machine sends one, shows the bar that offers it and returns true; otherwise false, and the caller says so
+    bool offerMachineHeartRate(const QString &sensorName, bool found = false);
+    // "Use the machine": Disabled chosen instead of the sensor, without a restart
+    Q_INVOKABLE void machineHeartRateUse();
+    // "Not now": the next search that finds no sensor, or a silent one, offers it again
+    Q_INVOKABLE void machineHeartRateDismiss();
+
+    QVariantList currentSetup() const { return m_currentSetup; }
+    // The "Current setup" page is shown or left: update() reads the live state only for it
+    Q_INVOKABLE void setCurrentSetupShown(bool shown) {
+        m_currentSetupShown = shown;
+        updateCurrentSetup();
+    }
+    // Removes one of the previous devices (the id of its row) from the page; it comes back when it connects again
+    Q_INVOKABLE void removePreviousDevice(const QString &id);
 
     QVariantMap consoleTypeHint() const { return m_consoleTypeHint; }
     // The hint closes on any answer: a button that opens the settings, "Not now" (dontAskAgain false: shown again
@@ -1000,6 +1045,17 @@ public:
     // The last `seconds` values of a metric of the current workout for a chart, one per second, oldest first,
     // speed in the unit shown (names: SessionLine::history). workoutHistoryChanged() says when to ask again
     Q_INVOKABLE QList<double> metricHistory(const QString &metric, int seconds) const;
+    // The zones of a metric for its chart, the lowest first: {from, color} with the lower limit of the zone and
+    // the colour of its tile. Empty for a metric without zones
+    Q_INVOKABLE QVariantList chartZones(const QString &metric);
+    static QVariantList chartZones(const QList<double> &limits, const QStringList &colors);
+    // The setting tile_charts, "watt:full,heart:curve": the chart style of one tile, "off" without a chart, and the
+    // setting with another style for that tile
+    Q_INVOKABLE static QString tileChartStyle(const QString &charts, const QString &metric);
+    Q_INVOKABLE static QString tileChartsWith(const QString &charts, const QString &metric, const QString &style);
+    // The target of the T.Incline tile for the session record. A bike without a requested incline shows "N/A":
+    // -100, as bike::lastRequestedInclination(), because 0 is a target like any other
+    static double recordedTargetIncline(const QString &tileValue);
     int preview_workout_points();
 
 #if defined(Q_OS_ANDROID)
@@ -1110,6 +1166,9 @@ public:
     // Applies the app language at once, without a restart: "auto", "en" or a translation code
     Q_INVOKABLE void setAppLanguage(const QString &language);
     static void loadAppTranslation(const QString &language);
+    // The locale of the texts shown, English without a translation: QLocale() is the one of the system, which may be
+    // in another language
+    static QLocale appLocale();
     Q_INVOKABLE void moveTile(QString name, int newIndex, int oldIndex);
     // Edit mode of the home page: the tiles of this device type that are off, and a tile
     // (modelData of the grid or of hiddenTiles()) on, at the end, or off
@@ -1392,6 +1451,7 @@ public:
     // the wheel circumference question was shown in this session (it stays pending until answered)
     bool m_wahooWheelQuestionShown = false;
     void setTileNames();
+    void updateTileCharts();
     void setHrZoneTileNames(bool individualMode);
     bool fillTiles(QList<QObject *> &list, bool all);
     void addTile(QList<QObject *> &list, DataObject *tile, const QString &enabledKey, const QString &orderKey);
@@ -1528,7 +1588,24 @@ public:
     bool m_modernOfferRequested = false;
     QVariantList m_heartRateSensorSuggestions;
     QVariantMap m_consoleTypeHint;
+    QVariantList m_currentSetup;
+    bool m_currentSetupShown = false;
+    CurrentSetup::Snapshot currentSetupSnapshot();
+    void updateCurrentSetup();
+    static QList<CurrentSetup::Device> loadPreviousDevices();
+    void savePreviousDevices();
+    QList<CurrentSetup::Device> m_previousDevices = loadPreviousDevices(); // the last used first
+    QSet<QString> m_savedDevices; // already there with the date of today
+    void saveConnectedDevices();
     bool m_heartRateSensorOfferOnTap = false;
+    QVariantMap m_machineHeartRateOffer;
+    QString m_machineHeartRateOfferSensor;
+    bool m_machineHeartRateOfferFound = false; // connected but silent, not "not found"
+    int m_machineHeartRateOfferHeart = 0;
+    quint64 m_machineHeartRateOfferSequence = 0; // of the heart rate metric when the bar appeared
+    QString machineHeartRateOfferText(int heart) const;
+    void withdrawMachineHeartRateOffer(const QString &reason);
+    void updateMachineHeartRateOffer();
     QSet<QString> heartRateSensorsDismissed; // addresses
     QString m_garminWorkoutPromptName = QStringLiteral("");
     QString m_garminWorkoutPromptDate = QStringLiteral("");
@@ -1884,7 +1961,9 @@ public:
     void modernOfferRequestedChanged(bool value);
     void unfinishedWorkoutRequestedChanged();
     void heartRateSensorSuggestionsChanged();
+    void machineHeartRateOfferChanged();
     void consoleTypeHintChanged();
+    void currentSetupChanged();
     // The bar's answer saved in QSettings from here: a QML page open meanwhile (settings, wizard) holds its own
     // Settings copy of these keys, which does not read QSettings again, so it takes the new value from these
     void heartRateSensorChosenFromOffer(const QString &name);

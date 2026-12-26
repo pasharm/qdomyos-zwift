@@ -9,6 +9,17 @@
     </message>
 </context>
 <context>
+    <name>ChartTile</name>
+    <message>
+        <source>−%1 min</source>
+        <translation>−%1 分</translation>
+    </message>
+    <message>
+        <source>now</source>
+        <translation>現在</translation>
+    </message>
+</context>
+<context>
     <name>ChartsEndWorkoutForm.ui</name>
     <message>
         <source>Power</source>
@@ -160,6 +171,233 @@
     </message>
 </context>
 <context>
+    <name>CurrentSetup</name>
+    <message>
+        <source>Current setup</source>
+        <translation>現在の構成</translation>
+    </message>
+    <message>
+        <source>Trainer</source>
+        <translation>トレーニング機器</translation>
+    </message>
+    <message>
+        <source>Sensors</source>
+        <translation>センサー</translation>
+    </message>
+    <message>
+        <source>Virtual device</source>
+        <translation>バーチャルデバイス</translation>
+    </message>
+    <message>
+        <source>Connections</source>
+        <translation>接続</translation>
+    </message>
+    <message>
+        <source>Bluetooth is off</source>
+        <translation>Bluetoothがオフです</translation>
+    </message>
+    <message>
+        <source>Searching for the device...</source>
+        <translation>機器を検索しています...</translation>
+    </message>
+    <message>
+        <source>Search stopped</source>
+        <translation>検索を停止しました</translation>
+    </message>
+    <message>
+        <source>No trainer</source>
+        <translation>トレーニング機器なし</translation>
+    </message>
+    <message>
+        <source>No sensors</source>
+        <translation>センサーなし</translation>
+    </message>
+    <message>
+        <source>Wahoo direct connect</source>
+        <translation>Wahoo Direct Connect接続</translation>
+    </message>
+    <message>
+        <source>Signed in</source>
+        <translation>サインイン済み</translation>
+    </message>
+    <message>
+        <source>Not signed in</source>
+        <translation>未サインイン</translation>
+    </message>
+    <message>
+        <source>No connections</source>
+        <translation>接続なし</translation>
+    </message>
+    <message>
+        <source>Bike</source>
+        <translation>バイク</translation>
+    </message>
+    <message>
+        <source>Treadmill</source>
+        <translation>トレッドミル</translation>
+    </message>
+    <message>
+        <source>Elliptical</source>
+        <translation>エリプティカル</translation>
+    </message>
+    <message>
+        <source>Rower</source>
+        <translation>ローイングマシン</translation>
+    </message>
+    <message>
+        <source>Stair Climber</source>
+        <translation>ステアクライマー</translation>
+    </message>
+    <message>
+        <source>Jump Rope</source>
+        <translation>縄跳び</translation>
+    </message>
+    <message>
+        <source>Connected</source>
+        <translation>接続済み</translation>
+    </message>
+    <message>
+        <source>Not connected</source>
+        <translation>未接続</translation>
+    </message>
+    <message>
+        <source>Simulated</source>
+        <translation>シミュレーション</translation>
+    </message>
+    <message>
+        <source>Connection unknown, last value %1</source>
+        <translation>接続状態不明、最後の値 %1</translation>
+    </message>
+    <message>
+        <source>Connection unknown</source>
+        <translation>接続状態不明</translation>
+    </message>
+    <message>
+        <source>Heart Rate</source>
+        <translation>心拍数</translation>
+    </message>
+    <message>
+        <source>Cadence</source>
+        <translation>ケイデンス</translation>
+    </message>
+    <message>
+        <source>Power</source>
+        <translation>パワー</translation>
+    </message>
+    <message>
+        <source>Fan</source>
+        <translation>ファン</translation>
+    </message>
+    <message>
+        <source>Waiting for the trainer</source>
+        <translation>トレーニング機器を待機中</translation>
+    </message>
+    <message>
+        <source>It starts when a trainer is connected</source>
+        <translation>トレーニング機器が接続されると開始します</translation>
+    </message>
+    <message>
+        <source>Not running</source>
+        <translation>停止中</translation>
+    </message>
+    <message>
+        <source>Only over Wi-Fi</source>
+        <translation>Wi-Fi経由のみ</translation>
+    </message>
+    <message>
+        <source>App connected over Bluetooth</source>
+        <translation>アプリがBluetoothで接続済み</translation>
+    </message>
+    <message>
+        <source>No app connected over Bluetooth</source>
+        <translation>Bluetoothで接続中のアプリなし</translation>
+    </message>
+    <message>
+        <source>Sent in the trainer data and as a separate service</source>
+        <translation>トレーニング機器のデータと個別のサービスの両方で送信</translation>
+    </message>
+    <message>
+        <source>Sent in the trainer data, the separate service is not advertised</source>
+        <translation>トレーニング機器のデータで送信(個別のサービスはアドバタイズされません)</translation>
+    </message>
+    <message>
+        <source>Sent only in the trainer data</source>
+        <translation>トレーニング機器のデータでのみ送信</translation>
+    </message>
+    <message>
+        <source>Sent only as a separate service</source>
+        <translation>個別のサービスでのみ送信</translation>
+    </message>
+    <message>
+        <source>Sent only as a separate service, which is not advertised</source>
+        <translation>個別のサービスでのみ送信(アドバタイズされません)</translation>
+    </message>
+    <message>
+        <source>Not sent</source>
+        <translation>送信されません</translation>
+    </message>
+    <message>
+        <source>The watch can use QZ as a foot pod</source>
+        <translation>ウォッチはQZをフットポッドとして使えます</translation>
+    </message>
+    <message>
+        <source>The watch can use QZ as a power meter</source>
+        <translation>ウォッチはQZをパワーメーターとして使えます</translation>
+    </message>
+    <message>
+        <source>The watch cannot use it: turn on %1</source>
+        <translation>ウォッチでは使えません: 「%1」をオンにしてください</translation>
+    </message>
+    <message>
+        <source>Not used by this virtual device</source>
+        <translation>この仮想デバイスでは使われません</translation>
+    </message>
+    <message>
+        <source>App connections: %1</source>
+        <translation>アプリの接続数: %1</translation>
+    </message>
+    <message>
+        <source>App connected</source>
+        <translation>アプリ接続済み</translation>
+    </message>
+    <message>
+        <source>No app connected</source>
+        <translation>接続中のアプリなし</translation>
+    </message>
+    <message>
+        <source>d MMMM</source>
+        <extracomment>A date of this year, such as 3 December: the pattern of QLocale::toString() (d day, MMMM month as a word, M month as a number), in the order of the language</extracomment>
+        <translation>M月d日</translation>
+    </message>
+    <message>
+        <source>d MMMM yyyy</source>
+        <extracomment>The same with the year</extracomment>
+        <translation>yyyy年M月d日</translation>
+    </message>
+    <message>
+        <source>Last used: %1</source>
+        <extracomment>%1: a date, such as 3 December</extracomment>
+        <translation>最終使用日: %1</translation>
+    </message>
+    <message>
+        <source>Remove from the list</source>
+        <translation>リストから削除</translation>
+    </message>
+    <message>
+        <source>Remove &apos;%1&apos; from the list? It comes back when it connects again.</source>
+        <translation>「%1」をリストから削除しますか？再び接続すると、リストに戻ります。</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>削除</translation>
+    </message>
+    <message>
+        <source>Remove %1 from the list</source>
+        <extracomment>%1: the name of a device</extracomment>
+        <translation>%1 をリストから削除</translation>
+    </message>
+</context>
+<context>
     <name>DeviceComboBox</name>
     <message>
         <source>recognized as a bike</source>
@@ -250,6 +488,10 @@
     <message>
         <source>Heart rate sensors found: %1</source>
         <translation>心拍センサーが%1台見つかりました</translation>
+    </message>
+    <message>
+        <source>Use the machine</source>
+        <translation>マシンの心拍数を使用</translation>
     </message>
     <message>
         <source>Connect</source>
@@ -2834,6 +3076,16 @@ QZの設定を更新しますか?</translation>
         <translation>左右にスワイプしてグラフを切り替え</translation>
     </message>
     <message>
+        <source>Switch charts automatically</source>
+        <extracomment>Read by the screen reader for the play button of a full screen chart: the charts then change by themselves.</extracomment>
+        <translation>グラフを自動で切り替える</translation>
+    </message>
+    <message>
+        <source>Stop switching charts automatically</source>
+        <extracomment>Read by the screen reader for the pause button of a full screen chart.</extracomment>
+        <translation>グラフの自動切り替えを停止</translation>
+    </message>
+    <message>
         <source>Peloton Workout in progress!</source>
         <translation>Pelotonワークアウト進行中！</translation>
     </message>
@@ -4117,6 +4369,26 @@ This may take a few moments on first startup.</source>
         <translation>ウィンドウを小さくする</translation>
     </message>
     <message>
+        <source>Minimize window</source>
+        <translation>ウィンドウを最小化</translation>
+    </message>
+    <message>
+        <source>QZ workout window, minimized</source>
+        <translation>QZ ワークアウトウィンドウ、最小化中</translation>
+    </message>
+    <message>
+        <source>Peloton question waiting for an answer</source>
+        <translation>Peloton の質問が回答を待っています</translation>
+    </message>
+    <message>
+        <source>Move to the other side</source>
+        <translation>反対側に移動</translation>
+    </message>
+    <message>
+        <source>Close window</source>
+        <translation>ウィンドウを閉じる</translation>
+    </message>
+    <message>
         <source>Inclination (%)</source>
         <translation>傾斜度 (%)</translation>
     </message>
@@ -4877,6 +5149,16 @@ This may take a few moments on first startup.</source>
         <translation>AndroidではBluetooth検索は30秒間に5回までです。次の検索は%1秒後に始まります</translation>
     </message>
     <message>
+        <source>%1 (HR sensor): no heart rate. The machine sends a heart rate of %2 bpm. Use it instead? You can choose the sensor again in Heart Rate Options.</source>
+        <extracomment>%1 is the name of the heart rate sensor, %2 the heart rate. Heart Rate Options is a section of the settings.</extracomment>
+        <translation>%1（心拍センサー）: 心拍数がありません。マシンが心拍数 %2 bpm を送信しています。代わりに使用しますか？センサーは「心拍計・センサー設定」で選び直せます。</translation>
+    </message>
+    <message>
+        <source>%1 (HR sensor) not found. The machine sends a heart rate of %2 bpm. Use it instead? You can choose the sensor again in Heart Rate Options.</source>
+        <extracomment>%1 is the name of the heart rate sensor, %2 the heart rate. Heart Rate Options is a section of the settings.</extracomment>
+        <translation>%1（心拍センサー）が見つかりません。マシンが心拍数 %2 bpm を送信しています。代わりに使用しますか？センサーは「心拍計・センサー設定」で選び直せます。</translation>
+    </message>
+    <message>
         <source>paused</source>
         <extracomment>Android notification: the workout is paused (title: machine name, state, time)</extracomment>
         <translation>一時停止中</translation>
@@ -5625,6 +5907,10 @@ No: QZ keeps it as a treadmill and won&apos;t ask again (a rower can still be se
     <message>
         <source>Settings</source>
         <translation>設定</translation>
+    </message>
+    <message>
+        <source>Current setup</source>
+        <translation>現在の構成</translation>
     </message>
     <message>
         <source>Try the new interface</source>
@@ -7570,6 +7856,14 @@ QZ がこの値を変更することを許可しますか？
         <translation>「グラフ」ページ、メイン画面のライブグラフ、トレーニングのメールのグラフで、パワー、ケイデンス、速度の線を 1 秒ごとの生の値ではなく、選んだ幅の移動平均で描きます。ライブグラフでは各点まで（その点を含む）の直近数秒の平均です。自動: トレーニング中は 3 秒、停止後は 3 秒にトレーニングの 30 分ごとに 2 秒を加えた値（最大 15 秒）。平均、最大、ゾーン、パワー分布、FIT ファイルは引き続き生の値を使います。既定はオフです。</translation>
     </message>
     <message>
+        <source>Automatic Chart Switching (seconds):</source>
+        <translation>グラフの自動切り替え（秒）:</translation>
+    </message>
+    <message>
+        <source>How long each full screen chart stays before the next one, from 1 to 60 seconds. To start the switching, open a chart full screen and tap the play button in the top right corner. Default is 5.</source>
+        <translation>全画面表示のグラフが次のグラフに切り替わるまでの時間（1〜60秒）です。切り替えを始めるには、グラフを全画面表示にして右上の再生ボタンをタップします。デフォルトは5です。</translation>
+    </message>
+    <message>
         <source>Heart Rate Distribution</source>
         <translation>心拍数の分布</translation>
     </message>
@@ -7956,6 +8250,18 @@ QZ がこの値を変更することを許可しますか？
     <message>
         <source>Catalan</source>
         <translation>カタルーニャ語</translation>
+    </message>
+    <message>
+        <source>Slovenian</source>
+        <translation>スロベニア語</translation>
+    </message>
+    <message>
+        <source>Slovak</source>
+        <translation>スロバキア語</translation>
+    </message>
+    <message>
+        <source>Bulgarian</source>
+        <translation>ブルガリア語</translation>
     </message>
     <message>
         <source>Search settings</source>
@@ -11840,7 +12146,7 @@ AとBの両方が0の場合、QZはデフォルトの計算式（9.8 × 体重 �
         <translation>スピード</translation>
     </message>
     <message>
-        <source>order index:</source>
+        <source>Order index:</source>
         <translation>表示順番号:</translation>
     </message>
     <message>
@@ -12262,15 +12568,15 @@ AとBの両方が0の場合、QZはデフォルトの計算式（9.8 × 体重 �
         <translation>プリセット負荷強度 1</translation>
     </message>
     <message>
-        <source>value:</source>
+        <source>Value:</source>
         <translation>値：</translation>
     </message>
     <message>
-        <source>label:</source>
+        <source>Label:</source>
         <translation>ラベル:</translation>
     </message>
     <message>
-        <source>color:</source>
+        <source>Color:</source>
         <translation>カラー:</translation>
     </message>
     <message>
@@ -12346,7 +12652,7 @@ AとBの両方が0の場合、QZはデフォルトの計算式（9.8 × 体重 �
         <translation>プリセット パワーゾーン 1</translation>
     </message>
     <message>
-        <source>zone value:</source>
+        <source>Zone value:</source>
         <translation>ゾーン値:</translation>
     </message>
     <message>
@@ -12540,6 +12846,26 @@ AとBの両方が0の場合、QZはデフォルトの計算式（9.8 × 体重 �
     <message>
         <source>Current pace per mile or kilometer from the bike speed, with the average and maximum pace on the second line (Bike)</source>
         <translation>バイクの速度から求めた1マイルまたは1キロメートルあたりの現在のペース。2行目に平均ペースと最高ペース（バイク）</translation>
+    </message>
+    <message>
+        <source>Chart style:</source>
+        <translation>グラフの形式:</translation>
+    </message>
+    <message>
+        <source>Minutes shown (all chart tiles):</source>
+        <translation>表示する分数 (すべてのグラフ):</translation>
+    </message>
+    <message>
+        <source>Value and curve</source>
+        <translation>値と曲線</translation>
+    </message>
+    <message>
+        <source>Full tile chart</source>
+        <translation>タイル全体のグラフ</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>オフ</translation>
     </message>
 </context>
 <context>
