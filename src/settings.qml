@@ -10035,8 +10035,8 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                             }
 
                             RowLayout {
-                                visible: !window.ui.modern
                                 spacing: 10
+                                visible: !window.ui.modern
                                 Label {
                                     text: qsTr("Background Color:")
                                     wrapMode: window.labelWrap
@@ -10071,8 +10071,8 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                             }
 
                             RowLayout {
-                                visible: !window.ui.modern
                                 spacing: 10
+                                visible: !window.ui.modern
                                 Label {
                                     id: labelBackgroundColor
                                     text: qsTr("Tiles Background Color:")
@@ -10123,8 +10123,8 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                             }
 
                             RowLayout {
-                                visible: !window.ui.modern
                                 spacing: 10
+                                visible: !window.ui.modern
                                 Label {
                                     text: qsTr("Tiles Shadow Color:")
                                     wrapMode: window.labelWrap
@@ -10159,8 +10159,8 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                             }
 
                             RowLayout {
-                                visible: !window.ui.modern
                                 spacing: 10
+                                visible: !window.ui.modern
                                 Label {
                                     text: qsTr("Statusbar Background Color:")
                                     wrapMode: window.labelWrap
