@@ -5108,6 +5108,14 @@ and restart QZ</source>
         <source>Pace Level</source>
         <translation>配速等级</translation>
     </message>
+    <message>
+        <source>Cadence (spm)</source>
+        <translation>步频 (spm)</translation>
+    </message>
+    <message>
+        <source>T.Cadence(spm)</source>
+        <translation>目标步频 (spm)</translation>
+    </message>
 </context>
 <context>
     <name>main</name>

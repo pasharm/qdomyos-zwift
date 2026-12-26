@@ -5046,6 +5046,14 @@ and restart QZ</source>
         <source>Pace Level</source>
         <translation>Nivelul ritmului</translation>
     </message>
+    <message>
+        <source>Cadence (spm)</source>
+        <translation>Cadență (spm)</translation>
+    </message>
+    <message>
+        <source>T.Cadence(spm)</source>
+        <translation>Cadență țintă (spm)</translation>
+    </message>
 </context>
 <context>
     <name>main</name>

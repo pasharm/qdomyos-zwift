@@ -5046,6 +5046,14 @@ i reinicia QZ</translation>
         <source>Pace Level</source>
         <translation>Nivell de ritme</translation>
     </message>
+    <message>
+        <source>Cadence (spm)</source>
+        <translation>Cadència (ppm)</translation>
+    </message>
+    <message>
+        <source>T.Cadence(spm)</source>
+        <translation>Cadència obj. (ppm)</translation>
+    </message>
 </context>
 <context>
     <name>main</name>

@@ -5062,6 +5062,14 @@ un restartējiet QZ</translation>
         <source>Pace Level</source>
         <translation>Tempa līmenis</translation>
     </message>
+    <message>
+        <source>Cadence (spm)</source>
+        <translation>Kadence (soļi/min)</translation>
+    </message>
+    <message>
+        <source>T.Cadence(spm)</source>
+        <translation>Mērķa kad.(soļi/min)</translation>
+    </message>
 </context>
 <context>
     <name>main</name>

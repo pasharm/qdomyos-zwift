@@ -5096,6 +5096,14 @@ i uruchom ponownie QZ</translation>
         <source>Pace Level</source>
         <translation>Poziom tempa</translation>
     </message>
+    <message>
+        <source>Cadence (spm)</source>
+        <translation>Kadencja (spm)</translation>
+    </message>
+    <message>
+        <source>T.Cadence(spm)</source>
+        <translation>Doc. kadencja (spm)</translation>
+    </message>
 </context>
 <context>
     <name>main</name>

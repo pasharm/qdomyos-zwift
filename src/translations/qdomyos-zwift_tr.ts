@@ -5096,6 +5096,14 @@ ve QZ&apos;yi yeniden başlatın</translation>
         <source>Pace Level</source>
         <translation>Tempo seviyesi</translation>
     </message>
+    <message>
+        <source>Cadence (spm)</source>
+        <translation>Kadans (spm)</translation>
+    </message>
+    <message>
+        <source>T.Cadence(spm)</source>
+        <translation>Hedef kadans (spm)</translation>
+    </message>
 </context>
 <context>
     <name>main</name>

@@ -5104,6 +5104,14 @@ QZを再起動してください</translation>
         <source>Pace Level</source>
         <translation>ペースレベル</translation>
     </message>
+    <message>
+        <source>Cadence (spm)</source>
+        <translation>ケイデンス (spm)</translation>
+    </message>
+    <message>
+        <source>T.Cadence(spm)</source>
+        <translation>目標ケイデンス(spm)</translation>
+    </message>
 </context>
 <context>
     <name>main</name>

@@ -5096,6 +5096,14 @@ and restart QZ</source>
         <source>Pace Level</source>
         <translation>Рівень темпу</translation>
     </message>
+    <message>
+        <source>Cadence (spm)</source>
+        <translation>Каденс (кр/хв)</translation>
+    </message>
+    <message>
+        <source>T.Cadence(spm)</source>
+        <translation>Ц.каденс (кр/хв)</translation>
+    </message>
 </context>
 <context>
     <name>main</name>

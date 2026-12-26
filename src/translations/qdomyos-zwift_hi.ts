@@ -5031,6 +5031,14 @@ and restart QZ</source>
         <source>Pace Level</source>
         <translation>गति स्तर</translation>
     </message>
+    <message>
+        <source>Cadence (spm)</source>
+        <translation>कैडेंस (spm)</translation>
+    </message>
+    <message>
+        <source>T.Cadence(spm)</source>
+        <translation>लक्ष्य कैडेंस (spm)</translation>
+    </message>
 </context>
 <context>
     <name>main</name>
