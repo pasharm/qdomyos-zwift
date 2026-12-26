@@ -7189,6 +7189,22 @@ Autoriser QZ à modifier cette valeur ?
         <translation>Catalan</translation>
     </message>
     <message>
+        <source>Croatian</source>
+        <translation>Croate</translation>
+    </message>
+    <message>
+        <source>Lithuanian</source>
+        <translation>Lituanien</translation>
+    </message>
+    <message>
+        <source>Latvian</source>
+        <translation>Letton</translation>
+    </message>
+    <message>
+        <source>Estonian</source>
+        <translation>Estonien</translation>
+    </message>
+    <message>
         <source>Slovenian</source>
         <translation>Slovène</translation>
     </message>

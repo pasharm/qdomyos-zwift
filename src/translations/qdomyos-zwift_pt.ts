@@ -7218,6 +7218,22 @@ Permitir que o QZ altere esse valor?
         <translation>Catalão</translation>
     </message>
     <message>
+        <source>Croatian</source>
+        <translation>Croata</translation>
+    </message>
+    <message>
+        <source>Lithuanian</source>
+        <translation>Lituano</translation>
+    </message>
+    <message>
+        <source>Latvian</source>
+        <translation>Letão</translation>
+    </message>
+    <message>
+        <source>Estonian</source>
+        <translation>Estoniano</translation>
+    </message>
+    <message>
         <source>Slovenian</source>
         <translation>Esloveno</translation>
     </message>

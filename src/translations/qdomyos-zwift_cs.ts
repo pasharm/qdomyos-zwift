@@ -6016,6 +6016,22 @@ Povolit QZ tuto hodnotu měnit?
         <translation>Katalánština</translation>
     </message>
     <message>
+        <source>Croatian</source>
+        <translation>Chorvatština</translation>
+    </message>
+    <message>
+        <source>Lithuanian</source>
+        <translation>Litevština</translation>
+    </message>
+    <message>
+        <source>Latvian</source>
+        <translation>Lotyština</translation>
+    </message>
+    <message>
+        <source>Estonian</source>
+        <translation>Estonština</translation>
+    </message>
+    <message>
         <source>Slovenian</source>
         <translation>Slovinština</translation>
     </message>

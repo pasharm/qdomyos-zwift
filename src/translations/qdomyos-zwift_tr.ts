@@ -6016,6 +6016,22 @@ QZ&apos;nin bu değeri değiştirmesine izin verilsin mi?
         <translation>Katalanca</translation>
     </message>
     <message>
+        <source>Croatian</source>
+        <translation>Hırvatça</translation>
+    </message>
+    <message>
+        <source>Lithuanian</source>
+        <translation>Litvanca</translation>
+    </message>
+    <message>
+        <source>Latvian</source>
+        <translation>Letonca</translation>
+    </message>
+    <message>
+        <source>Estonian</source>
+        <translation>Estonca</translation>
+    </message>
+    <message>
         <source>Slovenian</source>
         <translation>Slovence</translation>
     </message>
