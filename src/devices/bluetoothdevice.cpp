@@ -420,7 +420,7 @@ void bluetoothdevice::updateHeartFromDeviceOrExternal(double deviceHeart) {
     bool ignoreBuiltin =
         settings.value(QZSettings::heart_ignore_builtin, QZSettings::default_heart_ignore_builtin).toBool();
     qint64 nowMs = QDateTime::currentMSecsSinceEpoch();
-    if (deviceHeart > 0 && !ignoreBuiltin) {
+    if (isDeviceHeart(deviceHeart) && !ignoreBuiltin) {
         Heart = deviceHeart;
         lastDeviceHeartRateMs = nowMs;
     } else {
@@ -430,8 +430,7 @@ void bluetoothdevice::updateHeartFromDeviceOrExternal(double deviceHeart) {
 }
 
 void bluetoothdevice::rememberUnusedDeviceHeart(double deviceHeart) {
-    // 0xFF: some consoles send it for "no heart rate"
-    if (deviceHeart <= 0 || deviceHeart >= 255)
+    if (!isDeviceHeart(deviceHeart))
         return;
     lastUnusedDeviceHeart = deviceHeart;
     lastUnusedDeviceHeartMs = QDateTime::currentMSecsSinceEpoch();

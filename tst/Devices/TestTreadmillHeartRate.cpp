@@ -286,24 +286,7 @@ using Treadmills = ::testing::Types<LifeFitness, TechnogymMyRun, SoleF80, ShuaA5
                                     YpooElliptical, FtmsBike>;
 TYPED_TEST_SUITE(TreadmillHeartRateTest, Treadmills, TreadmillNames);
 
-using YpooHeartRateTest = TreadmillHeartRateTest<YpooElliptical>;
-
 } // namespace
-
-// --- Ypoo elliptical: 0xFF is "heart rate not available" in both FTMS packets ---
-
-TEST_F(YpooHeartRateTest, UnavailableHeartRateKeepsTheRecentValueThenFallsBack) {
-    for (const HeartChannel &channel : YpooElliptical::channels()) {
-        fresh();
-        device->externalHeart = 110;
-        feed(channel.packet(140));
-        feed(channel.packet(0xFF));
-        EXPECT_DOUBLE_EQ(heart(), 140) << channel.name;
-        expire();
-        feed(channel.packet(0xFF));
-        EXPECT_DOUBLE_EQ(heart(), 110) << channel.name;
-    }
-}
 
 // --- Treadmill heart rate in each channel that carries it ---
 
@@ -359,6 +342,26 @@ TYPED_TEST(TreadmillHeartRateTest, ExplicitZeroKeepsTheRecentValueThenFallsBack)
         EXPECT_DOUBLE_EQ(this->heart(), 140) << channel.name;
         this->expire();
         this->feed(channel.packet(0));
+        EXPECT_DOUBLE_EQ(this->heart(), 110) << channel.name;
+    }
+}
+
+// 0xFF is "no heart rate": it is never shown, and changes nothing else either
+TYPED_TEST(TreadmillHeartRateTest, UnavailableHeartRateIsNotShown) {
+    for (const HeartChannel &channel : TypeParam::channels()) {
+        this->fresh();
+        this->feed(channel.packet(0xFF)); // no watch
+        EXPECT_DOUBLE_EQ(this->heart(), 0) << channel.name;
+        this->device->externalHeart = 110;
+        this->feed(channel.packet(0xFF));
+        EXPECT_DOUBLE_EQ(this->heart(), 110) << channel.name;
+        this->feed(channel.packet(254)); // the highest value is still a heart rate
+        EXPECT_DOUBLE_EQ(this->heart(), 254) << channel.name;
+        this->feed(channel.packet(140));
+        this->feed(channel.packet(0xFF));
+        EXPECT_DOUBLE_EQ(this->heart(), 140) << channel.name;
+        this->expire();
+        this->feed(channel.packet(0xFF));
         EXPECT_DOUBLE_EQ(this->heart(), 110) << channel.name;
     }
 }

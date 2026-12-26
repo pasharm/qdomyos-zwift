@@ -973,7 +973,7 @@ class bluetoothdevice : public QObject {
      * Devices that send their heart rate only in some packets call it on every packet: a packet without it (0) keeps
      * a device value received in the last 3 seconds instead of replacing it with the external one (a watch, or 0
      * when there is no watch). With Ignore built-in HR the external source is always used.
-     * @param deviceHeart The heart rate in this packet, 0 when the packet has none. Unit: beats per minute
+     * @param deviceHeart The heart rate in this packet, 0 or 0xFF when there is none. Unit: beats per minute
      */
     void updateHeartFromDeviceOrExternal(double deviceHeart);
 
@@ -1016,6 +1016,10 @@ class bluetoothdevice : public QObject {
   protected:
     // useful to understand if a power sensor device for treadmill, it's a real one like the stryd or it's a dumb one like the runpod from Zwift
     bool powerReceivedFromPowerSensor = false;
+
+    // A heart rate sent by the device: not 0 (none in the packet) nor 0xFF, which some consoles (a Matrix bike) send
+    // for "no heart rate"
+    static bool isDeviceHeart(double deviceHeart) { return deviceHeart > 0 && deviceHeart < 255; }
 
     // Keeps a device heart rate dropped because a belt is selected, for unusedDeviceHeart(); 0 or 0xFF (no heart
     // rate in the packet) changes nothing. Heart itself is not touched.

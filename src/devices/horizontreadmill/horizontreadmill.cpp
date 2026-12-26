@@ -2606,7 +2606,7 @@ void horizontreadmill::processCharacteristic(const QBluetoothUuid &uuid, const Q
 
     qint64 nowMs = QDateTime::currentMSecsSinceEpoch();
     if (heartRateBeltName.startsWith(QStringLiteral("Disabled"))) {
-        if (heart > 0 && !disable_hr_frommachinery) {
+        if (isDeviceHeart(heart) && !disable_hr_frommachinery) {
             Heart = heart;
             lastDeviceHeartMs = nowMs;
         } else {

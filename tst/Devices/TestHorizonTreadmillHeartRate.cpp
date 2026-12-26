@@ -169,6 +169,23 @@ TEST_P(HorizonTreadmillHeartRateCharacteristicTest, ExplicitZeroKeepsTheRecentVa
     EXPECT_DOUBLE_EQ(heart(), 110);
 }
 
+// 0xFF is "no heart rate": it is never shown, and changes nothing else either
+TEST_P(HorizonTreadmillHeartRateCharacteristicTest, UnavailableHeartRateIsNotShown) {
+    feed(GetParam(), heartPacket(GetParam(), 0xFF)); // no watch
+    EXPECT_DOUBLE_EQ(heart(), 0);
+    device.externalHeart = 110;
+    feed(GetParam(), heartPacket(GetParam(), 0xFF));
+    EXPECT_DOUBLE_EQ(heart(), 110);
+    feed(GetParam(), heartPacket(GetParam(), 254)); // the highest value is still a heart rate
+    EXPECT_DOUBLE_EQ(heart(), 254);
+    feed(GetParam(), heartPacket(GetParam(), 140));
+    feed(GetParam(), heartPacket(GetParam(), 0xFF));
+    EXPECT_DOUBLE_EQ(heart(), 140);
+    expire();
+    feed(GetParam(), heartPacket(GetParam(), 0xFF));
+    EXPECT_DOUBLE_EQ(heart(), 110);
+}
+
 TEST_P(HorizonTreadmillHeartRateCharacteristicTest, MissingFieldKeepsTheRecentValueThenFallsBack) {
     device.externalHeart = 110;
     feed(GetParam(), heartPacket(GetParam(), 140));
