@@ -14985,7 +14985,11 @@
           "zh_TW",
           "vi",
           "th",
-          "el"
+          "el",
+          "ca",
+          "bg",
+          "sk",
+          "sl"
         ],
         "labels": [
           "Auto (System)",
@@ -15015,7 +15019,11 @@
           "Chinese (Traditional)",
           "Vietnamese",
           "Thai",
-          "Greek"
+          "Greek",
+          "Catalan",
+          "Bulgarian",
+          "Slovak",
+          "Slovenian"
         ]
       },
       "restartRequired": false

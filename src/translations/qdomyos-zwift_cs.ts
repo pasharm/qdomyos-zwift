@@ -6020,6 +6020,18 @@ Otevřít obrazovku oprávnění?</translation>
         <translation>Katalánština</translation>
     </message>
     <message>
+        <source>Slovenian</source>
+        <translation>Slovinština</translation>
+    </message>
+    <message>
+        <source>Slovak</source>
+        <translation>Slovenština</translation>
+    </message>
+    <message>
+        <source>Bulgarian</source>
+        <translation>Bulharština</translation>
+    </message>
+    <message>
         <source>Search settings</source>
         <translation>Hledat v nastavení</translation>
     </message>

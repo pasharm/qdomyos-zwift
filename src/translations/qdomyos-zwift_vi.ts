@@ -6009,6 +6009,18 @@ Mở màn hình cấp quyền?</translation>
         <translation>Tiếng Catalan</translation>
     </message>
     <message>
+        <source>Slovenian</source>
+        <translation>Tiếng Slovenia</translation>
+    </message>
+    <message>
+        <source>Slovak</source>
+        <translation>Tiếng Slovak</translation>
+    </message>
+    <message>
+        <source>Bulgarian</source>
+        <translation>Tiếng Bulgaria</translation>
+    </message>
+    <message>
         <source>Search settings</source>
         <translation>Tìm kiếm cài đặt</translation>
     </message>

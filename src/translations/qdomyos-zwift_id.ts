@@ -6009,6 +6009,18 @@ Buka layar izin?</translation>
         <translation>Katalan</translation>
     </message>
     <message>
+        <source>Slovenian</source>
+        <translation>Slovenia</translation>
+    </message>
+    <message>
+        <source>Slovak</source>
+        <translation>Slovak</translation>
+    </message>
+    <message>
+        <source>Bulgarian</source>
+        <translation>Bulgaria</translation>
+    </message>
+    <message>
         <source>Search settings</source>
         <translation>Cari pengaturan</translation>
     </message>

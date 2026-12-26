@@ -6016,6 +6016,18 @@ Megnyitja az engedély képernyőjét?</translation>
         <translation>Katalán</translation>
     </message>
     <message>
+        <source>Slovenian</source>
+        <translation>Szlovén</translation>
+    </message>
+    <message>
+        <source>Slovak</source>
+        <translation>Szlovák</translation>
+    </message>
+    <message>
+        <source>Bulgarian</source>
+        <translation>Bolgár</translation>
+    </message>
+    <message>
         <source>Search settings</source>
         <translation>Keresés a beállításokban</translation>
     </message>
