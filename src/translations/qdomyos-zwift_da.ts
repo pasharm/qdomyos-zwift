@@ -5111,6 +5111,14 @@ og genstart QZ</translation>
         <source>Pace Level</source>
         <translation>Temponiveau</translation>
     </message>
+    <message>
+        <source>Cadence (spm)</source>
+        <translation>Kadence (spm)</translation>
+    </message>
+    <message>
+        <source>T.Cadence(spm)</source>
+        <translation>Målkadence (spm)</translation>
+    </message>
 </context>
 <context>
     <name>main</name>

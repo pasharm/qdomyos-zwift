@@ -5093,6 +5093,14 @@ ir paleiskite QZ iš naujo</translation>
         <source>Pace Level</source>
         <translation>Tempo lygis</translation>
     </message>
+    <message>
+        <source>Cadence (spm)</source>
+        <translation>Kadencija (žing./min)</translation>
+    </message>
+    <message>
+        <source>T.Cadence(spm)</source>
+        <translation>Tiksl. kadencija (žing./min)</translation>
+    </message>
 </context>
 <context>
     <name>main</name>

@@ -5077,6 +5077,14 @@ and restart QZ</source>
         <source>Pace Level</source>
         <translation>Επίπεδο ρυθμού</translation>
     </message>
+    <message>
+        <source>Cadence (spm)</source>
+        <translation>Συχνότητα (spm)</translation>
+    </message>
+    <message>
+        <source>T.Cadence(spm)</source>
+        <translation>Στόχος συχνότητας (spm)</translation>
+    </message>
 </context>
 <context>
     <name>main</name>

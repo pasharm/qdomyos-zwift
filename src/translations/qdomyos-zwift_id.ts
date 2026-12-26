@@ -5077,6 +5077,14 @@ lalu mulai ulang QZ</translation>
         <source>Pace Level</source>
         <translation>Tingkat kecepatan</translation>
     </message>
+    <message>
+        <source>Cadence (spm)</source>
+        <translation>Kadens (spm)</translation>
+    </message>
+    <message>
+        <source>T.Cadence(spm)</source>
+        <translation>T.kadens (spm)</translation>
+    </message>
 </context>
 <context>
     <name>main</name>

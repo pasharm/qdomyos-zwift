@@ -5077,6 +5077,14 @@ ja käynnistä QZ uudelleen</translation>
         <source>Pace Level</source>
         <translation>Vauhtitaso</translation>
     </message>
+    <message>
+        <source>Cadence (spm)</source>
+        <translation>Kadenssi (spm)</translation>
+    </message>
+    <message>
+        <source>T.Cadence(spm)</source>
+        <translation>Tavoitekadenssi (spm)</translation>
+    </message>
 </context>
 <context>
     <name>main</name>

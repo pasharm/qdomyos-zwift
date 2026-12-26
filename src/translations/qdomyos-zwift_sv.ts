@@ -5111,6 +5111,14 @@ och starta om QZ</translation>
         <source>Pace Level</source>
         <translation>Temponivå</translation>
     </message>
+    <message>
+        <source>Cadence (spm)</source>
+        <translation>Kadens (spm)</translation>
+    </message>
+    <message>
+        <source>T.Cadence(spm)</source>
+        <translation>Målkadens (spm)</translation>
+    </message>
 </context>
 <context>
     <name>main</name>
