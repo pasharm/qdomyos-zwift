@@ -1,0 +1,23 @@
+# Test only (T-1215): the author's before/after comparison for the upload queue - the head of PR 6226
+# (run 51935444560, test/t1215-base: 2234ea338 + CI trim) against the queue on top of it
+# (run 51937554933, test/t1215-queue: c79fc0c3a + the same CI trim).
+name: T-1215 UI comparison
+on:
+  push:
+    branches:
+      - 'test/t1215-uicmp'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  compare:
+    uses: ./.github/workflows/ui-comparison.yml
+    with:
+      scenario: workout_upload
+      before_run: '51935444560'
+      before_sha: 'e07e403c85f7ae82344677321f9bb346d07b44e0'
+      before_source_sha: 'e07e403c85f7ae82344677321f9bb346d07b44e0'
+      after_run: '51937554933'
+      after_sha: 'a8dca88cd06e0a82cee044ca75b450a262131113'
+      after_source_sha: 'a8dca88cd06e0a82cee044ca75b450a262131113'
+      api_level: 36
