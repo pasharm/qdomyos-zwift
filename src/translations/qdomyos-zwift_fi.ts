@@ -1813,17 +1813,6 @@ Haluatko päivittää QZ:n asetukset?</translation>
     </message>
 </context>
 <context>
-    <name>treadmill</name>
-    <message>
-        <source>Cadence looks half of the real value. Turn on Doubling Cadence for Run and Half Cadence on Strava in Power Sensor Options.</source>
-        <translation>Kadenssi näyttää olevan puolet todellisesta. Ota käyttöön ”Kadenssin kaksinkertaistus juoksussa” ja ”Puolitettu kadenssi Stravaan” kohdassa Tehoanturin asetukset.</translation>
-    </message>
-    <message>
-        <source>Cadence looks twice the real value. Turn off Doubling Cadence for Run and Half Cadence on Strava in Power Sensor Options.</source>
-        <translation>Kadenssi näyttää olevan kaksinkertainen todelliseen nähden. Poista käytöstä ”Kadenssin kaksinkertaistus juoksussa” ja ”Puolitettu kadenssi Stravaan” kohdassa Tehoanturin asetukset.</translation>
-    </message>
-</context>
-<context>
     <name>SwagBagItem</name>
     <message>
         <source>Purchasing...</source>

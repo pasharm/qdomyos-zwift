@@ -1813,17 +1813,6 @@ Actualizezi setările QZ?</translation>
     </message>
 </context>
 <context>
-    <name>treadmill</name>
-    <message>
-        <source>Cadence looks half of the real value. Turn on Doubling Cadence for Run and Half Cadence on Strava in Power Sensor Options.</source>
-        <translation>Cadența pare jumătate din valoarea reală. Activează „Dublează cadența la alergare” și „Jumătate din cadență în Strava” în „Opțiuni senzor de putere”.</translation>
-    </message>
-    <message>
-        <source>Cadence looks twice the real value. Turn off Doubling Cadence for Run and Half Cadence on Strava in Power Sensor Options.</source>
-        <translation>Cadența pare dublul valorii reale. Dezactivează „Dublează cadența la alergare” și „Jumătate din cadență în Strava” în „Opțiuni senzor de putere”.</translation>
-    </message>
-</context>
-<context>
     <name>SwagBagItem</name>
     <message>
         <source>Purchasing...</source>

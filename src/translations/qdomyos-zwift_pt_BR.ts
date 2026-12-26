@@ -1762,17 +1762,6 @@ Do you want to update QZ settings?</source>
     </message>
 </context>
 <context>
-    <name>treadmill</name>
-    <message>
-        <source>Cadence looks half of the real value. Turn on Doubling Cadence for Run and Half Cadence on Strava in Power Sensor Options.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cadence looks twice the real value. Turn off Doubling Cadence for Run and Half Cadence on Strava in Power Sensor Options.</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
     <name>SwagBagItem</name>
     <message>
         <source>Purchasing...</source>

@@ -1801,17 +1801,6 @@ Vai vēlaties atjaunināt QZ iestatījumus?</translation>
     </message>
 </context>
 <context>
-    <name>treadmill</name>
-    <message>
-        <source>Cadence looks half of the real value. Turn on Doubling Cadence for Run and Half Cadence on Strava in Power Sensor Options.</source>
-        <translation>Kadence izskatās uz pusi mazāka par īsto. Sadaļā „Jaudas sensora opcijas” ieslēdziet „Dubultot kadenci skriešanā” un „Puse kadences pakalpojumā Strava”.</translation>
-    </message>
-    <message>
-        <source>Cadence looks twice the real value. Turn off Doubling Cadence for Run and Half Cadence on Strava in Power Sensor Options.</source>
-        <translation>Kadence izskatās divreiz lielāka par īsto. Sadaļā „Jaudas sensora opcijas” izslēdziet „Dubultot kadenci skriešanā” un „Puse kadences pakalpojumā Strava”.</translation>
-    </message>
-</context>
-<context>
     <name>SwagBagItem</name>
     <message>
         <source>Purchasing...</source>

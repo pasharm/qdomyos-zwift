@@ -1801,17 +1801,6 @@ Do you want to update QZ settings?</source>
     </message>
 </context>
 <context>
-    <name>treadmill</name>
-    <message>
-        <source>Cadence looks half of the real value. Turn on Doubling Cadence for Run and Half Cadence on Strava in Power Sensor Options.</source>
-        <translation>Čini se da je kadenca upola manja od stvarne. Uključite „Udvostručenje kadence pri trčanju” i „Upola manja kadenca na Stravi” u odjeljku „Mogućnosti senzora snage”.</translation>
-    </message>
-    <message>
-        <source>Cadence looks twice the real value. Turn off Doubling Cadence for Run and Half Cadence on Strava in Power Sensor Options.</source>
-        <translation>Čini se da je kadenca dvostruko veća od stvarne. Isključite „Udvostručenje kadence pri trčanju” i „Upola manja kadenca na Stravi” u odjeljku „Mogućnosti senzora snage”.</translation>
-    </message>
-</context>
-<context>
     <name>SwagBagItem</name>
     <message>
         <source>Purchasing...</source>
