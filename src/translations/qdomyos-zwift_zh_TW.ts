@@ -2,6 +2,37 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="zh_TW">
 <context>
+    <name>CadenceHint</name>
+    <message>
+        <source>Cadence %1 is twice the usual one for this speed. Stop doubling it?</source>
+        <translation>步頻 %1 是此速度下正常值的兩倍。要停止加倍嗎？</translation>
+    </message>
+    <message>
+        <source>Cadence %1 is half of the usual one for this speed. The sensor seems to count the steps of one leg. Double it?</source>
+        <translation>步頻 %1 只有此速度下正常值的一半。感測器似乎只計算一條腿的步數。要加倍嗎？</translation>
+    </message>
+    <message>
+        <source>The cadence on Strava stays right: Half Cadence on Strava turns on too.</source>
+        <translation>Strava 上的步頻仍然正確：「Strava 踏頻減半」也會開啟。</translation>
+    </message>
+    <message>
+        <source>Stop doubling</source>
+        <translation>不加倍</translation>
+    </message>
+    <message>
+        <source>Double</source>
+        <translation>加倍</translation>
+    </message>
+    <message>
+        <source>Not now</source>
+        <translation>暫時不要</translation>
+    </message>
+    <message>
+        <source>Don&apos;t ask again</source>
+        <translation>不再詢問</translation>
+    </message>
+</context>
+<context>
     <name>ChartJsTest</name>
     <message>
         <source>Close</source>

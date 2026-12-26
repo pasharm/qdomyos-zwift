@@ -2,6 +2,37 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="pl_PL">
 <context>
+    <name>CadenceHint</name>
+    <message>
+        <source>Cadence %1 is twice the usual one for this speed. Stop doubling it?</source>
+        <translation>Kadencja %1 jest dwa razy wyższa niż zwykle przy tej prędkości. Przestać ją podwajać?</translation>
+    </message>
+    <message>
+        <source>Cadence %1 is half of the usual one for this speed. The sensor seems to count the steps of one leg. Double it?</source>
+        <translation>Kadencja %1 jest o połowę niższa niż zwykle przy tej prędkości. Wygląda na to, że czujnik liczy kroki jednej nogi. Podwoić ją?</translation>
+    </message>
+    <message>
+        <source>The cadence on Strava stays right: Half Cadence on Strava turns on too.</source>
+        <translation>Kadencja w serwisie Strava pozostanie poprawna: włączy się też „Połowa kadencji w serwisie Strava”.</translation>
+    </message>
+    <message>
+        <source>Stop doubling</source>
+        <translation>Nie podwajaj</translation>
+    </message>
+    <message>
+        <source>Double</source>
+        <translation>Podwój</translation>
+    </message>
+    <message>
+        <source>Not now</source>
+        <translation>Nie teraz</translation>
+    </message>
+    <message>
+        <source>Don&apos;t ask again</source>
+        <translation>Nie pytaj ponownie</translation>
+    </message>
+</context>
+<context>
     <name>ChartJsTest</name>
     <message>
         <source>Close</source>

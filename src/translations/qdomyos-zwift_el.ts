@@ -2,6 +2,37 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="el_GR">
 <context>
+    <name>CadenceHint</name>
+    <message>
+        <source>Cadence %1 is twice the usual one for this speed. Stop doubling it?</source>
+        <translation>Η συχνότητα %1 είναι διπλάσια από τη συνηθισμένη για αυτή την ταχύτητα. Να σταματήσει ο διπλασιασμός;</translation>
+    </message>
+    <message>
+        <source>Cadence %1 is half of the usual one for this speed. The sensor seems to count the steps of one leg. Double it?</source>
+        <translation>Η συχνότητα %1 είναι η μισή από τη συνηθισμένη για αυτή την ταχύτητα. Ο αισθητήρας μάλλον μετρά τα βήματα του ενός ποδιού. Να διπλασιαστεί;</translation>
+    </message>
+    <message>
+        <source>The cadence on Strava stays right: Half Cadence on Strava turns on too.</source>
+        <translation>Η συχνότητα στο Strava παραμένει σωστή: ενεργοποιείται και το «Μισή συχνότητα στο Strava».</translation>
+    </message>
+    <message>
+        <source>Stop doubling</source>
+        <translation>Χωρίς διπλασιασμό</translation>
+    </message>
+    <message>
+        <source>Double</source>
+        <translation>Διπλασιασμός</translation>
+    </message>
+    <message>
+        <source>Not now</source>
+        <translation>Όχι τώρα</translation>
+    </message>
+    <message>
+        <source>Don&apos;t ask again</source>
+        <translation>Να μην ερωτηθώ ξανά</translation>
+    </message>
+</context>
+<context>
     <name>ChartJsTest</name>
     <message>
         <source>Close</source>

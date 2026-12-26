@@ -2,6 +2,37 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="th_TH">
 <context>
+    <name>CadenceHint</name>
+    <message>
+        <source>Cadence %1 is twice the usual one for this speed. Stop doubling it?</source>
+        <translation>แคเดนซ์ %1 เป็นสองเท่าของค่าปกติที่ความเร็วนี้ หยุดคูณสองหรือไม่</translation>
+    </message>
+    <message>
+        <source>Cadence %1 is half of the usual one for this speed. The sensor seems to count the steps of one leg. Double it?</source>
+        <translation>แคเดนซ์ %1 เป็นครึ่งหนึ่งของค่าปกติที่ความเร็วนี้ เซ็นเซอร์น่าจะนับก้าวของขาข้างเดียว คูณสองหรือไม่</translation>
+    </message>
+    <message>
+        <source>The cadence on Strava stays right: Half Cadence on Strava turns on too.</source>
+        <translation>แคเดนซ์บน Strava จะยังถูกต้อง: “แคเดนซ์ครึ่งหนึ่งบน Strava” จะเปิดด้วย</translation>
+    </message>
+    <message>
+        <source>Stop doubling</source>
+        <translation>ไม่คูณสอง</translation>
+    </message>
+    <message>
+        <source>Double</source>
+        <translation>คูณสอง</translation>
+    </message>
+    <message>
+        <source>Not now</source>
+        <translation>ไม่ใช่ตอนนี้</translation>
+    </message>
+    <message>
+        <source>Don&apos;t ask again</source>
+        <translation>ไม่ต้องถามอีก</translation>
+    </message>
+</context>
+<context>
     <name>ChartJsTest</name>
     <message>
         <source>Close</source>

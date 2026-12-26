@@ -2,6 +2,37 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="et_EE">
 <context>
+    <name>CadenceHint</name>
+    <message>
+        <source>Cadence %1 is twice the usual one for this speed. Stop doubling it?</source>
+        <translation>Kadents %1 on selle kiiruse tavalisest kaks korda suurem. Kas lõpetada kahekordistamine?</translation>
+    </message>
+    <message>
+        <source>Cadence %1 is half of the usual one for this speed. The sensor seems to count the steps of one leg. Double it?</source>
+        <translation>Kadents %1 on pool selle kiiruse tavalisest. Paistab, et andur loeb ainult ühe jala samme. Kas kahekordistada?</translation>
+    </message>
+    <message>
+        <source>The cadence on Strava stays right: Half Cadence on Strava turns on too.</source>
+        <translation>Kadents jääb Stravas õigeks: sisse lülitub ka „Pool kadentsi Stravas“.</translation>
+    </message>
+    <message>
+        <source>Stop doubling</source>
+        <translation>Ära kahekordista</translation>
+    </message>
+    <message>
+        <source>Double</source>
+        <translation>Kahekordista</translation>
+    </message>
+    <message>
+        <source>Not now</source>
+        <translation>Mitte praegu</translation>
+    </message>
+    <message>
+        <source>Don&apos;t ask again</source>
+        <translation>Ära enam küsi</translation>
+    </message>
+</context>
+<context>
     <name>ChartJsTest</name>
     <message>
         <source>Close</source>

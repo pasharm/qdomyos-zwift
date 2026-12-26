@@ -2,6 +2,37 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="sl_SI">
 <context>
+    <name>CadenceHint</name>
+    <message>
+        <source>Cadence %1 is twice the usual one for this speed. Stop doubling it?</source>
+        <translation>Kadenca %1 je dvakrat višja od običajne pri tej hitrosti. Je ne želite več podvajati?</translation>
+    </message>
+    <message>
+        <source>Cadence %1 is half of the usual one for this speed. The sensor seems to count the steps of one leg. Double it?</source>
+        <translation>Kadenca %1 je polovica običajne pri tej hitrosti. Videti je, da senzor šteje korake samo ene noge. Jo želite podvojiti?</translation>
+    </message>
+    <message>
+        <source>The cadence on Strava stays right: Half Cadence on Strava turns on too.</source>
+        <translation>Kadenca v Stravi ostane pravilna: vklopi se tudi »Polovična kadenca v Stravi«.</translation>
+    </message>
+    <message>
+        <source>Stop doubling</source>
+        <translation>Ne podvajaj</translation>
+    </message>
+    <message>
+        <source>Double</source>
+        <translation>Podvoji</translation>
+    </message>
+    <message>
+        <source>Not now</source>
+        <translation>Ne zdaj</translation>
+    </message>
+    <message>
+        <source>Don&apos;t ask again</source>
+        <translation>Ne sprašuj več</translation>
+    </message>
+</context>
+<context>
     <name>ChartJsTest</name>
     <message>
         <source>Close</source>
