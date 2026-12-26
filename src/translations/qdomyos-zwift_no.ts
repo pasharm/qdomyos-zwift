@@ -9,6 +9,17 @@
     </message>
 </context>
 <context>
+    <name>ChartTile</name>
+    <message>
+        <source>−%1 min</source>
+        <translation>−%1 min</translation>
+    </message>
+    <message>
+        <source>now</source>
+        <translation>nå</translation>
+    </message>
+</context>
+<context>
     <name>ChartsEndWorkoutForm.ui</name>
     <message>
         <source>Power</source>
@@ -160,6 +171,201 @@
     </message>
 </context>
 <context>
+    <name>CurrentSetup</name>
+    <message>
+        <source>Current setup</source>
+        <translation>Gjeldende oppsett</translation>
+    </message>
+    <message>
+        <source>Trainer</source>
+        <translation>Treningsapparat</translation>
+    </message>
+    <message>
+        <source>Sensors</source>
+        <translation>Sensorer</translation>
+    </message>
+    <message>
+        <source>Virtual device</source>
+        <translation>Virtuell enhet</translation>
+    </message>
+    <message>
+        <source>Connections</source>
+        <translation>Tilkoblinger</translation>
+    </message>
+    <message>
+        <source>Bluetooth is off</source>
+        <translation>Bluetooth er av</translation>
+    </message>
+    <message>
+        <source>Searching for the device...</source>
+        <translation>Søker etter enheten …</translation>
+    </message>
+    <message>
+        <source>Search stopped</source>
+        <translation>Søket er stoppet</translation>
+    </message>
+    <message>
+        <source>No trainer</source>
+        <translation>Ingen treningsapparat</translation>
+    </message>
+    <message>
+        <source>No sensors</source>
+        <translation>Ingen sensorer</translation>
+    </message>
+    <message>
+        <source>Wahoo direct connect</source>
+        <translation>Wahoo Direct Connect</translation>
+    </message>
+    <message>
+        <source>Signed in</source>
+        <translation>Logget inn</translation>
+    </message>
+    <message>
+        <source>Not signed in</source>
+        <translation>Ikke logget inn</translation>
+    </message>
+    <message>
+        <source>No connections</source>
+        <translation>Ingen tilkoblinger</translation>
+    </message>
+    <message>
+        <source>Bike</source>
+        <translation>Sykkel</translation>
+    </message>
+    <message>
+        <source>Treadmill</source>
+        <translation>Tredemølle</translation>
+    </message>
+    <message>
+        <source>Elliptical</source>
+        <translation>Ellipsemaskin</translation>
+    </message>
+    <message>
+        <source>Rower</source>
+        <translation>Romaskin</translation>
+    </message>
+    <message>
+        <source>Stair Climber</source>
+        <translation>Trappemaskin</translation>
+    </message>
+    <message>
+        <source>Jump Rope</source>
+        <translation>Hoppetau</translation>
+    </message>
+    <message>
+        <source>Connected</source>
+        <translation>Tilkoblet</translation>
+    </message>
+    <message>
+        <source>Not connected</source>
+        <translation>Ikke tilkoblet</translation>
+    </message>
+    <message>
+        <source>Simulated</source>
+        <translation>Simulert</translation>
+    </message>
+    <message>
+        <source>Connection unknown, last value %1</source>
+        <translation>Tilkoblingsstatus ukjent, siste verdi %1</translation>
+    </message>
+    <message>
+        <source>Connection unknown</source>
+        <translation>Tilkoblingsstatus ukjent</translation>
+    </message>
+    <message>
+        <source>Heart Rate</source>
+        <translation>Puls</translation>
+    </message>
+    <message>
+        <source>Cadence</source>
+        <translation>Kadens</translation>
+    </message>
+    <message>
+        <source>Power</source>
+        <translation>Effekt</translation>
+    </message>
+    <message>
+        <source>Fan</source>
+        <translation>Vifte</translation>
+    </message>
+    <message>
+        <source>Waiting for the trainer</source>
+        <translation>Venter på treningsapparatet</translation>
+    </message>
+    <message>
+        <source>It starts when a trainer is connected</source>
+        <translation>Starter når et treningsapparat er tilkoblet</translation>
+    </message>
+    <message>
+        <source>Not running</source>
+        <translation>Kjører ikke</translation>
+    </message>
+    <message>
+        <source>Only over Wi-Fi</source>
+        <translation>Bare via Wi-Fi</translation>
+    </message>
+    <message>
+        <source>App connected over Bluetooth</source>
+        <translation>App tilkoblet via Bluetooth</translation>
+    </message>
+    <message>
+        <source>No app connected over Bluetooth</source>
+        <translation>Ingen app tilkoblet via Bluetooth</translation>
+    </message>
+    <message>
+        <source>Sent in the trainer data and as a separate service</source>
+        <translation>Sendes i dataene fra treningsapparatet og som en egen tjeneste</translation>
+    </message>
+    <message>
+        <source>Sent in the trainer data, the separate service is not advertised</source>
+        <translation>Sendes i dataene fra treningsapparatet; den egne tjenesten annonseres ikke</translation>
+    </message>
+    <message>
+        <source>Sent only in the trainer data</source>
+        <translation>Sendes bare i dataene fra treningsapparatet</translation>
+    </message>
+    <message>
+        <source>Sent only as a separate service</source>
+        <translation>Sendes bare som en egen tjeneste</translation>
+    </message>
+    <message>
+        <source>Sent only as a separate service, which is not advertised</source>
+        <translation>Sendes bare som en egen tjeneste, som ikke annonseres</translation>
+    </message>
+    <message>
+        <source>Not sent</source>
+        <translation>Sendes ikke</translation>
+    </message>
+    <message>
+        <source>The watch can use QZ as a foot pod</source>
+        <translation>Klokken kan bruke QZ som fotpod</translation>
+    </message>
+    <message>
+        <source>The watch can use QZ as a power meter</source>
+        <translation>Klokken kan bruke QZ som effektmåler</translation>
+    </message>
+    <message>
+        <source>The watch cannot use it: turn on %1</source>
+        <translation>Klokken kan ikke bruke den: slå på %1</translation>
+    </message>
+    <message>
+        <source>Not used by this virtual device</source>
+        <translation>Brukes ikke av denne virtuelle enheten</translation>
+    </message>
+    <message>
+        <source>App connections: %1</source>
+        <translation>App-tilkoblinger: %1</translation>
+    </message>
+    <message>
+        <source>App connected</source>
+        <translation>App tilkoblet</translation>
+    </message>
+    <message>
+        <source>No app connected</source>
+        <translation>Ingen app tilkoblet</translation>
+    </message>
+</context>
+<context>
     <name>DeviceComboBox</name>
     <message>
         <source>recognized as a bike</source>
@@ -250,6 +456,10 @@
     <message>
         <source>Heart rate sensors found: %1</source>
         <translation>Pulsmålere funnet: %1</translation>
+    </message>
+    <message>
+        <source>Use the machine</source>
+        <translation>Bruk apparatets puls</translation>
     </message>
     <message>
         <source>Connect</source>
@@ -547,6 +757,10 @@ Vil du slå på de nødvendige tjenestene?</translation>
     <message>
         <source>Remove tile: %1</source>
         <translation>Fjern flis: %1</translation>
+    </message>
+    <message>
+        <source>Chart options: %1</source>
+        <translation>Diagramalternativer: %1</translation>
     </message>
 </context>
 <context>
@@ -2838,6 +3052,16 @@ Vil du oppdatere QZ-innstillingene?</translation>
         <translation>Sveip til venstre eller høyre for å bytte diagram</translation>
     </message>
     <message>
+        <source>Switch charts automatically</source>
+        <extracomment>Read by the screen reader for the play button of a full screen chart: the charts then change by themselves.</extracomment>
+        <translation>Bytt diagram automatisk</translation>
+    </message>
+    <message>
+        <source>Stop switching charts automatically</source>
+        <extracomment>Read by the screen reader for the pause button of a full screen chart.</extracomment>
+        <translation>Stopp automatisk bytte av diagram</translation>
+    </message>
+    <message>
         <source>AVG</source>
         <translation>GJ.SN.</translation>
     </message>
@@ -4101,6 +4325,26 @@ Dette kan ta litt tid ved første oppstart.</translation>
         <translation>Gjør vinduet mindre</translation>
     </message>
     <message>
+        <source>Minimize window</source>
+        <translation>Minimer vinduet</translation>
+    </message>
+    <message>
+        <source>QZ workout window, minimized</source>
+        <translation>QZ-treningsvindu, minimert</translation>
+    </message>
+    <message>
+        <source>Peloton question waiting for an answer</source>
+        <translation>Peloton-spørsmål venter på svar</translation>
+    </message>
+    <message>
+        <source>Move to the other side</source>
+        <translation>Flytt til den andre siden</translation>
+    </message>
+    <message>
+        <source>Close window</source>
+        <translation>Lukk vinduet</translation>
+    </message>
+    <message>
         <source>Inclination (%)</source>
         <translation>Stigning (%)</translation>
     </message>
@@ -4787,6 +5031,16 @@ Dette kan ta litt tid ved første oppstart.</translation>
     <message>
         <source>Android allows 5 Bluetooth searches in 30 s, the next one starts in %1 s</source>
         <translation>Android tillater 5 Bluetooth-søk på 30 s, neste starter om %1 s</translation>
+    </message>
+    <message>
+        <source>%1 (HR sensor): no heart rate. The machine sends a heart rate of %2 bpm. Use it instead? You can choose the sensor again in Heart Rate Options.</source>
+        <extracomment>%1 is the name of the heart rate sensor, %2 the heart rate. Heart Rate Options is a section of the settings.</extracomment>
+        <translation>%1 (pulssensor): ingen pulsdata. Apparatet sender en puls på %2 bpm. Vil du bruke den i stedet? Du kan velge sensoren igjen under «Pulsalternativer».</translation>
+    </message>
+    <message>
+        <source>%1 (HR sensor) not found. The machine sends a heart rate of %2 bpm. Use it instead? You can choose the sensor again in Heart Rate Options.</source>
+        <extracomment>%1 is the name of the heart rate sensor, %2 the heart rate. Heart Rate Options is a section of the settings.</extracomment>
+        <translation>Fant ikke %1 (pulssensor). Apparatet sender en puls på %2 bpm. Vil du bruke den i stedet? Du kan velge sensoren igjen under «Pulsalternativer».</translation>
     </message>
     <message>
         <source>paused</source>
@@ -5501,6 +5755,10 @@ Nei: QZ beholder den som tredemølle og spør ikke igjen (du kan fortsatt velge 
         <translation>Innstillinger</translation>
     </message>
     <message>
+        <source>Current setup</source>
+        <translation>Gjeldende oppsett</translation>
+    </message>
+    <message>
         <source>Try the new interface</source>
         <translation>Prøv det nye grensesnittet</translation>
     </message>
@@ -6103,6 +6361,18 @@ Skal QZ få endre denne verdien?
     <message>
         <source>Catalan</source>
         <translation>Katalansk</translation>
+    </message>
+    <message>
+        <source>Slovenian</source>
+        <translation>Slovensk</translation>
+    </message>
+    <message>
+        <source>Slovak</source>
+        <translation>Slovakisk</translation>
+    </message>
+    <message>
+        <source>Bulgarian</source>
+        <translation>Bulgarsk</translation>
     </message>
     <message>
         <source>Search settings</source>
@@ -7796,6 +8066,14 @@ Skal QZ få endre denne verdien?
     <message>
         <source>On the Charts page, on the live chart of the main screen and in the charts of the workout email, draw the power, cadence and speed lines as a moving average over the chosen window instead of the raw second-by-second values. On the live chart it is the average of the last seconds up to each point. Auto: 3 seconds during the workout; after Stop 3 seconds plus 2 for every full 30 minutes of the workout, up to 15. Averages, maximums, zones, the power distribution and the FIT file still use the raw values. Default is Off.</source>
         <translation>På Diagrammer-siden, i live-diagrammet på hovedskjermen og i diagrammene i treningseposten tegnes linjene for effekt, kadens og fart som et glidende gjennomsnitt over det valgte vinduet i stedet for de rå verdiene sekund for sekund. I live-diagrammet er det gjennomsnittet av de siste sekundene til og med hvert punkt. Auto: 3 sekunder under treningen; etter Stopp 3 sekunder pluss 2 for hver hele 30 minutter av treningen, opptil 15. Gjennomsnitt, maksimum, soner, effektfordelingen og FIT-filen bruker fortsatt de rå verdiene. Standard er Av.</translation>
+    </message>
+    <message>
+        <source>Automatic Chart Switching (seconds):</source>
+        <translation>Automatisk bytte av diagram (sekunder):</translation>
+    </message>
+    <message>
+        <source>How long each full screen chart stays before the next one, from 1 to 60 seconds. To start the switching, open a chart full screen and tap the play button in the top right corner. Default is 5.</source>
+        <translation>Hvor lenge hvert diagram vises i fullskjerm før det neste, fra 1 til 60 sekunder. Start byttingen ved å åpne et diagram i fullskjerm og trykke på avspillingsknappen øverst til høyre. Standard er 5.</translation>
     </message>
     <message>
         <source>Heart Rate Distribution</source>
@@ -11756,8 +12034,8 @@ Standard: A = -0.96, B = 1.33</translation>
         <translation>Fart</translation>
     </message>
     <message>
-        <source>order index:</source>
-        <translation>rekkefølge:</translation>
+        <source>Order index:</source>
+        <translation>Rekkefølge:</translation>
     </message>
     <message>
         <source>OK</source>
@@ -12154,16 +12432,16 @@ Standard: A = -0.96, B = 1.33</translation>
         <translation>Forhåndsvalg for motstand 1</translation>
     </message>
     <message>
-        <source>value:</source>
-        <translation>verdi:</translation>
+        <source>Value:</source>
+        <translation>Verdi:</translation>
     </message>
     <message>
-        <source>label:</source>
-        <translation>etikett:</translation>
+        <source>Label:</source>
+        <translation>Etikett:</translation>
     </message>
     <message>
-        <source>color:</source>
-        <translation>farge:</translation>
+        <source>Color:</source>
+        <translation>Farge:</translation>
     </message>
     <message>
         <source>Please choose a color</source>
@@ -12230,8 +12508,8 @@ Standard: A = -0.96, B = 1.33</translation>
         <translation>Forhåndsvalg for effektsone 1</translation>
     </message>
     <message>
-        <source>zone value:</source>
-        <translation>soneverdi:</translation>
+        <source>Zone value:</source>
+        <translation>Soneverdi:</translation>
     </message>
     <message>
         <source>Preset Power Zone 2</source>
@@ -12448,6 +12726,26 @@ Standard: A = -0.96, B = 1.33</translation>
     <message>
         <source>Current pace per mile or kilometer from the bike speed, with the average and maximum pace on the second line (Bike)</source>
         <translation>Nåværende tempo per engelsk mil eller kilometer ut fra sykkelens hastighet, med gjennomsnittlig og maksimalt tempo på andre linje (sykkel)</translation>
+    </message>
+    <message>
+        <source>Chart style:</source>
+        <translation>Diagramstil:</translation>
+    </message>
+    <message>
+        <source>Minutes shown (all chart tiles):</source>
+        <translation>Viste minutter (alle diagrammer):</translation>
+    </message>
+    <message>
+        <source>Value and curve</source>
+        <translation>Verdi og kurve</translation>
+    </message>
+    <message>
+        <source>Full tile chart</source>
+        <translation>Diagram på hele flisen</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Av</translation>
     </message>
 </context>
 <context>

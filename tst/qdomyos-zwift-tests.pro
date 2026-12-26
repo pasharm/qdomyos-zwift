@@ -47,6 +47,8 @@ SOURCES += \
         ToolTests/voiceoverpagetests.cpp \
         ToolTests/sessionhistorytests.cpp \
         ToolTests/workoutsnapshottests.cpp \
+        ToolTests/charttiletests.cpp \
+        ToolTests/currentsetuptests.cpp \
         ToolTests/testsettingstestsuite.cpp \
         ToolTests/testsettingssecuritytestsuite.cpp \
         ToolTests/profilesettingsdecrypttests.cpp \

@@ -4969,8 +4969,16 @@ void bluetooth::connectHeartRateBelt(const QBluetoothDeviceInfo &b) {
         if (homeform::singleton())
             homeform::singleton()->setToastRequested(QObject::tr("%1 (HR sensor) connected!").arg(name));
     });
-    QTimer::singleShot(15000, belt, [belt, name]() {
-        if (!belt->lastHeartRateTime.isValid() && homeform::singleton())
+    // precise: a coarse timer may end before the 15 s reconnectHeartRateBelt() counts for "still connecting", and a
+    // tap in between would get no answer
+    QTimer::singleShot(15000, Qt::PreciseTimer, belt, [belt, name]() {
+        if (belt->lastHeartRateTime.isValid() || !homeform::singleton())
+            return;
+        // a sensor seen before the machine took its only connection ends here, not in "not found". With the bar
+        // already open ("not found", then the scan of the timer found it) its text is replaced, no toast over it
+        const bool offer =
+            belt->requestedByUser || !homeform::singleton()->machineHeartRateOffer().isEmpty();
+        if (!offer || !homeform::singleton()->offerMachineHeartRate(name, true))
             homeform::singleton()->setToastRequested(
                 QObject::tr("%1 (HR sensor): no heart rate. Make sure it is broadcasting heart rate.").arg(name));
     });
@@ -5034,6 +5042,7 @@ void bluetooth::reconnectHeartRateBelt(const QString &name, const QString &addre
         isChosen(heartRateBelt->bluetoothDevice) && !heartRateBelt->lastHeartRateTime.isValid() &&
         heartRateBelt->createdTime.msecsTo(QDateTime::currentDateTime()) < 15000) {
         qDebug() << "heart rate sensor still connecting";
+        heartRateBelt->requestedByUser = true;
         return;
     }
 
@@ -5071,6 +5080,7 @@ void bluetooth::reconnectHeartRateBelt(const QString &name, const QString &addre
     for (const QBluetoothDeviceInfo &b : qAsConst(devices)) {
         if (!silentSameSensor && isChosen(b)) {
             connectHeartRateBelt(b);
+            heartRateBelt->requestedByUser = true;
             return;
         }
     }
@@ -5084,10 +5094,13 @@ void bluetooth::reconnectHeartRateBelt(const QString &name, const QString &addre
                     return;
                 stopHeartRateBeltDiscovery();
                 connectHeartRateBelt(b);
+                heartRateBelt->requestedByUser = true;
             });
     auto notFound = [this, heartRateBeltName]() {
         stopHeartRateBeltDiscovery();
-        if (!heartRateBelt && homeform::singleton())
+        // the machine sends a heart rate (it may hold the only connection of the sensor): a bar offers it instead
+        if (!heartRateBelt && homeform::singleton() &&
+            !homeform::singleton()->offerMachineHeartRate(heartRateBeltName))
             homeform::singleton()->setToastRequested(
                 QObject::tr("%1 (HR sensor) not found. Make sure it is on and broadcasting heart rate.")
                     .arg(heartRateBeltName));
@@ -6009,6 +6022,43 @@ QList<DirconDeviceInfo> bluetooth::dirconDevices() const {
         return dirconDiscovery->discoveredDevices();
     }
     return QList<DirconDeviceInfo>();
+}
+
+QList<QPair<CurrentSetup::SensorKind, bluetoothdevice *>> bluetooth::accessories() const {
+    QList<QPair<CurrentSetup::SensorKind, bluetoothdevice *>> list;
+    const auto add = [&list](CurrentSetup::SensorKind kind, bluetoothdevice *device) {
+        if (device)
+            list.append(qMakePair(kind, device));
+    };
+
+    add(CurrentSetup::HeartRate, heartRateBelt);
+    add(CurrentSetup::Cadence, cadenceSensor);
+    add(CurrentSetup::Power, powerSensor);
+    add(CurrentSetup::Power, powerSensorRun);
+    add(CurrentSetup::Core, coreSensor);
+    add(CurrentSetup::Moxy, moxy5Sensor);
+    add(CurrentSetup::SmartSpin2k, ftmsAccessory);
+    add(CurrentSetup::EliteRizer, eliteRizer);
+    add(CurrentSetup::EliteSterzo, eliteSterzoSmart);
+    for (fitmetria_fanfit *fan : fitmetriaFanfit)
+        add(CurrentSetup::Fan, fan);
+    for (wahookickrheadwind *fan : wahookickrHeadWind)
+        add(CurrentSetup::Fan, fan);
+    for (eliteariafan *fan : eliteAriaFan)
+        add(CurrentSetup::Fan, fan);
+    add(CurrentSetup::ZwiftClick, zwiftClickRemote);
+    // the second generation of Zwift Click is in this list too
+    for (zwiftclickremote *remote : zwiftPlayDevice)
+        add(remote->bluetoothDevice.name().toUpper().startsWith(QStringLiteral("ZWIFT CLICK"))
+                ? CurrentSetup::ZwiftClick
+                : CurrentSetup::ZwiftPlay,
+            remote);
+    add(CurrentSetup::SramAxs, sramAXSController);
+    add(CurrentSetup::ShimanoDi2, shimanoDi2Controller);
+    add(CurrentSetup::CycplusBc2, cycplusBC2Controller);
+    add(CurrentSetup::Thinkrider, thinkriderController);
+    add(CurrentSetup::EliteSquare, eliteSquareController);
+    return list;
 }
 
 bluetoothdevice *bluetooth::device() {
