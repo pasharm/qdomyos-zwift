@@ -413,7 +413,9 @@ void strydrunpowersensor::characteristicChanged(const QLowEnergyCharacteristic &
         }
 
         Cadence = cadence;
-        emit cadenceChanged(cadence);
+        rscCadenceReceived();
+        // uint8_t: 340 (a doubled 170) would arrive as 84
+        emit cadenceChanged(qMin(cadence, 255.0));
         if (treadmill_from_sensor) {
             Speed = speed;
 

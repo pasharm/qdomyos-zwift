@@ -526,7 +526,58 @@ void treadmill::cadenceSensor(uint8_t cadence) {
     }
     lastCadenceSensorMs = QDateTime::currentMSecsSinceEpoch();
     Cadence.setValue(cadence);
+    // A running power sensor (strydrunpowersensor) is a treadmill object too, and reads RSC
+    treadmill *source = qobject_cast<treadmill *>(sender());
+    if (source && source->cadenceFromRsc())
+        rscCadenceReceived();
 }
+
+void treadmill::rscCadenceReceived() {
+    m_lastRscCadence = Cadence.value();
+    m_lastRscCadenceMs = QDateTime::currentMSecsSinceEpoch();
+}
+
+bool treadmill::cadenceFromRsc() {
+    // Another source may have written Cadence after the RSC packet
+    return m_lastRscCadenceMs > 0 && QDateTime::currentMSecsSinceEpoch() - m_lastRscCadenceMs < 5000 &&
+           Cadence.value() == m_lastRscCadence;
+}
+
+bool treadmill::cadenceDoubled() {
+    QSettings settings;
+    return settings
+               .value(QZSettings::powr_sensor_running_cadence_double,
+                      QZSettings::default_powr_sensor_running_cadence_double)
+               .toBool() &&
+           cadenceFromRsc();
+}
+
+treadmill::CadenceMismatch treadmill::cadenceMismatch(double speed, double cadence) {
+    if (speed < 3.0 || cadence <= 0)
+        return NoCadenceMismatch;
+    // Usual steps per minute: walking up to 6.5 km/h, running above
+    const double usual = speed <= 6.5 ? 80.0 + 6.0 * speed : 150.0 + 2.5 * speed;
+    if (cadence < usual * 0.65)
+        return HalfCadence;
+    // Not below 200: a slow jog with quick short steps is not a doubled cadence. Not above 240: a doubled cadence
+    // of a run arrives cut to 255 (uint8_t)
+    if (cadence > qBound(200.0, usual * 1.6, 240.0))
+        return DoubleCadence;
+    return NoCadenceMismatch;
+}
+
+treadmill::CadenceMismatch treadmill::checkCadenceAgainstSpeed() {
+    const CadenceMismatch mismatch = cadenceMismatch(Speed.value(), Cadence.value());
+    // The setting changes only the RSC cadence: for the other sources it would not help
+    const bool fixable = cadenceFromRsc() && ((mismatch == HalfCadence && !cadenceDoubled()) ||
+                                              (mismatch == DoubleCadence && cadenceDoubled()));
+    if (!fixable) {
+        m_cadenceMismatchSeconds = 0;
+        return NoCadenceMismatch;
+    }
+    return ++m_cadenceMismatchSeconds >= 30 ? mismatch : NoCadenceMismatch;
+}
+
 void treadmill::powerSensor(uint16_t power) {
     double vwatts = 0;
     if(power > 0) {
@@ -815,11 +866,14 @@ void treadmill::evaluateStepCount() {
     // Running (>6 km/h): double if cadence < 120
     // Walking (<6 km/h): double if cadence < 60
     double effectiveCadence = Cadence.value();
+    // A cadence QZ already doubled (Doubling Cadence for Run) counts both legs
+    const bool bothLegs = cadenceDoubled();
 
-    if (Speed.value() > 6.0 && Cadence.value() < 120 && Cadence.value() > 0) {
+    if (!bothLegs && Speed.value() > 6.0 && Cadence.value() < 120 && Cadence.value() > 0) {
         // Running: likely per-leg cadence, double it
         effectiveCadence = Cadence.value() * 2;
-    } else if (Speed.value() > 0 && Speed.value() <= 6.0 && Cadence.value() < 60 && Cadence.value() > 0) {
+    } else if (!bothLegs && Speed.value() > 0 && Speed.value() <= 6.0 && Cadence.value() < 60 &&
+               Cadence.value() > 0) {
         // Walking: likely per-leg cadence, double it
         effectiveCadence = Cadence.value() * 2;
     }

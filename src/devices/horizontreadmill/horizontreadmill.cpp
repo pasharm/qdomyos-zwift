@@ -2514,6 +2514,12 @@ void horizontreadmill::characteristicChanged(const QLowEnergyCharacteristic &cha
                        QString::number(cadence));
         } else {
             parseCadence(cadence);
+            // parseCadence() drops it when the cadence of the power sensor is used instead
+            if (!settings
+                     .value(QZSettings::power_sensor_cadence_instead_treadmill,
+                            QZSettings::default_power_sensor_cadence_instead_treadmill)
+                     .toBool())
+                rscCadenceReceived();
             cadenceAvailable = true;
             emit cadenceChanged(cadence);
             emit debug(QStringLiteral("Current Cadence: ") + QString::number(cadence));

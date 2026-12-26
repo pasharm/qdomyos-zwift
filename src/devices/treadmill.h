@@ -74,6 +74,16 @@ class treadmill : public bluetoothdevice {
     double runningStressScore();
     QTime speedToPace(double Speed);
     double gradeAdjustedSpeed(double speed, double inclination);
+    enum CadenceMismatch { NoCadenceMismatch = 0, HalfCadence = 1, DoubleCadence = 2 };
+    // The cadence (steps per minute) against the usual one for the speed (km/h)
+    static CadenceMismatch cadenceMismatch(double speed, double cadence);
+    // Called once per second: the mismatch that Doubling Cadence for Run would fix, once it has stayed for
+    // 30 calls in a row
+    CadenceMismatch checkCadenceAgainstSpeed();
+    // Whether the current cadence is the last one received in RSC Measurement (0x2A53)
+    bool cadenceFromRsc();
+    // Whether QZ already doubled the current cadence (Doubling Cadence for Run): it counts both legs
+    bool cadenceDoubled();
 
   public slots:
     virtual void changeSpeed(double speed);
@@ -157,8 +167,13 @@ class treadmill : public bluetoothdevice {
     void parseCadence(double cadence);
     bool areInclinationSettingsDefault();
     void evaluateStepCount();
+    // The RSC parsers call it once Cadence is set: Doubling Cadence for Run applies only there
+    void rscCadenceReceived();
 
   private:
+    double m_lastRscCadence = -1;
+    qint64 m_lastRscCadenceMs = 0;
+    int m_cadenceMismatchSeconds = 0;
     bool simulateInclinationWithSpeed();
     bool followPowerBySpeed();
 };

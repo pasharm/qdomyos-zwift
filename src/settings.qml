@@ -3230,6 +3230,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
             property int tile_chart_minutes: 5
             property int chart_auto_advance_seconds: 5
             property bool treadmill_auto_resume: false
+            property bool cadence_hint_dismissed: false
 
         }
 
@@ -3255,6 +3256,13 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
             function onHeartRateSensorOfferTurnedOff() { settings.heart_rate_belt_suggest = false }
             // the console type bar (ConsoleTypeHint.qml) is drawn over this page too: keep its Don't ask again
             function onConsoleTypeHintDismissedSaved(dismissed) { settings.console_type_hint_dismissed = dismissed }
+            // the cadence bar (CadenceHint.qml): its two switches and Don't ask again
+            function onCadenceDoublingSaved(on) {
+                settings.powr_sensor_running_cadence_double = on
+                if (on)
+                    settings.powr_sensor_running_cadence_half_on_strava = true
+            }
+            function onCadenceHintTurnedOff() { settings.cadence_hint_dismissed = true }
         }
 
         // The same for the Wahoo wheel circumference question (main.qml): No turns on the option from C++

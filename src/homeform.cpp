@@ -2538,6 +2538,7 @@ void homeform::resumeUnfinishedWorkout(const QString &equipmentName) {
         // command: it may be standing, or moving already
         paused = true;
         stopped = false;
+        m_cadenceHintAskedBeforeStart = false; // asked for this workout
         m_resumeHeld = true;
         endAutoPause(); // from here the continued workout has its own rule for a moving belt
         m_resumedDevice = dev;
@@ -2980,6 +2981,73 @@ QString homeform::consoleTypeHintDismissedWith(const QString &dismissed, const Q
     if (deviceName.contains(QLatin1Char(',')))
         return dismissed;
     return dismissed.isEmpty() ? deviceName : dismissed + QLatin1Char(',') + deviceName;
+}
+
+// Once per second with a treadmill
+void homeform::updateCadenceHint() {
+    QSettings settings;
+    if (!m_cadenceHint.isEmpty()) {
+        // the switch was turned in the settings while the bar was up: nothing left to ask
+        const bool doubling = settings
+                                  .value(QZSettings::powr_sensor_running_cadence_double,
+                                         QZSettings::default_powr_sensor_running_cadence_double)
+                                  .toBool();
+        if (doubling == (m_cadenceHint.value(QStringLiteral("hint")).toInt() == treadmill::HalfCadence)) {
+            m_cadenceHintAsked = true;
+            closeCadenceHint();
+        }
+        return;
+    }
+    treadmill *device = static_cast<treadmill *>(bluetoothManager->device());
+    const treadmill::CadenceMismatch mismatch = device->checkCadenceAgainstSpeed();
+    if (mismatch == treadmill::NoCadenceMismatch || m_cadenceHintAsked)
+        return;
+    m_cadenceHintAsked = true;
+    m_cadenceHintAskedBeforeStart = stopped;
+    const bool dismissed =
+        settings.value(QZSettings::cadence_hint_dismissed, QZSettings::default_cadence_hint_dismissed).toBool();
+    qDebug() << "cadence hint" << mismatch << device->currentCadence().value() << device->currentSpeed().value()
+             << "dismissed before" << dismissed;
+    if (dismissed)
+        return;
+    m_cadenceHint.insert(QStringLiteral("hint"), static_cast<int>(mismatch));
+    m_cadenceHint.insert(QStringLiteral("cadence"), qRound(device->currentCadence().value()));
+    emit cadenceHintChanged();
+}
+
+void homeform::closeCadenceHint() {
+    if (m_cadenceHint.isEmpty())
+        return;
+    m_cadenceHint.clear();
+    emit cadenceHintChanged();
+}
+
+void homeform::cadenceHintAccept() {
+    if (m_cadenceHint.isEmpty())
+        return;
+    const bool on = m_cadenceHint.value(QStringLiteral("hint")).toInt() == treadmill::HalfCadence;
+    qDebug() << "cadence hint: doubling" << on;
+    QSettings settings;
+    settings.setValue(QZSettings::powr_sensor_running_cadence_double, on);
+    // The FIT file of a run counts strides, two steps each. Turning the doubling off leaves this one alone: the
+    // cadence still counts both legs, now in the sensor
+    if (on)
+        settings.setValue(QZSettings::powr_sensor_running_cadence_half_on_strava, true);
+    emit cadenceDoublingSaved(on);
+    m_cadenceHintAsked = true;
+    closeCadenceHint();
+}
+
+void homeform::cadenceHintDismiss(bool dontAskAgain) {
+    qDebug() << "cadence hint:" << (dontAskAgain ? "Don't ask again" : "Not now");
+    if (dontAskAgain) {
+        QSettings settings;
+        settings.setValue(QZSettings::cadence_hint_dismissed, true);
+        emit cadenceHintTurnedOff();
+    }
+    // the bar may be left from the previous workout: Start has let the question come again
+    m_cadenceHintAsked = true;
+    closeCadenceHint();
 }
 
 bool homeform::firstSetupLog = false;
@@ -7287,6 +7355,12 @@ void homeform::deviceConnected(QBluetoothDeviceInfo b) {
         m_consoleTypeHint.clear();
         emit consoleTypeHintChanged();
     }
+    // the same for the cadence bar, but its question was not answered: it may come again
+    if (!m_cadenceHint.isEmpty()) {
+        closeCadenceHint();
+        m_cadenceHintAsked = false;
+        m_cadenceHintAskedBeforeStart = false;
+    }
     if (trxappgateusbtreadmill *trx = qobject_cast<trxappgateusbtreadmill *>(bluetoothManager->device()))
         connect(trx, &trxappgateusbtreadmill::consoleTypeHintFound, this, &homeform::consoleTypeHintFound,
                 Qt::UniqueConnection);
@@ -8685,6 +8759,9 @@ void homeform::Start_inner(bool send_event_to_device) {
             Session.clear();
             // personal (T-1009): a new workout is a replay one only with an armed replay
             WorkoutReplay::instance()->newSession();
+            // once per workout; asked with the belt moving before Start, it was asked for this one
+            m_cadenceHintAsked = m_cadenceHintAskedBeforeStart;
+            m_cadenceHintAskedBeforeStart = false;
             m_nextLineAfterInterruption = false;
             m_sessionHasData = false;
             m_savedSeconds = 0;
@@ -9640,7 +9717,8 @@ void homeform::update() {
                                                    : bluetoothManager->device()->weightLoss(),
                                              'f', 2));
 
-        cadence = bluetoothManager->device()->currentCadence().value();
+        // uint8_t: a doubled running cadence can be above 255
+        cadence = qMin(bluetoothManager->device()->currentCadence().value(), 255.0);
         this->cadence->setValue(QString::number(cadence));
         this->cadence->setAverages(
             QString::number(((bike *)bluetoothManager->device())->currentCadence().average(), 'f', 0),
@@ -9695,6 +9773,7 @@ void homeform::update() {
 
                 pace = 0;
             }
+            updateCadenceHint();
             strideLength = ((treadmill *)bluetoothManager->device())->currentStrideLength().value();
             groundContact = ((treadmill *)bluetoothManager->device())->currentGroundContact().value();
             verticalOscillation = ((treadmill *)bluetoothManager->device())->currentVerticalOscillation().value();
