@@ -15481,7 +15481,8 @@
           "ca",
           "bg",
           "sk",
-          "sl"
+          "sl",
+          "lt"
         ],
         "labels": [
           "Auto (System)",
@@ -15517,7 +15518,8 @@
           "Catalan",
           "Bulgarian",
           "Slovak",
-          "Slovenian"
+          "Slovenian",
+          "Lithuanian"
         ]
       },
       "restartRequired": false

@@ -5874,6 +5874,10 @@ Povolit QZ tuto hodnotu měnit?
         <translation>Katalánština</translation>
     </message>
     <message>
+        <source>Lithuanian</source>
+        <translation>Litevština</translation>
+    </message>
+    <message>
         <source>Slovenian</source>
         <translation>Slovinština</translation>
     </message>
