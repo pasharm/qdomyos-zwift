@@ -46,7 +46,11 @@ to_app() {
   bottom "$c" '^Next$' || return 1
   tap_ui '^Next$' '^(750|75[.,]0)$' || { fail "$c: no profile step"; return 1; }
   bottom "$c" '^Next$' || return 1
-  tap_ui '^Next$' '^Apple Watch(, .+)?$' || { fail "$c: no heart rate step"; return 1; }
+  # at 170 % Apple Watch may lie at the page bottom with real bounds: look below for the landing
+  local lb=""
+  case $c in *-big) lb=--land-below ;; esac
+  # shellcheck disable=SC2086
+  tap_ui '^Next$' '^Apple Watch(, .+)?$' $lb || { fail "$c: no heart rate step"; return 1; }
   bottom "$c" '^Next$' || return 1
   tap_ui '^Next$' '^Peloton$' || { fail "$c: no app step"; return 1; }
 }
@@ -116,8 +120,11 @@ TPV_AS='^2\. In TrainingPeaks Virtual, .+'
 
 # rouvy <side> <look>: the main case; on master no guide, MyWhoosh Compatibility on
 rouvy() {
-  local c="$1$2-rouvy"
-  walk "$c" "$2" Bike || return 1
+  local c="$1$2-rouvy" pre=""
+  # the head has to turn it off, master to turn it on: each starts from the other value
+  [ "$1" = h ] && pre=wahoo_rgt_dircon=true
+  # shellcheck disable=SC2086
+  walk "$c" "$2" Bike $pre || return 1
   if [ "$1" = b ]; then
     no_guide "$c" Rouvy && want_key "$c" wahoo_rgt_dircon true
     return
@@ -146,11 +153,12 @@ bike() {
 
 run() {
   local c=hl-run
-  walk $c l Treadmill dircon_id=7 || return 1
+  walk $c l Treadmill dircon_id=7 wahoo_rgt_dircon=true || return 1
   guide $c Zwift zwift '^In Zwift, look for Wahoo TREAD 0007$' '^3\. In Zwift, select Wahoo TREAD as .+' || return 1
-  want_key $c dircon_id 7
+  want_key $c wahoo_rgt_dircon false
   again $c || return 1
   guide $c Kinomap kinomap '^In Kinomap, look for The name of this device$' '^4\. Select this device\.$' || return 1
+  want_key $c wahoo_rgt_dircon true
   again $c || return 1
   no_guide $c Rouvy
 }
