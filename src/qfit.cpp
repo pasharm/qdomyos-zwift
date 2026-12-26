@@ -64,9 +64,11 @@ void qfit::save(const QString &filename, QList<SessionLine> session, BLUETOOTH_T
             .value(QZSettings::powr_sensor_running_cadence_half_on_strava,
                    QZSettings::default_powr_sensor_running_cadence_half_on_strava)
             .toBool();
-    // Apply the same cadence conversion to FIT records and session summaries.
-    const auto cadenceForFit = [powr_sensor_running_cadence_half_on_strava](uint8_t cadence) -> uint8_t {
-        return powr_sensor_running_cadence_half_on_strava ? cadence / 2 : cadence;
+    // Apply the same cadence conversion to FIT records and session summaries. The setting is about steps: the
+    // revolutions of a bike and the strokes of a rower stay as they are
+    const bool halfCadence = powr_sensor_running_cadence_half_on_strava && (type == TREADMILL || type == ELLIPTICAL);
+    const auto cadenceForFit = [halfCadence](uint8_t cadence) -> uint8_t {
+        return halfCadence ? cadence / 2 : cadence;
     };
     std::list<fit::RecordMesg> records;
     fit::Encode encode(fit::ProtocolVersion::V20);
