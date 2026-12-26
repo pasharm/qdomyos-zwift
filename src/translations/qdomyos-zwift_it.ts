@@ -8130,6 +8130,10 @@ NOTE IMPORTANTI:
         <translation>Catalano</translation>
     </message>
     <message>
+        <source>Croatian</source>
+        <translation>Croato</translation>
+    </message>
+    <message>
         <source>Slovenian</source>
         <translation>Sloveno</translation>
     </message>

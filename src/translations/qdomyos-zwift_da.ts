@@ -5858,6 +5858,10 @@ Må QZ ændre værdien?
         <translation>Catalansk</translation>
     </message>
     <message>
+        <source>Croatian</source>
+        <translation>Kroatisk</translation>
+    </message>
+    <message>
         <source>Slovenian</source>
         <translation>Slovensk</translation>
     </message>

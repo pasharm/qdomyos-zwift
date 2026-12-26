@@ -7043,6 +7043,10 @@ Darf QZ diesen Wert ändern?
         <translation>Katalanisch</translation>
     </message>
     <message>
+        <source>Croatian</source>
+        <translation>Kroatisch</translation>
+    </message>
+    <message>
         <source>Slovenian</source>
         <translation>Slowenisch</translation>
     </message>

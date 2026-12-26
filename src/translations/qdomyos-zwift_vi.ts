@@ -5802,6 +5802,10 @@ Nếu chọn Không, QZ sẽ bật Không dùng giao thức đường kính bán
         <translation>Tiếng Catalan</translation>
     </message>
     <message>
+        <source>Croatian</source>
+        <translation>Tiếng Croatia</translation>
+    </message>
+    <message>
         <source>Slovenian</source>
         <translation>Tiếng Slovenia</translation>
     </message>
