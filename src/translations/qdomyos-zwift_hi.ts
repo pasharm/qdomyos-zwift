@@ -688,6 +688,10 @@ Would you like to enable the required services?</source>
         <source>QZ is not changing the speed and the inclination now. Apply: the speed and inclination tiles, presets included, take effect while Auto Resistance stays off. Commands from apps (for example Zwift) are still ignored.</source>
         <translation>QZ अभी गति और झुकाव नहीं बदल रहा है। लागू करें: गति और झुकाव की टाइलें, प्रीसेट सहित, काम करेंगी जबकि स्वचालित प्रतिरोध बंद रहेगा। ऐप्स (जैसे Zwift) के आदेश अब भी अनदेखे किए जाएंगे।</translation>
     </message>
+    <message>
+        <source>Chart options: %1</source>
+        <translation>चार्ट विकल्प: %1</translation>
+    </message>
 </context>
 <context>
     <name>HomeForm.ui</name>
