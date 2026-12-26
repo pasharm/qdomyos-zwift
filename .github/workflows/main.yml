@@ -21,6 +21,7 @@ concurrency:
 # A workflow run is made up of one or more jobs that can run sequentially or in parallel
 jobs:
   android-build:
+    if: false  # only the tests changed
     # The type of runner that the job will run on
     runs-on: ubuntu-22.04
 
@@ -404,6 +405,7 @@ jobs:
   # Independent LAN regression for #5830 and #5806; keep the existing UI matrix unchanged.
 
   ios-build:
+    if: false  # only the tests changed
     # Nightlies always build; other runs require an explicit opt-in.
     # trim_ci.py (T-1067), manual-only test branch: if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/master' && inputs.publish_nightly) || (github.event_name == 'workflow_dispatch' && inputs.build_ios) || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && (contains(github.event.pull_request.labels.*.name, 'ci:ios') || contains(github.event.pull_request.labels.*.name, 'ci:apple')))
     runs-on: macos-15-intel

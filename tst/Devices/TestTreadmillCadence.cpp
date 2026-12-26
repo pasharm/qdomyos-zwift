@@ -8,8 +8,10 @@
 #include "characteristics/characteristicnotifier2a53.h"
 #include "characteristics/characteristicnotifier2ad2.h"
 #include "devices/bike.h"
+#include "devices/elliptical.h"
 #include "devices/horizontreadmill/horizontreadmill.h"
 #include "devices/proformtreadmill/proformtreadmill.h"
+#include "devices/rower.h"
 #include "devices/ypootreadmill/ypootreadmill.h"
 #include "qzsettings.h"
 
@@ -246,6 +248,22 @@ TEST_F(HorizonRscCadenceTest, OtherSourcesAreNotOfferedTheRscSetting) {
         EXPECT_EQ(device.checkCadenceAgainstSpeed(), treadmill::NoCadenceMismatch);
 }
 
+// A running power sensor is a device of its own: its cadence comes by the signal, as bluetooth.cpp connects it
+TEST_F(HorizonRscCadenceTest, RscOfARunningPowerSensorIsOfferedTheSetting) {
+    horizontreadmill sensor(false, false);
+    Access::feedRsc(sensor, 58);
+    ASSERT_TRUE(sensor.cadenceFromRsc());
+    horizontreadmill device(false, false);
+    Access::feedSpeed(device);
+    QObject::connect(&sensor, &bluetoothdevice::cadenceChanged, &device, &bluetoothdevice::cadenceSensor);
+    emit sensor.cadenceChanged(58);
+    EXPECT_DOUBLE_EQ(device.currentCadence().value(), 58);
+    EXPECT_TRUE(device.cadenceFromRsc());
+    for (int second = 1; second < 30; ++second)
+        EXPECT_EQ(device.checkCadenceAgainstSpeed(), treadmill::NoCadenceMismatch) << second;
+    EXPECT_EQ(device.checkCadenceAgainstSpeed(), treadmill::HalfCadence);
+}
+
 // 0x2A53 to a Garmin watch, which doubles the cadence it gets
 TEST_F(HorizonRscCadenceTest, GarminWatchGetsADoubledCadenceOnce) {
     settings.qsettings.setValue(QZSettings::powr_sensor_running_cadence_double, true);
@@ -269,16 +287,29 @@ TEST_F(HorizonRscCadenceTest, GarminWatchGetsADoubledCadenceOnce) {
     EXPECT_EQ(uint8_t(value.at(3)), 58);
 }
 
+// an elliptical does not take the cadence of an external sensor
+class ellipticalWithCadence : public elliptical {
+  public:
+    void cadenceSensor(uint8_t cadence) override { Cadence.setValue(cadence); }
+};
+
+template <class Device> void expectCadenceOfIndoorBikeData(int cadence, int expected) {
+    Device device;
+    device.cadenceSensor(cadence);
+    ASSERT_DOUBLE_EQ(device.currentCadence().value(), cadence);
+    CharacteristicNotifier2AD2 notifier(&device);
+    QByteArray value;
+    notifier.notify(value);
+    EXPECT_EQ(uint8_t(value.at(4)) | (uint8_t(value.at(5)) << 8), expected);
+}
+
 // Indoor Bike Data (0x2AD2) has the cadence in half revolutions: Doubling Cadence for Run changes it for a run only
-TEST_F(HorizonRscCadenceTest, DoublingForARunLeavesTheCadenceOfABike) {
+TEST_F(HorizonRscCadenceTest, DoublingForARunLeavesTheCadenceOfOtherMachines) {
     for (bool doubling : {false, true}) {
+        SCOPED_TRACE(doubling);
         settings.qsettings.setValue(QZSettings::powr_sensor_running_cadence_double, doubling);
-        bike device;
-        device.cadenceSensor(90);
-        ASSERT_DOUBLE_EQ(device.currentCadence().value(), 90);
-        CharacteristicNotifier2AD2 notifier(&device);
-        QByteArray value;
-        notifier.notify(value);
-        EXPECT_EQ(uint8_t(value.at(4)) | (uint8_t(value.at(5)) << 8), 180) << doubling;
+        expectCadenceOfIndoorBikeData<bike>(90, 180);
+        expectCadenceOfIndoorBikeData<ellipticalWithCadence>(60, 120);
+        expectCadenceOfIndoorBikeData<rower>(25, 50);
     }
 }
