@@ -459,7 +459,7 @@
     </message>
     <message>
         <source>Stop</source>
-        <translation>Stabdyti</translation>
+        <translation>Stop</translation>
     </message>
     <message>
         <source>Auto Resistance is off</source>
@@ -1970,7 +1970,7 @@ Ar norite atnaujinti QZ nustatymus?</translation>
     <name>WebIntervalsICUAuth</name>
     <message>
         <source>Your Intervals.icu account is now connected!&lt;br&gt;&lt;br&gt;When you will press STOP on QZ a file&lt;br&gt;will be automatically uploaded to Intervals.icu!</source>
-        <translation>Jūsų Intervals.icu paskyra prijungta!&lt;br&gt;&lt;br&gt;Kai programėlėje QZ paspausite „Stabdyti“, failas&lt;br&gt;bus automatiškai įkeltas į Intervals.icu paskyrą!</translation>
+        <translation>Jūsų Intervals.icu paskyra prijungta!&lt;br&gt;&lt;br&gt;Kai programėlėje QZ paspausite „Stop“, failas&lt;br&gt;bus automatiškai įkeltas į Intervals.icu paskyrą!</translation>
     </message>
 </context>
 <context>
@@ -1984,7 +1984,7 @@ Ar norite atnaujinti QZ nustatymus?</translation>
     <name>WebStravaAuth</name>
     <message>
         <source>Your Strava account is now connected!&lt;br&gt;&lt;br&gt;When you will press STOP on QZ a file&lt;br&gt;will be automatically uploaded to Strava!</source>
-        <translation>Jūsų Strava paskyra prijungta!&lt;br&gt;&lt;br&gt;Kai programėlėje QZ paspausite „Stabdyti“, failas&lt;br&gt;bus automatiškai įkeltas į Strava paskyrą!</translation>
+        <translation>Jūsų Strava paskyra prijungta!&lt;br&gt;&lt;br&gt;Kai programėlėje QZ paspausite „Stop“, failas&lt;br&gt;bus automatiškai įkeltas į Strava paskyrą!</translation>
     </message>
 </context>
 <context>
@@ -2936,7 +2936,7 @@ Ar norite atnaujinti QZ nustatymus?</translation>
     </message>
     <message>
         <source>Stop</source>
-        <translation>Stabdyti</translation>
+        <translation>Stop</translation>
     </message>
     <message>
         <source>Auto Resistance</source>
@@ -4239,7 +4239,7 @@ Toliau pateikti klausimai pritaikys QZ prie jūsų treniruoklio ir tikslų.</tra
     </message>
     <message>
         <source>Stop</source>
-        <translation>Stabdyti</translation>
+        <translation>Stop</translation>
     </message>
     <message>
         <source>Start</source>
@@ -4516,7 +4516,7 @@ Toliau pateikti klausimai pritaikys QZ prie jūsų treniruoklio ir tikslų.</tra
     <message>
         <source>Stop pressed</source>
         <extracomment>Text-to-speech: spoken when the workout is stopped with the Stop button.</extracomment>
-        <translation>Paspausta „Stabdyti“</translation>
+        <translation>Paspausta „Stop“</translation>
     </message>
     <message>
         <source>en</source>
@@ -6007,7 +6007,7 @@ Ne: QZ įjungia „Protokolas be rato skersmens“ („Nustatymai &gt; Dviračio
     </message>
     <message>
         <source>Enter your email address to receive an automated email with stats and charts when you hit STOP at the end of each workout. Make sure there are no spaces before or after the email address; this is the most common reason the automated email is not sent. Privacy Note: Email addresses are not collected by the developer and are only saved locally on your device.</source>
-        <translation>Įveskite savo el. pašto adresą, kad, kiekvienos treniruotės pabaigoje paspaudę „Stabdyti“, automatiškai gautumėte el. laišką su statistika ir diagramomis. Įsitikinkite, kad prieš el. pašto adresą ir po jo nėra tarpų: tai dažniausia priežastis, dėl kurios automatinis laiškas neišsiunčiamas. Pastaba dėl privatumo: kūrėjas el. pašto adresų nerenka, jie įrašomi tik jūsų įrenginyje.</translation>
+        <translation>Įveskite savo el. pašto adresą, kad, kiekvienos treniruotės pabaigoje paspaudę „Stop“, automatiškai gautumėte el. laišką su statistika ir diagramomis. Įsitikinkite, kad prieš el. pašto adresą ir po jo nėra tarpų: tai dažniausia priežastis, dėl kurios automatinis laiškas neišsiunčiamas. Pastaba dėl privatumo: kūrėjas el. pašto adresų nerenka, jie įrašomi tik jūsų įrenginyje.</translation>
     </message>
     <message>
         <source>Use Miles unit in UI</source>
@@ -7096,7 +7096,7 @@ Ne: QZ įjungia „Protokolas be rato skersmens“ („Nustatymai &gt; Dviračio
     </message>
     <message>
         <source>Allows continuous display of the Start/Pause and Stop buttons across the top of the screen during your workouts. Default is on.</source>
-        <translation>Treniruočių metu ekrano viršuje nuolat rodomi mygtukai „Pradėti/pauzė“ ir „Stabdyti“. Numatyta: įjungta.</translation>
+        <translation>Treniruočių metu ekrano viršuje nuolat rodomi mygtukai „Pradėti/pauzė“ ir „Stop“. Numatyta: įjungta.</translation>
     </message>
     <message>
         <source>Floating Window Width:</source>
@@ -7160,7 +7160,7 @@ Ne: QZ įjungia „Protokolas be rato skersmens“ („Nustatymai &gt; Dviračio
     </message>
     <message>
         <source>On the Charts page, on the live chart of the main screen and in the charts of the workout email, draw the power, cadence and speed lines as a moving average over the chosen window instead of the raw second-by-second values. On the live chart it is the average of the last seconds up to each point. Auto: 3 seconds during the workout; after Stop 3 seconds plus 2 for every full 30 minutes of the workout, up to 15. Averages, maximums, zones, the power distribution and the FIT file still use the raw values. Default is Off.</source>
-        <translation>Puslapyje „Diagramos“, pagrindinio ekrano tiesioginėje diagramoje ir treniruotės el. laiško diagramose galios, kadencijos ir greičio linijas brėžia kaip pasirinkto lango slankųjį vidurkį, o ne kaip neapdorotas kiekvienos sekundės reikšmes. Tiesioginėje diagramoje tai paskutinių sekundžių iki kiekvieno taško vidurkis. „Automatinis“: treniruotės metu 3 sekundės; paspaudus „Stabdyti“ – 3 sekundės ir dar po 2 už kiekvienas visas 30 treniruotės minučių, iki 15. Vidurkiams, didžiausioms reikšmėms, zonoms, galios pasiskirstymui ir FIT failui vis tiek naudojamos neapdorotos reikšmės. Numatyta: išjungta.</translation>
+        <translation>Puslapyje „Diagramos“, pagrindinio ekrano tiesioginėje diagramoje ir treniruotės el. laiško diagramose galios, kadencijos ir greičio linijas brėžia kaip pasirinkto lango slankųjį vidurkį, o ne kaip neapdorotas kiekvienos sekundės reikšmes. Tiesioginėje diagramoje tai paskutinių sekundžių iki kiekvieno taško vidurkis. „Automatinis“: treniruotės metu 3 sekundės; paspaudus „Stop“ – 3 sekundės ir dar po 2 už kiekvienas visas 30 treniruotės minučių, iki 15. Vidurkiams, didžiausioms reikšmėms, zonoms, galios pasiskirstymui ir FIT failui vis tiek naudojamos neapdorotos reikšmės. Numatyta: išjungta.</translation>
     </message>
     <message>
         <source>Automatic Chart Switching (seconds):</source>
@@ -7544,7 +7544,7 @@ Ne: QZ įjungia „Protokolas be rato skersmens“ („Nustatymai &gt; Dviračio
     </message>
     <message>
         <source>Show a popup after Stop to rate perceived exertion (RPE) and how you felt; the values are saved into the FIT file and shown in Garmin Connect.</source>
-        <translation>Paspaudus „Stabdyti“, rodomas langas, kuriame įvertinate juntamą krūvį (RPE) ir savijautą; reikšmės įrašomos į FIT failą ir rodomos Garmin Connect.</translation>
+        <translation>Paspaudus „Stop“, rodomas langas, kuriame įvertinate juntamą krūvį (RPE) ir savijautą; reikšmės įrašomos į FIT failą ir rodomos Garmin Connect.</translation>
     </message>
     <message>
         <source>Fetch Garmin Workouts on Startup</source>
@@ -10007,7 +10007,7 @@ Numatyta: A = -0.96, B = 1.33</translation>
     </message>
     <message>
         <source>Stop</source>
-        <translation>Stabdyti</translation>
+        <translation>Stop</translation>
     </message>
     <message>
         <source>Lap</source>
@@ -10816,7 +10816,7 @@ Numatyta: A = -0.96, B = 1.33</translation>
     </message>
     <message>
         <source>A button tile that covers QZ with a black layer during a workout, for OLED screens. Press and hold anywhere for 1.5 seconds to remove it; it also goes away on Stop and at the end of a training program.</source>
-        <translation>Plytelė-mygtukas, per treniruotę uždengianti QZ juodu sluoksniu (OLED ekranams). Kad jį pašalintumėte, palaikykite nuspaudę bet kurioje vietoje 1.5 sekundės; jis taip pat išnyksta paspaudus „Stabdyti“ ir pasibaigus treniruočių programai.</translation>
+        <translation>Plytelė-mygtukas, per treniruotę uždengianti QZ juodu sluoksniu (OLED ekranams). Kad jį pašalintumėte, palaikykite nuspaudę bet kurioje vietoje 1.5 sekundės; jis taip pat išnyksta paspaudus „Stop“ ir pasibaigus treniruočių programai.</translation>
     </message>
     <message>
         <source>Preset Speed 6</source>
