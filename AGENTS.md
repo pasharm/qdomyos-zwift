@@ -137,6 +137,9 @@ chosen but not found yet. Where QZ cannot know the state, say "Connection unknow
 - QML-based UI with Qt Quick Controls 2
 - Main QML files in `src/` (main.qml, settings.qml, etc.)
 - Platform-specific UI adaptations (iOS, Android, desktop)
+- When there is no value to show (no pace while standing, no METS target in the workout), show an en dash (`–`, U+2013)
+  as the value in the tiles, the floating window and the web pages, not `N/A`, `-1.0`, a false `0:00` or nothing at all.
+  A real zero stays a zero, and an optional second line may stay empty. The dash is not a translatable string.
 
 ### Integration Features
 - Peloton workout/resistance integration (`peloton.cpp`)
