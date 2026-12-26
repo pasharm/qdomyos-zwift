@@ -10190,7 +10190,7 @@ Default: A = -0.96, B = 1.33</source>
         <translation>速度</translation>
     </message>
     <message>
-        <source>order index:</source>
+        <source>Order index:</source>
         <translation>排序索引：</translation>
     </message>
     <message>
@@ -10612,15 +10612,15 @@ Default: A = -0.96, B = 1.33</source>
         <translation>预设阻力 1</translation>
     </message>
     <message>
-        <source>value:</source>
+        <source>Value:</source>
         <translation>值:</translation>
     </message>
     <message>
-        <source>label:</source>
+        <source>Label:</source>
         <translation>标签:</translation>
     </message>
     <message>
-        <source>color:</source>
+        <source>Color:</source>
         <translation>颜色:</translation>
     </message>
     <message>
@@ -10696,7 +10696,7 @@ Default: A = -0.96, B = 1.33</source>
         <translation>预设功率区 1</translation>
     </message>
     <message>
-        <source>zone value:</source>
+        <source>Zone value:</source>
         <translation>区域值：</translation>
     </message>
     <message>

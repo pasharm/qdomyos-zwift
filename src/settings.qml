@@ -207,7 +207,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
         }
 
         // Modern look, the title of a result: inside a card section that sectionOf leaves out,
-        // the card's title before it ("METS: order index"), except for the card's own switch,
+        // the card's title before it ("METS: Order index"), except for the card's own switch,
         // whose title already is the card's
         function modernTitle(entry) {
             var title = searchTitle(entry)
