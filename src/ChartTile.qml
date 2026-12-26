@@ -41,7 +41,12 @@ Item {
         font.pixelSize: chart.measuredSize
         font.bold: true
     }
-    function widthOf(text, size, bold) { return (bold ? boldFont : normalFont).advanceWidth(text) * size / measuredSize }
+    // By the size the font has now: a binding may ask while the tile is made, before its font does, and reading the font
+    // has it asked again. With measuredSize here the curve of such a tile started over AVG and MAX until one of them changed
+    function widthOf(text, size, bold) {
+        var metrics = bold ? boldFont : normalFont
+        return metrics.advanceWidth(text) * size / Math.max(1, metrics.font.pixelSize)
+    }
     // The size a text of `size` needs to be no wider than `room`, not below 8
     function fitted(text, size, bold, room) { return Math.max(8, Math.min(size, size * room / Math.max(1, widthOf(text, size, bold)))) }
 
