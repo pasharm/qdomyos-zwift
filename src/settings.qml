@@ -4806,7 +4806,6 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                         Layout.alignment: Qt.AlignLeft | Qt.AlignTop
                         Layout.fillWidth: true
                         onClicked: settings.treadmill_calories_model = checked
-                        Accessible.onPressAction: { toggle(); settings.treadmill_calories_model = checked }
                     }
 
                     Label {
@@ -7240,7 +7239,6 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                                 Layout.alignment: Qt.AlignLeft | Qt.AlignTop
                                 Layout.fillWidth: true
                                 onClicked: settings.trixter_xdream_bike_enabled = checked
-                                Accessible.onPressAction: { toggle(); clicked(); }
                             }
                             RowLayout {
                                 id: trixterXDreambikeConnection
@@ -7282,7 +7280,6 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                                 Layout.alignment: Qt.AlignLeft | Qt.AlignTop
                                 Layout.fillWidth: true
                                 onClicked: settings.trixter_xdream_bike_heartrate_enabled = checked
-                                Accessible.onPressAction: { toggle(); clicked(); }
                             }
                             IndicatorOnlySwitch {
                                 id: trixterXDreamSteering
@@ -7300,7 +7297,6 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                                 Layout.alignment: Qt.AlignLeft | Qt.AlignTop
                                 Layout.fillWidth: true
                                 onClicked: settings.trixter_xdream_bike_steering_enabled = checked
-                                Accessible.onPressAction: { toggle(); clicked(); }
                             }
                             ColumnLayout {
                                 id: trixterXDreamCalibration
@@ -8852,9 +8848,6 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                         checked: window.ui.modern
                         Layout.alignment: Qt.AlignLeft | Qt.AlignTop
                         Layout.fillWidth: true
-                        // in Qt 5.15 the role of a SwitchDelegate has no action: a double tap of the
-                        // screen reader did nothing
-                        Accessible.onPressAction: { toggle(); clicked(); }
                         onClicked: settingsPane.setUiOption("ui_modern", checked)
                     }
                     Label {
@@ -9067,9 +9060,6 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                         checked: settings.ui_text_scale_system
                         Layout.alignment: Qt.AlignLeft | Qt.AlignTop
                         Layout.fillWidth: true
-                        // in Qt 5.15 the role of a SwitchDelegate has no action: a double tap of the
-                        // screen reader did nothing
-                        Accessible.onPressAction: { toggle(); clicked(); }
                         onClicked: {
                             settings.ui_text_scale_system = checked;
                             window.setTextScaleOption("ui_text_scale_system", checked);
@@ -13903,9 +13893,6 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                         checked: settings.treadmill_auto_resume
                         Layout.alignment: Qt.AlignLeft | Qt.AlignTop
                         Layout.fillWidth: true
-                        // in Qt 5.15 the role of a SwitchDelegate has no action: a double tap of the
-                        // screen reader did nothing
-                        Accessible.onPressAction: { toggle(); clicked(); }
                         onClicked: settings.treadmill_auto_resume = checked
                     }
 
@@ -13964,9 +13951,6 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                         checked: settings.treadmill_direct_distance_increment
                         Layout.alignment: Qt.AlignLeft | Qt.AlignTop
                         Layout.fillWidth: true
-                        // in Qt 5.15 the role of a SwitchDelegate has no action: a double tap of the
-                        // screen reader did nothing
-                        Accessible.onPressAction: { toggle(); clicked(); }
                         onClicked: settings.treadmill_direct_distance_increment = checked
                     }
 
@@ -15034,9 +15018,6 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                                 checked: settings.life_fitness_guest_login
                                 Layout.alignment: Qt.AlignLeft | Qt.AlignTop
                                 Layout.fillWidth: true
-                                // in Qt 5.15 the role of a SwitchDelegate has no action: a double tap of the
-                                // screen reader did nothing
-                                Accessible.onPressAction: { toggle(); clicked(); }
                                 onClicked: { settings.life_fitness_guest_login = checked; window.settings_restart_to_apply = true; }
                             }
 
@@ -15917,9 +15898,6 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                                 checked: settings.moovio_lynx_konect_2_0
                                 Layout.alignment: Qt.AlignLeft | Qt.AlignTop
                                 Layout.fillWidth: true
-                                // in Qt 5.15 the role of a SwitchDelegate has no action: a double tap of the
-                                // screen reader did nothing
-                                Accessible.onPressAction: { toggle(); clicked(); }
                                 onClicked: { settings.moovio_lynx_konect_2_0 = checked; window.settings_restart_to_apply = true; }
                             }
 
@@ -16419,9 +16397,6 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                         checked: settings.waterrower_usb
                         Layout.alignment: Qt.AlignLeft | Qt.AlignTop
                         Layout.fillWidth: true
-                        // in Qt 5.15 the role of a SwitchDelegate has no action: a double tap of the
-                        // screen reader did nothing
-                        Accessible.onPressAction: { toggle(); clicked(); }
                         onClicked: { settings.waterrower_usb = checked; window.settings_restart_to_apply = true; }
                     }
 
@@ -21326,9 +21301,6 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                         checked: settings.ios_background_keepalive
                         Layout.alignment: Qt.AlignLeft | Qt.AlignTop
                         Layout.fillWidth: true
-                        // in Qt 5.15 the role of a SwitchDelegate has no action: a double tap of the
-                        // screen reader did nothing
-                        Accessible.onPressAction: { toggle(); clicked(); }
                         onClicked: { settings.ios_background_keepalive = checked; }
                     }
 
