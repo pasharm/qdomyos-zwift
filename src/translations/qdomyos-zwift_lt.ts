@@ -3907,7 +3907,7 @@ Toliau pateikti klausimai pritaikys QZ prie jūsų treniruoklio ir tikslų.</tra
     </message>
     <message>
         <source>Odometer (%1)</source>
-        <translation>Įveiktas atstumas (%1)</translation>
+        <translation>Atstumas (%1)</translation>
     </message>
     <message>
         <source>Pace (m/%1)</source>
@@ -4214,7 +4214,7 @@ Toliau pateikti klausimai pritaikys QZ prie jūsų treniruoklio ir tikslų.</tra
     </message>
     <message>
         <source>Odometer (m)</source>
-        <translation>Įveiktas atstumas (m)</translation>
+        <translation>Atstumas (m)</translation>
     </message>
     <message>
         <source>Pace (m/500m)</source>
@@ -4349,7 +4349,7 @@ Toliau pateikti klausimai pritaikys QZ prie jūsų treniruoklio ir tikslų.</tra
     </message>
     <message>
         <source>kilometers per hour</source>
-        <translation>kilometrai per valandą</translation>
+        <translation> kilometrai per valandą</translation>
     </message>
     <message>
         <source>, Max speed </source>
