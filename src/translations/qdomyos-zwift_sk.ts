@@ -6044,6 +6044,18 @@ Otvoriť obrazovku povolenia?</translation>
         <translation>Katalánčina</translation>
     </message>
     <message>
+        <source>Bulgarian</source>
+        <translation>Bulharčina</translation>
+    </message>
+    <message>
+        <source>Slovak</source>
+        <translation>Slovenčina</translation>
+    </message>
+    <message>
+        <source>Slovenian</source>
+        <translation>Slovinčina</translation>
+    </message>
+    <message>
         <source>Croatian</source>
         <translation>Chorvátčina</translation>
     </message>

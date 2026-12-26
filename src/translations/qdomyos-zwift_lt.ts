@@ -6044,6 +6044,22 @@ Ar atverti leidimo ekraną?</translation>
         <translation>Katalonų</translation>
     </message>
     <message>
+        <source>Estonian</source>
+        <translation>Estų</translation>
+    </message>
+    <message>
+        <source>Latvian</source>
+        <translation>Latvių</translation>
+    </message>
+    <message>
+        <source>Lithuanian</source>
+        <translation>Lietuvių</translation>
+    </message>
+    <message>
+        <source>Croatian</source>
+        <translation>Kroatų</translation>
+    </message>
+    <message>
         <source>Slovenian</source>
         <translation>Slovėnų</translation>
     </message>

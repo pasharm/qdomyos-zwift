@@ -6044,6 +6044,18 @@ Ali želite odpreti zaslon z dovoljenjem?</translation>
         <translation>Katalonščina</translation>
     </message>
     <message>
+        <source>Bulgarian</source>
+        <translation>Bolgarščina</translation>
+    </message>
+    <message>
+        <source>Slovak</source>
+        <translation>Slovaščina</translation>
+    </message>
+    <message>
+        <source>Slovenian</source>
+        <translation>Slovenščina</translation>
+    </message>
+    <message>
         <source>Croatian</source>
         <translation>Hrvaščina</translation>
     </message>

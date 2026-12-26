@@ -6044,6 +6044,22 @@ Vai atvērt atļaujas ekrānu?</translation>
         <translation>Katalāņu</translation>
     </message>
     <message>
+        <source>Estonian</source>
+        <translation>Igauņu</translation>
+    </message>
+    <message>
+        <source>Latvian</source>
+        <translation>Latviešu</translation>
+    </message>
+    <message>
+        <source>Lithuanian</source>
+        <translation>Lietuviešu</translation>
+    </message>
+    <message>
+        <source>Croatian</source>
+        <translation>Horvātu</translation>
+    </message>
+    <message>
         <source>Slovenian</source>
         <translation>Slovēņu</translation>
     </message>

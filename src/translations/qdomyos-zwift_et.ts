@@ -6044,6 +6044,22 @@ Kas avada loa kuva?</translation>
         <translation>Katalaani</translation>
     </message>
     <message>
+        <source>Estonian</source>
+        <translation>Eesti</translation>
+    </message>
+    <message>
+        <source>Latvian</source>
+        <translation>Läti</translation>
+    </message>
+    <message>
+        <source>Lithuanian</source>
+        <translation>Leedu</translation>
+    </message>
+    <message>
+        <source>Croatian</source>
+        <translation>Horvaadi</translation>
+    </message>
+    <message>
         <source>Slovenian</source>
         <translation>Sloveeni</translation>
     </message>
