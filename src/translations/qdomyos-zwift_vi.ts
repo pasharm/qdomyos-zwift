@@ -3970,6 +3970,26 @@ This may take a few moments on first startup.</source>
         <translation>Cửa sổ nhỏ hơn</translation>
     </message>
     <message>
+        <source>Minimize window</source>
+        <translation>Thu nhỏ cửa sổ thành bong bóng</translation>
+    </message>
+    <message>
+        <source>QZ workout window, minimized</source>
+        <translation>Cửa sổ tập luyện QZ, đã thu nhỏ</translation>
+    </message>
+    <message>
+        <source>Peloton question waiting for an answer</source>
+        <translation>Câu hỏi của Peloton đang chờ trả lời</translation>
+    </message>
+    <message>
+        <source>Move to the other side</source>
+        <translation>Chuyển sang phía bên kia</translation>
+    </message>
+    <message>
+        <source>Close window</source>
+        <translation>Đóng cửa sổ</translation>
+    </message>
+    <message>
         <source>Inclination (%)</source>
         <translation>Độ dốc (%)</translation>
     </message>

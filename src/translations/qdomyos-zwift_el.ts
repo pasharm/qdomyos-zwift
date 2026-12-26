@@ -3970,6 +3970,26 @@ This may take a few moments on first startup.</source>
         <translation>Σμίκρυνση παραθύρου</translation>
     </message>
     <message>
+        <source>Minimize window</source>
+        <translation>Ελαχιστοποίηση παραθύρου</translation>
+    </message>
+    <message>
+        <source>QZ workout window, minimized</source>
+        <translation>Παράθυρο προπόνησης QZ, ελαχιστοποιημένο</translation>
+    </message>
+    <message>
+        <source>Peloton question waiting for an answer</source>
+        <translation>Ερώτηση Peloton σε αναμονή απάντησης</translation>
+    </message>
+    <message>
+        <source>Move to the other side</source>
+        <translation>Μετακίνηση στην άλλη πλευρά</translation>
+    </message>
+    <message>
+        <source>Close window</source>
+        <translation>Κλείσιμο παραθύρου</translation>
+    </message>
+    <message>
         <source>Inclination (%)</source>
         <translation>Κλίση (%)</translation>
     </message>
