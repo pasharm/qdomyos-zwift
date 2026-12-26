@@ -4785,6 +4785,19 @@ This may take a few moments on first startup.</source>
         <translation>Harjoitus jatkuu, kun laite on yhdistetty.</translation>
     </message>
     <message>
+        <source>Workout resumed, the treadmill is moving</source>
+        <translation>Harjoitus jatkuu, juoksumatto liikkuu</translation>
+    </message>
+    <message>
+        <source>The treadmill is moving, but the workout is paused</source>
+        <translation>Juoksumatto liikkuu, mutta harjoitus on tauolla</translation>
+    </message>
+    <message>
+        <source>Workout alerts</source>
+        <extracomment>Android: name of the notification category in the system settings of the app</extracomment>
+        <translation>Harjoituksen ilmoitukset</translation>
+    </message>
+    <message>
         <source>The workout file could not be opened.</source>
         <translation>Harjoitustiedostoa ei voitu avata.</translation>
     </message>
@@ -8191,6 +8204,14 @@ Syötä se alle:</translation>
     <message>
         <source>Turn this on to have QZ go into Pause mode upon opening when using a treadmill. This is for treadmills only. Default is off.</source>
         <translation>Kun tämä on päällä, QZ siirtyy käynnistyessään taukotilaan, kun käytät juoksumattoa. Koskee vain juoksumattoja. Oletus: pois.</translation>
+    </message>
+    <message>
+        <source>Auto Resume when the Belt Moves</source>
+        <translation>Automaattinen jatko maton liikkuessa</translation>
+    </message>
+    <message>
+        <source>Turn this on to have QZ resume the workout by itself when the belt stopped and moves again. With this off, QZ only reminds you that the workout is paused. This setting does not end a pause you set yourself. Some treadmills resume on their own whichever way this is set. Default is off.</source>
+        <translation>Kun tämä on päällä, QZ jatkaa harjoitusta itse, kun matto on pysähtynyt ja lähtee taas liikkeelle. Kun tämä on pois, QZ vain muistuttaa, että harjoitus on tauolla. Asetus ei päätä taukoa, jonka laitoit itse. Jotkin juoksumatot jatkavat itse tästä asetuksesta riippumatta. Oletus: pois.</translation>
     </message>
     <message>
         <source>Direct Distance from Treadmill</source>

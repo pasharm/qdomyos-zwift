@@ -4600,6 +4600,19 @@ The following questions will customize QZ for your equipment and goals.</source>
         <translation>سيستمر التمرين عند اتصال الجهاز.</translation>
     </message>
     <message>
+        <source>Workout resumed, the treadmill is moving</source>
+        <translation>استؤنف التمرين، جهاز المشي يتحرك</translation>
+    </message>
+    <message>
+        <source>The treadmill is moving, but the workout is paused</source>
+        <translation>جهاز المشي يتحرك، لكن التمرين متوقف مؤقتًا</translation>
+    </message>
+    <message>
+        <source>Workout alerts</source>
+        <extracomment>Android: name of the notification category in the system settings of the app</extracomment>
+        <translation>تنبيهات التمرين</translation>
+    </message>
+    <message>
         <source>The workout file could not be opened.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -7558,6 +7571,14 @@ Please enter it below:</source>
     <message>
         <source>Turn this on to have QZ go into Pause mode upon opening when using a treadmill. This is for treadmills only. Default is off.</source>
         <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Auto Resume when the Belt Moves</source>
+        <translation>استئناف تلقائي عند تحرك السير</translation>
+    </message>
+    <message>
+        <source>Turn this on to have QZ resume the workout by itself when the belt stopped and moves again. With this off, QZ only reminds you that the workout is paused. This setting does not end a pause you set yourself. Some treadmills resume on their own whichever way this is set. Default is off.</source>
+        <translation>فعّل هذا ليستأنف QZ التمرين بنفسه عندما يتوقف السير ثم يتحرك من جديد. عند إيقافه، يكتفي QZ بتذكيرك بأن التمرين متوقف مؤقتًا. لا ينهي هذا الإعداد إيقافًا مؤقتًا بدأته بنفسك. بعض أجهزة المشي تستأنف من تلقاء نفسها أيًا كان هذا الإعداد. الافتراضي: متوقف.</translation>
     </message>
     <message>
         <source>Direct Distance from Treadmill</source>

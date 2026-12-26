@@ -5070,6 +5070,19 @@ Det kan tage et øjeblik ved første start.</translation>
         <translation>QZ&apos;s måleffekt erstatter appens kommandoer. Sæt QZ på pause, og genoptag det for at give styringen tilbage til appen.</translation>
     </message>
     <message>
+        <source>Workout resumed, the treadmill is moving</source>
+        <translation>Træningen fortsætter, løbebåndet kører</translation>
+    </message>
+    <message>
+        <source>The treadmill is moving, but the workout is paused</source>
+        <translation>Løbebåndet kører, men træningen er sat på pause</translation>
+    </message>
+    <message>
+        <source>Workout alerts</source>
+        <extracomment>Android: name of the notification category in the system settings of the app</extracomment>
+        <translation>Træningsadvarsler</translation>
+    </message>
+    <message>
         <source>Spotify songs:</source>
         <translation>Spotify-sange:</translation>
     </message>
@@ -7938,6 +7951,14 @@ Indtast den herunder:</translation>
     <message>
         <source>Turn this on to have QZ go into Pause mode upon opening when using a treadmill. This is for treadmills only. Default is off.</source>
         <translation>Slå dette til, hvis QZ skal gå i pausetilstand, når appen åbnes, og du bruger et løbebånd. Gælder kun løbebånd. Standard: fra.</translation>
+    </message>
+    <message>
+        <source>Auto Resume when the Belt Moves</source>
+        <translation>Fortsæt automatisk, når båndet kører</translation>
+    </message>
+    <message>
+        <source>Turn this on to have QZ resume the workout by itself when the belt stopped and moves again. With this off, QZ only reminds you that the workout is paused. This setting does not end a pause you set yourself. Some treadmills resume on their own whichever way this is set. Default is off.</source>
+        <translation>Slå dette til, hvis QZ selv skal fortsætte træningen, når båndet er stoppet og kører igen. Når det er slået fra, minder QZ dig kun om, at træningen er sat på pause. Denne indstilling afslutter ikke en pause, du selv har sat. Nogle løbebånd fortsætter selv, uanset denne indstilling. Standard: fra.</translation>
     </message>
     <message>
         <source>Direct Distance from Treadmill</source>

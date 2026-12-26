@@ -4785,6 +4785,19 @@ This may take a few moments on first startup.</source>
         <translation>Η προπόνηση θα συνεχιστεί μόλις συνδεθεί ο εξοπλισμός.</translation>
     </message>
     <message>
+        <source>Workout resumed, the treadmill is moving</source>
+        <translation>Η προπόνηση συνεχίζεται, ο διάδρομος κινείται</translation>
+    </message>
+    <message>
+        <source>The treadmill is moving, but the workout is paused</source>
+        <translation>Ο διάδρομος κινείται, αλλά η προπόνηση είναι σε παύση</translation>
+    </message>
+    <message>
+        <source>Workout alerts</source>
+        <extracomment>Android: name of the notification category in the system settings of the app</extracomment>
+        <translation>Ειδοποιήσεις προπόνησης</translation>
+    </message>
+    <message>
         <source>The workout file could not be opened.</source>
         <translation>Δεν ήταν δυνατό το άνοιγμα του αρχείου προπόνησης.</translation>
     </message>
@@ -8191,6 +8204,14 @@ Please enter it below:</source>
     <message>
         <source>Turn this on to have QZ go into Pause mode upon opening when using a treadmill. This is for treadmills only. Default is off.</source>
         <translation>Ενεργοποιήστε για να μεταβαίνει το QZ σε παύση κατά το άνοιγμα, όταν χρησιμοποιείτε διάδρομο. Μόνο για διαδρόμους. Προεπιλογή: απενεργοποιημένο.</translation>
+    </message>
+    <message>
+        <source>Auto Resume when the Belt Moves</source>
+        <translation>Αυτόματη συνέχεια όταν κινείται ο ιμάντας</translation>
+    </message>
+    <message>
+        <source>Turn this on to have QZ resume the workout by itself when the belt stopped and moves again. With this off, QZ only reminds you that the workout is paused. This setting does not end a pause you set yourself. Some treadmills resume on their own whichever way this is set. Default is off.</source>
+        <translation>Ενεργοποιήστε για να συνεχίζει το QZ μόνο του την προπόνηση όταν ο ιμάντας σταμάτησε και κινείται ξανά. Όταν είναι απενεργοποιημένο, το QZ απλώς υπενθυμίζει ότι η προπόνηση είναι σε παύση. Η ρύθμιση δεν τερματίζει παύση που βάλατε εσείς. Ορισμένοι διάδρομοι συνεχίζουν μόνοι τους όποια κι αν είναι η ρύθμιση. Προεπιλογή: απενεργοποιημένο.</translation>
     </message>
     <message>
         <source>Direct Distance from Treadmill</source>

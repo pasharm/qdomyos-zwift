@@ -4790,6 +4790,19 @@ Tālākie jautājumi palīdzēs pielāgot QZ jūsu aprīkojumam un mērķiem.</t
         <translation>Treniņš turpināsies, tiklīdz būs savienots trenažieris.</translation>
     </message>
     <message>
+        <source>Workout resumed, the treadmill is moving</source>
+        <translation>Treniņš turpinās, skrejceliņš kustas</translation>
+    </message>
+    <message>
+        <source>The treadmill is moving, but the workout is paused</source>
+        <translation>Skrejceliņš kustas, bet treniņš ir pauzē</translation>
+    </message>
+    <message>
+        <source>Workout alerts</source>
+        <extracomment>Android: name of the notification category in the system settings of the app</extracomment>
+        <translation>Treniņa brīdinājumi</translation>
+    </message>
+    <message>
         <source>The workout history database could not be opened.</source>
         <translation>Neizdevās atvērt treniņu vēstures datubāzi.</translation>
     </message>
@@ -8125,6 +8138,14 @@ Ievadiet to zemāk:</translation>
     <message>
         <source>Turn this on to have QZ go into Pause mode upon opening when using a treadmill. This is for treadmills only. Default is off.</source>
         <translation>Ieslēdziet, lai, izmantojot skrejceliņu, QZ pēc atvēršanas pārietu pauzes režīmā. Tas attiecas tikai uz skrejceliņiem. Pēc noklusējuma: izslēgts.</translation>
+    </message>
+    <message>
+        <source>Auto Resume when the Belt Moves</source>
+        <translation>Automātiska turpināšana, kad lente kustas</translation>
+    </message>
+    <message>
+        <source>Turn this on to have QZ resume the workout by itself when the belt stopped and moves again. With this off, QZ only reminds you that the workout is paused. This setting does not end a pause you set yourself. Some treadmills resume on their own whichever way this is set. Default is off.</source>
+        <translation>Ieslēdziet, lai QZ pati turpinātu treniņu, kad lente ir apstājusies un atkal sāk kustēties. Kad izslēgts, QZ tikai atgādina, ka treniņš ir pauzē. Šis iestatījums nebeidz pauzi, ko ieslēdzāt jūs. Daži skrejceliņi turpina paši neatkarīgi no šī iestatījuma. Pēc noklusējuma: izslēgts.</translation>
     </message>
     <message>
         <source>Direct Distance from Treadmill</source>

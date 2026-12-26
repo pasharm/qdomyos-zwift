@@ -4790,6 +4790,19 @@ Toliau pateikti klausimai pritaikys QZ prie jūsų treniruoklio ir tikslų.</tra
         <translation>Treniruotė bus tęsiama, kai bus prijungtas treniruoklis.</translation>
     </message>
     <message>
+        <source>Workout resumed, the treadmill is moving</source>
+        <translation>Treniruotė tęsiama, takelis juda</translation>
+    </message>
+    <message>
+        <source>The treadmill is moving, but the workout is paused</source>
+        <translation>Takelis juda, bet treniruotė pristabdyta</translation>
+    </message>
+    <message>
+        <source>Workout alerts</source>
+        <extracomment>Android: name of the notification category in the system settings of the app</extracomment>
+        <translation>Treniruotės įspėjimai</translation>
+    </message>
+    <message>
         <source>The workout history database could not be opened.</source>
         <translation>Nepavyko atverti treniruočių istorijos duomenų bazės.</translation>
     </message>
@@ -8125,6 +8138,14 @@ Please enter it below:</source>
     <message>
         <source>Turn this on to have QZ go into Pause mode upon opening when using a treadmill. This is for treadmills only. Default is off.</source>
         <translation>Įjunkite, kad atsivėrusi su bėgimo takeliu QZ pereitų į pauzės režimą. Tai skirta tik bėgimo takeliams. Numatyta: išjungta.</translation>
+    </message>
+    <message>
+        <source>Auto Resume when the Belt Moves</source>
+        <translation>Automatinis tęsimas pajudėjus juostai</translation>
+    </message>
+    <message>
+        <source>Turn this on to have QZ resume the workout by itself when the belt stopped and moves again. With this off, QZ only reminds you that the workout is paused. This setting does not end a pause you set yourself. Some treadmills resume on their own whichever way this is set. Default is off.</source>
+        <translation>Įjunkite, kad QZ pati tęstų treniruotę, kai juosta sustojo ir vėl pajuda. Kai išjungta, QZ tik primena, kad treniruotė pristabdyta. Šis nustatymas nenutraukia jūsų pačių įjungtos pauzės. Kai kurie takeliai tęsia patys, kad ir koks būtų šis nustatymas. Numatyta: išjungta.</translation>
     </message>
     <message>
         <source>Direct Distance from Treadmill</source>

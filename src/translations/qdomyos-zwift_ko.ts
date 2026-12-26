@@ -5067,6 +5067,19 @@ This may take a few moments on first startup.</source>
         <translation>QZ 목표 파워가 앱의 명령을 덮어쓰고 있습니다. 앱에 제어를 돌려주려면 QZ를 일시 중지했다가 다시 시작하세요.</translation>
     </message>
     <message>
+        <source>Workout resumed, the treadmill is moving</source>
+        <translation>운동 재개됨, 트레드밀이 움직이고 있습니다</translation>
+    </message>
+    <message>
+        <source>The treadmill is moving, but the workout is paused</source>
+        <translation>트레드밀은 움직이고 있지만 운동은 일시 중지 상태입니다</translation>
+    </message>
+    <message>
+        <source>Workout alerts</source>
+        <extracomment>Android: name of the notification category in the system settings of the app</extracomment>
+        <translation>운동 알림</translation>
+    </message>
+    <message>
         <source>Spotify songs:</source>
         <translation>Spotify 노래:</translation>
     </message>
@@ -7947,6 +7960,14 @@ Please enter it below:</source>
     <message>
         <source>Turn this on to have QZ go into Pause mode upon opening when using a treadmill. This is for treadmills only. Default is off.</source>
         <translation>트레드밀을 사용할 때 QZ가 일시 중지 상태로 열리게 하려면 켜세요. 트레드밀 전용입니다. 기본값: 꺼짐.</translation>
+    </message>
+    <message>
+        <source>Auto Resume when the Belt Moves</source>
+        <translation>벨트가 움직이면 자동 재개</translation>
+    </message>
+    <message>
+        <source>Turn this on to have QZ resume the workout by itself when the belt stopped and moves again. With this off, QZ only reminds you that the workout is paused. This setting does not end a pause you set yourself. Some treadmills resume on their own whichever way this is set. Default is off.</source>
+        <translation>벨트가 멈췄다가 다시 움직일 때 QZ가 운동을 자동으로 재개하게 하려면 켜세요. 끄면 QZ는 운동이 일시 중지 상태임을 알려 주기만 합니다. 이 설정은 직접 설정한 일시 중지를 끝내지 않습니다. 일부 트레드밀은 이 설정과 관계없이 스스로 재개합니다. 기본값: 꺼짐.</translation>
     </message>
     <message>
         <source>Direct Distance from Treadmill</source>

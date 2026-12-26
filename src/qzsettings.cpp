@@ -1369,6 +1369,7 @@ const QString QZSettings::ui_text_scale = QStringLiteral("ui_text_scale");
 const QString QZSettings::ui_text_scale_system = QStringLiteral("ui_text_scale_system");
 const QString QZSettings::treadmill_direct_distance_increment = QStringLiteral("treadmill_direct_distance_increment");
 const QString QZSettings::ui_state_buttons = QStringLiteral("ui_state_buttons");
+const QString QZSettings::treadmill_auto_resume = QStringLiteral("treadmill_auto_resume");
 
 const QString QZSettings::history_chart_power_order = QStringLiteral("history_chart_power_order");
 const QString QZSettings::history_chart_heart_order = QStringLiteral("history_chart_heart_order");
@@ -1421,7 +1422,7 @@ const QString QZSettings::default_tile_charts = QLatin1String("");
 const QString QZSettings::tile_chart_minutes = QStringLiteral("tile_chart_minutes");
 const QString QZSettings::chart_auto_advance_seconds = QStringLiteral("chart_auto_advance_seconds");
 
-const uint32_t allSettingsCount = 1105;
+const uint32_t allSettingsCount = 1106;
 
 QVariant allSettings[allSettingsCount][2] = {
     {QZSettings::cryptoKeySettingsProfiles, QZSettings::default_cryptoKeySettingsProfiles},
@@ -2555,6 +2556,7 @@ QVariant allSettings[allSettingsCount][2] = {
     {QZSettings::tile_charts, QZSettings::default_tile_charts},
     {QZSettings::tile_chart_minutes, QZSettings::default_tile_chart_minutes},
     {QZSettings::chart_auto_advance_seconds, QZSettings::default_chart_auto_advance_seconds},
+    {QZSettings::treadmill_auto_resume, QZSettings::default_treadmill_auto_resume},
 };
 
 void QZSettings::qDebugAllSettings(bool showDefaults) {
