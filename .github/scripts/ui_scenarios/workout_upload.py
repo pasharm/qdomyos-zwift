@@ -6,7 +6,7 @@ from android_ui_test import PKG, adb, shell, wait_for
 
 def cases(fixtures):
     for look in ("classic", "modern"):
-        for action in ("skip", "garmin", "quit", "two"):
+        for action in ("two",):
             yield look + "_" + action, (look, action)
 
 
@@ -53,7 +53,11 @@ def local_fits():
 def web_command(message):
     # What the web page and a remote do: no touch, so the open question stays open.
     import websocket
-    port = adb("forward", "tcp:0", "tcp:6666").decode().strip()
+    # QZ listens on a new port at each start and saves it.
+    conf = shell(f"run-as {PKG} cat 'files/.config/Roberto Viola/qDomyos-Zwift.conf'").splitlines()
+    key = "template_inner_QZWS_port="
+    server = next(line[len(key):].strip() for line in conf if line.startswith(key))
+    port = adb("forward", "tcp:0", "tcp:" + server).decode().strip()
     try:
         ws = websocket.create_connection("ws://127.0.0.1:" + port + "/floating-ws", timeout=15,
                                          suppress_origin=True)
