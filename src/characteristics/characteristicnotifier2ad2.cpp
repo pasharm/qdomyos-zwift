@@ -16,7 +16,8 @@ int CharacteristicNotifier2AD2::notify(QByteArray &value) {
     bool rowerAsABike = !virtual_device_rower && dt == ROWING;
     bool double_cadence = settings.value(QZSettings::powr_sensor_running_cadence_double, QZSettings::default_powr_sensor_running_cadence_double).toBool();
     double cadence_multiplier = 2.0;
-    if (double_cadence)
+    // Doubling Cadence for Run doubles the cadence of a treadmill only
+    if (double_cadence && dt == TREADMILL)
         cadence_multiplier = 1.0;
 
 

@@ -345,17 +345,19 @@ TEST(QFitExport, HalfCadenceSessionStatistics) {
         CadenceReader reader;
         ASSERT_TRUE(decoder.Read(file, reader));
         ASSERT_TRUE(reader.hasSession);
-        const std::vector<FIT_UINT8> expected = half
+        const bool halved = half && device == TREADMILL;
+        const std::vector<FIT_UINT8> expected = halved
             ? std::vector<FIT_UINT8>{75, 75, 80, 82}
             : originalCadences;
         EXPECT_EQ(expected, reader.records);
-        EXPECT_EQ(half ? 78 : 156, reader.average);
-        EXPECT_EQ(half ? 82 : 164, reader.maximum);
+        EXPECT_EQ(halved ? 78 : 156, reader.average);
+        EXPECT_EQ(halved ? 82 : 164, reader.maximum);
     };
 
     verify(TREADMILL, FIT_SPORT_RUNNING, false, "running_full.fit");
     verify(TREADMILL, FIT_SPORT_RUNNING, true, "running_half.fit");
     verify(BIKE, FIT_SPORT_CYCLING, false, "cycling_full.fit");
+    // the setting is about the steps of a run
     verify(BIKE, FIT_SPORT_CYCLING, true, "cycling_half.fit");
 
     if (existed)

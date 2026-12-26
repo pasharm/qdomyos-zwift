@@ -930,7 +930,8 @@ void virtualtreadmill::treadmillProvider() {
                                      QZSettings::default_powr_sensor_running_cadence_double)
                               .toBool();
     double cadence_multiplier = 2.0;
-    if (double_cadence)
+    // an elliptical can be behind the virtual treadmill, and its cadence is not doubled
+    if (double_cadence && treadMill->deviceType() == TREADMILL)
         cadence_multiplier = 1.0;
 
     if (h) {
