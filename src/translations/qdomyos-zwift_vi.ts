@@ -2,6 +2,37 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="vi_VN">
 <context>
+    <name>CadenceHint</name>
+    <message>
+        <source>Cadence %1 is twice the usual one for this speed. Stop doubling it?</source>
+        <translation>Guồng chân %1 gấp đôi mức thường thấy ở tốc độ này. Ngừng nhân đôi?</translation>
+    </message>
+    <message>
+        <source>Cadence %1 is half of the usual one for this speed. The sensor seems to count the steps of one leg. Double it?</source>
+        <translation>Guồng chân %1 bằng một nửa mức thường thấy ở tốc độ này. Có vẻ cảm biến chỉ đếm bước của một chân. Nhân đôi?</translation>
+    </message>
+    <message>
+        <source>The cadence on Strava stays right: Half Cadence on Strava turns on too.</source>
+        <translation>Guồng chân trên Strava vẫn đúng: “Chia đôi guồng chân trên Strava” cũng sẽ bật.</translation>
+    </message>
+    <message>
+        <source>Stop doubling</source>
+        <translation>Không nhân đôi</translation>
+    </message>
+    <message>
+        <source>Double</source>
+        <translation>Nhân đôi</translation>
+    </message>
+    <message>
+        <source>Not now</source>
+        <translation>Để sau</translation>
+    </message>
+    <message>
+        <source>Don&apos;t ask again</source>
+        <translation>Không hỏi lại</translation>
+    </message>
+</context>
+<context>
     <name>ChartJsTest</name>
     <message>
         <source>Close</source>

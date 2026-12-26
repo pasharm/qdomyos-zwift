@@ -2,6 +2,37 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="ko_KR">
 <context>
+    <name>CadenceHint</name>
+    <message>
+        <source>Cadence %1 is twice the usual one for this speed. Stop doubling it?</source>
+        <translation>케이던스 %1은(는) 이 속도의 평소 값의 두 배입니다. 2배 적용을 중지할까요?</translation>
+    </message>
+    <message>
+        <source>Cadence %1 is half of the usual one for this speed. The sensor seems to count the steps of one leg. Double it?</source>
+        <translation>케이던스 %1은(는) 이 속도의 평소 값의 절반입니다. 센서가 한쪽 다리의 걸음만 세는 것 같습니다. 2배로 할까요?</translation>
+    </message>
+    <message>
+        <source>The cadence on Strava stays right: Half Cadence on Strava turns on too.</source>
+        <translation>Strava의 케이던스는 올바르게 유지됩니다. ‘Strava 케이던스 절반’도 켜집니다.</translation>
+    </message>
+    <message>
+        <source>Stop doubling</source>
+        <translation>2배 안 함</translation>
+    </message>
+    <message>
+        <source>Double</source>
+        <translation>2배로</translation>
+    </message>
+    <message>
+        <source>Not now</source>
+        <translation>나중에</translation>
+    </message>
+    <message>
+        <source>Don&apos;t ask again</source>
+        <translation>다시 묻지 않음</translation>
+    </message>
+</context>
+<context>
     <name>ChartJsTest</name>
     <message>
         <source>Close</source>

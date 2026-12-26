@@ -2,6 +2,37 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="tr_TR">
 <context>
+    <name>CadenceHint</name>
+    <message>
+        <source>Cadence %1 is twice the usual one for this speed. Stop doubling it?</source>
+        <translation>Kadans %1, bu hız için normalin iki katı. İkiye katlama durdurulsun mu?</translation>
+    </message>
+    <message>
+        <source>Cadence %1 is half of the usual one for this speed. The sensor seems to count the steps of one leg. Double it?</source>
+        <translation>Kadans %1, bu hız için normalin yarısı. Sensör tek bacağın adımlarını sayıyor gibi görünüyor. İkiye katlansın mı?</translation>
+    </message>
+    <message>
+        <source>The cadence on Strava stays right: Half Cadence on Strava turns on too.</source>
+        <translation>Strava&apos;daki kadans doğru kalır: “Strava&amp;apos;da yarım kadans” de açılır.</translation>
+    </message>
+    <message>
+        <source>Stop doubling</source>
+        <translation>İkiye katlama</translation>
+    </message>
+    <message>
+        <source>Double</source>
+        <translation>İkiye katla</translation>
+    </message>
+    <message>
+        <source>Not now</source>
+        <translation>Şimdi değil</translation>
+    </message>
+    <message>
+        <source>Don&apos;t ask again</source>
+        <translation>Bir daha sorma</translation>
+    </message>
+</context>
+<context>
     <name>ChartJsTest</name>
     <message>
         <source>Close</source>
