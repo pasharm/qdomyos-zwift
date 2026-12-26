@@ -5959,6 +5959,18 @@ No: QZ turns on Without Wheel Diameter Protocol (Settings &gt; Bike Options &gt;
         <translation>Каталонски</translation>
     </message>
     <message>
+        <source>Bulgarian</source>
+        <translation>Български</translation>
+    </message>
+    <message>
+        <source>Slovak</source>
+        <translation>Словашки</translation>
+    </message>
+    <message>
+        <source>Slovenian</source>
+        <translation>Словенски</translation>
+    </message>
+    <message>
         <source>Croatian</source>
         <translation>Хърватски</translation>
     </message>

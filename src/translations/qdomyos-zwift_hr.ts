@@ -5959,6 +5959,22 @@ Ne: QZ uključuje „Bez protokola promjera kotača” (Postavke &gt; Mogućnost
         <translation>Katalonski</translation>
     </message>
     <message>
+        <source>Estonian</source>
+        <translation>Estonski</translation>
+    </message>
+    <message>
+        <source>Latvian</source>
+        <translation>Latvijski</translation>
+    </message>
+    <message>
+        <source>Lithuanian</source>
+        <translation>Litavski</translation>
+    </message>
+    <message>
+        <source>Croatian</source>
+        <translation>Hrvatski</translation>
+    </message>
+    <message>
         <source>Slovenian</source>
         <translation>Slovenski</translation>
     </message>
