@@ -1,0 +1,27 @@
+# Test only (T-1235): the author's before/after comparison for the Estonian translation - master
+# with the CI trim (run 51943410530) against the PR commit cd7b6eac71717a45e7d66bd2621436c151128541 with the same trim (run 51960230447), 100 % and 170 % text.
+name: T-1235 UI comparison
+on:
+  push:
+    branches:
+      - 'test/t1235-uicmp'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  compare:
+    strategy:
+      fail-fast: false
+      matrix:
+        font_scale: [1.0, 1.7]
+    uses: ./.github/workflows/ui-comparison.yml
+    with:
+      scenario: translation_et
+      before_run: '51943410530'
+      before_sha: 'f9b1ddc33baa02506c9fe2bdacd67a0ee1fc5cf2'
+      before_source_sha: 'f9b1ddc33baa02506c9fe2bdacd67a0ee1fc5cf2'
+      after_run: '51960230447'
+      after_sha: '0fd6cb3efc5504d033cc7918a01680c83958c372'
+      after_source_sha: '0fd6cb3efc5504d033cc7918a01680c83958c372'
+      api_level: 36
+      font_scale: ${{ matrix.font_scale }}
