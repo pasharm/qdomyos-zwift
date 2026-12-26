@@ -7047,6 +7047,10 @@ Autoriser QZ à modifier cette valeur ?
         <translation>Catalan</translation>
     </message>
     <message>
+        <source>Latvian</source>
+        <translation>Letton</translation>
+    </message>
+    <message>
         <source>Slovenian</source>
         <translation>Slovène</translation>
     </message>
