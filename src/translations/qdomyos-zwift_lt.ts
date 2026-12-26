@@ -9536,7 +9536,7 @@ Numatyta: A = -0.96, B = 1.33</translation>
     </message>
     <message>
         <source>iOS only. For Fake Treadmill mode: when no physical treadmill is connected, derives Speed from Apple Watch step cadence using the Wheel Ratio under Accessories &gt; Cadence Sensor Options. The cycling default is far too high for running - try 0.04-0.15 depending on pace, from walking to running, and tune to taste. Useful with apps like Kinomap or Zwift. Default is off.</source>
-        <translation>Tik iOS. Imituojamo bėgimo takelio režime: kai neprijungtas tikras bėgimo takelis, greitis apskaičiuojamas pagal Apple Watch žingsnių kadenciją, naudojant rato santykį, nurodytą skiltyje „Priedai“ &gt; „Kadencijos jutiklio parinktys“. Važiavimui skirta numatytoji reikšmė bėgimui yra gerokai per didelė – pabandykite 0.04-0.15, atsižvelgdami į tempą nuo ėjimo iki bėgimo, ir priderinkite pagal save. Naudinga su tokiomis programėlėmis kaip Kinomap ar Zwift. Numatyta: išjungta.</translation>
+        <translation>Tik iOS. Imituojamo bėgimo takelio režime: kai neprijungtas tikras bėgimo takelis, greitis apskaičiuojamas pagal Apple Watch žingsnių kadenciją, naudojant rato perdavimo santykį, nurodytą skiltyje „Priedai“ &gt; „Kadencijos jutiklio parinktys“. Važiavimui skirta numatytoji reikšmė bėgimui yra gerokai per didelė – pabandykite 0.04-0.15, atsižvelgdami į tempą nuo ėjimo iki bėgimo, ir priderinkite pagal save. Naudinga su tokiomis programėlėmis kaip Kinomap ar Zwift. Numatyta: išjungta.</translation>
     </message>
     <message>
         <source>Fake Elliptical</source>
