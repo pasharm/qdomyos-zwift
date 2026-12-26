@@ -2863,6 +2863,16 @@ void homeform::updateCadenceHint() {
         }
         return;
     }
+    // TEMP-LOG: test only (T-491), no RSC sensor in the simulator: the bar comes by itself after 40 s
+    static int testSeconds = 0;
+    if (++testSeconds == 40) {
+        qDebug() << "QZ-T491 the test hook shows the bar";
+        m_cadenceHintAsked = true;
+        m_cadenceHint.insert(QStringLiteral("hint"), static_cast<int>(treadmill::HalfCadence));
+        m_cadenceHint.insert(QStringLiteral("cadence"), 60);
+        emit cadenceHintChanged();
+        return;
+    }
     treadmill *device = static_cast<treadmill *>(bluetoothManager->device());
     const treadmill::CadenceMismatch mismatch = device->checkCadenceAgainstSpeed();
     if (mismatch == treadmill::NoCadenceMismatch || m_cadenceHintAsked)
