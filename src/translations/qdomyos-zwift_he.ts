@@ -4700,6 +4700,19 @@ The following questions will customize QZ for your equipment and goals.</source>
         <translation>האימון יימשך כשהמכשיר יתחבר.</translation>
     </message>
     <message>
+        <source>Workout resumed, the treadmill is moving</source>
+        <translation>האימון נמשך, ההליכון נע</translation>
+    </message>
+    <message>
+        <source>The treadmill is moving, but the workout is paused</source>
+        <translation>ההליכון נע, אבל האימון מושהה</translation>
+    </message>
+    <message>
+        <source>Workout alerts</source>
+        <extracomment>Android: name of the notification category in the system settings of the app</extracomment>
+        <translation>התראות אימון</translation>
+    </message>
+    <message>
         <source>The workout file could not be opened.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -7658,6 +7671,14 @@ Please enter it below:</source>
     <message>
         <source>Turn this on to have QZ go into Pause mode upon opening when using a treadmill. This is for treadmills only. Default is off.</source>
         <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Auto Resume when the Belt Moves</source>
+        <translation>המשך אוטומטי כשהמסוע זז</translation>
+    </message>
+    <message>
+        <source>Turn this on to have QZ resume the workout by itself when the belt stopped and moves again. With this off, QZ only reminds you that the workout is paused. This setting does not end a pause you set yourself. Some treadmills resume on their own whichever way this is set. Default is off.</source>
+        <translation>הפעילו כדי ש-QZ ימשיך את האימון בעצמו כשהמסוע נעצר ושוב מתחיל לזוז. כשההגדרה כבויה, QZ רק מזכיר שהאימון מושהה. ההגדרה אינה מסיימת השהיה שהפעלתם בעצמכם. יש הליכונים שממשיכים מעצמם בלי קשר להגדרה זו. ברירת מחדל: כבוי.</translation>
     </message>
     <message>
         <source>Direct Distance from Treadmill</source>

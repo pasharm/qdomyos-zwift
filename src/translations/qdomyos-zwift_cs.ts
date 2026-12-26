@@ -5170,6 +5170,19 @@ Při prvním spuštění to může chvíli trvat.</translation>
         <translation>Cílový výkon QZ přebíjí příkazy aplikace. Ovládání vrátíte aplikaci tak, že QZ pozastavíte a znovu spustíte.</translation>
     </message>
     <message>
+        <source>Workout resumed, the treadmill is moving</source>
+        <translation>Trénink pokračuje, běžecký pás se rozjel</translation>
+    </message>
+    <message>
+        <source>The treadmill is moving, but the workout is paused</source>
+        <translation>Běžecký pás jede, ale trénink je pozastaven</translation>
+    </message>
+    <message>
+        <source>Workout alerts</source>
+        <extracomment>Android: name of the notification category in the system settings of the app</extracomment>
+        <translation>Upozornění k tréninku</translation>
+    </message>
+    <message>
         <source>Spotify songs:</source>
         <translation>Skladby Spotify:</translation>
     </message>
@@ -8050,6 +8063,14 @@ Zadejte ho níže:</translation>
     <message>
         <source>Turn this on to have QZ go into Pause mode upon opening when using a treadmill. This is for treadmills only. Default is off.</source>
         <translation>Zapněte, pokud chcete, aby QZ při spuštění rovnou přešlo do režimu pauzy, když používáte běžecký pás. Pouze pro běžecké pásy. Výchozí: vypnuto.</translation>
+    </message>
+    <message>
+        <source>Auto Resume when the Belt Moves</source>
+        <translation>Automaticky pokračovat, když se pás rozjede</translation>
+    </message>
+    <message>
+        <source>Turn this on to have QZ resume the workout by itself when the belt stopped and moves again. With this off, QZ only reminds you that the workout is paused. This setting does not end a pause you set yourself. Some treadmills resume on their own whichever way this is set. Default is off.</source>
+        <translation>Zapněte, pokud chcete, aby QZ sám pokračoval v tréninku, když se pás zastavil a znovu se rozjede. Když je to vypnuté, QZ vám jen připomene, že je trénink pozastaven. Pauzu, kterou nastavíte sami, toto nastavení neukončí. Některé běžecké pásy pokračují samy bez ohledu na toto nastavení. Výchozí: vypnuto.</translation>
     </message>
     <message>
         <source>Direct Distance from Treadmill</source>

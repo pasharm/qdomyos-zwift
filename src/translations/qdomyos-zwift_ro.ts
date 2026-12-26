@@ -4885,6 +4885,19 @@ This may take a few moments on first startup.</source>
         <translation>Antrenamentul va continua după conectarea echipamentului.</translation>
     </message>
     <message>
+        <source>Workout resumed, the treadmill is moving</source>
+        <translation>Antrenament reluat, banda se mișcă</translation>
+    </message>
+    <message>
+        <source>The treadmill is moving, but the workout is paused</source>
+        <translation>Banda se mișcă, dar antrenamentul este în pauză</translation>
+    </message>
+    <message>
+        <source>Workout alerts</source>
+        <extracomment>Android: name of the notification category in the system settings of the app</extracomment>
+        <translation>Alerte de antrenament</translation>
+    </message>
+    <message>
         <source>The workout file could not be opened.</source>
         <translation>Nu s-a putut deschide fișierul antrenamentului.</translation>
     </message>
@@ -8291,6 +8304,14 @@ Introdu-l mai jos:</translation>
     <message>
         <source>Turn this on to have QZ go into Pause mode upon opening when using a treadmill. This is for treadmills only. Default is off.</source>
         <translation>Activează pentru ca QZ să intre în modul Pauză la deschidere când folosești o bandă de alergare. Doar pentru benzi de alergare. Implicit: dezactivat.</translation>
+    </message>
+    <message>
+        <source>Auto Resume when the Belt Moves</source>
+        <translation>Reluare automată când banda se mișcă</translation>
+    </message>
+    <message>
+        <source>Turn this on to have QZ resume the workout by itself when the belt stopped and moves again. With this off, QZ only reminds you that the workout is paused. This setting does not end a pause you set yourself. Some treadmills resume on their own whichever way this is set. Default is off.</source>
+        <translation>Activează pentru ca QZ să reia singur antrenamentul când banda s-a oprit și se mișcă din nou. Când este dezactivat, QZ doar îți amintește că antrenamentul este în pauză. Setarea nu încheie o pauză pusă de tine. Unele benzi reiau singure indiferent de această setare. Implicit: dezactivat.</translation>
     </message>
     <message>
         <source>Direct Distance from Treadmill</source>

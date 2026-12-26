@@ -5166,6 +5166,19 @@ Az első indításkor ez eltarthat néhány pillanatig.</translation>
         <translation>A QZ célteljesítménye felülbírálja az alkalmazás parancsait. Ha vissza szeretné adni a vezérlést az alkalmazásnak, szüneteltesse, majd folytassa a QZ-t.</translation>
     </message>
     <message>
+        <source>Workout resumed, the treadmill is moving</source>
+        <translation>Edzés folytatva, a futópad mozog</translation>
+    </message>
+    <message>
+        <source>The treadmill is moving, but the workout is paused</source>
+        <translation>A futópad mozog, de az edzés szünetel</translation>
+    </message>
+    <message>
+        <source>Workout alerts</source>
+        <extracomment>Android: name of the notification category in the system settings of the app</extracomment>
+        <translation>Edzésértesítések</translation>
+    </message>
+    <message>
         <source>Spotify songs:</source>
         <translation>Spotify-dalok:</translation>
     </message>
@@ -8034,6 +8047,14 @@ Please enter it below:</source>
     <message>
         <source>Turn this on to have QZ go into Pause mode upon opening when using a treadmill. This is for treadmills only. Default is off.</source>
         <translation>Kapcsolja be, ha azt szeretné, hogy a QZ futópad használatakor indításkor szünet módba lépjen. A beállítás csak futópadokra vonatkozik. Alapértelmezett: ki.</translation>
+    </message>
+    <message>
+        <source>Auto Resume when the Belt Moves</source>
+        <translation>Automatikus folytatás, ha a szalag mozog</translation>
+    </message>
+    <message>
+        <source>Turn this on to have QZ resume the workout by itself when the belt stopped and moves again. With this off, QZ only reminds you that the workout is paused. This setting does not end a pause you set yourself. Some treadmills resume on their own whichever way this is set. Default is off.</source>
+        <translation>Kapcsolja be, ha azt szeretné, hogy a QZ magától folytassa az edzést, ha a szalag megállt, majd újra mozog. Kikapcsolva a QZ csak emlékezteti, hogy az edzés szünetel. Ez a beállítás nem szünteti meg a saját maga által indított szünetet. Egyes futópadok ettől a beállítástól függetlenül maguktól folytatják. Alapértelmezetten kikapcsolva.</translation>
     </message>
     <message>
         <source>Direct Distance from Treadmill</source>

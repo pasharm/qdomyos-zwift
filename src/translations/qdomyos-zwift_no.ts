@@ -5170,6 +5170,19 @@ Dette kan ta litt tid ved første oppstart.</translation>
         <translation>Måleffekten i QZ overstyrer kommandoene fra appen. Sett QZ på pause og fortsett for å gi kontrollen tilbake til appen.</translation>
     </message>
     <message>
+        <source>Workout resumed, the treadmill is moving</source>
+        <translation>Treningen fortsetter, tredemøllen går</translation>
+    </message>
+    <message>
+        <source>The treadmill is moving, but the workout is paused</source>
+        <translation>Tredemøllen går, men treningen er satt på pause</translation>
+    </message>
+    <message>
+        <source>Workout alerts</source>
+        <extracomment>Android: name of the notification category in the system settings of the app</extracomment>
+        <translation>Treningsvarsler</translation>
+    </message>
+    <message>
         <source>Spotify songs:</source>
         <translation>Spotify-sanger:</translation>
     </message>
@@ -8038,6 +8051,14 @@ Skriv den inn nedenfor:</translation>
     <message>
         <source>Turn this on to have QZ go into Pause mode upon opening when using a treadmill. This is for treadmills only. Default is off.</source>
         <translation>Slå på dette for at QZ skal gå til pausemodus ved åpning når du bruker en tredemølle. Gjelder bare tredemøller. Standard: av.</translation>
+    </message>
+    <message>
+        <source>Auto Resume when the Belt Moves</source>
+        <translation>Fortsett automatisk når båndet går</translation>
+    </message>
+    <message>
+        <source>Turn this on to have QZ resume the workout by itself when the belt stopped and moves again. With this off, QZ only reminds you that the workout is paused. This setting does not end a pause you set yourself. Some treadmills resume on their own whichever way this is set. Default is off.</source>
+        <translation>Slå på dette for at QZ selv skal fortsette treningen når båndet har stoppet og går igjen. Når det er av, minner QZ deg bare på at treningen er satt på pause. Denne innstillingen avslutter ikke en pause du har satt selv. Noen tredemøller fortsetter av seg selv uansett denne innstillingen. Standard: av.</translation>
     </message>
     <message>
         <source>Direct Distance from Treadmill</source>

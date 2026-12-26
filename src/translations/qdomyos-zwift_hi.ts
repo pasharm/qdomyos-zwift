@@ -4700,6 +4700,19 @@ The following questions will customize QZ for your equipment and goals.</source>
         <translation>उपकरण कनेक्ट होते ही वर्कआउट जारी रहेगा।</translation>
     </message>
     <message>
+        <source>Workout resumed, the treadmill is moving</source>
+        <translation>वर्कआउट फिर शुरू हुआ, ट्रेडमिल चल रही है</translation>
+    </message>
+    <message>
+        <source>The treadmill is moving, but the workout is paused</source>
+        <translation>ट्रेडमिल चल रही है, लेकिन वर्कआउट रुका हुआ है</translation>
+    </message>
+    <message>
+        <source>Workout alerts</source>
+        <extracomment>Android: name of the notification category in the system settings of the app</extracomment>
+        <translation>वर्कआउट अलर्ट</translation>
+    </message>
+    <message>
         <source>The workout file could not be opened.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -7658,6 +7671,14 @@ Please enter it below:</source>
     <message>
         <source>Turn this on to have QZ go into Pause mode upon opening when using a treadmill. This is for treadmills only. Default is off.</source>
         <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Auto Resume when the Belt Moves</source>
+        <translation>बेल्ट चलने पर अपने आप फिर शुरू करें</translation>
+    </message>
+    <message>
+        <source>Turn this on to have QZ resume the workout by itself when the belt stopped and moves again. With this off, QZ only reminds you that the workout is paused. This setting does not end a pause you set yourself. Some treadmills resume on their own whichever way this is set. Default is off.</source>
+        <translation>इसे चालू करें ताकि बेल्ट रुककर फिर चलने पर QZ वर्कआउट अपने आप फिर शुरू कर दे। बंद होने पर QZ केवल याद दिलाता है कि वर्कआउट रुका हुआ है। यह सेटिंग आपके खुद लगाए गए पॉज़ को खत्म नहीं करती। कुछ ट्रेडमिल इस सेटिंग के बिना भी अपने आप फिर शुरू हो जाती हैं। डिफ़ॉल्ट: बंद।</translation>
     </message>
     <message>
         <source>Direct Distance from Treadmill</source>

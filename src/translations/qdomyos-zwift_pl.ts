@@ -5167,6 +5167,19 @@ Przy pierwszym uruchomieniu może to chwilę potrwać.</translation>
         <translation>Moc docelowa QZ nadpisuje polecenia aplikacji. Wstrzymaj QZ i wznów, aby oddać sterowanie aplikacji.</translation>
     </message>
     <message>
+        <source>Workout resumed, the treadmill is moving</source>
+        <translation>Trening wznowiony, bieżnia jest w ruchu</translation>
+    </message>
+    <message>
+        <source>The treadmill is moving, but the workout is paused</source>
+        <translation>Bieżnia jest w ruchu, ale trening jest wstrzymany</translation>
+    </message>
+    <message>
+        <source>Workout alerts</source>
+        <extracomment>Android: name of the notification category in the system settings of the app</extracomment>
+        <translation>Powiadomienia o treningu</translation>
+    </message>
+    <message>
         <source>Spotify songs:</source>
         <translation>Utwory Spotify:</translation>
     </message>
@@ -8047,6 +8060,14 @@ Wprowadź go poniżej:</translation>
     <message>
         <source>Turn this on to have QZ go into Pause mode upon opening when using a treadmill. This is for treadmills only. Default is off.</source>
         <translation>Włącz tę opcję, aby podczas korzystania z bieżni QZ uruchamiał się w trybie pauzy. Dotyczy tylko bieżni. Domyślnie: wyłączone.</translation>
+    </message>
+    <message>
+        <source>Auto Resume when the Belt Moves</source>
+        <translation>Wznawiaj automatycznie, gdy pas ruszy</translation>
+    </message>
+    <message>
+        <source>Turn this on to have QZ resume the workout by itself when the belt stopped and moves again. With this off, QZ only reminds you that the workout is paused. This setting does not end a pause you set yourself. Some treadmills resume on their own whichever way this is set. Default is off.</source>
+        <translation>Włącz tę opcję, aby QZ sam wznawiał trening, gdy pas się zatrzymał i znów ruszy. Gdy jest wyłączona, QZ tylko przypomina, że trening jest wstrzymany. To ustawienie nie kończy pauzy ustawionej przez Ciebie. Niektóre bieżnie wznawiają trening same, niezależnie od tego ustawienia. Domyślnie: wyłączone.</translation>
     </message>
     <message>
         <source>Direct Distance from Treadmill</source>

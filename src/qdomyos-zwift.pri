@@ -1113,6 +1113,7 @@ DISTFILES += \
    android/src/FloatingWindowGFG.java \
    android/src/ForegroundService.java \
    android/src/NotificationClient.java \
+   android/src/WorkoutAlert.java \
    android/src/QZAdbRemote.java \
         android/src/ScanRecordResult.java \
         android/src/NativeScanCallback.java \

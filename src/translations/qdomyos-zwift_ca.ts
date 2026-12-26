@@ -4885,6 +4885,19 @@ This may take a few moments on first startup.</source>
         <translation>L’entrenament continuarà quan es connecti l’equip.</translation>
     </message>
     <message>
+        <source>Workout resumed, the treadmill is moving</source>
+        <translation>Entrenament reprès, la cinta es mou</translation>
+    </message>
+    <message>
+        <source>The treadmill is moving, but the workout is paused</source>
+        <translation>La cinta es mou, però l’entrenament està en pausa</translation>
+    </message>
+    <message>
+        <source>Workout alerts</source>
+        <extracomment>Android: name of the notification category in the system settings of the app</extracomment>
+        <translation>Avisos de l’entrenament</translation>
+    </message>
+    <message>
         <source>The workout file could not be opened.</source>
         <translation>No s’ha pogut obrir el fitxer de l’entrenament.</translation>
     </message>
@@ -8291,6 +8304,14 @@ Introdueix-lo a continuació:</translation>
     <message>
         <source>Turn this on to have QZ go into Pause mode upon opening when using a treadmill. This is for treadmills only. Default is off.</source>
         <translation>Activa-ho perquè QZ entri en mode Pausa en obrir-se quan utilitzes una cinta de córrer. Només per a cintes de córrer. Per defecte: desactivat.</translation>
+    </message>
+    <message>
+        <source>Auto Resume when the Belt Moves</source>
+        <translation>Reprèn automàticament quan la cinta es mou</translation>
+    </message>
+    <message>
+        <source>Turn this on to have QZ resume the workout by itself when the belt stopped and moves again. With this off, QZ only reminds you that the workout is paused. This setting does not end a pause you set yourself. Some treadmills resume on their own whichever way this is set. Default is off.</source>
+        <translation>Activa-ho perquè QZ reprengui l’entrenament tot sol quan la cinta s’ha aturat i es torna a moure. Si està desactivat, QZ només et recorda que l’entrenament està en pausa. Aquesta opció no treu una pausa que hagis posat tu. Algunes cintes reprenen soles sigui quin sigui aquest valor. Per defecte: desactivat.</translation>
     </message>
     <message>
         <source>Direct Distance from Treadmill</source>
