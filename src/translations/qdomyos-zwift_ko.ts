@@ -5932,6 +5932,18 @@ QZ가 이 값을 변경하도록 허용하시겠습니까?
         <translation>카탈루냐어</translation>
     </message>
     <message>
+        <source>Slovenian</source>
+        <translation>슬로베니아어</translation>
+    </message>
+    <message>
+        <source>Slovak</source>
+        <translation>슬로바키아어</translation>
+    </message>
+    <message>
+        <source>Bulgarian</source>
+        <translation>불가리아어</translation>
+    </message>
+    <message>
         <source>Search settings</source>
         <translation>설정 검색</translation>
     </message>

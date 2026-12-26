@@ -5935,6 +5935,18 @@ Må QZ ændre værdien?
         <translation>Catalansk</translation>
     </message>
     <message>
+        <source>Slovenian</source>
+        <translation>Slovensk</translation>
+    </message>
+    <message>
+        <source>Slovak</source>
+        <translation>Slovakisk</translation>
+    </message>
+    <message>
+        <source>Bulgarian</source>
+        <translation>Bulgarsk</translation>
+    </message>
+    <message>
         <source>Search settings</source>
         <translation>Søg i indstillinger</translation>
     </message>

@@ -5932,6 +5932,18 @@ Zezwolić QZ na zmianę tej wartości?
         <translation>Kataloński</translation>
     </message>
     <message>
+        <source>Slovenian</source>
+        <translation>Słoweński</translation>
+    </message>
+    <message>
+        <source>Slovak</source>
+        <translation>Słowacki</translation>
+    </message>
+    <message>
+        <source>Bulgarian</source>
+        <translation>Bułgarski</translation>
+    </message>
+    <message>
         <source>Search settings</source>
         <translation>Szukaj w ustawieniach</translation>
     </message>

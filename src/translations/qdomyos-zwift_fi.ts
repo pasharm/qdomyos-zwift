@@ -5924,6 +5924,18 @@ Jos valitset Ei, QZ ottaa käyttöön asetuksen ”Ilman pyörän halkaisijaa k�
         <translation>Katalaani</translation>
     </message>
     <message>
+        <source>Slovenian</source>
+        <translation>Sloveeni</translation>
+    </message>
+    <message>
+        <source>Slovak</source>
+        <translation>Slovakki</translation>
+    </message>
+    <message>
+        <source>Bulgarian</source>
+        <translation>Bulgaria</translation>
+    </message>
+    <message>
         <source>Search settings</source>
         <translation>Hae asetuksista</translation>
     </message>

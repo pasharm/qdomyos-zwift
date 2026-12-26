@@ -5924,6 +5924,18 @@ Si tries No, QZ activa Protocol sense diàmetre de roda (Configuració &gt; Opci
         <translation>Català</translation>
     </message>
     <message>
+        <source>Slovenian</source>
+        <translation>Eslovè</translation>
+    </message>
+    <message>
+        <source>Slovak</source>
+        <translation>Eslovac</translation>
+    </message>
+    <message>
+        <source>Bulgarian</source>
+        <translation>Búlgar</translation>
+    </message>
+    <message>
         <source>Search settings</source>
         <translation>Cerca a la configuració</translation>
     </message>

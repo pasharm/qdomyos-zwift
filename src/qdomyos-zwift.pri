@@ -996,7 +996,10 @@ TRANSLATIONS += \
     $$PWD/translations/qdomyos-zwift_no.ts \
     $$PWD/translations/qdomyos-zwift_da.ts \
     $$PWD/translations/qdomyos-zwift_he.ts \
-    $$PWD/translations/qdomyos-zwift_ca.ts
+    $$PWD/translations/qdomyos-zwift_ca.ts \
+    $$PWD/translations/qdomyos-zwift_bg.ts \
+    $$PWD/translations/qdomyos-zwift_sk.ts \
+    $$PWD/translations/qdomyos-zwift_sl.ts
 
 # Qt compiles .ts to .qm files before building the resource file.
 # .qm files are ignored by git and embedded through translations.qrc.

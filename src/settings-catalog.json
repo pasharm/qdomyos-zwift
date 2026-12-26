@@ -14988,7 +14988,10 @@
           "no",
           "da",
           "he",
-          "ca"
+          "ca",
+          "bg",
+          "sk",
+          "sl"
         ],
         "labels": [
           "Auto (System)",
@@ -15021,7 +15024,10 @@
           "Norwegian",
           "Danish",
           "Hebrew",
-          "Catalan"
+          "Catalan",
+          "Bulgarian",
+          "Slovak",
+          "Slovenian"
         ]
       },
       "restartRequired": false
