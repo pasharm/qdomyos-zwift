@@ -1,5 +1,5 @@
 # Test only (T-1238): the author's before/after comparison for the Croatian translation - master
-# with the CI trim (run 51943410530) against the PR commit e957f6b05 with the same trim (run 51954303903), 100 % and 170 % text.
+# with the CI trim (run 51943410530) against the PR commit 0595c5163ed02a077eb1bd8f713a7f1fa65de5f8 with the same trim (run 51963746601), 100 % and 170 % text.
 name: T-1238 UI comparison
 on:
   push:
@@ -20,8 +20,8 @@ jobs:
       before_run: '51943410530'
       before_sha: 'f9b1ddc33baa02506c9fe2bdacd67a0ee1fc5cf2'
       before_source_sha: 'f9b1ddc33baa02506c9fe2bdacd67a0ee1fc5cf2'
-      after_run: '51954303903'
-      after_sha: 'a8c778510c40c9fce8fb998b81c46097812fa3e3'
-      after_source_sha: 'a8c778510c40c9fce8fb998b81c46097812fa3e3'
+      after_run: '51963746601'
+      after_sha: '4c2871df6e49b88ac1af990fbaafbeb267551899'
+      after_source_sha: '4c2871df6e49b88ac1af990fbaafbeb267551899'
       api_level: 36
       font_scale: ${{ matrix.font_scale }}
