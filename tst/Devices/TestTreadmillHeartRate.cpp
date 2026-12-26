@@ -286,7 +286,24 @@ using Treadmills = ::testing::Types<LifeFitness, TechnogymMyRun, SoleF80, ShuaA5
                                     YpooElliptical, FtmsBike>;
 TYPED_TEST_SUITE(TreadmillHeartRateTest, Treadmills, TreadmillNames);
 
+using YpooHeartRateTest = TreadmillHeartRateTest<YpooElliptical>;
+
 } // namespace
+
+// --- Ypoo elliptical: 0xFF is "heart rate not available" in both FTMS packets ---
+
+TEST_F(YpooHeartRateTest, UnavailableHeartRateKeepsTheRecentValueThenFallsBack) {
+    for (const HeartChannel &channel : YpooElliptical::channels()) {
+        fresh();
+        device->externalHeart = 110;
+        feed(channel.packet(140));
+        feed(channel.packet(0xFF));
+        EXPECT_DOUBLE_EQ(heart(), 140) << channel.name;
+        expire();
+        feed(channel.packet(0xFF));
+        EXPECT_DOUBLE_EQ(heart(), 110) << channel.name;
+    }
+}
 
 // --- Treadmill heart rate in each channel that carries it ---
 
