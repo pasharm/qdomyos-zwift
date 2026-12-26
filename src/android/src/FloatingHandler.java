@@ -45,6 +45,27 @@ public class FloatingHandler {
         _smallerLabel = smaller;
     }
 
+    // the button that minimizes the window, and its bubble (FloatingBubble)
+    static public String _minimizeLabel = "Minimize window";
+    static public String _bubbleLabel = "QZ workout window, minimized";
+    static public String _bubbleQuestionLabel = "Peloton question waiting for an answer";
+    static public String _bubbleMoveLabel = "Move to the other side";
+    static public String _bubbleCloseLabel = "Close window";
+    // The window is minimized to its bubble. Only while it is open: the next one opens in full, except when a change
+    // of theme opens it again (homeform::floatingRestyle)
+    static public volatile boolean _minimized = false;
+    // Opened from the bubble to answer the Peloton question: minimized again after the answer. A change of theme
+    // before the answer opens it as the bubble again: the page asks again, and the bubble shows it
+    static public volatile boolean _minimizeAfterAnswer = false;
+
+    public static void setBubbleLabels(String minimize, String bubble, String question, String move, String close) {
+        _minimizeLabel = minimize;
+        _bubbleLabel = bubble;
+        _bubbleQuestionLabel = question;
+        _bubbleMoveLabel = move;
+        _bubbleCloseLabel = close;
+    }
+
     // What show() did (homeform::floatingOpen): the window opened; the overlay permission is missing and
     // its system screen opened; or the permission is missing and Android blocks it ("restricted setting"),
     // so nothing opened and QML explains how to allow it before openOverlayPermission(). Not 0: a Java
@@ -67,6 +88,8 @@ public class FloatingHandler {
             context.startService(_intent);
             return SHOWN;
         }
+        _minimized = false;
+        _minimizeAfterAnswer = false;
         if (isOverlayRestricted(context)) {
             QLog.d("FloatingHandler", "overlay permission missing, restricted setting (installed from an APK file)");
             return RESTRICTED;
@@ -102,6 +125,8 @@ public class FloatingHandler {
     public static void hide() {
         if(_intent != null)
             _context.stopService(_intent);
+        _minimized = false;
+        _minimizeAfterAnswer = false;
     }
 
    private static boolean checkOverlayDisplayPermission() {

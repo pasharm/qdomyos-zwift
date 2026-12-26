@@ -3990,6 +3990,26 @@ This may take a few moments on first startup.</source>
         <translation>Redueix la finestra</translation>
     </message>
     <message>
+        <source>Minimize window</source>
+        <translation>Minimitza la finestra</translation>
+    </message>
+    <message>
+        <source>QZ workout window, minimized</source>
+        <translation>Finestra d&apos;entrenament de QZ, minimitzada</translation>
+    </message>
+    <message>
+        <source>Peloton question waiting for an answer</source>
+        <translation>Pregunta de Peloton pendent de resposta</translation>
+    </message>
+    <message>
+        <source>Move to the other side</source>
+        <translation>Mou a l&apos;altre costat</translation>
+    </message>
+    <message>
+        <source>Close window</source>
+        <translation>Tanca la finestra</translation>
+    </message>
+    <message>
         <source>Inclination (%)</source>
         <translation>Inclinació (%)</translation>
     </message>
