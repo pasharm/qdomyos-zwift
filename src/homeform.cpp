@@ -619,6 +619,8 @@ homeform::homeform(QQmlApplicationEngine *engine, bluetooth *bl) {
     // the Android notification prompt waits for the user to come back to QZ
     if (QGuiApplication *guiApp = qobject_cast<QGuiApplication *>(QCoreApplication::instance())) {
         connect(guiApp, &QGuiApplication::applicationStateChanged, this, [this](Qt::ApplicationState state) {
+            if (state == Qt::ApplicationActive)
+                cancelWorkoutAlert(); // the home page shows the pause itself
             if (state == Qt::ApplicationActive && m_androidNotificationPromptPending) {
                 m_androidNotificationPromptPending = false;
                 setAndroidNotificationPromptRequested(true);
@@ -627,6 +629,9 @@ homeform::homeform(QQmlApplicationEngine *engine, bluetooth *bl) {
     }
     QSettings settings;
 #ifdef Q_OS_ANDROID
+    // one left by a QZ that was killed: that pause is gone
+    m_workoutAlertShown = true;
+    cancelWorkoutAlert();
     m_locationServices = QAndroidJniObject::callStaticMethod<jboolean>("org/cagnulen/qdomyoszwift/LocationHelper", "start",
                                               "(Landroid/content/Context;)Z", QtAndroid::androidContext().object());
     if(m_locationServices) {
@@ -1588,6 +1593,16 @@ Java_org_cagnulen_qdomyoszwift_FloatingWindowGFG_nativeOnFloatingClosed(JNIEnv *
     }
 }
 
+// Resume on the notification that the belt moves while the workout is paused (WorkoutAlert)
+JNIEXPORT void JNICALL
+Java_org_cagnulen_qdomyoszwift_WorkoutAlert_nativeOnResume(JNIEnv *env, jclass clazz) {
+    Q_UNUSED(env)
+    Q_UNUSED(clazz)
+    if (homeform::singleton()) {
+        QMetaObject::invokeMethod(homeform::singleton(), "resumeFromWorkoutAlert", Qt::QueuedConnection);
+    }
+}
+
 // a workout import was picked: the copy is about to start, show it is running
 JNIEXPORT void JNICALL
 Java_org_cagnulen_qdomyoszwift_CustomQtActivity_nativeOnFitImportStarted(JNIEnv *env, jclass clazz) {
@@ -2410,6 +2425,7 @@ void homeform::resumeUnfinishedWorkout(const QString &equipmentName) {
         paused = true;
         stopped = false;
         m_resumeHeld = true;
+        endAutoPause(); // from here the continued workout has its own rule for a moving belt
         m_resumedDevice = dev;
         dev->setPaused(true);
         emit workoutEventStateChanged(bluetoothdevice::PAUSED);
@@ -3446,6 +3462,7 @@ void homeform::aboutToQuit() {
     if (floating_open)
         floatingOpen();
     QAndroidJniObject::callStaticMethod<void>("org/cagnulen/qdomyoszwift/NotificationClient", "hide", "()V");
+    cancelWorkoutAlert();
 #endif
 
 #ifdef Q_OS_IOS
@@ -8470,6 +8487,7 @@ void homeform::Start_inner(bool send_event_to_device) {
         bluetoothManager->device()->holdResumedWorkout(m_unfinishedWorkout.metrics);
         m_unfinishedWorkout = WorkoutSnapshot();
     }
+    endAutoPause();
 
     if (settings.value(QZSettings::tts_enabled, QZSettings::default_tts_enabled).toBool())
         //: Text-to-speech: spoken when the workout is started or resumed with the Start button.
@@ -8561,6 +8579,7 @@ void homeform::Start_inner(bool send_event_to_device) {
 
         paused = false;
         stopped = false;
+        m_workoutStarted = true;
     }
     emit workoutStateChanged();
 
@@ -8677,6 +8696,9 @@ void homeform::Stop() {
         if (treadmillDevice->currentSpeed().value() == 0.0 &&
             zero.secsTo(treadmillDevice->elapsedTime()) == 0) {
             treadmillDevice->stopWhenIdle();
+            // Start was pressed and the belt never moved: it must not begin the workout after this Stop
+            m_workoutStarted = false;
+            endAutoPause();
             qDebug() << QStringLiteral("Stop pressed - nothing to do. Elapsed time is 0 and current speed is 0");
             return;
         }
@@ -8703,6 +8725,8 @@ void homeform::Stop() {
         m_resumeHeld = false;
         m_unfinishedWorkout = WorkoutSnapshot();
     }
+    m_workoutStarted = false;
+    endAutoPause();
 
     emit workoutEventStateChanged(bluetoothdevice::STOPPED);
     emit workoutStateChanged();
@@ -8807,6 +8831,103 @@ QString homeform::startText() {
 bool homeform::nothingToResume() {
     bluetoothdevice *device = bluetoothManager ? bluetoothManager->device() : nullptr;
     return device && device->elapsedTime() == QTime(0, 0, 0, 0);
+}
+
+// The treadmill paused the workout by itself (autoPauseWhenSpeedIsZero). Only such a pause may end
+// by itself: the belt can still be moving under one set by the user. A treadmill standing still
+// pauses itself before any workout too, and stepping on the belt must not begin one. The time alone
+// does not tell them apart: with continuous_moving off it stands at 0 from Start until the belt moves.
+void homeform::autoPaused() { m_autoPaused = m_workoutStarted || !nothingToResume(); }
+
+// The belt moves again under such a pause. A belt pushed by hand or by a step coasts to a stop
+// within the time below, so it does not count.
+void homeform::autoResumeCheck(double speed) {
+    const double minSpeed = 2.0; // km/h
+    const qint64 movingMs = 3000;
+
+    if (!m_autoPaused || !paused || stopped)
+        return;
+    if (speed < minSpeed) {
+        m_autoResumeMoving.invalidate();
+        return;
+    }
+    if (!m_autoResumeMoving.isValid())
+        m_autoResumeMoving.start();
+    if (m_autoResumeMoving.elapsed() < movingMs)
+        return;
+
+    QSettings settings;
+    if (settings.value(QZSettings::treadmill_auto_resume, QZSettings::default_treadmill_auto_resume).toBool()) {
+        qDebug() << QStringLiteral("auto resume, the belt is moving");
+        Start_inner(false);
+        onToastRequested(tr("Workout resumed, the treadmill is moving"));
+    } else if (!m_autoResumeReminded) {
+        m_autoResumeReminded = true;
+        remindPaused(tr("The treadmill is moving, but the workout is paused"));
+    }
+}
+
+// Once per pause. A toast is seen only with QZ on the screen: with another app over it or the screen off
+// Android gets a notification with a sound instead
+void homeform::remindPaused(const QString &message) {
+#ifdef Q_OS_ANDROID
+    if (QGuiApplication::applicationState() != Qt::ApplicationActive) {
+        qDebug() << QStringLiteral("workout alert: the belt is moving on pause");
+        QString title = bluetoothManager->device()->bluetoothDevice.name().trimmed();
+        if (title.isEmpty())
+            title = QStringLiteral("QZ");
+        //: Android: name of the notification category in the system settings of the app
+        QAndroidJniObject javaChannel = QAndroidJniObject::fromString(tr("Workout alerts"));
+        QAndroidJniObject javaTitle = QAndroidJniObject::fromString(title);
+        QAndroidJniObject javaText = QAndroidJniObject::fromString(message);
+        QAndroidJniObject javaResume = QAndroidJniObject::fromString(tr("Resume"));
+        QAndroidJniObject::callStaticMethod<void>(
+            "org/cagnulen/qdomyoszwift/WorkoutAlert", "show",
+            "(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+            QtAndroid::androidContext().object(), javaChannel.object<jstring>(), javaTitle.object<jstring>(),
+            javaText.object<jstring>(), javaResume.object<jstring>());
+        m_workoutAlertShown = true;
+        QSettings settings;
+        if (settings.value(QZSettings::tts_enabled, QZSettings::default_tts_enabled).toBool())
+            speak(message);
+        return;
+    }
+#endif
+    // the black layer covers the toasts
+    emit blackScreenDismissRequested();
+    onToastRequested(message);
+}
+
+void homeform::cancelWorkoutAlert() {
+    if (!m_workoutAlertShown)
+        return;
+    m_workoutAlertShown = false;
+#ifdef Q_OS_ANDROID
+    QAndroidJniObject::callStaticMethod<void>("org/cagnulen/qdomyoszwift/WorkoutAlert", "cancel",
+                                              "(Landroid/content/Context;)V", QtAndroid::androidContext().object());
+#endif
+}
+
+// Resume of the notification. The pause may have ended before the tap got here: Start_inner() would pause again
+void homeform::resumeFromWorkoutAlert() {
+    qDebug() << QStringLiteral("workout alert: Resume pressed") << m_autoPaused << paused << stopped;
+    if (!m_autoPaused || !paused || stopped)
+        return;
+    if (!bluetoothManager->device() || bluetoothManager->device()->currentSpeed().value() == 0) {
+        // the belt stopped again meanwhile: update() would pause at once. Remind when it moves
+        m_autoResumeReminded = false;
+        m_workoutAlertShown = false;
+        return;
+    }
+    Start_inner(false); // the belt already moves: no start command to the treadmill
+}
+
+// Start, Pause or Stop, from anywhere
+void homeform::endAutoPause() {
+    m_autoPaused = false;
+    m_autoResumeReminded = false;
+    m_autoResumeMoving.invalidate();
+    cancelWorkoutAlert();
 }
 
 QString homeform::startIcon() {
@@ -9629,6 +9750,7 @@ void homeform::update() {
                 bluetoothManager->device()->currentSpeed().value() == 0 && paused == false && stopped == false) {
                 qDebug() << QStringLiteral("autoPauseWhenSpeedIsZero!");
                 Start_inner(false);
+                autoPaused();
             } else if (((treadmill *)bluetoothManager->device())->autoStartWhenSpeedIsGreaterThenZero() &&
                        bluetoothManager->device()->currentSpeed().value() > 0 && (paused == true || stopped == true)) {
                 qDebug() << QStringLiteral("autoStartWhenSpeedIsGreaterThenZero!");
@@ -9638,6 +9760,8 @@ void homeform::update() {
                                        QZSettings::default_pause_on_start_treadmill).toBool()) {
                 qDebug() << QStringLiteral("continued workout: the belt moves");
                 Start_inner(false);
+            } else {
+                autoResumeCheck(bluetoothManager->device()->currentSpeed().value());
             }
         } else if (bluetoothManager->device()->deviceType() == STAIRCLIMBER) {
             odometer->setValue(QString::number(bluetoothManager->device()->odometer() * unit_conversion, 'f', 2));

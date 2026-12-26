@@ -4847,6 +4847,19 @@ This may take a few moments on first startup.</source>
         <translation>設備連線後將繼續訓練。</translation>
     </message>
     <message>
+        <source>Workout resumed, the treadmill is moving</source>
+        <translation>訓練已繼續，跑步機正在運轉</translation>
+    </message>
+    <message>
+        <source>The treadmill is moving, but the workout is paused</source>
+        <translation>跑步機正在運轉，但訓練已暫停</translation>
+    </message>
+    <message>
+        <source>Workout alerts</source>
+        <extracomment>Android: name of the notification category in the system settings of the app</extracomment>
+        <translation>訓練提醒</translation>
+    </message>
+    <message>
         <source>The workout file could not be opened.</source>
         <translation>無法開啟訓練檔案。</translation>
     </message>
@@ -8206,6 +8219,14 @@ Please enter it below:</source>
     <message>
         <source>Turn this on to have QZ go into Pause mode upon opening when using a treadmill. This is for treadmills only. Default is off.</source>
         <translation>開啟後，使用跑步機時 QZ 一啟動就會進入暫停模式。僅適用於跑步機。預設為關閉。</translation>
+    </message>
+    <message>
+        <source>Auto Resume when the Belt Moves</source>
+        <translation>跑帶轉動時自動繼續</translation>
+    </message>
+    <message>
+        <source>Turn this on to have QZ resume the workout by itself when the belt stopped and moves again. With this off, QZ only reminds you that the workout is paused. This setting does not end a pause you set yourself. Some treadmills resume on their own whichever way this is set. Default is off.</source>
+        <translation>開啟後，跑帶停下又再次轉動時，QZ 會自動繼續訓練。關閉時，QZ 只會提醒您訓練已暫停。此設定不會解除您自己按下的暫停。部分跑步機無論此設定為何都會自動繼續。預設為關閉。</translation>
     </message>
     <message>
         <source>Direct Distance from Treadmill</source>

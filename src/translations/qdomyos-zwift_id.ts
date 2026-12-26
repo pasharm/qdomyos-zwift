@@ -4847,6 +4847,19 @@ This may take a few moments on first startup.</source>
         <translation>Latihan akan dilanjutkan setelah alat terhubung.</translation>
     </message>
     <message>
+        <source>Workout resumed, the treadmill is moving</source>
+        <translation>Latihan dilanjutkan, treadmill bergerak</translation>
+    </message>
+    <message>
+        <source>The treadmill is moving, but the workout is paused</source>
+        <translation>Treadmill bergerak, tetapi latihan sedang dijeda</translation>
+    </message>
+    <message>
+        <source>Workout alerts</source>
+        <extracomment>Android: name of the notification category in the system settings of the app</extracomment>
+        <translation>Peringatan latihan</translation>
+    </message>
+    <message>
         <source>The workout file could not be opened.</source>
         <translation>Tidak dapat membuka file latihan.</translation>
     </message>
@@ -8206,6 +8219,14 @@ Masukkan kode di bawah:</translation>
     <message>
         <source>Turn this on to have QZ go into Pause mode upon opening when using a treadmill. This is for treadmills only. Default is off.</source>
         <translation>Aktifkan agar QZ masuk ke mode jeda saat dibuka jika menggunakan treadmill. Khusus treadmill. Bawaan: nonaktif.</translation>
+    </message>
+    <message>
+        <source>Auto Resume when the Belt Moves</source>
+        <translation>Lanjut otomatis saat sabuk bergerak</translation>
+    </message>
+    <message>
+        <source>Turn this on to have QZ resume the workout by itself when the belt stopped and moves again. With this off, QZ only reminds you that the workout is paused. This setting does not end a pause you set yourself. Some treadmills resume on their own whichever way this is set. Default is off.</source>
+        <translation>Aktifkan agar QZ melanjutkan latihan sendiri saat sabuk sempat berhenti lalu bergerak lagi. Jika nonaktif, QZ hanya mengingatkan bahwa latihan sedang dijeda. Pengaturan ini tidak mengakhiri jeda yang Anda pasang sendiri. Beberapa treadmill melanjutkan sendiri apa pun pengaturan ini. Bawaan: nonaktif.</translation>
     </message>
     <message>
         <source>Direct Distance from Treadmill</source>

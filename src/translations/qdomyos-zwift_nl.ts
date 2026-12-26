@@ -5132,6 +5132,19 @@ Bij de eerste start kan dit even duren.</translation>
         <translation>Het QZ-doelvermogen overschrijft de opdrachten van de app. Pauzeer QZ en hervat het om de besturing aan de app terug te geven.</translation>
     </message>
     <message>
+        <source>Workout resumed, the treadmill is moving</source>
+        <translation>Training hervat, de loopband beweegt</translation>
+    </message>
+    <message>
+        <source>The treadmill is moving, but the workout is paused</source>
+        <translation>De loopband beweegt, maar de training is gepauzeerd</translation>
+    </message>
+    <message>
+        <source>Workout alerts</source>
+        <extracomment>Android: name of the notification category in the system settings of the app</extracomment>
+        <translation>Trainingsmeldingen</translation>
+    </message>
+    <message>
         <source>Spotify songs:</source>
         <translation>Spotify-nummers:</translation>
     </message>
@@ -7965,6 +7978,14 @@ Voer de code hieronder in:</translation>
     <message>
         <source>Turn this on to have QZ go into Pause mode upon opening when using a treadmill. This is for treadmills only. Default is off.</source>
         <translation>Schakel dit in om QZ bij het openen in de pauzestand te zetten als je een loopband gebruikt. Alleen voor loopbanden. Standaard: uit.</translation>
+    </message>
+    <message>
+        <source>Auto Resume when the Belt Moves</source>
+        <translation>Automatisch hervatten als de band beweegt</translation>
+    </message>
+    <message>
+        <source>Turn this on to have QZ resume the workout by itself when the belt stopped and moves again. With this off, QZ only reminds you that the workout is paused. This setting does not end a pause you set yourself. Some treadmills resume on their own whichever way this is set. Default is off.</source>
+        <translation>Schakel dit in om QZ de training zelf te laten hervatten als de band is gestopt en weer beweegt. Staat dit uit, dan herinnert QZ je er alleen aan dat de training is gepauzeerd. Deze instelling beëindigt geen pauze die je zelf hebt ingesteld. Sommige loopbanden hervatten vanzelf, hoe dit ook staat ingesteld. Standaard: uit.</translation>
     </message>
     <message>
         <source>Direct Distance from Treadmill</source>

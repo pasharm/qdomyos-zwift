@@ -4852,6 +4852,19 @@ Pomoću sljedećih pitanja prilagodit ćemo QZ vašoj opremi i ciljevima.</trans
         <translation>Trening se nastavlja kada se sprava poveže.</translation>
     </message>
     <message>
+        <source>Workout resumed, the treadmill is moving</source>
+        <translation>Trening je nastavljen, traka se kreće</translation>
+    </message>
+    <message>
+        <source>The treadmill is moving, but the workout is paused</source>
+        <translation>Traka se kreće, a trening je pauziran</translation>
+    </message>
+    <message>
+        <source>Workout alerts</source>
+        <extracomment>Android: name of the notification category in the system settings of the app</extracomment>
+        <translation>Upozorenja o treningu</translation>
+    </message>
+    <message>
         <source>The workout history database could not be opened.</source>
         <translation>Nije bilo moguće otvoriti bazu podataka povijesti treninga.</translation>
     </message>
@@ -8140,6 +8153,14 @@ Unesite ga u nastavku:</translation>
     <message>
         <source>Turn this on to have QZ go into Pause mode upon opening when using a treadmill. This is for treadmills only. Default is off.</source>
         <translation>Uključite kako bi QZ prešao u način pauze čim se otvori kad koristite traku za trčanje. Ovo vrijedi samo za trake za trčanje. Zadano: isključeno.</translation>
+    </message>
+    <message>
+        <source>Auto Resume when the Belt Moves</source>
+        <translation>Automatski nastavak kad se traka pokrene</translation>
+    </message>
+    <message>
+        <source>Turn this on to have QZ resume the workout by itself when the belt stopped and moves again. With this off, QZ only reminds you that the workout is paused. This setting does not end a pause you set yourself. Some treadmills resume on their own whichever way this is set. Default is off.</source>
+        <translation>Uključite kako bi QZ sam nastavio trening kad se traka zaustavila i ponovno krenula. Kad je isključeno, QZ samo podsjeća da je trening pauziran. Ova postavka ne prekida pauzu koju ste sami uključili. Neke trake nastavljaju same bez obzira na ovu postavku. Zadano: isključeno.</translation>
     </message>
     <message>
         <source>Direct Distance from Treadmill</source>

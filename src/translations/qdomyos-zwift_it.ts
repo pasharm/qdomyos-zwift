@@ -5140,6 +5140,19 @@ Al primo avvio potrebbe richiedere qualche istante.</translation>
         <translation>La potenza target di QZ sta sovrascrivendo i comandi dell&apos;app. Metti in pausa QZ e riprendi per restituire il controllo all&apos;app.</translation>
     </message>
     <message>
+        <source>Workout resumed, the treadmill is moving</source>
+        <translation>Allenamento ripreso, il tapis roulant è in movimento</translation>
+    </message>
+    <message>
+        <source>The treadmill is moving, but the workout is paused</source>
+        <translation>Il tapis roulant è in movimento, ma l&apos;allenamento è in pausa</translation>
+    </message>
+    <message>
+        <source>Workout alerts</source>
+        <extracomment>Android: name of the notification category in the system settings of the app</extracomment>
+        <translation>Avvisi di allenamento</translation>
+    </message>
+    <message>
         <source>Spotify songs:</source>
         <translation>Brani Spotify:</translation>
     </message>
@@ -6927,6 +6940,14 @@ Consentire a QZ di modificare questo valore?
     <message>
         <source>Turn this on to have QZ go into Pause mode upon opening when using a treadmill. This is for treadmills only. Default is off.</source>
         <translation>Attiva questo per far entrare QZ in modalità Pausa all&apos;apertura quando si utilizza un tapis roulant. Questo è solo per tapis roulant. Di default è disattivato.</translation>
+    </message>
+    <message>
+        <source>Auto Resume when the Belt Moves</source>
+        <translation>Riprendi automaticamente quando il nastro si muove</translation>
+    </message>
+    <message>
+        <source>Turn this on to have QZ resume the workout by itself when the belt stopped and moves again. With this off, QZ only reminds you that the workout is paused. This setting does not end a pause you set yourself. Some treadmills resume on their own whichever way this is set. Default is off.</source>
+        <translation>Attiva questo per far riprendere l&apos;allenamento a QZ da solo quando il nastro si è fermato e torna a muoversi. Se è disattivato, QZ ti ricorda soltanto che l&apos;allenamento è in pausa. Questa impostazione non termina una pausa impostata da te. Alcuni tapis roulant riprendono da soli qualunque sia questa impostazione. Di default è disattivato.</translation>
     </message>
     <message>
         <source>Difficulty offset based</source>

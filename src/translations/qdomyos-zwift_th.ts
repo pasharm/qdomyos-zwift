@@ -4847,6 +4847,19 @@ This may take a few moments on first startup.</source>
         <translation>การออกกำลังกาย​จะดำเนินต่อ​เมื่อเชื่อมต่อ​อุปกรณ์​แล้ว</translation>
     </message>
     <message>
+        <source>Workout resumed, the treadmill is moving</source>
+        <translation>ออกกำลังกายต่อแล้ว​ ลู่วิ่ง​กำลังเคลื่อนที่</translation>
+    </message>
+    <message>
+        <source>The treadmill is moving, but the workout is paused</source>
+        <translation>ลู่วิ่ง​กำลังเคลื่อนที่​ แต่การออกกำลังกาย​หยุดพักอยู่</translation>
+    </message>
+    <message>
+        <source>Workout alerts</source>
+        <extracomment>Android: name of the notification category in the system settings of the app</extracomment>
+        <translation>การแจ้งเตือน​การออกกำลังกาย</translation>
+    </message>
+    <message>
         <source>The workout file could not be opened.</source>
         <translation>เปิดไฟล์​การออกกำลังกาย​ไม่ได้</translation>
     </message>
@@ -8206,6 +8219,14 @@ Please enter it below:</source>
     <message>
         <source>Turn this on to have QZ go into Pause mode upon opening when using a treadmill. This is for treadmills only. Default is off.</source>
         <translation>เปิดเพื่อให้ QZ เข้าสู่โหมดพักทันที​เมื่อเปิดแอปขณะใช้​ลู่วิ่ง ใช้ได้เฉพาะลู่วิ่ง ค่าเริ่มต้น: ปิด</translation>
+    </message>
+    <message>
+        <source>Auto Resume when the Belt Moves</source>
+        <translation>ทำต่ออัตโนมัติ​เมื่อสายพานเคลื่อนที่</translation>
+    </message>
+    <message>
+        <source>Turn this on to have QZ resume the workout by itself when the belt stopped and moves again. With this off, QZ only reminds you that the workout is paused. This setting does not end a pause you set yourself. Some treadmills resume on their own whichever way this is set. Default is off.</source>
+        <translation>เปิดเพื่อให้ QZ ทำต่อเอง​เมื่อสายพานหยุด​แล้วเคลื่อนที่อีกครั้ง หากปิดไว้ QZ จะเพียงเตือนว่า​การออกกำลังกาย​หยุดพักอยู่ การตั้งค่านี้​ไม่ยกเลิกการพัก​ที่คุณกดเอง ลู่วิ่งบางรุ่น​ทำต่อเอง​ไม่ว่าจะตั้งค่านี้ไว้อย่างไร ค่าเริ่มต้น: ปิด</translation>
     </message>
     <message>
         <source>Direct Distance from Treadmill</source>
