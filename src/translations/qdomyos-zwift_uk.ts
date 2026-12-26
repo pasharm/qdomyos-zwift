@@ -5330,6 +5330,10 @@ and restart QZ</source>
         <extracomment>Tile title (rower): resistance of the flywheel as the Concept2 PM5 measures it, usually 90-140</extracomment>
         <translation>Драг-фактор</translation>
     </message>
+    <message>
+        <source>Cadence (spm)</source>
+        <translation>Каденс (кр/хв)</translation>
+    </message>
 </context>
 <context>
     <name>main</name>

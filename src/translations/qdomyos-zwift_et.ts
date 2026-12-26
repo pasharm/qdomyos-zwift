@@ -5291,6 +5291,10 @@ ja taaskäivitage QZ</translation>
         <extracomment>Tile title (rower): resistance of the flywheel as the Concept2 PM5 measures it, usually 90-140</extracomment>
         <translation>Takistustegur</translation>
     </message>
+    <message>
+        <source>Cadence (spm)</source>
+        <translation>Kadents (s/min)</translation>
+    </message>
 </context>
 <context>
     <name>main</name>

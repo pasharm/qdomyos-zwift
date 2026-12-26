@@ -5322,6 +5322,10 @@ ja käynnistä QZ uudelleen</translation>
         <extracomment>Tile title (rower): resistance of the flywheel as the Concept2 PM5 measures it, usually 90-140</extracomment>
         <translation>Drag factor</translation>
     </message>
+    <message>
+        <source>Cadence (spm)</source>
+        <translation>Kadenssi (spm)</translation>
+    </message>
 </context>
 <context>
     <name>main</name>

@@ -5327,6 +5327,10 @@ QZ를 다시 시작하세요</translation>
         <extracomment>Tile title (rower): resistance of the flywheel as the Concept2 PM5 measures it, usually 90-140</extracomment>
         <translation>드래그 팩터</translation>
     </message>
+    <message>
+        <source>Cadence (spm)</source>
+        <translation>케이던스 (spm)</translation>
+    </message>
 </context>
 <context>
     <name>main</name>

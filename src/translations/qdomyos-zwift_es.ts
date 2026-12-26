@@ -5338,6 +5338,10 @@ y reinicia QZ</translation>
         <extracomment>Tile title (rower): resistance of the flywheel as the Concept2 PM5 measures it, usually 90-140</extracomment>
         <translation>Factor de arrastre</translation>
     </message>
+    <message>
+        <source>Cadence (spm)</source>
+        <translation>Cadencia (ppm)</translation>
+    </message>
 </context>
 <context>
     <name>main</name>

@@ -3631,6 +3631,10 @@ The following questions will customize QZ for your equipment and goals.</source>
         <source>Garmin watch</source>
         <translation>Часовник Garmin</translation>
     </message>
+    <message>
+            <source>Cadence (spm)</source>
+            <translation>Каданс (кр./мин)</translation>
+        </message>
 </context>
 <context>
     <name>WorkoutEditor</name>
