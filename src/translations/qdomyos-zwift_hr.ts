@@ -459,7 +459,7 @@
     </message>
     <message>
         <source>Stop</source>
-        <translation>Zaustavi</translation>
+        <translation>Stop</translation>
     </message>
     <message>
         <source>Auto Resistance is off</source>
@@ -1970,7 +1970,7 @@ Do you want to update QZ settings?</source>
     <name>WebIntervalsICUAuth</name>
     <message>
         <source>Your Intervals.icu account is now connected!&lt;br&gt;&lt;br&gt;When you will press STOP on QZ a file&lt;br&gt;will be automatically uploaded to Intervals.icu!</source>
-        <translation>Vaš je Intervals.icu račun sada povezan!&lt;br&gt;&lt;br&gt;Kada u aplikaciji QZ pritisnete „ZAUSTAVI”, datoteka&lt;br&gt;će se automatski prenijeti na Intervals.icu!</translation>
+        <translation>Vaš je Intervals.icu račun sada povezan!&lt;br&gt;&lt;br&gt;Kada u aplikaciji QZ pritisnete „Stop”, datoteka&lt;br&gt;će se automatski prenijeti na Intervals.icu!</translation>
     </message>
 </context>
 <context>
@@ -1984,7 +1984,7 @@ Do you want to update QZ settings?</source>
     <name>WebStravaAuth</name>
     <message>
         <source>Your Strava account is now connected!&lt;br&gt;&lt;br&gt;When you will press STOP on QZ a file&lt;br&gt;will be automatically uploaded to Strava!</source>
-        <translation>Vaš je Strava račun sada povezan!&lt;br&gt;&lt;br&gt;Kada u aplikaciji QZ pritisnete „ZAUSTAVI”, datoteka&lt;br&gt;će se automatski prenijeti na Stravu!</translation>
+        <translation>Vaš je Strava račun sada povezan!&lt;br&gt;&lt;br&gt;Kada u aplikaciji QZ pritisnete „Stop”, datoteka&lt;br&gt;će se automatski prenijeti na Stravu!</translation>
     </message>
 </context>
 <context>
@@ -2936,7 +2936,7 @@ Do you want to update QZ settings?</source>
     </message>
     <message>
         <source>Stop</source>
-        <translation>Zaustavi</translation>
+        <translation>Stop</translation>
     </message>
     <message>
         <source>Auto Resistance</source>
@@ -4239,7 +4239,7 @@ Pomoću sljedećih pitanja prilagodit ćemo QZ vašoj opremi i ciljevima.</trans
     </message>
     <message>
         <source>Stop</source>
-        <translation>Zaustavi</translation>
+        <translation>Stop</translation>
     </message>
     <message>
         <source>Start</source>
@@ -4516,7 +4516,7 @@ Pomoću sljedećih pitanja prilagodit ćemo QZ vašoj opremi i ciljevima.</trans
     <message>
         <source>Stop pressed</source>
         <extracomment>Text-to-speech: spoken when the workout is stopped with the Stop button.</extracomment>
-        <translation>Pritisnut gumb Zaustavi</translation>
+        <translation>Pritisnut gumb Stop</translation>
     </message>
     <message>
         <source>en</source>
@@ -6007,7 +6007,7 @@ Ne: QZ uključuje „Bez protokola promjera kotača” (Postavke &gt; Mogućnost
     </message>
     <message>
         <source>Enter your email address to receive an automated email with stats and charts when you hit STOP at the end of each workout. Make sure there are no spaces before or after the email address; this is the most common reason the automated email is not sent. Privacy Note: Email addresses are not collected by the developer and are only saved locally on your device.</source>
-        <translation>Unesite svoju adresu e-pošte kako biste na kraju svakog treninga, kad pritisnete „ZAUSTAVI”, automatski primili poruku sa statistikom i grafikonima. Pazite da ispred i iza adrese nema razmaka; to je najčešći razlog zbog kojeg se automatska poruka ne pošalje. Napomena o privatnosti: razvojni programer ne prikuplja adrese e-pošte, one se spremaju samo lokalno na vašem uređaju.</translation>
+        <translation>Unesite svoju adresu e-pošte kako biste na kraju svakog treninga, kad pritisnete „Stop”, automatski primili poruku sa statistikom i grafikonima. Pazite da ispred i iza adrese nema razmaka; to je najčešći razlog zbog kojeg se automatska poruka ne pošalje. Napomena o privatnosti: razvojni programer ne prikuplja adrese e-pošte, one se spremaju samo lokalno na vašem uređaju.</translation>
     </message>
     <message>
         <source>Use Miles unit in UI</source>
@@ -7096,7 +7096,7 @@ Ne: QZ uključuje „Bez protokola promjera kotača” (Postavke &gt; Mogućnost
     </message>
     <message>
         <source>Allows continuous display of the Start/Pause and Stop buttons across the top of the screen during your workouts. Default is on.</source>
-        <translation>Omogućuje da gumbi „Pokreni/pauziraj” i „Zaustavi” stalno budu prikazani na vrhu zaslona tijekom treninga. Zadano: uključeno.</translation>
+        <translation>Omogućuje da gumbi „Pokreni/pauziraj” i „Stop” stalno budu prikazani na vrhu zaslona tijekom treninga. Zadano: uključeno.</translation>
     </message>
     <message>
         <source>Floating Window Width:</source>
@@ -7160,7 +7160,7 @@ Ne: QZ uključuje „Bez protokola promjera kotača” (Postavke &gt; Mogućnost
     </message>
     <message>
         <source>On the Charts page, on the live chart of the main screen and in the charts of the workout email, draw the power, cadence and speed lines as a moving average over the chosen window instead of the raw second-by-second values. On the live chart it is the average of the last seconds up to each point. Auto: 3 seconds during the workout; after Stop 3 seconds plus 2 for every full 30 minutes of the workout, up to 15. Averages, maximums, zones, the power distribution and the FIT file still use the raw values. Default is Off.</source>
-        <translation>Na stranici „Grafikoni”, na grafikonu uživo na glavnom zaslonu i na grafikonima u e-poruci o treningu linije snage, kadence i brzine crtaju se kao pomični prosjek za odabrani vremenski prozor umjesto sirovih vrijednosti iz svake sekunde. Na grafikonu uživo to je prosjek posljednjih sekundi do svake točke. Auto: 3 sekunde tijekom treninga; nakon „Zaustavi” 3 sekunde plus 2 za svakih punih 30 minuta treninga, najviše 15. Prosjeci, najveće vrijednosti, zone, raspodjela snage i FIT datoteka i dalje koriste sirove vrijednosti. Zadano: isključeno.</translation>
+        <translation>Na stranici „Grafikoni”, na grafikonu uživo na glavnom zaslonu i na grafikonima u e-poruci o treningu linije snage, kadence i brzine crtaju se kao pomični prosjek za odabrani vremenski prozor umjesto sirovih vrijednosti iz svake sekunde. Na grafikonu uživo to je prosjek posljednjih sekundi do svake točke. Auto: 3 sekunde tijekom treninga; nakon „Stop” 3 sekunde plus 2 za svakih punih 30 minuta treninga, najviše 15. Prosjeci, najveće vrijednosti, zone, raspodjela snage i FIT datoteka i dalje koriste sirove vrijednosti. Zadano: isključeno.</translation>
     </message>
     <message>
         <source>Automatic Chart Switching (seconds):</source>
@@ -7544,7 +7544,7 @@ Ne: QZ uključuje „Bez protokola promjera kotača” (Postavke &gt; Mogućnost
     </message>
     <message>
         <source>Show a popup after Stop to rate perceived exertion (RPE) and how you felt; the values are saved into the FIT file and shown in Garmin Connect.</source>
-        <translation>Nakon „Zaustavi” prikazuje skočni prozor za ocjenu doživljenog napora (RPE) i osjećaja; vrijednosti se spremaju u FIT datoteku i prikazuju u aplikaciji Garmin Connect.</translation>
+        <translation>Nakon „Stop” prikazuje skočni prozor za ocjenu doživljenog napora (RPE) i osjećaja; vrijednosti se spremaju u FIT datoteku i prikazuju u aplikaciji Garmin Connect.</translation>
     </message>
     <message>
         <source>Fetch Garmin Workouts on Startup</source>
@@ -10007,7 +10007,7 @@ Zadano: A = -0.96, B = 1.33</translation>
     </message>
     <message>
         <source>Stop</source>
-        <translation>Zaustavi</translation>
+        <translation>Stop</translation>
     </message>
     <message>
         <source>Lap</source>
@@ -10816,7 +10816,7 @@ Zadano: A = -0.96, B = 1.33</translation>
     </message>
     <message>
         <source>A button tile that covers QZ with a black layer during a workout, for OLED screens. Press and hold anywhere for 1.5 seconds to remove it; it also goes away on Stop and at the end of a training program.</source>
-        <translation>Pločica s gumbom koja tijekom treninga QZ prekriva crnim slojem, za OLED zaslone. Uklonite ga tako da bilo gdje držite pritisnuto 1,5 sekundi; nestaje i kad pritisnete „Zaustavi” te na kraju programa treninga.</translation>
+        <translation>Pločica s gumbom koja tijekom treninga QZ prekriva crnim slojem, za OLED zaslone. Uklonite ga tako da bilo gdje držite pritisnuto 1,5 sekundi; nestaje i kad pritisnete „Stop” te na kraju programa treninga.</translation>
     </message>
     <message>
         <source>Preset Speed 6</source>
