@@ -12007,6 +12007,8 @@ void homeform::strava_refreshtoken() {
     manager = nullptr;
     // Not shared: a second refresh would delete it and leave the loop below waiting for ever
     QNetworkAccessManager refreshManager;
+    // A server that stops answering must not hold back the question about the next workout
+    refreshManager.setTransferTimeout();
     QNetworkReply *reply = refreshManager.post(request, data.toLatin1());
 
     // blocking request
@@ -14494,8 +14496,9 @@ void homeform::intervalsicu_refreshtoken() {
     data += QStringLiteral("&refresh_token=") + settings.value(QZSettings::intervalsicu_refreshtoken).toString();
     data += QStringLiteral("&grant_type=refresh_token");
 
-    // Not shared, as in strava_refreshtoken()
+    // Not shared and with a timeout, as in strava_refreshtoken()
     QNetworkAccessManager refreshManager;
+    refreshManager.setTransferTimeout();
     QNetworkReply *reply = refreshManager.post(request, data.toLatin1());
 
     QEventLoop loop;
