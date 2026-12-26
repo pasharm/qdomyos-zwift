@@ -283,6 +283,8 @@ class homeform : public QObject {
     Q_PROPERTY(QVariantMap cadenceHint READ cadenceHint NOTIFY cadenceHintChanged)
     // The rows of the "Current setup" page, see CurrentSetup::rows(); kept up to date while the page is shown
     Q_PROPERTY(QVariantList currentSetup READ currentSetup NOTIFY currentSetupChanged)
+    // For Qt.locale() of the dates written in words, see dateLocaleNameFor()
+    Q_PROPERTY(QString dateLocaleName READ dateLocaleName NOTIFY appLanguageChanged)
 
     // workout preview
     Q_PROPERTY(int preview_workout_points READ preview_workout_points NOTIFY previewWorkoutPointsChanged)
@@ -1160,6 +1162,10 @@ public:
     // The locale of the texts shown, English without a translation: QLocale() is the one of the system, which may be
     // in another language
     static QLocale appLocale();
+    // Empty, the locale of the system, when it is in the language of the app: it knows the region too (26 December
+    // in en_GB, December 26 in en_US). Otherwise the name of the app locale
+    static QString dateLocaleNameFor(const QLocale &app, const QLocale &system);
+    QString dateLocaleName() const { return dateLocaleNameFor(appLocale(), QLocale()); }
     Q_INVOKABLE void moveTile(QString name, int newIndex, int oldIndex);
     // Edit mode of the home page: the tiles of this device type that are off, and a tile
     // (modelData of the grid or of hiddenTiles()) on, at the end, or off
