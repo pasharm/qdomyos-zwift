@@ -1,5 +1,5 @@
 # Test only (T-1237): the author's before/after comparison for the Lithuanian translation - master
-# with the CI trim (run 51943410530) against the PR commit 41e50ca17a6452d930cb03058b3087bf39ac082d with the same trim (run 51962172778), 100 % and 170 % text.
+# with the CI trim (run 51943410530) against the PR commit 93fced7380f9203700aaceb388d53e31d8044fb5 with the same trim (run 51963726302), 100 % and 170 % text.
 name: T-1237 UI comparison
 on:
   push:
@@ -20,8 +20,8 @@ jobs:
       before_run: '51943410530'
       before_sha: 'f9b1ddc33baa02506c9fe2bdacd67a0ee1fc5cf2'
       before_source_sha: 'f9b1ddc33baa02506c9fe2bdacd67a0ee1fc5cf2'
-      after_run: '51962172778'
-      after_sha: '7d71a2552f1bfe4720d08ad145a65b086a5106bb'
-      after_source_sha: '7d71a2552f1bfe4720d08ad145a65b086a5106bb'
+      after_run: '51963726302'
+      after_sha: 'ddb40bc9da63711c33a007290f9eba8a46c7b152'
+      after_source_sha: 'ddb40bc9da63711c33a007290f9eba8a46c7b152'
       api_level: 36
       font_scale: ${{ matrix.font_scale }}
