@@ -785,7 +785,7 @@ virtualbike::virtualbike(bluetoothdevice *t, bool noWriteResistance, bool noHear
         }
 
 #ifdef Q_OS_ANDROID
-        // The virtual treadmill and rower leave their advertising on, and BleAdvertiser refuses a second one
+        // BleAdvertiser refuses a second advertising, whoever has left the first one
         QAndroidJniObject::callStaticMethod<void>("org/cagnulen/qdomyoszwift/BleAdvertiser", "stopAdvertising",
                                                   "(Landroid/content/Context;)V",
                                                   QtAndroid::androidContext().object());
@@ -1902,8 +1902,15 @@ void virtualbike::reconnect() {
 
     qDebug() << QStringLiteral("virtualbike::reconnect");
     leController->disconnectFromDevice();
+    if (waitForClose(leController, [this]() { reconnect(); }))
+        return;
 
 #ifndef Q_OS_IOS
+    // the commands of an app come to the new services only
+    const auto listen = [this](QLowEnergyService *added) {
+        if (added)
+            connect(added, &QLowEnergyService::characteristicChanged, this, &virtualbike::characteristicChanged);
+    };
     if (service_changed) {
         serviceChanged = leController->addService(serviceDataChanged);
     }
@@ -1918,27 +1925,35 @@ void virtualbike::reconnect() {
                 serviceCSC = leController->addService(serviceDataCSC);
                 QThread::msleep(100); // give time to Android to add the service async.ly
                 serviceTacxCustom = leController->addService(serviceDataTacxCustom);
+                listen(serviceFIT);
+                listen(serviceTacxCustom);
             } else if (!cadence && !power) {
                 serviceFIT = leController->addService(serviceDataFIT);
+                listen(serviceFIT);
 
                 if(zwift_play_emulator) {
                     QThread::msleep(100); // give time to Android to add the service async.ly
                     serviceZwiftPlayBike = leController->addService(serviceDataZwiftPlayBike);
+                    listen(serviceZwiftPlayBike);
                 } else if(watt_bike_emulator) {
                     QThread::msleep(100); // give time to Android to add the service async.ly
                     serviceWattAtomBike = leController->addService(serviceDataWattAtomBike);
+                    listen(serviceWattAtomBike);
                 }
             } else {
                 service = leController->addService(serviceData);
+                listen(service);
             }
         }
     } else if (ifit) {
         service = leController->addService(serviceData);
+        listen(service);
     } else {
 
         service = leController->addService(serviceEchelon);
         QThread::msleep(100); // give time to Android to add the service async.ly
         service = leController->addService(serviceData);
+        listen(service);
     }
     QThread::msleep(100); // give time to Android to add the service async.ly
 
