@@ -95,6 +95,7 @@ SOURCES += \
         Devices/TestExternalPowerErg.cpp \
         Devices/TestTargetPowerRelease.cpp \
         Devices/TestPausePower.cpp \
+        Devices/TestWattKgAfterStop.cpp \
         Devices/TestRowerWorkoutCounters.cpp \
         Devices/TestTargetZoneStart.cpp \
         Devices/TestTargetZoneStep.cpp \

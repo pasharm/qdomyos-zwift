@@ -256,7 +256,7 @@ void treadmill::update_metrics(bool watt_calc, const double watts, const bool fr
             if (Cadence.value() > 0 && instantaneousStrideLengthCMAvailableFromDevice == false) {
                 InstantaneousStrideLengthCM = ((Speed.value() / 60.0) * 100000) / Cadence.value();
             }
-        } else if (m_watt.value() > 0) {
+        } else if (m_watt.value() > 0 || WattKg.value() != 0) {
             m_watt = 0;
             WattKg = 0;
         }
@@ -266,7 +266,7 @@ void treadmill::update_metrics(bool watt_calc, const double watts, const bool fr
             m_watt = watts;
         }
         WattKg = m_watt.value() / settings.value(QZSettings::weight, QZSettings::default_weight).toFloat();
-    } else if (m_watt.value() > 0) {
+    } else if (m_watt.value() > 0 || WattKg.value() != 0) {
         m_watt = 0;
         WattKg = 0;
     }
