@@ -923,6 +923,7 @@ qmdnsengine_export.h \
 qzsettings.h \
 devices/renphobike/renphobike.h \
 devices/forcecurve.h \
+devices/forcecurvehistory.h \
 devices/rower.h \
 devices/schwinnic4bike/schwinnic4bike.h \
 screencapture.h \

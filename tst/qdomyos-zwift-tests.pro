@@ -117,6 +117,7 @@ SOURCES += \
         Devices/TestWattKgAfterStop.cpp \
         Devices/TestRowerWorkoutCounters.cpp \
         Devices/TestForceCurve.cpp \
+        Devices/TestForceCurveHistory.cpp \
         Devices/TestTargetZoneStart.cpp \
         Devices/TestTargetZoneStep.cpp \
         VirtualRowerCadenceTest.cpp \
