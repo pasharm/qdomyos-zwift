@@ -506,6 +506,64 @@
     </message>
 </context>
 <context>
+    <name>ForceCurveLegend</name>
+    <message>
+        <source>last</source>
+        <extracomment>Legend of the force curve of a rowing stroke: the last stroke. Lower case, short</extracomment>
+        <translation>última</translation>
+    </message>
+    <message>
+        <source>previous</source>
+        <extracomment>Legend of the force curve of a rowing stroke: the stroke before the last one. Lower case, short</extracomment>
+        <translation>anterior</translation>
+    </message>
+    <message>
+        <source>workout average</source>
+        <extracomment>Legend of the force curve of a rowing stroke: the average of the whole workout (&quot;average 5&quot; - of the last 5 strokes). Lower case, short</extracomment>
+        <translation>media del entreno</translation>
+    </message>
+    <message>
+        <source>average 5</source>
+        <translation>media de 5</translation>
+    </message>
+    <message>
+        <source>my best</source>
+        <extracomment>Legend of the force curve of a rowing stroke: the curve to aim at, from the best strokes of the user (&quot;goal&quot; - a calculated arch). Lower case, short</extracomment>
+        <translation>mis mejores</translation>
+    </message>
+    <message>
+        <source>goal</source>
+        <translation>objetivo</translation>
+    </message>
+</context>
+<context>
+    <name>ForceCurvePage</name>
+    <message>
+        <source>Peak</source>
+        <extracomment>Force curve of a rowing stroke: its highest force, e.g. &quot;Peak 649 N&quot;</extracomment>
+        <translation>Pico</translation>
+    </message>
+    <message>
+        <source>Force Curve</source>
+        <translation>Curva de fuerza</translation>
+    </message>
+    <message>
+        <source>%1 N</source>
+        <extracomment>A force in newtons</extracomment>
+        <translation>%1 N</translation>
+    </message>
+    <message>
+        <source>catch</source>
+        <extracomment>Force curve of a rowing stroke, the left end of the time axis: the start of the drive (the catch)</extracomment>
+        <translation>inicio de la tracción</translation>
+    </message>
+    <message>
+        <source>finish</source>
+        <extracomment>Force curve of a rowing stroke, the right end of the time axis: the end of the drive (the finish)</extracomment>
+        <translation>fin de la tracción</translation>
+    </message>
+</context>
+<context>
     <name>GPXList</name>
     <message>
         <source>Please choose a file</source>
@@ -5521,6 +5579,26 @@ y reinicia QZ</translation>
     <message>
         <source>T.Stroke Rate</source>
         <translation>Paladas/min obj.</translation>
+    </message>
+    <message>
+        <source>Force Curve (N)</source>
+        <extracomment>Tile title (rower): the force on the handle over the time of the drive, in newtons (N)</extracomment>
+        <translation>Curva de fuerza (N)</translation>
+    </message>
+    <message>
+        <source>Peak at</source>
+        <extracomment>Force curve of a rowing stroke: where in the time of the drive its force was the highest, e.g. &quot;Peak at 45 %&quot;</extracomment>
+        <translation>Pico al</translation>
+    </message>
+    <message>
+        <source>Average / peak</source>
+        <extracomment>Force curve of a rowing stroke: the average force of the drive divided by the highest one, e.g. &quot;Average / peak 64 %&quot;</extracomment>
+        <translation>Media / pico</translation>
+    </message>
+    <message>
+        <source>Match</source>
+        <extracomment>Force curve of a rowing stroke: how much of the goal curve the stroke follows, e.g. &quot;Match 84 %&quot;</extracomment>
+        <translation>Coincidencia</translation>
     </message>
 </context>
 <context>
@@ -11635,6 +11713,52 @@ Predeterminado: A = -0.96, B = 1.33</translation>
     <message>
         <source>Shows left and right navigation buttons for OpenBikeControl apps such as MyWhoosh. These buttons select directions rather than steer the bike.</source>
         <translation>Muestra botones de navegación a izquierda y derecha para aplicaciones OpenBikeControl como MyWhoosh. Estos botones seleccionan la dirección de la ruta en lugar de girar la bicicleta.</translation>
+    </message>
+    <message>
+        <source>Force Curve</source>
+        <translation>Curva de fuerza</translation>
+    </message>
+    <message>
+        <source>(Concept2 PM5 only) Displays the force on the handle during the drive of each stroke, next to your other strokes and a goal. The tile appears on the home page with the first stroke.</source>
+        <translation>(Solo Concept2 PM5) Muestra la fuerza en la empuñadura durante la tracción de cada palada, junto a sus otras paladas y un objetivo. El mosaico aparece en la página de inicio con la primera palada.</translation>
+    </message>
+    <message>
+        <source>Show the numbers</source>
+        <translation>Mostrar los números</translation>
+    </message>
+    <message>
+        <source>Show the previous stroke</source>
+        <translation>Mostrar la palada anterior</translation>
+    </message>
+    <message>
+        <source>Average:</source>
+        <extracomment>Force Curve tile (rower): which average is drawn next to the last stroke</extracomment>
+        <translation>Media:</translation>
+    </message>
+    <message>
+        <source>Last 5 strokes</source>
+        <translation>Últimas 5 paladas</translation>
+    </message>
+    <message>
+        <source>Whole workout</source>
+        <translation>Todo el entrenamiento</translation>
+    </message>
+    <message>
+        <source>Goal:</source>
+        <extracomment>Force Curve tile (rower): the curve the stroke is compared with</extracomment>
+        <translation>Objetivo:</translation>
+    </message>
+    <message>
+        <source>Smooth arch</source>
+        <translation>Arco suave</translation>
+    </message>
+    <message>
+        <source>My best strokes</source>
+        <translation>Mis mejores paladas</translation>
+    </message>
+    <message>
+        <source>Peak of the arch, % of the drive time:</source>
+        <translation>Pico del arco, % del tiempo de tracción:</translation>
     </message>
 </context>
 <context>

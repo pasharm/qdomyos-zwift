@@ -23,10 +23,10 @@ Item {
             //: Legend of the force curve of a rowing stroke: the stroke before the last one. Lower case, short
             out.push([qsTr("previous"), chart.previousColor, 2, 3])
         if (c.average.length)
-            //: Legend of the force curve of a rowing stroke: the average of the last 5 strokes. Lower case, short
+            //: Legend of the force curve of a rowing stroke: the average of the whole workout ("average 5" - of the last 5 strokes). Lower case, short
             out.push([c.averageKind === "workout" ? qsTr("workout average") : qsTr("average 5"), chart.averageColor, 0, 0])
         if (c.goal.length)
-            //: Legend of the force curve of a rowing stroke: the curve to aim at. Lower case, short
+            //: Legend of the force curve of a rowing stroke: the curve to aim at, from the best strokes of the user ("goal" - a calculated arch). Lower case, short
             out.push([c.goalKind === "best" ? qsTr("my best") : qsTr("goal"), chart.goalColor, 7, 4])
         return out
     }

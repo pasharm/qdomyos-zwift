@@ -95,8 +95,8 @@ Page {
         base: page.background.color
         gridValues: {
             // a line each 100 or 200 N, up to 1000 and over
-            var step = top > 1200 ? 400 : top > 400 ? 200 : 100, out = []
-            for (var v = step; v < top; v += step)
+            var step = highestShown > 1200 ? 400 : highestShown > 400 ? 200 : 100, out = []
+            for (var v = step; v < highestShown; v += step)
                 out.push(v)
             return out
         }
@@ -112,7 +112,7 @@ Page {
             readonly property real value: chart.gridValues[index] || 0
             anchors.right: chart.left
             anchors.rightMargin: 8
-            y: chart.y + chart.height * (1 - value / chart.top) - height / 2
+            y: chart.y + chart.height * (1 - value / chart.highestShown) - height / 2
             text: page.newtons(value)
             color: window.ui.textMuted
             font.pixelSize: window.ui.fontBodySmall

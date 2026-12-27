@@ -506,6 +506,64 @@
     </message>
 </context>
 <context>
+    <name>ForceCurveLegend</name>
+    <message>
+        <source>last</source>
+        <extracomment>Legend of the force curve of a rowing stroke: the last stroke. Lower case, short</extracomment>
+        <translation>אחרונה</translation>
+    </message>
+    <message>
+        <source>previous</source>
+        <extracomment>Legend of the force curve of a rowing stroke: the stroke before the last one. Lower case, short</extracomment>
+        <translation>קודמת</translation>
+    </message>
+    <message>
+        <source>workout average</source>
+        <extracomment>Legend of the force curve of a rowing stroke: the average of the whole workout (&quot;average 5&quot; - of the last 5 strokes). Lower case, short</extracomment>
+        <translation>ממוצע האימון</translation>
+    </message>
+    <message>
+        <source>average 5</source>
+        <translation>ממוצע 5</translation>
+    </message>
+    <message>
+        <source>my best</source>
+        <extracomment>Legend of the force curve of a rowing stroke: the curve to aim at, from the best strokes of the user (&quot;goal&quot; - a calculated arch). Lower case, short</extracomment>
+        <translation>הטובות שלי</translation>
+    </message>
+    <message>
+        <source>goal</source>
+        <translation>יעד</translation>
+    </message>
+</context>
+<context>
+    <name>ForceCurvePage</name>
+    <message>
+        <source>Peak</source>
+        <extracomment>Force curve of a rowing stroke: its highest force, e.g. &quot;Peak 649 N&quot;</extracomment>
+        <translation>שיא</translation>
+    </message>
+    <message>
+        <source>Force Curve</source>
+        <translation>עקומת כוח</translation>
+    </message>
+    <message>
+        <source>%1 N</source>
+        <extracomment>A force in newtons</extracomment>
+        <translation>%1 N</translation>
+    </message>
+    <message>
+        <source>catch</source>
+        <extracomment>Force curve of a rowing stroke, the left end of the time axis: the start of the drive (the catch)</extracomment>
+        <translation>תחילת המשיכה</translation>
+    </message>
+    <message>
+        <source>finish</source>
+        <extracomment>Force curve of a rowing stroke, the right end of the time axis: the end of the drive (the finish)</extracomment>
+        <translation>סוף המשיכה</translation>
+    </message>
+</context>
+<context>
     <name>GPXList</name>
     <message>
         <source>Please choose a file</source>
@@ -5430,6 +5488,26 @@ and restart QZ</source>
     <message>
         <source>T.Stroke Rate</source>
         <translation>קצב חתירה יעד</translation>
+    </message>
+    <message>
+        <source>Force Curve (N)</source>
+        <extracomment>Tile title (rower): the force on the handle over the time of the drive, in newtons (N)</extracomment>
+        <translation>עקומת כוח (N)</translation>
+    </message>
+    <message>
+        <source>Peak at</source>
+        <extracomment>Force curve of a rowing stroke: where in the time of the drive its force was the highest, e.g. &quot;Peak at 45 %&quot;</extracomment>
+        <translation>שיא ב-</translation>
+    </message>
+    <message>
+        <source>Average / peak</source>
+        <extracomment>Force curve of a rowing stroke: the average force of the drive divided by the highest one, e.g. &quot;Average / peak 64 %&quot;</extracomment>
+        <translation>ממוצע / שיא</translation>
+    </message>
+    <message>
+        <source>Match</source>
+        <extracomment>Force curve of a rowing stroke: how much of the goal curve the stroke follows, e.g. &quot;Match 84 %&quot;</extracomment>
+        <translation>התאמה</translation>
     </message>
 </context>
 <context>
@@ -11359,6 +11437,52 @@ Default: A = -0.96, B = 1.33</source>
     <message>
         <source>Shows left and right navigation buttons for OpenBikeControl apps such as MyWhoosh. These buttons select directions rather than steer the bike.</source>
         <translation>מציג כפתורי ניווט שמאלה וימינה עבור יישומי OpenBikeControl כגון MyWhoosh. כפתורים אלה בוחרים את כיוון המסלול ואינם משמשים להיגוי האופניים.</translation>
+    </message>
+    <message>
+        <source>Force Curve</source>
+        <translation>עקומת כוח</translation>
+    </message>
+    <message>
+        <source>(Concept2 PM5 only) Displays the force on the handle during the drive of each stroke, next to your other strokes and a goal. The tile appears on the home page with the first stroke.</source>
+        <translation>(Concept2 PM5 בלבד) מציג את הכוח על הידית במהלך כל משיכה, לצד המשיכות האחרות שלך ויעד. האריח מופיע בדף הבית עם המשיכה הראשונה.</translation>
+    </message>
+    <message>
+        <source>Show the numbers</source>
+        <translation>הצג את המספרים</translation>
+    </message>
+    <message>
+        <source>Show the previous stroke</source>
+        <translation>הצג את המשיכה הקודמת</translation>
+    </message>
+    <message>
+        <source>Average:</source>
+        <extracomment>Force Curve tile (rower): which average is drawn next to the last stroke</extracomment>
+        <translation>ממוצע:</translation>
+    </message>
+    <message>
+        <source>Last 5 strokes</source>
+        <translation>5 המשיכות האחרונות</translation>
+    </message>
+    <message>
+        <source>Whole workout</source>
+        <translation>כל האימון</translation>
+    </message>
+    <message>
+        <source>Goal:</source>
+        <extracomment>Force Curve tile (rower): the curve the stroke is compared with</extracomment>
+        <translation>יעד:</translation>
+    </message>
+    <message>
+        <source>Smooth arch</source>
+        <translation>קשת חלקה</translation>
+    </message>
+    <message>
+        <source>My best strokes</source>
+        <translation>המשיכות הטובות שלי</translation>
+    </message>
+    <message>
+        <source>Peak of the arch, % of the drive time:</source>
+        <translation>שיא הקשת, % מזמן המשיכה:</translation>
     </message>
 </context>
 <context>

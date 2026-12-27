@@ -13,7 +13,7 @@ Item {
     // the lines of the force, at these newtons
     property var gridValues: []
     // The top of the scale in newtons
-    readonly property real top: canvas.scaleTop
+    readonly property real highestShown: canvas.scaleTop
     // What the chart lies on: the ring around the peak
     property color base: window.ui.surface
 

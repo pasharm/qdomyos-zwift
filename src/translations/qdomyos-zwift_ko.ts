@@ -506,6 +506,64 @@
     </message>
 </context>
 <context>
+    <name>ForceCurveLegend</name>
+    <message>
+        <source>last</source>
+        <extracomment>Legend of the force curve of a rowing stroke: the last stroke. Lower case, short</extracomment>
+        <translation>마지막</translation>
+    </message>
+    <message>
+        <source>previous</source>
+        <extracomment>Legend of the force curve of a rowing stroke: the stroke before the last one. Lower case, short</extracomment>
+        <translation>이전</translation>
+    </message>
+    <message>
+        <source>workout average</source>
+        <extracomment>Legend of the force curve of a rowing stroke: the average of the whole workout (&quot;average 5&quot; - of the last 5 strokes). Lower case, short</extracomment>
+        <translation>운동 평균</translation>
+    </message>
+    <message>
+        <source>average 5</source>
+        <translation>5회 평균</translation>
+    </message>
+    <message>
+        <source>my best</source>
+        <extracomment>Legend of the force curve of a rowing stroke: the curve to aim at, from the best strokes of the user (&quot;goal&quot; - a calculated arch). Lower case, short</extracomment>
+        <translation>내 최고</translation>
+    </message>
+    <message>
+        <source>goal</source>
+        <translation>목표</translation>
+    </message>
+</context>
+<context>
+    <name>ForceCurvePage</name>
+    <message>
+        <source>Peak</source>
+        <extracomment>Force curve of a rowing stroke: its highest force, e.g. &quot;Peak 649 N&quot;</extracomment>
+        <translation>피크</translation>
+    </message>
+    <message>
+        <source>Force Curve</source>
+        <translation>힘 곡선</translation>
+    </message>
+    <message>
+        <source>%1 N</source>
+        <extracomment>A force in newtons</extracomment>
+        <translation>%1 N</translation>
+    </message>
+    <message>
+        <source>catch</source>
+        <extracomment>Force curve of a rowing stroke, the left end of the time axis: the start of the drive (the catch)</extracomment>
+        <translation>캐치</translation>
+    </message>
+    <message>
+        <source>finish</source>
+        <extracomment>Force curve of a rowing stroke, the right end of the time axis: the end of the drive (the finish)</extracomment>
+        <translation>피니시</translation>
+    </message>
+</context>
+<context>
     <name>GPXList</name>
     <message>
         <source>Please choose a file</source>
@@ -5510,6 +5568,26 @@ QZ를 다시 시작하세요</translation>
     <message>
         <source>T.Stroke Rate</source>
         <translation>목표 스트로크 속도</translation>
+    </message>
+    <message>
+        <source>Force Curve (N)</source>
+        <extracomment>Tile title (rower): the force on the handle over the time of the drive, in newtons (N)</extracomment>
+        <translation>힘 곡선 (N)</translation>
+    </message>
+    <message>
+        <source>Peak at</source>
+        <extracomment>Force curve of a rowing stroke: where in the time of the drive its force was the highest, e.g. &quot;Peak at 45 %&quot;</extracomment>
+        <translation>피크 위치</translation>
+    </message>
+    <message>
+        <source>Average / peak</source>
+        <extracomment>Force curve of a rowing stroke: the average force of the drive divided by the highest one, e.g. &quot;Average / peak 64 %&quot;</extracomment>
+        <translation>평균 / 피크</translation>
+    </message>
+    <message>
+        <source>Match</source>
+        <extracomment>Force curve of a rowing stroke: how much of the goal curve the stroke follows, e.g. &quot;Match 84 %&quot;</extracomment>
+        <translation>일치도</translation>
     </message>
 </context>
 <context>
@@ -11588,6 +11666,52 @@ A와 B가 모두 0이면 QZ는 기본 공식 9.8 × 체중 × (경사도/100)을
     <message>
         <source>Shows left and right navigation buttons for OpenBikeControl apps such as MyWhoosh. These buttons select directions rather than steer the bike.</source>
         <translation>MyWhoosh와 같은 OpenBikeControl 앱용 왼쪽 및 오른쪽 탐색 버튼을 표시합니다. 이 버튼은 자전거를 조향하는 대신 경로 방향을 선택합니다.</translation>
+    </message>
+    <message>
+        <source>Force Curve</source>
+        <translation>힘 곡선</translation>
+    </message>
+    <message>
+        <source>(Concept2 PM5 only) Displays the force on the handle during the drive of each stroke, next to your other strokes and a goal. The tile appears on the home page with the first stroke.</source>
+        <translation>(Concept2 PM5 전용) 각 스트로크의 드라이브 동안 손잡이에 걸리는 힘을 다른 스트로크 및 목표와 함께 표시합니다. 타일은 첫 스트로크와 함께 홈 페이지에 나타납니다.</translation>
+    </message>
+    <message>
+        <source>Show the numbers</source>
+        <translation>숫자 표시</translation>
+    </message>
+    <message>
+        <source>Show the previous stroke</source>
+        <translation>이전 스트로크 표시</translation>
+    </message>
+    <message>
+        <source>Average:</source>
+        <extracomment>Force Curve tile (rower): which average is drawn next to the last stroke</extracomment>
+        <translation>평균:</translation>
+    </message>
+    <message>
+        <source>Last 5 strokes</source>
+        <translation>최근 5회 스트로크</translation>
+    </message>
+    <message>
+        <source>Whole workout</source>
+        <translation>전체 운동</translation>
+    </message>
+    <message>
+        <source>Goal:</source>
+        <extracomment>Force Curve tile (rower): the curve the stroke is compared with</extracomment>
+        <translation>목표:</translation>
+    </message>
+    <message>
+        <source>Smooth arch</source>
+        <translation>매끄러운 곡선</translation>
+    </message>
+    <message>
+        <source>My best strokes</source>
+        <translation>내 최고 스트로크</translation>
+    </message>
+    <message>
+        <source>Peak of the arch, % of the drive time:</source>
+        <translation>곡선의 피크, 드라이브 시간의 %:</translation>
     </message>
 </context>
 <context>

@@ -506,6 +506,64 @@
     </message>
 </context>
 <context>
+    <name>ForceCurveLegend</name>
+    <message>
+        <source>last</source>
+        <extracomment>Legend of the force curve of a rowing stroke: the last stroke. Lower case, short</extracomment>
+        <translation>последно</translation>
+    </message>
+    <message>
+        <source>previous</source>
+        <extracomment>Legend of the force curve of a rowing stroke: the stroke before the last one. Lower case, short</extracomment>
+        <translation>предишно</translation>
+    </message>
+    <message>
+        <source>workout average</source>
+        <extracomment>Legend of the force curve of a rowing stroke: the average of the whole workout (&quot;average 5&quot; - of the last 5 strokes). Lower case, short</extracomment>
+        <translation>средно за тренировката</translation>
+    </message>
+    <message>
+        <source>average 5</source>
+        <translation>средно от 5</translation>
+    </message>
+    <message>
+        <source>my best</source>
+        <extracomment>Legend of the force curve of a rowing stroke: the curve to aim at, from the best strokes of the user (&quot;goal&quot; - a calculated arch). Lower case, short</extracomment>
+        <translation>най-добро</translation>
+    </message>
+    <message>
+        <source>goal</source>
+        <translation>цел</translation>
+    </message>
+</context>
+<context>
+    <name>ForceCurvePage</name>
+    <message>
+        <source>Peak</source>
+        <extracomment>Force curve of a rowing stroke: its highest force, e.g. &quot;Peak 649 N&quot;</extracomment>
+        <translation>Пик</translation>
+    </message>
+    <message>
+        <source>Force Curve</source>
+        <translation>Крива на силата</translation>
+    </message>
+    <message>
+        <source>%1 N</source>
+        <extracomment>A force in newtons</extracomment>
+        <translation>%1 N</translation>
+    </message>
+    <message>
+        <source>catch</source>
+        <extracomment>Force curve of a rowing stroke, the left end of the time axis: the start of the drive (the catch)</extracomment>
+        <translation>начало на тягата</translation>
+    </message>
+    <message>
+        <source>finish</source>
+        <extracomment>Force curve of a rowing stroke, the right end of the time axis: the end of the drive (the finish)</extracomment>
+        <translation>край на тягата</translation>
+    </message>
+</context>
+<context>
     <name>GPXList</name>
     <message>
         <source>Please choose a file</source>
@@ -5475,6 +5533,26 @@ and restart QZ</source>
             <source>T.Stroke Rate</source>
             <translation>Целева честота загр.</translation>
         </message>
+    <message>
+        <source>Force Curve (N)</source>
+        <extracomment>Tile title (rower): the force on the handle over the time of the drive, in newtons (N)</extracomment>
+        <translation>Крива на силата (N)</translation>
+    </message>
+    <message>
+        <source>Peak at</source>
+        <extracomment>Force curve of a rowing stroke: where in the time of the drive its force was the highest, e.g. &quot;Peak at 45 %&quot;</extracomment>
+        <translation>Пик при</translation>
+    </message>
+    <message>
+        <source>Average / peak</source>
+        <extracomment>Force curve of a rowing stroke: the average force of the drive divided by the highest one, e.g. &quot;Average / peak 64 %&quot;</extracomment>
+        <translation>Средна / пик</translation>
+    </message>
+    <message>
+        <source>Match</source>
+        <extracomment>Force curve of a rowing stroke: how much of the goal curve the stroke follows, e.g. &quot;Match 84 %&quot;</extracomment>
+        <translation>Съвпадение</translation>
+    </message>
 </context>
 <context>
     <name>main</name>
@@ -11506,6 +11584,52 @@ Default: A = -0.96, B = 1.33</source>
     <message>
         <source>order index:</source>
         <translation>Индекс на подредбата:</translation>
+    </message>
+    <message>
+        <source>Force Curve</source>
+        <translation>Крива на силата</translation>
+    </message>
+    <message>
+        <source>(Concept2 PM5 only) Displays the force on the handle during the drive of each stroke, next to your other strokes and a goal. The tile appears on the home page with the first stroke.</source>
+        <translation>(Само Concept2 PM5) Показва силата върху ръкохватката по време на тягата при всяко загребване, редом с другите ви загребвания и цел. Плочката се появява на началната страница с първото загребване.</translation>
+    </message>
+    <message>
+        <source>Show the numbers</source>
+        <translation>Показване на числата</translation>
+    </message>
+    <message>
+        <source>Show the previous stroke</source>
+        <translation>Показване на предишното загребване</translation>
+    </message>
+    <message>
+        <source>Average:</source>
+        <extracomment>Force Curve tile (rower): which average is drawn next to the last stroke</extracomment>
+        <translation>Средна:</translation>
+    </message>
+    <message>
+        <source>Last 5 strokes</source>
+        <translation>Последните 5 загребвания</translation>
+    </message>
+    <message>
+        <source>Whole workout</source>
+        <translation>Цялата тренировка</translation>
+    </message>
+    <message>
+        <source>Goal:</source>
+        <extracomment>Force Curve tile (rower): the curve the stroke is compared with</extracomment>
+        <translation>Цел:</translation>
+    </message>
+    <message>
+        <source>Smooth arch</source>
+        <translation>Плавна дъга</translation>
+    </message>
+    <message>
+        <source>My best strokes</source>
+        <translation>Най-добрите ми загребвания</translation>
+    </message>
+    <message>
+        <source>Peak of the arch, % of the drive time:</source>
+        <translation>Пик на дъгата, % от времето на тягата:</translation>
     </message>
 </context>
 <context>
