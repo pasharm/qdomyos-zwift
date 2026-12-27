@@ -51,6 +51,13 @@
     </message>
 </context>
 <context>
+    <name>ChartTilePanel</name>
+    <message>
+        <source>Size</source>
+        <translation>Taille</translation>
+    </message>
+</context>
+<context>
     <name>ChartsEndWorkoutForm.ui</name>
     <message>
         <source>Power</source>
@@ -795,8 +802,8 @@ Souhaitez-vous activer les services nécessaires ?</translation>
         <translation>Retirer la tuile : %1</translation>
     </message>
     <message>
-        <source>Chart options: %1</source>
-        <translation>Options du graphique : %1</translation>
+        <source>Tile options: %1</source>
+        <translation>Options de la tuile : %1</translation>
     </message>
 </context>
 <context>
@@ -1901,6 +1908,13 @@ Voulez-vous mettre à jour les paramètres de QZ ?</translation>
     <message>
         <source>%1 Port:</source>
         <translation>Port %1 :</translation>
+    </message>
+</context>
+<context>
+    <name>TileSizeCard</name>
+    <message>
+        <source>width %1, height %2</source>
+        <translation>largeur %1, hauteur %2</translation>
     </message>
 </context>
 <context>

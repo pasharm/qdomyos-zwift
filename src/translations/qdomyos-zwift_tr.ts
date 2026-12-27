@@ -51,6 +51,13 @@
     </message>
 </context>
 <context>
+    <name>ChartTilePanel</name>
+    <message>
+        <source>Size</source>
+        <translation>Boyut</translation>
+    </message>
+</context>
+<context>
     <name>ChartsEndWorkoutForm.ui</name>
     <message>
         <source>Power</source>
@@ -795,8 +802,8 @@ Gerekli hizmetleri açmak ister misiniz?</translation>
         <translation>Kutucuğu kaldır: %1</translation>
     </message>
     <message>
-        <source>Chart options: %1</source>
-        <translation>Grafik seçenekleri: %1</translation>
+        <source>Tile options: %1</source>
+        <translation>Kutucuk seçenekleri: %1</translation>
     </message>
 </context>
 <context>
@@ -1901,6 +1908,13 @@ QZ ayarları güncellensin mi?</translation>
     <message>
         <source>%1 Port:</source>
         <translation>%1 bağlantı noktası:</translation>
+    </message>
+</context>
+<context>
+    <name>TileSizeCard</name>
+    <message>
+        <source>width %1, height %2</source>
+        <translation>genişlik %1, yükseklik %2</translation>
     </message>
 </context>
 <context>

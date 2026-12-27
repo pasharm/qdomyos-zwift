@@ -51,6 +51,13 @@
     </message>
 </context>
 <context>
+    <name>ChartTilePanel</name>
+    <message>
+        <source>Size</source>
+        <translation>Mida</translation>
+    </message>
+</context>
+<context>
     <name>ChartsEndWorkoutForm.ui</name>
     <message>
         <source>Power</source>
@@ -791,8 +798,8 @@ Vols activar els serveis necessaris?</translation>
         <translation>Treu la rajola: %1</translation>
     </message>
     <message>
-        <source>Chart options: %1</source>
-        <translation>Opcions del gràfic: %1</translation>
+        <source>Tile options: %1</source>
+        <translation>Opcions de la rajola: %1</translation>
     </message>
 </context>
 <context>
@@ -1897,6 +1904,13 @@ Vols actualitzar la configuració de QZ?</translation>
     <message>
         <source>%1 Port:</source>
         <translation>Port de %1:</translation>
+    </message>
+</context>
+<context>
+    <name>TileSizeCard</name>
+    <message>
+        <source>width %1, height %2</source>
+        <translation>amplada %1, alçada %2</translation>
     </message>
 </context>
 <context>

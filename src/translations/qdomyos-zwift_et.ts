@@ -51,6 +51,13 @@
     </message>
 </context>
 <context>
+    <name>ChartTilePanel</name>
+    <message>
+        <source>Size</source>
+        <translation>Suurus</translation>
+    </message>
+</context>
+<context>
     <name>ChartsEndWorkoutForm.ui</name>
     <message>
         <source>Power</source>
@@ -775,12 +782,12 @@ Kas soovite vajalikud teenused sisse lülitada?</translation>
         <translation>Lisa paan: %1</translation>
     </message>
     <message>
-        <source>Remove tile: %1</source>
-        <translation>Eemalda paan: %1</translation>
+        <source>Tile options: %1</source>
+        <translation>Paani valikud: %1</translation>
     </message>
     <message>
-        <source>Chart options: %1</source>
-        <translation>Graafiku valikud: %1</translation>
+        <source>Remove tile: %1</source>
+        <translation>Eemalda paan: %1</translation>
     </message>
 </context>
 <context>
@@ -1885,6 +1892,13 @@ Kas soovite QZ sätteid värskendada?</translation>
     <message>
         <source>%1 Port:</source>
         <translation>%1 port:</translation>
+    </message>
+</context>
+<context>
+    <name>TileSizeCard</name>
+    <message>
+        <source>width %1, height %2</source>
+        <translation>laius %1, kõrgus %2</translation>
     </message>
 </context>
 <context>

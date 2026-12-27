@@ -51,6 +51,13 @@
     </message>
 </context>
 <context>
+    <name>ChartTilePanel</name>
+    <message>
+        <source>Size</source>
+        <translation>Grootte</translation>
+    </message>
+</context>
+<context>
     <name>ChartsEndWorkoutForm.ui</name>
     <message>
         <source>Power</source>
@@ -795,8 +802,8 @@ Wil je de vereiste voorzieningen inschakelen?</translation>
         <translation>Tegel verwijderen: %1</translation>
     </message>
     <message>
-        <source>Chart options: %1</source>
-        <translation>Grafiekopties: %1</translation>
+        <source>Tile options: %1</source>
+        <translation>Tegelopties: %1</translation>
     </message>
 </context>
 <context>
@@ -1901,6 +1908,13 @@ Wil je de QZ-instellingen bijwerken?</translation>
     <message>
         <source>%1 Port:</source>
         <translation>%1-poort:</translation>
+    </message>
+</context>
+<context>
+    <name>TileSizeCard</name>
+    <message>
+        <source>width %1, height %2</source>
+        <translation>breedte %1, hoogte %2</translation>
     </message>
 </context>
 <context>

@@ -51,6 +51,13 @@
     </message>
 </context>
 <context>
+    <name>ChartTilePanel</name>
+    <message>
+        <source>Size</source>
+        <translation>크기</translation>
+    </message>
+</context>
+<context>
     <name>ChartsEndWorkoutForm.ui</name>
     <message>
         <source>Power</source>
@@ -795,8 +802,8 @@ Would you like to enable the required services?</source>
         <translation>타일 제거: %1</translation>
     </message>
     <message>
-        <source>Chart options: %1</source>
-        <translation>그래프 옵션: %1</translation>
+        <source>Tile options: %1</source>
+        <translation>타일 옵션: %1</translation>
     </message>
 </context>
 <context>
@@ -1901,6 +1908,13 @@ QZ 설정을 업데이트하시겠습니까?</translation>
     <message>
         <source>%1 Port:</source>
         <translation>%1 포트:</translation>
+    </message>
+</context>
+<context>
+    <name>TileSizeCard</name>
+    <message>
+        <source>width %1, height %2</source>
+        <translation>너비 %1, 높이 %2</translation>
     </message>
 </context>
 <context>

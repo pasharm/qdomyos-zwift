@@ -51,6 +51,13 @@
     </message>
 </context>
 <context>
+    <name>ChartTilePanel</name>
+    <message>
+        <source>Size</source>
+        <translation>Dimensiune</translation>
+    </message>
+</context>
+<context>
     <name>ChartsEndWorkoutForm.ui</name>
     <message>
         <source>Power</source>
@@ -791,8 +798,8 @@ Activezi serviciile necesare?</translation>
         <translation>Elimină panoul: %1</translation>
     </message>
     <message>
-        <source>Chart options: %1</source>
-        <translation>Opțiuni grafic: %1</translation>
+        <source>Tile options: %1</source>
+        <translation>Opțiuni panou: %1</translation>
     </message>
 </context>
 <context>
@@ -1897,6 +1904,13 @@ Actualizezi setările QZ?</translation>
     <message>
         <source>%1 Port:</source>
         <translation>Port %1:</translation>
+    </message>
+</context>
+<context>
+    <name>TileSizeCard</name>
+    <message>
+        <source>width %1, height %2</source>
+        <translation>lățime %1, înălțime %2</translation>
     </message>
 </context>
 <context>
