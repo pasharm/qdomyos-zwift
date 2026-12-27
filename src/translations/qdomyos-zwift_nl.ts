@@ -5478,6 +5478,11 @@ en herstart QZ</translation>
         <translation>Dragfactor</translation>
     </message>
     <message>
+        <source>Target: %1</source>
+        <extracomment>Rowing, second line of the Stroke Ratio tile: the usual ratio of the drive to the recovery, %1 is 1:1.7–2.8</extracomment>
+        <translation>Doel: %1</translation>
+    </message>
+    <message>
         <source>Pace Level</source>
         <translation>Temponiveau</translation>
     </message>

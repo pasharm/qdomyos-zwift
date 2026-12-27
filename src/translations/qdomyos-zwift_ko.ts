@@ -5475,6 +5475,11 @@ QZ를 다시 시작하세요</translation>
         <translation>드래그 팩터</translation>
     </message>
     <message>
+        <source>Target: %1</source>
+        <extracomment>Rowing, second line of the Stroke Ratio tile: the usual ratio of the drive to the recovery, %1 is 1:1.7–2.8</extracomment>
+        <translation>목표: %1</translation>
+    </message>
+    <message>
         <source>Pace Level</source>
         <translation>페이스 레벨</translation>
     </message>

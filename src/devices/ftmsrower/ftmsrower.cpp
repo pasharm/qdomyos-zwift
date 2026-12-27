@@ -294,6 +294,7 @@ void ftmsrower::parseConcept2Data(const QBluetoothUuid &uuid, const QByteArray &
                     const uint16_t recoveryTime = ((uint8_t)newValue.at(9) << 8) | (uint8_t)newValue.at(8);
                     if (driveTime > 0 && recoveryTime > 0) {
                         StrokesRatio = (double)recoveryTime / (double)driveTime;
+                        m_strokesRatioRange = strokesRatioRange(6000.0 / (driveTime + recoveryTime));
                     }
                 }
                 pm5LastStrokeData = newValue;

@@ -5437,6 +5437,11 @@ and restart QZ</source>
         <translation>阻力係數</translation>
     </message>
     <message>
+        <source>Target: %1</source>
+        <extracomment>Rowing, second line of the Stroke Ratio tile: the usual ratio of the drive to the recovery, %1 is 1:1.7–2.8</extracomment>
+        <translation>目標: %1</translation>
+    </message>
+    <message>
         <source>Pace Level</source>
         <translation>配速等級</translation>
     </message>

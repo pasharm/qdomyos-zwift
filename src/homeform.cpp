@@ -812,7 +812,7 @@ homeform::homeform(QQmlApplicationEngine *engine, bluetooth *bl) {
                                   QStringLiteral("0"), false, QStringLiteral("strokes_count"), 48, labelFontSize);
     strokesLength = new DataObject(QString(), QStringLiteral("icons/icons/ruler.png"),
                                    QStringLiteral("0"), false, QStringLiteral("strokes_length"), 48, labelFontSize);
-    strokesRatio = new DataObject(QString(), QStringLiteral("icons/icons/cadence.png"), QString(QChar(0x2013)), false,
+    strokesRatio = new DataObject(QString(), QStringLiteral("icons/icons/rowing.png"), QString(QChar(0x2013)), false,
                                   QStringLiteral("strokes_ratio"), 48, labelFontSize);
     strokesDistance = new DataObject(QString(), QStringLiteral("icons/icons/odometer.png"), QString(QChar(0x2013)), false,
                                      QStringLiteral("strokes_distance"), 48, labelFontSize);
@@ -11126,10 +11126,26 @@ void homeform::update() {
             metric strokesRatio = ((rower *)bluetoothManager->device())->currentStrokesRatio();
             this->strokesRatio->setValue(
                 strokesRatio.value() > 0 ? QStringLiteral("1:") + QString::number(strokesRatio.value(), 'f', 1) : noValue);
-            this->strokesRatio->setSecondLine(
-                strokesRatio.average() > 0
-                    ? QObject::tr("AVG: ") + QStringLiteral("1:") + QString::number(strokesRatio.average(), 'f', 1)
-                    : QString());
+            QString strokesRatioLine;
+            if (strokesRatio.average() > 0)
+                strokesRatioLine =
+                    QObject::tr("AVG: ") + QStringLiteral("1:") + QString::number(strokesRatio.average(), 'f', 1);
+            const rower::StrokesRatioRange ratioRange =
+                ((rower *)bluetoothManager->device())->currentStrokesRatioRange();
+            if (strokesRatio.value() > 0 && ratioRange.low > 0) {
+                if (!strokesRatioLine.isEmpty())
+                    strokesRatioLine += QLatin1Char(' ');
+                //: Rowing, second line of the Stroke Ratio tile: the usual ratio of the drive to the recovery, %1 is 1:1.7–2.8
+                strokesRatioLine += tr("Target: %1")
+                                        .arg(QStringLiteral("1:") + QString::number(ratioRange.low, 'f', 1) +
+                                             QChar(0x2013) + QString::number(ratioRange.high, 'f', 1));
+                const bool inRange =
+                    strokesRatio.value() >= ratioRange.low && strokesRatio.value() <= ratioRange.high;
+                this->strokesRatio->setValueFontColor(inRange ? QStringLiteral("limegreen") : QStringLiteral("gold"));
+            } else {
+                this->strokesRatio->setValueFontColor(QStringLiteral("white"));
+            }
+            this->strokesRatio->setSecondLine(strokesRatioLine);
             metric strokesDistance = ((rower *)bluetoothManager->device())->currentStrokesDistance();
             this->strokesDistance->setValue(
                 strokesDistance.value() > 0 ? QString::number(strokesDistance.value(), 'f', 1) : noValue);
