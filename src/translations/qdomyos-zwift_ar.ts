@@ -20,6 +20,13 @@
     </message>
 </context>
 <context>
+    <name>ChartTilePanel</name>
+    <message>
+        <source>Size</source>
+        <translation>الحجم</translation>
+    </message>
+</context>
+<context>
     <name>ChartsEndWorkoutForm.ui</name>
     <message>
         <source>Power</source>
@@ -721,8 +728,8 @@ Would you like to enable the required services?</source>
         <translation>لا يغيّر QZ السرعة والميل الآن. تطبيق: تسري مربعات السرعة والميل، بما فيها الإعدادات المسبقة، مع بقاء المقاومة التلقائية متوقفة. يستمر تجاهل الأوامر من التطبيقات (مثل Zwift).</translation>
     </message>
     <message>
-        <source>Chart options: %1</source>
-        <translation>خيارات المخطط: %1</translation>
+        <source>Tile options: %1</source>
+        <translation>خيارات المربع: %1</translation>
     </message>
 </context>
 <context>
@@ -1819,6 +1826,13 @@ Do you want to update QZ settings?</source>
     <message>
         <source>%1 Port:</source>
         <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>TileSizeCard</name>
+    <message>
+        <source>width %1, height %2</source>
+        <translation>العرض %1، الارتفاع %2</translation>
     </message>
 </context>
 <context>
