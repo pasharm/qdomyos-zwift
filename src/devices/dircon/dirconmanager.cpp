@@ -1,6 +1,7 @@
 #include "devices/dircon/dirconmanager.h"
 #include "devices/bike.h"
 #include <QNetworkInterface>
+#include <QRandomGenerator>
 #include <QSettings>
 #include <chrono>
 
@@ -142,7 +143,7 @@ enum {
                 P2,                                                                                                    \
                 QString(QStringLiteral(NAME))                                                                          \
                     .replace(QStringLiteral("$uuid_hex$"), dircon_id),                                                 \
-                server_base_port + DM_MACHINE_##DESC, rouvy_compatibility ? dircon_id : QString(QStringLiteral("%1")).arg(DM_MACHINE_##DESC), mac,       \
+                server_base_port + DM_MACHINE_##DESC, rouvy_compatibility ? dircon_id : serialNumber(dircon_id_int, DM_MACHINE_##DESC), mac,       \
                 this);                                                                                                 \
             QString servdesc;                                                                                          \
             foreach (DirconProcessorService *s, P2) { servdesc += *s + QStringLiteral(","); }                          \
@@ -153,6 +154,21 @@ enum {
             }                                                                                                          \
         }                                                                                                              \
     }
+
+QString DirconManager::serialNumber(int dirconId, int machine) {
+    if (dirconId <= 0)
+        return QString::number(machine);
+    return QString::number(qint64(dirconId) * 10 + machine);
+}
+
+void DirconManager::chooseIdForNewInstall(bool neverConnected) {
+    QSettings settings;
+    if (!neverConnected || settings.contains(QZSettings::dircon_id))
+        return;
+    const int id = QRandomGenerator::global()->bounded(1, 10000);
+    settings.setValue(QZSettings::dircon_id, id);
+    qDebug() << "dircon id for a new install:" << id;
+}
 
 QString DirconManager::getMacAddress() {
     QSettings settings;

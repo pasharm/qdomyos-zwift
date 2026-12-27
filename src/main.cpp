@@ -17,6 +17,7 @@
 #include <QLocale>
 #include "logwriter.h"
 #include "bluetooth.h"
+#include "devices/dircon/dirconmanager.h"
 #include "devices/domyostreadmill/domyostreadmill.h"
 #include "homeform.h"
 #include "mainwindow.h"
@@ -2513,6 +2514,8 @@ int main(int argc, char *argv[]) {
     homeform::startModernForNewInstall();
     // Before the QML is loaded too: settings.qml would save the default floating window size in dp first
     homeform::migrateFloatingSize();
+    // And here: settings.qml would save the default id first
+    DirconManager::chooseIdForNewInstall(homeform::neverConnected());
 
     // myMessageOutput() drops every message when the log is off (same condition as there), so don't
     // build the messages nobody reads: the dump of all the settings and the Qt Bluetooth debug output,

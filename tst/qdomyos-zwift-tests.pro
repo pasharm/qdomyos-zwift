@@ -101,6 +101,7 @@ SOURCES += \
         Devices/TestPafersRowerRouting.cpp \
         Devices/TestHeartRateSensorOffer.cpp \
         Devices/TestCompanionHeartRate.cpp \
+        Devices/TestDirconId.cpp \
         Devices/TestIConsoleTypeHint.cpp \
         Devices/TestUnknownFtmsHint.cpp \
         Devices/TestFtmsBikeDataHint.cpp \
