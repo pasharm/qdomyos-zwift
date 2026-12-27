@@ -27,15 +27,27 @@ Page {
     function close() { window.navigateBack(true) }
 
     // the screen reader starts at the name, as on the other pages
-    Image {
+    // the icon of the tile in the colour of the theme: the picture is white, and the tile recolours it
+    Canvas {
         id: titleIcon
         x: page.margin
         anchors.verticalCenter: closeButton.verticalCenter
         width: 24
         height: 24
-        source: "icons/icons/force_curve.png"
-        fillMode: Image.PreserveAspectFit
-        mipmap: true
+        readonly property color ink: window.ui.textMuted
+        onInkChanged: requestPaint()
+        onPaint: {
+            var ctx = getContext("2d")
+            ctx.reset()
+            ctx.strokeStyle = ink
+            ctx.lineWidth = 2
+            ctx.lineCap = "round"
+            ctx.beginPath()
+            ctx.moveTo(2, 19)
+            ctx.bezierCurveTo(8, 19, 7, 5, 12, 5)
+            ctx.bezierCurveTo(17, 5, 16, 19, 22, 19)
+            ctx.stroke()
+        }
         Accessible.ignored: true
     }
     Text {
