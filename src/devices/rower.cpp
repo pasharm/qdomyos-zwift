@@ -127,8 +127,11 @@ void rower::clearStats() {
     WeightLoss.clear(false);
     StrokesCount.clear(false);
     StrokesLength.clear(false);
+    // clear() keeps the value: without this the last stroke of the old workout stays until the first one of the new
+    StrokesRatio = 0;
     StrokesRatio.clear(false);
     m_strokesRatioRange = StrokesRatioRange();
+    StrokesDistance = 0;
     StrokesDistance.clear(false);
     DragFactor.clear(false);
 

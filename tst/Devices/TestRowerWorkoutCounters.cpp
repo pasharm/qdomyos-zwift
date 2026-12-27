@@ -195,6 +195,19 @@ TEST(RowerWorkoutCounters, ContinuedWorkoutTellsAKeptStrokeCountFromAResetOne) {
     EXPECT_DOUBLE_EQ(402, secondPiece.currentStrokesCount().value());
 }
 
+// drive and recovery in 0.01 s, distance in 0.01 m
+static QByteArray strokePacket(int drive, int recovery, int distance, int count) {
+    QByteArray packet(20, '\0');
+    packet[7] = static_cast<char>(drive);
+    packet[8] = static_cast<char>(recovery & 0xff);
+    packet[9] = static_cast<char>(recovery >> 8);
+    packet[10] = static_cast<char>(distance & 0xff);
+    packet[11] = static_cast<char>(distance >> 8);
+    packet[18] = static_cast<char>(count & 0xff);
+    packet[19] = static_cast<char>(count >> 8);
+    return packet;
+}
+
 // CE060035 packets of strokes 4 and 5 from the log of issue 1481, 23 May 2023. The PM5 sends a stroke at the end
 // of its drive (the recovery is still the one of the stroke before) and again at the end of its recovery.
 TEST(RowerStrokeData, TakesTheRecoveryOfTheSameStroke) {
@@ -225,9 +238,30 @@ TEST(RowerStrokeData, TakesTheRecoveryOfTheSameStroke) {
     EXPECT_NEAR((6.49 + 7.41) / 2.0, device.currentStrokesDistance().average(), 1e-9);
 
     device.clearStats();
+    EXPECT_DOUBLE_EQ(0, device.currentStrokesRatio().value());
     EXPECT_DOUBLE_EQ(0, device.currentStrokesRatio().average());
     EXPECT_DOUBLE_EQ(0, device.currentStrokesRatioRange().low);
+    EXPECT_DOUBLE_EQ(0, device.currentStrokesDistance().value());
     EXPECT_DOUBLE_EQ(0, device.currentStrokesDistance().average());
+}
+
+TEST(RowerStrokeData, NoRatioWhileThePm5SendsNoDriveTime) {
+    ReplayRower device;
+    device.concept2StrokeData(strokePacket(80, 160, 900, 1));
+    device.concept2StrokeData(strokePacket(80, 200, 900, 1));
+    EXPECT_NEAR(2.5, device.currentStrokesRatio().value(), 1e-9);
+    // the monitor shows its drag factor
+    device.concept2StrokeData(strokePacket(0, 200, 800, 2));
+    device.concept2StrokeData(strokePacket(0, 210, 800, 2));
+    EXPECT_DOUBLE_EQ(0, device.currentStrokesRatio().value());
+    EXPECT_DOUBLE_EQ(0, device.currentStrokesRatioRange().low);
+    EXPECT_NEAR(8.0, device.currentStrokesDistance().value(), 1e-9);
+    // such a stroke is not in the average
+    EXPECT_NEAR(2.5, device.currentStrokesRatio().average(), 1e-9);
+    device.concept2StrokeData(strokePacket(100, 210, 1000, 3));
+    device.concept2StrokeData(strokePacket(100, 150, 1000, 3));
+    EXPECT_NEAR(1.5, device.currentStrokesRatio().value(), 1e-9);
+    EXPECT_NEAR(2.0, device.currentStrokesRatio().average(), 1e-9);
 }
 
 TEST(RowerStrokeData, IgnoresEmptyAndShortPackets) {
@@ -237,19 +271,6 @@ TEST(RowerStrokeData, IgnoresEmptyAndShortPackets) {
     EXPECT_DOUBLE_EQ(0, device.currentStrokesRatio().value());
     EXPECT_DOUBLE_EQ(0, device.currentStrokesDistance().value());
     EXPECT_NEAR(0.88, device.currentStrokesLength().value(), 1e-9);
-}
-
-// drive and recovery in 0.01 s, distance in 0.01 m
-static QByteArray strokePacket(int drive, int recovery, int distance, int count) {
-    QByteArray packet(20, '\0');
-    packet[7] = static_cast<char>(drive);
-    packet[8] = static_cast<char>(recovery & 0xff);
-    packet[9] = static_cast<char>(recovery >> 8);
-    packet[10] = static_cast<char>(distance & 0xff);
-    packet[11] = static_cast<char>(distance >> 8);
-    packet[18] = static_cast<char>(count & 0xff);
-    packet[19] = static_cast<char>(count >> 8);
-    return packet;
 }
 
 TEST(RowerStrokeData, FirstStrokeHasNoDriveTime) {
