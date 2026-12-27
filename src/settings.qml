@@ -3231,6 +3231,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
             property int chart_auto_advance_seconds: 5
             property bool treadmill_auto_resume: false
             property bool cadence_hint_dismissed: false
+            property string tile_sizes: ""
 
         }
 
