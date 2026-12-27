@@ -43,6 +43,8 @@ class fitplusbike : public bike {
     resistance_t resistanceFromPowerRequest(uint16_t power) override;
     bool targetPowerReleaseSupported() override;
     static double pelotonResistanceFromBikeLevel(double resistance, double maxResistance, double gain, double offset);
+    // Heart rate of the hand sensors in a 15-byte FitShow status frame (02 42 ...), 0 when there is none
+    static uint8_t heartFromStatusFrame(const QByteArray &frame);
 
   private:
     resistance_t max_resistance = 24;
