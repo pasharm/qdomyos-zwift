@@ -126,12 +126,52 @@
 <context>
     <name>ConsoleTypeHint</name>
     <message>
+        <source>QZ found %1 but doesn&apos;t know it. What is it?</source>
+        <translation>A QZ megtalálta ezt: %1, de nem ismeri. Mi ez?</translation>
+    </message>
+    <message>
+        <source>Your choice opens the setting to turn on. QZ changes nothing by itself.</source>
+        <translation>A választás megnyitja a bekapcsolandó beállítást. A QZ magától semmit sem módosít.</translation>
+    </message>
+    <message>
+        <source>%1 is connected but sends no data. If you are already exercising, what is it?</source>
+        <translation>%1 csatlakoztatva van, de nem küld adatokat. Ha már edz, mi ez?</translation>
+    </message>
+    <message>
+        <source>%1 works with QZ now. Send the debug log, so that QZ connects it by itself for everyone?</source>
+        <translation>%1 most már működik a QZ-vel. Elküldi a hibakeresési naplót, hogy a QZ mindenkinél magától csatlakozzon hozzá?</translation>
+    </message>
+    <message>
+        <source>You see the email before it is sent.</source>
+        <translation>Az e-mailt elküldés előtt látni fogja.</translation>
+    </message>
+    <message>
+        <source>Send log</source>
+        <translation>Napló küldése</translation>
+    </message>
+    <message>
+        <source>Treadmill</source>
+        <translation>Futópad</translation>
+    </message>
+    <message>
+        <source>Rower</source>
+        <translation>Evezőgép</translation>
+    </message>
+    <message>
+        <source>Help</source>
+        <translation>Segítség</translation>
+    </message>
+    <message>
         <source>%1 says it is a bike or an elliptical, not a treadmill. Which one is it?</source>
         <translation>A(z) %1 szerint ez kerékpár vagy elliptikus tréner, nem futópad. Melyik?</translation>
     </message>
     <message>
         <source>%1 says it is a bike, not a treadmill.</source>
         <translation>A(z) %1 szerint ez kerékpár, nem futópad.</translation>
+    </message>
+    <message>
+        <source>%1 sends bike data, not treadmill data. If it is a bike, choose it in FTMS Bike.</source>
+        <translation>A(z) %1 kerékpáradatokat küld, nem futópadadatokat. Ha kerékpár, válassza ki az FTMS-kerékpár beállításban.</translation>
     </message>
     <message>
         <source>No data with Bike? Then try Toorx FTMS Bike.</source>
@@ -378,7 +418,6 @@
     </message>
     <message>
         <source>d MMMM yyyy</source>
-        <extracomment>The same with the year</extracomment>
         <translation>yyyy. MMMM d.</translation>
     </message>
     <message>
@@ -402,6 +441,37 @@
         <source>Remove %1 from the list</source>
         <extracomment>%1: the name of a device</extracomment>
         <translation>Eltávolítás a listáról: %1</translation>
+    </message>
+</context>
+<context>
+    <name>DeviceComboBox</name>
+    <message>
+        <source>recognized as a bike</source>
+        <translation>kerékpárként felismerve</translation>
+    </message>
+    <message>
+        <source>recognized as a treadmill</source>
+        <translation>futópadként felismerve</translation>
+    </message>
+    <message>
+        <source>recognized as an elliptical</source>
+        <translation>elliptikus trénerként felismerve</translation>
+    </message>
+    <message>
+        <source>recognized as a rower</source>
+        <translation>evezőgépként felismerve</translation>
+    </message>
+    <message>
+        <source>recognized as a stair climber</source>
+        <translation>lépcsőzőgépként felismerve</translation>
+    </message>
+    <message>
+        <source>recognized as a jump rope</source>
+        <translation>ugrókötélként felismerve</translation>
+    </message>
+    <message>
+        <source>All other Bluetooth devices found</source>
+        <translation>Minden egyéb észlelt Bluetooth-eszköz</translation>
     </message>
 </context>
 <context>
@@ -553,20 +623,8 @@
         <translation>Engedélyek szükségesek</translation>
     </message>
     <message>
-        <source>QZ requires both Bluetooth and Location Services to be enabled.
-Location Services are necessary on Android to allow the app to find Bluetooth devices.
-The GPS will not be used.
-
-Would you like to enable them?</source>
-        <translation type="vanished"></translation>
-    </message>
-    <message>
         <source>Reminder Preference</source>
         <translation>Emlékeztető beállítása</translation>
-    </message>
-    <message>
-        <source>Would you like to be reminded about enabling Location Services next time?</source>
-        <translation type="vanished"></translation>
     </message>
     <message>
         <source>Restart the app</source>
@@ -1599,6 +1657,14 @@ Szeretné frissíteni a QZ beállításait?</translation>
         <source>Coach S connected!</source>
         <translation>Coach S csatlakoztatva!</translation>
     </message>
+    <message>
+        <source>Shimano Di2 Connected!</source>
+        <translation>A Shimano Di2 csatlakozott!</translation>
+    </message>
+    <message>
+        <source>Kingsmith treadmill Bluetooth service unavailable. Retrying connection; if the problem persists, restart the treadmill.</source>
+        <translation>A Kingsmith futópad Bluetooth-szolgáltatása nem érhető el. Újrapróbáljuk a csatlakozást; ha a probléma továbbra is fennáll, indítsa újra a futópadot.</translation>
+    </message>
 </context>
 <context>
     <name>QPlatformTheme</name>
@@ -1898,7 +1964,7 @@ Szeretné frissíteni a QZ beállításait?</translation>
     </message>
     <message>
         <source>Training programs (*.xml *.zwo *.mrc *.erg *.json *.xsr)</source>
-        <translation>Edzésprogramok (*.xml *.zwo *.mrc *.erg *.json *.xsr)</translation>
+        <translation type="vanished">Edzésprogramok (*.xml *.zwo *.mrc *.erg *.json *.xsr)</translation>
     </message>
     <message>
         <source>All files (*)</source>
@@ -1928,6 +1994,10 @@ Szeretné frissíteni a QZ beállításait?</translation>
         <source>Other folders</source>
         <translation>Egyéb mappák</translation>
     </message>
+    <message>
+        <source>Training programs</source>
+        <translation>Edzésprogramok</translation>
+    </message>
 </context>
 <context>
     <name>TrainingProgramsListJS</name>
@@ -1937,7 +2007,7 @@ Szeretné frissíteni a QZ beállításait?</translation>
     </message>
     <message>
         <source>Training programs (*.xml *.zwo *.mrc *.erg *.json *.xsr)</source>
-        <translation>Edzésprogramok (*.xml *.zwo *.mrc *.erg *.json *.xsr)</translation>
+        <translation type="vanished">Edzésprogramok (*.xml *.zwo *.mrc *.erg *.json *.xsr)</translation>
     </message>
     <message>
         <source>All files (*)</source>
@@ -2002,6 +2072,10 @@ Szeretné frissíteni a QZ beállításait?</translation>
     <message>
         <source>Start Workout</source>
         <translation>Edzés indítása</translation>
+    </message>
+    <message>
+        <source>Training programs</source>
+        <translation>Edzésprogramok</translation>
     </message>
 </context>
 <context>
@@ -3265,6 +3339,10 @@ Szeretné frissíteni a QZ beállításait?</translation>
         <extracomment>The title of the page with the list of training programs: a screen reader says it as the name of the page.</extracomment>
         <translation>Edzésprogramok</translation>
     </message>
+    <message>
+        <source>Total Elevation Gain</source>
+        <translation>Összes szintemelkedés</translation>
+    </message>
 </context>
 <context>
     <name>Wizard</name>
@@ -4522,7 +4600,7 @@ Az első indításkor ez eltarthat néhány pillanatig.</translation>
     </message>
     <message>
         <source>N/A</source>
-        <translation>N/A</translation>
+        <translation type="vanished">N/A</translation>
     </message>
     <message>
         <source>, speed </source>
@@ -5298,9 +5376,41 @@ majd indítsa újra a QZ-t</translation>
         <translation>A Bluetooth ki van kapcsolva</translation>
     </message>
     <message>
+        <source>The workout was opened but could not be saved.</source>
+        <translation>Az edzés megnyílt, de nem sikerült menteni.</translation>
+    </message>
+    <message>
+        <source>This workout sport does not match the connected device.</source>
+        <translation>Az edzés sportága nem egyezik a csatlakoztatott eszközzel.</translation>
+    </message>
+    <message>
         <source>BLACK SCREEN</source>
         <extracomment>Button tile on the home page: covers QZ with a black layer during a workout (OLED screens); press and hold anywhere to remove it</extracomment>
         <translation>FEKETE KÉPERNYŐ</translation>
+    </message>
+    <message>
+        <source>Pace Level</source>
+        <translation>Tempószint</translation>
+    </message>
+    <message>
+        <source>Steer Left</source>
+        <translation>Kormányzás balra</translation>
+    </message>
+    <message>
+        <source>Steer Right</source>
+        <translation>Kormányzás jobbra</translation>
+    </message>
+    <message>
+        <source>Nav Left</source>
+        <translation>Navigálás balra</translation>
+    </message>
+    <message>
+        <source>Nav Right</source>
+        <translation>Navigálás jobbra</translation>
+    </message>
+    <message>
+        <source>Cadence (spm)</source>
+        <translation>Kadencia (spm)</translation>
     </message>
 </context>
 <context>
@@ -5482,6 +5592,16 @@ No: QZ keeps it as a treadmill and won&apos;t ask again (a bike can still be set
 Nem: a QZ futópadként kezeli tovább, és többé nem kérdez rá (a kerékpár kézzel továbbra is beállítható: „Fit Plus kerékpár” a Fitplus-kerékpár beállításai között).</translation>
     </message>
     <message>
+        <source>This FitShow device looks like a rower. Is it a rower?</source>
+        <translation>Ez a FitShow-eszköz evezőgépnek tűnik. Evezőgépről van szó?</translation>
+    </message>
+    <message>
+        <source>Yes: QZ enables &quot;FitShow Rower&quot; and closes, open it again to connect to it as a rower.
+No: QZ keeps it as a treadmill and won&apos;t ask again (a rower can still be set by hand: &quot;FitShow Rower&quot; in Rower Options).</source>
+        <translation>Igen: a QZ bekapcsolja ezt: „FitShow evezőgép”, majd bezárul. Nyissa meg újra, és evezőgépként csatlakozik az eszközhöz.
+Nem: a QZ futópadként kezeli tovább, és többé nem kérdez rá (az evezőgép kézzel továbbra is beállítható: „FitShow evezőgép” az Evezőgép beállításai között).</translation>
+    </message>
+    <message>
         <source>You are already connected to Peloton. Do you want to log out?</source>
         <translation>Már csatlakozott a Pelotonhoz. Szeretne kijelentkezni?</translation>
     </message>
@@ -5551,7 +5671,7 @@ Nem: a QZ futópadként kezeli tovább, és többé nem kérdez rá (a kerékpá
     </message>
     <message>
         <source>Lock tiles</source>
-        <translation>Csempék rögzítése</translation>
+        <translation type="vanished">Csempék rögzítése</translation>
     </message>
     <message>
         <source>Disable auto resistance</source>
@@ -5901,6 +6021,14 @@ Engedélyezi, hogy a QZ módosítsa ezt az értéket?
         <source>Black screen</source>
         <translation>Fekete képernyő</translation>
     </message>
+    <message>
+        <source>Build %1 · %2 UTC</source>
+        <translation>Build %1 · %2 UTC</translation>
+    </message>
+    <message>
+        <source>Build %1 UTC</source>
+        <translation>Build %1 UTC</translation>
+    </message>
 </context>
 <context>
     <name>peloton</name>
@@ -6010,6 +6138,17 @@ Engedélyezi, hogy a QZ módosítsa ezt az értéket?
     <message>
         <source>Other folders</source>
         <translation>Egyéb mappák</translation>
+    </message>
+</context>
+<context>
+    <name>proformtreadmill</name>
+    <message>
+        <source>FitPro generic communication failed. Use the treadmill&apos;s physical STOP button.</source>
+        <translation>Az általános FitPro-protokoll kommunikációja sikertelen. Használja a futópad fizikai STOP gombját.</translation>
+    </message>
+    <message>
+        <source>FitPro remote control rejected. Use the treadmill console.</source>
+        <translation>A FitPro távoli vezérlése elutasítva. Használja a futópad konzolját.</translation>
     </message>
 </context>
 <context>
@@ -6143,20 +6282,20 @@ Engedélyezi, hogy a QZ módosítsa ezt az értéket?
         <translation>Katalán</translation>
     </message>
     <message>
-        <source>Croatian</source>
-        <translation>Horvát</translation>
-    </message>
-    <message>
-        <source>Lithuanian</source>
-        <translation>Litván</translation>
+        <source>Estonian</source>
+        <translation>Észt</translation>
     </message>
     <message>
         <source>Latvian</source>
         <translation>Lett</translation>
     </message>
     <message>
-        <source>Estonian</source>
-        <translation>Észt</translation>
+        <source>Lithuanian</source>
+        <translation>Litván</translation>
+    </message>
+    <message>
+        <source>Croatian</source>
+        <translation>Horvát</translation>
     </message>
     <message>
         <source>Slovenian</source>
@@ -6215,20 +6354,12 @@ Engedélyezi, hogy a QZ módosítsa ezt az értéket?
         <translation>Általános beállítások</translation>
     </message>
     <message>
-        <source>UI Zoom:</source>
-        <translation type="vanished"></translation>
-    </message>
-    <message>
         <source>OK</source>
         <translation>OK</translation>
     </message>
     <message>
         <source>Setting saved!</source>
         <translation>Beállítás mentve</translation>
-    </message>
-    <message>
-        <source>This changes the size of the tiles that display your metrics. The default is 100%. To fit more tiles on your screen, choose a smaller percentage. To make them larger, choose a percentage over 100%. Do not enter the percent symbol</source>
-        <translation type="vanished"></translation>
     </message>
     <message>
         <source>App Language:</source>
@@ -7830,10 +7961,6 @@ Please enter it below:</source>
         <translation>PID-pulzuszóna:</translation>
     </message>
     <message>
-        <source>QZ controls your treadmill or bike to keep you within a chosen Heart Rate Zone. Turn on, set a target heart rate (HR) zone in which to train and click OK. For example, enter 2 to train in HR zone 2 and the treadmill will auto adjust the speed (or resistance on a bike) to maintain your heart rate in zone 2. QZ gradually increases or decreases your speed (or bike resistance) in small increments every 40 seconds to reach and maintain your target HR zone. During a workout, you can display and use the ‘+’ and ‘-’ button on the PID HR Zone tile to change the target HR zone.</source>
-        <translation type="vanished"></translation>
-    </message>
-    <message>
         <source>PID on HR min:</source>
         <translation>PID min. pulzus:</translation>
     </message>
@@ -8357,6 +8484,10 @@ Please enter it below:</source>
     <message>
         <source>Allows you to force QZ to connect to your FTMS Rower. If you are in doubt, leave this Disabled and send an email to the QZ support. Default is “Disabled.”</source>
         <translation>Ezzel beállíthatja, hogy a QZ mindenképpen az FTMS-evezőgépéhez csatlakozzon. Ha bizonytalan, hagyja Kikapcsolva értéken, és írjon e-mailt a QZ ügyfélszolgálatának. Alapértelmezett: „Kikapcsolva”.</translation>
+    </message>
+    <message>
+        <source>Choose your rower here if QZ doesn&apos;t connect to it or shows no data, but it works as an FTMS rower in other apps (for example, Kinomap). If QZ already shows your data, leave this Disabled. Default is “Disabled.”</source>
+        <translation>Itt válassza ki az evezőgépét, ha a QZ nem csatlakozik hozzá vagy nem mutat adatokat, de más alkalmazásokban FTMS-evezőgépként működik (például a Kinomapben). Ha a QZ már mutatja az adatokat, hagyja Kikapcsolva állapotban. Alapértelmezés: Kikapcsolva.</translation>
     </message>
     <message>
         <source>Proform/Nordictrack Rower Options</source>
@@ -9163,10 +9294,6 @@ Alapértelmezett: A = -0.96, B = 1.33</translation>
         <translation>A virtuális Bluetooth-eszközt a szabványos FTMS-ről a teljesítményérzékelő felületére állítja át. Alapértelmezett: ki.</translation>
     </message>
     <message>
-        <source>This changes the virtual Bluetooth bridge from the standard FMTS to the Power Sensor interface. Default is off.</source>
-        <translation type="vanished"></translation>
-    </message>
-    <message>
         <source>Virtual iFit</source>
         <translation>Virtuális iFit</translation>
     </message>
@@ -9292,7 +9419,7 @@ Alapértelmezett: A = -0.96, B = 1.33</translation>
     </message>
     <message>
         <source>Fake Device</source>
-        <translation>Szimulált eszköz</translation>
+        <translation type="vanished">Szimulált eszköz</translation>
     </message>
     <message>
         <source>Fake Device (Bike)</source>
@@ -9747,6 +9874,14 @@ Alapértelmezett: A = -0.96, B = 1.33</translation>
         <translation>Flow Fitness Runner DTM2000i</translation>
     </message>
     <message>
+        <source>FitShow Rower</source>
+        <translation>FitShow evezőgép</translation>
+    </message>
+    <message>
+        <source>Use the proprietary FitShow rower protocol for devices whose name starts with FS-. This takes precedence over other FS- device options.</source>
+        <translation>Az FS- kezdetű nevű eszközökhöz a FitShow saját evezőgép-protokollját használja. Ez a beállítás elsőbbséget élvez az FS- eszközök többi beállításával szemben.</translation>
+    </message>
+    <message>
         <source>WaterRower USB</source>
         <translation>WaterRower USB</translation>
     </message>
@@ -9960,10 +10095,6 @@ Alapértelmezett: A = -0.96, B = 1.33</translation>
         <translation>Grafit</translation>
     </message>
     <message>
-        <source>Black (OLED)</source>
-        <translation type="vanished"></translation>
-    </message>
-    <message>
         <source>Black / white</source>
         <translation>Fekete / fehér</translation>
     </message>
@@ -9978,14 +10109,6 @@ Alapértelmezett: A = -0.96, B = 1.33</translation>
     <message>
         <source>Accent color</source>
         <translation>Kiemelőszín</translation>
-    </message>
-    <message>
-        <source>Text size</source>
-        <translation type="vanished"></translation>
-    </message>
-    <message>
-        <source>Size of the text of the modern interface, in percent, from 80 to 170. The default is 100.</source>
-        <translation type="vanished"></translation>
     </message>
     <message>
         <source>Violet</source>
@@ -10174,6 +10297,234 @@ Alapértelmezett: A = -0.96, B = 1.33</translation>
     <message>
         <source>Treadmills whose console does not report calories. Calories come from belt speed, incline and your weight, height, age and sex, using a walking model below your walk-to-run speed (set by your height) and a running model above it. Turn off to use the power-based value instead. A console that reports calories, an external power sensor (Stryd etc.), and Calculate Calories from Heart Rate when it is on, still take priority.</source>
         <translation>Olyan futópadokhoz, amelyek konzolja nem küld kalóriát. A kalória a szalag sebességéből, az emelkedésből, valamint a testsúlyodból, magasságodból, életkorodból és nemedből számolódik: a séta–futás váltási sebességed (a magasságod alapján) alatt sétamodellel, felette futómodellel. Kapcsold ki, ha inkább a teljesítmény alapú értéket használnád. A konzol kalóriája, egy külső teljesítménymérő (Stryd stb.) és a Kalória számítása pulzusból (ha be van kapcsolva) továbbra is elsőbbséget élvez.</translation>
+    </message>
+    <message>
+        <source>Trixter X-Dream Bike Options (Windows/Linux only)</source>
+        <translation>Trixter X-Dream kerékpár beállításai (csak Windows/Linux)</translation>
+    </message>
+    <message>
+        <source>Trixter X-Dream Bike Enabled</source>
+        <translation>Trixter X-Dream kerékpár engedélyezve</translation>
+    </message>
+    <message>
+        <source>Use this to enable or disable detection of the Trixter X-Dream Bike. Not supported in iOS.</source>
+        <translation>Engedélyezi vagy letiltja a Trixter X-Dream kerékpár felismerését. iOS-en nem támogatott.</translation>
+    </message>
+    <message>
+        <source>Initial connection timeout (ms)</source>
+        <translation>Kezdeti csatlakozási időkorlát (ms)</translation>
+    </message>
+    <message>
+        <source>The number of milliseconds the app will wait for data from the bike when searching a port.</source>
+        <translation>Ennyi ezredmásodpercig vár az alkalmazás a kerékpár adataira a port keresésekor.</translation>
+    </message>
+    <message>
+        <source>The number of milliseconds the app will wait for data from the bike when searching a port : </source>
+        <translation>Ennyi ezredmásodpercig vár az alkalmazás a kerékpár adataira a port keresésekor : </translation>
+    </message>
+    <message>
+        <source>Heart Rate Signal Enabled</source>
+        <translation>Pulzusjel engedélyezve</translation>
+    </message>
+    <message>
+        <source>Use this to enable or disable the heart rate signal.</source>
+        <translation>Engedélyezi vagy letiltja a pulzusjelet.</translation>
+    </message>
+    <message>
+        <source>Steering Enabled</source>
+        <translation>Kormányzás engedélyezve</translation>
+    </message>
+    <message>
+        <source>Use this to enable or disable steering.</source>
+        <translation>Engedélyezi vagy letiltja a kormányzást.</translation>
+    </message>
+    <message>
+        <source>Steering Calibration (Use values from Steering Tile with default calibration)</source>
+        <translation>Kormányzás kalibrálása (a Kormányzás csempe értékei alapértelmezett kalibrálással)</translation>
+    </message>
+    <message>
+        <source>Unadjusted steering angle that is 100% left.</source>
+        <translation>A 100%-os balra fordulásnak megfelelő kalibrálatlan kormányszög.</translation>
+    </message>
+    <message>
+        <source>Unadjusted steering angle that is 100% left : </source>
+        <translation>A 100%-os balra fordulásnak megfelelő kalibrálatlan kormányszög : </translation>
+    </message>
+    <message>
+        <source>Leftmost unadjusted steering angle to be mapped to 0 degrees.</source>
+        <translation>A 0 fokhoz rendelendő legbaloldalibb kalibrálatlan kormányszög.</translation>
+    </message>
+    <message>
+        <source>Leftmost unadjusted steering angle to be mapped to 0 degrees : </source>
+        <translation>A 0 fokhoz rendelendő legbaloldalibb kalibrálatlan kormányszög : </translation>
+    </message>
+    <message>
+        <source>Rightmost unadjusted steering angle to be mapped to 0 degrees.</source>
+        <translation>A 0 fokhoz rendelendő legjobboldalibb kalibrálatlan kormányszög.</translation>
+    </message>
+    <message>
+        <source>Rightmost unadjusted steering angle to be mapped to 0 degrees : </source>
+        <translation>A 0 fokhoz rendelendő legjobboldalibb kalibrálatlan kormányszög : </translation>
+    </message>
+    <message>
+        <source>Unadjusted steering angle that is 100% right.</source>
+        <translation>A 100%-os jobbra fordulásnak megfelelő kalibrálatlan kormányszög.</translation>
+    </message>
+    <message>
+        <source>Unadjusted steering angle that is 100% right : </source>
+        <translation>A 100%-os jobbra fordulásnak megfelelő kalibrálatlan kormányszög : </translation>
+    </message>
+    <message>
+        <source>Virtual Gearing Profile</source>
+        <translation>Virtuális váltóprofil</translation>
+    </message>
+    <message>
+        <source>Mixed Terrain (1×24)</source>
+        <translation>Vegyes terep (1×24)</translation>
+    </message>
+    <message>
+        <source>Flat</source>
+        <translation>Sík</translation>
+    </message>
+    <message>
+        <source>All-Arounder</source>
+        <translation>Sokoldalú</translation>
+    </message>
+    <message>
+        <source>Climbing</source>
+        <translation>Emelkedő</translation>
+    </message>
+    <message>
+        <source>Select the same sequential gearing profile as in Rouvy.</source>
+        <translation>Válaszd ugyanazt a szekvenciális váltóprofilt, mint a Rouvyban.</translation>
+    </message>
+    <message>
+        <source>Use Zwift Right Controller Only</source>
+        <translation>Csak a jobb oldali Zwift-vezérlő használata</translation>
+    </message>
+    <message>
+        <source>Doesn&apos;t require a Zwift unlock.</source>
+        <translation>Nem igényel Zwift-feloldást.</translation>
+    </message>
+    <message>
+        <source>Wear OS Watch Heart Rate Sleeps Between Workouts</source>
+        <translation>Pulzusmérés szüneteltetése a Wear OS órán az edzések között</translation>
+    </message>
+    <message>
+        <source>With the QZ app on a Wear OS watch, the watch measures heart rate only during a workout and sleeps in between, which saves its battery. Turn off to keep it measuring whenever QZ is open on the phone, for example for workouts where the equipment reports no speed or cadence.</source>
+        <translation>A Wear OS órán futó QZ alkalmazással az óra csak edzés közben méri a pulzust, az edzések között pedig az akkumulátor kímélése érdekében szünetelteti a mérést. Kapcsold ki ezt a beállítást, ha azt szeretnéd, hogy a mérés addig folytatódjon, amíg a QZ meg van nyitva a telefonon, például ha az edzőeszköz nem küld sebesség- vagy pedálfordulatszám-adatot.</translation>
+    </message>
+    <message>
+        <source>Shimano Di2 Options</source>
+        <translation>Shimano Di2 beállítások</translation>
+    </message>
+    <message>
+        <source>Shimano Di2 (D-FLY)</source>
+        <translation>Shimano Di2 (D-FLY)</translation>
+    </message>
+    <message>
+        <source>Use your Di2 hood buttons to change gears on QZ. In E-TUBE Project, assign one button to D-FLY Ch1 (gear up) and one to D-FLY Ch2 (gear down), then close E-TUBE so the derailleur is free to connect.</source>
+        <translation>A QZ-ben a fékváltókarokon található Di2 gombokkal válthatsz. Az E-TUBE Project alkalmazásban rendeld az egyik gombot a D-FLY Ch1 (felváltás), a másikat a D-FLY Ch2 (leváltás) funkcióhoz. Ezután zárd be az E-TUBE alkalmazást, hogy a hátsó váltó csatlakozhasson.</translation>
+    </message>
+    <message>
+        <source>Swap Ch1 / Ch2</source>
+        <translation>Ch1 és Ch2 felcserélése</translation>
+    </message>
+    <message>
+        <source>Ch1 becomes gear down and Ch2 gear up.</source>
+        <translation>A Ch1 lefelé, a Ch2 felfelé vált.</translation>
+    </message>
+    <message>
+        <source>ProForm/NordicTrack Generic (Experimental)</source>
+        <translation>ProForm/NordicTrack általános (kísérleti)</translation>
+    </message>
+    <message>
+        <source>Experimental BLE protocol. Restart QZ. For first testing stand beside the belt, attach the safety key and use the physical STOP button if communication fails.</source>
+        <translation>Kísérleti BLE-protokoll. Indítsa újra a QZ-t. Az első teszteléskor álljon a futószalag mellé, rögzítse a biztonsági kulcsot, és kommunikációs hiba esetén használja a fizikai STOP gombot.</translation>
+    </message>
+    <message>
+        <source>Bike Calories from Cycling Model</source>
+        <translation>Kerékpáros kalóriák kerékpározási modell alapján</translation>
+    </message>
+    <message>
+        <source>Use the ACSM cycling model to estimate calories from power and body weight. Turn off to use the legacy formula. Calories reported by the bike and heart rate calories when enabled still take priority.</source>
+        <translation>Az ACSM kerékpározási modellel becsülje a kalóriákat a teljesítmény és a testsúly alapján. Kapcsolja ki a korábbi képlet használatához. A kerékpár által jelentett kalóriák és a pulzusalapú kalóriaszámítás, ha engedélyezett, továbbra is elsőbbséget élveznek.</translation>
+    </message>
+    <message>
+        <source>Native iOS Workout Session (Experimental)</source>
+        <translation>Natív iOS-edzésmunkamenet (kísérleti)</translation>
+    </message>
+    <message>
+        <source>Receive heart rate from supported AirPods or other HealthKit sources even when the iPhone screen is off or locked. Requires iOS 26 or newer. If prompted, allow access to workout data while locked. Default is off. Restart QZ after changing this setting.</source>
+        <translation>Pulzusadatok fogadása támogatott AirPods eszközökről vagy más HealthKit-forrásokból akkor is, ha az iPhone képernyője ki van kapcsolva vagy zárolva van. iOS 26 vagy újabb szükséges. Ha a rendszer kéri, engedélyezze a zárolt eszköz edzésadataihoz való hozzáférést. Alapértelmezésben kikapcsolva. A módosítás után indítsa újra a QZ-t.</translation>
+    </message>
+    <message>
+        <source>Speed Sensor Options</source>
+        <translation>Sebességérzékelő beállításai</translation>
+    </message>
+    <message>
+        <source>Speed Sensor as a Bike</source>
+        <translation>Sebességérzékelő kerékpárként</translation>
+    </message>
+    <message>
+        <source>Use wheel speed as the primary bike speed and estimate watts from it. A separate cadence sensor can remain connected as an accessory. Default is off.</source>
+        <translation>A kerék sebességét használja a kerékpár elsődleges sebességeként, és ebből becsüli meg a teljesítményt wattban. Egy külön pedálfordulat-érzékelő tartozékként csatlakoztatva maradhat. Alapértelmezés szerint kikapcsolva.</translation>
+    </message>
+    <message>
+        <source>Speed Sensor:</source>
+        <translation>Sebességérzékelő:</translation>
+    </message>
+    <message>
+        <source>Select the Bluetooth CSC speed sensor mounted on the wheel. The wheel circumference is taken from the Gear settings. The watt value is an estimate and should be validated on the trainer.</source>
+        <translation>Válaszd ki a kerékre szerelt Bluetooth CSC sebességérzékelőt. A kerék kerületét a fokozatbeállításokból veszi át. A wattban megadott teljesítmény becslés, amelyet a görgőn kell ellenőrizni.</translation>
+    </message>
+    <message>
+        <source>External Power Meter ERG Bias Compensation</source>
+        <translation>Külső teljesítménymérő ERG-eltérésének kompenzálása</translation>
+    </message>
+    <message>
+        <source>For bikes with native ERG and an external power meter, compensate the difference between trainer and power meter readings. The Up and Down Watt Filters limit the correction in each direction. Default is off (legacy compensation).</source>
+        <translation>Beépített ERG móddal és külső teljesítménymérővel rendelkező kerékpároknál kompenzálja a görgő és a teljesítménymérő mért értékei közötti eltérést. A teljesítménynövelési és -csökkentési wattszűrők mindkét irányban korlátozzák a korrekciót. Alapértelmezés szerint kikapcsolva (korábbi kompenzáció).</translation>
+    </message>
+    <message>
+        <source>Volava USB Bike Options</source>
+        <translation>Volava USB kerékpár beállításai</translation>
+    </message>
+    <message>
+        <source>ADC at minimum resistance:</source>
+        <translation>ADC minimális ellenállásnál:</translation>
+    </message>
+    <message>
+        <source>ADC at maximum resistance:</source>
+        <translation>ADC maximális ellenállásnál:</translation>
+    </message>
+    <message>
+        <source>Nordictrack T Series 8</source>
+        <translation>Nordictrack T Series 8</translation>
+    </message>
+    <message>
+        <source>Gears Max:</source>
+        <translation>Legmagasabb fokozat:</translation>
+    </message>
+    <message>
+        <source>Maximum gear value allowed. Default is 999.</source>
+        <translation>A megengedett legmagasabb fokozatérték. Az alapértelmezett érték 999.</translation>
+    </message>
+    <message>
+        <source>Gears Min:</source>
+        <translation>Legalacsonyabb fokozat:</translation>
+    </message>
+    <message>
+        <source>Minimum gear value allowed. Default is -999.</source>
+        <translation>A megengedett legalacsonyabb fokozatérték. Az alapértelmezett érték -999.</translation>
+    </message>
+    <message>
+        <source>DKN H2O AR (TC174, experimental)</source>
+        <translation>DKN H2O AR (TC174, kísérleti)</translation>
+    </message>
+    <message>
+        <source>Only for the legacy DKN TC174 rower. Set FTMS Bike and FTMS Rower to Disabled and restart QZ. Diagnostic read-only support.</source>
+        <translation>Csak a régebbi DKN TC174 evezőgéphez. Állítsa az FTMS Bike és az FTMS Rower beállítást Letiltva értékre, majd indítsa újra a QZ-t. Csak olvasási diagnosztikai támogatás.</translation>
     </message>
 </context>
 <context>
@@ -11000,6 +11351,26 @@ Alapértelmezett: A = -0.96, B = 1.33</translation>
         <translation>Gombcsempe, amely edzés közben fekete réteggel takarja le a QZ-t, OLED-kijelzőkhöz. Az eltávolításához tartsa lenyomva bárhol 1.5 másodpercig; a Stop gombbal és az edzésprogram végén is eltűnik.</translation>
     </message>
     <message>
+        <source>Preset Speed 6</source>
+        <translation>6. előbeállított sebesség</translation>
+    </message>
+    <message>
+        <source>Preset Speed 7</source>
+        <translation>7. előbeállított sebesség</translation>
+    </message>
+    <message>
+        <source>Preset Speed 8</source>
+        <translation>8. előbeállított sebesség</translation>
+    </message>
+    <message>
+        <source>Preset Speed 9</source>
+        <translation>9. előbeállított sebesség</translation>
+    </message>
+    <message>
+        <source>Preset Speed 10</source>
+        <translation>10. előbeállított sebesség</translation>
+    </message>
+    <message>
         <source>Pace (Bike)</source>
         <translation>Tempó (kerékpár)</translation>
     </message>
@@ -11026,6 +11397,34 @@ Alapértelmezett: A = -0.96, B = 1.33</translation>
     <message>
         <source>Off</source>
         <translation>Ki</translation>
+    </message>
+    <message>
+        <source>Peloton Rowing Pace Level</source>
+        <translation>Peloton evezési tempószint</translation>
+    </message>
+    <message>
+        <source>Adjust the Peloton rowing pace level during a workout.</source>
+        <translation>Edzés közben állítsd be a Peloton evezési tempószintet.</translation>
+    </message>
+    <message>
+        <source>order index:</source>
+        <translation>Rendezési index:</translation>
+    </message>
+    <message>
+        <source>Steering Big Buttons</source>
+        <translation>Nagy kormányzógombok</translation>
+    </message>
+    <message>
+        <source>Shows left and right steering buttons on the dashboard for connected apps. Restart QZ to enable the virtual Bluetooth steering service for Zwift.</source>
+        <translation>Balra és jobbra kormányzó gombokat jelenít meg a műszerfalon a csatlakoztatott alkalmazásokhoz. Indítsa újra a QZ-t a Zwift virtuális Bluetooth-kormányzási szolgáltatásának engedélyezéséhez.</translation>
+    </message>
+    <message>
+        <source>Navigation Big Buttons</source>
+        <translation>Nagy navigációs gombok</translation>
+    </message>
+    <message>
+        <source>Shows left and right navigation buttons for OpenBikeControl apps such as MyWhoosh. These buttons select directions rather than steer the bike.</source>
+        <translation>Bal és jobb navigációs gombokat jelenít meg az OpenBikeControl-alkalmazásokhoz, például a MyWhooshhoz. Ezek a gombok az útvonal irányát választják ki a kerékpár kormányzása helyett.</translation>
     </message>
 </context>
 <context>

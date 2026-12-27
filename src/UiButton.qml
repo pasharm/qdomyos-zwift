@@ -131,6 +131,9 @@ T.Button {
     // is about 1.1 : 1 there and the pill is not seen, so it takes textMain at 10 % (12 % in the
     // dark), like the danger pill takes the danger colour at 16 %. The classic look ignores it
     property bool cardSurface: false
+    // Modern look: a 1 dp outline in the accent on the tonal pill - an action next to the buttons that
+    // only close (Help beside "Not now"), weaker than a highlighted one. The classic look ignores it
+    property bool outlined: false
     // the accent of the same name in the opposite theme. The wallpaper accent of the opposite theme is taken
     // as it is: unlike accentOf() it is not checked for contrast here (Material You pairs read on their surfaces)
     readonly property color inverseAccent: {
@@ -209,6 +212,8 @@ T.Button {
                   : window.ui.surfaceHighest)
                : (!control.enabled ? control.Material.buttonDisabledColor :
                   control.highlighted ? control.Material.highlightedButtonColor : control.Material.buttonColor)
+        border.width: control.modern && control.outlined && control.enabled ? 1 : 0
+        border.color: control.inverseAccent
 
         PaddedRectangle {
             y: parent.height - 4

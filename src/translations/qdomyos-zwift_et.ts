@@ -126,12 +126,52 @@
 <context>
     <name>ConsoleTypeHint</name>
     <message>
+        <source>QZ found %1 but doesn&apos;t know it. What is it?</source>
+        <translation>QZ leidis seadme %1, kuid ei tunne seda. Mis see on?</translation>
+    </message>
+    <message>
+        <source>Your choice opens the setting to turn on. QZ changes nothing by itself.</source>
+        <translation>Teie valik avab sätte, mille peate sisse lülitama. QZ ei muuda ise midagi.</translation>
+    </message>
+    <message>
+        <source>%1 is connected but sends no data. If you are already exercising, what is it?</source>
+        <translation>%1 on ühendatud, kuid ei saada andmeid. Kui te juba treenite, siis mis seade see on?</translation>
+    </message>
+    <message>
+        <source>%1 works with QZ now. Send the debug log, so that QZ connects it by itself for everyone?</source>
+        <translation>%1 töötab nüüd QZ-ga. Kas saata silumislogi, et QZ ühenduks selle seadmega kõigil automaatselt?</translation>
+    </message>
+    <message>
+        <source>You see the email before it is sent.</source>
+        <translation>Näete e-kirja enne selle saatmist.</translation>
+    </message>
+    <message>
+        <source>Send log</source>
+        <translation>Saada logi</translation>
+    </message>
+    <message>
+        <source>Treadmill</source>
+        <translation>Jooksulint</translation>
+    </message>
+    <message>
+        <source>Rower</source>
+        <translation>Sõudeergomeeter</translation>
+    </message>
+    <message>
+        <source>Help</source>
+        <translation>Abi</translation>
+    </message>
+    <message>
         <source>%1 says it is a bike or an elliptical, not a treadmill. Which one is it?</source>
         <translation>%1 teatab, et see on velotrenažöör või ellipstrenažöör, mitte jooksulint. Kumb see on?</translation>
     </message>
     <message>
         <source>%1 says it is a bike, not a treadmill.</source>
         <translation>%1 teatab, et see on velotrenažöör, mitte jooksulint.</translation>
+    </message>
+    <message>
+        <source>%1 sends bike data, not treadmill data. If it is a bike, choose it in FTMS Bike.</source>
+        <translation>%1 saadab velotrenažööri, mitte jooksulindi andmeid. Kui see on velotrenažöör, valige see sättes „FTMS-velotrenažöör“.</translation>
     </message>
     <message>
         <source>No data with Bike? Then try Toorx FTMS Bike.</source>
@@ -378,7 +418,6 @@
     </message>
     <message>
         <source>d MMMM yyyy</source>
-        <extracomment>The same with the year</extracomment>
         <translation>d. MMMM yyyy</translation>
     </message>
     <message>
@@ -402,6 +441,37 @@
         <source>Remove %1 from the list</source>
         <extracomment>%1: the name of a device</extracomment>
         <translation>Eemalda %1 loendist</translation>
+    </message>
+</context>
+<context>
+    <name>DeviceComboBox</name>
+    <message>
+        <source>recognized as a bike</source>
+        <translation>tuvastatud velotrenažöörina</translation>
+    </message>
+    <message>
+        <source>recognized as a treadmill</source>
+        <translation>tuvastatud jooksulindina</translation>
+    </message>
+    <message>
+        <source>recognized as an elliptical</source>
+        <translation>tuvastatud ellipstrenažöörina</translation>
+    </message>
+    <message>
+        <source>recognized as a rower</source>
+        <translation>tuvastatud sõudeergomeetrina</translation>
+    </message>
+    <message>
+        <source>recognized as a stair climber</source>
+        <translation>tuvastatud trepitrenažöörina</translation>
+    </message>
+    <message>
+        <source>recognized as a jump rope</source>
+        <translation>tuvastatud hüppenöörina</translation>
+    </message>
+    <message>
+        <source>All other Bluetooth devices found</source>
+        <translation>Kõik muud leitud Bluetooth-seadmed</translation>
     </message>
 </context>
 <context>
@@ -1587,6 +1657,14 @@ Kas soovite QZ sätteid värskendada?</translation>
         <source>Coach S connected!</source>
         <translation>Coach S ühendatud!</translation>
     </message>
+    <message>
+        <source>Shimano Di2 Connected!</source>
+        <translation>Shimano Di2 ühendatud!</translation>
+    </message>
+    <message>
+        <source>Kingsmith treadmill Bluetooth service unavailable. Retrying connection; if the problem persists, restart the treadmill.</source>
+        <translation>Kingsmithi jooksulindi Bluetooth-teenus pole saadaval. Proovitakse uuesti ühenduda; kui probleem püsib, taaskäivitage jooksulint.</translation>
+    </message>
 </context>
 <context>
     <name>QPlatformTheme</name>
@@ -1916,6 +1994,10 @@ Kas soovite QZ sätteid värskendada?</translation>
         <source>Other folders</source>
         <translation>Muud kaustad</translation>
     </message>
+    <message>
+        <source>Training programs</source>
+        <translation>Treeningprogrammid</translation>
+    </message>
 </context>
 <context>
     <name>TrainingProgramsListJS</name>
@@ -1986,6 +2068,10 @@ Kas soovite QZ sätteid värskendada?</translation>
     <message>
         <source>Start Workout</source>
         <translation>Alusta treeningut</translation>
+    </message>
+    <message>
+        <source>Training programs</source>
+        <translation>Treeningprogrammid</translation>
     </message>
 </context>
 <context>
@@ -3249,6 +3335,10 @@ Kas soovite QZ sätteid värskendada?</translation>
         <extracomment>The title of the page with the list of training programs: a screen reader says it as the name of the page.</extracomment>
         <translation>Treeningprogrammid</translation>
     </message>
+    <message>
+        <source>Total Elevation Gain</source>
+        <translation>Kogutõus</translation>
+    </message>
 </context>
 <context>
     <name>Wizard</name>
@@ -4341,6 +4431,22 @@ Järgmised küsimused kohandavad QZ teie varustuse ja eesmärkide järgi.</trans
         <translation>Käik-</translation>
     </message>
     <message>
+        <source>Steer Left</source>
+        <translation>Pööra vasakule</translation>
+    </message>
+    <message>
+        <source>Steer Right</source>
+        <translation>Pööra paremale</translation>
+    </message>
+    <message>
+        <source>Nav Left</source>
+        <translation>Liigu vasakule</translation>
+    </message>
+    <message>
+        <source>Nav Right</source>
+        <translation>Liigu paremale</translation>
+    </message>
+    <message>
         <source>Cruise</source>
         <translation>Ühtlane sõit</translation>
     </message>
@@ -5263,9 +5369,25 @@ ja taaskäivitage QZ</translation>
         <translation>Bluetooth on välja lülitatud</translation>
     </message>
     <message>
+        <source>The workout was opened but could not be saved.</source>
+        <translation>Treening avati, kuid seda ei õnnestunud salvestada.</translation>
+    </message>
+    <message>
+        <source>This workout sport does not match the connected device.</source>
+        <translation>Selle treeningu spordiala ei sobi ühendatud seadmega.</translation>
+    </message>
+    <message>
         <source>BLACK SCREEN</source>
         <extracomment>Button tile on the home page: covers QZ with a black layer during a workout (OLED screens); press and hold anywhere to remove it</extracomment>
         <translation>MUST EKRAAN</translation>
+    </message>
+    <message>
+        <source>Pace Level</source>
+        <translation>Tempotase</translation>
+    </message>
+    <message>
+        <source>Cadence (spm)</source>
+        <translation>Kadents (s/min)</translation>
     </message>
 </context>
 <context>
@@ -5323,10 +5445,6 @@ taaskäivitage rakendus.</translation>
     <message>
         <source>QZ found the nearby Bluetooth trainers. Choose the machine you want to use for this session.</source>
         <translation>QZ leidis läheduses olevad Bluetooth-trenažöörid. Valige seade, mida soovite selles seansis kasutada.</translation>
-    </message>
-    <message>
-        <source>Disabled</source>
-        <translation type="vanished">Väljas</translation>
     </message>
     <message>
         <source>Select a device</source>
@@ -5551,6 +5669,16 @@ Lubage järgmises aknas juurdepääs QZ kaustale.</translation>
 No: QZ keeps it as a treadmill and won&apos;t ask again (a bike can still be set by hand: &quot;Fit Plus Bike&quot; in Fitplus Bike Options).</source>
         <translation>Jah: QZ lülitab sisse valiku „Fit Plusi velotrenažöör“ ja sulgub; avage see uuesti, et ühenduda seadmega kui velotrenažööriga.
 Ei: QZ käsitleb seda edasi jooksulindina ega küsi enam (velotrenažööri saab siiski käsitsi määrata: „Fit Plusi velotrenažöör“ jaotises „Fitplusi velotrenažööri valikud“).</translation>
+    </message>
+    <message>
+        <source>This FitShow device looks like a rower. Is it a rower?</source>
+        <translation>See FitShow seade paistab olevat sõudeergomeeter. Kas see on sõudeergomeeter?</translation>
+    </message>
+    <message>
+        <source>Yes: QZ enables &quot;FitShow Rower&quot; and closes, open it again to connect to it as a rower.
+No: QZ keeps it as a treadmill and won&apos;t ask again (a rower can still be set by hand: &quot;FitShow Rower&quot; in Rower Options).</source>
+        <translation>Jah: QZ lülitab sisse valiku „FitShow sõudeergomeeter“ ja sulgub; avage see uuesti, et ühenduda seadmega kui sõudeergomeetriga.
+Ei: QZ käsitleb seda edasi jooksulindina ega küsi enam (sõudeergomeetri saab siiski käsitsi määrata: „FitShow sõudeergomeeter“ jaotises „Sõudeergomeetri valikud“).</translation>
     </message>
     <message>
         <source>Back</source>
@@ -5848,6 +5976,14 @@ Ei: QZ lülitab sisse sätte „Ilma ratta läbimõõdu protokollita“ (Sätted
         <source>Black screen</source>
         <translation>Must ekraan</translation>
     </message>
+    <message>
+        <source>Build %1 · %2 UTC</source>
+        <translation>Järk %1 · %2 UTC</translation>
+    </message>
+    <message>
+        <source>Build %1 UTC</source>
+        <translation>Järk %1 UTC</translation>
+    </message>
 </context>
 <context>
     <name>peloton</name>
@@ -5957,6 +6093,17 @@ Ei: QZ lülitab sisse sätte „Ilma ratta läbimõõdu protokollita“ (Sätted
     <message>
         <source>Restore files</source>
         <translation>Taasta failid</translation>
+    </message>
+</context>
+<context>
+    <name>proformtreadmill</name>
+    <message>
+        <source>FitPro generic communication failed. Use the treadmill&apos;s physical STOP button.</source>
+        <translation>FitPro üldine side nurjus. Kasutage jooksulindi füüsilist STOP-nuppu.</translation>
+    </message>
+    <message>
+        <source>FitPro remote control rejected. Use the treadmill console.</source>
+        <translation>FitPro lükkas kaugjuhtimise tagasi. Kasutage jooksulindi konsooli.</translation>
     </message>
 </context>
 <context>
@@ -6090,20 +6237,16 @@ Ei: QZ lülitab sisse sätte „Ilma ratta läbimõõdu protokollita“ (Sätted
         <translation>Katalaani</translation>
     </message>
     <message>
-        <source>Estonian</source>
-        <translation>Eesti</translation>
-    </message>
-    <message>
-        <source>Latvian</source>
-        <translation>Läti</translation>
+        <source>Croatian</source>
+        <translation>Horvaadi</translation>
     </message>
     <message>
         <source>Lithuanian</source>
         <translation>Leedu</translation>
     </message>
     <message>
-        <source>Croatian</source>
-        <translation>Horvaadi</translation>
+        <source>Latvian</source>
+        <translation>Läti</translation>
     </message>
     <message>
         <source>Slovenian</source>
@@ -6152,10 +6295,6 @@ Ei: QZ lülitab sisse sätte „Ilma ratta läbimõõdu protokollita“ (Sätted
     <message>
         <source>Changed settings</source>
         <translation>Muudetud sätted</translation>
-    </message>
-    <message>
-        <source>Open</source>
-        <translation type="vanished">Ava</translation>
     </message>
     <message>
         <source>General Options</source>
@@ -6404,6 +6543,10 @@ Ei: QZ lülitab sisse sätte „Ilma ratta läbimõõdu protokollita“ (Sätted
     <message>
         <source>Disabled</source>
         <translation>Väljas</translation>
+    </message>
+    <message>
+        <source>Estonian</source>
+        <translation>Eesti</translation>
     </message>
     <message>
         <source>Elevation</source>
@@ -6720,6 +6863,22 @@ Ei: QZ lülitab sisse sätte „Ilma ratta läbimõõdu protokollita“ (Sätted
     <message>
         <source>Applies an offset to the gears. Default is 0.</source>
         <translation>Lisab käikudele nihke. Vaikimisi: 0.</translation>
+    </message>
+    <message>
+        <source>Gears Max:</source>
+        <translation>Käikude maksimum:</translation>
+    </message>
+    <message>
+        <source>Maximum gear value allowed. Default is 999.</source>
+        <translation>Suurim lubatud käigu väärtus. Vaikimisi: 999.</translation>
+    </message>
+    <message>
+        <source>Gears Min:</source>
+        <translation>Käikude miinimum:</translation>
+    </message>
+    <message>
+        <source>Minimum gear value allowed. Default is -999.</source>
+        <translation>Väikseim lubatud käigu väärtus. Vaikimisi: -999.</translation>
     </message>
     <message>
         <source>Automatic Virtual Shifting</source>
@@ -8747,6 +8906,14 @@ Sisestage see allpool:</translation>
         <translation>Sõudeergomeetri valikud</translation>
     </message>
     <message>
+        <source>DKN H2O AR (TC174, experimental)</source>
+        <translation>DKN H2O AR (TC174, katseline)</translation>
+    </message>
+    <message>
+        <source>Only for the legacy DKN TC174 rower. Set FTMS Bike and FTMS Rower to Disabled and restart QZ. Diagnostic read-only support.</source>
+        <translation>Ainult vanemale DKN TC174 sõudeergomeetrile. Määrake „FTMS-velotrenažöör“ ja „FTMS-sõudeergomeeter“ väärtuseks „Väljas“ ning taaskäivitage QZ. Diagnostiline tugi ainult lugemiseks.</translation>
+    </message>
+    <message>
         <source>PM3, PM4 Options</source>
         <translation>PM3, PM4 valikud</translation>
     </message>
@@ -8757,6 +8924,18 @@ Sisestage see allpool:</translation>
     <message>
         <source>Allows you to force QZ to connect to your FTMS Rower. If you are in doubt, leave this Disabled and send an email to the QZ support. Default is “Disabled.”</source>
         <translation>Võimaldab sundida QZ-d ühenduma teie FTMS-sõudeergomeetriga. Kui te pole kindel, jätke see väljalülitatuks ja saatke e-kiri QZ kasutajatoele. Vaikimisi: „Väljas“.</translation>
+    </message>
+    <message>
+        <source>Choose your rower here if QZ doesn&apos;t connect to it or shows no data, but it works as an FTMS rower in other apps (for example, Kinomap). If QZ already shows your data, leave this Disabled. Default is “Disabled.”</source>
+        <translation>Valige siin oma sõudeergomeeter, kui QZ ei ühendu sellega või ei näita andmeid, kuid see töötab teistes rakendustes (näiteks Kinomap) FTMS-sõudeergomeetrina. Kui QZ juba näitab teie andmeid, jätke valikuks „Väljas“. Vaikimisi: „Väljas“.</translation>
+    </message>
+    <message>
+        <source>FitShow Rower</source>
+        <translation>FitShow sõudeergomeeter</translation>
+    </message>
+    <message>
+        <source>Use the proprietary FitShow rower protocol for devices whose name starts with FS-. This takes precedence over other FS- device options.</source>
+        <translation>Kasutab FitShow omaprotokolli sõudeergomeetritele, mille nimi algab FS-. See on muude FS-seadmete valikute suhtes ülimuslik.</translation>
     </message>
     <message>
         <source>WaterRower USB</source>
@@ -10082,6 +10261,210 @@ Vaikimisi: A = -0.96, B = 1.33</translation>
         <source>Treadmills whose console does not report calories. Calories come from belt speed, incline and your weight, height, age and sex, using a walking model below your walk-to-run speed (set by your height) and a running model above it. Turn off to use the power-based value instead. A console that reports calories, an external power sensor (Stryd etc.), and Calculate Calories from Heart Rate when it is on, still take priority.</source>
         <translation>Jooksulintidele, mille konsool ei edasta kaloreid. Kalorid arvutatakse lindi kiiruse, kalde ning teie kaalu, pikkuse, vanuse ja soo järgi: allpool kõnnist jooksule ülemineku kiirust (sõltub teie pikkusest) kasutatakse kõnnimudelit ja sellest ülalpool jooksumudelit. Lülitage välja, et kasutada hoopis võimsusepõhist väärtust. Kaloreid edastav konsool, väline võimsusandur (Stryd jne) ja sisselülitatud säte „Arvuta kalorid pulsi järgi“ on endiselt eelistatud.</translation>
     </message>
+    <message>
+        <source>Trixter X-Dream Bike Options (Windows/Linux only)</source>
+        <translation>Trixter X-Dream (Windows/Linux)</translation>
+    </message>
+    <message>
+        <source>Trixter X-Dream Bike Enabled</source>
+        <translation>Trixter X-Dreami velotrenažöör sees</translation>
+    </message>
+    <message>
+        <source>Use this to enable or disable detection of the Trixter X-Dream Bike. Not supported in iOS.</source>
+        <translation>Lülitab Trixter X-Dreami velotrenažööri tuvastamise sisse või välja. iOS-is ei toetata.</translation>
+    </message>
+    <message>
+        <source>Initial connection timeout (ms)</source>
+        <translation>Esmaühenduse ajalõpp (ms)</translation>
+    </message>
+    <message>
+        <source>The number of milliseconds the app will wait for data from the bike when searching a port.</source>
+        <translation>Mitu millisekundit rakendus ootab pordi otsimisel velotrenažöörilt andmeid.</translation>
+    </message>
+    <message>
+        <source>The number of milliseconds the app will wait for data from the bike when searching a port : </source>
+        <translation>Mitu millisekundit rakendus ootab pordi otsimisel velotrenažöörilt andmeid : </translation>
+    </message>
+    <message>
+        <source>Heart Rate Signal Enabled</source>
+        <translation>Pulsisignaal sees</translation>
+    </message>
+    <message>
+        <source>Use this to enable or disable the heart rate signal.</source>
+        <translation>Lülitab pulsisignaali sisse või välja.</translation>
+    </message>
+    <message>
+        <source>Steering Enabled</source>
+        <translation>Roolimine sees</translation>
+    </message>
+    <message>
+        <source>Use this to enable or disable steering.</source>
+        <translation>Lülitab roolimise sisse või välja.</translation>
+    </message>
+    <message>
+        <source>Steering Calibration (Use values from Steering Tile with default calibration)</source>
+        <translation>Roolimise kalibreerimine (kasutage vaikekalibreeringuga paani „Roolinurk“ väärtusi)</translation>
+    </message>
+    <message>
+        <source>Unadjusted steering angle that is 100% left.</source>
+        <translation>Kalibreerimata roolinurk, mis vastab 100% vasakule.</translation>
+    </message>
+    <message>
+        <source>Unadjusted steering angle that is 100% left : </source>
+        <translation>Kalibreerimata roolinurk, mis vastab 100% vasakule : </translation>
+    </message>
+    <message>
+        <source>Leftmost unadjusted steering angle to be mapped to 0 degrees.</source>
+        <translation>Kõige vasakpoolsem kalibreerimata roolinurk, mis peab vastama 0 kraadile.</translation>
+    </message>
+    <message>
+        <source>Leftmost unadjusted steering angle to be mapped to 0 degrees : </source>
+        <translation>Kõige vasakpoolsem kalibreerimata roolinurk, mis peab vastama 0 kraadile : </translation>
+    </message>
+    <message>
+        <source>Rightmost unadjusted steering angle to be mapped to 0 degrees.</source>
+        <translation>Kõige parempoolsem kalibreerimata roolinurk, mis peab vastama 0 kraadile.</translation>
+    </message>
+    <message>
+        <source>Rightmost unadjusted steering angle to be mapped to 0 degrees : </source>
+        <translation>Kõige parempoolsem kalibreerimata roolinurk, mis peab vastama 0 kraadile : </translation>
+    </message>
+    <message>
+        <source>Unadjusted steering angle that is 100% right.</source>
+        <translation>Kalibreerimata roolinurk, mis vastab 100% paremale.</translation>
+    </message>
+    <message>
+        <source>Unadjusted steering angle that is 100% right : </source>
+        <translation>Kalibreerimata roolinurk, mis vastab 100% paremale : </translation>
+    </message>
+    <message>
+        <source>Virtual Gearing Profile</source>
+        <translation>Virtuaalsete käikude profiil</translation>
+    </message>
+    <message>
+        <source>Mixed Terrain (1×24)</source>
+        <translation>Vahelduv maastik (1×24)</translation>
+    </message>
+    <message>
+        <source>Flat</source>
+        <translation>Tasane maa</translation>
+    </message>
+    <message>
+        <source>All-Arounder</source>
+        <translation>Universaalne</translation>
+    </message>
+    <message>
+        <source>Climbing</source>
+        <translation>Tõusud</translation>
+    </message>
+    <message>
+        <source>Select the same sequential gearing profile as in Rouvy.</source>
+        <translation>Valige sama järjestikuse käiguvahetuse profiil nagu Rouvys.</translation>
+    </message>
+    <message>
+        <source>Use Zwift Right Controller Only</source>
+        <translation>Kasuta ainult Zwifti paremat juhtpulti</translation>
+    </message>
+    <message>
+        <source>Doesn&apos;t require a Zwift unlock.</source>
+        <translation>Ei nõua Zwifti lahtilukustamist.</translation>
+    </message>
+    <message>
+        <source>Wear OS Watch Heart Rate Sleeps Between Workouts</source>
+        <translation>Wear OS-i kella pulsimõõtmine puhkab treeningute vahel</translation>
+    </message>
+    <message>
+        <source>With the QZ app on a Wear OS watch, the watch measures heart rate only during a workout and sleeps in between, which saves its battery. Turn off to keep it measuring whenever QZ is open on the phone, for example for workouts where the equipment reports no speed or cadence.</source>
+        <translation>Kui Wear OS-i kellas on QZ rakendus, mõõdab kell pulssi ainult treeningu ajal ja puhkab vahepeal, mis säästab akut. Lülitage välja, et kell mõõdaks alati, kui QZ on telefonis avatud, näiteks treeningutel, kus seade ei edasta kiirust ega kadentsi.</translation>
+    </message>
+    <message>
+        <source>Shimano Di2 Options</source>
+        <translation>Shimano Di2 valikud</translation>
+    </message>
+    <message>
+        <source>Shimano Di2 (D-FLY)</source>
+        <translation>Shimano Di2 (D-FLY)</translation>
+    </message>
+    <message>
+        <source>Use your Di2 hood buttons to change gears on QZ. In E-TUBE Project, assign one button to D-FLY Ch1 (gear up) and one to D-FLY Ch2 (gear down), then close E-TUBE so the derailleur is free to connect.</source>
+        <translation>Vahetage QZ-s käike Di2 pidurikäepideme nuppudega. Määrake E-TUBE Projectis üks nupp kanalile D-FLY Ch1 (kõrgem käik) ja teine kanalile D-FLY Ch2 (madalam käik), seejärel sulgege E-TUBE, et käiguvahetaja saaks ühenduda.</translation>
+    </message>
+    <message>
+        <source>Swap Ch1 / Ch2</source>
+        <translation>Vaheta Ch1 / Ch2</translation>
+    </message>
+    <message>
+        <source>Ch1 becomes gear down and Ch2 gear up.</source>
+        <translation>Ch1 vahetab madalama ja Ch2 kõrgema käigu peale.</translation>
+    </message>
+    <message>
+        <source>ProForm/NordicTrack Generic (Experimental)</source>
+        <translation>ProForm/NordicTrack üldine (katseline)</translation>
+    </message>
+    <message>
+        <source>Experimental BLE protocol. Restart QZ. For first testing stand beside the belt, attach the safety key and use the physical STOP button if communication fails.</source>
+        <translation>Katseline BLE-protokoll. Taaskäivitage QZ. Esimese katsetuse ajal seiske lindi kõrval, kinnitage turvavõti ja kui side katkeb, kasutage füüsilist STOP-nuppu.</translation>
+    </message>
+    <message>
+        <source>Bike Calories from Cycling Model</source>
+        <translation>Velotrenažööri kalorid rattasõidumudelist</translation>
+    </message>
+    <message>
+        <source>Use the ACSM cycling model to estimate calories from power and body weight. Turn off to use the legacy formula. Calories reported by the bike and heart rate calories when enabled still take priority.</source>
+        <translation>Hindab kaloreid võimsuse ja kehakaalu järgi ACSM-i rattasõidumudeliga. Lülitage välja, et kasutada vana valemit. Velotrenažööri edastatud kalorid ja sisselülitatud pulsipõhised kalorid on endiselt eelistatud.</translation>
+    </message>
+    <message>
+        <source>Native iOS Workout Session (Experimental)</source>
+        <translation>iOS-i oma treeningseanss (katseline)</translation>
+    </message>
+    <message>
+        <source>Receive heart rate from supported AirPods or other HealthKit sources even when the iPhone screen is off or locked. Requires iOS 26 or newer. If prompted, allow access to workout data while locked. Default is off. Restart QZ after changing this setting.</source>
+        <translation>Saate pulsiandmeid toetatud AirPodsidest või muudest HealthKiti allikatest isegi siis, kui iPhone&apos;i ekraan on väljas või lukus. Nõuab iOS 26 või uuemat. Kui küsitakse, lubage juurdepääs treeninguandmetele ka lukustatud seadmes. Vaikimisi: väljas. Pärast selle sätte muutmist taaskäivitage QZ.</translation>
+    </message>
+    <message>
+        <source>Speed Sensor Options</source>
+        <translation>Kiirusanduri valikud</translation>
+    </message>
+    <message>
+        <source>Speed Sensor as a Bike</source>
+        <translation>Kiirusandur velotrenažöörina</translation>
+    </message>
+    <message>
+        <source>Use wheel speed as the primary bike speed and estimate watts from it. A separate cadence sensor can remain connected as an accessory. Default is off.</source>
+        <translation>Kasutab ratta kiirust velotrenažööri põhikiirusena ja hindab selle järgi võimsust. Eraldi kadentsiandur võib jääda lisaseadmena ühendatuks. Vaikimisi: väljas.</translation>
+    </message>
+    <message>
+        <source>Speed Sensor:</source>
+        <translation>Kiirusandur:</translation>
+    </message>
+    <message>
+        <source>Select the Bluetooth CSC speed sensor mounted on the wheel. The wheel circumference is taken from the Gear settings. The watt value is an estimate and should be validated on the trainer.</source>
+        <translation>Valige rattale paigaldatud Bluetooth CSC kiirusandur. Ratta ümbermõõt võetakse käikude sätetest. Võimsuse väärtus on hinnang, mida tuleks trenažööril kontrollida.</translation>
+    </message>
+    <message>
+        <source>External Power Meter ERG Bias Compensation</source>
+        <translation>ERG-i nihke kompenseerimine välise võimsusmõõturiga</translation>
+    </message>
+    <message>
+        <source>For bikes with native ERG and an external power meter, compensate the difference between trainer and power meter readings. The Up and Down Watt Filters limit the correction in each direction. Default is off (legacy compensation).</source>
+        <translation>Sisseehitatud ERG-ga velotrenažööridel, millel on väline võimsusmõõtur, kompenseeritakse trenažööri ja võimsusmõõturi näitude erinevus. Ülemine ja alumine võimsusfilter piiravad korrektsiooni kummaski suunas. Vaikimisi: väljas (vana kompenseerimisviis).</translation>
+    </message>
+    <message>
+        <source>Volava USB Bike Options</source>
+        <translation>Volava USB-velotrenažööri valikud</translation>
+    </message>
+    <message>
+        <source>ADC at minimum resistance:</source>
+        <translation>ADC väikseima takistuse juures:</translation>
+    </message>
+    <message>
+        <source>ADC at maximum resistance:</source>
+        <translation>ADC suurima takistuse juures:</translation>
+    </message>
+    <message>
+        <source>Nordictrack T Series 8</source>
+        <translation>Nordictrack T Series 8</translation>
+    </message>
 </context>
 <context>
     <name>settings-shortcuts</name>
@@ -10579,6 +10962,22 @@ Vaikimisi: A = -0.96, B = 1.33</translation>
         <translation>Paanide valikud</translation>
     </message>
     <message>
+        <source>Steering Big Buttons</source>
+        <translation>Suured roolimisnupud</translation>
+    </message>
+    <message>
+        <source>Shows left and right steering buttons on the dashboard for connected apps. Restart QZ to enable the virtual Bluetooth steering service for Zwift.</source>
+        <translation>Näitab põhikuval ühendatud rakenduste jaoks vasaku ja parema roolimise nuppu. Zwifti virtuaalse Bluetooth-roolimisteenuse sisselülitamiseks taaskäivitage QZ.</translation>
+    </message>
+    <message>
+        <source>Navigation Big Buttons</source>
+        <translation>Suured navigeerimisnupud</translation>
+    </message>
+    <message>
+        <source>Shows left and right navigation buttons for OpenBikeControl apps such as MyWhoosh. These buttons select directions rather than steer the bike.</source>
+        <translation>Näitab vasaku ja parema navigeerimise nuppu OpenBikeControli rakendustele, näiteks MyWhoosh. Need nupud valivad suunda, mitte ei rooli ratast.</translation>
+    </message>
+    <message>
         <source>Stroke Length</source>
         <translation>Tõmbe pikkus</translation>
     </message>
@@ -10907,6 +11306,26 @@ Vaikimisi: A = -0.96, B = 1.33</translation>
         <translation>Paan-nupp, mis katab treeningu ajal QZ musta kihiga, OLED-ekraanidele. Eemaldamiseks vajutage ja hoidke ükskõik kus 1.5 sekundit; see kaob ka „Peata“ vajutamisel ja treeningprogrammi lõpus.</translation>
     </message>
     <message>
+        <source>Preset Speed 6</source>
+        <translation>Eelseadist. kiirus 6</translation>
+    </message>
+    <message>
+        <source>Preset Speed 7</source>
+        <translation>Eelseadist. kiirus 7</translation>
+    </message>
+    <message>
+        <source>Preset Speed 8</source>
+        <translation>Eelseadist. kiirus 8</translation>
+    </message>
+    <message>
+        <source>Preset Speed 9</source>
+        <translation>Eelseadist. kiirus 9</translation>
+    </message>
+    <message>
+        <source>Preset Speed 10</source>
+        <translation>Eelseadist. kiirus 10</translation>
+    </message>
+    <message>
         <source>Pace (Bike)</source>
         <translation>Tempo (ratas)</translation>
     </message>
@@ -10933,6 +11352,18 @@ Vaikimisi: A = -0.96, B = 1.33</translation>
     <message>
         <source>Off</source>
         <translation>Väljas</translation>
+    </message>
+    <message>
+        <source>Peloton Rowing Pace Level</source>
+        <translation>Pelotoni sõudmise tempotase</translation>
+    </message>
+    <message>
+        <source>Adjust the Peloton rowing pace level during a workout.</source>
+        <translation>Reguleeri treeningu ajal Pelotoni sõudmise tempotaset.</translation>
+    </message>
+    <message>
+        <source>order index:</source>
+        <translation>Järjestusindeks:</translation>
     </message>
 </context>
 <context>

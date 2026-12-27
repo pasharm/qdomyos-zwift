@@ -126,12 +126,52 @@
 <context>
     <name>ConsoleTypeHint</name>
     <message>
+        <source>QZ found %1 but doesn&apos;t know it. What is it?</source>
+        <translation>QZ atrada %1, bet šo trenažieri nepazīst. Kas tas ir?</translation>
+    </message>
+    <message>
+        <source>Your choice opens the setting to turn on. QZ changes nothing by itself.</source>
+        <translation>Jūsu izvēle atver iestatījumu, kas jāieslēdz. QZ pats neko nemaina.</translation>
+    </message>
+    <message>
+        <source>%1 is connected but sends no data. If you are already exercising, what is it?</source>
+        <translation>%1 ir savienots, bet nesūta datus. Ja jau trenējaties, kas tas ir par trenažieri?</translation>
+    </message>
+    <message>
+        <source>%1 works with QZ now. Send the debug log, so that QZ connects it by itself for everyone?</source>
+        <translation>%1 tagad darbojas ar QZ. Vai nosūtīt atkļūdošanas žurnālu, lai QZ visiem ar šo trenažieri savienotos automātiski?</translation>
+    </message>
+    <message>
+        <source>You see the email before it is sent.</source>
+        <translation>E-pastu redzēsiet pirms nosūtīšanas.</translation>
+    </message>
+    <message>
+        <source>Send log</source>
+        <translation>Sūtīt žurnālu</translation>
+    </message>
+    <message>
+        <source>Treadmill</source>
+        <translation>Skrejceliņš</translation>
+    </message>
+    <message>
+        <source>Rower</source>
+        <translation>Airēšanas trenažieris</translation>
+    </message>
+    <message>
+        <source>Help</source>
+        <translation>Palīdzība</translation>
+    </message>
+    <message>
         <source>%1 says it is a bike or an elliptical, not a treadmill. Which one is it?</source>
         <translation>%1 ziņo, ka tas ir velotrenažieris vai eliptiskais trenažieris, nevis skrejceliņš. Kurš no tiem tas ir?</translation>
     </message>
     <message>
         <source>%1 says it is a bike, not a treadmill.</source>
         <translation>%1 ziņo, ka tas ir velotrenažieris, nevis skrejceliņš.</translation>
+    </message>
+    <message>
+        <source>%1 sends bike data, not treadmill data. If it is a bike, choose it in FTMS Bike.</source>
+        <translation>%1 sūta velotrenažiera, nevis skrejceliņa datus. Ja tas ir velotrenažieris, izvēlieties to iestatījumā „FTMS velotrenažieris”.</translation>
     </message>
     <message>
         <source>No data with Bike? Then try Toorx FTMS Bike.</source>
@@ -378,7 +418,6 @@
     </message>
     <message>
         <source>d MMMM yyyy</source>
-        <extracomment>The same with the year</extracomment>
         <translation>yyyy. &apos;gada&apos; d. MMMM</translation>
     </message>
     <message>
@@ -402,6 +441,37 @@
         <source>Remove %1 from the list</source>
         <extracomment>%1: the name of a device</extracomment>
         <translation>Noņemt %1 no saraksta</translation>
+    </message>
+</context>
+<context>
+    <name>DeviceComboBox</name>
+    <message>
+        <source>recognized as a bike</source>
+        <translation>atpazīts kā velotrenažieris</translation>
+    </message>
+    <message>
+        <source>recognized as a treadmill</source>
+        <translation>atpazīts kā skrejceliņš</translation>
+    </message>
+    <message>
+        <source>recognized as an elliptical</source>
+        <translation>atpazīts kā eliptiskais trenažieris</translation>
+    </message>
+    <message>
+        <source>recognized as a rower</source>
+        <translation>atpazīts kā airēšanas trenažieris</translation>
+    </message>
+    <message>
+        <source>recognized as a stair climber</source>
+        <translation>atpazīts kā kāpņu trenažieris</translation>
+    </message>
+    <message>
+        <source>recognized as a jump rope</source>
+        <translation>atpazīts kā lecamaukla</translation>
+    </message>
+    <message>
+        <source>All other Bluetooth devices found</source>
+        <translation>Visas pārējās atrastās Bluetooth ierīces</translation>
     </message>
 </context>
 <context>
@@ -1587,6 +1657,14 @@ Vai vēlaties atjaunināt QZ iestatījumus?</translation>
         <source>Coach S connected!</source>
         <translation>Coach S savienots!</translation>
     </message>
+    <message>
+        <source>Shimano Di2 Connected!</source>
+        <translation>Shimano Di2 savienots!</translation>
+    </message>
+    <message>
+        <source>Kingsmith treadmill Bluetooth service unavailable. Retrying connection; if the problem persists, restart the treadmill.</source>
+        <translation>Kingsmith skrejceliņa Bluetooth pakalpojums nav pieejams. Mēģina savienot vēlreiz; ja problēma atkārtojas, restartējiet skrejceliņu.</translation>
+    </message>
 </context>
 <context>
     <name>QPlatformTheme</name>
@@ -1916,6 +1994,10 @@ Vai vēlaties atjaunināt QZ iestatījumus?</translation>
         <source>Other folders</source>
         <translation>Citas mapes</translation>
     </message>
+    <message>
+        <source>Training programs</source>
+        <translation>Treniņu programmas</translation>
+    </message>
 </context>
 <context>
     <name>TrainingProgramsListJS</name>
@@ -1986,6 +2068,10 @@ Vai vēlaties atjaunināt QZ iestatījumus?</translation>
     <message>
         <source>Start Workout</source>
         <translation>Sākt treniņu</translation>
+    </message>
+    <message>
+        <source>Training programs</source>
+        <translation>Treniņu programmas</translation>
     </message>
 </context>
 <context>
@@ -3249,6 +3335,10 @@ Vai vēlaties atjaunināt QZ iestatījumus?</translation>
         <extracomment>The title of the page with the list of training programs: a screen reader says it as the name of the page.</extracomment>
         <translation>Treniņu programmas</translation>
     </message>
+    <message>
+        <source>Total Elevation Gain</source>
+        <translation>Kopējais kāpums</translation>
+    </message>
 </context>
 <context>
     <name>Wizard</name>
@@ -4341,6 +4431,22 @@ Tālākie jautājumi palīdzēs pielāgot QZ jūsu aprīkojumam un mērķiem.</t
         <translation>Pārnesums -</translation>
     </message>
     <message>
+        <source>Steer Left</source>
+        <translation>Stūrēt pa kreisi</translation>
+    </message>
+    <message>
+        <source>Steer Right</source>
+        <translation>Stūrēt pa labi</translation>
+    </message>
+    <message>
+        <source>Nav Left</source>
+        <translation>Navigēt pa kreisi</translation>
+    </message>
+    <message>
+        <source>Nav Right</source>
+        <translation>Navigēt pa labi</translation>
+    </message>
+    <message>
         <source>Cruise</source>
         <translation>Vienmērīgi</translation>
     </message>
@@ -5263,9 +5369,25 @@ un restartējiet QZ</translation>
         <translation>Bluetooth ir izslēgts</translation>
     </message>
     <message>
+        <source>The workout was opened but could not be saved.</source>
+        <translation>Treniņš tika atvērts, bet to neizdevās saglabāt.</translation>
+    </message>
+    <message>
+        <source>This workout sport does not match the connected device.</source>
+        <translation>Šī treniņa sporta veids neatbilst savienotajai ierīcei.</translation>
+    </message>
+    <message>
         <source>BLACK SCREEN</source>
         <extracomment>Button tile on the home page: covers QZ with a black layer during a workout (OLED screens); press and hold anywhere to remove it</extracomment>
         <translation>MELNS EKRĀNS</translation>
+    </message>
+    <message>
+        <source>Pace Level</source>
+        <translation>Tempa līmenis</translation>
+    </message>
+    <message>
+        <source>Cadence (spm)</source>
+        <translation>Kadence (soļi/min)</translation>
     </message>
 </context>
 <context>
@@ -5323,10 +5445,6 @@ restartējiet lietotni.</translation>
     <message>
         <source>QZ found the nearby Bluetooth trainers. Choose the machine you want to use for this session.</source>
         <translation>QZ atrada tuvumā esošos Bluetooth trenažierus. Izvēlieties trenažieri, ko vēlaties izmantot šajā sesijā.</translation>
-    </message>
-    <message>
-        <source>Disabled</source>
-        <translation type="vanished">Izslēgts</translation>
     </message>
     <message>
         <source>Select a device</source>
@@ -5551,6 +5669,16 @@ Nākamajā logā atļaujiet piekļuvi QZ mapei.</translation>
 No: QZ keeps it as a treadmill and won&apos;t ask again (a bike can still be set by hand: &quot;Fit Plus Bike&quot; in Fitplus Bike Options).</source>
         <translation>Jā: QZ ieslēdz „Velotrenažieris Fit Plus” un aizveras; atveriet to vēlreiz, lai savienotos ar ierīci kā ar velotrenažieri.
 Nē: QZ to arī turpmāk uzskatīs par skrejceliņu un vairs nejautās (velotrenažieri joprojām var iestatīt manuāli: „Velotrenažieris Fit Plus” sadaļā „Velotrenažiera Fitplus opcijas”).</translation>
+    </message>
+    <message>
+        <source>This FitShow device looks like a rower. Is it a rower?</source>
+        <translation>Šī FitShow ierīce izskatās pēc airēšanas trenažiera. Vai tas ir airēšanas trenažieris?</translation>
+    </message>
+    <message>
+        <source>Yes: QZ enables &quot;FitShow Rower&quot; and closes, open it again to connect to it as a rower.
+No: QZ keeps it as a treadmill and won&apos;t ask again (a rower can still be set by hand: &quot;FitShow Rower&quot; in Rower Options).</source>
+        <translation>Jā: QZ ieslēdz „FitShow airēšanas trenažieris” un aizveras; atveriet to vēlreiz, lai savienotos ar ierīci kā ar airēšanas trenažieri.
+Nē: QZ to arī turpmāk uzskatīs par skrejceliņu un vairs nejautās (airēšanas trenažieri joprojām var iestatīt manuāli: „FitShow airēšanas trenažieris” sadaļā „Airēšanas trenažiera opcijas”).</translation>
     </message>
     <message>
         <source>Back</source>
@@ -5848,6 +5976,14 @@ Nē: QZ ieslēdz „Protokols bez riteņa diametra” (Iestatījumi &gt; Velotre
         <source>Black screen</source>
         <translation>Melns ekrāns</translation>
     </message>
+    <message>
+        <source>Build %1 · %2 UTC</source>
+        <translation>Būvējums %1 · %2 UTC</translation>
+    </message>
+    <message>
+        <source>Build %1 UTC</source>
+        <translation>Būvējums %1 UTC</translation>
+    </message>
 </context>
 <context>
     <name>peloton</name>
@@ -5957,6 +6093,17 @@ Nē: QZ ieslēdz „Protokols bez riteņa diametra” (Iestatījumi &gt; Velotre
     <message>
         <source>Restore files</source>
         <translation>Atjaunot failus</translation>
+    </message>
+</context>
+<context>
+    <name>proformtreadmill</name>
+    <message>
+        <source>FitPro generic communication failed. Use the treadmill&apos;s physical STOP button.</source>
+        <translation>FitPro vispārējā saziņa neizdevās. Izmantojiet skrejceliņa fizisko pogu STOP.</translation>
+    </message>
+    <message>
+        <source>FitPro remote control rejected. Use the treadmill console.</source>
+        <translation>FitPro tālvadība noraidīta. Izmantojiet skrejceliņa konsoli.</translation>
     </message>
 </context>
 <context>
@@ -6090,20 +6237,12 @@ Nē: QZ ieslēdz „Protokols bez riteņa diametra” (Iestatījumi &gt; Velotre
         <translation>Katalāņu</translation>
     </message>
     <message>
-        <source>Estonian</source>
-        <translation>Igauņu</translation>
-    </message>
-    <message>
-        <source>Latvian</source>
-        <translation>Latviešu</translation>
+        <source>Croatian</source>
+        <translation>Horvātu</translation>
     </message>
     <message>
         <source>Lithuanian</source>
         <translation>Lietuviešu</translation>
-    </message>
-    <message>
-        <source>Croatian</source>
-        <translation>Horvātu</translation>
     </message>
     <message>
         <source>Slovenian</source>
@@ -6152,10 +6291,6 @@ Nē: QZ ieslēdz „Protokols bez riteņa diametra” (Iestatījumi &gt; Velotre
     <message>
         <source>Changed settings</source>
         <translation>Mainītie iestatījumi</translation>
-    </message>
-    <message>
-        <source>Open</source>
-        <translation type="vanished">Atvērt</translation>
     </message>
     <message>
         <source>General Options</source>
@@ -6404,6 +6539,14 @@ Nē: QZ ieslēdz „Protokols bez riteņa diametra” (Iestatījumi &gt; Velotre
     <message>
         <source>Disabled</source>
         <translation>Izslēgts</translation>
+    </message>
+    <message>
+        <source>Estonian</source>
+        <translation>Igauņu</translation>
+    </message>
+    <message>
+        <source>Latvian</source>
+        <translation>Latviešu</translation>
     </message>
     <message>
         <source>Elevation</source>
@@ -6720,6 +6863,22 @@ Nē: QZ ieslēdz „Protokols bez riteņa diametra” (Iestatījumi &gt; Velotre
     <message>
         <source>Applies an offset to the gears. Default is 0.</source>
         <translation>Piemēro pārnesumiem nobīdi. Pēc noklusējuma: 0.</translation>
+    </message>
+    <message>
+        <source>Gears Max:</source>
+        <translation>Lielākais pārnesums:</translation>
+    </message>
+    <message>
+        <source>Maximum gear value allowed. Default is 999.</source>
+        <translation>Lielākā atļautā pārnesuma vērtība. Pēc noklusējuma: 999.</translation>
+    </message>
+    <message>
+        <source>Gears Min:</source>
+        <translation>Mazākais pārnesums:</translation>
+    </message>
+    <message>
+        <source>Minimum gear value allowed. Default is -999.</source>
+        <translation>Mazākā atļautā pārnesuma vērtība. Pēc noklusējuma: -999.</translation>
     </message>
     <message>
         <source>Automatic Virtual Shifting</source>
@@ -8747,6 +8906,14 @@ Ievadiet to zemāk:</translation>
         <translation>Airēšanas trenažiera opcijas</translation>
     </message>
     <message>
+        <source>DKN H2O AR (TC174, experimental)</source>
+        <translation>DKN H2O AR (TC174, eksperimentāli)</translation>
+    </message>
+    <message>
+        <source>Only for the legacy DKN TC174 rower. Set FTMS Bike and FTMS Rower to Disabled and restart QZ. Diagnostic read-only support.</source>
+        <translation>Tikai vecajam DKN TC174 airēšanas trenažierim. Iestatiet „FTMS velotrenažieris” un „FTMS airēšanas trenažieris” uz „Izslēgts” un restartējiet QZ. Atbalsts ir diagnostisks, tikai lasīšanai.</translation>
+    </message>
+    <message>
         <source>PM3, PM4 Options</source>
         <translation>PM3, PM4 opcijas</translation>
     </message>
@@ -8757,6 +8924,18 @@ Ievadiet to zemāk:</translation>
     <message>
         <source>Allows you to force QZ to connect to your FTMS Rower. If you are in doubt, leave this Disabled and send an email to the QZ support. Default is “Disabled.”</source>
         <translation>Ļauj likt QZ pievienoties jūsu FTMS airēšanas trenažierim. Ja neesat drošs, atstājiet „Izslēgts” un nosūtiet e-pastu QZ atbalstam. Pēc noklusējuma: „Izslēgts”.</translation>
+    </message>
+    <message>
+        <source>Choose your rower here if QZ doesn&apos;t connect to it or shows no data, but it works as an FTMS rower in other apps (for example, Kinomap). If QZ already shows your data, leave this Disabled. Default is “Disabled.”</source>
+        <translation>Izvēlieties šeit savu airēšanas trenažieri, ja QZ ar to nesavienojas vai nerāda datus, bet citās lietotnēs (piemēram, Kinomap) tas darbojas kā FTMS airēšanas trenažieris. Ja QZ jau rāda jūsu datus, atstājiet „Izslēgts”. Pēc noklusējuma: „Izslēgts”.</translation>
+    </message>
+    <message>
+        <source>FitShow Rower</source>
+        <translation>FitShow airēšanas trenažieris</translation>
+    </message>
+    <message>
+        <source>Use the proprietary FitShow rower protocol for devices whose name starts with FS-. This takes precedence over other FS- device options.</source>
+        <translation>Izmantojiet FitShow airēšanas trenažieru patentēto protokolu ierīcēm, kuru nosaukums sākas ar FS-. Tam ir priekšroka pār citām FS- ierīču opcijām.</translation>
     </message>
     <message>
         <source>WaterRower USB</source>
@@ -10082,6 +10261,210 @@ Pēc noklusējuma: A = -0.96, B = 1.33</translation>
         <source>Treadmills whose console does not report calories. Calories come from belt speed, incline and your weight, height, age and sex, using a walking model below your walk-to-run speed (set by your height) and a running model above it. Turn off to use the power-based value instead. A console that reports calories, an external power sensor (Stryd etc.), and Calculate Calories from Heart Rate when it is on, still take priority.</source>
         <translation>Skrejceliņiem, kuru konsole neziņo kalorijas. Kalorijas rēķina pēc lentes ātruma, slīpuma un jūsu svara, auguma, vecuma un dzimuma: zem ātruma, pie kura no iešanas pārejat uz skriešanu (to nosaka jūsu augums), izmanto iešanas modeli, virs tā – skriešanas modeli. Izslēdziet, lai izmantotu pēc jaudas rēķinātu vērtību. Priekšroka joprojām ir konsolei, kas ziņo kalorijas, ārējam jaudas sensoram (Stryd u. c.) un iestatījumam „Rēķināt kalorijas pēc pulsa”, ja tas ieslēgts.</translation>
     </message>
+    <message>
+        <source>Trixter X-Dream Bike Options (Windows/Linux only)</source>
+        <translation>Trixter X-Dream Bike (Windows/Linux)</translation>
+    </message>
+    <message>
+        <source>Trixter X-Dream Bike Enabled</source>
+        <translation>Trixter X-Dream Bike ieslēgts</translation>
+    </message>
+    <message>
+        <source>Use this to enable or disable detection of the Trixter X-Dream Bike. Not supported in iOS.</source>
+        <translation>Ar šo ieslēdz vai izslēdz Trixter X-Dream Bike atpazīšanu. iOS to neatbalsta.</translation>
+    </message>
+    <message>
+        <source>Initial connection timeout (ms)</source>
+        <translation>Sākotnējā savienojuma noildze (ms)</translation>
+    </message>
+    <message>
+        <source>The number of milliseconds the app will wait for data from the bike when searching a port.</source>
+        <translation>Cik milisekundes lietotne gaidīs datus no velotrenažiera, meklējot portu.</translation>
+    </message>
+    <message>
+        <source>The number of milliseconds the app will wait for data from the bike when searching a port : </source>
+        <translation>Cik milisekundes lietotne gaidīs datus no velotrenažiera, meklējot portu : </translation>
+    </message>
+    <message>
+        <source>Heart Rate Signal Enabled</source>
+        <translation>Pulsa signāls ieslēgts</translation>
+    </message>
+    <message>
+        <source>Use this to enable or disable the heart rate signal.</source>
+        <translation>Ar šo ieslēdz vai izslēdz pulsa signālu.</translation>
+    </message>
+    <message>
+        <source>Steering Enabled</source>
+        <translation>Stūrēšana ieslēgta</translation>
+    </message>
+    <message>
+        <source>Use this to enable or disable steering.</source>
+        <translation>Ar šo ieslēdz vai izslēdz stūrēšanu.</translation>
+    </message>
+    <message>
+        <source>Steering Calibration (Use values from Steering Tile with default calibration)</source>
+        <translation>Stūrēšanas kalibrēšana (izmantojiet stūrēšanas flīzes vērtības ar noklusējuma kalibrēšanu)</translation>
+    </message>
+    <message>
+        <source>Unadjusted steering angle that is 100% left.</source>
+        <translation>Nekoriģēts stūrēšanas leņķis, kas atbilst 100% pa kreisi.</translation>
+    </message>
+    <message>
+        <source>Unadjusted steering angle that is 100% left : </source>
+        <translation>Nekoriģēts stūrēšanas leņķis, kas atbilst 100% pa kreisi : </translation>
+    </message>
+    <message>
+        <source>Leftmost unadjusted steering angle to be mapped to 0 degrees.</source>
+        <translation>Galējais kreisais nekoriģētais stūrēšanas leņķis, ko pielīdzina 0 grādiem.</translation>
+    </message>
+    <message>
+        <source>Leftmost unadjusted steering angle to be mapped to 0 degrees : </source>
+        <translation>Galējais kreisais nekoriģētais stūrēšanas leņķis, ko pielīdzina 0 grādiem : </translation>
+    </message>
+    <message>
+        <source>Rightmost unadjusted steering angle to be mapped to 0 degrees.</source>
+        <translation>Galējais labais nekoriģētais stūrēšanas leņķis, ko pielīdzina 0 grādiem.</translation>
+    </message>
+    <message>
+        <source>Rightmost unadjusted steering angle to be mapped to 0 degrees : </source>
+        <translation>Galējais labais nekoriģētais stūrēšanas leņķis, ko pielīdzina 0 grādiem : </translation>
+    </message>
+    <message>
+        <source>Unadjusted steering angle that is 100% right.</source>
+        <translation>Nekoriģēts stūrēšanas leņķis, kas atbilst 100% pa labi.</translation>
+    </message>
+    <message>
+        <source>Unadjusted steering angle that is 100% right : </source>
+        <translation>Nekoriģēts stūrēšanas leņķis, kas atbilst 100% pa labi : </translation>
+    </message>
+    <message>
+        <source>Virtual Gearing Profile</source>
+        <translation>Virtuālo pārnesumu profils</translation>
+    </message>
+    <message>
+        <source>Mixed Terrain (1×24)</source>
+        <translation>Jaukts reljefs (1×24)</translation>
+    </message>
+    <message>
+        <source>Flat</source>
+        <translation>Līdzens</translation>
+    </message>
+    <message>
+        <source>All-Arounder</source>
+        <translation>Universāls</translation>
+    </message>
+    <message>
+        <source>Climbing</source>
+        <translation>Kāpumiem</translation>
+    </message>
+    <message>
+        <source>Select the same sequential gearing profile as in Rouvy.</source>
+        <translation>Izvēlieties tādu pašu secīgo pārnesumu profilu kā lietotnē Rouvy.</translation>
+    </message>
+    <message>
+        <source>Use Zwift Right Controller Only</source>
+        <translation>Izmantot tikai Zwift labo kontrolleri</translation>
+    </message>
+    <message>
+        <source>Doesn&apos;t require a Zwift unlock.</source>
+        <translation>Nav vajadzīga Zwift atbloķēšana.</translation>
+    </message>
+    <message>
+        <source>Wear OS Watch Heart Rate Sleeps Between Workouts</source>
+        <translation>Wear OS pulkstenī starp treniņiem pulsu nemērīt</translation>
+    </message>
+    <message>
+        <source>With the QZ app on a Wear OS watch, the watch measures heart rate only during a workout and sleeps in between, which saves its battery. Turn off to keep it measuring whenever QZ is open on the phone, for example for workouts where the equipment reports no speed or cadence.</source>
+        <translation>Ja QZ lietotne ir Wear OS pulkstenī, pulkstenis mēra pulsu tikai treniņa laikā, bet starp treniņiem to nemēra, tā taupot akumulatoru. Izslēdziet, lai pulss tiktu mērīts vienmēr, kad tālrunī atvērts QZ, piemēram, treniņos, kuros trenažieris neziņo ātrumu vai kadenci.</translation>
+    </message>
+    <message>
+        <source>Shimano Di2 Options</source>
+        <translation>Shimano Di2 opcijas</translation>
+    </message>
+    <message>
+        <source>Shimano Di2 (D-FLY)</source>
+        <translation>Shimano Di2 (D-FLY)</translation>
+    </message>
+    <message>
+        <source>Use your Di2 hood buttons to change gears on QZ. In E-TUBE Project, assign one button to D-FLY Ch1 (gear up) and one to D-FLY Ch2 (gear down), then close E-TUBE so the derailleur is free to connect.</source>
+        <translation>Pārslēdziet QZ pārnesumus ar Di2 rokturu pogām. Lietotnē E-TUBE Project piešķiriet vienu pogu kanālam D-FLY Ch1 (augstāks pārnesums) un otru – D-FLY Ch2 (zemāks pārnesums), pēc tam aizveriet E-TUBE, lai pārslēdzējs varētu brīvi savienoties.</translation>
+    </message>
+    <message>
+        <source>Swap Ch1 / Ch2</source>
+        <translation>Samainīt Ch1 / Ch2</translation>
+    </message>
+    <message>
+        <source>Ch1 becomes gear down and Ch2 gear up.</source>
+        <translation>Ch1 pārslēdz zemāku pārnesumu, bet Ch2 – augstāku.</translation>
+    </message>
+    <message>
+        <source>ProForm/NordicTrack Generic (Experimental)</source>
+        <translation>ProForm/NordicTrack Generic (eksperimentāli)</translation>
+    </message>
+    <message>
+        <source>Experimental BLE protocol. Restart QZ. For first testing stand beside the belt, attach the safety key and use the physical STOP button if communication fails.</source>
+        <translation>Eksperimentāls BLE protokols. Restartējiet QZ. Pirmajā pārbaudē stāviet blakus lentei, piestipriniet drošības atslēgu un, ja sakari pārtrūkst, izmantojiet fizisko pogu STOP.</translation>
+    </message>
+    <message>
+        <source>Bike Calories from Cycling Model</source>
+        <translation>Velotrenažiera kalorijas pēc riteņbraukšanas modeļa</translation>
+    </message>
+    <message>
+        <source>Use the ACSM cycling model to estimate calories from power and body weight. Turn off to use the legacy formula. Calories reported by the bike and heart rate calories when enabled still take priority.</source>
+        <translation>Izmanto ACSM riteņbraukšanas modeli, lai kalorijas aplēstu pēc jaudas un ķermeņa svara. Izslēdziet, lai izmantotu veco formulu. Priekšroka joprojām ir velotrenažiera ziņotajām kalorijām un kalorijām pēc pulsa, ja tās ieslēgtas.</translation>
+    </message>
+    <message>
+        <source>Native iOS Workout Session (Experimental)</source>
+        <translation>iOS iebūvētā treniņa sesija (eksperimentāli)</translation>
+    </message>
+    <message>
+        <source>Receive heart rate from supported AirPods or other HealthKit sources even when the iPhone screen is off or locked. Requires iOS 26 or newer. If prompted, allow access to workout data while locked. Default is off. Restart QZ after changing this setting.</source>
+        <translation>Saņem pulsu no atbalstītām AirPods austiņām vai citiem HealthKit avotiem pat tad, kad iPhone ekrāns ir izslēgts vai bloķēts. Vajadzīga iOS 26 vai jaunāka versija. Ja tiek prasīts, atļaujiet piekļuvi treniņu datiem bloķētā stāvoklī. Pēc noklusējuma: izslēgts. Pēc šī iestatījuma maiņas restartējiet QZ.</translation>
+    </message>
+    <message>
+        <source>Speed Sensor Options</source>
+        <translation>Ātruma sensora opcijas</translation>
+    </message>
+    <message>
+        <source>Speed Sensor as a Bike</source>
+        <translation>Ātruma sensors kā velotrenažieris</translation>
+    </message>
+    <message>
+        <source>Use wheel speed as the primary bike speed and estimate watts from it. A separate cadence sensor can remain connected as an accessory. Default is off.</source>
+        <translation>Izmanto riteņa ātrumu kā galveno velotrenažiera ātrumu un pēc tā aplēš jaudu. Atsevišķs kadences sensors var palikt pievienots kā piederums. Pēc noklusējuma: izslēgts.</translation>
+    </message>
+    <message>
+        <source>Speed Sensor:</source>
+        <translation>Ātruma sensors:</translation>
+    </message>
+    <message>
+        <source>Select the Bluetooth CSC speed sensor mounted on the wheel. The wheel circumference is taken from the Gear settings. The watt value is an estimate and should be validated on the trainer.</source>
+        <translation>Izvēlieties uz riteņa uzstādīto Bluetooth CSC ātruma sensoru. Riteņa apkārtmēru ņem no pārnesumu iestatījumiem. Jaudas vērtība ir aplēse, un to ieteicams pārbaudīt uz trenažiera.</translation>
+    </message>
+    <message>
+        <source>External Power Meter ERG Bias Compensation</source>
+        <translation>Ārēja jaudas mērītāja ERG nobīdes kompensācija</translation>
+    </message>
+    <message>
+        <source>For bikes with native ERG and an external power meter, compensate the difference between trainer and power meter readings. The Up and Down Watt Filters limit the correction in each direction. Default is off (legacy compensation).</source>
+        <translation>Velotrenažieriem ar iebūvētu ERG un ārēju jaudas mērītāju: kompensē atšķirību starp trenažiera un jaudas mērītāja rādījumiem. Augšējais un apakšējais jaudas filtrs ierobežo korekciju katrā virzienā. Pēc noklusējuma: izslēgts (vecā kompensācija).</translation>
+    </message>
+    <message>
+        <source>Volava USB Bike Options</source>
+        <translation>Velotrenažiera Volava USB opcijas</translation>
+    </message>
+    <message>
+        <source>ADC at minimum resistance:</source>
+        <translation>ADC pie mazākās pretestības:</translation>
+    </message>
+    <message>
+        <source>ADC at maximum resistance:</source>
+        <translation>ADC pie lielākās pretestības:</translation>
+    </message>
+    <message>
+        <source>Nordictrack T Series 8</source>
+        <translation>Nordictrack T Series 8</translation>
+    </message>
 </context>
 <context>
     <name>settings-shortcuts</name>
@@ -10579,6 +10962,22 @@ Pēc noklusējuma: A = -0.96, B = 1.33</translation>
         <translation>Flīžu opcijas</translation>
     </message>
     <message>
+        <source>Steering Big Buttons</source>
+        <translation>Lielās stūrēšanas pogas</translation>
+    </message>
+    <message>
+        <source>Shows left and right steering buttons on the dashboard for connected apps. Restart QZ to enable the virtual Bluetooth steering service for Zwift.</source>
+        <translation>Panelī rāda kreisās un labās stūrēšanas pogas pievienotajām lietotnēm. Restartējiet QZ, lai ieslēgtu virtuālo Bluetooth stūrēšanas pakalpojumu lietotnei Zwift.</translation>
+    </message>
+    <message>
+        <source>Navigation Big Buttons</source>
+        <translation>Lielās navigācijas pogas</translation>
+    </message>
+    <message>
+        <source>Shows left and right navigation buttons for OpenBikeControl apps such as MyWhoosh. These buttons select directions rather than steer the bike.</source>
+        <translation>Rāda kreisās un labās navigācijas pogas OpenBikeControl lietotnēm, piemēram, MyWhoosh. Ar šīm pogām izvēlas virzienu, nevis stūrē velosipēdu.</translation>
+    </message>
+    <message>
         <source>Stroke Length</source>
         <translation>Vēziena garums</translation>
     </message>
@@ -10907,6 +11306,26 @@ Pēc noklusējuma: A = -0.96, B = 1.33</translation>
         <translation>Pogas flīze, kas treniņa laikā pārklāj QZ ar melnu slāni – domāta OLED ekrāniem. Lai to noņemtu, 1.5 sekundes turiet pirkstu jebkurā ekrāna vietā; tas pazūd arī pēc „Apturēt” un treniņu programmas beigās.</translation>
     </message>
     <message>
+        <source>Preset Speed 6</source>
+        <translation>Iestat. ātrums 6</translation>
+    </message>
+    <message>
+        <source>Preset Speed 7</source>
+        <translation>Iestat. ātrums 7</translation>
+    </message>
+    <message>
+        <source>Preset Speed 8</source>
+        <translation>Iestat. ātrums 8</translation>
+    </message>
+    <message>
+        <source>Preset Speed 9</source>
+        <translation>Iestat. ātrums 9</translation>
+    </message>
+    <message>
+        <source>Preset Speed 10</source>
+        <translation>Iestat. ātrums 10</translation>
+    </message>
+    <message>
         <source>Pace (Bike)</source>
         <translation>Temps (velotrenažieris)</translation>
     </message>
@@ -10933,6 +11352,18 @@ Pēc noklusējuma: A = -0.96, B = 1.33</translation>
     <message>
         <source>Off</source>
         <translation>Izslēgts</translation>
+    </message>
+    <message>
+        <source>Peloton Rowing Pace Level</source>
+        <translation>Peloton airēšanas tempa līmenis</translation>
+    </message>
+    <message>
+        <source>Adjust the Peloton rowing pace level during a workout.</source>
+        <translation>Pielāgojiet Peloton airēšanas tempa līmeni treniņa laikā.</translation>
+    </message>
+    <message>
+        <source>order index:</source>
+        <translation>Kārtošanas indekss:</translation>
     </message>
 </context>
 <context>

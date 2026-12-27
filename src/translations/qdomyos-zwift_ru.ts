@@ -126,12 +126,52 @@
 <context>
     <name>ConsoleTypeHint</name>
     <message>
+        <source>QZ found %1 but doesn&apos;t know it. What is it?</source>
+        <translation>QZ обнаружил %1, но не знает его. Что это?</translation>
+    </message>
+    <message>
+        <source>Your choice opens the setting to turn on. QZ changes nothing by itself.</source>
+        <translation>Кнопка откроет настройку, которую нужно включить. Сам QZ ничего не меняет.</translation>
+    </message>
+    <message>
+        <source>%1 is connected but sends no data. If you are already exercising, what is it?</source>
+        <translation>%1 подключён, но не передаёт данные. Если вы уже занимаетесь – что это?</translation>
+    </message>
+    <message>
+        <source>%1 works with QZ now. Send the debug log, so that QZ connects it by itself for everyone?</source>
+        <translation>%1 теперь работает с QZ. Отправить журнал отладки, чтобы QZ подключал его сам у всех?</translation>
+    </message>
+    <message>
+        <source>You see the email before it is sent.</source>
+        <translation>Вы увидите письмо перед отправкой.</translation>
+    </message>
+    <message>
+        <source>Send log</source>
+        <translation>Отправить журнал</translation>
+    </message>
+    <message>
+        <source>Treadmill</source>
+        <translation>Беговая дорожка</translation>
+    </message>
+    <message>
+        <source>Rower</source>
+        <translation>Гребной тренажёр</translation>
+    </message>
+    <message>
+        <source>Help</source>
+        <translation>Помощь</translation>
+    </message>
+    <message>
         <source>%1 says it is a bike or an elliptical, not a treadmill. Which one is it?</source>
         <translation>%1 сообщает, что это велотренажёр или эллиптический тренажёр, а не беговая дорожка. Что именно?</translation>
     </message>
     <message>
         <source>%1 says it is a bike, not a treadmill.</source>
         <translation>%1 сообщает, что это велотренажёр, а не беговая дорожка.</translation>
+    </message>
+    <message>
+        <source>%1 sends bike data, not treadmill data. If it is a bike, choose it in FTMS Bike.</source>
+        <translation>%1 передаёт данные велотренажёра, а не беговой дорожки. Если это велотренажёр, выберите его в «Велотренажёр FTMS».</translation>
     </message>
     <message>
         <source>No data with Bike? Then try Toorx FTMS Bike.</source>
@@ -378,7 +418,6 @@
     </message>
     <message>
         <source>d MMMM yyyy</source>
-        <extracomment>The same with the year</extracomment>
         <translation>d MMMM yyyy</translation>
     </message>
     <message>
@@ -402,6 +441,37 @@
         <source>Remove %1 from the list</source>
         <extracomment>%1: the name of a device</extracomment>
         <translation>Убрать %1 из списка</translation>
+    </message>
+</context>
+<context>
+    <name>DeviceComboBox</name>
+    <message>
+        <source>recognized as a bike</source>
+        <translation>распознано как велотренажёр</translation>
+    </message>
+    <message>
+        <source>recognized as a treadmill</source>
+        <translation>распознано как беговая дорожка</translation>
+    </message>
+    <message>
+        <source>recognized as an elliptical</source>
+        <translation>распознано как эллиптический тренажёр</translation>
+    </message>
+    <message>
+        <source>recognized as a rower</source>
+        <translation>распознано как гребной тренажёр</translation>
+    </message>
+    <message>
+        <source>recognized as a stair climber</source>
+        <translation>распознано как степпер</translation>
+    </message>
+    <message>
+        <source>recognized as a jump rope</source>
+        <translation>распознано как скакалка</translation>
+    </message>
+    <message>
+        <source>All other Bluetooth devices found</source>
+        <translation>Все остальные обнаруженные устройства Bluetooth</translation>
     </message>
 </context>
 <context>
@@ -1603,6 +1673,14 @@ Do you want to update QZ settings?</source>
         <source>Coach S connected!</source>
         <translation>Coach S подключён!</translation>
     </message>
+    <message>
+        <source>Shimano Di2 Connected!</source>
+        <translation>Shimano Di2 подключён!</translation>
+    </message>
+    <message>
+        <source>Kingsmith treadmill Bluetooth service unavailable. Retrying connection; if the problem persists, restart the treadmill.</source>
+        <translation>Служба Bluetooth беговой дорожки Kingsmith недоступна. Выполняется повторная попытка подключения; если проблема сохраняется, перезапустите дорожку.</translation>
+    </message>
 </context>
 <context>
     <name>QPlatformTheme</name>
@@ -1902,7 +1980,7 @@ Do you want to update QZ settings?</source>
     </message>
     <message>
         <source>Training programs (*.xml *.zwo *.mrc *.erg *.json *.xsr)</source>
-        <translation>Программы тренировок (*.xml *.zwo *.mrc *.erg *.json *.xsr)</translation>
+        <translation type="vanished">Программы тренировок (*.xml *.zwo *.mrc *.erg *.json *.xsr)</translation>
     </message>
     <message>
         <source>All files (*)</source>
@@ -1932,6 +2010,10 @@ Do you want to update QZ settings?</source>
         <source>Other folders</source>
         <translation>Другие папки</translation>
     </message>
+    <message>
+        <source>Training programs</source>
+        <translation>Тренировочные программы</translation>
+    </message>
 </context>
 <context>
     <name>TrainingProgramsListJS</name>
@@ -1941,7 +2023,7 @@ Do you want to update QZ settings?</source>
     </message>
     <message>
         <source>Training programs (*.xml *.zwo *.mrc *.erg *.json *.xsr)</source>
-        <translation>Программы тренировок (*.xml *.zwo *.mrc *.erg *.json *.xsr)</translation>
+        <translation type="vanished">Программы тренировок (*.xml *.zwo *.mrc *.erg *.json *.xsr)</translation>
     </message>
     <message>
         <source>All files (*)</source>
@@ -2006,6 +2088,10 @@ Do you want to update QZ settings?</source>
     <message>
         <source>Start Workout</source>
         <translation>Начать тренировку</translation>
+    </message>
+    <message>
+        <source>Training programs</source>
+        <translation>Тренировочные программы</translation>
     </message>
 </context>
 <context>
@@ -3268,6 +3354,10 @@ Do you want to update QZ settings?</source>
         <source>Training Programs</source>
         <extracomment>The title of the page with the list of training programs: a screen reader says it as the name of the page.</extracomment>
         <translation>Программы тренировок</translation>
+    </message>
+    <message>
+        <source>Total Elevation Gain</source>
+        <translation>Суммарный набор высоты</translation>
     </message>
 </context>
 <context>
@@ -4612,7 +4702,7 @@ This may take a few moments on first startup.</source>
     </message>
     <message>
         <source>N/A</source>
-        <translation>Н/Д</translation>
+        <translation type="vanished">Н/Д</translation>
     </message>
     <message>
         <source>3s avg</source>
@@ -5302,9 +5392,41 @@ and restart QZ</source>
         <translation>Bluetooth выключен</translation>
     </message>
     <message>
+        <source>The workout was opened but could not be saved.</source>
+        <translation>Тренировка открыта, но сохранить её не удалось.</translation>
+    </message>
+    <message>
+        <source>This workout sport does not match the connected device.</source>
+        <translation>Вид спорта этой тренировки не соответствует подключённому устройству.</translation>
+    </message>
+    <message>
         <source>BLACK SCREEN</source>
         <extracomment>Button tile on the home page: covers QZ with a black layer during a workout (OLED screens); press and hold anywhere to remove it</extracomment>
         <translation>ЧЁРНЫЙ ЭКРАН</translation>
+    </message>
+    <message>
+        <source>Pace Level</source>
+        <translation>Уровень темпа</translation>
+    </message>
+    <message>
+        <source>Steer Left</source>
+        <translation>Поворот влево</translation>
+    </message>
+    <message>
+        <source>Steer Right</source>
+        <translation>Поворот вправо</translation>
+    </message>
+    <message>
+        <source>Nav Left</source>
+        <translation>Навигация влево</translation>
+    </message>
+    <message>
+        <source>Nav Right</source>
+        <translation>Навигация вправо</translation>
+    </message>
+    <message>
+        <source>Cadence (spm)</source>
+        <translation>Каденс (шаг/мин)</translation>
     </message>
 </context>
 <context>
@@ -5596,6 +5718,16 @@ No: QZ keeps it as a treadmill and won&apos;t ask again (a bike can still be set
 Нет: QZ оставит его беговой дорожкой и больше не спросит (велотренажёр по-прежнему можно задать вручную: «Велотренажёр Fit Plus» в разделе «Параметры велотренажёра Fitplus»).</translation>
     </message>
     <message>
+        <source>This FitShow device looks like a rower. Is it a rower?</source>
+        <translation>Похоже, это устройство FitShow – гребной тренажёр. Это гребной тренажёр?</translation>
+    </message>
+    <message>
+        <source>Yes: QZ enables &quot;FitShow Rower&quot; and closes, open it again to connect to it as a rower.
+No: QZ keeps it as a treadmill and won&apos;t ask again (a rower can still be set by hand: &quot;FitShow Rower&quot; in Rower Options).</source>
+        <translation>Да: QZ включит «Гребной тренажёр FitShow» и закроется – запустите QZ снова, чтобы подключиться к устройству как к гребному тренажёру.
+Нет: QZ оставит его беговой дорожкой и больше не спросит (гребной тренажёр по-прежнему можно задать вручную: «Гребной тренажёр FitShow» в разделе «Параметры гребного тренажёра»).</translation>
+    </message>
+    <message>
         <source>Back</source>
         <translation>Назад</translation>
     </message>
@@ -5657,7 +5789,7 @@ No: QZ keeps it as a treadmill and won&apos;t ask again (a bike can still be set
     </message>
     <message>
         <source>Lock tiles</source>
-        <translation>Закрепить плитки</translation>
+        <translation type="vanished">Закрепить плитки</translation>
     </message>
     <message>
         <source>Disable auto resistance</source>
@@ -5905,6 +6037,14 @@ No: QZ turns on Without Wheel Diameter Protocol (Settings &gt; Bike Options &gt;
         <source>Black screen</source>
         <translation>Чёрный экран</translation>
     </message>
+    <message>
+        <source>Build %1 · %2 UTC</source>
+        <translation>Сборка %1 · %2 UTC</translation>
+    </message>
+    <message>
+        <source>Build %1 UTC</source>
+        <translation>Сборка %1 UTC</translation>
+    </message>
 </context>
 <context>
     <name>peloton</name>
@@ -6014,6 +6154,17 @@ No: QZ turns on Without Wheel Diameter Protocol (Settings &gt; Bike Options &gt;
     <message>
         <source>Restore files</source>
         <translation>Восстановить файлы</translation>
+    </message>
+</context>
+<context>
+    <name>proformtreadmill</name>
+    <message>
+        <source>FitPro generic communication failed. Use the treadmill&apos;s physical STOP button.</source>
+        <translation>Ошибка связи по универсальному протоколу FitPro. Используйте физическую кнопку STOP на беговой дорожке.</translation>
+    </message>
+    <message>
+        <source>FitPro remote control rejected. Use the treadmill console.</source>
+        <translation>Дистанционное управление FitPro отклонено. Используйте консоль беговой дорожки.</translation>
     </message>
 </context>
 <context>
@@ -6147,20 +6298,20 @@ No: QZ turns on Without Wheel Diameter Protocol (Settings &gt; Bike Options &gt;
         <translation>Каталанский</translation>
     </message>
     <message>
-        <source>Croatian</source>
-        <translation>Хорватский</translation>
-    </message>
-    <message>
-        <source>Lithuanian</source>
-        <translation>Литовский</translation>
+        <source>Estonian</source>
+        <translation>Эстонский</translation>
     </message>
     <message>
         <source>Latvian</source>
         <translation>Латышский</translation>
     </message>
     <message>
-        <source>Estonian</source>
-        <translation>Эстонский</translation>
+        <source>Lithuanian</source>
+        <translation>Литовский</translation>
+    </message>
+    <message>
+        <source>Croatian</source>
+        <translation>Хорватский</translation>
     </message>
     <message>
         <source>Slovenian</source>
@@ -8504,10 +8655,6 @@ Please enter it below:</source>
         <translation>Графит</translation>
     </message>
     <message>
-        <source>Black (OLED)</source>
-        <translation type="vanished">Чёрная (OLED)</translation>
-    </message>
-    <message>
         <source>Black / white</source>
         <translation>Чёрная / белая</translation>
     </message>
@@ -8522,14 +8669,6 @@ Please enter it below:</source>
     <message>
         <source>Accent color</source>
         <translation>Акцентный цвет</translation>
-    </message>
-    <message>
-        <source>Text size</source>
-        <translation type="vanished">Размер текста</translation>
-    </message>
-    <message>
-        <source>Size of the text of the modern interface, in percent, from 80 to 170. The default is 100.</source>
-        <translation type="vanished">Размер текста нового интерфейса в процентах, от 80 до 170. По умолчанию – 100.</translation>
     </message>
     <message>
         <source>Violet</source>
@@ -8846,6 +8985,18 @@ Please enter it below:</source>
     <message>
         <source>Allows you to force QZ to connect to your FTMS Rower. If you are in doubt, leave this Disabled and send an email to the QZ support. Default is “Disabled.”</source>
         <translation>Позволяет принудительно подключить QZ к вашему гребному тренажёру FTMS. Если сомневаетесь, оставьте «Отключено» и напишите в поддержку QZ. По умолчанию – «Отключено».</translation>
+    </message>
+    <message>
+        <source>Choose your rower here if QZ doesn&apos;t connect to it or shows no data, but it works as an FTMS rower in other apps (for example, Kinomap). If QZ already shows your data, leave this Disabled. Default is “Disabled.”</source>
+        <translation>Выберите здесь свой гребной тренажёр, если QZ не подключается к нему или не показывает данные, а в других приложениях он работает как гребной тренажёр FTMS (например, в Kinomap). Если QZ уже показывает данные, оставьте «Отключено». По умолчанию – «Отключено».</translation>
+    </message>
+    <message>
+        <source>FitShow Rower</source>
+        <translation>Гребной тренажёр FitShow</translation>
+    </message>
+    <message>
+        <source>Use the proprietary FitShow rower protocol for devices whose name starts with FS-. This takes precedence over other FS- device options.</source>
+        <translation>Использует проприетарный протокол гребных тренажёров FitShow для устройств, название которых начинается с FS-. Эта настройка имеет приоритет над другими параметрами устройств FS-.</translation>
     </message>
     <message>
         <source>WaterRower USB</source>
@@ -9764,10 +9915,6 @@ Default: A = -0.96, B = 1.33</source>
         <translation>Переключает виртуальное Bluetooth-устройство со стандартного FTMS на интерфейс датчика мощности. По умолчанию выключено.</translation>
     </message>
     <message>
-        <source>This changes the virtual Bluetooth bridge from the standard FMTS to the Power Sensor interface. Default is off.</source>
-        <translation type="vanished">Переключает виртуальное Bluetooth-устройство со стандартного FTMS на интерфейс датчика мощности. По умолчанию выключено.</translation>
-    </message>
-    <message>
         <source>Virtual iFit</source>
         <translation>Виртуальный iFit</translation>
     </message>
@@ -9901,7 +10048,7 @@ Default: A = -0.96, B = 1.33</source>
     </message>
     <message>
         <source>Fake Device</source>
-        <translation>Фиктивное устройство</translation>
+        <translation type="vanished">Фиктивное устройство</translation>
     </message>
     <message>
         <source>Fake Device (Bike)</source>
@@ -10178,6 +10325,234 @@ Default: A = -0.96, B = 1.33</source>
     <message>
         <source>Treadmills whose console does not report calories. Calories come from belt speed, incline and your weight, height, age and sex, using a walking model below your walk-to-run speed (set by your height) and a running model above it. Turn off to use the power-based value instead. A console that reports calories, an external power sensor (Stryd etc.), and Calculate Calories from Heart Rate when it is on, still take priority.</source>
         <translation>Для беговых дорожек, консоль которых не передаёт калории. Калории рассчитываются по скорости полотна, наклону, а также по вашему весу, росту, возрасту и полу: ниже вашей скорости перехода от ходьбы к бегу (зависит от роста) — по модели ходьбы, выше — по модели бега. Выключите, чтобы использовать значение на основе мощности. Калории консоли, внешний датчик мощности (Stryd и т. п.) и «Расчёт калорий по пульсу» (если включён) по-прежнему имеют приоритет.</translation>
+    </message>
+    <message>
+        <source>Trixter X-Dream Bike Options (Windows/Linux only)</source>
+        <translation>Настройки велосипеда Trixter X-Dream (только Windows/Linux)</translation>
+    </message>
+    <message>
+        <source>Trixter X-Dream Bike Enabled</source>
+        <translation>Велосипед Trixter X-Dream включён</translation>
+    </message>
+    <message>
+        <source>Use this to enable or disable detection of the Trixter X-Dream Bike. Not supported in iOS.</source>
+        <translation>Включает или отключает обнаружение велосипеда Trixter X-Dream. Не поддерживается в iOS.</translation>
+    </message>
+    <message>
+        <source>Initial connection timeout (ms)</source>
+        <translation>Время ожидания первого подключения (мс)</translation>
+    </message>
+    <message>
+        <source>The number of milliseconds the app will wait for data from the bike when searching a port.</source>
+        <translation>Количество миллисекунд ожидания данных от велосипеда при поиске порта.</translation>
+    </message>
+    <message>
+        <source>The number of milliseconds the app will wait for data from the bike when searching a port : </source>
+        <translation>Количество миллисекунд ожидания данных от велосипеда при поиске порта : </translation>
+    </message>
+    <message>
+        <source>Heart Rate Signal Enabled</source>
+        <translation>Сигнал пульса включён</translation>
+    </message>
+    <message>
+        <source>Use this to enable or disable the heart rate signal.</source>
+        <translation>Включает или отключает сигнал пульса.</translation>
+    </message>
+    <message>
+        <source>Steering Enabled</source>
+        <translation>Рулевое управление включено</translation>
+    </message>
+    <message>
+        <source>Use this to enable or disable steering.</source>
+        <translation>Включает или отключает рулевое управление.</translation>
+    </message>
+    <message>
+        <source>Steering Calibration (Use values from Steering Tile with default calibration)</source>
+        <translation>Калибровка руля (используйте значения плитки руля при стандартной калибровке)</translation>
+    </message>
+    <message>
+        <source>Unadjusted steering angle that is 100% left.</source>
+        <translation>Некалиброванный угол поворота руля, соответствующий 100% влево.</translation>
+    </message>
+    <message>
+        <source>Unadjusted steering angle that is 100% left : </source>
+        <translation>Некалиброванный угол поворота руля, соответствующий 100% влево : </translation>
+    </message>
+    <message>
+        <source>Leftmost unadjusted steering angle to be mapped to 0 degrees.</source>
+        <translation>Крайний левый некалиброванный угол поворота руля, соответствующий 0 градусам.</translation>
+    </message>
+    <message>
+        <source>Leftmost unadjusted steering angle to be mapped to 0 degrees : </source>
+        <translation>Крайний левый некалиброванный угол поворота руля, соответствующий 0 градусам : </translation>
+    </message>
+    <message>
+        <source>Rightmost unadjusted steering angle to be mapped to 0 degrees.</source>
+        <translation>Крайний правый некалиброванный угол поворота руля, соответствующий 0 градусам.</translation>
+    </message>
+    <message>
+        <source>Rightmost unadjusted steering angle to be mapped to 0 degrees : </source>
+        <translation>Крайний правый некалиброванный угол поворота руля, соответствующий 0 градусам : </translation>
+    </message>
+    <message>
+        <source>Unadjusted steering angle that is 100% right.</source>
+        <translation>Некалиброванный угол поворота руля, соответствующий 100% вправо.</translation>
+    </message>
+    <message>
+        <source>Unadjusted steering angle that is 100% right : </source>
+        <translation>Некалиброванный угол поворота руля, соответствующий 100% вправо : </translation>
+    </message>
+    <message>
+        <source>Virtual Gearing Profile</source>
+        <translation>Профиль виртуальных передач</translation>
+    </message>
+    <message>
+        <source>Mixed Terrain (1×24)</source>
+        <translation>Смешанный рельеф (1×24)</translation>
+    </message>
+    <message>
+        <source>Flat</source>
+        <translation>Равнина</translation>
+    </message>
+    <message>
+        <source>All-Arounder</source>
+        <translation>Универсальный</translation>
+    </message>
+    <message>
+        <source>Climbing</source>
+        <translation>Подъёмы</translation>
+    </message>
+    <message>
+        <source>Select the same sequential gearing profile as in Rouvy.</source>
+        <translation>Выберите тот же профиль последовательного переключения передач, что и в Rouvy.</translation>
+    </message>
+    <message>
+        <source>Use Zwift Right Controller Only</source>
+        <translation>Использовать только правый контроллер Zwift</translation>
+    </message>
+    <message>
+        <source>Doesn&apos;t require a Zwift unlock.</source>
+        <translation>Не требует разблокировки Zwift.</translation>
+    </message>
+    <message>
+        <source>Wear OS Watch Heart Rate Sleeps Between Workouts</source>
+        <translation>Приостанавливать измерение пульса на часах Wear OS между тренировками</translation>
+    </message>
+    <message>
+        <source>With the QZ app on a Wear OS watch, the watch measures heart rate only during a workout and sleeps in between, which saves its battery. Turn off to keep it measuring whenever QZ is open on the phone, for example for workouts where the equipment reports no speed or cadence.</source>
+        <translation>Если приложение QZ установлено на часах Wear OS, часы измеряют пульс только во время тренировки. Между тренировками измерение приостанавливается для экономии заряда. Отключите эту настройку, чтобы часы продолжали измерять пульс, пока QZ открыто на телефоне, например если тренажёр не передаёт данные о скорости или каденсе.</translation>
+    </message>
+    <message>
+        <source>Shimano Di2 Options</source>
+        <translation>Настройки Shimano Di2</translation>
+    </message>
+    <message>
+        <source>Shimano Di2 (D-FLY)</source>
+        <translation>Shimano Di2 (D-FLY)</translation>
+    </message>
+    <message>
+        <source>Use your Di2 hood buttons to change gears on QZ. In E-TUBE Project, assign one button to D-FLY Ch1 (gear up) and one to D-FLY Ch2 (gear down), then close E-TUBE so the derailleur is free to connect.</source>
+        <translation>Используйте кнопки Di2 на тормозных ручках для переключения передач в QZ. В E-TUBE Project назначьте одну кнопку на D-FLY Ch1 (повышение передачи), а другую на D-FLY Ch2 (понижение передачи). Затем закройте E-TUBE, чтобы переключатель мог подключиться.</translation>
+    </message>
+    <message>
+        <source>Swap Ch1 / Ch2</source>
+        <translation>Поменять местами Ch1 и Ch2</translation>
+    </message>
+    <message>
+        <source>Ch1 becomes gear down and Ch2 gear up.</source>
+        <translation>Ch1 понижает передачу, а Ch2 повышает.</translation>
+    </message>
+    <message>
+        <source>ProForm/NordicTrack Generic (Experimental)</source>
+        <translation>ProForm/NordicTrack универсальный (экспериментальный)</translation>
+    </message>
+    <message>
+        <source>Experimental BLE protocol. Restart QZ. For first testing stand beside the belt, attach the safety key and use the physical STOP button if communication fails.</source>
+        <translation>Экспериментальный протокол BLE. Перезапустите QZ. При первом тестировании стойте сбоку от бегового полотна, закрепите ключ безопасности и при сбое связи используйте физическую кнопку STOP.</translation>
+    </message>
+    <message>
+        <source>Bike Calories from Cycling Model</source>
+        <translation>Калории на велосипеде по модели велоспорта</translation>
+    </message>
+    <message>
+        <source>Use the ACSM cycling model to estimate calories from power and body weight. Turn off to use the legacy formula. Calories reported by the bike and heart rate calories when enabled still take priority.</source>
+        <translation>Используйте модель ACSM для оценки калорий по мощности и массе тела. Отключите, чтобы использовать прежнюю формулу. Калории, передаваемые велосипедом, и расчёт по пульсу, если он включён, по-прежнему имеют приоритет.</translation>
+    </message>
+    <message>
+        <source>Native iOS Workout Session (Experimental)</source>
+        <translation>Нативная тренировка iOS (экспериментально)</translation>
+    </message>
+    <message>
+        <source>Receive heart rate from supported AirPods or other HealthKit sources even when the iPhone screen is off or locked. Requires iOS 26 or newer. If prompted, allow access to workout data while locked. Default is off. Restart QZ after changing this setting.</source>
+        <translation>Получайте данные о пульсе с совместимых AirPods или других источников HealthKit, даже когда экран iPhone выключен или заблокирован. Требуется iOS 26 или новее. При запросе разрешите доступ к данным тренировки на заблокированном устройстве. По умолчанию выключено. Перезапустите QZ после изменения настройки.</translation>
+    </message>
+    <message>
+        <source>Speed Sensor Options</source>
+        <translation>Настройки датчика скорости</translation>
+    </message>
+    <message>
+        <source>Speed Sensor as a Bike</source>
+        <translation>Датчик скорости как велосипед</translation>
+    </message>
+    <message>
+        <source>Use wheel speed as the primary bike speed and estimate watts from it. A separate cadence sensor can remain connected as an accessory. Default is off.</source>
+        <translation>Использует скорость колеса как основную скорость велосипеда и оценивает по ней мощность в ваттах. Отдельный датчик каденса может оставаться подключённым как аксессуар. По умолчанию выключено.</translation>
+    </message>
+    <message>
+        <source>Speed Sensor:</source>
+        <translation>Датчик скорости:</translation>
+    </message>
+    <message>
+        <source>Select the Bluetooth CSC speed sensor mounted on the wheel. The wheel circumference is taken from the Gear settings. The watt value is an estimate and should be validated on the trainer.</source>
+        <translation>Выберите датчик скорости Bluetooth CSC, установленный на колесе. Длина окружности колеса берётся из настроек передач. Мощность в ваттах является оценочной и должна быть проверена на велотренажёре.</translation>
+    </message>
+    <message>
+        <source>External Power Meter ERG Bias Compensation</source>
+        <translation>Компенсация отклонения ERG по внешнему измерителю мощности</translation>
+    </message>
+    <message>
+        <source>For bikes with native ERG and an external power meter, compensate the difference between trainer and power meter readings. The Up and Down Watt Filters limit the correction in each direction. Default is off (legacy compensation).</source>
+        <translation>Для велотренажёров со встроенным режимом ERG и внешним измерителем мощности компенсирует разницу между показаниями тренажёра и измерителя мощности. Фильтры повышения и понижения мощности в ваттах ограничивают коррекцию в каждом направлении. По умолчанию выключено (прежний способ компенсации).</translation>
+    </message>
+    <message>
+        <source>Volava USB Bike Options</source>
+        <translation>Параметры велотренажёра Volava USB</translation>
+    </message>
+    <message>
+        <source>ADC at minimum resistance:</source>
+        <translation>АЦП при минимальном сопротивлении:</translation>
+    </message>
+    <message>
+        <source>ADC at maximum resistance:</source>
+        <translation>АЦП при максимальном сопротивлении:</translation>
+    </message>
+    <message>
+        <source>Nordictrack T Series 8</source>
+        <translation>Nordictrack T Series 8</translation>
+    </message>
+    <message>
+        <source>Gears Max:</source>
+        <translation>Максимальная передача:</translation>
+    </message>
+    <message>
+        <source>Maximum gear value allowed. Default is 999.</source>
+        <translation>Максимально допустимое значение передачи. По умолчанию: 999.</translation>
+    </message>
+    <message>
+        <source>Gears Min:</source>
+        <translation>Минимальная передача:</translation>
+    </message>
+    <message>
+        <source>Minimum gear value allowed. Default is -999.</source>
+        <translation>Минимально допустимое значение передачи. По умолчанию: -999.</translation>
+    </message>
+    <message>
+        <source>DKN H2O AR (TC174, experimental)</source>
+        <translation>DKN H2O AR (TC174, экспериментальный)</translation>
+    </message>
+    <message>
+        <source>Only for the legacy DKN TC174 rower. Set FTMS Bike and FTMS Rower to Disabled and restart QZ. Diagnostic read-only support.</source>
+        <translation>Только для старой модели гребного тренажёра DKN TC174. Отключите FTMS Bike и FTMS Rower и перезапустите QZ. Диагностическая поддержка только для чтения.</translation>
     </message>
 </context>
 <context>
@@ -11004,6 +11379,26 @@ Default: A = -0.96, B = 1.33</source>
         <translation>Плитка-кнопка: во время тренировки закрывает QZ чёрным слоем, для экранов OLED. Чтобы убрать слой, нажмите в любом месте и удерживайте 1.5 секунды; он исчезает и по кнопке «Стоп», и в конце программы тренировки.</translation>
     </message>
     <message>
+        <source>Preset Speed 6</source>
+        <translation>Предустановка скорости 6</translation>
+    </message>
+    <message>
+        <source>Preset Speed 7</source>
+        <translation>Предустановка скорости 7</translation>
+    </message>
+    <message>
+        <source>Preset Speed 8</source>
+        <translation>Предустановка скорости 8</translation>
+    </message>
+    <message>
+        <source>Preset Speed 9</source>
+        <translation>Предустановка скорости 9</translation>
+    </message>
+    <message>
+        <source>Preset Speed 10</source>
+        <translation>Предустановка скорости 10</translation>
+    </message>
+    <message>
         <source>Pace (Bike)</source>
         <translation>Темп (велотренажёр)</translation>
     </message>
@@ -11030,6 +11425,34 @@ Default: A = -0.96, B = 1.33</source>
     <message>
         <source>Off</source>
         <translation>Выкл.</translation>
+    </message>
+    <message>
+        <source>Peloton Rowing Pace Level</source>
+        <translation>Уровень темпа гребли Peloton</translation>
+    </message>
+    <message>
+        <source>Adjust the Peloton rowing pace level during a workout.</source>
+        <translation>Изменяйте уровень темпа гребли Peloton во время тренировки.</translation>
+    </message>
+    <message>
+        <source>order index:</source>
+        <translation>Порядковый индекс:</translation>
+    </message>
+    <message>
+        <source>Steering Big Buttons</source>
+        <translation>Большие кнопки рулевого управления</translation>
+    </message>
+    <message>
+        <source>Shows left and right steering buttons on the dashboard for connected apps. Restart QZ to enable the virtual Bluetooth steering service for Zwift.</source>
+        <translation>Показывает на панели кнопки поворота влево и вправо для подключённых приложений. Перезапустите QZ, чтобы включить виртуальную службу рулевого управления Bluetooth для Zwift.</translation>
+    </message>
+    <message>
+        <source>Navigation Big Buttons</source>
+        <translation>Большие кнопки навигации</translation>
+    </message>
+    <message>
+        <source>Shows left and right navigation buttons for OpenBikeControl apps such as MyWhoosh. These buttons select directions rather than steer the bike.</source>
+        <translation>Показывает кнопки навигации влево и вправо для приложений OpenBikeControl, таких как MyWhoosh. Эти кнопки выбирают направление маршрута, а не управляют рулём велосипеда.</translation>
     </message>
 </context>
 <context>

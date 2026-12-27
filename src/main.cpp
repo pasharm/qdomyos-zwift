@@ -12,6 +12,7 @@
 #include <unistd.h> // _exit
 #endif
 #include <QQmlContext>
+#include <qz_build_info.h>
 #include <QTranslator>
 #include <QLocale>
 #include "logwriter.h"
@@ -31,6 +32,11 @@
 #include <QSettings>
 #include <QStandardPaths>
 #include <QList>
+
+// Android support logs must remain available even in optimized native builds.
+#if defined(Q_OS_ANDROID) && defined(QT_NO_DEBUG_OUTPUT)
+#error "QZ Android builds must keep qDebug output enabled"
+#endif
 #ifdef CHARTJS
 #include <QtWebView/QtWebView>
 #endif
@@ -2529,6 +2535,8 @@ int main(int argc, char *argv[]) {
 #ifdef Q_OS_ANDROID
         engine.rootContext()->setContextProperty("fontManager", &fontManager);
 #endif
+        engine.rootContext()->setContextProperty("qzBuildCommit", QStringLiteral(QZ_BUILD_COMMIT));
+        engine.rootContext()->setContextProperty("qzBuildUtc", QStringLiteral(QZ_BUILD_UTC));
         // Expose FileSearcher for fast recursive file searching
         FileSearcher fileSearcher;
         engine.rootContext()->setContextProperty("fileSearcher", &fileSearcher);

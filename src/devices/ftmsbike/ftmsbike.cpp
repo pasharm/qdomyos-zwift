@@ -144,6 +144,32 @@ bool ftmsbike::physicalResistanceGearsEnabled(const QString &deviceName, bool op
     return optionEnabled && deviceName.compare(QStringLiteral("H9110 BI9200"), Qt::CaseInsensitive) == 0;
 }
 
+bool ftmsbike::domyosPhysicalResistanceGearsEnabled(const QString &deviceName, bool optionEnabled) {
+    // Domyos 900 advertises as Domyos-Bike-<id>; the suffix identifies the unit.
+    // The existing explicit opt-in is required because the name does not encode the model.
+    return optionEnabled && deviceName.startsWith(QStringLiteral("Domyos-Bike-"), Qt::CaseInsensitive) &&
+           deviceName.size() > QStringLiteral("Domyos-Bike-").size();
+}
+
+resistance_t ftmsbike::domyosResistanceIntentTarget(resistance_t desired, resistance_t previousAppBase,
+                                                     resistance_t requested, bool fromApp) {
+    // The local tile and ERG supply an absolute native level. Only subsequent
+    // external grade updates are relative to the previous external base.
+    if (!fromApp || previousAppBase < 0 || desired < 1)
+        return qBound<resistance_t>(1, requested, 32);
+    return relativeResistanceTarget(desired, previousAppBase, requested);
+}
+
+int ftmsbike::domyosNativeGearSteps(double previousGear, double newGear, double gain) {
+    return qRound((newGear - previousGear) / (gain > 0 ? gain : 1.0));
+}
+
+bool ftmsbike::shouldRetryDomyosTarget(resistance_t rejectedTarget, resistance_t nativeLevel,
+                                         resistance_t pendingRequest, bool gearChanged, bool relativeControl) {
+    return rejectedTarget >= 1 && rejectedTarget <= 32 && rejectedTarget != nativeLevel &&
+           pendingRequest == -1 && !gearChanged && !relativeControl;
+}
+
 bool ftmsbike::physicalResistanceGearDelta(resistance_t previousResistance, resistance_t currentResistance,
                                            qint64 millisecondsSinceControlCommand,
                                            const PhysicalResistanceGearLimits &limits, resistance_t *delta) {
@@ -317,22 +343,26 @@ bool ftmsbike::writeCharacteristic(uint8_t *data, uint8_t data_len, const QStrin
                                      gattWriteCharControlPointId.properties() & QLowEnergyCharacteristic::WriteNoResponse &&
                                          !DOMYOS);
 
-    // Only on the exact, opted-in BI9200: remember ALL recently queued
-    // resistance targets. With one command per second the newest target alone
-    // cannot explain delayed 0x2ACE replies from earlier writes.
+    // Track queued motor commands for the opted-in BI9200 and Domyos knob.
+    // Delayed telemetry can reflect an older target rather than a physical shift.
+    const bool knobOptIn = settings.value(QZSettings::gears_from_bike,
+                                          QZSettings::default_gears_from_bike).toBool();
+    const bool domyosKnob = domyosPhysicalResistanceGearsEnabled(bluetoothDevice.name(), knobOptIn);
     if (queued && data_len > 0 &&
-        physicalResistanceGearsEnabled(bluetoothDevice.name(),
-            settings.value(QZSettings::gears_from_bike, QZSettings::default_gears_from_bike).toBool()) &&
+        (physicalResistanceGearsEnabled(bluetoothDevice.name(), knobOptIn) || domyosKnob) &&
         (data[0] == FTMS_SET_TARGET_RESISTANCE_LEVEL ||
          data[0] == FTMS_SET_TARGET_INCLINATION ||
          data[0] == FTMS_SET_INDOOR_BIKE_SIMULATION_PARAMS ||
          data[0] == FTMS_SET_TARGET_POWER)) {
         const QDateTime now = QDateTime::currentDateTime();
         lastPhysicalGearControlCommand = now;
-        if (data[0] == FTMS_SET_TARGET_RESISTANCE_LEVEL && data_len >= 3) {
-            const int rawTarget = static_cast<unsigned char>(data[1]) |
-                                  (static_cast<int>(static_cast<unsigned char>(data[2])) << 8);
-            const resistance_t newTarget = static_cast<resistance_t>(qRound(rawTarget / 10.0));
+        if (data[0] == FTMS_SET_TARGET_RESISTANCE_LEVEL &&
+            (data_len >= 3 || (domyosKnob && data_len == 2))) {
+            // Domyos normally uses 04 <level>, not the BI9200's 04 <tenths LE16>.
+            const resistance_t newTarget = data_len == 2
+                ? static_cast<resistance_t>(data[1])
+                : static_cast<resistance_t>(qRound((static_cast<int>(data[1]) |
+                                                   (static_cast<int>(data[2]) << 8)) / 10.0));
             const resistance_t fromLevel = lastPhysicalGearResistance > 0
                 ? lastPhysicalGearResistance : newTarget;
             lastPhysicalGearTarget = newTarget;
@@ -438,7 +468,7 @@ void ftmsbike::init() {
         return;
     }
 
-    if (initDone)
+    if (initDone || domyosRecoveringControl)
         return;
 
     if(ICSE || HAMMER || DRUMFIT) {
@@ -500,7 +530,10 @@ void ftmsbike::zwiftPlayInit() {
     QSettings settings;
     bool gears_zwift_ratio = settings.value(QZSettings::gears_zwift_ratio, QZSettings::default_gears_zwift_ratio).toBool();
 
-    if(zwiftPlayService && gears_zwift_ratio) {
+    if(zwiftPlayService && gears_zwift_ratio && !zwiftPlayInitQueued &&
+       zwiftPlayWriteChar.isValid() && zwiftPlayService->state() == QLowEnergyService::ServiceDiscovered) {
+        // Multiple CCCD callbacks may request initialization in one BLE connection.
+        zwiftPlayInitQueued = true;
         uint8_t rideOn[] = {0x52, 0x69, 0x64, 0x65, 0x4f, 0x6e, 0x02, 0x01};
         writeCharacteristicZwiftPlay(rideOn, sizeof(rideOn), "rideOn", false, true);
 
@@ -521,13 +554,14 @@ void ftmsbike::zwiftPlayInit() {
         uint8_t init5[] = {0x04, 0x2a, 0x0a, 0x10, 0xc0, 0xbb, 0x01, 0x20, 0xbf, 0x06, 0x28, 0xb4, 0x42};
         writeCharacteristicZwiftPlay(init5, sizeof(init5), "init5", false, true);
 
-        uint8_t init6[] = {0x04, 0x22, 0x0b, 0x08, 0x00, 0x10, 0xda, 0x02, 0x18, 0xec, 0x27, 0x20, 0x90, 0x03};
+        // Preserve the simulation coefficients, but never replay captured nonzero grades at startup.
+        uint8_t init6[] = {0x04, 0x22, 0x0a, 0x08, 0x00, 0x10, 0x00, 0x18, 0xec, 0x27, 0x20, 0x90, 0x03};
         writeCharacteristicZwiftPlay(init6, sizeof(init6), "init6", false, true);
 
         writeCharacteristicZwiftPlay(init2, sizeof(init2), "init2", false, true);
         writeCharacteristicZwiftPlay(init4, sizeof(init4), "init4", false, true);
 
-        uint8_t init7[] = {0x04, 0x22, 0x03, 0x10, 0xa9, 0x01};
+        uint8_t init7[] = {0x04, 0x22, 0x02, 0x10, 0x00};
         writeCharacteristicZwiftPlay(init7, sizeof(init7), "init7", false, true);
 
         writeCharacteristicZwiftPlay(init2, sizeof(init2), "init2", false, true);
@@ -542,7 +576,10 @@ void ftmsbike::forcePower(int16_t requestPower) {
     const bool bodytoneSlope = usesSlopePowerForDevice(bluetoothDevice.name()) && m_slopeControlEnabled;
     if((resistance_lvl_mode || TITAN_7000) && !MAGNUS && !SS2K && !bodytoneSlope) {
         const resistance_t targetResistance = resistanceFromPowerRequest(requestPower);
-        forceResistance(targetResistance);
+        if (domyosKnobEnabled())
+            changeResistance(targetResistance);
+        else
+            forceResistance(targetResistance);
     } else {
         uint8_t write[] = {FTMS_SET_TARGET_POWER, 0x00, 0x00};
 
@@ -588,6 +625,13 @@ uint16_t ftmsbike::wattsFromResistance(double resistance) {
 
 
 void ftmsbike::changePower(int32_t power) {
+    if (domyosKnobEnabled() && power > 0 && lastRequestedPower().value() <= 0) {
+        lastPhysicalGearAutomaticBaseValid = false;
+        desiredPhysicalResistance = -1;
+        domyosRejectedTarget = -1;
+        m_lastErgResistance = 0;
+        m_pendingErgResistance = -1;
+    }
     if (usesSlopePowerForDevice(bluetoothDevice.name()) && !m_slopePowerChangeInProgress)
         stopBodytoneSlopePower();
     if (SMARTBIKE_3DIGIT) {
@@ -632,6 +676,10 @@ resistance_t ftmsbike::resistanceFromPowerRequest(uint16_t power) {
     return _ergTable.resistanceFromPowerRequest(power, Cadence.value(), max_resistance);
 }
 
+bool ftmsbike::isMerachS29C(const QString &deviceName) {
+    return deviceName.startsWith(QStringLiteral("MRK-S29C-"), Qt::CaseInsensitive);
+}
+
 bool ftmsbike::uses16BitResistanceForDevice(const QString &deviceName) {
     // Apply the Matrix R30 XR FTMS control and 16-bit resistance workaround
     // to all MX-RB devices, regardless of their Bluetooth name suffix.
@@ -645,8 +693,116 @@ bool ftmsbike::isMatchingFtmsControlResponse(const QBluetoothUuid &characteristi
            (uint8_t)response.at(1) == requestedOpcode;
 }
 
+bool ftmsbike::domyosKnobEnabled() const {
+    QSettings settings;
+    return domyosPhysicalResistanceGearsEnabled(bluetoothDevice.name(),
+        settings.value(QZSettings::gears_from_bike, QZSettings::default_gears_from_bike).toBool());
+}
+
+bool ftmsbike::applyGearModifier() const {
+    return !domyosKnobEnabled();
+}
+
+bool ftmsbike::replayResistanceOnGearChange() const {
+    return !domyosKnobEnabled();
+}
+
+void ftmsbike::changeResistanceFromApp(resistance_t resistance) {
+    if (!domyosKnobEnabled()) {
+        bike::changeResistanceFromApp(resistance);
+        return;
+    }
+    if (autoResistance() && lastRequestedPower().value() > 0) {
+        // A non-ERG application resistance request ends the previous power mode.
+        RequestedPower = 0;
+        requestPower = -1;
+        m_lastErgResistance = 0;
+        m_pendingErgResistance = -1;
+        lastPhysicalGearAutomaticBaseValid = false;
+    }
+    domyosReceivingAppResistance = true;
+    bike::changeResistanceFromApp(resistance);
+    domyosReceivingAppResistance = false;
+}
+
+void ftmsbike::changeResistance(resistance_t resistance) {
+    bike::changeResistance(resistance);
+    if (!domyosKnobEnabled() || !autoResistance() || requestResistance == -1)
+        return;
+    const resistance_t previousAppBase = lastPhysicalGearAutomaticBaseValid
+        ? lastPhysicalGearAutomaticBase : -1;
+    desiredPhysicalResistance = domyosResistanceIntentTarget(desiredPhysicalResistance,
+        previousAppBase, requestResistance, domyosReceivingAppResistance);
+    if (domyosReceivingAppResistance) {
+        lastPhysicalGearAutomaticBase = requestResistance;
+        lastPhysicalGearAutomaticBaseValid = true;
+    }
+    // Keep an absolute desired level separately; a deferred motor write must
+    // never run through changeResistance or the gear modifiers again.
+    domyosRejectedTarget = -1;
+    requestResistance = -1;
+    qDebug() << "Domyos resistance intent" << resistance << "app" << domyosReceivingAppResistance
+             << "desired" << desiredPhysicalResistance;
+}
+
+void ftmsbike::observeDomyosPhysicalResistance(resistance_t nativeLevel, const QDateTime &now, bool enabled) {
+    if (!enabled) {
+        lastPhysicalGearResistance = -1;
+        lastPhysicalGearTarget = -1;
+        lastPhysicalGearAutomaticBase = -1;
+        lastPhysicalGearAutomaticBaseValid = false;
+        desiredPhysicalResistance = -1;
+        recentPhysicalResistanceCommands.clear();
+        lastPhysicalResistanceWrite = QDateTime();
+        lastPhysicalGearOtherControlCommand = QDateTime();
+        physicalGearChangePending = false;
+        return;
+    }
+
+    // Ignore invalid levels without losing the last valid native baseline.
+    if (nativeLevel < 1 || nativeLevel > 32)
+        return;
+
+    constexpr qint64 historyMs = 4000;
+    const qint64 nowMs = now.toMSecsSinceEpoch();
+    while (!recentPhysicalResistanceCommands.isEmpty() &&
+           nowMs - recentPhysicalResistanceCommands.first().sentAtMs > historyMs)
+        recentPhysicalResistanceCommands.removeFirst();
+
+    const bool commandEcho = matchesRecentResistanceCommand(
+        nativeLevel, recentPhysicalResistanceCommands, nowMs, historyMs);
+    const qint64 sinceWrite = lastPhysicalResistanceWrite.isValid()
+        ? lastPhysicalResistanceWrite.msecsTo(now) : -1;
+    const qint64 sinceOther = lastPhysicalGearOtherControlCommand.isValid()
+        ? lastPhysicalGearOtherControlCommand.msecsTo(now) : -1;
+    const PhysicalResistanceGearLimits limits{1, 32, 5, 3000};
+    resistance_t delta = 0;
+    if (!commandEcho && !isPhysicalResistanceCommandSettling(sinceWrite, 2000) &&
+        !(autoResistance() && lastRequestedPower().value() > 0) &&
+        physicalResistanceGearDelta(lastPhysicalGearResistance, nativeLevel, sinceOther, limits, &delta)) {
+        // A newer physical adjustment supersedes a rejected standalone target.
+        domyosRejectedTarget = -1;
+        qDebug() << "Domyos physical knob" << lastPhysicalGearResistance << nativeLevel << "delta" << delta;
+        lastRawRequestedResistanceValue = -1;
+        physicalGearChangePending = true;
+        desiredPhysicalResistance = reanchorResistanceTarget(nativeLevel, desiredPhysicalResistance,
+                                                             lastPhysicalGearTarget);
+        lastPhysicalGearTarget = nativeLevel;
+        QSettings settings;
+        const double gain = settings.value(QZSettings::gears_gain, QZSettings::default_gears_gain).toDouble();
+        const bool discreteGears = settings.value(QZSettings::gears_zwift_ratio, QZSettings::default_gears_zwift_ratio).toBool() ||
+            settings.value(QZSettings::gears_custom_table_enabled, QZSettings::default_gears_custom_table_enabled).toBool();
+        setGears(gears() + applyFsIb50GearGain(delta, discreteGears || gain <= 0 ? 1.0 : gain));
+    }
+    lastPhysicalGearResistance = nativeLevel;
+}
+
 void ftmsbike::forceResistance(resistance_t requestResistance) {
     if (DOMYOS) {
+        if (domyosRecoveringControl) {
+            domyosRejectedTarget = qBound<resistance_t>(1, requestResistance, 32);
+            return;
+        }
         lastDomyosResistanceCommand = QDateTime::currentDateTime();
         lastDomyosRequestedResistance = requestResistance;
     }
@@ -771,7 +927,9 @@ void ftmsbike::forceResistance(resistance_t requestResistance) {
             requestResistance = 1;
         }
 
-        if(max_resistance > 0 && requestResistance > max_resistance) {
+        // DrumFit accepts the 0x01xx FTMS range needed with higher offsets.
+        // Clamp its encoded target separately below instead of using 32.
+        if(max_resistance > 0 && requestResistance > max_resistance && !DRUMFIT) {
             qDebug() << "Resistance" << requestResistance << "exceeds max_resistance" << max_resistance << "- clamping";
             requestResistance = max_resistance;
         }
@@ -781,7 +939,7 @@ void ftmsbike::forceResistance(resistance_t requestResistance) {
         
         if(JFBK5_0 || DIRETO_XR || YPBM || FIT_BK || ZIPRO_RAVE || SPEEDRACEX || MRK_S28 || USDC_D700 || FS_YK || TUNTURI_E50_168 || VIFHTR ||
            INCONDI_S150I || FS_SB_RCR || HS_5000L || DRUMFIT ||
-           uses16BitResistanceForDevice(bluetoothDevice.name()) ||
+           uses16BitResistanceForDevice(bluetoothDevice.name()) || isMerachS29C(bluetoothDevice.name()) ||
            (settings.value(QZSettings::force_resistance_instead_inclination,
                            QZSettings::default_force_resistance_instead_inclination).toBool() &&
             settings.value(QZSettings::resistance_compatibility,
@@ -789,8 +947,17 @@ void ftmsbike::forceResistance(resistance_t requestResistance) {
             if (uses16BitResistanceForDevice(bluetoothDevice.name()))
                 matrixLastResistanceCommand = requestResistance;
             uint8_t write[] = {FTMS_SET_TARGET_RESISTANCE_LEVEL, 0x00, 0x00};
-            write[1] = ((uint16_t)requestResistance * 10) & 0xFF;
-            write[2] = ((uint16_t)requestResistance * 10) >> 8;
+            uint16_t encodedResistance = static_cast<uint16_t>(requestResistance) * 10;
+            // DrumFit appears to apply only the low byte to physical resistance.
+            // 0x01F4 (50.0) still increases resistance, but 0x0226 (55.0)
+            // wraps it down. Cap at 0x01FF, not 0x00FF, to preserve the
+            // working 0x01xx range (physical maximum 25.5).
+            if (DRUMFIT && encodedResistance > 0x01FF) {
+                qDebug() << "DRUMFIT FTMS resistance exceeds 51.1, clamping" << requestResistance;
+                encodedResistance = 0x01FF;
+            }
+            write[1] = encodedResistance & 0xFF;
+            write[2] = encodedResistance >> 8;
             writeCharacteristic(write, sizeof(write),
                                 QStringLiteral("forceResistance ") + QString::number(requestResistance));
         } else if (DYACO_BIKE) {
@@ -873,11 +1040,20 @@ void ftmsbike::sendZwiftPlayInclination(double inclination) {
     gearInclinationSent = true;
 }
 
+QLowEnergyController::ControllerState ftmsbike::trainerControllerState() const {
+    return m_control ? m_control->state() : QLowEnergyController::UnconnectedState;
+}
+
+bool ftmsbike::trainerControlPointAvailable() const {
+    return gattWriteCharControlPointId.isValid();
+}
+
 void ftmsbike::update() {
 
     QSettings settings;
+    const auto controllerState = trainerControllerState();
 
-    if (m_control->state() == QLowEnergyController::UnconnectedState) {
+    if (controllerState == QLowEnergyController::UnconnectedState) {
         if (uses16BitResistanceForDevice(bluetoothDevice.name())) {
             matrixControlPointIndicationsReady = false;
             matrixControlGranted = false;
@@ -898,7 +1074,7 @@ void ftmsbike::update() {
 
         initRequest = false;
     } else if (bluetoothDevice.isValid() &&
-               m_control->state() == QLowEnergyController::DiscoveredState //&&
+               controllerState == QLowEnergyController::DiscoveredState //&&
                                                                            // gattCommunicationChannelService &&
                                                                            // gattWriteCharacteristic.isValid() &&
                                                                            // gattNotify1Characteristic.isValid() &&
@@ -919,7 +1095,10 @@ void ftmsbike::update() {
             forceResistance(rawResistanceForDevice(bluetoothDevice.name(), currentResistance().value()));
         }
 
-        auto virtualBike = this->VirtualBike();        
+        auto virtualBike = this->VirtualBike();
+        const bool ftmsConnected = virtualBike && virtualBike->ftmsDeviceConnected();
+        if (!ftmsConnected || !autoResistance())
+            lastPacketFromFTMS.clear();
         bool gears_zwift_ratio = settings.value(QZSettings::gears_zwift_ratio, QZSettings::default_gears_zwift_ratio).toBool();
 
         const bool bodytone = usesSlopePowerForDevice(bluetoothDevice.name());
@@ -941,18 +1120,93 @@ void ftmsbike::update() {
         }
 
         const bool gearChanged = !R200_nativeGearObserved && lastGearValue != gears();
+        const bool physicalGearOption = settings.value(QZSettings::gears_from_bike,
+                                                       QZSettings::default_gears_from_bike).toBool();
+        const bool domyosKnob = domyosPhysicalResistanceGearsEnabled(bluetoothDevice.name(), physicalGearOption);
         const bool physicalGearFeatureEnabled = physicalResistanceGearsEnabled(
-            bluetoothDevice.name(), settings.value(QZSettings::gears_from_bike,
-                                                   QZSettings::default_gears_from_bike).toBool());
+            bluetoothDevice.name(), physicalGearOption) || domyosKnob;
         const bool replayGearChange =
             shouldReplayPhysicalGearChange(physicalGearFeatureEnabled, physicalGearChangePending);
-        // Only the BI9200 with the user's physical-gear opt-in AND an active
-        // Zwift FTMS route uses relative grade control. The entire legacy path
-        // below is unchanged for other models, opt-out and QZ-only sessions.
-        const bool bi9200ZwiftResistanceControl = shouldUseRelativeResistanceControl(
-            physicalGearFeatureEnabled, resistance_lvl_mode, autoResistance(),
+        // Only the BI9200 and Domyos knob profile with physical-gear opt-in
+        // and an active FTMS route use relative grade control. Other models
+        // and opt-out sessions keep their legacy behavior.
+        const bool relativePhysicalGearControl = shouldUseRelativeResistanceControl(
+            physicalGearFeatureEnabled && !domyosKnob, resistance_lvl_mode, autoResistance(),
             virtualBike && virtualBike->ftmsDeviceConnected(), requestPower);
-        if (bi9200ZwiftResistanceControl) {
+        if (domyosKnob) {
+            const bool appConnected = virtualBike && virtualBike->ftmsDeviceConnected();
+            if (domyosAppSessionConnected && !appConnected) {
+                lastPhysicalGearAutomaticBaseValid = false;
+                if (lastRequestedPower().value() > 0) {
+                    RequestedPower = 0;
+                    requestPower = -1;
+                    m_lastErgResistance = 0;
+                    m_pendingErgResistance = -1;
+                    desiredPhysicalResistance = -1;
+                }
+            }
+            domyosAppSessionConnected = appConnected;
+        } else {
+            domyosGearBaselineValid = false;
+            domyosAppSessionConnected = false;
+        }
+        // The Domyos firmware can revoke FTMS permission while still streaming
+        // telemetry. Preserve the newest requests and wait for an explicit
+        // Request Control success before sending another resistance command.
+        if (domyosRecoveringControl) {
+            if (!domyosKnob) {
+                domyosRecoveringControl = false;
+                domyosRecoveryRequestAt = QDateTime();
+                domyosRejectedTarget = -1;
+            } else {
+                const QDateTime now = QDateTime::currentDateTime();
+                if (now >= domyosResistanceRetryAfter && !isWriting && writeQueue.isEmpty() &&
+                    (!domyosRecoveryRequestAt.isValid() || domyosRecoveryRequestAt.msecsTo(now) >= 3000)) {
+                    uint8_t control[] = {FTMS_REQUEST_CONTROL};
+                    if (writeCharacteristic(control, sizeof(control), "Domyos recover requestControl", false, true))
+                        domyosRecoveryRequestAt = now;
+                }
+                return;
+            }
+        }
+        if (domyosKnob) {
+            if (!autoResistance()) {
+                desiredPhysicalResistance = -1;
+                lastPhysicalGearAutomaticBaseValid = false;
+                domyosRejectedTarget = -1;
+            } else {
+                // A physical shift already moved the motor. Only software shifts
+                // need a new target, in native levels rather than display units.
+                if (gearChanged && replayGearChange && domyosGearBaselineValid && lastRequestedPower().value() <= 0) {
+                    const double gain = settings.value(QZSettings::gears_gain, QZSettings::default_gears_gain).toDouble();
+                    const bool discreteGears = settings.value(QZSettings::gears_zwift_ratio, QZSettings::default_gears_zwift_ratio).toBool() ||
+                        settings.value(QZSettings::gears_custom_table_enabled, QZSettings::default_gears_custom_table_enabled).toBool();
+                    const int steps = domyosNativeGearSteps(lastGearValue, gears(), discreteGears ? 1.0 : gain);
+                    const resistance_t anchor = desiredPhysicalResistance >= 1 ? desiredPhysicalResistance : lastPhysicalGearResistance;
+                    if (anchor >= 1)
+                        desiredPhysicalResistance = qBound<int>(1, anchor + steps, 32);
+                    domyosRejectedTarget = -1;
+                }
+                if (desiredPhysicalResistance < 1 && domyosRejectedTarget >= 1)
+                    desiredPhysicalResistance = domyosRejectedTarget;
+                domyosRejectedTarget = -1;
+                const QDateTime now = QDateTime::currentDateTime();
+                const qint64 sinceWrite = lastPhysicalResistanceWrite.isValid()
+                    ? lastPhysicalResistanceWrite.msecsTo(now) : 4000;
+                if (desiredPhysicalResistance >= 1 && lastPhysicalGearResistance >= 1 &&
+                    now >= domyosResistanceRetryAfter && lastDomyosResistanceCommand.msecsTo(now) >= 1500 &&
+                    !isWriting && writeQueue.isEmpty()) {
+                    const resistance_t anchor = lastPhysicalGearTarget >= 1 && sinceWrite < 4000
+                        ? lastPhysicalGearTarget : lastPhysicalGearResistance;
+                    const resistance_t next = limitedResistanceTarget(anchor, desiredPhysicalResistance, 2);
+                    if (next != lastPhysicalGearResistance && (next != lastPhysicalGearTarget || sinceWrite >= 4000)) {
+                        init();
+                        forceResistance(next);
+                    }
+                }
+            }
+            requestResistance = -1;
+        } else if (relativePhysicalGearControl) {
             if (desiredPhysicalResistance < 1) {
                 desiredPhysicalResistance = lastPhysicalGearResistance >= 1
                     ? lastPhysicalGearResistance
@@ -991,7 +1245,10 @@ void ftmsbike::update() {
             const QDateTime now = QDateTime::currentDateTime();
             const qint64 sinceWrite = lastPhysicalResistanceWrite.isValid()
                 ? lastPhysicalResistanceWrite.msecsTo(now) : 1200;
-            if (desiredPhysicalResistance >= 1 && sinceWrite >= 1200) {
+            // Preserve the Domyos control-point rate limit and error backoff.
+            const bool domyosWriteReady = !domyosKnob ||
+                (now >= domyosResistanceRetryAfter && lastDomyosResistanceCommand.msecsTo(now) >= 1500);
+            if (desiredPhysicalResistance >= 1 && sinceWrite >= 1200 && domyosWriteReady) {
                 const resistance_t anchor = lastPhysicalGearTarget >= 1 && sinceWrite < 4000
                     ? lastPhysicalGearTarget
                     : (lastPhysicalGearResistance >= 1 ? lastPhysicalGearResistance
@@ -1099,38 +1356,35 @@ void ftmsbike::update() {
             }
         }
         
-        } // BI9200 Zwift-only relative controller
+        } // Opted-in physical gear relative controller
 
-        // gpx scenario for example
+        // Standalone GPX/training-program grade and software gear changes.
         bool inclinationSent = false;
-        if(!bodytoneSlope && (!virtualBike || !virtualBike->ftmsDeviceConnected())) {
-            if ((requestInclination != -100 || (lastGearValue != gears() && requestInclination != -100))) {
+        double standaloneGrade = 0.0;
+        const auto standaloneAction = standaloneInclinationForUpdate(
+            virtualBike && virtualBike->ftmsDeviceConnected(), bodytoneSlope, replayGearChange, standaloneGrade);
+        if (standaloneAction != StandaloneInclinationAction::None) {
+            if (standaloneAction == StandaloneInclinationAction::NewRequest)
                 emit debug(QStringLiteral("writing inclination ") + QString::number(requestInclination));
-                forceInclination(requestInclination + gearsModifier()); // since this bike doesn't have the concept of resistance,
-                                                                // i'm using the gears in the inclination
-                inclinationSent = true;
+            forceInclination(standaloneGrade);
+            inclinationSent = true;
+            if (standaloneAction == StandaloneInclinationAction::NewRequest)
                 requestInclination = -100;
-            } else if (!FS_IB50 && replayGearChange && lastGearValue != gears() &&
-                       lastRawRequestedInclinationValue != -100) {
-                // Non-FS-IB50 bikes keep the legacy immediate gear-only update.
-                forceInclination(lastRawRequestedInclinationValue + gearsModifier()); // since this bike doesn't have the concept of resistance,
-                                                                // i'm using the gears in the inclination
-                inclinationSent = true;
-            }
         }
 
-        if (virtualBike && virtualBike->ftmsDeviceConnected() && !FS_IB50 && !R200_nativeGearObserved && replayGearChange &&
-            requestInclination == -100 && lastGearValue != gears() &&
-            lastRawRequestedInclinationValue != -100 && lastPacketFromFTMS.length() >= 7) {
-            qDebug() << "injecting fake ftms frame in order to send the new gear value ASAP" << lastPacketFromFTMS.toHex(' ');
-            ftmsCharacteristicChanged(QLowEnergyCharacteristic(), lastPacketFromFTMS);
+        const QByteArray gearReplay = pendingSimulationGearReplay(
+            ftmsConnected, replayGearChange && !domyosKnob && !bodytoneSlope,
+            zwiftPlayService && gears_zwift_ratio);
+        if (!gearReplay.isEmpty()) {
+            qDebug() << "injecting fake ftms frame in order to send the new gear value ASAP" << gearReplay.toHex(' ');
+            ftmsCharacteristicChanged(QLowEnergyCharacteristic(), gearReplay);
         }
 
         if(zwiftPlayService && gears_zwift_ratio && lastGearValue != gears()) {
             // Workaround: gear commands don't work until an inclination command has been sent first
             if (!gearInclinationSent) {
-                qDebug() << "Sending initial inclination command (0.4%) before first gear command";
-                sendZwiftPlayInclination(0.4);
+                qDebug() << "Sending neutral initial inclination command before first gear command";
+                sendZwiftPlayInclination(0.0);
             }
 
             QSettings settings;
@@ -1183,6 +1437,8 @@ void ftmsbike::update() {
         }
 
         lastGearValue = gears();
+        if (domyosKnob)
+            domyosGearBaselineValid = true;
         // Clear after processing one update; on-screen QZ shifts and future
         // Zwift grade commands must retain their regular behavior.
         physicalGearChangePending = false;
@@ -1240,7 +1496,10 @@ void ftmsbike::update() {
                         qDebug() << "continuous ERG: cadence" << Cadence.value()
                                  << "target" << lastRequestedPower().value()
                                  << "resistance" << m_lastErgResistance << "->" << newR;
-                        forceResistance(newR);
+                        if (domyosKnob)
+                            changeResistance(newR);
+                        else
+                            forceResistance(newR);
                         m_lastErgResistance = newR;
                     }
                 }
@@ -1295,7 +1554,9 @@ void ftmsbike::characteristicChanged(const QLowEnergyCharacteristic &characteris
     if (isWriting && currentWriteWaitingForResponse && sender() == currentWriteService) {
         // Only an ACK for the queued opcode can advance the Matrix control-point
         // queue. Unrelated notifications, or late ACKs, must not release it.
-        if (!uses16BitResistanceForDevice(bluetoothDevice.name()) ||
+        const bool domyosRecoveryAck = domyosRecoveringControl && writeBuffer && !writeBuffer->isEmpty() &&
+            static_cast<uint8_t>(writeBuffer->at(0)) == FTMS_REQUEST_CONTROL;
+        if ((!uses16BitResistanceForDevice(bluetoothDevice.name()) && !domyosRecoveryAck) ||
             (writeBuffer && !writeBuffer->isEmpty() &&
              isMatchingFtmsControlResponse(characteristic.uuid(), newValue,
                                            (uint8_t)writeBuffer->at(0)))) {
@@ -1414,10 +1675,33 @@ void ftmsbike::processCharacteristic(const QBluetoothUuid &uuid, const QByteArra
             }
         }
 
+        if (domyosRecoveringControl && responseCode == FTMS_RESPONSE_CODE && requestCode == FTMS_REQUEST_CONTROL) {
+            if (resultCode == FTMS_SUCCESS) {
+                domyosRecoveringControl = false;
+                domyosRecoveryRequestAt = QDateTime();
+                initDone = true;
+                qDebug() << "DOMYOS control recovered; retrying latest target";
+            } else {
+                domyosResistanceRetryAfter = now.addMSecs(3000);
+                domyosRecoveryRequestAt = QDateTime();
+            }
+        }
+
         if (DOMYOS && responseCode == FTMS_RESPONSE_CODE && requestCode == FTMS_SET_TARGET_RESISTANCE_LEVEL) {
             if (resultCode == FTMS_CONTROL_NOT_PERMITTED) {
                 domyosResistanceRetryAfter = now.addMSecs(3000);
                 initDone = false;
+                if (domyosPhysicalResistanceGearsEnabled(bluetoothDevice.name(),
+                        settings.value(QZSettings::gears_from_bike, QZSettings::default_gears_from_bike).toBool())) {
+                    domyosRecoveringControl = true;
+                    domyosRecoveryRequestAt = QDateTime();
+                    domyosRejectedTarget = qBound<resistance_t>(1, lastDomyosRequestedResistance, 32);
+                    // A rejected command is neither an applied target nor a motor echo.
+                    lastPhysicalGearTarget = -1;
+                    if (!recentPhysicalResistanceCommands.isEmpty())
+                        recentPhysicalResistanceCommands.removeLast();
+                    lastPhysicalResistanceWrite = QDateTime();
+                }
                 qDebug() << "DOMYOS resistance command rejected with CONTROL_NOT_PERMITTED"
                          << "lastRequestedResistance:" << lastDomyosRequestedResistance
                          << "backoffUntil:" << domyosResistanceRetryAfter;
@@ -1625,9 +1909,16 @@ void ftmsbike::processCharacteristic(const QBluetoothUuid &uuid, const QByteArra
         emit debug(QStringLiteral("Current Distance: ") + QString::number(Distance.value()));
 
         if (Flags.resistanceLvl) {
+            if (newValue.size() < index + 2)
+                return;
             double d = ((double)(((uint16_t)((uint8_t)newValue.at(index + 1)) << 8) |
                                    (uint16_t)((uint8_t)newValue.at(index))));            
-            index += 2;            
+            index += 2;
+            if (domyosPhysicalResistanceGearsEnabled(bluetoothDevice.name(), true)) {
+                observeDomyosPhysicalResistance(static_cast<resistance_t>(d), now,
+                    domyosPhysicalResistanceGearsEnabled(bluetoothDevice.name(),
+                        settings.value(QZSettings::gears_from_bike, QZSettings::default_gears_from_bike).toBool()));
+            }
             if(d > 0) {
                 if(BIKE_)
                     d = d / 10.0;
@@ -1786,13 +2077,10 @@ void ftmsbike::processCharacteristic(const QBluetoothUuid &uuid, const QByteArra
         }
 
         if (watts())
-            KCal += ((((0.048 * ((double)watts()) + 1.19) *
-                       settings.value(QZSettings::weight, QZSettings::default_weight).toFloat() * 3.5) /
-                      200.0) /
+            KCal += ((metric::cyclingCaloriesPerMinute(((double)watts()), settings.value(QZSettings::weight, QZSettings::default_weight).toFloat())) /
                      (60000.0 /
                       ((double)lastRefreshCharacteristicChanged2AD2.msecsTo(
-                          now)))); //(( (0.048* Output in watts +1.19) * body weight in
-                                                            // kg * 3.5) / 200 ) / 60
+                          now))));
 
         emit debug(QStringLiteral("Current KCal: ") + QString::number(KCal.value()));
 
@@ -1990,12 +2278,9 @@ void ftmsbike::processCharacteristic(const QBluetoothUuid &uuid, const QByteArra
 
                 if (watts())
                     KCal +=
-                        ((((0.048 * ((double)watts()) + 1.19) *
-                           settings.value(QZSettings::weight, QZSettings::default_weight).toFloat() * 3.5) /
-                          200.0) /
+                        ((metric::cyclingCaloriesPerMinute(((double)watts()), settings.value(QZSettings::weight, QZSettings::default_weight).toFloat())) /
                          (60000.0 / ((double)lastRefreshCharacteristicChangedPower.msecsTo(
-                                        now)))); //(( (0.048* Output in watts +1.19) * body weight
-                                                                          // in kg * 3.5) / 200 ) / 60
+                                        now))));
                 emit debug(QStringLiteral("Current KCal: ") + QString::number(KCal.value()));
 
                 lastRefreshCharacteristicChangedPower = now;
@@ -2080,10 +2365,14 @@ void ftmsbike::processCharacteristic(const QBluetoothUuid &uuid, const QByteArra
             if (!ensureBytesAvailable(3, QStringLiteral("total distance")))
                 return;
 
-            Distance = ((double)((((uint32_t)((uint8_t)newValue.at(index + 2)) << 16) |
-                                  (uint32_t)((uint8_t)newValue.at(index + 1)) << 8) |
-                                 (uint32_t)((uint8_t)newValue.at(index)))) /
-                       (TUNTURI_E50_168 ? 10000.0 : 1000.0);
+            // The JH30 PRO also sends Indoor Bike Data, which already integrates session
+            // distance. Its Cross Trainer total can include an earlier console workout.
+            if (!JOROTO_JH30PRO) {
+                Distance = ((double)((((uint32_t)((uint8_t)newValue.at(index + 2)) << 16) |
+                                      (uint32_t)((uint8_t)newValue.at(index + 1)) << 8) |
+                                     (uint32_t)((uint8_t)newValue.at(index)))) /
+                           (TUNTURI_E50_168 ? 10000.0 : 1000.0);
+            }
             index += 3;
         } else {
             // Only calculate distance if 2AD2 hasn't already done it recently (within 2000ms)
@@ -2303,13 +2592,10 @@ void ftmsbike::processCharacteristic(const QBluetoothUuid &uuid, const QByteArra
         }
 
         if (watts() && !ftmsFrameReceived)
-            KCal += ((((0.048 * ((double)watts()) + 1.19) *
-                        settings.value(QZSettings::weight, QZSettings::default_weight).toFloat() * 3.5) /
-                        200.0) /
+            KCal += ((metric::cyclingCaloriesPerMinute(((double)watts()), settings.value(QZSettings::weight, QZSettings::default_weight).toFloat())) /
                         (60000.0 /
                         ((double)lastRefreshCharacteristicChanged2ACE.msecsTo(
-                            now)))); //(( (0.048* Output in watts +1.19) * body weight in
-                                                            // kg * 3.5) / 200 ) / 60
+                            now))));
 
         emit debug(QStringLiteral("Current KCal: ") + QString::number(KCal.value()));
 
@@ -2577,7 +2863,105 @@ void ftmsbike::stateChanged(QLowEnergyService::ServiceState state) {
     // ********************************************************************************************************
 }
 
+// Keep the pre-existing standalone choice separate from virtual FTMS replay.
+ftmsbike::StandaloneInclinationAction ftmsbike::standaloneInclinationForUpdate(
+    bool ftmsConnected, bool bodytoneSlope, bool replayAllowed, double &grade) {
+    if (ftmsConnected || bodytoneSlope)
+        return StandaloneInclinationAction::None;
+    if (requestInclination != -100) {
+        grade = requestInclination + gearsModifier();
+        return StandaloneInclinationAction::NewRequest;
+    }
+    if (!FS_IB50 && replayAllowed && lastGearValue != gears() && lastRawRequestedInclinationValue != -100) {
+        grade = lastRawRequestedInclinationValue + gearsModifier();
+        return StandaloneInclinationAction::GearChange;
+    }
+    return StandaloneInclinationAction::None;
+}
+
+// The virtual FTMS client owns simulation while connected. Its changeSlope()
+// callback also sets requestInclination, which is consumed only by the standalone
+// (e.g. GPX) path. That pending value must not suppress a software gear shift.
+QByteArray ftmsbike::pendingSimulationGearReplay(bool ftmsConnected, bool replayAllowed, bool nativeGears) {
+    QSettings settings;
+    const bool ergMode = settings.value(QZSettings::zwift_erg, QZSettings::default_zwift_erg).toBool();
+    if (!ftmsConnected || !autoResistance() || !replayAllowed || FS_IB50 || R200_nativeGearObserved ||
+        nativeGears || ergMode || lastGearValue == gears() || lastPacketFromFTMS.size() < 7 ||
+        byteAt(lastPacketFromFTMS, 0) != FTMS_SET_INDOOR_BIKE_SIMULATION_PARAMS)
+        return {};
+    return lastPacketFromFTMS;
+}
+
+QByteArray ftmsbike::simulationFrameWithGears(const QByteArray &frame) {
+    QSettings settings;
+    QByteArray b = frame;
+    const double min_inclination = settings.value(QZSettings::min_inclination, QZSettings::default_min_inclination).toDouble();
+    const double offset = settings.value(QZSettings::zwift_inclination_offset, QZSettings::default_zwift_inclination_offset).toDouble();
+    const double gain = settings.value(QZSettings::zwift_inclination_gain, QZSettings::default_zwift_inclination_gain).toDouble();
+
+    // Cache the unmodified frame, including wind, CRR and CW. The iOS bridge
+    // can supply QByteArray::fromRawData(), so the cache must own its bytes.
+    lastPacketFromFTMS = QByteArray(frame.constData(), frame.size());
+    qDebug() << "lastPacketFromFTMS" << lastPacketFromFTMS.toHex(' ');
+    int16_t slope = static_cast<int16_t>(static_cast<uint16_t>(byteAt(b, 3)) |
+                                         (static_cast<uint16_t>(byteAt(b, 4)) << 8));
+    if (gears() != 0 && !R200_nativeGearObserved)
+        slope += (gearsModifier() * GEARS_SLOPE_MULTIPLIER);
+    if (min_inclination > (((double)slope) / 100.0)) {
+        slope = min_inclination * 100;
+        qDebug() << "grade override due to min_inclination " << min_inclination;
+    }
+    slope *= gain;
+    slope += (offset * 100);
+    b[3] = slope & 0xFF;
+    b[4] = slope >> 8;
+    qDebug() << "applying gears mod" << gears() << slope;
+    return b;
+}
+
+void ftmsbike::forgetAppCommand() {
+    bike::forgetAppCommand();
+    // Once the external controller leaves, its pending grade must not fall
+    // through into the standalone GPX path on the next update.
+    if (!lastPacketFromFTMS.isEmpty() || (VirtualBike() && VirtualBike()->ftmsDeviceConnected())) {
+        requestInclination = -100;
+        lastRawRequestedInclinationValue = -100;
+        requestPower = -1;
+    }
+    lastPacketFromFTMS.clear();
+}
+
 void ftmsbike::ftmsCharacteristicChanged(const QLowEnergyCharacteristic &characteristic, const QByteArray &newValue) {
+    if (newValue.isEmpty())
+        return;
+
+    // Discard the previous SIM frame when the client requests a different
+    // control mode or ends/restarts control, even if the new command is not
+    // routed to the physical control point (e.g. software ERG).
+    switch (byteAt(newValue, 0)) {
+    case FTMS_REQUEST_CONTROL:
+    case FTMS_RESET:
+    case FTMS_SET_TARGET_SPEED:
+    case FTMS_SET_TARGET_INCLINATION:
+    case FTMS_SET_TARGET_RESISTANCE_LEVEL:
+    case FTMS_SET_TARGET_POWER:
+    case FTMS_STOP_PAUSE:
+    case FTMS_SPIN_DOWN_CONTROL:
+        lastPacketFromFTMS.clear();
+        break;
+    case FTMS_SET_INDOOR_BIKE_SIMULATION_PARAMS:
+        if (newValue.size() < 7) {
+            lastPacketFromFTMS.clear();
+            return;
+        }
+        // Only a SIM command routed through the normal FTMS gear path below
+        // is eligible for replay. Native gears and filtered commands must not
+        // leave a previous SIM frame eligible.
+        lastPacketFromFTMS.clear();
+        break;
+    default:
+        break;
+    }
     if (usesSlopePowerForDevice(bluetoothDevice.name()) && !newValue.isEmpty()) {
         const quint8 opcode = byteAt(newValue, 0);
         if (opcode == FTMS_SET_INDOOR_BIKE_SIMULATION_PARAMS) {
@@ -2641,7 +3025,7 @@ void ftmsbike::ftmsCharacteristicChanged(const QLowEnergyCharacteristic &charact
     QByteArray b = newValue;
     bool gears_zwift_ratio = settings.value(QZSettings::gears_zwift_ratio, QZSettings::default_gears_zwift_ratio).toBool();
 
-    if (gattWriteCharControlPointId.isValid()) {
+    if (trainerControlPointAvailable()) {
         qDebug() << "routing FTMS packet to the bike from virtualbike" << characteristic.uuid() << newValue.toHex(' ');
 
         // D500V2 workaround: track request control (0x00) and start simulation (0x07) commands
@@ -2669,34 +3053,7 @@ void ftmsbike::ftmsCharacteristicChanged(const QLowEnergyCharacteristic &charact
 
         // handling gears
         if (b.at(0) == FTMS_SET_INDOOR_BIKE_SIMULATION_PARAMS && (zwiftPlayService == nullptr || !gears_zwift_ratio)) {
-            double min_inclination = settings.value(QZSettings::min_inclination, QZSettings::default_min_inclination).toDouble();
-            double offset =
-                settings.value(QZSettings::zwift_inclination_offset, QZSettings::default_zwift_inclination_offset).toDouble();
-            double gain =
-                settings.value(QZSettings::zwift_inclination_gain, QZSettings::default_zwift_inclination_gain).toDouble();
-
-            lastPacketFromFTMS.clear();
-            for(int i=0; i<b.length(); i++)
-                lastPacketFromFTMS.append(b.at(i));
-            qDebug() << "lastPacketFromFTMS" << lastPacketFromFTMS.toHex(' ');
-            int16_t slope = (((uint8_t)b.at(3)) + (b.at(4) << 8));
-
-            if (gears() != 0 && !R200_nativeGearObserved) {
-                slope += (gearsModifier() * GEARS_SLOPE_MULTIPLIER);
-            }
-
-            if(min_inclination > (((double)slope) / 100.0)) {
-                slope = min_inclination * 100;
-                qDebug() << "grade override due to min_inclination " << min_inclination;
-            }
-
-            slope *= gain;
-            slope += (offset * 100);
-
-            b[3] = slope & 0xFF;
-            b[4] = slope >> 8;
-
-            qDebug() << "applying gears mod" << gears() << slope;
+            b = simulationFrameWithGears(b);
 
         } else if(b.at(0) == FTMS_SET_INDOOR_BIKE_SIMULATION_PARAMS && zwiftPlayService != nullptr && gears_zwift_ratio) {
             int16_t slope = (((uint8_t)b.at(3)) + (b.at(4) << 8));
@@ -2855,6 +3212,13 @@ void ftmsbike::deviceDiscovered(const QBluetoothDeviceInfo &device) {
                device.address().toString() + ')');
     {
         bluetoothDevice = device;
+        JOROTO_JH30PRO = device.name().startsWith(QStringLiteral("JOROTO-JH30PRO"), Qt::CaseInsensitive);
+        domyosGearBaselineValid = false;
+        domyosAppSessionConnected = false;
+        domyosReceivingAppResistance = false;
+        domyosRecoveringControl = false;
+        domyosRecoveryRequestAt = QDateTime();
+        domyosRejectedTarget = -1;
         lastFsIb50Resistance = -1;
         lastFsIb50InclinationCommand = QDateTime();
         lastPhysicalGearResistance = -1;
@@ -2900,7 +3264,7 @@ void ftmsbike::deviceDiscovered(const QBluetoothDeviceInfo &device) {
         } else if (bluetoothDevice.name().toUpper().startsWith("D500V2")) {
             qDebug() << QStringLiteral("D500V2 found - enabling workaround for start simulation command");
             D500V2 = true;           
-        } else if ((bluetoothDevice.name().toUpper().startsWith("3G Cardio RB"))) {
+        } else if ((bluetoothDevice.name().toUpper().startsWith("3G CARDIO RB"))) {
             qDebug() << QStringLiteral("_3G_Cardio_RB found");
             _3G_Cardio_RB = true;
         } else if((bluetoothDevice.name().toUpper().startsWith("SCH_190U"))) {
@@ -3005,6 +3369,9 @@ void ftmsbike::deviceDiscovered(const QBluetoothDeviceInfo &device) {
         } else if(device.name().toUpper().startsWith("MRK-S26C-")) {
             qDebug() << QStringLiteral("MRK-S26C found");
             MRK_S26C = true;
+        } else if (isMerachS29C(device.name())) {
+            qDebug() << QStringLiteral("MRK-S29C found");
+            resistance_lvl_mode = true;
         } else if(device.name().toUpper().startsWith("MRK-S28-")) {
             qDebug() << QStringLiteral("MRK-S28 found");
             MRK_S28 = true;
@@ -3037,7 +3404,7 @@ void ftmsbike::deviceDiscovered(const QBluetoothDeviceInfo &device) {
                 DRUMFIT = true;
                 max_resistance = 32;
                 resistance_lvl_mode = true;
-                ergModeSupported = false;
+                ergModeSupported = true;
             }
         } else if(device.name().toUpper().startsWith("YPBM") && device.name().length() == 10) {
             qDebug() << QStringLiteral("YPBM found");
@@ -3219,7 +3586,23 @@ void ftmsbike::controllerStateChanged(QLowEnergyController::ControllerState stat
     qDebug() << QStringLiteral("controllerStateChanged") << state;
     if (state == QLowEnergyController::UnconnectedState && m_control) {
         qDebug() << QStringLiteral("trying to connect back again...");
+        lastPacketFromFTMS.clear();
+        if (domyosKnobEnabled()) {
+            domyosGearBaselineValid = false;
+            domyosAppSessionConnected = false;
+            lastPhysicalGearResistance = -1;
+            lastPhysicalGearTarget = -1;
+            desiredPhysicalResistance = -1;
+            lastPhysicalGearAutomaticBaseValid = false;
+            recentPhysicalResistanceCommands.clear();
+            lastPhysicalResistanceWrite = QDateTime();
+            physicalGearChangePending = false;
+        }
+        domyosRecoveringControl = false;
+        domyosRecoveryRequestAt = QDateTime();
+        domyosRejectedTarget = -1;
         initDone = false;
+        zwiftPlayInitQueued = false;
         gearInclinationSent = false;
         if (R200_nativeGearObserved) {
             // The trainer can reset its native gear after reconnecting.

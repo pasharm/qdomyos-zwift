@@ -38,7 +38,8 @@ class lockscreen {
     void virtualbike_setHeartRate(unsigned char heartRate);
     void virtualbike_setCadence(unsigned short crankRevolutions, unsigned short lastCrankEventTime);
 
-    void virtualbike_zwift_ios(bool disable_hr, bool garmin_bluetooth_compatibility, bool zwift_play_emulator, bool watt_bike_emulator, bool tacx);
+    void virtualbike_zwift_ios(bool disable_hr, bool garmin_bluetooth_compatibility, bool zwift_play_emulator, bool watt_bike_emulator, bool tacx, bool steering = false);
+    void virtualbike_setSteeringAngle(float angle);
 
     double virtualbike_getCurrentSlope();
     double virtualbike_getCurrentCRR();
@@ -111,6 +112,7 @@ class lockscreen {
     // Zwift Click Remote
     void zwiftClickRemote(const char* Name, const char* UUID, void* deviceClass);
     void zwiftClickRemote_WriteCharacteristic(unsigned char* qdata, unsigned char length, void* deviceClass);
+    void zwiftClickRemote_ForceReconnect(void* deviceClass);
     
     // Zwift API
     void zwift_api_decodemessage_player(const char* data, int len);

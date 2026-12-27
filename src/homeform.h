@@ -1,5 +1,6 @@
 #ifndef HOMEFORM_H
 #define HOMEFORM_H
+#include <QPointer>
 
 #include "PathController.h"
 #include "bluetooth.h"
@@ -95,6 +96,7 @@ class DataObject : public QObject {
                const QString largeButtonLabel = QLatin1String(""),
                const QString largeButtonColor = QZSettings::default_tile_preset_resistance_1_color);
     void setName(const QString &value);
+    void setIcon(const QString &value);
     void setValue(const QString &value);
     void setSecondLine(const QString &value);
     void setValueFontSize(int value);
@@ -287,8 +289,9 @@ class homeform : public QObject {
     // the chosen sensor was not found or is silent and the machine sends a heart rate: {text, spoken} for the same
     // bar, else empty. text has the heart rate of now, spoken the one of the moment the bar appeared
     Q_PROPERTY(QVariantMap machineHeartRateOffer READ machineHeartRateOffer NOTIFY machineHeartRateOfferChanged)
-    // an iConsole console QZ connected as a treadmill says it is a bike or an elliptical:
-    // {hint: trxappgateusbtreadmill::ConsoleTypeHint, name, ftms: Toorx FTMS Bike is worth a try}; empty: no hint
+    // an iConsole console QZ connected as a treadmill says it is a bike or an elliptical, or a Matrix console sends
+    // only bike data: {hint: trxappgateusbtreadmill::ConsoleTypeHint or horizontreadmill::BikeDataConsoleTypeHint,
+    // name, ftms: Toorx FTMS Bike is worth a try (iConsole only)}; empty: no hint. The hints of FtmsHint too
     Q_PROPERTY(QVariantMap consoleTypeHint READ consoleTypeHint NOTIFY consoleTypeHintChanged)
     // The rows of the "Current setup" page, see CurrentSetup::rows(); kept up to date while the page is shown
     Q_PROPERTY(QVariantList currentSetup READ currentSetup NOTIFY currentSetupChanged)
@@ -361,6 +364,27 @@ class homeform : public QObject {
         if (bluetoothManager)
             bluetoothManager->searchForDeviceList();
     }
+    // The kind of fitness machine QZ recognizes from a Bluetooth name of the list of devices (without the signal):
+    // "bike", "treadmill", "elliptical", "rower", "stairclimber", "jumprope", or "" for any other device (see
+    // bluetooth::recognizedMachine())
+    Q_INVOKABLE QString recognizedMachine(const QString &deviceName) const {
+        switch (bluetoothManager ? bluetoothManager->recognizedMachine(deviceName) : UNKNOWN) {
+        case BIKE:
+            return QStringLiteral("bike");
+        case TREADMILL:
+            return QStringLiteral("treadmill");
+        case ELLIPTICAL:
+            return QStringLiteral("elliptical");
+        case ROWING:
+            return QStringLiteral("rower");
+        case STAIRCLIMBER:
+            return QStringLiteral("stairclimber");
+        case JUMPROPE:
+            return QStringLiteral("jumprope");
+        default:
+            return QString();
+        }
+    }
     // Heart rate sensor chosen in the settings (name) or a tap on the heart rate tile or the Bluetooth icon (no
     // name, the saved one): connect it without a restart; Disabled chosen drops it and turns to the Wear OS watch
     // (startWearHeart()), also without a restart. With none chosen and the machine connected, the tap
@@ -407,6 +431,22 @@ class homeform : public QObject {
     // The hint closes on any answer: a button that opens the settings, "Not now" (dontAskAgain false: shown again
     // when QZ connects the console again from scratch, as at the next start) or "Don't ask again" (dontAskAgain true: never again for this console)
     Q_INVOKABLE void consoleTypeHintDismiss(bool dontAskAgain);
+    // Next to trxappgateusbtreadmill::ConsoleTypeHint (1, 2) and horizontreadmill::BikeDataConsoleTypeHint (3)
+    enum FtmsHint {
+        UnknownFtmsHint = 4,  // nothing connected, an FTMS machine nearby QZ doesn't know
+        NoDataFtmsHint = 5,   // advertises FTMS, connected by a driver of another protocol, but no data comes
+        MachineWorksHint = 6, // the type chosen on one of the two above works: send the log
+    };
+    // A type tapped on the hints 4 and 5: remembers the machine for the hint 6. The page opens the setting
+    Q_INVOKABLE void ftmsHintChoose();
+    // The email of the hint 6 to the developer, with the debug log. Nothing is sent without the user
+    Q_INVOKABLE bool composeMachineWorksEmail();
+    // Whether the home page is on top, from ConsoleTypeHint.qml. Back on it, a hint 4 or 5 answered meanwhile in
+    // the wizard or in the settings closes
+    Q_INVOKABLE void ftmsHintHomeShown(bool shown);
+    // The hint 5: seconds on the home page without speed, power and cadence, none of them seen since the machine
+    // connected
+    static constexpr int ftmsNoDataSeconds = 60;
     // firstSetup: log_debug_first_setup, the first-setup period of a new install (startFirstSetupLog())
     static bool consoleTypeHintShown(bool firstSetup, const QString &dismissed, const QString &deviceName);
     // console_type_hint_dismissed: the names separated by ","
@@ -590,6 +630,8 @@ class homeform : public QObject {
             settings.value(QZSettings::daum_serialport, QZSettings::default_daum_serialport).toString();
         QString computrainerSerialPort =
             settings.value(QZSettings::computrainer_serialport, QZSettings::default_computrainer_serialport).toString();
+        QString volavaUsbSerialPort =
+            settings.value(QZSettings::volava_usb_serialport, QZSettings::default_volava_usb_serialport).toString();
         QString kettlerUsbSerialPort =
             settings.value(QZSettings::kettler_usb_serialport, QZSettings::default_kettler_usb_serialport).toString();
         QString csafeRowerSerialPort = settings.value(QZSettings::csafe_rower, QZSettings::default_csafe_rower).toString();
@@ -628,7 +670,7 @@ class homeform : public QObject {
                 !fakedevice_rower && !waterrower_usb && !fakedevice_treadmill && !antbike && !android_antbike && proform_elliptical_ip.isEmpty() &&
                 proformtdf4ip.isEmpty() && proformtdf1ip.isEmpty() && proformtreadmillip.isEmpty() &&
                 freebeatSerialPort.isEmpty() && daumSerialPort.isEmpty() && computrainerSerialPort.isEmpty() &&
-                kettlerUsbSerialPort.isEmpty() && csafeRowerSerialPort.isEmpty() && csafeEllipticalSerialPort.isEmpty() &&
+                volavaUsbSerialPort.isEmpty() && kettlerUsbSerialPort.isEmpty() && csafeRowerSerialPort.isEmpty() && csafeEllipticalSerialPort.isEmpty() &&
                 proform_rower_ip.isEmpty() && !peloton_bike_ocr && !trixter_xdream_bike && !dircon;
     }
 
@@ -871,7 +913,10 @@ class homeform : public QObject {
     // the one on the screen instead of adding another toast
     void setToastRequested(const QString &value, const QString &series = QString());
     // a device changed a setting that only takes effect after a restart: say what changed and offer to restart now
-    void requestRestartToApply(QString message) { emit restartToApplyRequested(message); }
+    void requestRestartToApply(QString message) {
+        m_restartToApply = true;
+        emit restartToApplyRequested(message);
+    }
     // an FS- device looks like a bike (its advertisement says so, or it reports FTMS bike data like some FitShow
     // treadmills do): ask the user instead of switching
     void requestFitshowBikeQuestion() { emit fitshowBikeQuestionRequested(); }
@@ -883,6 +928,17 @@ class homeform : public QObject {
         else
             settings.setValue(QZSettings::fitshow_bike_question, false);
         qDebug() << "fitshowBikeAnswer" << isBike;
+    }
+    // an FS- device whose advertisement says it is a rower: ask instead of switching
+    void requestFitshowRowerQuestion() { emit fitshowRowerQuestionRequested(); }
+    // the answer: Yes enables the FitShow rower, No turns the question off for good
+    Q_INVOKABLE void fitshowRowerAnswer(bool isRower) {
+        QSettings settings;
+        if (isRower)
+            settings.setValue(QZSettings::fitshow_rower, true);
+        else
+            settings.setValue(QZSettings::fitshow_rower_question, false);
+        qDebug() << "fitshowRowerAnswer" << isRower;
     }
     // a FitShow bike sends frames in the Virtufit Etappe layout: ask before switching the setting on
     void requestVirtufitLayoutQuestion() { emit virtufitLayoutQuestionRequested(); }
@@ -1159,6 +1215,8 @@ public:
     Q_INVOKABLE void keyboardPlus(const QString &name) { Plus(name); }
     Q_INVOKABLE void keyboardMinus(const QString &name) { Minus(name); }
     Q_INVOKABLE void keyboardLargeButton(const QString &name) { LargeButton(name); }
+    Q_INVOKABLE void steeringButtonPressed(const QString &name, bool pressed);
+    Q_INVOKABLE void releaseSteeringButtons();
     Q_INVOKABLE bool handleKeyboardShortcut(const QString &sequence);
     Q_INVOKABLE void setNativeShortcutCaptureSuspended(bool suspended) {
         m_nativeShortcutCaptureSuspended = suspended;
@@ -1231,10 +1289,10 @@ public:
         QList<double> l;
         if (!previewTrainProgram)
             return l;
-        QTime d = previewTrainProgram->duration();
-        l.reserve((d.hour() * 3600) + (d.minute() * 60) + d.second() + 1);
-        foreach (trainrow r, previewTrainProgram->loadedRows) {
-            for (int i = 0; i < (r.duration.hour() * 3600) + (r.duration.minute() * 60) + r.duration.second(); i++) {
+        l.reserve(preview_workout_points());
+        for (const trainrow &r : qAsConst(previewTrainProgram->loadedRows)) {
+            const int seconds = trainprogram::previewRowDurationSeconds(r);
+            for (int i = 0; i < seconds; i++) {
                 l.append(r.power);
             }
         }
@@ -1245,10 +1303,10 @@ public:
         QList<double> l;
         if (!previewTrainProgram)
             return l;
-        QTime d = previewTrainProgram->duration();
-        l.reserve((d.hour() * 3600) + (d.minute() * 60) + d.second() + 1);
-        foreach (trainrow r, previewTrainProgram->loadedRows) {
-            for (int i = 0; i < (r.duration.hour() * 3600) + (r.duration.minute() * 60) + r.duration.second(); i++) {
+        l.reserve(preview_workout_points());
+        for (const trainrow &r : qAsConst(previewTrainProgram->loadedRows)) {
+            const int seconds = trainprogram::previewRowDurationSeconds(r);
+            for (int i = 0; i < seconds; i++) {
                 l.append(r.speed);
             }
         }
@@ -1259,10 +1317,10 @@ public:
         QList<double> l;
         if (!previewTrainProgram)
             return l;
-        QTime d = previewTrainProgram->duration();
-        l.reserve((d.hour() * 3600) + (d.minute() * 60) + d.second() + 1);
-        foreach (trainrow r, previewTrainProgram->loadedRows) {
-            for (int i = 0; i < (r.duration.hour() * 3600) + (r.duration.minute() * 60) + r.duration.second(); i++) {
+        l.reserve(preview_workout_points());
+        for (const trainrow &r : qAsConst(previewTrainProgram->loadedRows)) {
+            const int seconds = trainprogram::previewRowDurationSeconds(r);
+            for (int i = 0; i < seconds; i++) {
                 l.append(r.inclination);
             }
         }
@@ -1273,10 +1331,10 @@ public:
         QList<double> l;
         if (!previewTrainProgram)
             return l;
-        QTime d = previewTrainProgram->duration();
-        l.reserve((d.hour() * 3600) + (d.minute() * 60) + d.second() + 1);
-        foreach (trainrow r, previewTrainProgram->loadedRows) {
-            for (int i = 0; i < (r.duration.hour() * 3600) + (r.duration.minute() * 60) + r.duration.second(); i++) {
+        l.reserve(preview_workout_points());
+        for (const trainrow &r : qAsConst(previewTrainProgram->loadedRows)) {
+            const int seconds = trainprogram::previewRowDurationSeconds(r);
+            for (int i = 0; i < seconds; i++) {
                 l.append(r.resistance);
             }
         }
@@ -1287,10 +1345,10 @@ public:
         QList<double> l;
         if (!previewTrainProgram)
             return l;
-        QTime d = previewTrainProgram->duration();
-        l.reserve((d.hour() * 3600) + (d.minute() * 60) + d.second() + 1);
-        foreach (trainrow r, previewTrainProgram->loadedRows) {
-            for (int i = 0; i < (r.duration.hour() * 3600) + (r.duration.minute() * 60) + r.duration.second(); i++) {
+        l.reserve(preview_workout_points());
+        for (const trainrow &r : qAsConst(previewTrainProgram->loadedRows)) {
+            const int seconds = trainprogram::previewRowDurationSeconds(r);
+            for (int i = 0; i < seconds; i++) {
                 l.append(r.cadence);
             }
         }
@@ -1376,6 +1434,7 @@ public:
     DataObject *target_cadence;
     DataObject *target_power;
     DataObject *target_zone;
+    DataObject *rower_pace_level;
     DataObject *target_speed;
     DataObject *target_pace;
     DataObject *target_incline;
@@ -1388,6 +1447,15 @@ public:
     DataObject *gears;
     DataObject *biggearsPlus;
     DataObject *biggearsMinus;
+    DataObject *steeringLeftButton;
+    DataObject *steeringRightButton;
+    DataObject *navigationLeftButton;
+    DataObject *navigationRightButton;
+    bool navigationLeftPressed = false;
+    bool navigationRightPressed = false;
+    bool steeringLeftPressed = false;
+    bool steeringRightPressed = false;
+    QPointer<bike> steeringButtonBike;
     DataObject *remaningTimeTrainingProgramCurrentRow;
     DataObject *nextRows;
     DataObject *mets;
@@ -1408,6 +1476,11 @@ public:
     DataObject *preset_speed_3;
     DataObject *preset_speed_4;
     DataObject *preset_speed_5;
+    DataObject *preset_speed_6;
+    DataObject *preset_speed_7;
+    DataObject *preset_speed_8;
+    DataObject *preset_speed_9;
+    DataObject *preset_speed_10;
     DataObject *preset_inclination_1;
     DataObject *preset_inclination_2;
     DataObject *preset_inclination_3;
@@ -1569,9 +1642,17 @@ public:
     int androidNotificationElapsedSeen = -1;
     QDateTime androidNotificationElapsedChanged; // when the workout time last moved
 
-    // Wear OS watch heart rate (Android): started once, see startWearHeart()
+    // Watch heart-rate wake/sleep (Android, QZ watch app)
     bool wearHeartUsed = false;
+    bool watchAwake = false;
+    bool watchWorkoutStarted = false; // independent of the HR sleep state
+    QDateTime watchLastWake;
+    QDateTime watchActiveAt; // last time the equipment moved or Start was pressed
+    void setWatchAwake(bool awake, bool start = false);
+    bool watchAutoSleep() const;
     void startWearHeart(const QString &beltName);
+    bool watchLongBreak(const QDateTime &now) const;
+    void watchHeartTick();
     qint64 currentUpdateJitter = 0;
 
     peloton *pelotonHandler = nullptr;
@@ -1602,6 +1683,16 @@ public:
     QList<CurrentSetup::Device> m_previousDevices = loadPreviousDevices(); // the last used first
     QSet<QString> m_savedDevices; // already there with the date of today
     void saveConnectedDevices();
+    QSet<QString> m_ftmsHintsClosed; // names: closed with Not now, the search would offer them again
+    QTimer m_ftmsNoDataTimer;
+    int m_ftmsNoDataSeconds = 0;
+    bool m_ftmsHintHome = true;
+    // a driver found the setting for the machine by itself, and it works after a restart: nothing to ask about it
+    bool m_restartToApply = false;
+    void ftmsNoDataCheck();
+    bool offerMachineWorksHint();
+    bool openSupportEmail(const QString &subject, QString body, const QString &attachmentPath);
+    QString supportLogAttachment(QString &body);
     bool m_heartRateSensorOfferOnTap = false;
     QVariantMap m_machineHeartRateOffer;
     QString m_machineHeartRateOfferSensor;
@@ -1799,9 +1890,11 @@ public:
     static void loadSettings(const QUrl &filename);
     void deleteSettings(const QUrl &filename);
     void restoreSettings();
+    void syncTreadmillStateFromDevice(bool running);
     void saveProfile(QString profilename);
     void restart();
     bool pelotonAskStart() { return m_pelotonAskStart; }
+    void changeRowerPaceLevel(int delta);
     void Minus(const QString &);
     void Plus(const QString &);
     void trainprogram_open_clicked(const QUrl &fileName);
@@ -1955,6 +2048,7 @@ public:
     void fitshowBikeQuestionRequested();
     void virtufitLayoutQuestionRequested();
     void virtufitLayoutAnswered(bool enable);
+    void fitshowRowerQuestionRequested();
     void stravaUploadRequestedChanged(bool value);
     void garminMfaRequestedChanged(bool value);
     void garminWorkoutPromptRequestedChanged(bool value);
@@ -1982,6 +2076,7 @@ public:
     void heartRateSensorOfferTurnedOff();
     // the same for Don't ask again of the console type bar (console_type_hint_dismissed, the new list)
     void consoleTypeHintDismissedSaved(const QString &dismissed);
+    void ftmsHintDeviceSaved(const QString &name);
     void targetPowerReleaseVisibleChanged(bool value);
     void generalPopupVisibleChanged(bool value);
     void pelotonPopupVisibleChanged(bool value);

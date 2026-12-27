@@ -1204,6 +1204,9 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                 // and the modern page has none for these
                 if (window.ui.modern && classicOnlyKeys.indexOf(searchableSettings[i].key) >= 0)
                     continue
+                // and the modern page has none for these
+                if (window.ui.modern && classicOnlyKeys.indexOf(searchableSettings[i].key) >= 0)
+                    continue
                 if (changedOnly && !isChanged(searchableSettings[i]))
                     continue
                 if (!changedOnly && searchHiddenSettings[searchableSettings[i].key])
@@ -3218,6 +3221,66 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
             property bool treadmill_auto_resume: false
             property string tile_sizes: ""
             property string tile_averages_hidden: ""
+            // settings that came with master after the ones above: only at the end
+            property bool wear_hr_auto_sleep: true
+            property bool shimano_di2_controller: false
+            property bool shimano_di2_swap: false
+            property bool zwift_right_controller_only: false
+            property bool fitshow_rower: false
+            property bool proform_treadmill_generic: false
+            property bool fitshow_rower_question: true
+            property string volava_usb_serialport: ""
+            property int volava_usb_adc_high_resistance: 580
+            property int volava_usb_adc_low_resistance: 1820
+            property bool proform_rower_sport_rl_pfrw48120: false
+            property bool tile_preset_speed_6_enabled: false
+            property int tile_preset_speed_6_order: 80
+            property real tile_preset_speed_6_value: 13.0
+            property string tile_preset_speed_6_label: "13 km/h"
+            property string tile_preset_speed_6_color: "grey"
+            property bool tile_preset_speed_7_enabled: false
+            property int tile_preset_speed_7_order: 81
+            property real tile_preset_speed_7_value: 14.0
+            property string tile_preset_speed_7_label: "14 km/h"
+            property string tile_preset_speed_7_color: "grey"
+            property bool tile_preset_speed_8_enabled: false
+            property int tile_preset_speed_8_order: 82
+            property real tile_preset_speed_8_value: 15.0
+            property string tile_preset_speed_8_label: "15 km/h"
+            property string tile_preset_speed_8_color: "grey"
+            property bool tile_preset_speed_9_enabled: false
+            property int tile_preset_speed_9_order: 83
+            property real tile_preset_speed_9_value: 16.0
+            property string tile_preset_speed_9_label: "16 km/h"
+            property string tile_preset_speed_9_color: "grey"
+            property bool tile_preset_speed_10_enabled: false
+            property int tile_preset_speed_10_order: 84
+            property real tile_preset_speed_10_value: 17.0
+            property string tile_preset_speed_10_label: "17 km/h"
+            property string tile_preset_speed_10_color: "grey"
+            property string shortcut_preset_speed_6: ""
+            property string shortcut_preset_speed_7: ""
+            property string shortcut_preset_speed_8: ""
+            property string shortcut_preset_speed_9: ""
+            property string shortcut_preset_speed_10: ""
+            property bool nordictrack_vx450: false
+            property bool nordictrack_tseries8_treadmill: false
+            property bool bike_calories_model: false
+            property bool external_erg_bias_compensation: false
+            property bool ios_native_workout_session: false
+            property string speed_sensor_name: "Disabled"
+            property bool speed_sensor_as_bike: false
+            property bool dkn_h2o_ar_tc174: false
+            property double gears_max: 999.0
+            property double gears_min: -999.0
+            property bool tile_steering_buttons_enabled: false
+            property int  tile_steering_buttons_order: 98
+            property bool tile_navigation_buttons_enabled: false
+            property int  tile_navigation_buttons_order: 96
+            property bool tile_rower_pace_level_enabled: false
+            property int tile_rower_pace_level_order: 86
+            property bool treadmill_ftms_stop_saves_workout: false
+            property string ftms_hint_device: ""
 
         }
 
@@ -3243,6 +3306,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
             function onHeartRateSensorOfferTurnedOff() { settings.heart_rate_belt_suggest = false }
             // the console type bar (ConsoleTypeHint.qml) is drawn over this page too: keep its Don't ask again
             function onConsoleTypeHintDismissedSaved(dismissed) { settings.console_type_hint_dismissed = dismissed }
+            function onFtmsHintDeviceSaved(name) { settings.ftms_hint_device = name }
         }
 
         // The same for the Wahoo wheel circumference question (main.qml): No turns on the option from C++
@@ -4802,6 +4866,64 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                         color: window.ui.modern ? window.ui.textMuted : Material.color(Material.Lime)
                     }
 
+                    IndicatorOnlySwitch {
+                        id: switchWearHrAutoSleepDelegate
+                        text: qsTr("Wear OS Watch Heart Rate Sleeps Between Workouts")
+                        spacing: 0
+                        bottomPadding: 0
+                        topPadding: 0
+                        rightPadding: 0
+                        leftPadding: 0
+                        clip: false
+                        checked: settings.wear_hr_auto_sleep
+                        Layout.alignment: Qt.AlignLeft | Qt.AlignTop
+                        Layout.fillWidth: true
+                        onClicked: settings.wear_hr_auto_sleep = checked
+                    }
+
+                    Label {
+                        text: qsTr("With the QZ app on a Wear OS watch, the watch measures heart rate only during a workout and sleeps in between, which saves its battery. Turn off to keep it measuring whenever QZ is open on the phone, for example for workouts where the equipment reports no speed or cadence.")
+                        font.bold: !window.ui.modern
+                        font.italic: !window.ui.modern
+                        font.pixelSize: window.fontHint
+                        bottomPadding: window.hintGap
+                        textFormat: Text.PlainText
+                        wrapMode: Text.WordWrap
+                        verticalAlignment: Text.AlignVCenter
+                        Layout.alignment: Qt.AlignLeft | Qt.AlignTop
+                        Layout.fillWidth: true
+                        color: window.ui.modern ? window.ui.textMuted : Material.color(Material.Lime)
+                    }
+
+                    IndicatorOnlySwitch {
+                        id: switchBikeCaloriesModelDelegate
+                        text: qsTr("Bike Calories from Cycling Model")
+                        spacing: 0
+                        bottomPadding: 0
+                        topPadding: 0
+                        rightPadding: 0
+                        leftPadding: 0
+                        clip: false
+                        checked: settings.bike_calories_model
+                        Layout.alignment: Qt.AlignLeft | Qt.AlignTop
+                        Layout.fillWidth: true
+                        onClicked: settings.bike_calories_model = checked
+                    }
+
+                    Label {
+                        text: qsTr("Use the ACSM cycling model to estimate calories from power and body weight. Turn off to use the legacy formula. Calories reported by the bike and heart rate calories when enabled still take priority.")
+                        font.bold: !window.ui.modern
+                        font.italic: !window.ui.modern
+                        font.pixelSize: window.fontHint
+                        bottomPadding: window.hintGap
+                        textFormat: Text.PlainText
+                        wrapMode: Text.WordWrap
+                        verticalAlignment: Text.AlignVCenter
+                        Layout.alignment: Qt.AlignLeft | Qt.AlignTop
+                        Layout.fillWidth: true
+                        color: window.ui.modern ? window.ui.textMuted : Material.color(Material.Lime)
+                    }
+
                     Label {
                         id: labelHeartRateBelt
                         text: qsTr("Heart Belt Name:")
@@ -6008,6 +6130,35 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                         color: window.ui.modern ? window.ui.textMuted : Material.color(Material.Lime)
                     }
 
+                    IndicatorOnlySwitch {
+                        id: externalErgBiasCompensationDelegate
+                        text: qsTr("External Power Meter ERG Bias Compensation")
+                        spacing: 0
+                        bottomPadding: 0
+                        topPadding: 0
+                        rightPadding: 0
+                        leftPadding: 0
+                        clip: false
+                        checked: settings.external_erg_bias_compensation
+                        Layout.alignment: Qt.AlignLeft | Qt.AlignTop
+                        Layout.fillWidth: true
+                        onClicked: settings.external_erg_bias_compensation = checked
+                    }
+
+                    Label {
+                        text: qsTr("For bikes with native ERG and an external power meter, compensate the difference between trainer and power meter readings. The Up and Down Watt Filters limit the correction in each direction. Default is off (legacy compensation).")
+                        font.bold: !window.ui.modern
+                        font.italic: !window.ui.modern
+                        font.pixelSize: window.fontHint
+                        bottomPadding: window.hintGap
+                        textFormat: Text.PlainText
+                        wrapMode: Text.WordWrap
+                        verticalAlignment: Text.AlignVCenter
+                        Layout.alignment: Qt.AlignLeft | Qt.AlignTop
+                        Layout.fillWidth: true
+                        color: window.ui.modern ? window.ui.textMuted : Material.color(Material.Lime)
+                    }
+
                     RowLayout {
                         spacing: 10
                         Label {
@@ -6299,6 +6450,85 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
 
                     Label {
                         text: qsTr("Applies an offset to the gears. Default is 0.")
+                        font.bold: !window.ui.modern
+                        font.italic: !window.ui.modern
+                        font.pixelSize: window.fontHint
+                        bottomPadding: window.hintGap
+                        textFormat: Text.PlainText
+                        wrapMode: Text.WordWrap
+                        verticalAlignment: Text.AlignVCenter
+                        Layout.alignment: Qt.AlignLeft | Qt.AlignTop
+                        Layout.fillWidth: true
+                        color: window.ui.modern ? window.ui.textMuted : Material.color(Material.Lime)
+                    }
+
+                    RowLayout {
+                        spacing: 10
+                        Label {
+                            text: qsTr("Gears Max:")
+                            Layout.fillWidth: true
+                        }
+                        SettingsNumberField {
+                            id: gearsMaxTextField
+                            Accessible.name: qsTr("Gears Max:") + " " + text
+                            minimum: 0
+                            savedText: settings.gears_max
+                            horizontalAlignment: Text.AlignRight
+                            Layout.fillHeight: false
+                            Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
+                            onAccepted: if (valid) settings.gears_max = value
+                            onActiveFocusChanged: if (this.focus) this.cursorPosition = this.text.length
+                        }
+                        UiButton {
+                            text: qsTr("OK")
+                            enabled: gearsMaxTextField.valid && gearsMaxTextField.dirty
+                            Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
+                            onClicked: { settings.gears_max = gearsMaxTextField.value; toast.show(qsTr("Setting saved!")); }
+                        }
+                    }
+
+                    Label {
+                        text: qsTr("Maximum gear value allowed. Default is 999.")
+                        font.bold: !window.ui.modern
+                        font.italic: !window.ui.modern
+                        font.pixelSize: window.fontHint
+                        bottomPadding: window.hintGap
+                        textFormat: Text.PlainText
+                        wrapMode: Text.WordWrap
+                        verticalAlignment: Text.AlignVCenter
+                        Layout.alignment: Qt.AlignLeft | Qt.AlignTop
+                        Layout.fillWidth: true
+                        color: window.ui.modern ? window.ui.textMuted : Material.color(Material.Lime)
+                    }
+
+                    RowLayout {
+                        spacing: 10
+                        Label {
+                            text: qsTr("Gears Min:")
+                            Layout.fillWidth: true
+                        }
+                        SettingsNumberField {
+                            id: gearsMinTextField
+                            Accessible.name: qsTr("Gears Min:") + " " + text
+                            signed: true
+                            maximum: settings.gears_max
+                            savedText: settings.gears_min
+                            horizontalAlignment: Text.AlignRight
+                            Layout.fillHeight: false
+                            Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
+                            onAccepted: if (valid) settings.gears_min = value
+                            onActiveFocusChanged: if (this.focus) this.cursorPosition = this.text.length
+                        }
+                        UiButton {
+                            text: qsTr("OK")
+                            enabled: gearsMinTextField.valid && gearsMinTextField.dirty
+                            Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
+                            onClicked: { settings.gears_min = gearsMinTextField.value; toast.show(qsTr("Setting saved!")); }
+                        }
+                    }
+
+                    Label {
+                        text: qsTr("Minimum gear value allowed. Default is -999.")
                         font.bold: !window.ui.modern
                         font.italic: !window.ui.modern
                         font.pixelSize: window.fontHint
@@ -7823,7 +8053,8 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                                     "Nordictrack GX 4.5 Pro",
                                     "Proform 325 CSX PFEX439210 INT.0",
                                     "NordicTrack VR21",
-                                    "NordicTrack GX LE"
+                                    "NordicTrack GX LE",
+                                    "NordicTrack VX450"
                                 ]
 
                                 // Initialize when the accordion content becomes visible
@@ -7863,7 +8094,8 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                                                     settings.nordictrack_gx_4_5_pro ? 20 :
                                                     settings.proform_bike_325_csx_PFEX439210INT_0 ? 21 : 
                                                     settings.nordictrack_vr21 ? 22 :
-                                                    settings.nordictrack_gx_le ? 23 : 0;
+                                                    settings.nordictrack_gx_le ? 23 :
+                                                    settings.nordictrack_vx450 ? 24 : 0;
 
                                     console.log("bikeModelComboBox selected model: " + selectedModel);
                                     if (selectedModel >= 0) {
@@ -7901,6 +8133,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                                     settings.proform_bike_325_csx_PFEX439210INT_0 = false;
                                     settings.nordictrack_gx_4_5_pro = false;
                                     settings.nordictrack_gx_le = false;
+                                    settings.nordictrack_vx450 = false;
 
                                     // Set corresponding setting for selected model
                                     switch (currentIndex) {
@@ -7927,6 +8160,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                                         case 21: settings.proform_bike_325_csx_PFEX439210INT_0 = true; break;
                                         case 22: settings.nordictrack_vr21 = true; break;
                                         case 23: settings.nordictrack_gx_le = true; break;
+                                        case 24: settings.nordictrack_vx450 = true; break;
                                     }
 
                                     window.settings_restart_to_apply = true;
@@ -8110,6 +8344,98 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                                 enabled: computrainerSerialPortTextField.dirty
                                 Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
                                 onClicked: { settings.computrainer_serialport = computrainerSerialPortTextField.text; window.settings_restart_to_apply = true; toast.show(qsTr("Setting saved!")); }
+                            }
+                        }
+                    }
+
+
+                    AccordionElement {
+                        id: volavaUsbBikeAccordion
+                        title: qsTr("Volava USB Bike Options")
+                        indicatRectColor: Material.color(Material.Grey)
+                        textColor: Material.color(Material.Yellow)
+                        color: Material.backgroundColor
+                        accordionContent: ColumnLayout {
+                            spacing: 0
+                            UiSettingsRow {
+                                spacing: 10
+                                Label {
+                                    Layout.columnSpan: parent.stackedRow ? parent.columns : 1
+                                    id: labelvolavaUsbSerialPort
+                                    text: qsTr("Serial Port:")
+                                    wrapMode: window.labelWrap
+                                    Layout.fillWidth: true
+                                }
+                                SettingsTextField {
+                                    id: volavaUsbSerialPortTextField
+                                    Accessible.name: labelvolavaUsbSerialPort.text + " " + text
+                                    savedText: settings.volava_usb_serialport
+                                    horizontalAlignment: parent.stackedRow ? Text.AlignLeft : Text.AlignRight
+                                    Layout.fillHeight: false
+                                    Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
+                                    //inputMethodHints: Qt.ImhFormattedNumbersOnly
+                                    onAccepted: { settings.volava_usb_serialport = text; window.settings_restart_to_apply = true; }
+                                    onActiveFocusChanged: if(this.focus) this.cursorPosition = this.text.length
+                                }
+                                UiButton {
+                                    id: okvolavaUsbSerialPortButton
+                                    text: qsTr("OK")
+                                    enabled: volavaUsbSerialPortTextField.dirty
+                                    Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
+                                    onClicked: { settings.volava_usb_serialport = volavaUsbSerialPortTextField.text; window.settings_restart_to_apply = true; toast.show(qsTr("Setting saved!")); }
+                                }
+                            }
+                            UiSettingsRow {
+                                spacing: 10
+                                Label {
+                                    Layout.columnSpan: parent.stackedRow ? parent.columns : 1
+                                    text: qsTr("ADC at minimum resistance:")
+                                    wrapMode: window.labelWrap
+                                    Layout.fillWidth: true
+                                }
+                                SettingsNumberField {
+                                    id: volavaAdcLow
+                                    Accessible.name: qsTr("ADC at minimum resistance:") + " " + text
+                                    decimals: 0
+                                    minimum: settings.volava_usb_adc_high_resistance + 1
+                                    maximum: 9999
+                                    savedText: settings.volava_usb_adc_low_resistance
+                                    horizontalAlignment: parent.stackedRow ? Text.AlignLeft : Text.AlignRight
+                                    Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
+                                    onAccepted: if (valid) { settings.volava_usb_adc_low_resistance = value; window.settings_restart_to_apply = true; }
+                                }
+                                UiButton {
+                                    text: qsTr("OK")
+                                    enabled: volavaAdcLow.valid && volavaAdcLow.dirty
+                                    Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
+                                    onClicked: { settings.volava_usb_adc_low_resistance = volavaAdcLow.value; window.settings_restart_to_apply = true; toast.show(qsTr("Setting saved!")); }
+                                }
+                            }
+                            UiSettingsRow {
+                                spacing: 10
+                                Label {
+                                    Layout.columnSpan: parent.stackedRow ? parent.columns : 1
+                                    text: qsTr("ADC at maximum resistance:")
+                                    wrapMode: window.labelWrap
+                                    Layout.fillWidth: true
+                                }
+                                SettingsNumberField {
+                                    id: volavaAdcHigh
+                                    Accessible.name: qsTr("ADC at maximum resistance:") + " " + text
+                                    decimals: 0
+                                    minimum: 0
+                                    maximum: settings.volava_usb_adc_low_resistance - 1
+                                    savedText: settings.volava_usb_adc_high_resistance
+                                    horizontalAlignment: parent.stackedRow ? Text.AlignLeft : Text.AlignRight
+                                    Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
+                                    onAccepted: if (valid) { settings.volava_usb_adc_high_resistance = value; window.settings_restart_to_apply = true; }
+                                }
+                                UiButton {
+                                    text: qsTr("OK")
+                                    enabled: volavaAdcHigh.valid && volavaAdcHigh.dirty
+                                    Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
+                                    onClicked: { settings.volava_usb_adc_high_resistance = volavaAdcHigh.value; window.settings_restart_to_apply = true; toast.show(qsTr("Setting saved!")); }
+                                }
                             }
                         }
                     }
@@ -13891,6 +14217,29 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                     }
 
                     IndicatorOnlySwitch {
+                        id: treadmillFtmsStopSavesWorkoutDelegate
+                        text: qsTr("Save workout when treadmill stops")
+                        checked: settings.treadmill_ftms_stop_saves_workout
+                        Layout.alignment: Qt.AlignLeft | Qt.AlignTop
+                        Layout.fillWidth: true
+                        onClicked: settings.treadmill_ftms_stop_saves_workout = checked
+                    }
+
+                    Label {
+                        text: qsTr("Finish and save the QZ workout when a compatible FTMS treadmill reports a Stop from its console. Pause does not finish the workout. Default is off.")
+                        font.bold: !window.ui.modern
+                        font.italic: !window.ui.modern
+                        font.pixelSize: window.fontHint
+                        bottomPadding: window.hintGap
+                        textFormat: Text.PlainText
+                        wrapMode: Text.WordWrap
+                        verticalAlignment: Text.AlignVCenter
+                        Layout.alignment: Qt.AlignLeft | Qt.AlignTop
+                        Layout.fillWidth: true
+                        color: window.ui.modern ? window.ui.textMuted : Material.color(Material.Lime)
+                    }
+
+                    IndicatorOnlySwitch {
                         id: treadmillDirectDistanceDelegate
                         text: qsTr("Direct Distance from Treadmill")
                         spacing: 0
@@ -14423,6 +14772,8 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                                     "Proform Sport 5.5",
                                     "Proform Sport 6.0",
                                      "ProForm 505 CST PFTL59420 (iFIT 2026)",
+                                    qsTr("ProForm/NordicTrack Generic (Experimental)"),
+                                    qsTr("Nordictrack T Series 8"),
                                 ]
 
                                 // Initialize when the accordion content becomes visible
@@ -14509,7 +14860,9 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                                                     settings.freemotion_t10_9b_hci ? 67 :
                                                     settings.proform_treadmill_sport_55 ? 68 :
                                                     settings.proform_treadmill_sport_6_0 ? 69 :
-                                                     settings.proform_treadmill_cst_505_pftl59420_2026 ? 70 : 0;
+                                                     settings.proform_treadmill_cst_505_pftl59420_2026 ? 70 :
+                                                    settings.proform_treadmill_generic ? 71 :
+                                                    settings.nordictrack_tseries8_treadmill ? 72 : 0;
 
                                     console.log("treadmillModelComboBox selected model: " + selectedModel);
                                     if (selectedModel >= 0) {
@@ -14594,6 +14947,8 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                                     settings.proform_treadmill_sport_55 = false;
                                     settings.proform_treadmill_sport_6_0 = false;
                                      settings.proform_treadmill_cst_505_pftl59420_2026 = false;
+                                    settings.proform_treadmill_generic = false;
+                                    settings.nordictrack_tseries8_treadmill = false;
 
                                     // Set new setting based on selection
                                     switch (currentIndex) {
@@ -14667,10 +15022,19 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                                         case 68: settings.proform_treadmill_sport_55 = true; break;
                                         case 69: settings.proform_treadmill_sport_6_0 = true; break;
                                          case 70: settings.proform_treadmill_cst_505_pftl59420_2026 = true; break;
+                                        case 71: settings.proform_treadmill_generic = true; break;
+                                        case 72: settings.nordictrack_tseries8_treadmill = true; break;
                                     }
 
                                     window.settings_restart_to_apply = true;
                                 }
+                            }
+                            Label {
+                                visible: settings.proform_treadmill_generic
+                                text: qsTr("Experimental BLE protocol. Restart QZ. For first testing stand beside the belt, attach the safety key and use the physical STOP button if communication fails.")
+                                Layout.fillWidth: true
+                                wrapMode: Text.WordWrap
+                                color: window.ui.modern ? window.ui.textMuted : Material.color(Material.Yellow)
                             }
                             UiSettingsRow {
                                 spacing: 10
@@ -16278,6 +16642,23 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                 color: Material.backgroundColor
                 accordionContent: ColumnLayout {
                     spacing: 0
+                    IndicatorOnlySwitch {
+                        text: qsTr("DKN H2O AR (TC174, experimental)")
+                        checked: settings.dkn_h2o_ar_tc174
+                        Layout.alignment: Qt.AlignLeft | Qt.AlignTop
+                        Layout.fillWidth: true
+                        onClicked: { settings.dkn_h2o_ar_tc174 = checked; window.settings_restart_to_apply = true; }
+                    }
+                    Label {
+                        text: qsTr("Only for the legacy DKN TC174 rower. Set FTMS Bike and FTMS Rower to Disabled and restart QZ. Diagnostic read-only support.")
+                        font.bold: !window.ui.modern
+                        font.italic: !window.ui.modern
+                        font.pixelSize: window.fontHint
+                        bottomPadding: window.hintGap
+                        wrapMode: Text.WordWrap
+                        Layout.fillWidth: true
+                        color: window.ui.modern ? window.ui.textMuted : Material.color(Material.Lime)
+                    }
                     AccordionElement {
                         title: qsTr("PM3, PM4 Options")
                         indicatRectColor: Material.color(Material.Grey)
@@ -16352,7 +16733,36 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                     }
 
                     Label {
-                        text: qsTr("Allows you to force QZ to connect to your FTMS Rower. If you are in doubt, leave this Disabled and send an email to the QZ support. Default is “Disabled.”")
+                        text: qsTr("Choose your rower here if QZ doesn't connect to it or shows no data, but it works as an FTMS rower in other apps (for example, Kinomap). If QZ already shows your data, leave this Disabled. Default is “Disabled.”")
+                        font.bold: !window.ui.modern
+                        font.italic: !window.ui.modern
+                        font.pixelSize: window.fontHint
+                        bottomPadding: window.hintGap
+                        textFormat: Text.PlainText
+                        wrapMode: Text.WordWrap
+                        verticalAlignment: Text.AlignVCenter
+                        Layout.alignment: Qt.AlignLeft | Qt.AlignTop
+                        Layout.fillWidth: true
+                        color: window.ui.modern ? window.ui.textMuted : Material.color(Material.Lime)
+                    }
+
+                    IndicatorOnlySwitch {
+                        id: fitshowRowerDelegate
+                        text: qsTr("FitShow Rower")
+                        spacing: 0
+                        bottomPadding: 0
+                        topPadding: 0
+                        rightPadding: 0
+                        leftPadding: 0
+                        clip: false
+                        checked: settings.fitshow_rower
+                        Layout.alignment: Qt.AlignLeft | Qt.AlignTop
+                        Layout.fillWidth: true
+                        onClicked: { settings.fitshow_rower = checked; window.settings_restart_to_apply = true; }
+                    }
+
+                    Label {
+                        text: qsTr("Use the proprietary FitShow rower protocol for devices whose name starts with FS-. This takes precedence over other FS- device options.")
                         font.bold: !window.ui.modern
                         font.italic: !window.ui.modern
                         font.pixelSize: window.fontHint
@@ -16412,7 +16822,33 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                                 checked: settings.proform_rower_sport_rl
                                 Layout.alignment: Qt.AlignLeft | Qt.AlignTop
                                 Layout.fillWidth: true
-                                onClicked: { settings.proform_rower_sport_rl = checked; window.settings_restart_to_apply = true; }
+                                onClicked: {
+                                    settings.proform_rower_sport_rl = checked;
+                                    if (checked) {
+                                        settings.proform_rower_sport_rl_pfrw48120 = false;
+                                    }
+                                    window.settings_restart_to_apply = true;
+                                }
+                            }
+                            IndicatorOnlySwitch {
+                                text: "ProForm Sport RL (PFRW48120-INT.0)"
+                                spacing: 0
+                                bottomPadding: 0
+                                topPadding: 0
+                                rightPadding: 0
+                                leftPadding: 0
+                                clip: false
+                                checked: settings.proform_rower_sport_rl_pfrw48120
+                                Layout.alignment: Qt.AlignLeft | Qt.AlignTop
+                                Layout.fillWidth: true
+                                onClicked: {
+                                    settings.proform_rower_sport_rl_pfrw48120 = checked;
+                                    if (checked) {
+                                        settings.proform_rower_sport_rl = false;
+                                        settings.proform_rower_750r = false;
+                                    }
+                                    window.settings_restart_to_apply = true;
+                                }
                             }
                             IndicatorOnlySwitch {
                                 text: "Proform Rower 750R"
@@ -16429,6 +16865,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                                     settings.proform_rower_750r = checked;
                                     if (checked) {
                                         settings.proform_rower_sport_rl = false;
+                                        settings.proform_rower_sport_rl_pfrw48120 = false;
                                     }
                                     window.settings_restart_to_apply = true;
                                 }
@@ -16827,6 +17264,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                             id: filterDeviceTextField
                             labels: ({ "Disabled": qsTr("Disabled") })
                             savedText: settings.filter_device
+                            recognizedFirst: true
                             Layout.fillHeight: false
                             Layout.fillWidth: true
                             Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
@@ -17991,8 +18429,10 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                                 Layout.fillWidth: true
                                 onClicked: {
                                     settings.cadence_sensor_as_bike = checked;
-                                    if (checked)
+                                    if (checked) {
                                         settings.cadence_sensor_as_treadmill = false;
+                                        settings.speed_sensor_as_bike = false;
+                                    }
                                     window.settings_restart_to_apply = true;
                                 }
                             }
@@ -18011,8 +18451,10 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                                 Layout.fillWidth: true
                                 onClicked: {
                                     settings.cadence_sensor_as_treadmill = checked;
-                                    if (checked)
+                                    if (checked) {
                                         settings.cadence_sensor_as_bike = false;
+                                        settings.speed_sensor_as_bike = false;
+                                    }
                                     window.settings_restart_to_apply = true;
                                 }
                             }
@@ -18301,6 +18743,103 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                     }
 
                     AccordionElement {
+                        id: speedSensorOptionsAccordion
+                        title: qsTr("Speed Sensor Options")
+                        indicatRectColor: Material.color(Material.Grey)
+                        textColor: Material.color(Material.Yellow)
+                        color: Material.backgroundColor
+                        accordionContent: ColumnLayout {
+                            spacing: 0
+
+                            IndicatorOnlySwitch {
+                                id: speedSensorAsBikeDelegate
+                                text: qsTr("Speed Sensor as a Bike")
+                                spacing: 0
+                                bottomPadding: 0
+                                topPadding: 0
+                                rightPadding: 0
+                                leftPadding: 0
+                                clip: false
+                                checked: settings.speed_sensor_as_bike
+                                Layout.alignment: Qt.AlignLeft | Qt.AlignTop
+                                Layout.fillWidth: true
+                                onClicked: {
+                                    settings.speed_sensor_as_bike = checked;
+                                    if (checked) {
+                                        settings.cadence_sensor_as_bike = false;
+                                        settings.cadence_sensor_as_treadmill = false;
+                                        settings.power_sensor_as_bike = false;
+                                        settings.power_sensor_as_treadmill = false;
+                                    }
+                                    window.settings_restart_to_apply = true;
+                                }
+                            }
+                            Label {
+                                text: qsTr("Use wheel speed as the primary bike speed and estimate watts from it. A separate cadence sensor can remain connected as an accessory. Default is off.")
+                                font.bold: !window.ui.modern
+                                font.italic: !window.ui.modern
+                                font.pixelSize: window.fontHint
+                                bottomPadding: window.hintGap
+                                textFormat: Text.PlainText
+                                wrapMode: Text.WordWrap
+                                Layout.fillWidth: true
+                                color: window.ui.modern ? window.ui.textMuted : Material.color(Material.Lime)
+                            }
+                            Label {
+                                id: labelSpeedSensorName
+                                text: qsTr("Speed Sensor:")
+                                topPadding: window.ui.modern ? 16 : 0
+                                Layout.fillWidth: true
+                                wrapMode: window.labelWrap
+                            }
+                            RowLayout {
+                                spacing: 10
+                                DeviceComboBox {
+                                    id: speedSensorNameTextField
+                                    Accessible.name: labelSpeedSensorName.text + " " + displayText
+                                    labels: ({ "Disabled": qsTr("Disabled") })
+                                    savedText: settings.speed_sensor_name
+                                    Layout.fillHeight: false
+                                    Layout.fillWidth: true
+                                    Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
+                                }
+                                UiButton {
+                                    applyOnSelect: false
+                                    id: okSpeedSensorNameButton
+                                    text: qsTr("OK")
+                                    enabled: speedSensorNameTextField.dirty
+                                    Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
+                                    onClicked: {
+                                        settings.speed_sensor_name = stripRssi(speedSensorNameTextField.value);
+                                        speedSensorNameTextField.showSaved();
+                                        window.settings_restart_to_apply = true;
+                                        toast.show(qsTr("Setting saved!"));
+                                    }
+                                }
+                            }
+                            UiButton {
+                                id: refreshSpeedSensorNameButton
+                                wrapsText: true
+                                text: qsTr("Refresh Devices List")
+                                Layout.maximumWidth: window.ui.modern ? parent.width : Number.POSITIVE_INFINITY
+                                Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
+                                onClicked: refresh_bluetooth_devices_clicked();
+                            }
+                            Label {
+                                text: qsTr("Select the Bluetooth CSC speed sensor mounted on the wheel. The wheel circumference is taken from the Gear settings. The watt value is an estimate and should be validated on the trainer.")
+                                font.bold: !window.ui.modern
+                                font.italic: !window.ui.modern
+                                font.pixelSize: window.fontHint
+                                bottomPadding: window.hintGap
+                                textFormat: Text.PlainText
+                                wrapMode: Text.WordWrap
+                                Layout.fillWidth: true
+                                color: window.ui.modern ? window.ui.textMuted : Material.color(Material.Lime)
+                            }
+                        }
+                    }
+
+                    AccordionElement {
                         id: powerSensorOptionsAccordion
                         title: qsTr("Power Sensor Options")
                         indicatRectColor: Material.color(Material.Grey)
@@ -18320,7 +18859,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                                 checked: settings.power_sensor_as_bike
                                 Layout.alignment: Qt.AlignLeft | Qt.AlignTop
                                 Layout.fillWidth: true
-                                onClicked: { settings.power_sensor_as_bike = checked; window.settings_restart_to_apply = true; }
+                                onClicked: { settings.power_sensor_as_bike = checked; if (checked) settings.speed_sensor_as_bike = false; window.settings_restart_to_apply = true; }
                             }
 
                             Label {
@@ -18349,7 +18888,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                                 checked: settings.power_sensor_as_treadmill
                                 Layout.alignment: Qt.AlignLeft | Qt.AlignTop
                                 Layout.fillWidth: true
-                                onClicked: { settings.power_sensor_as_treadmill = checked; window.settings_restart_to_apply = true; }
+                                onClicked: { settings.power_sensor_as_treadmill = checked; if (checked) settings.speed_sensor_as_bike = false; window.settings_restart_to_apply = true; }
                             }
 
                             Label {
@@ -19575,6 +20114,72 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                     }*/
 
                 AccordionElement {
+                        title: qsTr("Shimano Di2 Options")
+                        indicatRectColor: Material.color(Material.Grey)
+                        textColor: Material.color(Material.Yellow)
+                        color: Material.backgroundColor
+
+                        accordionContent: ColumnLayout {
+                            spacing: 0
+                            IndicatorOnlySwitch {
+                                text: qsTr("Shimano Di2 (D-FLY)")
+                                spacing: 0
+                                bottomPadding: 0
+                                topPadding: 0
+                                rightPadding: 0
+                                leftPadding: 0
+                                clip: false
+                                checked: settings.shimano_di2_controller
+                                Layout.alignment: Qt.AlignLeft | Qt.AlignTop
+                                Layout.fillWidth: true
+                                onClicked: { settings.shimano_di2_controller = checked; window.settings_restart_to_apply = true; }
+                            }
+
+                            Label {
+                                text: qsTr("Use your Di2 hood buttons to change gears on QZ. In E-TUBE Project, assign one button to D-FLY Ch1 (gear up) and one to D-FLY Ch2 (gear down), then close E-TUBE so the derailleur is free to connect.")
+                                font.bold: !window.ui.modern
+                                font.italic: !window.ui.modern
+                                font.pixelSize: window.fontHint
+                                bottomPadding: window.hintGap
+                                textFormat: Text.PlainText
+                                wrapMode: Text.WordWrap
+                                verticalAlignment: Text.AlignVCenter
+                                Layout.alignment: Qt.AlignLeft | Qt.AlignTop
+                                Layout.fillWidth: true
+                                color: window.ui.modern ? window.ui.textMuted : Material.color(Material.Lime)
+                            }
+
+                            IndicatorOnlySwitch {
+                                text: qsTr("Swap Ch1 / Ch2")
+                                spacing: 0
+                                bottomPadding: 0
+                                topPadding: 0
+                                rightPadding: 0
+                                leftPadding: 0
+                                clip: false
+                                checked: settings.shimano_di2_swap
+                                Layout.alignment: Qt.AlignLeft | Qt.AlignTop
+                                Layout.fillWidth: true
+                                onClicked: { settings.shimano_di2_swap = checked; window.settings_restart_to_apply = true; }
+                            }
+
+                            Label {
+                                text: qsTr("Ch1 becomes gear down and Ch2 gear up.")
+                                font.bold: !window.ui.modern
+                                font.italic: !window.ui.modern
+                                font.pixelSize: window.fontHint
+                                bottomPadding: window.hintGap
+                                textFormat: Text.PlainText
+                                wrapMode: Text.WordWrap
+                                verticalAlignment: Text.AlignVCenter
+                                Layout.alignment: Qt.AlignLeft | Qt.AlignTop
+                                Layout.fillWidth: true
+                                color: window.ui.modern ? window.ui.textMuted : Material.color(Material.Lime)
+                            }
+                        }
+                    }
+
+                AccordionElement {
                         title: qsTr("Thinkrider Options")
                         indicatRectColor: Material.color(Material.Grey)
                         textColor: Material.color(Material.Yellow)
@@ -19674,6 +20279,35 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
 
                             Label {
                                 text: qsTr("Use it to change the gears on QZ!")
+                                font.bold: !window.ui.modern
+                                font.italic: !window.ui.modern
+                                font.pixelSize: window.fontHint
+                                bottomPadding: window.hintGap
+                                textFormat: Text.PlainText
+                                wrapMode: Text.WordWrap
+                                verticalAlignment: Text.AlignVCenter
+                                Layout.alignment: Qt.AlignLeft | Qt.AlignTop
+                                Layout.fillWidth: true
+                                color: window.ui.modern ? window.ui.textMuted : Material.color(Material.Lime)
+                            }
+
+                            IndicatorOnlySwitch {
+                                text: qsTr("Use Zwift Right Controller Only")
+                                spacing: 0
+                                bottomPadding: 0
+                                topPadding: 0
+                                rightPadding: 0
+                                leftPadding: 0
+                                clip: false
+                                checked: settings.zwift_right_controller_only
+                                enabled: settings.zwift_click
+                                Layout.alignment: Qt.AlignLeft | Qt.AlignTop
+                                Layout.fillWidth: true
+                                onClicked: { settings.zwift_right_controller_only = checked; window.settings_restart_to_apply = true; }
+                            }
+
+                            Label {
+                                text: qsTr("Doesn't require a Zwift unlock.")
                                 font.bold: !window.ui.modern
                                 font.italic: !window.ui.modern
                                 font.pixelSize: window.fontHint
@@ -21299,6 +21933,36 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                     }
 
                     IndicatorOnlySwitch {
+                        visible: Qt.platform.os === "ios"
+                        text: qsTr("Native iOS Workout Session (Experimental)")
+                        spacing: 0
+                        bottomPadding: 0
+                        topPadding: 0
+                        rightPadding: 0
+                        leftPadding: 0
+                        clip: false
+                        checked: settings.ios_native_workout_session
+                        Layout.alignment: Qt.AlignLeft | Qt.AlignTop
+                        Layout.fillWidth: true
+                        onClicked: { settings.ios_native_workout_session = checked; window.settings_restart_to_apply = true; }
+                    }
+
+                    Label {
+                        visible: Qt.platform.os === "ios"
+                        text: qsTr("Receive heart rate from supported AirPods or other HealthKit sources even when the iPhone screen is off or locked. Requires iOS 26 or newer. If prompted, allow access to workout data while locked. Default is off. Restart QZ after changing this setting.")
+                        font.bold: !window.ui.modern
+                        font.italic: !window.ui.modern
+                        font.pixelSize: window.fontHint
+                        bottomPadding: window.hintGap
+                        textFormat: Text.PlainText
+                        wrapMode: Text.WordWrap
+                        verticalAlignment: Text.AlignVCenter
+                        Layout.alignment: Qt.AlignLeft | Qt.AlignTop
+                        Layout.fillWidth: true
+                        color: window.ui.modern ? window.ui.textMuted : Material.color(Material.Lime)
+                    }
+
+                    IndicatorOnlySwitch {
                         id: appleWatchFakeDeviceDelegate
                         text: qsTr("Fake Device (Bike)")
                         spacing: 0
@@ -21705,3 +22369,4 @@ Designer {
     D{i:0;formeditorZoom:0.6600000262260437}
 }
 ##^##*/
+

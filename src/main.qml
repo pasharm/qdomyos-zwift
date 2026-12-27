@@ -336,6 +336,11 @@ ApplicationWindow {
         property string shortcut_lap: ""
         property string shortcut_start_stop: ""
         property string shortcut_stop: ""
+        property string shortcut_preset_speed_6: ""
+        property string shortcut_preset_speed_7: ""
+        property string shortcut_preset_speed_8: ""
+        property string shortcut_preset_speed_9: ""
+        property string shortcut_preset_speed_10: ""
     }
 
     // The keys the window writes itself sit in copies of their own, like the one of profiles.qml.
@@ -1272,6 +1277,7 @@ ApplicationWindow {
                 width: parent.width
                 // "Disabled" and "Wifi" of the settings list mean nothing here
                 hidden: ["Disabled", "Wifi"]
+                recognizedFirst: true
                 displayText: popupGymMode.pickedDevice !== "" ? popupGymMode.pickedDevice : qsTr("Select a device")
                 // The size of master; a text wider than the box (a long name, a bigger text, de at 170 %
                 // was cut to "Wählen Sie ein Ge") is made smaller to fit, down to the size of the
@@ -1677,6 +1683,17 @@ ApplicationWindow {
         visible: false
     }
 
+    // an FS- device whose advertisement says it is a rower (fitshowtreadmill::serviceScanDone): ask before switching
+    UiMessageDialog {
+        id: popupFitshowRowerQuestion
+        text: qsTr("This FitShow device looks like a rower. Is it a rower?")
+        informativeText: qsTr("Yes: QZ enables \"FitShow Rower\" and closes, open it again to connect to it as a rower.\nNo: QZ keeps it as a treadmill and won't ask again (a rower can still be set by hand: \"FitShow Rower\" in Rower Options).")
+        buttons: (MessageDialog.Yes | MessageDialog.No)
+        onYesClicked: { rootItem.fitshowRowerAnswer(true); Qt.callLater(Qt.quit); }
+        onNoClicked: { rootItem.fitshowRowerAnswer(false); this.visible = false; }
+        visible: false
+    }
+
     Connections {
         target: rootItem
         ignoreUnknownSignals: true
@@ -1685,6 +1702,7 @@ ApplicationWindow {
             popupRestartAppDetected.visible = true;
         }
         function onFitshowBikeQuestionRequested() { popupFitshowBikeQuestion.visible = true; }
+        function onFitshowRowerQuestionRequested() { popupFitshowRowerQuestion.visible = true; }
     }
 
     UiMessageDialog {
@@ -3008,6 +3026,11 @@ ApplicationWindow {
         rightPadding: window.ui.modern ? 0 : getRightPadding()
         Accessible.ignored: !drawer.opened
 
+        readonly property string buildDetails: qzBuildUtc.length
+            ? (qzBuildCommit.length ? qsTr("Build %1 · %2 UTC").arg(qzBuildCommit).arg(qzBuildUtc)
+                                    : qsTr("Build %1 UTC").arg(qzBuildUtc))
+            : qzBuildCommit
+
         // Classic look: the background of the style, untouched. Modern look: it is hidden (with
         // it its shadow) and the sheet below takes its place
         background.visible: !window.ui.modern
@@ -3185,6 +3208,17 @@ ApplicationWindow {
                     id: drawerVersion
                     text: "version 2.22.0"
                     width: parent.width
+                }
+
+                Label {
+                    visible: text.length > 0
+                    width: parent.width
+                    leftPadding: drawerVersion.leftPadding
+                    rightPadding: drawerVersion.rightPadding
+                    text: drawer.buildDetails
+                    textFormat: Text.PlainText
+                    wrapMode: Text.Wrap
+                    font.pixelSize: window.ui.fontPx(11)
                 }
 
                 ItemDelegate {
@@ -3497,6 +3531,19 @@ ApplicationWindow {
                     font.pixelSize: window.ui.fontCaption
                     color: window.ui.textMuted
                 }
+
+                Label {
+                    visible: text.length > 0
+                    width: parent.width
+                    leftPadding: 28
+                    rightPadding: 16
+                    topPadding: 3
+                    text: drawer.buildDetails
+                    textFormat: Text.PlainText
+                    wrapMode: Text.Wrap
+                    font.pixelSize: window.ui.fontPx(11)
+                    color: window.ui.textMuted
+                }
             }
         }
     }
@@ -3627,6 +3674,11 @@ ApplicationWindow {
             Shortcut { context: Qt.WindowShortcut; sequence: settings.shortcut_preset_speed_3; enabled: shortcutReady(sequence); onActivated: rootItem.keyboardLargeButton("preset_speed_3") }
             Shortcut { context: Qt.WindowShortcut; sequence: settings.shortcut_preset_speed_4; enabled: shortcutReady(sequence); onActivated: rootItem.keyboardLargeButton("preset_speed_4") }
             Shortcut { context: Qt.WindowShortcut; sequence: settings.shortcut_preset_speed_5; enabled: shortcutReady(sequence); onActivated: rootItem.keyboardLargeButton("preset_speed_5") }
+            Shortcut { context: Qt.WindowShortcut; sequence: settings.shortcut_preset_speed_6; enabled: shortcutReady(sequence); onActivated: rootItem.keyboardLargeButton("preset_speed_6") }
+            Shortcut { context: Qt.WindowShortcut; sequence: settings.shortcut_preset_speed_7; enabled: shortcutReady(sequence); onActivated: rootItem.keyboardLargeButton("preset_speed_7") }
+            Shortcut { context: Qt.WindowShortcut; sequence: settings.shortcut_preset_speed_8; enabled: shortcutReady(sequence); onActivated: rootItem.keyboardLargeButton("preset_speed_8") }
+            Shortcut { context: Qt.WindowShortcut; sequence: settings.shortcut_preset_speed_9; enabled: shortcutReady(sequence); onActivated: rootItem.keyboardLargeButton("preset_speed_9") }
+            Shortcut { context: Qt.WindowShortcut; sequence: settings.shortcut_preset_speed_10; enabled: shortcutReady(sequence); onActivated: rootItem.keyboardLargeButton("preset_speed_10") }
             Shortcut { context: Qt.WindowShortcut; sequence: settings.shortcut_preset_inclination_1; enabled: shortcutReady(sequence); onActivated: rootItem.keyboardLargeButton("preset_inclination_1") }
             Shortcut { context: Qt.WindowShortcut; sequence: settings.shortcut_preset_inclination_2; enabled: shortcutReady(sequence); onActivated: rootItem.keyboardLargeButton("preset_inclination_2") }
             Shortcut { context: Qt.WindowShortcut; sequence: settings.shortcut_preset_inclination_3; enabled: shortcutReady(sequence); onActivated: rootItem.keyboardLargeButton("preset_inclination_3") }
@@ -3652,6 +3704,7 @@ ApplicationWindow {
             anchors.bottom: parent.bottom
             anchors.rightMargin: 16 + window.getRightPadding()
             anchors.bottomMargin: 16 + window.getBottomPadding()
+            covered: consoleTypeHint.asksType
         }
     }
 
@@ -3661,7 +3714,11 @@ ApplicationWindow {
     // touch on the bar reached the tile or the support button under it. Anything else with buttons drawn
     // over the pages and not in a Popup goes here too (the toasts and the lap prompt above have none).
     HeartRateSuggestion { id: heartRateSuggestion }
-    ConsoleTypeHint { above: heartRateSuggestion }
+    ConsoleTypeHint {
+        id: consoleTypeHint
+        above: heartRateSuggestion
+        onHelpClicked: supportHelpButton.openReport()
+    }
 }
 
 /*##^##

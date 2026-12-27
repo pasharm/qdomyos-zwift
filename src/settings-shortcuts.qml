@@ -415,13 +415,19 @@ ScrollView {
             Layout.leftMargin: window.ui.modern ? -16 : 0
             Layout.rightMargin: window.ui.modern ? -16 : 0
             Layout.fillWidth: true
-            RowLayout {
+            GridLayout {
+                columns: 5
                 anchors.fill: parent
                 PresetShortcutField { accessibleLabel: presetSpeedBox.title + " 1"; text: settings.shortcut_preset_speed_1; settingName: "shortcut_preset_speed_1" }
                 PresetShortcutField { accessibleLabel: presetSpeedBox.title + " 2"; text: settings.shortcut_preset_speed_2; settingName: "shortcut_preset_speed_2" }
                 PresetShortcutField { accessibleLabel: presetSpeedBox.title + " 3"; text: settings.shortcut_preset_speed_3; settingName: "shortcut_preset_speed_3" }
                 PresetShortcutField { accessibleLabel: presetSpeedBox.title + " 4"; text: settings.shortcut_preset_speed_4; settingName: "shortcut_preset_speed_4" }
                 PresetShortcutField { accessibleLabel: presetSpeedBox.title + " 5"; text: settings.shortcut_preset_speed_5; settingName: "shortcut_preset_speed_5" }
+                PresetShortcutField { accessibleLabel: presetSpeedBox.title + " 6"; text: settings.shortcut_preset_speed_6; settingName: "shortcut_preset_speed_6" }
+                PresetShortcutField { accessibleLabel: presetSpeedBox.title + " 7"; text: settings.shortcut_preset_speed_7; settingName: "shortcut_preset_speed_7" }
+                PresetShortcutField { accessibleLabel: presetSpeedBox.title + " 8"; text: settings.shortcut_preset_speed_8; settingName: "shortcut_preset_speed_8" }
+                PresetShortcutField { accessibleLabel: presetSpeedBox.title + " 9"; text: settings.shortcut_preset_speed_9; settingName: "shortcut_preset_speed_9" }
+                PresetShortcutField { accessibleLabel: presetSpeedBox.title + " 10"; text: settings.shortcut_preset_speed_10; settingName: "shortcut_preset_speed_10" }
             }
         }
 

@@ -126,12 +126,52 @@
 <context>
     <name>ConsoleTypeHint</name>
     <message>
+        <source>QZ found %1 but doesn&apos;t know it. What is it?</source>
+        <translation>QZ hittade %1 men känner inte till den. Vad är det?</translation>
+    </message>
+    <message>
+        <source>Your choice opens the setting to turn on. QZ changes nothing by itself.</source>
+        <translation>Ditt val öppnar inställningen som ska slås på. QZ ändrar inget på egen hand.</translation>
+    </message>
+    <message>
+        <source>%1 is connected but sends no data. If you are already exercising, what is it?</source>
+        <translation>%1 är ansluten men skickar inga data. Om du redan tränar, vad är det?</translation>
+    </message>
+    <message>
+        <source>%1 works with QZ now. Send the debug log, so that QZ connects it by itself for everyone?</source>
+        <translation>%1 fungerar nu med QZ. Vill du skicka felsökningsloggen så att QZ ansluter den själv för alla?</translation>
+    </message>
+    <message>
+        <source>You see the email before it is sent.</source>
+        <translation>Du ser e-postmeddelandet innan det skickas.</translation>
+    </message>
+    <message>
+        <source>Send log</source>
+        <translation>Skicka logg</translation>
+    </message>
+    <message>
+        <source>Treadmill</source>
+        <translation>Löpband</translation>
+    </message>
+    <message>
+        <source>Rower</source>
+        <translation>Roddmaskin</translation>
+    </message>
+    <message>
+        <source>Help</source>
+        <translation>Hjälp</translation>
+    </message>
+    <message>
         <source>%1 says it is a bike or an elliptical, not a treadmill. Which one is it?</source>
         <translation>%1 rapporterar att det är en cykel eller crosstrainer, inte ett löpband. Vilken är det?</translation>
     </message>
     <message>
         <source>%1 says it is a bike, not a treadmill.</source>
         <translation>%1 rapporterar att det är en cykel, inte ett löpband.</translation>
+    </message>
+    <message>
+        <source>%1 sends bike data, not treadmill data. If it is a bike, choose it in FTMS Bike.</source>
+        <translation>%1 skickar cykeldata, inte löpbandsdata. Om det är en cykel, välj den under FTMS-cykel.</translation>
     </message>
     <message>
         <source>No data with Bike? Then try Toorx FTMS Bike.</source>
@@ -378,7 +418,6 @@
     </message>
     <message>
         <source>d MMMM yyyy</source>
-        <extracomment>The same with the year</extracomment>
         <translation>d MMMM yyyy</translation>
     </message>
     <message>
@@ -402,6 +441,37 @@
         <source>Remove %1 from the list</source>
         <extracomment>%1: the name of a device</extracomment>
         <translation>Ta bort %1 från listan</translation>
+    </message>
+</context>
+<context>
+    <name>DeviceComboBox</name>
+    <message>
+        <source>recognized as a bike</source>
+        <translation>identifierad som cykel</translation>
+    </message>
+    <message>
+        <source>recognized as a treadmill</source>
+        <translation>identifierad som löpband</translation>
+    </message>
+    <message>
+        <source>recognized as an elliptical</source>
+        <translation>identifierad som crosstrainer</translation>
+    </message>
+    <message>
+        <source>recognized as a rower</source>
+        <translation>identifierad som roddmaskin</translation>
+    </message>
+    <message>
+        <source>recognized as a stair climber</source>
+        <translation>identifierad som trappmaskin</translation>
+    </message>
+    <message>
+        <source>recognized as a jump rope</source>
+        <translation>identifierad som hopprep</translation>
+    </message>
+    <message>
+        <source>All other Bluetooth devices found</source>
+        <translation>Alla andra upptäckta Bluetooth-enheter</translation>
     </message>
 </context>
 <context>
@@ -553,20 +623,8 @@
         <translation>Behörigheter krävs</translation>
     </message>
     <message>
-        <source>QZ requires both Bluetooth and Location Services to be enabled.
-Location Services are necessary on Android to allow the app to find Bluetooth devices.
-The GPS will not be used.
-
-Would you like to enable them?</source>
-        <translation type="vanished"></translation>
-    </message>
-    <message>
         <source>Reminder Preference</source>
         <translation>Påminnelse</translation>
-    </message>
-    <message>
-        <source>Would you like to be reminded about enabling Location Services next time?</source>
-        <translation type="vanished"></translation>
     </message>
     <message>
         <source>Restart the app</source>
@@ -1599,6 +1657,14 @@ Vill du uppdatera QZ-inställningarna?</translation>
         <source>Coach S connected!</source>
         <translation>Coach S ansluten!</translation>
     </message>
+    <message>
+        <source>Shimano Di2 Connected!</source>
+        <translation>Shimano Di2 är anslutet!</translation>
+    </message>
+    <message>
+        <source>Kingsmith treadmill Bluetooth service unavailable. Retrying connection; if the problem persists, restart the treadmill.</source>
+        <translation>Bluetooth-tjänsten för Kingsmith-löpbandet är inte tillgänglig. Försöker ansluta igen. Starta om löpbandet om problemet kvarstår.</translation>
+    </message>
 </context>
 <context>
     <name>QPlatformTheme</name>
@@ -1898,7 +1964,7 @@ Vill du uppdatera QZ-inställningarna?</translation>
     </message>
     <message>
         <source>Training programs (*.xml *.zwo *.mrc *.erg *.json *.xsr)</source>
-        <translation>Träningsprogram (*.xml *.zwo *.mrc *.erg *.json *.xsr)</translation>
+        <translation type="vanished">Träningsprogram (*.xml *.zwo *.mrc *.erg *.json *.xsr)</translation>
     </message>
     <message>
         <source>All files (*)</source>
@@ -1928,6 +1994,10 @@ Vill du uppdatera QZ-inställningarna?</translation>
         <source>Other folders</source>
         <translation>Andra mappar</translation>
     </message>
+    <message>
+        <source>Training programs</source>
+        <translation>Träningsprogram</translation>
+    </message>
 </context>
 <context>
     <name>TrainingProgramsListJS</name>
@@ -1937,7 +2007,7 @@ Vill du uppdatera QZ-inställningarna?</translation>
     </message>
     <message>
         <source>Training programs (*.xml *.zwo *.mrc *.erg *.json *.xsr)</source>
-        <translation>Träningsprogram (*.xml *.zwo *.mrc *.erg *.json *.xsr)</translation>
+        <translation type="vanished">Träningsprogram (*.xml *.zwo *.mrc *.erg *.json *.xsr)</translation>
     </message>
     <message>
         <source>All files (*)</source>
@@ -2002,6 +2072,10 @@ Vill du uppdatera QZ-inställningarna?</translation>
     <message>
         <source>Start Workout</source>
         <translation>Starta träningspass</translation>
+    </message>
+    <message>
+        <source>Training programs</source>
+        <translation>Träningsprogram</translation>
     </message>
 </context>
 <context>
@@ -3265,6 +3339,10 @@ Vill du uppdatera QZ-inställningarna?</translation>
         <extracomment>The title of the page with the list of training programs: a screen reader says it as the name of the page.</extracomment>
         <translation>Träningsprogram</translation>
     </message>
+    <message>
+        <source>Total Elevation Gain</source>
+        <translation>Totalt antal höjdmeter</translation>
+    </message>
 </context>
 <context>
     <name>Wizard</name>
@@ -4522,7 +4600,7 @@ Det kan ta en stund vid första starten.</translation>
     </message>
     <message>
         <source>N/A</source>
-        <translation>N/A</translation>
+        <translation type="vanished">N/A</translation>
     </message>
     <message>
         <source>, speed </source>
@@ -5298,9 +5376,41 @@ och starta om QZ</translation>
         <translation>Bluetooth är av</translation>
     </message>
     <message>
+        <source>The workout was opened but could not be saved.</source>
+        <translation>Träningspasset öppnades men kunde inte sparas.</translation>
+    </message>
+    <message>
+        <source>This workout sport does not match the connected device.</source>
+        <translation>Träningspassets sport stämmer inte överens med den anslutna enheten.</translation>
+    </message>
+    <message>
         <source>BLACK SCREEN</source>
         <extracomment>Button tile on the home page: covers QZ with a black layer during a workout (OLED screens); press and hold anywhere to remove it</extracomment>
         <translation>SVART SKÄRM</translation>
+    </message>
+    <message>
+        <source>Pace Level</source>
+        <translation>Temponivå</translation>
+    </message>
+    <message>
+        <source>Steer Left</source>
+        <translation>Styr åt vänster</translation>
+    </message>
+    <message>
+        <source>Steer Right</source>
+        <translation>Styr åt höger</translation>
+    </message>
+    <message>
+        <source>Nav Left</source>
+        <translation>Navigera åt vänster</translation>
+    </message>
+    <message>
+        <source>Nav Right</source>
+        <translation>Navigera åt höger</translation>
+    </message>
+    <message>
+        <source>Cadence (spm)</source>
+        <translation>Kadens (spm)</translation>
     </message>
 </context>
 <context>
@@ -5482,6 +5592,16 @@ No: QZ keeps it as a treadmill and won&apos;t ask again (a bike can still be set
 Nej: QZ behåller den som löpband och frågar inte igen (du kan fortfarande välja cykel manuellt: ”Fit Plus-cykel” i ”Alternativ för Fitplus-cykel”).</translation>
     </message>
     <message>
+        <source>This FitShow device looks like a rower. Is it a rower?</source>
+        <translation>Den här FitShow-enheten ser ut att vara en roddmaskin. Är det en roddmaskin?</translation>
+    </message>
+    <message>
+        <source>Yes: QZ enables &quot;FitShow Rower&quot; and closes, open it again to connect to it as a rower.
+No: QZ keeps it as a treadmill and won&apos;t ask again (a rower can still be set by hand: &quot;FitShow Rower&quot; in Rower Options).</source>
+        <translation>Ja: QZ aktiverar ”FitShow-roddmaskin” och stängs. Öppna QZ igen om du vill ansluta till enheten som roddmaskin.
+Nej: QZ behåller den som löpband och frågar inte igen (du kan fortfarande välja roddmaskin manuellt: ”FitShow-roddmaskin” i ”Roddmaskinsalternativ”).</translation>
+    </message>
+    <message>
         <source>You are already connected to Peloton. Do you want to log out?</source>
         <translation>Du är redan ansluten till Peloton. Vill du logga ut?</translation>
     </message>
@@ -5551,7 +5671,7 @@ Nej: QZ behåller den som löpband och frågar inte igen (du kan fortfarande vä
     </message>
     <message>
         <source>Lock tiles</source>
-        <translation>Lås panelerna</translation>
+        <translation type="vanished">Lås panelerna</translation>
     </message>
     <message>
         <source>Disable auto resistance</source>
@@ -5901,6 +6021,14 @@ Vill du tillåta att QZ ändrar värdet?
         <source>Black screen</source>
         <translation>Svart skärm</translation>
     </message>
+    <message>
+        <source>Build %1 · %2 UTC</source>
+        <translation>Bygge %1 · %2 UTC</translation>
+    </message>
+    <message>
+        <source>Build %1 UTC</source>
+        <translation>Bygge %1 UTC</translation>
+    </message>
 </context>
 <context>
     <name>peloton</name>
@@ -6010,6 +6138,17 @@ Vill du tillåta att QZ ändrar värdet?
     <message>
         <source>Other folders</source>
         <translation>Andra mappar</translation>
+    </message>
+</context>
+<context>
+    <name>proformtreadmill</name>
+    <message>
+        <source>FitPro generic communication failed. Use the treadmill&apos;s physical STOP button.</source>
+        <translation>Kommunikationen via det generiska FitPro-protokollet misslyckades. Använd löpbandets fysiska STOP-knapp.</translation>
+    </message>
+    <message>
+        <source>FitPro remote control rejected. Use the treadmill console.</source>
+        <translation>FitPro-fjärrstyrning nekades. Använd löpbandets konsol.</translation>
     </message>
 </context>
 <context>
@@ -6143,20 +6282,20 @@ Vill du tillåta att QZ ändrar värdet?
         <translation>Katalanska</translation>
     </message>
     <message>
-        <source>Croatian</source>
-        <translation>Kroatiska</translation>
-    </message>
-    <message>
-        <source>Lithuanian</source>
-        <translation>Litauiska</translation>
+        <source>Estonian</source>
+        <translation>Estniska</translation>
     </message>
     <message>
         <source>Latvian</source>
         <translation>Lettiska</translation>
     </message>
     <message>
-        <source>Estonian</source>
-        <translation>Estniska</translation>
+        <source>Lithuanian</source>
+        <translation>Litauiska</translation>
+    </message>
+    <message>
+        <source>Croatian</source>
+        <translation>Kroatiska</translation>
     </message>
     <message>
         <source>Slovenian</source>
@@ -6215,20 +6354,12 @@ Vill du tillåta att QZ ändrar värdet?
         <translation>Allmänna alternativ</translation>
     </message>
     <message>
-        <source>UI Zoom:</source>
-        <translation type="vanished"></translation>
-    </message>
-    <message>
         <source>OK</source>
         <translation>OK</translation>
     </message>
     <message>
         <source>Setting saved!</source>
         <translation>Inställningen har sparats!</translation>
-    </message>
-    <message>
-        <source>This changes the size of the tiles that display your metrics. The default is 100%. To fit more tiles on your screen, choose a smaller percentage. To make them larger, choose a percentage over 100%. Do not enter the percent symbol</source>
-        <translation type="vanished"></translation>
     </message>
     <message>
         <source>App Language:</source>
@@ -7830,10 +7961,6 @@ Ange den nedan:</translation>
         <translation>Håll pulszon (PID):</translation>
     </message>
     <message>
-        <source>QZ controls your treadmill or bike to keep you within a chosen Heart Rate Zone. Turn on, set a target heart rate (HR) zone in which to train and click OK. For example, enter 2 to train in HR zone 2 and the treadmill will auto adjust the speed (or resistance on a bike) to maintain your heart rate in zone 2. QZ gradually increases or decreases your speed (or bike resistance) in small increments every 40 seconds to reach and maintain your target HR zone. During a workout, you can display and use the ‘+’ and ‘-’ button on the PID HR Zone tile to change the target HR zone.</source>
-        <translation type="vanished"></translation>
-    </message>
-    <message>
         <source>PID on HR min:</source>
         <translation>Håll puls, min (PID):</translation>
     </message>
@@ -8357,6 +8484,10 @@ Ange den nedan:</translation>
     <message>
         <source>Allows you to force QZ to connect to your FTMS Rower. If you are in doubt, leave this Disabled and send an email to the QZ support. Default is “Disabled.”</source>
         <translation>Gör att QZ ansluter till din FTMS-roddmaskin. Om du är osäker låter du inställningen vara av och skickar ett e-postmeddelande till QZ-supporten. Standard: ”Av”.</translation>
+    </message>
+    <message>
+        <source>Choose your rower here if QZ doesn&apos;t connect to it or shows no data, but it works as an FTMS rower in other apps (for example, Kinomap). If QZ already shows your data, leave this Disabled. Default is “Disabled.”</source>
+        <translation>Välj din roddmaskin här om QZ inte ansluter till den eller inte visar data, men den fungerar som FTMS-roddmaskin i andra appar (till exempel Kinomap). Om QZ redan visar dina data, låt det stå på Av. Standard är Av.</translation>
     </message>
     <message>
         <source>Proform/Nordictrack Rower Options</source>
@@ -9163,10 +9294,6 @@ Standard: A = -0.96, B = 1.33</translation>
         <translation>Ändrar den virtuella Bluetooth-enheten från standard-FTMS till effektsensorgränssnittet. Standard: av.</translation>
     </message>
     <message>
-        <source>This changes the virtual Bluetooth bridge from the standard FMTS to the Power Sensor interface. Default is off.</source>
-        <translation type="vanished"></translation>
-    </message>
-    <message>
         <source>Virtual iFit</source>
         <translation>Virtuell iFit</translation>
     </message>
@@ -9292,7 +9419,7 @@ Standard: A = -0.96, B = 1.33</translation>
     </message>
     <message>
         <source>Fake Device</source>
-        <translation>Simulerad enhet</translation>
+        <translation type="vanished">Simulerad enhet</translation>
     </message>
     <message>
         <source>Fake Device (Bike)</source>
@@ -9747,6 +9874,14 @@ Standard: A = -0.96, B = 1.33</translation>
         <translation>Flow Fitness Runner DTM2000i</translation>
     </message>
     <message>
+        <source>FitShow Rower</source>
+        <translation>FitShow-roddmaskin</translation>
+    </message>
+    <message>
+        <source>Use the proprietary FitShow rower protocol for devices whose name starts with FS-. This takes precedence over other FS- device options.</source>
+        <translation>Använd FitShows proprietära roddmaskinsprotokoll för enheter vars namn börjar med FS-. Den här inställningen har företräde framför andra alternativ för FS-enheter.</translation>
+    </message>
+    <message>
         <source>WaterRower USB</source>
         <translation>WaterRower USB</translation>
     </message>
@@ -9960,10 +10095,6 @@ Standard: A = -0.96, B = 1.33</translation>
         <translation>Grafit</translation>
     </message>
     <message>
-        <source>Black (OLED)</source>
-        <translation type="vanished"></translation>
-    </message>
-    <message>
         <source>Black / white</source>
         <translation>Svart / vitt</translation>
     </message>
@@ -9978,14 +10109,6 @@ Standard: A = -0.96, B = 1.33</translation>
     <message>
         <source>Accent color</source>
         <translation>Accentfärg</translation>
-    </message>
-    <message>
-        <source>Text size</source>
-        <translation type="vanished"></translation>
-    </message>
-    <message>
-        <source>Size of the text of the modern interface, in percent, from 80 to 170. The default is 100.</source>
-        <translation type="vanished"></translation>
     </message>
     <message>
         <source>Violet</source>
@@ -10174,6 +10297,234 @@ Standard: A = -0.96, B = 1.33</translation>
     <message>
         <source>Treadmills whose console does not report calories. Calories come from belt speed, incline and your weight, height, age and sex, using a walking model below your walk-to-run speed (set by your height) and a running model above it. Turn off to use the power-based value instead. A console that reports calories, an external power sensor (Stryd etc.), and Calculate Calories from Heart Rate when it is on, still take priority.</source>
         <translation>För löpband vars konsol inte skickar kalorier. Kalorierna beräknas från bandets hastighet, lutning och din vikt, längd, ålder och kön: en gångmodell under din övergångshastighet från gång till löpning (bestäms av din längd) och en löpmodell över den. Stäng av för att använda det effektbaserade värdet i stället. Kalorier från en konsol, en extern effektsensor (Stryd m.fl.) och Beräkna kalorier från puls (när den är på) har fortfarande företräde.</translation>
+    </message>
+    <message>
+        <source>Trixter X-Dream Bike Options (Windows/Linux only)</source>
+        <translation>Inställningar för Trixter X-Dream-cykel (endast Windows/Linux)</translation>
+    </message>
+    <message>
+        <source>Trixter X-Dream Bike Enabled</source>
+        <translation>Trixter X-Dream-cykel aktiverad</translation>
+    </message>
+    <message>
+        <source>Use this to enable or disable detection of the Trixter X-Dream Bike. Not supported in iOS.</source>
+        <translation>Aktiverar eller inaktiverar identifiering av Trixter X-Dream-cykeln. Stöds inte på iOS.</translation>
+    </message>
+    <message>
+        <source>Initial connection timeout (ms)</source>
+        <translation>Tidsgräns för första anslutning (ms)</translation>
+    </message>
+    <message>
+        <source>The number of milliseconds the app will wait for data from the bike when searching a port.</source>
+        <translation>Antal millisekunder som appen väntar på data från cykeln vid sökning efter en port.</translation>
+    </message>
+    <message>
+        <source>The number of milliseconds the app will wait for data from the bike when searching a port : </source>
+        <translation>Antal millisekunder som appen väntar på data från cykeln vid sökning efter en port : </translation>
+    </message>
+    <message>
+        <source>Heart Rate Signal Enabled</source>
+        <translation>Pulssignal aktiverad</translation>
+    </message>
+    <message>
+        <source>Use this to enable or disable the heart rate signal.</source>
+        <translation>Aktiverar eller inaktiverar pulssignalen.</translation>
+    </message>
+    <message>
+        <source>Steering Enabled</source>
+        <translation>Styrning aktiverad</translation>
+    </message>
+    <message>
+        <source>Use this to enable or disable steering.</source>
+        <translation>Aktiverar eller inaktiverar styrningen.</translation>
+    </message>
+    <message>
+        <source>Steering Calibration (Use values from Steering Tile with default calibration)</source>
+        <translation>Styrkalibrering (använd värdena från styrrutan med standardkalibrering)</translation>
+    </message>
+    <message>
+        <source>Unadjusted steering angle that is 100% left.</source>
+        <translation>Okalibrerad styrvinkel för 100% åt vänster.</translation>
+    </message>
+    <message>
+        <source>Unadjusted steering angle that is 100% left : </source>
+        <translation>Okalibrerad styrvinkel för 100% åt vänster : </translation>
+    </message>
+    <message>
+        <source>Leftmost unadjusted steering angle to be mapped to 0 degrees.</source>
+        <translation>Okalibrerad styrvinkel längst till vänster som ska motsvara 0 grader.</translation>
+    </message>
+    <message>
+        <source>Leftmost unadjusted steering angle to be mapped to 0 degrees : </source>
+        <translation>Okalibrerad styrvinkel längst till vänster som ska motsvara 0 grader : </translation>
+    </message>
+    <message>
+        <source>Rightmost unadjusted steering angle to be mapped to 0 degrees.</source>
+        <translation>Okalibrerad styrvinkel längst till höger som ska motsvara 0 grader.</translation>
+    </message>
+    <message>
+        <source>Rightmost unadjusted steering angle to be mapped to 0 degrees : </source>
+        <translation>Okalibrerad styrvinkel längst till höger som ska motsvara 0 grader : </translation>
+    </message>
+    <message>
+        <source>Unadjusted steering angle that is 100% right.</source>
+        <translation>Okalibrerad styrvinkel för 100% åt höger.</translation>
+    </message>
+    <message>
+        <source>Unadjusted steering angle that is 100% right : </source>
+        <translation>Okalibrerad styrvinkel för 100% åt höger : </translation>
+    </message>
+    <message>
+        <source>Virtual Gearing Profile</source>
+        <translation>Virtuell växlingsprofil</translation>
+    </message>
+    <message>
+        <source>Mixed Terrain (1×24)</source>
+        <translation>Blandad terräng (1×24)</translation>
+    </message>
+    <message>
+        <source>Flat</source>
+        <translation>Plant</translation>
+    </message>
+    <message>
+        <source>All-Arounder</source>
+        <translation>Allround</translation>
+    </message>
+    <message>
+        <source>Climbing</source>
+        <translation>Klättring</translation>
+    </message>
+    <message>
+        <source>Select the same sequential gearing profile as in Rouvy.</source>
+        <translation>Välj samma sekventiella växlingsprofil som i Rouvy.</translation>
+    </message>
+    <message>
+        <source>Use Zwift Right Controller Only</source>
+        <translation>Använd endast höger Zwift-kontroll</translation>
+    </message>
+    <message>
+        <source>Doesn&apos;t require a Zwift unlock.</source>
+        <translation>Kräver ingen upplåsning av Zwift.</translation>
+    </message>
+    <message>
+        <source>Wear OS Watch Heart Rate Sleeps Between Workouts</source>
+        <translation>Pausa pulsmätningen på Wear OS-klockan mellan träningspass</translation>
+    </message>
+    <message>
+        <source>With the QZ app on a Wear OS watch, the watch measures heart rate only during a workout and sleeps in between, which saves its battery. Turn off to keep it measuring whenever QZ is open on the phone, for example for workouts where the equipment reports no speed or cadence.</source>
+        <translation>Med QZ-appen på en Wear OS-klocka mäter klockan pulsen bara under träningspass och pausar mätningen mellan passen för att spara batteri. Stäng av alternativet om du vill fortsätta mäta så länge QZ är öppet på telefonen, till exempel när träningsutrustningen inte skickar uppgifter om hastighet eller kadens.</translation>
+    </message>
+    <message>
+        <source>Shimano Di2 Options</source>
+        <translation>Alternativ för Shimano Di2</translation>
+    </message>
+    <message>
+        <source>Shimano Di2 (D-FLY)</source>
+        <translation>Shimano Di2 (D-FLY)</translation>
+    </message>
+    <message>
+        <source>Use your Di2 hood buttons to change gears on QZ. In E-TUBE Project, assign one button to D-FLY Ch1 (gear up) and one to D-FLY Ch2 (gear down), then close E-TUBE so the derailleur is free to connect.</source>
+        <translation>Använd Di2-knapparna på bromsreglagen för att växla i QZ. Tilldela en knapp till D-FLY Ch1 (växla upp) och en till D-FLY Ch2 (växla ner) i E-TUBE Project. Stäng sedan E-TUBE så att bakväxeln kan ansluta.</translation>
+    </message>
+    <message>
+        <source>Swap Ch1 / Ch2</source>
+        <translation>Byt plats på Ch1 och Ch2</translation>
+    </message>
+    <message>
+        <source>Ch1 becomes gear down and Ch2 gear up.</source>
+        <translation>Ch1 växlar ner och Ch2 växlar upp.</translation>
+    </message>
+    <message>
+        <source>ProForm/NordicTrack Generic (Experimental)</source>
+        <translation>ProForm/NordicTrack generisk (experimentell)</translation>
+    </message>
+    <message>
+        <source>Experimental BLE protocol. Restart QZ. For first testing stand beside the belt, attach the safety key and use the physical STOP button if communication fails.</source>
+        <translation>Experimentellt BLE-protokoll. Starta om QZ. Stå vid sidan av löpbandet vid första testet, fäst säkerhetsnyckeln och använd den fysiska STOP-knappen om kommunikationen misslyckas.</translation>
+    </message>
+    <message>
+        <source>Bike Calories from Cycling Model</source>
+        <translation>Cykelkalorier enligt cykelmodell</translation>
+    </message>
+    <message>
+        <source>Use the ACSM cycling model to estimate calories from power and body weight. Turn off to use the legacy formula. Calories reported by the bike and heart rate calories when enabled still take priority.</source>
+        <translation>Använd ACSM:s cykelmodell för att uppskatta kalorier från effekt och kroppsvikt. Stäng av för att använda den tidigare formeln. Kalorier som rapporteras av cykeln och pulsbaserade kalorier när de är aktiverade har fortsatt prioritet.</translation>
+    </message>
+    <message>
+        <source>Native iOS Workout Session (Experimental)</source>
+        <translation>Inbyggd iOS-träningssession (experimentell)</translation>
+    </message>
+    <message>
+        <source>Receive heart rate from supported AirPods or other HealthKit sources even when the iPhone screen is off or locked. Requires iOS 26 or newer. If prompted, allow access to workout data while locked. Default is off. Restart QZ after changing this setting.</source>
+        <translation>Ta emot puls från kompatibla AirPods eller andra HealthKit-källor även när iPhone-skärmen är släckt eller låst. Kräver iOS 26 eller nyare. Tillåt åtkomst till träningsdata när enheten är låst om du får en fråga. Av som standard. Starta om QZ efter ändringen.</translation>
+    </message>
+    <message>
+        <source>Speed Sensor Options</source>
+        <translation>Alternativ för hastighetssensor</translation>
+    </message>
+    <message>
+        <source>Speed Sensor as a Bike</source>
+        <translation>Hastighetssensor som cykel</translation>
+    </message>
+    <message>
+        <source>Use wheel speed as the primary bike speed and estimate watts from it. A separate cadence sensor can remain connected as an accessory. Default is off.</source>
+        <translation>Använd hjulhastigheten som cykelns primära hastighet och uppskatta effekten i watt utifrån den. En separat kadenssensor kan vara ansluten som tillbehör. Av som standard.</translation>
+    </message>
+    <message>
+        <source>Speed Sensor:</source>
+        <translation>Hastighetssensor:</translation>
+    </message>
+    <message>
+        <source>Select the Bluetooth CSC speed sensor mounted on the wheel. The wheel circumference is taken from the Gear settings. The watt value is an estimate and should be validated on the trainer.</source>
+        <translation>Välj Bluetooth CSC-hastighetssensorn som är monterad på hjulet. Hjulomkretsen hämtas från växelinställningarna. Effekten i watt är en uppskattning och bör kontrolleras på trainern.</translation>
+    </message>
+    <message>
+        <source>External Power Meter ERG Bias Compensation</source>
+        <translation>ERG-avvikelsekompensation för extern effektmätare</translation>
+    </message>
+    <message>
+        <source>For bikes with native ERG and an external power meter, compensate the difference between trainer and power meter readings. The Up and Down Watt Filters limit the correction in each direction. Default is off (legacy compensation).</source>
+        <translation>För cyklar med inbyggt ERG-läge och extern effektmätare kompenseras skillnaden mellan trainerns och effektmätarens mätvärden. Wattfiltren för ökning och minskning begränsar korrigeringen i respektive riktning. Av som standard (tidigare kompensation).</translation>
+    </message>
+    <message>
+        <source>Volava USB Bike Options</source>
+        <translation>Volava USB-cykelalternativ</translation>
+    </message>
+    <message>
+        <source>ADC at minimum resistance:</source>
+        <translation>ADC vid minsta motstånd:</translation>
+    </message>
+    <message>
+        <source>ADC at maximum resistance:</source>
+        <translation>ADC vid största motstånd:</translation>
+    </message>
+    <message>
+        <source>Nordictrack T Series 8</source>
+        <translation>Nordictrack T Series 8</translation>
+    </message>
+    <message>
+        <source>Gears Max:</source>
+        <translation>Högsta växel:</translation>
+    </message>
+    <message>
+        <source>Maximum gear value allowed. Default is 999.</source>
+        <translation>Högsta tillåtna växelvärde. Standardvärdet är 999.</translation>
+    </message>
+    <message>
+        <source>Gears Min:</source>
+        <translation>Lägsta växel:</translation>
+    </message>
+    <message>
+        <source>Minimum gear value allowed. Default is -999.</source>
+        <translation>Lägsta tillåtna växelvärde. Standardvärdet är -999.</translation>
+    </message>
+    <message>
+        <source>DKN H2O AR (TC174, experimental)</source>
+        <translation>DKN H2O AR (TC174, experimentell)</translation>
+    </message>
+    <message>
+        <source>Only for the legacy DKN TC174 rower. Set FTMS Bike and FTMS Rower to Disabled and restart QZ. Diagnostic read-only support.</source>
+        <translation>Endast för den äldre roddmaskinen DKN TC174. Ställ in FTMS Bike och FTMS Rower på Inaktiverad och starta om QZ. Diagnostikstöd med endast läsåtkomst.</translation>
     </message>
 </context>
 <context>
@@ -11000,6 +11351,26 @@ Standard: A = -0.96, B = 1.33</translation>
         <translation>En knappanel som täcker QZ med ett svart lager under träningen, för OLED-skärmar. Håll ned var som helst i 1.5 sekunder för att ta bort den; den försvinner också vid Stoppa och när ett träningsprogram tar slut.</translation>
     </message>
     <message>
+        <source>Preset Speed 6</source>
+        <translation>Förinställd hastighet 6</translation>
+    </message>
+    <message>
+        <source>Preset Speed 7</source>
+        <translation>Förinställd hastighet 7</translation>
+    </message>
+    <message>
+        <source>Preset Speed 8</source>
+        <translation>Förinställd hastighet 8</translation>
+    </message>
+    <message>
+        <source>Preset Speed 9</source>
+        <translation>Förinställd hastighet 9</translation>
+    </message>
+    <message>
+        <source>Preset Speed 10</source>
+        <translation>Förinställd hastighet 10</translation>
+    </message>
+    <message>
         <source>Pace (Bike)</source>
         <translation>Tempo (cykel)</translation>
     </message>
@@ -11026,6 +11397,34 @@ Standard: A = -0.96, B = 1.33</translation>
     <message>
         <source>Off</source>
         <translation>Av</translation>
+    </message>
+    <message>
+        <source>Peloton Rowing Pace Level</source>
+        <translation>Peloton-roddens temponivå</translation>
+    </message>
+    <message>
+        <source>Adjust the Peloton rowing pace level during a workout.</source>
+        <translation>Justera Peloton-roddens temponivå under ett träningspass.</translation>
+    </message>
+    <message>
+        <source>order index:</source>
+        <translation>Sorteringsindex:</translation>
+    </message>
+    <message>
+        <source>Steering Big Buttons</source>
+        <translation>Stora styrknappar</translation>
+    </message>
+    <message>
+        <source>Shows left and right steering buttons on the dashboard for connected apps. Restart QZ to enable the virtual Bluetooth steering service for Zwift.</source>
+        <translation>Visar knappar för att styra åt vänster och höger på instrumentpanelen för anslutna appar. Starta om QZ för att aktivera den virtuella Bluetooth-styrtjänsten för Zwift.</translation>
+    </message>
+    <message>
+        <source>Navigation Big Buttons</source>
+        <translation>Stora navigeringsknappar</translation>
+    </message>
+    <message>
+        <source>Shows left and right navigation buttons for OpenBikeControl apps such as MyWhoosh. These buttons select directions rather than steer the bike.</source>
+        <translation>Visar vänster och höger navigeringsknappar för OpenBikeControl-appar som MyWhoosh. Dessa knappar väljer färdriktning i stället för att styra cykeln.</translation>
     </message>
 </context>
 <context>

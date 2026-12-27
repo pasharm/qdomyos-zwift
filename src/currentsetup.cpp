@@ -315,7 +315,7 @@ QVariantMap CurrentSetup::sensorRow(const Sensor &sensor, const Snapshot &setup)
         icon = "watch";
         role = tr("Heart Rate");
         name = QStringLiteral("Wear OS");
-        key = "heart_rate_belt_name";
+        key = "wear_hr_auto_sleep";
         break;
     case AppleWatchHeart:
         icon = "watch";

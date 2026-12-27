@@ -126,12 +126,52 @@
 <context>
     <name>ConsoleTypeHint</name>
     <message>
+        <source>QZ found %1 but doesn&apos;t know it. What is it?</source>
+        <translation>QZ가 %1을(를) 찾았지만 알 수 없는 기기입니다. 무엇인가요?</translation>
+    </message>
+    <message>
+        <source>Your choice opens the setting to turn on. QZ changes nothing by itself.</source>
+        <translation>선택하면 켜야 할 설정이 열립니다. QZ가 스스로 변경하는 것은 없습니다.</translation>
+    </message>
+    <message>
+        <source>%1 is connected but sends no data. If you are already exercising, what is it?</source>
+        <translation>%1이(가) 연결되었지만 데이터를 보내지 않습니다. 이미 운동 중이라면 무엇인가요?</translation>
+    </message>
+    <message>
+        <source>%1 works with QZ now. Send the debug log, so that QZ connects it by itself for everyone?</source>
+        <translation>%1이(가) 이제 QZ에서 작동합니다. 모든 사용자에게 QZ가 자동으로 연결하도록 디버그 로그를 보낼까요?</translation>
+    </message>
+    <message>
+        <source>You see the email before it is sent.</source>
+        <translation>보내기 전에 이메일을 볼 수 있습니다.</translation>
+    </message>
+    <message>
+        <source>Send log</source>
+        <translation>로그 보내기</translation>
+    </message>
+    <message>
+        <source>Treadmill</source>
+        <translation>트레드밀</translation>
+    </message>
+    <message>
+        <source>Rower</source>
+        <translation>로잉 머신</translation>
+    </message>
+    <message>
+        <source>Help</source>
+        <translation>도움</translation>
+    </message>
+    <message>
         <source>%1 says it is a bike or an elliptical, not a treadmill. Which one is it?</source>
         <translation>%1에서 트레드밀이 아니라 자전거 또는 일립티컬이라고 응답했습니다. 어느 쪽인가요?</translation>
     </message>
     <message>
         <source>%1 says it is a bike, not a treadmill.</source>
         <translation>%1에서 트레드밀이 아니라 자전거라고 응답했습니다.</translation>
+    </message>
+    <message>
+        <source>%1 sends bike data, not treadmill data. If it is a bike, choose it in FTMS Bike.</source>
+        <translation>%1에서 트레드밀이 아니라 자전거 데이터를 보내고 있습니다. 자전거라면 FTMS 자전거에서 선택하세요.</translation>
     </message>
     <message>
         <source>No data with Bike? Then try Toorx FTMS Bike.</source>
@@ -378,7 +418,6 @@
     </message>
     <message>
         <source>d MMMM yyyy</source>
-        <extracomment>The same with the year</extracomment>
         <translation>yyyy년 M월 d일</translation>
     </message>
     <message>
@@ -402,6 +441,37 @@
         <source>Remove %1 from the list</source>
         <extracomment>%1: the name of a device</extracomment>
         <translation>목록에서 %1 제거</translation>
+    </message>
+</context>
+<context>
+    <name>DeviceComboBox</name>
+    <message>
+        <source>recognized as a bike</source>
+        <translation>자전거로 인식됨</translation>
+    </message>
+    <message>
+        <source>recognized as a treadmill</source>
+        <translation>트레드밀로 인식됨</translation>
+    </message>
+    <message>
+        <source>recognized as an elliptical</source>
+        <translation>일립티컬로 인식됨</translation>
+    </message>
+    <message>
+        <source>recognized as a rower</source>
+        <translation>로잉 머신으로 인식됨</translation>
+    </message>
+    <message>
+        <source>recognized as a stair climber</source>
+        <translation>스텝퍼로 인식됨</translation>
+    </message>
+    <message>
+        <source>recognized as a jump rope</source>
+        <translation>줄넘기로 인식됨</translation>
+    </message>
+    <message>
+        <source>All other Bluetooth devices found</source>
+        <translation>발견된 기타 모든 Bluetooth 기기</translation>
     </message>
 </context>
 <context>
@@ -534,7 +604,7 @@
     </message>
     <message>
         <source>QZ is not changing the resistance now. Apply: levels from the Resistance, Target R. and preset tiles take effect while Auto Resistance stays off. Commands from apps (for example Zwift) are still ignored.</source>
-        <translation>지금은 QZ가 저항을 바꾸지 않습니다. '적용': 저항, 목표 저항, 프리셋 타일의 레벨이 자동 저항이 꺼져 있는 동안 적용됩니다. 앱(예: Zwift)의 명령은 계속 무시됩니다.</translation>
+        <translation>지금은 QZ가 저항을 바꾸지 않습니다. &apos;적용&apos;: 저항, 목표 저항, 프리셋 타일의 레벨이 자동 저항이 꺼져 있는 동안 적용됩니다. 앱(예: Zwift)의 명령은 계속 무시됩니다.</translation>
     </message>
     <message>
         <source>QZ is not changing the speed and the inclination now. Apply: the speed and inclination tiles, presets included, take effect while Auto Resistance stays off. Commands from apps (for example Zwift) are still ignored.</source>
@@ -1603,6 +1673,14 @@ QZ 설정을 업데이트하시겠습니까?</translation>
         <source>Coach S connected!</source>
         <translation>Coach S 연결됨!</translation>
     </message>
+    <message>
+        <source>Shimano Di2 Connected!</source>
+        <translation>Shimano Di2에 연결되었습니다!</translation>
+    </message>
+    <message>
+        <source>Kingsmith treadmill Bluetooth service unavailable. Retrying connection; if the problem persists, restart the treadmill.</source>
+        <translation>Kingsmith 러닝머신의 Bluetooth 서비스를 사용할 수 없습니다. 연결을 다시 시도합니다. 문제가 계속되면 러닝머신을 재시작하세요.</translation>
+    </message>
 </context>
 <context>
     <name>QPlatformTheme</name>
@@ -1902,7 +1980,7 @@ QZ 설정을 업데이트하시겠습니까?</translation>
     </message>
     <message>
         <source>Training programs (*.xml *.zwo *.mrc *.erg *.json *.xsr)</source>
-        <translation>훈련 프로그램 (*.xml *.zwo *.mrc *.erg *.json *.xsr)</translation>
+        <translation type="vanished">훈련 프로그램 (*.xml *.zwo *.mrc *.erg *.json *.xsr)</translation>
     </message>
     <message>
         <source>All files (*)</source>
@@ -1932,6 +2010,10 @@ QZ 설정을 업데이트하시겠습니까?</translation>
         <source>Other folders</source>
         <translation>다른 폴더</translation>
     </message>
+    <message>
+        <source>Training programs</source>
+        <translation>훈련 프로그램</translation>
+    </message>
 </context>
 <context>
     <name>TrainingProgramsListJS</name>
@@ -1941,7 +2023,7 @@ QZ 설정을 업데이트하시겠습니까?</translation>
     </message>
     <message>
         <source>Training programs (*.xml *.zwo *.mrc *.erg *.json *.xsr)</source>
-        <translation>훈련 프로그램 (*.xml *.zwo *.mrc *.erg *.json *.xsr)</translation>
+        <translation type="vanished">훈련 프로그램 (*.xml *.zwo *.mrc *.erg *.json *.xsr)</translation>
     </message>
     <message>
         <source>All files (*)</source>
@@ -2006,6 +2088,10 @@ QZ 설정을 업데이트하시겠습니까?</translation>
     <message>
         <source>Start Workout</source>
         <translation>운동 시작</translation>
+    </message>
+    <message>
+        <source>Training programs</source>
+        <translation>훈련 프로그램</translation>
     </message>
 </context>
 <context>
@@ -3269,6 +3355,10 @@ QZ 설정을 업데이트하시겠습니까?</translation>
         <extracomment>The title of the page with the list of training programs: a screen reader says it as the name of the page.</extracomment>
         <translation>훈련 프로그램</translation>
     </message>
+    <message>
+        <source>Total Elevation Gain</source>
+        <translation>누적 상승 고도</translation>
+    </message>
 </context>
 <context>
     <name>Wizard</name>
@@ -4523,7 +4613,7 @@ This may take a few moments on first startup.</source>
     </message>
     <message>
         <source>N/A</source>
-        <translation>없음</translation>
+        <translation type="vanished">없음</translation>
     </message>
     <message>
         <source>, speed </source>
@@ -5299,9 +5389,41 @@ QZ를 다시 시작하세요</translation>
         <translation>Bluetooth가 꺼져 있습니다</translation>
     </message>
     <message>
+        <source>The workout was opened but could not be saved.</source>
+        <translation>운동을 열었지만 저장하지 못했습니다.</translation>
+    </message>
+    <message>
+        <source>This workout sport does not match the connected device.</source>
+        <translation>이 운동의 종목이 연결된 기기와 일치하지 않습니다.</translation>
+    </message>
+    <message>
         <source>BLACK SCREEN</source>
         <extracomment>Button tile on the home page: covers QZ with a black layer during a workout (OLED screens); press and hold anywhere to remove it</extracomment>
         <translation>검은 화면</translation>
+    </message>
+    <message>
+        <source>Pace Level</source>
+        <translation>페이스 레벨</translation>
+    </message>
+    <message>
+        <source>Steer Left</source>
+        <translation>왼쪽으로 조향</translation>
+    </message>
+    <message>
+        <source>Steer Right</source>
+        <translation>오른쪽으로 조향</translation>
+    </message>
+    <message>
+        <source>Nav Left</source>
+        <translation>왼쪽으로 탐색</translation>
+    </message>
+    <message>
+        <source>Nav Right</source>
+        <translation>오른쪽으로 탐색</translation>
+    </message>
+    <message>
+        <source>Cadence (spm)</source>
+        <translation>케이던스 (spm)</translation>
     </message>
 </context>
 <context>
@@ -5483,6 +5605,16 @@ No: QZ keeps it as a treadmill and won&apos;t ask again (a bike can still be set
 아니요: QZ가 계속 트레드밀로 사용하며 다시 묻지 않습니다(자전거는 [Fitplus 자전거 옵션]의 [Fit Plus 자전거]에서 직접 설정할 수 있습니다).</translation>
     </message>
     <message>
+        <source>This FitShow device looks like a rower. Is it a rower?</source>
+        <translation>이 FitShow 기기는 로잉 머신으로 보입니다. 로잉 머신입니까?</translation>
+    </message>
+    <message>
+        <source>Yes: QZ enables &quot;FitShow Rower&quot; and closes, open it again to connect to it as a rower.
+No: QZ keeps it as a treadmill and won&apos;t ask again (a rower can still be set by hand: &quot;FitShow Rower&quot; in Rower Options).</source>
+        <translation>예: QZ가 [FitShow 로잉 머신]을 켜고 종료됩니다. QZ를 다시 열면 로잉 머신으로 연결됩니다.
+아니요: QZ가 계속 트레드밀로 사용하며 다시 묻지 않습니다(로잉 머신은 [로잉 머신 옵션]의 [FitShow 로잉 머신]에서 직접 설정할 수 있습니다).</translation>
+    </message>
+    <message>
         <source>You are already connected to Peloton. Do you want to log out?</source>
         <translation>이미 Peloton에 연결되어 있습니다. 로그아웃하시겠습니까?</translation>
     </message>
@@ -5552,7 +5684,7 @@ No: QZ keeps it as a treadmill and won&apos;t ask again (a bike can still be set
     </message>
     <message>
         <source>Lock tiles</source>
-        <translation>타일 고정</translation>
+        <translation type="vanished">타일 고정</translation>
     </message>
     <message>
         <source>Disable auto resistance</source>
@@ -5902,6 +6034,14 @@ QZ가 이 값을 변경하도록 허용하시겠습니까?
         <source>Black screen</source>
         <translation>검은 화면</translation>
     </message>
+    <message>
+        <source>Build %1 · %2 UTC</source>
+        <translation>빌드 %1 · %2 UTC</translation>
+    </message>
+    <message>
+        <source>Build %1 UTC</source>
+        <translation>빌드 %1 UTC</translation>
+    </message>
 </context>
 <context>
     <name>peloton</name>
@@ -6011,6 +6151,17 @@ QZ가 이 값을 변경하도록 허용하시겠습니까?
     <message>
         <source>Other folders</source>
         <translation>다른 폴더</translation>
+    </message>
+</context>
+<context>
+    <name>proformtreadmill</name>
+    <message>
+        <source>FitPro generic communication failed. Use the treadmill&apos;s physical STOP button.</source>
+        <translation>범용 FitPro 프로토콜 통신에 실패했습니다. 트레드밀의 물리적 STOP 버튼을 사용하세요.</translation>
+    </message>
+    <message>
+        <source>FitPro remote control rejected. Use the treadmill console.</source>
+        <translation>FitPro 원격 제어가 거부되었습니다. 트레드밀 콘솔을 사용하세요.</translation>
     </message>
 </context>
 <context>
@@ -6144,20 +6295,20 @@ QZ가 이 값을 변경하도록 허용하시겠습니까?
         <translation>카탈루냐어</translation>
     </message>
     <message>
-        <source>Croatian</source>
-        <translation>크로아티아어</translation>
-    </message>
-    <message>
-        <source>Lithuanian</source>
-        <translation>리투아니아어</translation>
+        <source>Estonian</source>
+        <translation>에스토니아어</translation>
     </message>
     <message>
         <source>Latvian</source>
         <translation>라트비아어</translation>
     </message>
     <message>
-        <source>Estonian</source>
-        <translation>에스토니아어</translation>
+        <source>Lithuanian</source>
+        <translation>리투아니아어</translation>
+    </message>
+    <message>
+        <source>Croatian</source>
+        <translation>크로아티아어</translation>
     </message>
     <message>
         <source>Slovenian</source>
@@ -8380,6 +8531,10 @@ Please enter it below:</source>
         <translation>QZ가 FTMS 로잉 머신에 강제로 연결하도록 합니다. 잘 모르겠으면 꺼 두고 QZ 지원팀에 이메일을 보내세요. 기본값: 꺼짐.</translation>
     </message>
     <message>
+        <source>Choose your rower here if QZ doesn&apos;t connect to it or shows no data, but it works as an FTMS rower in other apps (for example, Kinomap). If QZ already shows your data, leave this Disabled. Default is “Disabled.”</source>
+        <translation>QZ가 로잉 머신에 연결되지 않거나 데이터를 표시하지 않지만 다른 앱(예: Kinomap)에서는 FTMS 로잉 머신으로 작동하는 경우 여기에서 선택하세요. QZ가 이미 데이터를 표시하면 사용 안 함으로 두세요. 기본값은 사용 안 함입니다.</translation>
+    </message>
+    <message>
         <source>Proform/Nordictrack Rower Options</source>
         <translation>Proform/Nordictrack 로잉 머신 옵션</translation>
     </message>
@@ -9309,7 +9464,7 @@ A와 B가 모두 0이면 QZ는 기본 공식 9.8 × 체중 × (경사도/100)을
     </message>
     <message>
         <source>Fake Device</source>
-        <translation>시뮬레이션 기기</translation>
+        <translation type="vanished">시뮬레이션 기기</translation>
     </message>
     <message>
         <source>Fake Device (Bike)</source>
@@ -9764,6 +9919,14 @@ A와 B가 모두 0이면 QZ는 기본 공식 9.8 × 체중 × (경사도/100)을
         <translation>Flow Fitness Runner DTM2000i</translation>
     </message>
     <message>
+        <source>FitShow Rower</source>
+        <translation>FitShow 로잉 머신</translation>
+    </message>
+    <message>
+        <source>Use the proprietary FitShow rower protocol for devices whose name starts with FS-. This takes precedence over other FS- device options.</source>
+        <translation>이름이 FS-로 시작하는 기기에 FitShow의 독자적인 로잉 머신 프로토콜을 사용합니다. 이 설정은 FS- 기기의 다른 옵션보다 우선합니다.</translation>
+    </message>
+    <message>
         <source>WaterRower USB</source>
         <translation>WaterRower USB</translation>
     </message>
@@ -9993,14 +10156,6 @@ A와 B가 모두 0이면 QZ는 기본 공식 9.8 × 체중 × (경사도/100)을
         <translation>강조 색상</translation>
     </message>
     <message>
-        <source>Text size</source>
-        <translation type="vanished">글자 크기</translation>
-    </message>
-    <message>
-        <source>Size of the text of the modern interface, in percent, from 80 to 170. The default is 100.</source>
-        <translation type="vanished">새 인터페이스의 글자 크기를 퍼센트로 지정합니다(80–170). 기본값: 100.</translation>
-    </message>
-    <message>
         <source>Violet</source>
         <translation>보라</translation>
     </message>
@@ -10163,6 +10318,234 @@ A와 B가 모두 0이면 QZ는 기본 공식 9.8 × 체중 × (경사도/100)을
     <message>
         <source>Treadmills whose console does not report calories. Calories come from belt speed, incline and your weight, height, age and sex, using a walking model below your walk-to-run speed (set by your height) and a running model above it. Turn off to use the power-based value instead. A console that reports calories, an external power sensor (Stryd etc.), and Calculate Calories from Heart Rate when it is on, still take priority.</source>
         <translation>콘솔이 칼로리를 보내지 않는 트레드밀용입니다. 벨트 속도, 경사, 체중, 키, 나이, 성별로 칼로리를 계산하며, 키로 정해지는 걷기에서 달리기로 바뀌는 속도보다 느리면 걷기 모델, 빠르면 달리기 모델을 사용합니다. 끄면 대신 파워 기반 값을 사용합니다. 콘솔이 보내는 칼로리, 외부 파워 센서(Stryd 등), 켜져 있을 때의 심박수로 칼로리 계산이 계속 우선합니다.</translation>
+    </message>
+    <message>
+        <source>Trixter X-Dream Bike Options (Windows/Linux only)</source>
+        <translation>Trixter X-Dream 자전거 옵션 (Windows/Linux 전용)</translation>
+    </message>
+    <message>
+        <source>Trixter X-Dream Bike Enabled</source>
+        <translation>Trixter X-Dream 자전거 활성화</translation>
+    </message>
+    <message>
+        <source>Use this to enable or disable detection of the Trixter X-Dream Bike. Not supported in iOS.</source>
+        <translation>Trixter X-Dream 자전거 감지를 활성화하거나 비활성화합니다. iOS에서는 지원하지 않습니다.</translation>
+    </message>
+    <message>
+        <source>Initial connection timeout (ms)</source>
+        <translation>초기 연결 시간 제한 (ms)</translation>
+    </message>
+    <message>
+        <source>The number of milliseconds the app will wait for data from the bike when searching a port.</source>
+        <translation>포트를 검색할 때 앱이 자전거의 데이터를 기다리는 시간(밀리초)입니다.</translation>
+    </message>
+    <message>
+        <source>The number of milliseconds the app will wait for data from the bike when searching a port : </source>
+        <translation>포트를 검색할 때 앱이 자전거의 데이터를 기다리는 시간(밀리초)입니다 : </translation>
+    </message>
+    <message>
+        <source>Heart Rate Signal Enabled</source>
+        <translation>심박수 신호 활성화</translation>
+    </message>
+    <message>
+        <source>Use this to enable or disable the heart rate signal.</source>
+        <translation>심박수 신호를 활성화하거나 비활성화합니다.</translation>
+    </message>
+    <message>
+        <source>Steering Enabled</source>
+        <translation>조향 활성화</translation>
+    </message>
+    <message>
+        <source>Use this to enable or disable steering.</source>
+        <translation>조향을 활성화하거나 비활성화합니다.</translation>
+    </message>
+    <message>
+        <source>Steering Calibration (Use values from Steering Tile with default calibration)</source>
+        <translation>조향 보정 (기본 보정 상태의 조향 타일 값 사용)</translation>
+    </message>
+    <message>
+        <source>Unadjusted steering angle that is 100% left.</source>
+        <translation>왼쪽 100%에 해당하는 보정 전 조향 각도입니다.</translation>
+    </message>
+    <message>
+        <source>Unadjusted steering angle that is 100% left : </source>
+        <translation>왼쪽 100%에 해당하는 보정 전 조향 각도입니다 : </translation>
+    </message>
+    <message>
+        <source>Leftmost unadjusted steering angle to be mapped to 0 degrees.</source>
+        <translation>0도에 매핑할 가장 왼쪽의 보정 전 조향 각도입니다.</translation>
+    </message>
+    <message>
+        <source>Leftmost unadjusted steering angle to be mapped to 0 degrees : </source>
+        <translation>0도에 매핑할 가장 왼쪽의 보정 전 조향 각도입니다 : </translation>
+    </message>
+    <message>
+        <source>Rightmost unadjusted steering angle to be mapped to 0 degrees.</source>
+        <translation>0도에 매핑할 가장 오른쪽의 보정 전 조향 각도입니다.</translation>
+    </message>
+    <message>
+        <source>Rightmost unadjusted steering angle to be mapped to 0 degrees : </source>
+        <translation>0도에 매핑할 가장 오른쪽의 보정 전 조향 각도입니다 : </translation>
+    </message>
+    <message>
+        <source>Unadjusted steering angle that is 100% right.</source>
+        <translation>오른쪽 100%에 해당하는 보정 전 조향 각도입니다.</translation>
+    </message>
+    <message>
+        <source>Unadjusted steering angle that is 100% right : </source>
+        <translation>오른쪽 100%에 해당하는 보정 전 조향 각도입니다 : </translation>
+    </message>
+    <message>
+        <source>Virtual Gearing Profile</source>
+        <translation>가상 기어 프로필</translation>
+    </message>
+    <message>
+        <source>Mixed Terrain (1×24)</source>
+        <translation>혼합 지형 (1×24)</translation>
+    </message>
+    <message>
+        <source>Flat</source>
+        <translation>평지</translation>
+    </message>
+    <message>
+        <source>All-Arounder</source>
+        <translation>올라운드</translation>
+    </message>
+    <message>
+        <source>Climbing</source>
+        <translation>오르막</translation>
+    </message>
+    <message>
+        <source>Select the same sequential gearing profile as in Rouvy.</source>
+        <translation>Rouvy와 동일한 순차 변속 프로필을 선택합니다.</translation>
+    </message>
+    <message>
+        <source>Use Zwift Right Controller Only</source>
+        <translation>Zwift 오른쪽 컨트롤러만 사용</translation>
+    </message>
+    <message>
+        <source>Doesn&apos;t require a Zwift unlock.</source>
+        <translation>Zwift 잠금 해제가 필요하지 않습니다.</translation>
+    </message>
+    <message>
+        <source>Wear OS Watch Heart Rate Sleeps Between Workouts</source>
+        <translation>운동 사이에 Wear OS 워치의 심박수 측정 일시 중지</translation>
+    </message>
+    <message>
+        <source>With the QZ app on a Wear OS watch, the watch measures heart rate only during a workout and sleeps in between, which saves its battery. Turn off to keep it measuring whenever QZ is open on the phone, for example for workouts where the equipment reports no speed or cadence.</source>
+        <translation>Wear OS 워치에서 QZ 앱을 사용하면 운동 중에만 심박수를 측정하고, 배터리를 절약하기 위해 운동 사이에는 측정을 일시 중지합니다. 운동 기기에서 속도나 케이던스 데이터를 보내지 않는 경우처럼 휴대전화에서 QZ를 열어 둔 동안 계속 측정하려면 이 옵션을 끄세요.</translation>
+    </message>
+    <message>
+        <source>Shimano Di2 Options</source>
+        <translation>Shimano Di2 옵션</translation>
+    </message>
+    <message>
+        <source>Shimano Di2 (D-FLY)</source>
+        <translation>Shimano Di2 (D-FLY)</translation>
+    </message>
+    <message>
+        <source>Use your Di2 hood buttons to change gears on QZ. In E-TUBE Project, assign one button to D-FLY Ch1 (gear up) and one to D-FLY Ch2 (gear down), then close E-TUBE so the derailleur is free to connect.</source>
+        <translation>브레이크 레버에 있는 Di2 버튼으로 QZ에서 기어를 변경하세요. E-TUBE Project에서 한 버튼을 D-FLY Ch1(기어 올리기)에, 다른 버튼을 D-FLY Ch2(기어 내리기)에 할당하세요. 그런 다음 디레일러를 연결할 수 있도록 E-TUBE를 닫으세요.</translation>
+    </message>
+    <message>
+        <source>Swap Ch1 / Ch2</source>
+        <translation>Ch1과 Ch2 바꾸기</translation>
+    </message>
+    <message>
+        <source>Ch1 becomes gear down and Ch2 gear up.</source>
+        <translation>Ch1은 기어를 내리고 Ch2는 기어를 올립니다.</translation>
+    </message>
+    <message>
+        <source>ProForm/NordicTrack Generic (Experimental)</source>
+        <translation>ProForm/NordicTrack 범용(실험적)</translation>
+    </message>
+    <message>
+        <source>Experimental BLE protocol. Restart QZ. For first testing stand beside the belt, attach the safety key and use the physical STOP button if communication fails.</source>
+        <translation>실험적 BLE 프로토콜입니다. QZ를 다시 시작하세요. 처음 테스트할 때는 벨트 옆에 서서 안전 키를 장착하고, 통신에 실패하면 물리적 STOP 버튼을 사용하세요.</translation>
+    </message>
+    <message>
+        <source>Bike Calories from Cycling Model</source>
+        <translation>사이클링 모델로 자전거 칼로리 계산</translation>
+    </message>
+    <message>
+        <source>Use the ACSM cycling model to estimate calories from power and body weight. Turn off to use the legacy formula. Calories reported by the bike and heart rate calories when enabled still take priority.</source>
+        <translation>ACSM 사이클링 모델을 사용하여 파워와 체중으로 칼로리를 추정합니다. 끄면 기존 공식을 사용합니다. 자전거에서 보고한 칼로리와 활성화된 심박수 기반 칼로리 계산이 계속 우선합니다.</translation>
+    </message>
+    <message>
+        <source>Native iOS Workout Session (Experimental)</source>
+        <translation>iOS 기본 운동 세션(실험적 기능)</translation>
+    </message>
+    <message>
+        <source>Receive heart rate from supported AirPods or other HealthKit sources even when the iPhone screen is off or locked. Requires iOS 26 or newer. If prompted, allow access to workout data while locked. Default is off. Restart QZ after changing this setting.</source>
+        <translation>iPhone 화면이 꺼져 있거나 잠겨 있어도 지원되는 AirPods 또는 기타 HealthKit 소스의 심박수를 수신합니다. iOS 26 이상이 필요합니다. 요청 시 잠긴 상태에서 운동 데이터 접근을 허용하세요. 기본값은 꺼짐입니다. 설정을 변경한 후 QZ를 다시 시작하세요.</translation>
+    </message>
+    <message>
+        <source>Speed Sensor Options</source>
+        <translation>속도 센서 옵션</translation>
+    </message>
+    <message>
+        <source>Speed Sensor as a Bike</source>
+        <translation>속도 센서를 자전거로 사용</translation>
+    </message>
+    <message>
+        <source>Use wheel speed as the primary bike speed and estimate watts from it. A separate cadence sensor can remain connected as an accessory. Default is off.</source>
+        <translation>휠 속도를 자전거의 기본 속도로 사용하고 이를 바탕으로 와트 단위의 파워를 추정합니다. 별도의 케이던스 센서는 액세서리로 연결된 상태를 유지할 수 있습니다. 기본값은 꺼짐입니다.</translation>
+    </message>
+    <message>
+        <source>Speed Sensor:</source>
+        <translation>속도 센서:</translation>
+    </message>
+    <message>
+        <source>Select the Bluetooth CSC speed sensor mounted on the wheel. The wheel circumference is taken from the Gear settings. The watt value is an estimate and should be validated on the trainer.</source>
+        <translation>휠에 장착된 Bluetooth CSC 속도 센서를 선택하세요. 휠 둘레는 기어 설정에서 가져옵니다. 와트 단위의 파워는 추정값이며 트레이너에서 검증해야 합니다.</translation>
+    </message>
+    <message>
+        <source>External Power Meter ERG Bias Compensation</source>
+        <translation>외부 파워 미터 ERG 편차 보정</translation>
+    </message>
+    <message>
+        <source>For bikes with native ERG and an external power meter, compensate the difference between trainer and power meter readings. The Up and Down Watt Filters limit the correction in each direction. Default is off (legacy compensation).</source>
+        <translation>기본 ERG 모드와 외부 파워 미터를 사용하는 자전거에서 트레이너와 파워 미터 측정값의 차이를 보정합니다. 와트 증가 및 감소 필터는 각 방향의 보정량을 제한합니다. 기본값은 꺼짐(기존 보정 방식)입니다.</translation>
+    </message>
+    <message>
+        <source>Volava USB Bike Options</source>
+        <translation>Volava USB 자전거 옵션</translation>
+    </message>
+    <message>
+        <source>ADC at minimum resistance:</source>
+        <translation>최소 저항에서의 ADC:</translation>
+    </message>
+    <message>
+        <source>ADC at maximum resistance:</source>
+        <translation>최대 저항에서의 ADC:</translation>
+    </message>
+    <message>
+        <source>Nordictrack T Series 8</source>
+        <translation>Nordictrack T Series 8</translation>
+    </message>
+    <message>
+        <source>Gears Max:</source>
+        <translation>최대 기어:</translation>
+    </message>
+    <message>
+        <source>Maximum gear value allowed. Default is 999.</source>
+        <translation>허용되는 최대 기어 값입니다. 기본값은 999입니다.</translation>
+    </message>
+    <message>
+        <source>Gears Min:</source>
+        <translation>최소 기어:</translation>
+    </message>
+    <message>
+        <source>Minimum gear value allowed. Default is -999.</source>
+        <translation>허용되는 최소 기어 값입니다. 기본값은 -999입니다.</translation>
+    </message>
+    <message>
+        <source>DKN H2O AR (TC174, experimental)</source>
+        <translation>DKN H2O AR (TC174, 실험적)</translation>
+    </message>
+    <message>
+        <source>Only for the legacy DKN TC174 rower. Set FTMS Bike and FTMS Rower to Disabled and restart QZ. Diagnostic read-only support.</source>
+        <translation>구형 DKN TC174 로잉 머신 전용입니다. FTMS Bike와 FTMS Rower를 비활성화로 설정하고 QZ를 다시 시작하세요. 진단용 읽기 전용 지원입니다.</translation>
     </message>
 </context>
 <context>
@@ -10989,6 +11372,26 @@ A와 B가 모두 0이면 QZ는 기본 공식 9.8 × 체중 × (경사도/100)을
         <translation>운동 중 QZ를 검은 레이어로 덮는 버튼 타일로, OLED 화면용입니다. 아무 곳이나 1.5초 동안 길게 누르면 해제되며, [중지]를 누르거나 훈련 프로그램이 끝날 때도 사라집니다.</translation>
     </message>
     <message>
+        <source>Preset Speed 6</source>
+        <translation>속도 프리셋 6</translation>
+    </message>
+    <message>
+        <source>Preset Speed 7</source>
+        <translation>속도 프리셋 7</translation>
+    </message>
+    <message>
+        <source>Preset Speed 8</source>
+        <translation>속도 프리셋 8</translation>
+    </message>
+    <message>
+        <source>Preset Speed 9</source>
+        <translation>속도 프리셋 9</translation>
+    </message>
+    <message>
+        <source>Preset Speed 10</source>
+        <translation>속도 프리셋 10</translation>
+    </message>
+    <message>
         <source>Pace (Bike)</source>
         <translation>페이스(자전거)</translation>
     </message>
@@ -11015,6 +11418,34 @@ A와 B가 모두 0이면 QZ는 기본 공식 9.8 × 체중 × (경사도/100)을
     <message>
         <source>Off</source>
         <translation>끔</translation>
+    </message>
+    <message>
+        <source>Peloton Rowing Pace Level</source>
+        <translation>Peloton 로잉 페이스 레벨</translation>
+    </message>
+    <message>
+        <source>Adjust the Peloton rowing pace level during a workout.</source>
+        <translation>운동 중 Peloton 로잉 페이스 레벨을 조절합니다.</translation>
+    </message>
+    <message>
+        <source>order index:</source>
+        <translation>정렬 순서:</translation>
+    </message>
+    <message>
+        <source>Steering Big Buttons</source>
+        <translation>큰 조향 버튼</translation>
+    </message>
+    <message>
+        <source>Shows left and right steering buttons on the dashboard for connected apps. Restart QZ to enable the virtual Bluetooth steering service for Zwift.</source>
+        <translation>연결된 앱에서 좌우로 조향할 수 있는 버튼을 대시보드에 표시합니다. Zwift용 가상 Bluetooth 조향 서비스를 활성화하려면 QZ를 다시 시작하세요.</translation>
+    </message>
+    <message>
+        <source>Navigation Big Buttons</source>
+        <translation>큰 탐색 버튼</translation>
+    </message>
+    <message>
+        <source>Shows left and right navigation buttons for OpenBikeControl apps such as MyWhoosh. These buttons select directions rather than steer the bike.</source>
+        <translation>MyWhoosh와 같은 OpenBikeControl 앱용 왼쪽 및 오른쪽 탐색 버튼을 표시합니다. 이 버튼은 자전거를 조향하는 대신 경로 방향을 선택합니다.</translation>
     </message>
 </context>
 <context>

@@ -1,6 +1,7 @@
 #ifndef TRAINPROGRAM_H
 #define TRAINPROGRAM_H
 #include "bluetooth.h"
+#include "workoutpreviewduration.h"
 #include <QGeoCoordinate>
 #include <QMutex>
 #include <QObject>
@@ -49,6 +50,8 @@ class trainrow {
     int8_t average_requested_peloton_resistance = -1; // used for peloton
     int8_t upper_requested_peloton_resistance = -1;
     int8_t pace_intensity = -1; // used for peloton
+    int8_t peloton_rower_intensity = -1; // source intensity for recalculating the pace range
+    int8_t peloton_rower_difficulty = 0; // -1 lower, 0 average, 1 upper
     int16_t cadence = -1;
     int16_t lower_cadence = -1;
     int16_t average_cadence = -1; // used for peloton
@@ -141,6 +144,10 @@ class trainprogram : public QObject {
     static int firstBlockingTransitionRow(const QList<trainrow> &rows, int currentStep, int candidateStep);
     static bool shouldSendGpxInclination(double lastSentInclination, double nextInclination, double filter);
     static bool isBlockingTransitionRow(const trainrow &row);
+    static int previewRowDurationSeconds(const trainrow &row) {
+        return workoutpreview::rowSeconds(QTime(0, 0, 0).secsTo(row.duration), row.distance,
+                                          row.speed, isBlockingTransitionRow(row));
+    }
     static QString pidHrModeToString(treadmill_pid_hr_mode mode);
     static treadmill_pid_hr_mode pidHrModeFromString(const QString &value);
     static treadmill_pid_hr_mode effectivePidHrMode(const trainrow &row, treadmill_pid_hr_mode globalMode);
