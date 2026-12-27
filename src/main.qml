@@ -3541,7 +3541,7 @@ ApplicationWindow {
                     text: drawer.buildDetails
                     textFormat: Text.PlainText
                     wrapMode: Text.Wrap
-                    font.pixelSize: window.ui.fontPx(11)
+                    font.pixelSize: window.ui.fontBodySmall
                     color: window.ui.textMuted
                 }
             }
