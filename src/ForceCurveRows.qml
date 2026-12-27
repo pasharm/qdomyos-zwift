@@ -17,6 +17,14 @@ ColumnLayout {
     Layout.fillWidth: true
     spacing: 0
 
+    // As in TileChartRows. Classic look: a list as wide as its longest value, but it leaves the longest word of its label
+    // and the OK button their room. Modern look: no limit here, UiComboBox and UiSettingsRow size it
+    function listMaxWidth(list, okButton) {
+        var row = list.parent
+        return window.ui.modern || !row ? Number.POSITIVE_INFINITY
+                                        : Math.max(120, row.width - row.wordWidth - okButton.implicitWidth - 2 * row.spacing)
+    }
+
     function saved() { toast.show(qsTranslate("settings-tiles", "Setting saved!")) }
 
     UiSwitchDelegate {
@@ -64,10 +72,12 @@ ColumnLayout {
             labels: rows.page ? rows.page.forceCurveAverageLabels : ({})
             savedText: rows.page ? rows.page.settings.tile_force_curve_average : ""
             fitWidestItem: true
+            Layout.maximumWidth: rows.listMaxWidth(averageList, okAverageButton)
             Layout.fillHeight: false
             Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
         }
         UiButton {
+            id: okAverageButton
             text: qsTranslate("settings-tiles", "OK")
             enabled: averageList.dirty
             Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
@@ -94,10 +104,12 @@ ColumnLayout {
             savedText: rows.page ? (rows.page.settings.tile_force_curve_goal === "arch" && rootItem.forceCurve.archOffered === false
                                     ? "best" : rows.page.settings.tile_force_curve_goal) : ""
             fitWidestItem: true
+            Layout.maximumWidth: rows.listMaxWidth(goalList, okGoalButton)
             Layout.fillHeight: false
             Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
         }
         UiButton {
+            id: okGoalButton
             text: qsTranslate("settings-tiles", "OK")
             enabled: goalList.dirty
             Layout.alignment: Qt.AlignRight | Qt.AlignVCenter

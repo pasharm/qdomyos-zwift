@@ -2190,7 +2190,13 @@ HomeForm {
                 width: id1.width - 2 * settings.ui_zoom / 100
                 height: id1.height - 2 * settings.ui_zoom / 100
                 enabled: identificator === "force_curve" && !window.lockTiles
-                function openPage() { if (enabled && stackView.depth === 1) stackView.push("ForceCurvePage.qml") }
+                function openPage() {
+                    if (!enabled || stackView.depth !== 1)
+                        return
+                    // back from there the tiles are sorted again: the page stays at this tile (onTilesSorted)
+                    keptContentY = gridView.contentY
+                    stackView.push("ForceCurvePage.qml")
+                }
                 onClicked: openPage()
                 Accessible.role: Accessible.Button
                 Accessible.name: name
