@@ -45,6 +45,7 @@ SOURCES += \
         ToolTests/sessionhistorytests.cpp \
         ToolTests/workoutsnapshottests.cpp \
         ToolTests/charttiletests.cpp \
+        ToolTests/tilesizetests.cpp \
         ToolTests/currentsetuptests.cpp \
         ToolTests/testsettingstestsuite.cpp \
         ToolTests/testsettingssecuritytestsuite.cpp \

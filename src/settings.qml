@@ -3216,6 +3216,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
             property int tile_chart_minutes: 5
             property int chart_auto_advance_seconds: 5
             property bool treadmill_auto_resume: false
+            property string tile_sizes: ""
 
         }
 
