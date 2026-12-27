@@ -48,6 +48,17 @@ ScrollView {
     readonly property string chartMinutesLabel: qsTr("Minutes shown (all chart tiles):")
     readonly property var chartMinutes: ["3", "5", "10", "20"]
 
+    // The lines of the Force Curve tile (ForceCurveRows, also the panel of the tile on the home page)
+    readonly property string forceCurveNumbersLabel: qsTr("Show the numbers")
+    readonly property string forceCurvePreviousLabel: qsTr("Show the previous stroke")
+    //: Force Curve tile (rower): which average is drawn next to the last stroke
+    readonly property string forceCurveAverageLabel: qsTr("Average:")
+    readonly property var forceCurveAverageLabels: ({ "off": qsTr("Off"), "last5": qsTr("Last 5 strokes"), "workout": qsTr("Whole workout") })
+    //: Force Curve tile (rower): the curve the stroke is compared with
+    readonly property string forceCurveGoalLabel: qsTr("Goal:")
+    readonly property var forceCurveGoalLabels: ({ "off": qsTr("Off"), "arch": qsTr("Smooth arch"), "best": qsTr("My best strokes") })
+    readonly property string forceCurvePeakLabel: qsTr("Peak of the arch, % of the drive time:")
+
 
     ColumnLayout {
         id: tilesColumn
@@ -2193,6 +2204,49 @@ ScrollView {
                     enabled: dragFactorOrderTextField.dirty
                     Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
                     onClicked: {settings.tile_drag_factor_order = dragFactorOrderTextField.displayText; toast.show(qsTr("Setting saved!")); }
+                }
+            }
+        }
+
+        AccordionCheckElement {
+            id: forceCurveEnabledAccordion
+            title: qsTr("Force Curve")
+            linkedBoolSetting: "tile_force_curve_enabled"
+            settings: settingsTilesPane.settings
+            card: true
+            description: qsTr("(Concept2 PM5 only) Displays the force on the handle during the drive of each stroke, next to your other strokes and a goal. The tile appears on the home page with the first stroke.")
+            accordionContent: ColumnLayout {
+                RowLayout {
+                    spacing: 10
+                    Label {
+                        id: labelForceCurveOrder
+                        text: qsTr("Order index:")
+                        wrapMode: window.ui.modern ? Text.WordWrap : window.labelWrap
+                        Layout.fillWidth: true
+                        horizontalAlignment: window.ui.modern ? Text.AlignLeft : Text.AlignRight
+                    }
+                    UiComboBox {
+                        id: forceCurveOrderTextField
+                        Accessible.name: forceCurveEnabledAccordion.title + ", " + labelForceCurveOrder.text + " " + displayText
+                        model: rootItem.tile_order
+                        savedText: settings.tile_force_curve_order
+                        Layout.fillHeight: false
+                        Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
+                        onActivated: {
+                            displayText = forceCurveOrderTextField.currentValue
+                         }
+                    }
+                    UiButton {
+                        id: okForceCurveOrderButton
+                        text: qsTr("OK")
+                        enabled: forceCurveOrderTextField.dirty
+                        Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
+                        onClicked: {settings.tile_force_curve_order = forceCurveOrderTextField.displayText; toast.show(qsTr("Setting saved!")); }
+                    }
+                }
+                ForceCurveRows {
+                    page: settingsTilesPane
+                    tileTitle: forceCurveEnabledAccordion.title
                 }
             }
         }

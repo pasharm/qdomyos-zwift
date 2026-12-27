@@ -63,6 +63,7 @@ TEST(ForceCurveHistory, MatchIsNeverBelowZero) {
     history.add(stroke(300));
     EXPECT_NEAR(100, ForceCurveHistory::match(history.last(), history.previous()), 0.001);
     history.add(stroke(900));
+    EXPECT_NEAR(highest(history.last()), history.highest(), 0.001);
     EXPECT_NEAR(0, ForceCurveHistory::match(history.last(), history.previous()), 0);
 }
 
@@ -72,8 +73,10 @@ TEST(ForceCurveHistory, BestFollowsTheForceAfterASprint) {
         history.add(stroke(600));
     for (int i = 0; i < 3; i++)
         history.add(stroke(700));
+    const double strongest = history.highest();
     for (int i = 0; i < 6; i++)
         history.add(stroke(400));
+    EXPECT_NEAR(strongest, history.highest(), 0); // the scale of the workout stays
     EXPECT_NEAR(100, ForceCurveHistory::match(history.last(), history.best()), 0.001);
 }
 

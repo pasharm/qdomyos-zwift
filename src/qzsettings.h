@@ -3895,6 +3895,49 @@ class QZSettings {
     // once it works, QZ offers to send the debug log (homeform::MachineWorksHint). Empty: none
     static const QString ftms_hint_device;
     static const QString default_ftms_hint_device;
+
+    /**
+     * @brief Enable the Force Curve tile (rower, Concept2 PM5), off by default
+     */
+    static const QString tile_force_curve_enabled;
+    static constexpr bool default_tile_force_curve_enabled = false;
+
+    /**
+     * @brief Order of the Force Curve tile
+     */
+    static const QString tile_force_curve_order;
+    static constexpr int default_tile_force_curve_order = 89;
+
+    /**
+     * @brief The Force Curve tile has its numbers (where the peak is, average / peak, match)
+     */
+    static const QString tile_force_curve_numbers;
+    static constexpr bool default_tile_force_curve_numbers = true;
+
+    /**
+     * @brief The Force Curve tile shows the stroke before the last one
+     */
+    static const QString tile_force_curve_previous;
+    static constexpr bool default_tile_force_curve_previous = true;
+
+    /**
+     * @brief The average on the Force Curve tile: "off", "last5" (the 5 strokes before) or "workout"
+     */
+    static const QString tile_force_curve_average;
+    static const QString default_tile_force_curve_average;
+
+    /**
+     * @brief The curve the last stroke is compared with: "off", "arch" (ForceCurveHistory::arch()) or "best"
+     */
+    static const QString tile_force_curve_goal;
+    static const QString default_tile_force_curve_goal;
+
+    /**
+     * @brief Where the arch has its peak, in % of the time of the drive: 40, 45 or 50
+     */
+    static const QString tile_force_curve_peak;
+    static constexpr int default_tile_force_curve_peak = 45;
+
     /**
      * @brief Write the QSettings values using the constants from this namespace.
      * @param showDefaults Optionally indicates if the default should be shown with the key.

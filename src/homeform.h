@@ -205,6 +205,9 @@ class homeform : public QObject {
     // The state of the workout, for the modern controls (one button while running or stopped, two
     // while paused): QML tells it by these, not by the translated startText
     Q_PROPERTY(bool workoutPaused READ workoutPaused NOTIFY workoutStateChanged)
+    // The Force Curve tile and its page: the curves (last, previous, average, goal: lists of newtons, empty without
+    // one), the scale (highest), peak, numbers ([label, value]) and the options of the tile. See updateForceCurve()
+    Q_PROPERTY(QVariantMap forceCurve READ forceCurve NOTIFY forceCurveChanged)
     Q_PROPERTY(bool workoutStopped READ workoutStopped NOTIFY workoutStateChanged)
     // Read when the state changes, so it holds for the whole pause (the time stands still then)
     Q_PROPERTY(bool workoutLong READ workoutLong NOTIFY workoutStateChanged)
@@ -1140,6 +1143,12 @@ public:
     static QString tileAveragesHiddenWith(const QString &hidden, const QString &name, bool shown);
     // Edit mode of the home page (ChartTilePanel.qml): AVG and MAX of a tile, stored and shown at once
     Q_INVOKABLE void setTileAveragesShown(QObject *tile, bool shown);
+    QVariantMap forceCurve() const { return m_forceCurve; }
+    // An option of the Force Curve tile, stored and shown at once: numbers, previous, average, goal, peak
+    // (tile_force_curve_*)
+    Q_INVOKABLE void setForceCurveOption(const QString &name, const QVariant &value);
+    // The edit mode of the home page: the Force Curve tile is on the page then also before the first curve
+    Q_INVOKABLE void setTilesEdited(bool edited);
     // The target of the T.Incline tile for the session record. A bike without a requested incline shows "N/A":
     // -100, as bike::lastRequestedInclination(), because 0 is a target like any other
     static double recordedTargetIncline(const QString &tileValue);
@@ -1467,6 +1476,9 @@ public:
     DataObject *weightLoss;
     DataObject *strokesLength;
     DataObject *strokesRatio;
+    DataObject *forceCurveTile;
+    QVariantMap m_forceCurve;
+    bool m_tilesEdited = false;
     DataObject *strokesDistance;
     DataObject *dragFactor;
     DataObject *strokesCount;
@@ -1555,6 +1567,8 @@ public:
     // The name of a tile in tile_sizes and tile_averages_hidden: that of tile_*_enabled
     QString tileSizeName(QObject *tile) const;
     void updateTileSizes();
+    void updateForceCurve();
+    void forceCurveReceived();
     void updateTileAverages();
     void setHrZoneTileNames(bool individualMode);
     bool fillTiles(QList<QObject *> &list, bool all);
@@ -2043,6 +2057,9 @@ public:
     void changeOfdevice();
     // sortTiles() set a new list of tiles (appModel)
     void tilesSorted();
+    // a tile is about to appear by itself: the page keeps its place
+    void tileAppears();
+    void forceCurveChanged();
     void changeOflap();
     // a second was recorded, or a new workout cleared the record: metricHistory() has new values
     void workoutHistoryChanged();

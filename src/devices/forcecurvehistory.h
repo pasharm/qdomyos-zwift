@@ -23,6 +23,7 @@ class ForceCurveHistory {
         m_bestShape = averageOf(m_best);
         m_previous = m_last;
         m_last = curve;
+        m_highest = std::max(m_highest, *std::max_element(curve.begin(), curve.end()));
         m_peak = *std::max_element(points.begin(), points.end());
         m_fullness = mean(points) / m_peak;
 
@@ -72,6 +73,8 @@ class ForceCurveHistory {
 
     // The highest force of the last stroke, in newtons, as sent
     double peak() const { return m_peak; }
+    // The highest point of all the curves of the workout, for one scale of its strokes
+    double highest() const { return m_highest; }
     // The average force of the last stroke divided by its peak
     double fullness() const { return m_fullness; }
     // Where the last stroke has its peak, 0..1 of the time of the drive
@@ -155,6 +158,7 @@ class ForceCurveHistory {
 
     int m_count = 0;
     double m_peak = 0;
+    double m_highest = 0;
     double m_fullness = 0;
     Curve m_last, m_previous, m_averageOf5, m_workoutAverage, m_bestShape;
     Curve m_sum;

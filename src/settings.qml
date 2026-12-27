@@ -3296,6 +3296,13 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
             property int tile_rower_pace_level_order: 86
             property bool treadmill_ftms_stop_saves_workout: false
             property string ftms_hint_device: ""
+            property bool tile_force_curve_enabled: false
+            property int tile_force_curve_order: 89
+            property bool tile_force_curve_numbers: true
+            property bool tile_force_curve_previous: true
+            property string tile_force_curve_average: "last5"
+            property string tile_force_curve_goal: "arch"
+            property int tile_force_curve_peak: 45
 
         }
 

@@ -1504,6 +1504,15 @@ const QString QZSettings::tile_sizes = QStringLiteral("tile_sizes");
 const QString QZSettings::default_tile_sizes = QLatin1String("");
 const QString QZSettings::tile_averages_hidden = QStringLiteral("tile_averages_hidden");
 const QString QZSettings::default_tile_averages_hidden = QLatin1String("");
+const QString QZSettings::tile_force_curve_enabled = QStringLiteral("tile_force_curve_enabled");
+const QString QZSettings::tile_force_curve_order = QStringLiteral("tile_force_curve_order");
+const QString QZSettings::tile_force_curve_numbers = QStringLiteral("tile_force_curve_numbers");
+const QString QZSettings::tile_force_curve_previous = QStringLiteral("tile_force_curve_previous");
+const QString QZSettings::tile_force_curve_average = QStringLiteral("tile_force_curve_average");
+const QString QZSettings::default_tile_force_curve_average = QStringLiteral("last5");
+const QString QZSettings::tile_force_curve_goal = QStringLiteral("tile_force_curve_goal");
+const QString QZSettings::default_tile_force_curve_goal = QStringLiteral("arch");
+const QString QZSettings::tile_force_curve_peak = QStringLiteral("tile_force_curve_peak");
 
 QVariant allSettings[][2] = {
     {QZSettings::cryptoKeySettingsProfiles, QZSettings::default_cryptoKeySettingsProfiles},
@@ -2700,6 +2709,13 @@ QVariant allSettings[][2] = {
     {QZSettings::tile_rower_pace_level_enabled, QZSettings::default_tile_rower_pace_level_enabled},
     {QZSettings::tile_rower_pace_level_order, QZSettings::default_tile_rower_pace_level_order},
     {QZSettings::ftms_hint_device, QZSettings::default_ftms_hint_device},
+    {QZSettings::tile_force_curve_enabled, QZSettings::default_tile_force_curve_enabled},
+    {QZSettings::tile_force_curve_order, QZSettings::default_tile_force_curve_order},
+    {QZSettings::tile_force_curve_numbers, QZSettings::default_tile_force_curve_numbers},
+    {QZSettings::tile_force_curve_previous, QZSettings::default_tile_force_curve_previous},
+    {QZSettings::tile_force_curve_average, QZSettings::default_tile_force_curve_average},
+    {QZSettings::tile_force_curve_goal, QZSettings::default_tile_force_curve_goal},
+    {QZSettings::tile_force_curve_peak, QZSettings::default_tile_force_curve_peak},
 };
 
 // Keep the count in sync with the actual array entries when new settings are added.

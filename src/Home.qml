@@ -744,7 +744,7 @@ HomeForm {
     // lost on one of the themes: those are painted in the text colour (the tiles and the tiles
     // to add). Coloured icons (heart, watt, kcal, resistance) stay as they are
     readonly property var monoIcons: ["cadence", "clock", "elevationgain", "fan", "inclination",
-                                      "joul", "numbers", "odometer", "pace", "rowing", "ruler", "speed",
+                                      "force_curve", "joul", "numbers", "odometer", "pace", "rowing", "ruler", "speed",
                                       "steps"]
     function monoTileIcon(source) {
         // the file name of the icon without the folder and ".png"
@@ -808,8 +808,11 @@ HomeForm {
         tileInfoBadge = null
         chartPanelTile = null
         // a place kept for a sort that has not come (the tile was not found) is not for a later one
-        keptContentY = NaN
         keptFocus = null
+        // the edit mode has the Force Curve tile also before the first curve: the page keeps its place
+        keptContentY = gridView.contentY
+        if (typeof rootItem !== "undefined" && rootItem) rootItem.setTilesEdited(editMode)
+        keptContentY = NaN
         if (editMode)
             loadTileLabels()
     }
@@ -1102,6 +1105,7 @@ HomeForm {
     Connections {
         target: typeof rootItem !== "undefined" ? rootItem : null
         ignoreUnknownSignals: true
+        function onTileAppears() { keptContentY = gridView.contentY }
         function onTilesSorted() {
             refreshHiddenTiles()
             tileInfoBadge = null
@@ -1390,12 +1394,26 @@ HomeForm {
                                 active: hiddenTile.tile ? hiddenTile.tile.chartMetric !== "" : false
                                 width: hiddenCard.width
                                 height: hiddenCard.height
-                                sourceComponent: ChartTile {
-                                    tile: hiddenTile.tile
-                                    zoom: hiddenTile.zoom
-                                    badges: true
-                                    sample: true
-                                    infoRoom: hiddenInfo.info !== null ? 38 * hiddenInfo.s : 0
+                                sourceComponent: hiddenTile.tile.chartMetric === "force_curve" ? hiddenForceCurve : hiddenPlainChart
+                                Component {
+                                    id: hiddenPlainChart
+                                    ChartTile {
+                                        tile: hiddenTile.tile
+                                        zoom: hiddenTile.zoom
+                                        badges: true
+                                        sample: true
+                                        infoRoom: hiddenInfo.info !== null ? 38 * hiddenInfo.s : 0
+                                    }
+                                }
+                                Component {
+                                    id: hiddenForceCurve
+                                    ForceCurveTile {
+                                        tile: hiddenTile.tile
+                                        curves: rootItem.forceCurve
+                                        zoom: hiddenTile.zoom
+                                        badges: true
+                                        sample: true
+                                    }
                                 }
                             }
                             Text {
@@ -2153,6 +2171,34 @@ HomeForm {
                 }
             }
 
+            // The Force Curve tile of a rower, in the place of the chart of the other tiles (chartMetric "force_curve")
+            Component {
+                id: forceCurveTileComponent
+                ForceCurveTile {
+                    tile: modelData
+                    curves: rootItem.forceCurve
+                    zoom: settings.ui_zoom / 100
+                    badges: window.ui.modern && editMode
+                    wide: id1.cell.w > 1
+                    tall: id1.cell.h > 1
+                }
+            }
+
+            // A tap on it opens the curve over the whole page. For a screen reader a button after the tile, as heartTap below
+            MouseArea {
+                id: forceCurveTap
+                width: id1.width - 2 * settings.ui_zoom / 100
+                height: id1.height - 2 * settings.ui_zoom / 100
+                enabled: identificator === "force_curve" && !window.lockTiles
+                function openPage() { if (enabled && stackView.depth === 1) stackView.push("ForceCurvePage.qml") }
+                onClicked: openPage()
+                Accessible.role: Accessible.Button
+                Accessible.name: name
+                Accessible.focusable: true
+                Accessible.ignored: !enabled
+                Accessible.onPressAction: openPage()
+            }
+
             // The heart rate tile: a tap does what a tap on the Bluetooth icon does – with no machine yet it searches
             // for it (bluetoothSearchNow(), nothing with one connected), and it looks for the heart rate sensor
             // (homeform::reconnectHeartRateBelt()): the chosen one again or, with none chosen, one nearby to offer.
@@ -2407,7 +2453,7 @@ HomeForm {
                     width: modernCard.width
                     height: modernCard.height
                     active: chartMetric !== ""
-                    sourceComponent: chartTileComponent
+                    sourceComponent: chartMetric === "force_curve" ? forceCurveTileComponent : chartTileComponent
                 }
 
                 // "Return to app" in the second line of T.Power(W) (empty) and T.Zone, as on the classic tile
@@ -2878,7 +2924,7 @@ HomeForm {
                 width: rect.width
                 height: rect.height
                 active: chartMetric !== ""
-                sourceComponent: chartTileComponent
+                sourceComponent: chartMetric === "force_curve" ? forceCurveTileComponent : chartTileComponent
             }
             // shown in the second line of T.Power(W) (empty) and T.Zone while the tile overrides the app's resistance
             RoundButton {

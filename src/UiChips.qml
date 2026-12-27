@@ -8,6 +8,8 @@ Flow {
 
     property var values: []
     property var current
+    // The text of a value that is not its own text: { "off": qsTr("Off") }
+    property var labels: ({})
     // What the chips lie on (UiFrame needs an opaque fill)
     property color base: window.ui.surface
     // A screen reader says it before the text of a chip: "Minutes shown: 5"
@@ -47,7 +49,7 @@ Flow {
                     anchors.rightMargin: 8
                     horizontalAlignment: Text.AlignHCenter
                     verticalAlignment: Text.AlignVCenter
-                    text: modelData
+                    text: chips.labels[modelData] !== undefined ? chips.labels[modelData] : modelData
                     color: window.ui.textMain
                     font.pixelSize: window.ui.fontLabelLarge
                     font.weight: Font.Medium

@@ -819,6 +819,10 @@ homeform::homeform(QQmlApplicationEngine *engine, bluetooth *bl) {
                                      QStringLiteral("strokes_distance"), 48, labelFontSize);
     dragFactor = new DataObject(QString(), QStringLiteral("icons/icons/resistance.png"), QString(QChar(0x2013)), false,
                                 QStringLiteral("drag_factor"), 48, labelFontSize);
+    forceCurveTile = new DataObject(QString(), QStringLiteral("icons/icons/force_curve.png"), QString(QChar(0x2013)), false,
+                                    QStringLiteral("force_curve"), 48, labelFontSize);
+    // drawn by ForceCurveTile.qml in the place of the chart of the other tiles
+    forceCurveTile->setChart(QStringLiteral("force_curve"), true, 0);
     gears = new DataObject(QString(), QStringLiteral("icons/icons/elevationgain.png"),
                            QStringLiteral("0"), true, QStringLiteral("gears"), 48, labelFontSize);
     biggearsPlus = new DataObject(QString(), QStringLiteral("icons/icons/elevationgain.png"),
@@ -4667,6 +4671,8 @@ void homeform::setTileNames() {
     strokesDistance->setName(tr("Meters per Stroke"));
     //: Tile title (rower): resistance of the flywheel as the Concept2 PM5 measures it, usually 90-140
     dragFactor->setName(tr("Drag Factor"));
+    //: Tile title (rower): the force on the handle over the time of the drive, in newtons (N)
+    forceCurveTile->setName(tr("Force Curve (N)"));
     gears->setName(tr("Gears"));
     biggearsPlus->setName(tr("GearsPlus"));
     biggearsMinus->setName(tr("GearsMinus"));
@@ -4991,6 +4997,123 @@ void homeform::updateTileAverages() {
         static_cast<DataObject *>(it.key())->setAveragesShown(!tileAveragesHidden(hidden, tileSizeName(it.key())));
 }
 
+void homeform::setForceCurveOption(const QString &name, const QVariant &value) {
+    QSettings settings;
+    if (name == QLatin1String("numbers"))
+        settings.setValue(QZSettings::tile_force_curve_numbers, value.toBool());
+    else if (name == QLatin1String("previous"))
+        settings.setValue(QZSettings::tile_force_curve_previous, value.toBool());
+    else if (name == QLatin1String("average"))
+        settings.setValue(QZSettings::tile_force_curve_average, value.toString());
+    else if (name == QLatin1String("goal"))
+        settings.setValue(QZSettings::tile_force_curve_goal, value.toString());
+    else if (name == QLatin1String("peak"))
+        settings.setValue(QZSettings::tile_force_curve_peak, value.toInt());
+    else
+        return;
+    qDebug() << "setForceCurveOption" << name << value;
+    updateForceCurve();
+}
+
+void homeform::setTilesEdited(bool edited) {
+    if (m_tilesEdited == edited)
+        return;
+    m_tilesEdited = edited;
+    bluetoothdevice *device = bluetoothManager ? bluetoothManager->device() : nullptr;
+    QSettings settings;
+    if (device && device->deviceType() == ROWING && !((rower *)device)->sendsForceCurve() &&
+        settings.value(QZSettings::tile_force_curve_enabled, QZSettings::default_tile_force_curve_enabled).toBool())
+        sortTiles();
+}
+
+void homeform::forceCurveReceived() {
+    updateForceCurve();
+    QSettings settings;
+    if (dataList.contains(forceCurveTile) || dataList.isEmpty() ||
+        !settings.value(QZSettings::tile_force_curve_enabled, QZSettings::default_tile_force_curve_enabled).toBool())
+        return;
+    // the first curve of this rower
+    emit tileAppears();
+    sortTiles();
+}
+
+static QVariantList curvePoints(const ForceCurveHistory::Curve &curve) {
+    QVariantList points;
+    for (double value : curve)
+        points.append(value);
+    return points;
+}
+
+void homeform::updateForceCurve() {
+    bluetoothdevice *device = bluetoothManager ? bluetoothManager->device() : nullptr;
+    rower *rowing = device && device->deviceType() == ROWING ? (rower *)device : nullptr;
+    const ForceCurveHistory curves = rowing ? rowing->forceCurves() : ForceCurveHistory();
+    // the arch is that of a rower: the pull of a SkiErg has its peak much earlier
+    const bool archOffered = !qobject_cast<concept2skierg *>(device);
+
+    QSettings settings;
+    const QString average =
+        settings.value(QZSettings::tile_force_curve_average, QZSettings::default_tile_force_curve_average).toString();
+    QString goal = settings.value(QZSettings::tile_force_curve_goal, QZSettings::default_tile_force_curve_goal).toString();
+    if (goal == QLatin1String("arch") && !archOffered)
+        goal = QStringLiteral("best");
+    const int peak =
+        qBound(30, settings.value(QZSettings::tile_force_curve_peak, QZSettings::default_tile_force_curve_peak).toInt(), 60);
+
+    ForceCurveHistory::Curve averageCurve, goalCurve;
+    if (average == QLatin1String("last5"))
+        averageCurve = curves.averageOf5();
+    else if (average == QLatin1String("workout"))
+        averageCurve = curves.workoutAverage();
+    if (goal == QLatin1String("arch"))
+        goalCurve = curves.arch(peak / 100.0);
+    else if (goal == QLatin1String("best"))
+        goalCurve = curves.best();
+
+    const QString noValue = QString(QChar(0x2013));
+    // a number and its sign do not part at the end of a line
+    const auto percent = [&noValue](double value) {
+        return value < 0 ? noValue : QString::number(qRound(value)) + QChar(0x00A0) + QLatin1Char('%');
+    };
+    const bool any = curves.count() > 0;
+    QVariantList numbers;
+    //: Force curve of a rowing stroke: where in the time of the drive its force was the highest, e.g. "Peak at 45 %"
+    numbers.append(QVariant(QStringList{tr("Peak at"), percent(any ? curves.peakAt() * 100 : -1)}));
+    //: Force curve of a rowing stroke: the average force of the drive divided by the highest one, e.g. "Average / peak 64 %"
+    numbers.append(QVariant(QStringList{tr("Average / peak"), percent(any ? curves.fullness() * 100 : -1)}));
+    if (goal != QLatin1String("off"))
+        //: Force curve of a rowing stroke: how much of the goal curve the stroke follows, e.g. "Match 84 %"
+        numbers.append(QVariant(QStringList{tr("Match"), percent(ForceCurveHistory::match(curves.last(), goalCurve))}));
+
+    const QVariantMap map = {
+        {QStringLiteral("last"), curvePoints(curves.last())},
+        {QStringLiteral("previous"), curvePoints(curves.previous())},
+        {QStringLiteral("average"), curvePoints(averageCurve)},
+        {QStringLiteral("goal"), curvePoints(goalCurve)},
+        {QStringLiteral("highest"), curves.highest()},
+        {QStringLiteral("peak"), any ? QString::number(qRound(curves.peak())) : noValue},
+        {QStringLiteral("numbers"), numbers},
+        {QStringLiteral("numbersShown"),
+         settings.value(QZSettings::tile_force_curve_numbers, QZSettings::default_tile_force_curve_numbers).toBool()},
+        {QStringLiteral("previousShown"),
+         settings.value(QZSettings::tile_force_curve_previous, QZSettings::default_tile_force_curve_previous).toBool()},
+        {QStringLiteral("averageKind"), average},
+        {QStringLiteral("goalKind"), goal},
+        {QStringLiteral("goalPeak"), peak},
+        {QStringLiteral("archOffered"), archOffered}};
+    if (map == m_forceCurve)
+        return;
+    m_forceCurve = map;
+    forceCurveTile->setValue(map.value(QStringLiteral("peak")).toString());
+    // a screen reader has the numbers from here, the tile draws its own
+    QStringList spoken;
+    if (any)
+        for (const QVariant &number : numbers)
+            spoken.append(number.toStringList().join(QLatin1Char(' ')));
+    forceCurveTile->setSecondLine(spoken.join(QStringLiteral(", ")));
+    emit forceCurveChanged();
+}
+
 double homeform::recordedTargetIncline(const QString &tileValue) {
     bool requested = false;
     const double incline = tileValue.toDouble(&requested);
@@ -5124,6 +5247,7 @@ void homeform::sortTiles() {
     updateTileCharts();
     updateTileSizes();
     updateTileAverages();
+    updateForceCurve();
     dataList = list;
 
     engine->rootContext()->setContextProperty(QStringLiteral("appModel"), QVariant::fromValue(dataList));
@@ -6814,6 +6938,14 @@ bool homeform::fillTiles(QList<QObject *> &list, bool all) {
                 addTile(list, dragFactor, QZSettings::tile_drag_factor_enabled, QZSettings::tile_drag_factor_order);
             }
 
+            // only a rower that has sent a curve has this tile, and the edit mode
+            if ((all || ((m_tilesEdited || ((rower *)bluetoothManager->device())->sendsForceCurve()) &&
+                         settings.value(QZSettings::tile_force_curve_enabled, QZSettings::default_tile_force_curve_enabled).toBool())) &&
+                settings.value(QZSettings::tile_force_curve_order, QZSettings::default_tile_force_curve_order).toInt() == i) {
+                forceCurveTile->setGridId(i);
+                addTile(list, forceCurveTile, QZSettings::tile_force_curve_enabled, QZSettings::tile_force_curve_order);
+            }
+
             if ((all || settings.value(QZSettings::tile_strokes_count_enabled, false).toBool()) &&
                 settings.value(QZSettings::tile_strokes_count_order, 22).toInt() == i) {
                 strokesCount->setGridId(i);
@@ -7908,6 +8040,8 @@ void homeform::deviceConnected(QBluetoothDeviceInfo b) {
         m_cadenceHintAsked = false;
         m_cadenceHintAskedBeforeStart = false;
     }
+    if (rower *rowing = qobject_cast<rower *>(bluetoothManager->device()))
+        connect(rowing, &rower::forceCurveChanged, this, &homeform::forceCurveReceived, Qt::UniqueConnection);
     if (trxappgateusbtreadmill *trx = qobject_cast<trxappgateusbtreadmill *>(bluetoothManager->device()))
         connect(trx, &trxappgateusbtreadmill::consoleTypeHintFound, this, &homeform::consoleTypeHintFound,
                 Qt::UniqueConnection);
@@ -11156,6 +11290,8 @@ void homeform::update() {
                 this->strokesDistance->setSecondLine(QString());
             const double dragFactor = ((rower *)bluetoothManager->device())->currentDragFactor().value();
             this->dragFactor->setValue(dragFactor > 0 ? QString::number(dragFactor, 'f', 0) : noValue);
+            // the strokes come with forceCurveReceived(); here a new workout, which clears them
+            updateForceCurve();
 
             // if there is no training program, the color is based on presets
             if (!trainProgram || trainProgram->currentRow().speed == -1) {
