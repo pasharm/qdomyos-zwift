@@ -39,7 +39,7 @@ class TreadmillHeartRateTestAccess {
 
 namespace {
 
-enum class ExternalSource { WearOs, AppleWatch, Garmin };
+enum class ExternalSource { None, WearOs, AppleWatch, Garmin };
 
 // The device built with its constructor arguments: (noWriteResistance, noHeartService), and for the FTMS bike also
 // no resistance offset and a resistance gain of 1.
@@ -72,6 +72,8 @@ template <class Device> class HeartRateTestTreadmill : public ConstructedDevice<
         if (!updateHeart)
             ++externalKeeps;
         switch (source) {
+        case ExternalSource::None: // desktop: no source is built in, Heart is not written
+            break;
         case ExternalSource::Garmin:
             if (!updateHeart)
                 return;
@@ -521,6 +523,22 @@ TYPED_TEST(TreadmillHeartRateTest, DisablingIgnoreBuiltInUsesTheTreadmillAgain) 
     this->feedHeart(141);
     this->feedNoHeart();
     EXPECT_DOUBLE_EQ(this->heart(), 141);
+}
+
+// --- Desktop: no external source ---
+
+TYPED_TEST(TreadmillHeartRateTest, LastValueIsClearedOnceWithoutAnExternalSource) {
+    this->device->source = ExternalSource::None;
+    this->feedHeart(140);
+    this->feedNoHeart();
+    EXPECT_DOUBLE_EQ(this->heart(), 140);
+    this->expire();
+    this->feedNoHeart();
+    EXPECT_DOUBLE_EQ(this->heart(), 0);
+    // A heart rate that comes from elsewhere later is not cleared
+    this->device->heartRate(125);
+    this->feedNoHeart();
+    EXPECT_DOUBLE_EQ(this->heart(), 125);
 }
 
 // --- Garmin Companion ---

@@ -574,9 +574,9 @@ void fitplusbike::characteristicChanged(const QLowEnergyCharacteristic &characte
 #endif
         {
             if (Flags.heartRate && !disable_hr_frommachinery && newValue.length() > index) {
-                Heart = ((double)(((uint8_t)newValue.at(index))));
+                heart = (uint8_t)newValue.at(index);
                 // index += 1; // NOTE: clang-analyzer-deadcode.DeadStores
-                qDebug() << (QStringLiteral("Current Heart: ") + QString::number(Heart.value()));
+                qDebug() << (QStringLiteral("Current Heart: ") + QString::number(heart));
             } else {
                 Flags.heartRate = false;
             }
