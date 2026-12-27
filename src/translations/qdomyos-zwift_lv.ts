@@ -5267,6 +5267,10 @@ un restartējiet QZ</translation>
         <extracomment>Button tile on the home page: covers QZ with a black layer during a workout (OLED screens); press and hold anywhere to remove it</extracomment>
         <translation>MELNS EKRĀNS</translation>
     </message>
+    <message>
+        <source>Cadence (spm)</source>
+        <translation>Kadence (soļi/min)</translation>
+    </message>
 </context>
 <context>
     <name>main</name>

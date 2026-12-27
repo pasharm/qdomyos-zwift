@@ -5303,6 +5303,10 @@ QZ를 다시 시작하세요</translation>
         <extracomment>Button tile on the home page: covers QZ with a black layer during a workout (OLED screens); press and hold anywhere to remove it</extracomment>
         <translation>검은 화면</translation>
     </message>
+    <message>
+        <source>Cadence (spm)</source>
+        <translation>케이던스 (spm)</translation>
+    </message>
 </context>
 <context>
     <name>main</name>

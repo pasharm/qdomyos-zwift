@@ -5311,6 +5311,10 @@ QZを再起動してください</translation>
         <extracomment>Button tile on the home page: covers QZ with a black layer during a workout (OLED screens); press and hold anywhere to remove it</extracomment>
         <translation>黒い画面</translation>
     </message>
+    <message>
+        <source>Cadence (spm)</source>
+        <translation>ケイデンス (spm)</translation>
+    </message>
 </context>
 <context>
     <name>main</name>

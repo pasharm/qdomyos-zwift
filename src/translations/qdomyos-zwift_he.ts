@@ -5187,6 +5187,10 @@ and restart QZ</source>
         <extracomment>Button tile on the home page: covers QZ with a black layer during a workout (OLED screens); press and hold anywhere to remove it</extracomment>
         <translation>מסך שחור</translation>
     </message>
+    <message>
+        <source>Cadence (spm)</source>
+        <translation>קדנס (צעד/דק&apos;)</translation>
+    </message>
 </context>
 <context>
     <name>main</name>

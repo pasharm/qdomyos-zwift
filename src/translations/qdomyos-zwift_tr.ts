@@ -5306,6 +5306,10 @@ ve QZ&apos;yi yeniden başlatın</translation>
         <extracomment>Button tile on the home page: covers QZ with a black layer during a workout (OLED screens); press and hold anywhere to remove it</extracomment>
         <translation>SİYAH EKRAN</translation>
     </message>
+    <message>
+        <source>Cadence (spm)</source>
+        <translation>Kadans (spm)</translation>
+    </message>
 </context>
 <context>
     <name>main</name>

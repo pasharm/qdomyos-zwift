@@ -5267,6 +5267,10 @@ ja taaskäivitage QZ</translation>
         <extracomment>Button tile on the home page: covers QZ with a black layer during a workout (OLED screens); press and hold anywhere to remove it</extracomment>
         <translation>MUST EKRAAN</translation>
     </message>
+    <message>
+        <source>Cadence (spm)</source>
+        <translation>Kadents (s/min)</translation>
+    </message>
 </context>
 <context>
     <name>main</name>
