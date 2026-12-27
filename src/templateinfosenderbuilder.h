@@ -20,6 +20,8 @@ class TemplateInfoSenderBuilder : public QObject {
     void reinit();
     void start(bluetoothdevice *device);
     void stop();
+    // The machine is gone, the senders stay: the pages still open, and the next machine is sent to them
+    void deviceLost();
     QStringList templateIdList() const;
     ~TemplateInfoSenderBuilder();
 

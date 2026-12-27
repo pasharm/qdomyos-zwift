@@ -12,6 +12,9 @@ CONFIG -= app_bundle
 CONFIG += thread
 CONFIG += androidextras
 
+# As in src/qdomyos-zwift.pri: the tests of the web server are skipped without it
+qtHaveModule(httpserver): DEFINES += Q_HTTPSERVER
+
 SOURCES += \
         Devices/TrixterXDreamBike/TrixterXDreamPacketInterpreterTests.cpp \
         Devices/TrixterXDreamBike/trixterxdreambikestub.cpp \
@@ -113,6 +116,7 @@ SOURCES += \
         Devices/TestRowerWorkoutCounters.cpp \
         Devices/TestTargetZoneStart.cpp \
         Devices/TestTargetZoneStep.cpp \
+        ToolTests/TestTemplateSenderDeviceLost.cpp \
         VirtualRowerCadenceTest.cpp \
         main.cpp
 

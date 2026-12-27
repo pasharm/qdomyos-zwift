@@ -3712,7 +3712,7 @@ void homeform::aboutToQuit() {
     trainProgram->disconnect(this);
     for (TemplateInfoSenderBuilder *manager : {userTemplateManager, innerTemplateManager}) {
         manager->disconnect(this);
-        manager->stop(); // its timer reads the machine, as in bluetoothDeviceDisconnected()
+        manager->stop(); // its timer reads the machine
     }
     timer->stop();
     backupTimer->stop();
@@ -8793,8 +8793,9 @@ void homeform::bluetoothDeviceConnected(bluetoothdevice *b) {
 }
 
 void homeform::bluetoothDeviceDisconnected() {
-    this->innerTemplateManager->stop();
-    this->userTemplateManager->stop();
+    // not stop(): start() does not open the web server again, and the charts after the workout need it
+    this->innerTemplateManager->deviceLost();
+    this->userTemplateManager->deviceLost();
 }
 
 void homeform::Minus(const QString &name) {
