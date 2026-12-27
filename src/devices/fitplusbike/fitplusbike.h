@@ -47,6 +47,8 @@ class fitplusbike : public bike {
     static uint8_t heartFromStatusFrame(const QByteArray &frame);
 
   private:
+    // heart: heart rate of the bike, 0 when it sends none
+    void updateHeart(uint8_t heart);
     resistance_t max_resistance = 24;
     void btinit();
     void writeCharacteristic(uint8_t *data, uint8_t data_len, const QString &info, bool disable_log = false,
