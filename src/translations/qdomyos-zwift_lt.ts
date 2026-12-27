@@ -157,12 +157,52 @@
 <context>
     <name>ConsoleTypeHint</name>
     <message>
+        <source>QZ found %1 but doesn&apos;t know it. What is it?</source>
+        <translation>QZ rado %1, bet šio treniruoklio neatpažįsta. Kas tai?</translation>
+    </message>
+    <message>
+        <source>Your choice opens the setting to turn on. QZ changes nothing by itself.</source>
+        <translation>Jūsų pasirinkimas atvers nustatymą, kurį reikia įjungti. QZ pati nieko nekeičia.</translation>
+    </message>
+    <message>
+        <source>%1 is connected but sends no data. If you are already exercising, what is it?</source>
+        <translation>%1 prijungtas, bet nesiunčia duomenų. Jei jau treniruojatės, kas tai per treniruoklis?</translation>
+    </message>
+    <message>
+        <source>%1 works with QZ now. Send the debug log, so that QZ connects it by itself for everyone?</source>
+        <translation>%1 dabar veikia su QZ. Siųsti derinimo žurnalą, kad QZ visiems šį treniruoklį prijungtų automatiškai?</translation>
+    </message>
+    <message>
+        <source>You see the email before it is sent.</source>
+        <translation>El. laišką pamatysite prieš jį išsiunčiant.</translation>
+    </message>
+    <message>
+        <source>Send log</source>
+        <translation>Siųsti žurnalą</translation>
+    </message>
+    <message>
+        <source>Treadmill</source>
+        <translation>Bėgimo takelis</translation>
+    </message>
+    <message>
+        <source>Rower</source>
+        <translation>Irklavimo treniruoklis</translation>
+    </message>
+    <message>
+        <source>Help</source>
+        <translation>Pagalba</translation>
+    </message>
+    <message>
         <source>%1 says it is a bike or an elliptical, not a treadmill. Which one is it?</source>
         <translation>%1 nurodo, kad tai dviračio arba elipsinis treniruoklis, o ne bėgimo takelis. Kuris tai?</translation>
     </message>
     <message>
         <source>%1 says it is a bike, not a treadmill.</source>
         <translation>%1 nurodo, kad tai dviračio treniruoklis, o ne bėgimo takelis.</translation>
+    </message>
+    <message>
+        <source>%1 sends bike data, not treadmill data. If it is a bike, choose it in FTMS Bike.</source>
+        <translation>%1 siunčia dviračio, o ne bėgimo takelio duomenis. Jei tai dviračio treniruoklis, pasirinkite jį nustatyme „FTMS dviračio treniruoklis“.</translation>
     </message>
     <message>
         <source>No data with Bike? Then try Toorx FTMS Bike.</source>
@@ -409,7 +449,6 @@
     </message>
     <message>
         <source>d MMMM yyyy</source>
-        <extracomment>The same with the year</extracomment>
         <translation>yyyy &apos;m&apos;. MMMM d &apos;d&apos;.</translation>
     </message>
     <message>
@@ -433,6 +472,37 @@
         <source>Remove %1 from the list</source>
         <extracomment>%1: the name of a device</extracomment>
         <translation>Pašalinti %1 iš sąrašo</translation>
+    </message>
+</context>
+<context>
+    <name>DeviceComboBox</name>
+    <message>
+        <source>recognized as a bike</source>
+        <translation>atpažintas kaip dviračio treniruoklis</translation>
+    </message>
+    <message>
+        <source>recognized as a treadmill</source>
+        <translation>atpažintas kaip bėgimo takelis</translation>
+    </message>
+    <message>
+        <source>recognized as an elliptical</source>
+        <translation>atpažintas kaip elipsinis treniruoklis</translation>
+    </message>
+    <message>
+        <source>recognized as a rower</source>
+        <translation>atpažintas kaip irklavimo treniruoklis</translation>
+    </message>
+    <message>
+        <source>recognized as a stair climber</source>
+        <translation>atpažintas kaip laiptų treniruoklis</translation>
+    </message>
+    <message>
+        <source>recognized as a jump rope</source>
+        <translation>atpažintas kaip šokdynė</translation>
+    </message>
+    <message>
+        <source>All other Bluetooth devices found</source>
+        <translation>Visi kiti rasti Bluetooth įrenginiai</translation>
     </message>
 </context>
 <context>
@@ -1622,6 +1692,14 @@ Ar norite atnaujinti QZ nustatymus?</translation>
         <source>Coach S connected!</source>
         <translation>Coach S prijungta!</translation>
     </message>
+    <message>
+        <source>Shimano Di2 Connected!</source>
+        <translation>Shimano Di2 prijungta!</translation>
+    </message>
+    <message>
+        <source>Kingsmith treadmill Bluetooth service unavailable. Retrying connection; if the problem persists, restart the treadmill.</source>
+        <translation>Kingsmith bėgimo takelio Bluetooth paslauga nepasiekiama. Bandoma prisijungti iš naujo; jei problema kartosis, paleiskite bėgimo takelį iš naujo.</translation>
+    </message>
 </context>
 <context>
     <name>QPlatformTheme</name>
@@ -1951,6 +2029,10 @@ Ar norite atnaujinti QZ nustatymus?</translation>
         <source>Other folders</source>
         <translation>Kiti aplankai</translation>
     </message>
+    <message>
+        <source>Training programs</source>
+        <translation>Treniruočių programos</translation>
+    </message>
 </context>
 <context>
     <name>TrainingProgramsListJS</name>
@@ -2021,6 +2103,10 @@ Ar norite atnaujinti QZ nustatymus?</translation>
     <message>
         <source>Start Workout</source>
         <translation>Pradėti treniruotę</translation>
+    </message>
+    <message>
+        <source>Training programs</source>
+        <translation>Treniruočių programos</translation>
     </message>
 </context>
 <context>
@@ -3289,6 +3375,10 @@ Ar norite atnaujinti QZ nustatymus?</translation>
         <extracomment>The title of the page with the list of training programs: a screen reader says it as the name of the page.</extracomment>
         <translation>Treniruočių programos</translation>
     </message>
+    <message>
+        <source>Total Elevation Gain</source>
+        <translation>Bendras pakilimas</translation>
+    </message>
 </context>
 <context>
     <name>Wizard</name>
@@ -4381,6 +4471,22 @@ Toliau pateikti klausimai pritaikys QZ prie jūsų treniruoklio ir tikslų.</tra
         <translation>Pavara -</translation>
     </message>
     <message>
+        <source>Steer Left</source>
+        <translation>Vairuoti kairėn</translation>
+    </message>
+    <message>
+        <source>Steer Right</source>
+        <translation>Vairuoti dešinėn</translation>
+    </message>
+    <message>
+        <source>Nav Left</source>
+        <translation>Naršyti kairėn</translation>
+    </message>
+    <message>
+        <source>Nav Right</source>
+        <translation>Naršyti dešinėn</translation>
+    </message>
+    <message>
         <source>Cruise</source>
         <translation>Tolygus važiavimas</translation>
     </message>
@@ -5321,6 +5427,14 @@ ir paleiskite QZ iš naujo</translation>
         <translation>Bluetooth išjungtas</translation>
     </message>
     <message>
+        <source>The workout was opened but could not be saved.</source>
+        <translation>Treniruotė atverta, bet jos nepavyko įrašyti.</translation>
+    </message>
+    <message>
+        <source>This workout sport does not match the connected device.</source>
+        <translation>Šios treniruotės sporto šaka neatitinka prijungto įrenginio.</translation>
+    </message>
+    <message>
         <source>BLACK SCREEN</source>
         <extracomment>Button tile on the home page: covers QZ with a black layer during a workout (OLED screens); press and hold anywhere to remove it</extracomment>
         <translation>JUODAS EKRANAS</translation>
@@ -5339,6 +5453,10 @@ ir paleiskite QZ iš naujo</translation>
         <source>Drag Factor</source>
         <extracomment>Tile title (rower): resistance of the flywheel as the Concept2 PM5 measures it, usually 90-140</extracomment>
         <translation>Pasipr. koef.</translation>
+    </message>
+    <message>
+        <source>Pace Level</source>
+        <translation>Tempo lygis</translation>
     </message>
     <message>
         <source>Cadence (spm)</source>
@@ -5408,10 +5526,6 @@ paleiskite programėlę iš naujo.</translation>
     <message>
         <source>QZ found the nearby Bluetooth trainers. Choose the machine you want to use for this session.</source>
         <translation>QZ rado netoliese esančius Bluetooth treniruoklius. Pasirinkite treniruoklį, kurį naudosite šį kartą.</translation>
-    </message>
-    <message>
-        <source>Disabled</source>
-        <translation type="vanished">Išjungta</translation>
     </message>
     <message>
         <source>Select a device</source>
@@ -5636,6 +5750,16 @@ Kitame lange leiskite prieigą prie QZ aplanko.</translation>
 No: QZ keeps it as a treadmill and won&apos;t ask again (a bike can still be set by hand: &quot;Fit Plus Bike&quot; in Fitplus Bike Options).</source>
         <translation>Taip: QZ įjungia „Dviračio treniruoklis Fit Plus“ ir užsidaro; atverkite QZ iš naujo, kad ji prisijungtų prie jo kaip prie dviračio treniruoklio.
 Ne: QZ ir toliau laiko jį bėgimo takeliu ir daugiau neklaus (dviračio treniruoklį vis tiek galima nustatyti ranka: „Dviračio treniruoklis Fit Plus“ skiltyje „Dviračio treniruoklio Fitplus parinktys“).</translation>
+    </message>
+    <message>
+        <source>This FitShow device looks like a rower. Is it a rower?</source>
+        <translation>Šis FitShow įrenginys panašus į irklavimo treniruoklį. Ar tai irklavimo treniruoklis?</translation>
+    </message>
+    <message>
+        <source>Yes: QZ enables &quot;FitShow Rower&quot; and closes, open it again to connect to it as a rower.
+No: QZ keeps it as a treadmill and won&apos;t ask again (a rower can still be set by hand: &quot;FitShow Rower&quot; in Rower Options).</source>
+        <translation>Taip: QZ įjungia „Irklavimo treniruoklis FitShow“ ir užsidaro; atverkite QZ iš naujo, kad ji prisijungtų prie jo kaip prie irklavimo treniruoklio.
+Ne: QZ ir toliau laiko jį bėgimo takeliu ir daugiau neklaus (irklavimo treniruoklį vis tiek galima nustatyti ranka: „Irklavimo treniruoklis FitShow“ skiltyje „Irklavimo treniruoklio parinktys“).</translation>
     </message>
     <message>
         <source>Back</source>
@@ -5965,6 +6089,14 @@ Ar atverti leidimo ekraną?</translation>
         <source>Black screen</source>
         <translation>Juodas ekranas</translation>
     </message>
+    <message>
+        <source>Build %1 · %2 UTC</source>
+        <translation>Versija %1 · %2 UTC</translation>
+    </message>
+    <message>
+        <source>Build %1 UTC</source>
+        <translation>Versija %1 UTC</translation>
+    </message>
 </context>
 <context>
     <name>peloton</name>
@@ -6074,6 +6206,17 @@ Ar atverti leidimo ekraną?</translation>
     <message>
         <source>Restore files</source>
         <translation>Atkurti failus</translation>
+    </message>
+</context>
+<context>
+    <name>proformtreadmill</name>
+    <message>
+        <source>FitPro generic communication failed. Use the treadmill&apos;s physical STOP button.</source>
+        <translation>Nepavyko bendrasis FitPro ryšys. Naudokite bėgimo takelio fizinį STOP mygtuką.</translation>
+    </message>
+    <message>
+        <source>FitPro remote control rejected. Use the treadmill console.</source>
+        <translation>FitPro nuotolinis valdymas atmestas. Naudokite bėgimo takelio pultą.</translation>
     </message>
 </context>
 <context>
@@ -6207,18 +6350,6 @@ Ar atverti leidimo ekraną?</translation>
         <translation>Katalonų</translation>
     </message>
     <message>
-        <source>Estonian</source>
-        <translation>Estų</translation>
-    </message>
-    <message>
-        <source>Latvian</source>
-        <translation>Latvių</translation>
-    </message>
-    <message>
-        <source>Lithuanian</source>
-        <translation>Lietuvių</translation>
-    </message>
-    <message>
         <source>Croatian</source>
         <translation>Kroatų</translation>
     </message>
@@ -6269,10 +6400,6 @@ Ar atverti leidimo ekraną?</translation>
     <message>
         <source>Changed settings</source>
         <translation>Pakeisti nustatymai</translation>
-    </message>
-    <message>
-        <source>Open</source>
-        <translation type="vanished">Atverti</translation>
     </message>
     <message>
         <source>General Options</source>
@@ -6521,6 +6648,18 @@ Ar atverti leidimo ekraną?</translation>
     <message>
         <source>Disabled</source>
         <translation>Išjungta</translation>
+    </message>
+    <message>
+        <source>Estonian</source>
+        <translation>Estų</translation>
+    </message>
+    <message>
+        <source>Latvian</source>
+        <translation>Latvių</translation>
+    </message>
+    <message>
+        <source>Lithuanian</source>
+        <translation>Lietuvių</translation>
     </message>
     <message>
         <source>Elevation</source>
@@ -6837,6 +6976,22 @@ Ar atverti leidimo ekraną?</translation>
     <message>
         <source>Applies an offset to the gears. Default is 0.</source>
         <translation>Pavaroms taikomas poslinkis. Numatyta: 0.</translation>
+    </message>
+    <message>
+        <source>Gears Max:</source>
+        <translation>Didžiausia pavara:</translation>
+    </message>
+    <message>
+        <source>Maximum gear value allowed. Default is 999.</source>
+        <translation>Didžiausia leidžiama pavaros reikšmė. Numatyta: 999.</translation>
+    </message>
+    <message>
+        <source>Gears Min:</source>
+        <translation>Mažiausia pavara:</translation>
+    </message>
+    <message>
+        <source>Minimum gear value allowed. Default is -999.</source>
+        <translation>Mažiausia leidžiama pavaros reikšmė. Numatyta: -999.</translation>
     </message>
     <message>
         <source>Automatic Virtual Shifting</source>
@@ -8864,6 +9019,14 @@ Please enter it below:</source>
         <translation>Irklavimo treniruoklio parinktys</translation>
     </message>
     <message>
+        <source>DKN H2O AR (TC174, experimental)</source>
+        <translation>DKN H2O AR (TC174, eksperimentinis)</translation>
+    </message>
+    <message>
+        <source>Only for the legacy DKN TC174 rower. Set FTMS Bike and FTMS Rower to Disabled and restart QZ. Diagnostic read-only support.</source>
+        <translation>Tik senajam DKN TC174 irklavimo treniruokliui. Nustatymus „FTMS dviračio treniruoklis“ ir „FTMS irklavimo treniruoklis“ nustatykite į „Išjungta“ ir paleiskite QZ iš naujo. Palaikomas tik diagnostinis skaitymas.</translation>
+    </message>
+    <message>
         <source>PM3, PM4 Options</source>
         <translation>PM3, PM4 parinktys</translation>
     </message>
@@ -8874,6 +9037,18 @@ Please enter it below:</source>
     <message>
         <source>Allows you to force QZ to connect to your FTMS Rower. If you are in doubt, leave this Disabled and send an email to the QZ support. Default is “Disabled.”</source>
         <translation>Leidžia priversti QZ prisijungti prie jūsų FTMS irklavimo treniruoklio. Jei abejojate, palikite išjungtą ir parašykite el. laišką QZ pagalbos komandai. Numatyta: „Išjungta“.</translation>
+    </message>
+    <message>
+        <source>Choose your rower here if QZ doesn&apos;t connect to it or shows no data, but it works as an FTMS rower in other apps (for example, Kinomap). If QZ already shows your data, leave this Disabled. Default is “Disabled.”</source>
+        <translation>Pasirinkite čia savo irklavimo treniruoklį, jei QZ prie jo neprisijungia arba nerodo duomenų, bet kitose programėlėse (pavyzdžiui, Kinomap) jis veikia kaip FTMS irklavimo treniruoklis. Jei QZ jau rodo jūsų duomenis, palikite „Išjungta“. Numatyta: „Išjungta“.</translation>
+    </message>
+    <message>
+        <source>FitShow Rower</source>
+        <translation>Irklavimo treniruoklis FitShow</translation>
+    </message>
+    <message>
+        <source>Use the proprietary FitShow rower protocol for devices whose name starts with FS-. This takes precedence over other FS- device options.</source>
+        <translation>Naudokite firminį FitShow irklavimo protokolą įrenginiams, kurių pavadinimas prasideda FS-. Ši parinktis turi pirmenybę prieš kitas FS- įrenginių parinktis.</translation>
     </message>
     <message>
         <source>WaterRower USB</source>
@@ -10199,6 +10374,210 @@ Numatyta: A = -0.96, B = 1.33</translation>
         <source>Treadmills whose console does not report calories. Calories come from belt speed, incline and your weight, height, age and sex, using a walking model below your walk-to-run speed (set by your height) and a running model above it. Turn off to use the power-based value instead. A console that reports calories, an external power sensor (Stryd etc.), and Calculate Calories from Heart Rate when it is on, still take priority.</source>
         <translation>Bėgimo takeliams, kurių pultas neperduoda kalorijų. Kalorijos skaičiuojamos pagal juostos greitį, nuolydį ir jūsų svorį, ūgį, amžių bei lytį: žemiau ėjimo perėjimo į bėgimą greičio (jį lemia ūgis) taikomas ėjimo modelis, o virš jo – bėgimo modelis. Išjunkite, kad būtų naudojama galia pagrįsta reikšmė. Kalorijas perduodantis pultas, išorinis galios jutiklis (Stryd ir kt.) ir „Kalorijas skaičiuoti pagal pulsą“, kai įjungta, vis tiek turi pirmenybę.</translation>
     </message>
+    <message>
+        <source>Trixter X-Dream Bike Options (Windows/Linux only)</source>
+        <translation>Trixter X-Dream Bike (tik Windows/Linux)</translation>
+    </message>
+    <message>
+        <source>Trixter X-Dream Bike Enabled</source>
+        <translation>Trixter X-Dream Bike įjungtas</translation>
+    </message>
+    <message>
+        <source>Use this to enable or disable detection of the Trixter X-Dream Bike. Not supported in iOS.</source>
+        <translation>Įjungia arba išjungia Trixter X-Dream Bike aptikimą. iOS sistemoje nepalaikoma.</translation>
+    </message>
+    <message>
+        <source>Initial connection timeout (ms)</source>
+        <translation>Pradinio prisijungimo skirtasis laikas (ms)</translation>
+    </message>
+    <message>
+        <source>The number of milliseconds the app will wait for data from the bike when searching a port.</source>
+        <translation>Kiek milisekundžių programėlė lauks dviračio treniruoklio duomenų, ieškodama prievado.</translation>
+    </message>
+    <message>
+        <source>The number of milliseconds the app will wait for data from the bike when searching a port : </source>
+        <translation>Kiek milisekundžių programėlė lauks dviračio treniruoklio duomenų, ieškodama prievado : </translation>
+    </message>
+    <message>
+        <source>Heart Rate Signal Enabled</source>
+        <translation>Pulso signalas įjungtas</translation>
+    </message>
+    <message>
+        <source>Use this to enable or disable the heart rate signal.</source>
+        <translation>Įjungia arba išjungia pulso signalą.</translation>
+    </message>
+    <message>
+        <source>Steering Enabled</source>
+        <translation>Vairavimas įjungtas</translation>
+    </message>
+    <message>
+        <source>Use this to enable or disable steering.</source>
+        <translation>Įjungia arba išjungia vairavimą.</translation>
+    </message>
+    <message>
+        <source>Steering Calibration (Use values from Steering Tile with default calibration)</source>
+        <translation>Vairavimo kalibravimas (naudokite plytelės „Vairavimas“ reikšmes su numatytuoju kalibravimu)</translation>
+    </message>
+    <message>
+        <source>Unadjusted steering angle that is 100% left.</source>
+        <translation>Nekoreguotas vairo kampas, atitinkantis 100% į kairę.</translation>
+    </message>
+    <message>
+        <source>Unadjusted steering angle that is 100% left : </source>
+        <translation>Nekoreguotas vairo kampas, atitinkantis 100% į kairę : </translation>
+    </message>
+    <message>
+        <source>Leftmost unadjusted steering angle to be mapped to 0 degrees.</source>
+        <translation>Kairiausias nekoreguotas vairo kampas, prilyginamas 0 laipsnių.</translation>
+    </message>
+    <message>
+        <source>Leftmost unadjusted steering angle to be mapped to 0 degrees : </source>
+        <translation>Kairiausias nekoreguotas vairo kampas, prilyginamas 0 laipsnių : </translation>
+    </message>
+    <message>
+        <source>Rightmost unadjusted steering angle to be mapped to 0 degrees.</source>
+        <translation>Dešiniausias nekoreguotas vairo kampas, prilyginamas 0 laipsnių.</translation>
+    </message>
+    <message>
+        <source>Rightmost unadjusted steering angle to be mapped to 0 degrees : </source>
+        <translation>Dešiniausias nekoreguotas vairo kampas, prilyginamas 0 laipsnių : </translation>
+    </message>
+    <message>
+        <source>Unadjusted steering angle that is 100% right.</source>
+        <translation>Nekoreguotas vairo kampas, atitinkantis 100% į dešinę.</translation>
+    </message>
+    <message>
+        <source>Unadjusted steering angle that is 100% right : </source>
+        <translation>Nekoreguotas vairo kampas, atitinkantis 100% į dešinę : </translation>
+    </message>
+    <message>
+        <source>Virtual Gearing Profile</source>
+        <translation>Virtualių pavarų profilis</translation>
+    </message>
+    <message>
+        <source>Mixed Terrain (1×24)</source>
+        <translation>Mišrus reljefas (1×24)</translation>
+    </message>
+    <message>
+        <source>Flat</source>
+        <translation>Lygumos</translation>
+    </message>
+    <message>
+        <source>All-Arounder</source>
+        <translation>Universalus</translation>
+    </message>
+    <message>
+        <source>Climbing</source>
+        <translation>Kalnai</translation>
+    </message>
+    <message>
+        <source>Select the same sequential gearing profile as in Rouvy.</source>
+        <translation>Pasirinkite tokį patį nuoseklų pavarų profilį kaip Rouvy programėlėje.</translation>
+    </message>
+    <message>
+        <source>Use Zwift Right Controller Only</source>
+        <translation>Naudoti tik Zwift dešinįjį valdiklį</translation>
+    </message>
+    <message>
+        <source>Doesn&apos;t require a Zwift unlock.</source>
+        <translation>Zwift atrakinimo nereikia.</translation>
+    </message>
+    <message>
+        <source>Wear OS Watch Heart Rate Sleeps Between Workouts</source>
+        <translation>Wear OS: tarp treniruočių pulsas nematuojamas</translation>
+    </message>
+    <message>
+        <source>With the QZ app on a Wear OS watch, the watch measures heart rate only during a workout and sleeps in between, which saves its battery. Turn off to keep it measuring whenever QZ is open on the phone, for example for workouts where the equipment reports no speed or cadence.</source>
+        <translation>Su QZ programėle Wear OS laikrodyje laikrodis matuoja pulsą tik per treniruotę, o tarp treniruočių pereina į miego režimą ir taip taupo akumuliatorių. Išjunkite, kad jis matuotų visada, kai telefone atverta QZ, pavyzdžiui, treniruotėms, kuriose įranga neperduoda greičio ar kadencijos.</translation>
+    </message>
+    <message>
+        <source>Shimano Di2 Options</source>
+        <translation>Shimano Di2 parinktys</translation>
+    </message>
+    <message>
+        <source>Shimano Di2 (D-FLY)</source>
+        <translation>Shimano Di2 (D-FLY)</translation>
+    </message>
+    <message>
+        <source>Use your Di2 hood buttons to change gears on QZ. In E-TUBE Project, assign one button to D-FLY Ch1 (gear up) and one to D-FLY Ch2 (gear down), then close E-TUBE so the derailleur is free to connect.</source>
+        <translation>Perjunkite pavaras QZ savo Di2 rankenų gaubtų mygtukais. Programoje E-TUBE Project priskirkite vieną mygtuką D-FLY Ch1 (aukštesnė pavara), kitą – D-FLY Ch2 (žemesnė pavara), tada uždarykite E-TUBE, kad pavarų perjungiklis galėtų prisijungti.</translation>
+    </message>
+    <message>
+        <source>Swap Ch1 / Ch2</source>
+        <translation>Sukeisti Ch1 / Ch2</translation>
+    </message>
+    <message>
+        <source>Ch1 becomes gear down and Ch2 gear up.</source>
+        <translation>Ch1 tampa žemesne pavara, o Ch2 – aukštesne.</translation>
+    </message>
+    <message>
+        <source>ProForm/NordicTrack Generic (Experimental)</source>
+        <translation>ProForm/NordicTrack bendrasis (eksperimentinis)</translation>
+    </message>
+    <message>
+        <source>Experimental BLE protocol. Restart QZ. For first testing stand beside the belt, attach the safety key and use the physical STOP button if communication fails.</source>
+        <translation>Eksperimentinis BLE protokolas. Paleiskite QZ iš naujo. Pirmą kartą bandydami stovėkite šalia juostos, prisisekite apsauginį raktą ir, jei nutrūktų ryšys, naudokite fizinį STOP mygtuką.</translation>
+    </message>
+    <message>
+        <source>Bike Calories from Cycling Model</source>
+        <translation>Dviračio treniruoklio kalorijos pagal važiavimo modelį</translation>
+    </message>
+    <message>
+        <source>Use the ACSM cycling model to estimate calories from power and body weight. Turn off to use the legacy formula. Calories reported by the bike and heart rate calories when enabled still take priority.</source>
+        <translation>Kalorijoms pagal galią ir kūno svorį įvertinti naudojamas ACSM važiavimo dviračiu modelis. Išjunkite, kad būtų naudojama senoji formulė. Dviračio treniruoklio perduodamos kalorijos ir kalorijos pagal pulsą, kai įjungta, vis tiek turi pirmenybę.</translation>
+    </message>
+    <message>
+        <source>Native iOS Workout Session (Experimental)</source>
+        <translation>Savasis iOS treniruotės seansas (eksperimentinis)</translation>
+    </message>
+    <message>
+        <source>Receive heart rate from supported AirPods or other HealthKit sources even when the iPhone screen is off or locked. Requires iOS 26 or newer. If prompted, allow access to workout data while locked. Default is off. Restart QZ after changing this setting.</source>
+        <translation>Leidžia gauti pulsą iš palaikomų AirPods ar kitų HealthKit šaltinių, net kai iPhone ekranas išjungtas arba užrakintas. Reikia iOS 26 ar naujesnės versijos. Jei pasirodys užklausa, leiskite prieigą prie treniruotės duomenų, kai ekranas užrakintas. Numatyta: išjungta. Pakeitę šį nustatymą, paleiskite QZ iš naujo.</translation>
+    </message>
+    <message>
+        <source>Speed Sensor Options</source>
+        <translation>Greičio jutiklio parinktys</translation>
+    </message>
+    <message>
+        <source>Speed Sensor as a Bike</source>
+        <translation>Greičio jutiklis kaip dviračio treniruoklis</translation>
+    </message>
+    <message>
+        <source>Use wheel speed as the primary bike speed and estimate watts from it. A separate cadence sensor can remain connected as an accessory. Default is off.</source>
+        <translation>Rato greitis naudojamas kaip pagrindinis dviračio greitis, pagal jį įvertinama galia. Atskiras kadencijos jutiklis gali likti prijungtas kaip priedas. Numatyta: išjungta.</translation>
+    </message>
+    <message>
+        <source>Speed Sensor:</source>
+        <translation>Greičio jutiklis:</translation>
+    </message>
+    <message>
+        <source>Select the Bluetooth CSC speed sensor mounted on the wheel. The wheel circumference is taken from the Gear settings. The watt value is an estimate and should be validated on the trainer.</source>
+        <translation>Pasirinkite ant rato pritvirtintą Bluetooth CSC greičio jutiklį. Rato apskritimo ilgis imamas iš pavarų nustatymų. Galios reikšmė yra apytikslė, ją reikėtų patikrinti treniruoklyje.</translation>
+    </message>
+    <message>
+        <source>External Power Meter ERG Bias Compensation</source>
+        <translation>Išorinio galios matuoklio ERG paklaidos kompensavimas</translation>
+    </message>
+    <message>
+        <source>For bikes with native ERG and an external power meter, compensate the difference between trainer and power meter readings. The Up and Down Watt Filters limit the correction in each direction. Default is off (legacy compensation).</source>
+        <translation>Dviračio treniruokliams su savu ERG ir išoriniu galios matuokliu: kompensuojamas treniruoklio ir galios matuoklio rodmenų skirtumas. Galios filtrai aukštyn ir žemyn riboja korekciją kiekviena kryptimi. Numatyta: išjungta (senasis kompensavimas).</translation>
+    </message>
+    <message>
+        <source>Volava USB Bike Options</source>
+        <translation>Dviračio treniruoklio Volava USB parinktys</translation>
+    </message>
+    <message>
+        <source>ADC at minimum resistance:</source>
+        <translation>ADC esant mažiausiam pasipriešinimui:</translation>
+    </message>
+    <message>
+        <source>ADC at maximum resistance:</source>
+        <translation>ADC esant didžiausiam pasipriešinimui:</translation>
+    </message>
+    <message>
+        <source>Nordictrack T Series 8</source>
+        <translation>Nordictrack T Series 8</translation>
+    </message>
 </context>
 <context>
     <name>settings-shortcuts</name>
@@ -10696,6 +11075,22 @@ Numatyta: A = -0.96, B = 1.33</translation>
         <translation>Plytelių parinktys</translation>
     </message>
     <message>
+        <source>Steering Big Buttons</source>
+        <translation>Dideli vairavimo mygtukai</translation>
+    </message>
+    <message>
+        <source>Shows left and right steering buttons on the dashboard for connected apps. Restart QZ to enable the virtual Bluetooth steering service for Zwift.</source>
+        <translation>Pagrindiniame ekrane rodomi kairiojo ir dešiniojo vairavimo mygtukai prijungtoms programėlėms. Paleiskite QZ iš naujo, kad būtų įjungta virtuali Bluetooth vairavimo paslauga, skirta Zwift.</translation>
+    </message>
+    <message>
+        <source>Navigation Big Buttons</source>
+        <translation>Dideli naršymo mygtukai</translation>
+    </message>
+    <message>
+        <source>Shows left and right navigation buttons for OpenBikeControl apps such as MyWhoosh. These buttons select directions rather than steer the bike.</source>
+        <translation>Rodomi kairiojo ir dešiniojo naršymo mygtukai OpenBikeControl programėlėms, pvz., MyWhoosh. Šie mygtukai parenka kryptį, o ne vairuoja dviratį.</translation>
+    </message>
+    <message>
         <source>Stroke Length</source>
         <translation>Yrio ilgis</translation>
     </message>
@@ -11048,6 +11443,26 @@ Numatyta: A = -0.96, B = 1.33</translation>
         <translation>(Tik Concept2 PM5) Rodo pasipriešinimo koeficientą: tikrąjį smagračio pasipriešinimą, kurį keičia oro sklendės svirtis.</translation>
     </message>
     <message>
+        <source>Preset Speed 6</source>
+        <translation>Nustat. greitis 6</translation>
+    </message>
+    <message>
+        <source>Preset Speed 7</source>
+        <translation>Nustat. greitis 7</translation>
+    </message>
+    <message>
+        <source>Preset Speed 8</source>
+        <translation>Nustat. greitis 8</translation>
+    </message>
+    <message>
+        <source>Preset Speed 9</source>
+        <translation>Nustat. greitis 9</translation>
+    </message>
+    <message>
+        <source>Preset Speed 10</source>
+        <translation>Nustat. greitis 10</translation>
+    </message>
+    <message>
         <source>Pace (Bike)</source>
         <translation>Tempas (dviratis)</translation>
     </message>
@@ -11074,6 +11489,18 @@ Numatyta: A = -0.96, B = 1.33</translation>
     <message>
         <source>Off</source>
         <translation>Išjungta</translation>
+    </message>
+    <message>
+        <source>Peloton Rowing Pace Level</source>
+        <translation>Peloton irklavimo tempo lygis</translation>
+    </message>
+    <message>
+        <source>Adjust the Peloton rowing pace level during a workout.</source>
+        <translation>Treniruotės metu reguliuokite Peloton irklavimo tempo lygį.</translation>
+    </message>
+    <message>
+        <source>order index:</source>
+        <translation>Rikiavimo indeksas:</translation>
     </message>
 </context>
 <context>

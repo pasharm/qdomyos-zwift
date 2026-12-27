@@ -14,6 +14,8 @@
 #include "ios/lockscreen.h"
 #include "devices/bluetoothdevice.h"
 #include <QDebug>
+#include <QSettings>
+#include "qzsettings.h"
 #include "ios/AdbClient.h"
 #include "ios/ios_eliteariafan.h"
 #include "ios/ios_echelonconnectsport.h"
@@ -183,6 +185,9 @@ void lockscreen::request()
     // just to be sure, I built the library for iOS17 only but theorically we can use any iOS version
     if (@available(iOS 17, *)) {
         workoutTracking = [[WorkoutTracking alloc] init];
+        QSettings settings;
+        [workoutTracking setExperimentalLiveWorkoutEnabled:settings.value(
+            QZSettings::ios_native_workout_session, QZSettings::default_ios_native_workout_session).toBool()];
         [WorkoutTracking requestAuth];
         _adb = [[AdbClient alloc] initWithVerbose:YES];
     }
@@ -387,10 +392,17 @@ void lockscreen::workoutTrackingUpdate(double speed, unsigned short cadence, uns
                                          compactTrailingValue);
 }
 
-void lockscreen::virtualbike_zwift_ios(bool disable_hr, bool garmin_bluetooth_compatibility, bool zwift_play_emulator, bool watt_bike_emulator, bool tacx)
+void lockscreen::virtualbike_zwift_ios(bool disable_hr, bool garmin_bluetooth_compatibility, bool zwift_play_emulator, bool watt_bike_emulator, bool tacx, bool steering)
 {
-    _virtualbike_zwift = [[virtualbike_zwift alloc] initWithDisable_hr:disable_hr garmin_bluetooth_compatibility:garmin_bluetooth_compatibility zwift_play_emulator:zwift_play_emulator watt_bike_emulator:watt_bike_emulator tacx:tacx];
+    _virtualbike_zwift = [[virtualbike_zwift alloc] initWithDisable_hr:disable_hr garmin_bluetooth_compatibility:garmin_bluetooth_compatibility zwift_play_emulator:zwift_play_emulator watt_bike_emulator:watt_bike_emulator tacx:tacx steering:steering];
 }
+
+void lockscreen::virtualbike_setSteeringAngle(float angle)
+{
+    if (_virtualbike_zwift != nil)
+        [_virtualbike_zwift updateSteeringAngle:angle];
+}
+
 
 void lockscreen::virtualrower_ios()
 {
@@ -832,6 +844,15 @@ void lockscreen::zwiftClickRemote_WriteCharacteristic(unsigned char* qdata, unsi
     if(remote) {
         [remote writeCharacteristic:qdata length:length];
     }
+}
+
+void lockscreen::zwiftClickRemote_ForceReconnect(void* deviceClass) {
+    if (!ios_zwiftClickRemotes)
+        return;
+    NSValue *key = [NSValue valueWithPointer:deviceClass];
+    ios_zwiftclickremote *remote = [ios_zwiftClickRemotes objectForKey:key];
+    if (remote)
+        [remote forceReconnect];
 }
 
 bool lockscreen::isInMultiWindowMode() {

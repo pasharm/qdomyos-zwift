@@ -160,7 +160,7 @@
     ".summary_calories": "456 kcal",
     ".summary_distance": "12.3 km",
     ".summary_cadence_avg": "86 rpm",
-    ".resistance_label": "AVG Resistance",
+    ".summary_resistance_label": "AVG Resistance",
     ".summary_resistance_avg": "32 lvl"
    }
   }
@@ -320,8 +320,7 @@
     ".summary_calories": "456 kcal",
     ".summary_distance": "12.3 km",
     ".summary_cadence_avg": "86 rpm",
-    ".resistance_label": "AVG Resistance",
-    ".summary_resistance_avg": "32 lvl"
+    ".summary_elevation": "42 m"
    }
   }
  ]

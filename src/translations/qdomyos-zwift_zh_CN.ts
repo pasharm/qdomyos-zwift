@@ -157,12 +157,52 @@
 <context>
     <name>ConsoleTypeHint</name>
     <message>
+        <source>QZ found %1 but doesn&apos;t know it. What is it?</source>
+        <translation>QZ 发现了 %1，但不认识它。这是什么？</translation>
+    </message>
+    <message>
+        <source>Your choice opens the setting to turn on. QZ changes nothing by itself.</source>
+        <translation>您的选择会打开需要启用的设置。QZ 不会自行更改任何内容。</translation>
+    </message>
+    <message>
+        <source>%1 is connected but sends no data. If you are already exercising, what is it?</source>
+        <translation>%1 已连接，但没有发送数据。如果您已经在锻炼，这是什么？</translation>
+    </message>
+    <message>
+        <source>%1 works with QZ now. Send the debug log, so that QZ connects it by itself for everyone?</source>
+        <translation>%1 现在可以与 QZ 配合使用了。是否发送调试日志，让 QZ 以后为所有人自动连接它？</translation>
+    </message>
+    <message>
+        <source>You see the email before it is sent.</source>
+        <translation>发送前您会看到邮件内容。</translation>
+    </message>
+    <message>
+        <source>Send log</source>
+        <translation>发送日志</translation>
+    </message>
+    <message>
+        <source>Treadmill</source>
+        <translation>跑步机</translation>
+    </message>
+    <message>
+        <source>Rower</source>
+        <translation>划船机</translation>
+    </message>
+    <message>
+        <source>Help</source>
+        <translation>帮助</translation>
+    </message>
+    <message>
         <source>%1 says it is a bike or an elliptical, not a treadmill. Which one is it?</source>
         <translation>%1 报告它是单车或椭圆机，而不是跑步机。它是哪一种？</translation>
     </message>
     <message>
         <source>%1 says it is a bike, not a treadmill.</source>
         <translation>%1 报告它是单车，而不是跑步机。</translation>
+    </message>
+    <message>
+        <source>%1 sends bike data, not treadmill data. If it is a bike, choose it in FTMS Bike.</source>
+        <translation>%1 发送的是单车数据，而不是跑步机数据。如果它是单车，请在 FTMS 自行车 中选择它。</translation>
     </message>
     <message>
         <source>No data with Bike? Then try Toorx FTMS Bike.</source>
@@ -409,7 +449,6 @@
     </message>
     <message>
         <source>d MMMM yyyy</source>
-        <extracomment>The same with the year</extracomment>
         <translation>yyyy年M月d日</translation>
     </message>
     <message>
@@ -433,6 +472,37 @@
         <source>Remove %1 from the list</source>
         <extracomment>%1: the name of a device</extracomment>
         <translation>从列表中移除 %1</translation>
+    </message>
+</context>
+<context>
+    <name>DeviceComboBox</name>
+    <message>
+        <source>recognized as a bike</source>
+        <translation>识别为自行车</translation>
+    </message>
+    <message>
+        <source>recognized as a treadmill</source>
+        <translation>识别为跑步机</translation>
+    </message>
+    <message>
+        <source>recognized as an elliptical</source>
+        <translation>识别为椭圆机</translation>
+    </message>
+    <message>
+        <source>recognized as a rower</source>
+        <translation>识别为划船机</translation>
+    </message>
+    <message>
+        <source>recognized as a stair climber</source>
+        <translation>识别为登山机</translation>
+    </message>
+    <message>
+        <source>recognized as a jump rope</source>
+        <translation>识别为跳绳</translation>
+    </message>
+    <message>
+        <source>All other Bluetooth devices found</source>
+        <translation>找到的所有其他蓝牙设备</translation>
     </message>
 </context>
 <context>
@@ -1638,6 +1708,14 @@ Do you want to update QZ settings?</source>
         <source>Coach S connected!</source>
         <translation>Coach S 已连接！</translation>
     </message>
+    <message>
+        <source>Shimano Di2 Connected!</source>
+        <translation>Shimano Di2 已连接！</translation>
+    </message>
+    <message>
+        <source>Kingsmith treadmill Bluetooth service unavailable. Retrying connection; if the problem persists, restart the treadmill.</source>
+        <translation>Kingsmith 跑步机的蓝牙服务不可用。正在重新尝试连接；如果问题持续，请重启跑步机。</translation>
+    </message>
 </context>
 <context>
     <name>QPlatformTheme</name>
@@ -1937,7 +2015,7 @@ Do you want to update QZ settings?</source>
     </message>
     <message>
         <source>Training programs (*.xml *.zwo *.mrc *.erg *.json *.xsr)</source>
-        <translation>训练计划 (*.xml *.zwo *.mrc *.erg *.json *.xsr)</translation>
+        <translation type="vanished">训练计划 (*.xml *.zwo *.mrc *.erg *.json *.xsr)</translation>
     </message>
     <message>
         <source>All files (*)</source>
@@ -1967,6 +2045,10 @@ Do you want to update QZ settings?</source>
         <source>Other folders</source>
         <translation>其他文件夹</translation>
     </message>
+    <message>
+        <source>Training programs</source>
+        <translation>训练计划</translation>
+    </message>
 </context>
 <context>
     <name>TrainingProgramsListJS</name>
@@ -1976,7 +2058,7 @@ Do you want to update QZ settings?</source>
     </message>
     <message>
         <source>Training programs (*.xml *.zwo *.mrc *.erg *.json *.xsr)</source>
-        <translation>训练计划 (*.xml *.zwo *.mrc *.erg *.json *.xsr)</translation>
+        <translation type="vanished">训练计划 (*.xml *.zwo *.mrc *.erg *.json *.xsr)</translation>
     </message>
     <message>
         <source>All files (*)</source>
@@ -2041,6 +2123,10 @@ Do you want to update QZ settings?</source>
     <message>
         <source>Start Workout</source>
         <translation>开始训练</translation>
+    </message>
+    <message>
+        <source>Training programs</source>
+        <translation>训练计划</translation>
     </message>
 </context>
 <context>
@@ -3308,6 +3394,10 @@ Do you want to update QZ settings?</source>
         <source>Training Programs</source>
         <extracomment>The title of the page with the list of training programs: a screen reader says it as the name of the page.</extracomment>
         <translation>训练计划</translation>
+    </message>
+    <message>
+        <source>Total Elevation Gain</source>
+        <translation>累计爬升</translation>
     </message>
 </context>
 <context>
@@ -4615,7 +4705,7 @@ This may take a few moments on first startup.</source>
     </message>
     <message>
         <source>N/A</source>
-        <translation>无</translation>
+        <translation type="vanished">无</translation>
     </message>
     <message>
         <source>3s avg</source>
@@ -5369,6 +5459,14 @@ and restart QZ</source>
         <translation>蓝牙已关闭</translation>
     </message>
     <message>
+        <source>The workout was opened but could not be saved.</source>
+        <translation>已打开训练，但无法保存。</translation>
+    </message>
+    <message>
+        <source>This workout sport does not match the connected device.</source>
+        <translation>此训练的运动类型与已连接的设备不匹配。</translation>
+    </message>
+    <message>
         <source>BLACK SCREEN</source>
         <extracomment>Button tile on the home page: covers QZ with a black layer during a workout (OLED screens); press and hold anywhere to remove it</extracomment>
         <translation>黑屏</translation>
@@ -5387,6 +5485,26 @@ and restart QZ</source>
         <source>Drag Factor</source>
         <extracomment>Tile title (rower): resistance of the flywheel as the Concept2 PM5 measures it, usually 90-140</extracomment>
         <translation>阻力系数</translation>
+    </message>
+    <message>
+        <source>Pace Level</source>
+        <translation>配速等级</translation>
+    </message>
+    <message>
+        <source>Steer Left</source>
+        <translation>向左转向</translation>
+    </message>
+    <message>
+        <source>Steer Right</source>
+        <translation>向右转向</translation>
+    </message>
+    <message>
+        <source>Nav Left</source>
+        <translation>向左导航</translation>
+    </message>
+    <message>
+        <source>Nav Right</source>
+        <translation>向右导航</translation>
     </message>
     <message>
         <source>Cadence (spm)</source>
@@ -5463,7 +5581,7 @@ restart the app.</source>
     </message>
     <message>
         <source>Disabled</source>
-        <translation>已禁用</translation>
+        <translation type="vanished">已禁用</translation>
     </message>
     <message>
         <source>Select a device</source>
@@ -5674,6 +5792,16 @@ No: QZ keeps it as a treadmill and won&apos;t ask again (a bike can still be set
 否：QZ 将其保留为跑步机，且不再询问（仍可手动设置为单车：“Fitplus 自行车选项”中的“Fit Plus 单车”）。</translation>
     </message>
     <message>
+        <source>This FitShow device looks like a rower. Is it a rower?</source>
+        <translation>此 FitShow 设备看起来是划船机。它是划船机吗？</translation>
+    </message>
+    <message>
+        <source>Yes: QZ enables &quot;FitShow Rower&quot; and closes, open it again to connect to it as a rower.
+No: QZ keeps it as a treadmill and won&apos;t ask again (a rower can still be set by hand: &quot;FitShow Rower&quot; in Rower Options).</source>
+        <translation>是：QZ 将启用“FitShow 划船机”并关闭，请重新打开 QZ 以作为划船机连接。
+否：QZ 将其保留为跑步机，且不再询问（仍可手动设置为划船机：“划船机选项”中的“FitShow 划船机”）。</translation>
+    </message>
+    <message>
         <source>You are already connected to Peloton. Do you want to log out?</source>
         <translation>您已连接到 Peloton。是否要登出？</translation>
     </message>
@@ -5751,7 +5879,7 @@ No: QZ keeps it as a treadmill and won&apos;t ask again (a bike can still be set
     </message>
     <message>
         <source>Lock tiles</source>
-        <translation>锁定卡片</translation>
+        <translation type="vanished">锁定卡片</translation>
     </message>
     <message>
         <source>Disable auto resistance</source>
@@ -6031,6 +6159,14 @@ Open the permission screen?</source>
         <source>Black screen</source>
         <translation>黑屏</translation>
     </message>
+    <message>
+        <source>Build %1 · %2 UTC</source>
+        <translation>构建版本 %1 · %2 UTC</translation>
+    </message>
+    <message>
+        <source>Build %1 UTC</source>
+        <translation>构建版本 %1 UTC</translation>
+    </message>
 </context>
 <context>
     <name>peloton</name>
@@ -6140,6 +6276,17 @@ Open the permission screen?</source>
     <message>
         <source>Restore files</source>
         <translation>恢复文件</translation>
+    </message>
+</context>
+<context>
+    <name>proformtreadmill</name>
+    <message>
+        <source>FitPro generic communication failed. Use the treadmill&apos;s physical STOP button.</source>
+        <translation>FitPro 通用协议通信失败。请使用跑步机上的实体 STOP 按钮。</translation>
+    </message>
+    <message>
+        <source>FitPro remote control rejected. Use the treadmill console.</source>
+        <translation>FitPro 远程控制被拒绝。请使用跑步机控制台。</translation>
     </message>
 </context>
 <context>
@@ -7554,20 +7701,20 @@ Open the permission screen?</source>
         <translation>加泰罗尼亚语</translation>
     </message>
     <message>
-        <source>Croatian</source>
-        <translation>克罗地亚语</translation>
-    </message>
-    <message>
-        <source>Lithuanian</source>
-        <translation>立陶宛语</translation>
+        <source>Estonian</source>
+        <translation>爱沙尼亚语</translation>
     </message>
     <message>
         <source>Latvian</source>
         <translation>拉脱维亚语</translation>
     </message>
     <message>
-        <source>Estonian</source>
-        <translation>爱沙尼亚语</translation>
+        <source>Lithuanian</source>
+        <translation>立陶宛语</translation>
+    </message>
+    <message>
+        <source>Croatian</source>
+        <translation>克罗地亚语</translation>
     </message>
     <message>
         <source>Slovenian</source>
@@ -7671,10 +7818,6 @@ Open the permission screen?</source>
         <translation>石墨</translation>
     </message>
     <message>
-        <source>Black (OLED)</source>
-        <translation type="vanished">黑色 (OLED)</translation>
-    </message>
-    <message>
         <source>Black / white</source>
         <translation>黑 / 白</translation>
     </message>
@@ -7689,14 +7832,6 @@ Open the permission screen?</source>
     <message>
         <source>Accent color</source>
         <translation>强调色</translation>
-    </message>
-    <message>
-        <source>Text size</source>
-        <translation type="vanished">文字大小</translation>
-    </message>
-    <message>
-        <source>Size of the text of the modern interface, in percent, from 80 to 170. The default is 100.</source>
-        <translation type="vanished">现代界面的文字大小（百分比，80～170）。默认值为 100。</translation>
     </message>
     <message>
         <source>Violet</source>
@@ -8862,6 +8997,18 @@ Please enter it below:</source>
         <translation>允许您强制 QZ 连接到您的 FTMS 划船机。如果您不确定，请保持此项禁用，并发送电子邮件给 QZ 支持。默认值是“禁用”。</translation>
     </message>
     <message>
+        <source>Choose your rower here if QZ doesn&apos;t connect to it or shows no data, but it works as an FTMS rower in other apps (for example, Kinomap). If QZ already shows your data, leave this Disabled. Default is “Disabled.”</source>
+        <translation>如果 QZ 无法连接您的划船机或不显示数据，但它在其他应用（例如 Kinomap）中可作为 FTMS 划船机使用，请在此选择它。如果 QZ 已显示数据，请保持“已禁用”。默认为“已禁用”。</translation>
+    </message>
+    <message>
+        <source>FitShow Rower</source>
+        <translation>FitShow 划船机</translation>
+    </message>
+    <message>
+        <source>Use the proprietary FitShow rower protocol for devices whose name starts with FS-. This takes precedence over other FS- device options.</source>
+        <translation>对名称以 FS- 开头的设备使用 FitShow 专有划船机协议。此设置优先于其他 FS- 设备选项。</translation>
+    </message>
+    <message>
         <source>WaterRower USB</source>
         <translation>WaterRower USB</translation>
     </message>
@@ -9854,10 +10001,6 @@ Default: A = -0.96, B = 1.33</source>
         <translation>自行车功率传感器</translation>
     </message>
     <message>
-        <source>This changes the virtual Bluetooth bridge from the standard FMTS to the Power Sensor interface. Default is off.</source>
-        <translation type="vanished">这将把虚拟蓝牙桥接从标准的 FTMS 更改为功率传感器接口。默认关闭。</translation>
-    </message>
-    <message>
         <source>This changes the virtual Bluetooth bridge from the standard FTMS to the Power Sensor interface. Default is off.</source>
         <translation>这将把虚拟蓝牙桥接从标准的 FTMS 更改为功率传感器接口。默认关闭。</translation>
     </message>
@@ -9995,7 +10138,7 @@ Default: A = -0.96, B = 1.33</source>
     </message>
     <message>
         <source>Fake Device</source>
-        <translation>模拟设备</translation>
+        <translation type="vanished">模拟设备</translation>
     </message>
     <message>
         <source>Fake Device (Bike)</source>
@@ -10344,6 +10487,234 @@ Default: A = -0.96, B = 1.33</source>
     <message>
         <source>Treadmills whose console does not report calories. Calories come from belt speed, incline and your weight, height, age and sex, using a walking model below your walk-to-run speed (set by your height) and a running model above it. Turn off to use the power-based value instead. A console that reports calories, an external power sensor (Stryd etc.), and Calculate Calories from Heart Rate when it is on, still take priority.</source>
         <translation>适用于控制台不报告卡路里的跑步机。卡路里根据跑带速度、坡度以及您的体重、身高、年龄和性别计算：低于由身高决定的步行转跑步速度时使用步行模型，高于时使用跑步模型。关闭后改用基于功率的数值。控制台报告的卡路里、外部功率传感器（Stryd 等）以及开启时的“根据心率计算卡路里”仍然优先。</translation>
+    </message>
+    <message>
+        <source>Trixter X-Dream Bike Options (Windows/Linux only)</source>
+        <translation>Trixter X-Dream 自行车选项（仅限 Windows/Linux）</translation>
+    </message>
+    <message>
+        <source>Trixter X-Dream Bike Enabled</source>
+        <translation>启用 Trixter X-Dream 自行车</translation>
+    </message>
+    <message>
+        <source>Use this to enable or disable detection of the Trixter X-Dream Bike. Not supported in iOS.</source>
+        <translation>启用或禁用 Trixter X-Dream 自行车检测。iOS 不支持。</translation>
+    </message>
+    <message>
+        <source>Initial connection timeout (ms)</source>
+        <translation>初始连接超时（毫秒）</translation>
+    </message>
+    <message>
+        <source>The number of milliseconds the app will wait for data from the bike when searching a port.</source>
+        <translation>搜索端口时应用等待自行车数据的毫秒数。</translation>
+    </message>
+    <message>
+        <source>The number of milliseconds the app will wait for data from the bike when searching a port : </source>
+        <translation>搜索端口时应用等待自行车数据的毫秒数 : </translation>
+    </message>
+    <message>
+        <source>Heart Rate Signal Enabled</source>
+        <translation>启用心率信号</translation>
+    </message>
+    <message>
+        <source>Use this to enable or disable the heart rate signal.</source>
+        <translation>启用或禁用心率信号。</translation>
+    </message>
+    <message>
+        <source>Steering Enabled</source>
+        <translation>启用转向</translation>
+    </message>
+    <message>
+        <source>Use this to enable or disable steering.</source>
+        <translation>启用或禁用转向。</translation>
+    </message>
+    <message>
+        <source>Steering Calibration (Use values from Steering Tile with default calibration)</source>
+        <translation>转向校准（使用默认校准时转向数据块中的数值）</translation>
+    </message>
+    <message>
+        <source>Unadjusted steering angle that is 100% left.</source>
+        <translation>对应向左 100% 的未校准转向角度。</translation>
+    </message>
+    <message>
+        <source>Unadjusted steering angle that is 100% left : </source>
+        <translation>对应向左 100% 的未校准转向角度 : </translation>
+    </message>
+    <message>
+        <source>Leftmost unadjusted steering angle to be mapped to 0 degrees.</source>
+        <translation>映射至 0 度的最左侧未校准转向角度。</translation>
+    </message>
+    <message>
+        <source>Leftmost unadjusted steering angle to be mapped to 0 degrees : </source>
+        <translation>映射至 0 度的最左侧未校准转向角度 : </translation>
+    </message>
+    <message>
+        <source>Rightmost unadjusted steering angle to be mapped to 0 degrees.</source>
+        <translation>映射至 0 度的最右侧未校准转向角度。</translation>
+    </message>
+    <message>
+        <source>Rightmost unadjusted steering angle to be mapped to 0 degrees : </source>
+        <translation>映射至 0 度的最右侧未校准转向角度 : </translation>
+    </message>
+    <message>
+        <source>Unadjusted steering angle that is 100% right.</source>
+        <translation>对应向右 100% 的未校准转向角度。</translation>
+    </message>
+    <message>
+        <source>Unadjusted steering angle that is 100% right : </source>
+        <translation>对应向右 100% 的未校准转向角度 : </translation>
+    </message>
+    <message>
+        <source>Virtual Gearing Profile</source>
+        <translation>虚拟变速配置</translation>
+    </message>
+    <message>
+        <source>Mixed Terrain (1×24)</source>
+        <translation>混合地形（1×24）</translation>
+    </message>
+    <message>
+        <source>Flat</source>
+        <translation>平路</translation>
+    </message>
+    <message>
+        <source>All-Arounder</source>
+        <translation>全能</translation>
+    </message>
+    <message>
+        <source>Climbing</source>
+        <translation>爬坡</translation>
+    </message>
+    <message>
+        <source>Select the same sequential gearing profile as in Rouvy.</source>
+        <translation>选择与 Rouvy 中相同的顺序变速配置。</translation>
+    </message>
+    <message>
+        <source>Use Zwift Right Controller Only</source>
+        <translation>仅使用 Zwift 右侧控制器</translation>
+    </message>
+    <message>
+        <source>Doesn&apos;t require a Zwift unlock.</source>
+        <translation>无需解锁 Zwift。</translation>
+    </message>
+    <message>
+        <source>Wear OS Watch Heart Rate Sleeps Between Workouts</source>
+        <translation>两次锻炼之间暂停 Wear OS 手表心率测量</translation>
+    </message>
+    <message>
+        <source>With the QZ app on a Wear OS watch, the watch measures heart rate only during a workout and sleeps in between, which saves its battery. Turn off to keep it measuring whenever QZ is open on the phone, for example for workouts where the equipment reports no speed or cadence.</source>
+        <translation>在 Wear OS 手表上使用 QZ 应用时，手表仅在锻炼期间测量心率，并在两次锻炼之间暂停测量以节省电量。关闭此选项后，只要手机上的 QZ 处于打开状态，手表就会继续测量，例如健身设备不提供速度或踏频数据时。</translation>
+    </message>
+    <message>
+        <source>Shimano Di2 Options</source>
+        <translation>Shimano Di2 选项</translation>
+    </message>
+    <message>
+        <source>Shimano Di2 (D-FLY)</source>
+        <translation>Shimano Di2 (D-FLY)</translation>
+    </message>
+    <message>
+        <source>Use your Di2 hood buttons to change gears on QZ. In E-TUBE Project, assign one button to D-FLY Ch1 (gear up) and one to D-FLY Ch2 (gear down), then close E-TUBE so the derailleur is free to connect.</source>
+        <translation>使用手变上的 Di2 按钮在 QZ 中换挡。在 E-TUBE Project 中，将一个按钮分配给 D-FLY Ch1（升挡），另一个分配给 D-FLY Ch2（降挡），然后关闭 E-TUBE，以便后拨可以连接。</translation>
+    </message>
+    <message>
+        <source>Swap Ch1 / Ch2</source>
+        <translation>交换 Ch1 和 Ch2</translation>
+    </message>
+    <message>
+        <source>Ch1 becomes gear down and Ch2 gear up.</source>
+        <translation>Ch1 改为降挡，Ch2 改为升挡。</translation>
+    </message>
+    <message>
+        <source>ProForm/NordicTrack Generic (Experimental)</source>
+        <translation>ProForm/NordicTrack 通用（实验性）</translation>
+    </message>
+    <message>
+        <source>Experimental BLE protocol. Restart QZ. For first testing stand beside the belt, attach the safety key and use the physical STOP button if communication fails.</source>
+        <translation>实验性 BLE 协议。请重启 QZ。首次测试时请站在跑带旁边，装好安全钥匙，并在通信失败时使用跑步机上的实体 STOP 按钮。</translation>
+    </message>
+    <message>
+        <source>Bike Calories from Cycling Model</source>
+        <translation>使用骑行模型计算自行车热量</translation>
+    </message>
+    <message>
+        <source>Use the ACSM cycling model to estimate calories from power and body weight. Turn off to use the legacy formula. Calories reported by the bike and heart rate calories when enabled still take priority.</source>
+        <translation>使用 ACSM 骑行模型根据功率和体重估算热量。关闭后使用旧公式。自行车报告的热量以及启用时基于心率计算的热量仍然优先。</translation>
+    </message>
+    <message>
+        <source>Native iOS Workout Session (Experimental)</source>
+        <translation>iOS 原生体能训练会话（实验性）</translation>
+    </message>
+    <message>
+        <source>Receive heart rate from supported AirPods or other HealthKit sources even when the iPhone screen is off or locked. Requires iOS 26 or newer. If prompted, allow access to workout data while locked. Default is off. Restart QZ after changing this setting.</source>
+        <translation>即使 iPhone 屏幕关闭或锁定，也可接收兼容 AirPods 或其他 HealthKit 来源的心率数据。需要 iOS 26 或更高版本。如有提示，请允许在设备锁定时访问训练数据。默认关闭。更改此设置后请重启 QZ。</translation>
+    </message>
+    <message>
+        <source>Speed Sensor Options</source>
+        <translation>速度传感器选项</translation>
+    </message>
+    <message>
+        <source>Speed Sensor as a Bike</source>
+        <translation>将速度传感器用作自行车</translation>
+    </message>
+    <message>
+        <source>Use wheel speed as the primary bike speed and estimate watts from it. A separate cadence sensor can remain connected as an accessory. Default is off.</source>
+        <translation>将车轮速度作为自行车的主要速度，并据此估算功率（瓦）。独立的踏频传感器可以继续作为配件连接。默认关闭。</translation>
+    </message>
+    <message>
+        <source>Speed Sensor:</source>
+        <translation>速度传感器：</translation>
+    </message>
+    <message>
+        <source>Select the Bluetooth CSC speed sensor mounted on the wheel. The wheel circumference is taken from the Gear settings. The watt value is an estimate and should be validated on the trainer.</source>
+        <translation>选择安装在车轮上的 Bluetooth CSC 速度传感器。车轮周长取自齿轮设置。功率（瓦）为估算值，应在骑行台上验证。</translation>
+    </message>
+    <message>
+        <source>External Power Meter ERG Bias Compensation</source>
+        <translation>外部功率计 ERG 偏差补偿</translation>
+    </message>
+    <message>
+        <source>For bikes with native ERG and an external power meter, compensate the difference between trainer and power meter readings. The Up and Down Watt Filters limit the correction in each direction. Default is off (legacy compensation).</source>
+        <translation>对于支持原生 ERG 模式并配有外部功率计的自行车，补偿骑行台与功率计读数之间的差异。功率上调和下调瓦数滤波器分别限制各方向的修正量。默认关闭（旧版补偿方式）。</translation>
+    </message>
+    <message>
+        <source>Volava USB Bike Options</source>
+        <translation>Volava USB 自行车选项</translation>
+    </message>
+    <message>
+        <source>ADC at minimum resistance:</source>
+        <translation>最小阻力时的 ADC：</translation>
+    </message>
+    <message>
+        <source>ADC at maximum resistance:</source>
+        <translation>最大阻力时的 ADC：</translation>
+    </message>
+    <message>
+        <source>Nordictrack T Series 8</source>
+        <translation>Nordictrack T Series 8</translation>
+    </message>
+    <message>
+        <source>Gears Max:</source>
+        <translation>最大挡位：</translation>
+    </message>
+    <message>
+        <source>Maximum gear value allowed. Default is 999.</source>
+        <translation>允许的最大挡位值。默认值为 999。</translation>
+    </message>
+    <message>
+        <source>Gears Min:</source>
+        <translation>最小挡位：</translation>
+    </message>
+    <message>
+        <source>Minimum gear value allowed. Default is -999.</source>
+        <translation>允许的最小挡位值。默认值为 -999。</translation>
+    </message>
+    <message>
+        <source>DKN H2O AR (TC174, experimental)</source>
+        <translation>DKN H2O AR（TC174，实验性）</translation>
+    </message>
+    <message>
+        <source>Only for the legacy DKN TC174 rower. Set FTMS Bike and FTMS Rower to Disabled and restart QZ. Diagnostic read-only support.</source>
+        <translation>仅适用于旧款 DKN TC174 划船机。请将 FTMS Bike 和 FTMS Rower 设为禁用，然后重启 QZ。仅支持只读诊断。</translation>
     </message>
 </context>
 <context>
@@ -11206,6 +11577,26 @@ Default: A = -0.96, B = 1.33</source>
         <translation>(仅限 Concept2 PM5) 显示阻力系数 (drag factor)：飞轮的实际阻力，可用风门拨杆调节。</translation>
     </message>
     <message>
+        <source>Preset Speed 6</source>
+        <translation>预设速度 6</translation>
+    </message>
+    <message>
+        <source>Preset Speed 7</source>
+        <translation>预设速度 7</translation>
+    </message>
+    <message>
+        <source>Preset Speed 8</source>
+        <translation>预设速度 8</translation>
+    </message>
+    <message>
+        <source>Preset Speed 9</source>
+        <translation>预设速度 9</translation>
+    </message>
+    <message>
+        <source>Preset Speed 10</source>
+        <translation>预设速度 10</translation>
+    </message>
+    <message>
         <source>Pace (Bike)</source>
         <translation>配速（单车）</translation>
     </message>
@@ -11232,6 +11623,34 @@ Default: A = -0.96, B = 1.33</source>
     <message>
         <source>Off</source>
         <translation>关</translation>
+    </message>
+    <message>
+        <source>Peloton Rowing Pace Level</source>
+        <translation>Peloton 划船配速等级</translation>
+    </message>
+    <message>
+        <source>Adjust the Peloton rowing pace level during a workout.</source>
+        <translation>在锻炼期间调整 Peloton 划船配速等级。</translation>
+    </message>
+    <message>
+        <source>order index:</source>
+        <translation>排序索引：</translation>
+    </message>
+    <message>
+        <source>Steering Big Buttons</source>
+        <translation>大号转向按钮</translation>
+    </message>
+    <message>
+        <source>Shows left and right steering buttons on the dashboard for connected apps. Restart QZ to enable the virtual Bluetooth steering service for Zwift.</source>
+        <translation>在仪表板上显示左右转向按钮，供已连接的应用使用。请重启 QZ，以启用用于 Zwift 的虚拟 Bluetooth 转向服务。</translation>
+    </message>
+    <message>
+        <source>Navigation Big Buttons</source>
+        <translation>大号导航按钮</translation>
+    </message>
+    <message>
+        <source>Shows left and right navigation buttons for OpenBikeControl apps such as MyWhoosh. These buttons select directions rather than steer the bike.</source>
+        <translation>显示左右导航按钮，供 MyWhoosh 等 OpenBikeControl 应用使用。这些按钮用于选择路线方向，而非控制自行车转向。</translation>
     </message>
 </context>
 <context>

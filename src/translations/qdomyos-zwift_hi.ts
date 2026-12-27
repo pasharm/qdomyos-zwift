@@ -69,26 +69,26 @@
     </message>
     <message>
         <source>Heart Rate</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">हृदय गति</translation>
     </message>
     <message>
         <source>Cadence</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">कैडेंस</translation>
     </message>
     <message>
         <source>Resistance</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">प्रतिरोध</translation>
     </message>
     <message>
         <source>Peloton Resistance</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Peloton प्रतिरोध</translation>
     </message>
 </context>
 <context>
     <name>Classifica</name>
     <message>
         <source>Close</source>
-        <translation type="unfinished"></translation>
+        <translation>बंद करें</translation>
     </message>
 </context>
 <context>
@@ -157,12 +157,52 @@
 <context>
     <name>ConsoleTypeHint</name>
     <message>
+        <source>QZ found %1 but doesn&apos;t know it. What is it?</source>
+        <translation>QZ को %1 मिला, लेकिन वह इसे नहीं पहचानता। यह क्या है?</translation>
+    </message>
+    <message>
+        <source>Your choice opens the setting to turn on. QZ changes nothing by itself.</source>
+        <translation>आपका चुनाव वह सेटिंग खोलेगा जिसे चालू करना है। QZ अपने आप कुछ नहीं बदलता।</translation>
+    </message>
+    <message>
+        <source>%1 is connected but sends no data. If you are already exercising, what is it?</source>
+        <translation>%1 कनेक्ट है, लेकिन डेटा नहीं भेज रहा। अगर आप पहले से व्यायाम कर रहे हैं, तो यह क्या है?</translation>
+    </message>
+    <message>
+        <source>%1 works with QZ now. Send the debug log, so that QZ connects it by itself for everyone?</source>
+        <translation>%1 अब QZ के साथ काम करता है। क्या डीबग लॉग भेजें, ताकि QZ इसे सभी के लिए अपने आप कनेक्ट करे?</translation>
+    </message>
+    <message>
+        <source>You see the email before it is sent.</source>
+        <translation>भेजने से पहले आप ईमेल देखेंगे।</translation>
+    </message>
+    <message>
+        <source>Send log</source>
+        <translation>लॉग भेजें</translation>
+    </message>
+    <message>
+        <source>Treadmill</source>
+        <translation>ट्रेडमिल</translation>
+    </message>
+    <message>
+        <source>Rower</source>
+        <translation>रोइंग मशीन</translation>
+    </message>
+    <message>
+        <source>Help</source>
+        <translation>मदद</translation>
+    </message>
+    <message>
         <source>%1 says it is a bike or an elliptical, not a treadmill. Which one is it?</source>
         <translation>%1 बताता है कि यह साइकिल या एलिप्टिकल है, ट्रेडमिल नहीं। यह कौन-सा है?</translation>
     </message>
     <message>
         <source>%1 says it is a bike, not a treadmill.</source>
         <translation>%1 बताता है कि यह साइकिल है, ट्रेडमिल नहीं।</translation>
+    </message>
+    <message>
+        <source>%1 sends bike data, not treadmill data. If it is a bike, choose it in FTMS Bike.</source>
+        <translation>%1 साइकिल का डेटा भेजता है, ट्रेडमिल का नहीं। अगर यह साइकिल है, तो इसे FTMS Bike में चुनें।</translation>
     </message>
     <message>
         <source>No data with Bike? Then try Toorx FTMS Bike.</source>
@@ -409,7 +449,6 @@
     </message>
     <message>
         <source>d MMMM yyyy</source>
-        <extracomment>The same with the year</extracomment>
         <translation>d MMMM yyyy</translation>
     </message>
     <message>
@@ -433,6 +472,37 @@
         <source>Remove %1 from the list</source>
         <extracomment>%1: the name of a device</extracomment>
         <translation>%1 को सूची से हटाएँ</translation>
+    </message>
+</context>
+<context>
+    <name>DeviceComboBox</name>
+    <message>
+        <source>recognized as a bike</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>recognized as a treadmill</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>recognized as an elliptical</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>recognized as a rower</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>recognized as a stair climber</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>recognized as a jump rope</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>All other Bluetooth devices found</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -610,7 +680,7 @@ Would you like to do that now?</source>
     </message>
     <message>
         <source>Light</source>
-        <translation type="unfinished"></translation>
+        <translation>हल्का</translation>
     </message>
     <message>
         <source>Moderate</source>
@@ -711,6 +781,34 @@ Would you like to enable the required services?</source>
         <translation>लोड का नियंत्रण ऐप को वापस दें</translation>
     </message>
     <message>
+        <source>Auto Resistance is off</source>
+        <translation>स्वचालित प्रतिरोध बंद है</translation>
+    </message>
+    <message>
+        <source>QZ is not changing the resistance now. Apply: levels from the Resistance, Target R. and preset tiles take effect while Auto Resistance stays off. Commands from apps (for example Zwift) are still ignored.</source>
+        <translation>QZ अभी प्रतिरोध नहीं बदल रहा है। लागू करें: प्रतिरोध, लक्ष्य प्रतिरोध और प्रीसेट टाइलों के स्तर लागू होंगे जबकि स्वचालित प्रतिरोध बंद रहेगा। ऐप्स (जैसे Zwift) के आदेश अब भी अनदेखे किए जाएंगे।</translation>
+    </message>
+    <message>
+        <source>QZ is not changing the speed and the inclination now. Apply: the speed and inclination tiles, presets included, take effect while Auto Resistance stays off. Commands from apps (for example Zwift) are still ignored.</source>
+        <translation>QZ अभी गति और झुकाव नहीं बदल रहा है। लागू करें: गति और झुकाव की टाइलें, प्रीसेट सहित, काम करेंगी जबकि स्वचालित प्रतिरोध बंद रहेगा। ऐप्स (जैसे Zwift) के आदेश अब भी अनदेखे किए जाएंगे।</translation>
+    </message>
+    <message>
+        <source>Apply</source>
+        <translation>लागू करें</translation>
+    </message>
+    <message>
+        <source>Enable Auto Resistance</source>
+        <translation>स्वचालित प्रतिरोध चालू करें</translation>
+    </message>
+    <message>
+        <source>Try the new interface?</source>
+        <translation>नया इंटरफ़ेस आज़माएँ?</translation>
+    </message>
+    <message>
+        <source>QZ has a new look for the main screen, the side menu, the settings and the wizard. You can switch back anytime in Settings &gt; General UI Options.</source>
+        <translation>QZ की मुख्य स्क्रीन, साइड मेनू, सेटिंग्स और विज़ार्ड का नया रूप है। आप सेटिंग्स &gt; सामान्य UI विकल्प में कभी भी पुराने रूप पर लौट सकते हैं।</translation>
+    </message>
+    <message>
         <source>Unfinished workout</source>
         <translation>अधूरा वर्कआउट</translation>
     </message>
@@ -757,10 +855,6 @@ Would you like to enable the required services?</source>
     <message>
         <source>Remove tile: %1</source>
         <translation>टाइल हटाएँ: %1</translation>
-    </message>
-    <message>
-        <source>QZ is not changing the speed and the inclination now. Apply: the speed and inclination tiles, presets included, take effect while Auto Resistance stays off. Commands from apps (for example Zwift) are still ignored.</source>
-        <translation>QZ अभी गति और झुकाव नहीं बदल रहा है। लागू करें: गति और झुकाव की टाइलें, प्रीसेट सहित, काम करेंगी जबकि स्वचालित प्रतिरोध बंद रहेगा। ऐप्स (जैसे Zwift) के आदेश अब भी अनदेखे किए जाएंगे।</translation>
     </message>
     <message>
         <source>Tile options: %1</source>
@@ -1027,7 +1121,7 @@ Would you like to enable the required services?</source>
     <name>PreviewChart</name>
     <message>
         <source>Close</source>
-        <translation type="unfinished"></translation>
+        <translation>बंद करें</translation>
     </message>
 </context>
 <context>
@@ -1587,6 +1681,14 @@ Do you want to update QZ settings?</source>
         <source>Coach S connected!</source>
         <translation>Coach S कनेक्ट हो गया!</translation>
     </message>
+    <message>
+        <source>Shimano Di2 Connected!</source>
+        <translation>Shimano Di2 कनेक्ट हो गया!</translation>
+    </message>
+    <message>
+        <source>Kingsmith treadmill Bluetooth service unavailable. Retrying connection; if the problem persists, restart the treadmill.</source>
+        <translation>Kingsmith ट्रेडमिल की Bluetooth सेवा उपलब्ध नहीं है। कनेक्शन का दोबारा प्रयास किया जा रहा है; समस्या बनी रहे तो ट्रेडमिल को पुनः चालू करें।</translation>
+    </message>
 </context>
 <context>
     <name>QPlatformTheme</name>
@@ -1636,7 +1738,7 @@ Do you want to update QZ settings?</source>
     </message>
     <message>
         <source>Close</source>
-        <translation type="unfinished"></translation>
+        <translation>बंद करें</translation>
     </message>
     <message>
         <source>Cancel</source>
@@ -1652,7 +1754,7 @@ Do you want to update QZ settings?</source>
     </message>
     <message>
         <source>Apply</source>
-        <translation type="unfinished"></translation>
+        <translation>लागू करें</translation>
     </message>
     <message>
         <source>Reset</source>
@@ -1916,6 +2018,10 @@ Do you want to update QZ settings?</source>
         <source>Other folders</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>Training programs</source>
+        <translation>प्रशिक्षण कार्यक्रम</translation>
+    </message>
 </context>
 <context>
     <name>TrainingProgramsListJS</name>
@@ -1986,6 +2092,10 @@ Do you want to update QZ settings?</source>
     <message>
         <source>Show more</source>
         <translation>और दिखाएँ</translation>
+    </message>
+    <message>
+        <source>Training programs</source>
+        <translation>प्रशिक्षण कार्यक्रम</translation>
     </message>
 </context>
 <context>
@@ -2237,11 +2347,11 @@ Do you want to update QZ settings?</source>
     </message>
     <message>
         <source>Speed</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">गति</translation>
     </message>
     <message>
         <source>Pace</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">पेस</translation>
     </message>
     <message>
         <source>Incline</source>
@@ -2249,11 +2359,11 @@ Do you want to update QZ settings?</source>
     </message>
     <message>
         <source>Resistance</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">प्रतिरोध</translation>
     </message>
     <message>
         <source>Cadence</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">कैडेंस</translation>
     </message>
     <message>
         <source>Same count as the Cadence tile: steps of one foot or of both</source>
@@ -2270,7 +2380,7 @@ Do you want to update QZ settings?</source>
     </message>
     <message>
         <source>Fan</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">पंखा</translation>
     </message>
     <message>
         <source>Peloton Res.</source>
@@ -2311,7 +2421,7 @@ Do you want to update QZ settings?</source>
     </message>
     <message>
         <source>Stroke Rate</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">स्ट्रोक दर</translation>
     </message>
     <message>
         <source>Strokes/min</source>
@@ -2575,7 +2685,7 @@ Do you want to update QZ settings?</source>
     </message>
     <message>
         <source>Calories</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">कैलोरी</translation>
     </message>
     <message>
         <source>AVG Cadence</source>
@@ -2722,19 +2832,19 @@ Do you want to update QZ settings?</source>
     </message>
     <message>
         <source>Odometer</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">कुल दूरी</translation>
     </message>
     <message>
         <source>Watt</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">पावर</translation>
     </message>
     <message>
         <source>Elapsed</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">बीता समय</translation>
     </message>
     <message>
         <source>Inclination</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">ढलान</translation>
     </message>
     <message>
         <source>Altitude</source>
@@ -2742,7 +2852,7 @@ Do you want to update QZ settings?</source>
     </message>
     <message>
         <source>Elevation</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">कुल चढ़ाई</translation>
     </message>
     <message>
         <source>Jump Rope</source>
@@ -2794,7 +2904,7 @@ Do you want to update QZ settings?</source>
     </message>
     <message>
         <source>Heart Rate</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">हृदय गति</translation>
     </message>
     <message>
         <source>Resistance vs Target Resistance</source>
@@ -3011,7 +3121,7 @@ Do you want to update QZ settings?</source>
     </message>
     <message>
         <source>Close</source>
-        <translation type="unfinished"></translation>
+        <translation>बंद करें</translation>
     </message>
     <message>
         <source>Start/Pause</source>
@@ -3225,6 +3335,18 @@ Do you want to update QZ settings?</source>
         <translation>डिफ़ॉल्ट</translation>
     </message>
     <message>
+        <source>Full screen</source>
+        <translation>पूर्ण स्क्रीन</translation>
+    </message>
+    <message>
+        <source>Exit full screen</source>
+        <translation>पूर्ण स्क्रीन से बाहर निकलें</translation>
+    </message>
+    <message>
+        <source>Swipe left or right to switch charts</source>
+        <translation>चार्ट बदलने के लिए बाएँ या दाएँ स्वाइप करें</translation>
+    </message>
+    <message>
         <source>Switch charts automatically</source>
         <extracomment>Read by the screen reader for the play button of a full screen chart: the charts then change by themselves.</extracomment>
         <translation>चार्ट अपने आप बदलें</translation>
@@ -3233,6 +3355,10 @@ Do you want to update QZ settings?</source>
         <source>Stop switching charts automatically</source>
         <extracomment>Read by the screen reader for the pause button of a full screen chart.</extracomment>
         <translation>चार्ट का अपने आप बदलना रोकें</translation>
+    </message>
+    <message>
+        <source>Total Elevation Gain</source>
+        <translation>कुल चढ़ाई</translation>
     </message>
 </context>
 <context>
@@ -3479,7 +3605,7 @@ The following questions will customize QZ for your equipment and goals.</source>
     </message>
     <message>
         <source>Close</source>
-        <translation type="unfinished"></translation>
+        <translation>बंद करें</translation>
     </message>
     <message>
         <source>Select Your Fitness Device</source>
@@ -3832,7 +3958,7 @@ The following questions will customize QZ for your equipment and goals.</source>
     </message>
     <message>
         <source>Close</source>
-        <translation type="unfinished"></translation>
+        <translation>बंद करें</translation>
     </message>
     <message>
         <source>Filter by date</source>
@@ -3919,19 +4045,19 @@ The following questions will customize QZ for your equipment and goals.</source>
     </message>
     <message>
         <source>Speed</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">गति</translation>
     </message>
     <message>
         <source>Inclination</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">ढलान</translation>
     </message>
     <message>
         <source>Watt</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">पावर</translation>
     </message>
     <message>
         <source>Resistance</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">प्रतिरोध</translation>
     </message>
     <message>
         <source>Heart</source>
@@ -3939,7 +4065,7 @@ The following questions will customize QZ for your equipment and goals.</source>
     </message>
     <message>
         <source>Pace</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">पेस</translation>
     </message>
     <message>
         <source>Value on Chart</source>
@@ -3962,7 +4088,7 @@ The following questions will customize QZ for your equipment and goals.</source>
     </message>
     <message>
         <source>Gear</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">गियर</translation>
     </message>
     <message>
         <source>Offset</source>
@@ -3993,7 +4119,7 @@ The following questions will customize QZ for your equipment and goals.</source>
     </message>
     <message>
         <source>Resistance</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">प्रतिरोध</translation>
     </message>
     <message>
         <source>Add Point</source>
@@ -4080,7 +4206,7 @@ The following questions will customize QZ for your equipment and goals.</source>
     </message>
     <message>
         <source>Gear</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">गियर</translation>
     </message>
     <message>
         <source>Chainring</source>
@@ -4179,7 +4305,7 @@ The following questions will customize QZ for your equipment and goals.</source>
     </message>
     <message>
         <source>Resistance</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">प्रतिरोध</translation>
     </message>
     <message>
         <source>Peloton R(%)</source>
@@ -4223,7 +4349,7 @@ The following questions will customize QZ for your equipment and goals.</source>
     </message>
     <message>
         <source>Watt/Kg</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">W/kg</translation>
     </message>
     <message>
         <source>FTP Zone</source>
@@ -4243,7 +4369,7 @@ The following questions will customize QZ for your equipment and goals.</source>
     </message>
     <message>
         <source>Elapsed</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">बीता समय</translation>
     </message>
     <message>
         <source>Moving T.</source>
@@ -4255,7 +4381,7 @@ The following questions will customize QZ for your equipment and goals.</source>
     </message>
     <message>
         <source>Lap Elapsed</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">लैप समय</translation>
     </message>
     <message>
         <source>Time to Next</source>
@@ -4284,7 +4410,7 @@ The following questions will customize QZ for your equipment and goals.</source>
     </message>
     <message>
         <source>Peloton Offset</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Peloton समय अंतर</translation>
     </message>
     <message>
         <source>Peloton Rem.</source>
@@ -5237,6 +5363,18 @@ and restart QZ</source>
         <translation>Bluetooth बंद है</translation>
     </message>
     <message>
+        <source>Connecting to %1...</source>
+        <translation>%1 से कनेक्ट हो रहा है...</translation>
+    </message>
+    <message>
+        <source>The workout was opened but could not be saved.</source>
+        <translation>वर्कआउट खोला गया लेकिन सहेजा नहीं जा सका।</translation>
+    </message>
+    <message>
+        <source>This workout sport does not match the connected device.</source>
+        <translation>इस वर्कआउट का खेल कनेक्ट किए गए उपकरण से मेल नहीं खाता।</translation>
+    </message>
+    <message>
         <source>BLACK SCREEN</source>
         <extracomment>Button tile on the home page: covers QZ with a black layer during a workout (OLED screens); press and hold anywhere to remove it</extracomment>
         <translation>काली स्क्रीन</translation>
@@ -5255,6 +5393,26 @@ and restart QZ</source>
         <source>Drag Factor</source>
         <extracomment>Tile title (rower): resistance of the flywheel as the Concept2 PM5 measures it, usually 90-140</extracomment>
         <translation>ड्रैग फ़ैक्टर</translation>
+    </message>
+    <message>
+        <source>Pace Level</source>
+        <translation>गति स्तर</translation>
+    </message>
+    <message>
+        <source>Steer Left</source>
+        <translation>बाएँ मोड़ें</translation>
+    </message>
+    <message>
+        <source>Steer Right</source>
+        <translation>दाएँ मोड़ें</translation>
+    </message>
+    <message>
+        <source>Nav Left</source>
+        <translation>बाएँ नेविगेट करें</translation>
+    </message>
+    <message>
+        <source>Nav Right</source>
+        <translation>दाएँ नेविगेट करें</translation>
     </message>
     <message>
         <source>Cadence (spm)</source>
@@ -5415,6 +5573,16 @@ In the next window, allow access to the QZ folder.</source>
 No: QZ keeps it as a treadmill and won&apos;t ask again (a bike can still be set by hand: &quot;Fit Plus Bike&quot; in Fitplus Bike Options).</source>
         <translation>हाँ: QZ &quot;Fit Plus Bike&quot; चालू करेगा और बंद हो जाएगा; इसे बाइक के रूप में कनेक्ट करने के लिए QZ फिर से खोलें।
 नहीं: QZ इसे ट्रेडमिल ही मानेगा और दोबारा नहीं पूछेगा (बाइक अब भी हाथ से सेट की जा सकती है: Fitplus Bike Options में &quot;Fit Plus Bike&quot;)।</translation>
+    </message>
+    <message>
+        <source>This FitShow device looks like a rower. Is it a rower?</source>
+        <translation>यह FitShow डिवाइस रोइंग मशीन जैसा लगता है। क्या यह रोइंग मशीन है?</translation>
+    </message>
+    <message>
+        <source>Yes: QZ enables &quot;FitShow Rower&quot; and closes, open it again to connect to it as a rower.
+No: QZ keeps it as a treadmill and won&apos;t ask again (a rower can still be set by hand: &quot;FitShow Rower&quot; in Rower Options).</source>
+        <translation>हाँ: QZ &quot;FitShow रोइंग मशीन&quot; चालू करेगा और बंद हो जाएगा; इसे रोइंग मशीन के रूप में कनेक्ट करने के लिए QZ फिर से खोलें।
+नहीं: QZ इसे ट्रेडमिल ही मानेगा और दोबारा नहीं पूछेगा (रोइंग मशीन अब भी हाथ से सेट की जा सकती है: Rower Options में &quot;FitShow रोइंग मशीन&quot;)।</translation>
     </message>
     <message>
         <source>You are already connected to Peloton. Do you want to log out?</source>
@@ -5739,7 +5907,7 @@ Open the permission screen?</source>
     </message>
     <message>
         <source>Lock tiles</source>
-        <translation>टाइल लॉक करें</translation>
+        <translation type="vanished">टाइल लॉक करें</translation>
     </message>
     <message>
         <source>Edit tiles</source>
@@ -5822,12 +5990,24 @@ Open the permission screen?</source>
         <translation>मौजूदा सेटअप</translation>
     </message>
     <message>
+        <source>Try the new interface</source>
+        <translation>नया इंटरफ़ेस आज़माएँ</translation>
+    </message>
+    <message>
         <source>Done</source>
         <translation>हो गया</translation>
     </message>
     <message>
         <source>Black screen</source>
         <translation>काली स्क्रीन</translation>
+    </message>
+    <message>
+        <source>Build %1 · %2 UTC</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Build %1 UTC</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -5938,6 +6118,17 @@ Open the permission screen?</source>
     <message>
         <source>Load</source>
         <translation>लोड करें</translation>
+    </message>
+</context>
+<context>
+    <name>proformtreadmill</name>
+    <message>
+        <source>FitPro generic communication failed. Use the treadmill&apos;s physical STOP button.</source>
+        <translation>सामान्य FitPro प्रोटोकॉल से संचार विफल हुआ। ट्रेडमिल के भौतिक STOP बटन का उपयोग करें।</translation>
+    </message>
+    <message>
+        <source>FitPro remote control rejected. Use the treadmill console.</source>
+        <translation>FitPro रिमोट नियंत्रण अस्वीकार कर दिया गया। ट्रेडमिल के कंसोल का उपयोग करें।</translation>
     </message>
 </context>
 <context>
@@ -8100,6 +8291,10 @@ Please enter it below:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Choose your rower here if QZ doesn&apos;t connect to it or shows no data, but it works as an FTMS rower in other apps (for example, Kinomap). If QZ already shows your data, leave this Disabled. Default is “Disabled.”</source>
+        <translation>अगर QZ आपकी रोइंग मशीन से कनेक्ट नहीं होता या डेटा नहीं दिखाता, लेकिन वह दूसरे ऐप में FTMS रोइंग मशीन के रूप में काम करती है (जैसे Kinomap), तो उसे यहाँ चुनें। अगर QZ पहले से डेटा दिखा रहा है, तो इसे अक्षम रहने दें। डिफ़ॉल्ट: अक्षम।</translation>
+    </message>
+    <message>
         <source>Proform/Nordictrack Rower Options</source>
         <translation type="unfinished"></translation>
     </message>
@@ -9025,7 +9220,7 @@ Default: A = -0.96, B = 1.33</source>
     </message>
     <message>
         <source>To ride, turn on the Target Power tile in Tiles Options and press + on the T.Power(W) tile on the main screen.</source>
-        <translation>चलाने के लिए, टाइल विकल्प में Target Power टाइल चालू करें और मुख्य स्क्रीन पर T.Power(W) टाइल पर + दबाएँ।</translation>
+        <translation>चलाने के लिए, टाइल विकल्प में लक्ष्य पावर टाइल चालू करें और मुख्य स्क्रीन पर T.Power(W) टाइल पर + दबाएँ।</translation>
     </message>
     <message>
         <source>If the workout is paused or stopped, press Start first.</source>
@@ -9073,7 +9268,7 @@ Default: A = -0.96, B = 1.33</source>
     </message>
     <message>
         <source>To row, turn on the Target Power tile in Tiles Options and press + on the T.Power(W) tile on the main screen.</source>
-        <translation>रोइंग के लिए, टाइल विकल्प में Target Power टाइल चालू करें और मुख्य स्क्रीन पर T.Power(W) टाइल पर + दबाएँ।</translation>
+        <translation>रोइंग के लिए, टाइल विकल्प में लक्ष्य पावर टाइल चालू करें और मुख्य स्क्रीन पर T.Power(W) टाइल पर + दबाएँ।</translation>
     </message>
     <message>
         <source>Other apps see a bike while “%1” is off.</source>
@@ -9193,11 +9388,11 @@ Default: A = -0.96, B = 1.33</source>
     </message>
     <message>
         <source>Steer Left</source>
-        <translation type="unfinished"></translation>
+        <translation>बाएँ मोड़ें</translation>
     </message>
     <message>
         <source>Steer Right</source>
-        <translation type="unfinished"></translation>
+        <translation>दाएँ मोड़ें</translation>
     </message>
     <message>
         <source>U-Turn</source>
@@ -9225,11 +9420,11 @@ Default: A = -0.96, B = 1.33</source>
     </message>
     <message>
         <source>Nav Left</source>
-        <translation type="unfinished"></translation>
+        <translation>बाएँ नेविगेट करें</translation>
     </message>
     <message>
         <source>Nav Right</source>
-        <translation type="unfinished"></translation>
+        <translation>दाएँ नेविगेट करें</translation>
     </message>
     <message>
         <source>Select/Confirm</source>
@@ -9305,15 +9500,15 @@ Default: A = -0.96, B = 1.33</source>
     </message>
     <message>
         <source>Cruise</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">क्रूज़</translation>
     </message>
     <message>
         <source>Climb</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">चढ़ाई</translation>
     </message>
     <message>
         <source>Sprint</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">स्प्रिंट</translation>
     </message>
     <message>
         <source>Physical resistance knob controls QZ gears</source>
@@ -9462,6 +9657,14 @@ Default: A = -0.96, B = 1.33</source>
     <message>
         <source>Flow Fitness Runner DTM2000i</source>
         <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>FitShow Rower</source>
+        <translation>FitShow रोइंग मशीन</translation>
+    </message>
+    <message>
+        <source>Use the proprietary FitShow rower protocol for devices whose name starts with FS-. This takes precedence over other FS- device options.</source>
+        <translation>जिन डिवाइस के नाम FS- से शुरू होते हैं, उनके लिए FitShow का मालिकाना रोइंग प्रोटोकॉल इस्तेमाल करें। इस विकल्प को FS- डिवाइस के अन्य विकल्पों पर प्राथमिकता दी जाती है।</translation>
     </message>
     <message>
         <source>WaterRower USB</source>
@@ -9860,12 +10063,373 @@ Default: A = -0.96, B = 1.33</source>
         <translation>कंसोल गियर का उपयोग करें</translation>
     </message>
     <message>
+        <source>Reset section?</source>
+        <translation>अनुभाग रीसेट करें?</translation>
+    </message>
+    <message>
+        <source>Settings in “%2” that go back to their default values: %1</source>
+        <translation>“%2” की वे सेटिंग्स जो डिफ़ॉल्ट मानों पर लौटेंगी: %1</translation>
+    </message>
+    <message>
+        <source>Reset section</source>
+        <translation>अनुभाग रीसेट करें</translation>
+    </message>
+    <message>
+        <source>Treadmill Calories from Walking/Running Model</source>
+        <translation>चलने/दौड़ने के मॉडल से ट्रेडमिल कैलोरी</translation>
+    </message>
+    <message>
+        <source>Treadmills whose console does not report calories. Calories come from belt speed, incline and your weight, height, age and sex, using a walking model below your walk-to-run speed (set by your height) and a running model above it. Turn off to use the power-based value instead. A console that reports calories, an external power sensor (Stryd etc.), and Calculate Calories from Heart Rate when it is on, still take priority.</source>
+        <translation>उन ट्रेडमिल के लिए जिनका कंसोल कैलोरी नहीं बताता। कैलोरी की गणना बेल्ट की गति, ढलान, वज़न, ऊँचाई, उम्र और लिंग से होती है। चलने से दौड़ने की संक्रमण गति (ऊँचाई के आधार पर) से नीचे चलने का मॉडल और उससे ऊपर दौड़ने का मॉडल उपयोग होता है। पावर आधारित मान के लिए इसे बंद करें। कैलोरी बताने वाला कंसोल, बाहरी पावर सेंसर (Stryd आदि) और चालू होने पर हृदय गति से कैलोरी की गणना को अब भी प्राथमिकता मिलती है।</translation>
+    </message>
+    <message>
+        <source>Trixter X-Dream Bike Options (Windows/Linux only)</source>
+        <translation>Trixter X-Dream बाइक विकल्प (केवल Windows/Linux)</translation>
+    </message>
+    <message>
+        <source>Trixter X-Dream Bike Enabled</source>
+        <translation>Trixter X-Dream बाइक चालू</translation>
+    </message>
+    <message>
+        <source>Use this to enable or disable detection of the Trixter X-Dream Bike. Not supported in iOS.</source>
+        <translation>Trixter X-Dream बाइक की पहचान चालू या बंद करें। iOS पर समर्थित नहीं है।</translation>
+    </message>
+    <message>
+        <source>Initial connection timeout (ms)</source>
+        <translation>प्रारंभिक कनेक्शन समय सीमा (ms)</translation>
+    </message>
+    <message>
+        <source>The number of milliseconds the app will wait for data from the bike when searching a port.</source>
+        <translation>पोर्ट खोजते समय ऐप बाइक के डेटा के लिए जितने मिलीसेकंड प्रतीक्षा करता है।</translation>
+    </message>
+    <message>
+        <source>The number of milliseconds the app will wait for data from the bike when searching a port : </source>
+        <translation>पोर्ट खोजते समय ऐप बाइक के डेटा के लिए जितने मिलीसेकंड प्रतीक्षा करता है : </translation>
+    </message>
+    <message>
+        <source>Heart Rate Signal Enabled</source>
+        <translation>हृदय गति संकेत चालू</translation>
+    </message>
+    <message>
+        <source>Use this to enable or disable the heart rate signal.</source>
+        <translation>हृदय गति संकेत चालू या बंद करें।</translation>
+    </message>
+    <message>
+        <source>Steering Enabled</source>
+        <translation>स्टीयरिंग चालू</translation>
+    </message>
+    <message>
+        <source>Use this to enable or disable steering.</source>
+        <translation>स्टीयरिंग चालू या बंद करें।</translation>
+    </message>
+    <message>
+        <source>Steering Calibration (Use values from Steering Tile with default calibration)</source>
+        <translation>स्टीयरिंग अंशांकन (डिफ़ॉल्ट अंशांकन पर स्टीयरिंग टाइल के मान उपयोग करें)</translation>
+    </message>
+    <message>
+        <source>Unadjusted steering angle that is 100% left.</source>
+        <translation>100% बाईं ओर के अनुरूप बिना अंशांकित स्टीयरिंग कोण।</translation>
+    </message>
+    <message>
+        <source>Unadjusted steering angle that is 100% left : </source>
+        <translation>100% बाईं ओर के अनुरूप बिना अंशांकित स्टीयरिंग कोण : </translation>
+    </message>
+    <message>
+        <source>Leftmost unadjusted steering angle to be mapped to 0 degrees.</source>
+        <translation>सबसे बाईं ओर का बिना अंशांकित स्टीयरिंग कोण जिसे 0 डिग्री पर मैप किया जाएगा।</translation>
+    </message>
+    <message>
+        <source>Leftmost unadjusted steering angle to be mapped to 0 degrees : </source>
+        <translation>सबसे बाईं ओर का बिना अंशांकित स्टीयरिंग कोण जिसे 0 डिग्री पर मैप किया जाएगा : </translation>
+    </message>
+    <message>
+        <source>Rightmost unadjusted steering angle to be mapped to 0 degrees.</source>
+        <translation>सबसे दाईं ओर का बिना अंशांकित स्टीयरिंग कोण जिसे 0 डिग्री पर मैप किया जाएगा।</translation>
+    </message>
+    <message>
+        <source>Rightmost unadjusted steering angle to be mapped to 0 degrees : </source>
+        <translation>सबसे दाईं ओर का बिना अंशांकित स्टीयरिंग कोण जिसे 0 डिग्री पर मैप किया जाएगा : </translation>
+    </message>
+    <message>
+        <source>Unadjusted steering angle that is 100% right.</source>
+        <translation>100% दाईं ओर के अनुरूप बिना अंशांकित स्टीयरिंग कोण।</translation>
+    </message>
+    <message>
+        <source>Unadjusted steering angle that is 100% right : </source>
+        <translation>100% दाईं ओर के अनुरूप बिना अंशांकित स्टीयरिंग कोण : </translation>
+    </message>
+    <message>
+        <source>Modern interface</source>
+        <translation>आधुनिक इंटरफ़ेस</translation>
+    </message>
+    <message>
+        <source>New look of the main screen, the side menu, the settings and the wizard. Turn it off to get the classic look back.</source>
+        <translation>मुख्य स्क्रीन, साइड मेनू, सेटिंग्स और विज़ार्ड का नया रूप। क्लासिक रूप वापस पाने के लिए बंद करें।</translation>
+    </message>
+    <message>
+        <source>Appearance</source>
+        <translation>रूप</translation>
+    </message>
+    <message>
+        <source>As on the phone</source>
+        <translation>फ़ोन के अनुसार</translation>
+    </message>
+    <message>
+        <source>Dark</source>
+        <translation>गहरा</translation>
+    </message>
+    <message>
+        <source>Light</source>
+        <extracomment>Colour theme: the light one (not &quot;easy&quot; as in the effort scale)</extracomment>
+        <translation>हल्का</translation>
+    </message>
+    <message>
+        <source>Theme</source>
+        <translation>थीम</translation>
+    </message>
+    <message>
+        <source>Graphite</source>
+        <translation>ग्रेफाइट</translation>
+    </message>
+    <message>
+        <source>Black / white</source>
+        <translation>काला / सफ़ेद</translation>
+    </message>
+    <message>
+        <source>Midnight blue</source>
+        <translation>मिडनाइट ब्लू</translation>
+    </message>
+    <message>
+        <source>Accent color</source>
+        <translation>एक्सेंट रंग</translation>
+    </message>
+    <message>
+        <source>Violet</source>
+        <translation>बैंगनी</translation>
+    </message>
+    <message>
+        <source>Blue</source>
+        <translation>नीला</translation>
+    </message>
+    <message>
+        <source>Teal</source>
+        <translation>नीला-हरा</translation>
+    </message>
+    <message>
+        <source>Green</source>
+        <translation>हरा</translation>
+    </message>
+    <message>
+        <source>Orange</source>
+        <translation>नारंगी</translation>
+    </message>
+    <message>
+        <source>Pink</source>
+        <translation>गुलाबी</translation>
+    </message>
+    <message>
+        <source>Smooth Chart Lines:</source>
+        <translation>चार्ट की रेखाएँ चिकनी करें:</translation>
+    </message>
+    <message>
+        <source>Auto</source>
+        <translation>स्वचालित</translation>
+    </message>
+    <message>
+        <source>%1 s</source>
+        <translation>%1 सेकंड</translation>
+    </message>
+    <message>
+        <source>On the Charts page, on the live chart of the main screen and in the charts of the workout email, draw the power, cadence and speed lines as a moving average over the chosen window instead of the raw second-by-second values. On the live chart it is the average of the last seconds up to each point. Auto: 3 seconds during the workout; after Stop 3 seconds plus 2 for every full 30 minutes of the workout, up to 15. Averages, maximums, zones, the power distribution and the FIT file still use the raw values. Default is Off.</source>
+        <translation>चार्ट पेज, मुख्य स्क्रीन के लाइव चार्ट और वर्कआउट ईमेल के चार्ट में पावर, कैडेंस और गति की रेखाएँ हर सेकंड के मूल मानों के बजाय चुनी हुई समयावधि के मूविंग एवरेज के रूप में दिखाएँ। लाइव चार्ट में हर बिंदु तक के पिछले सेकंड का औसत है। स्वचालित: वर्कआउट के दौरान 3 सेकंड; रोकने के बाद 3 सेकंड और हर पूरे 30 मिनट के लिए 2 सेकंड अतिरिक्त, अधिकतम 15। औसत, अधिकतम, ज़ोन, पावर वितरण और FIT फ़ाइल में मूल मान ही उपयोग होते हैं। डिफ़ॉल्ट बंद है।</translation>
+    </message>
+    <message>
         <source>Automatic Chart Switching (seconds):</source>
         <translation>चार्ट का अपने आप बदलना (सेकंड):</translation>
     </message>
     <message>
         <source>How long each full screen chart stays before the next one, from 1 to 60 seconds. To start the switching, open a chart full screen and tap the play button in the top right corner. Default is 5.</source>
         <translation>पूर्ण स्क्रीन में हर चार्ट अगले चार्ट से पहले कितनी देर दिखे, 1 से 60 सेकंड। शुरू करने के लिए, कोई चार्ट पूर्ण स्क्रीन में खोलें और ऊपर दाएँ कोने में प्ले बटन पर टैप करें। डिफ़ॉल्ट 5 है।</translation>
+    </message>
+    <message>
+        <source>Virtual Gearing Profile</source>
+        <translation>वर्चुअल गियर प्रोफ़ाइल</translation>
+    </message>
+    <message>
+        <source>Mixed Terrain (1×24)</source>
+        <translation>मिश्रित भूभाग (1×24)</translation>
+    </message>
+    <message>
+        <source>Flat</source>
+        <translation>समतल</translation>
+    </message>
+    <message>
+        <source>All-Arounder</source>
+        <translation>बहुउपयोगी</translation>
+    </message>
+    <message>
+        <source>Climbing</source>
+        <translation>चढ़ाई</translation>
+    </message>
+    <message>
+        <source>Select the same sequential gearing profile as in Rouvy.</source>
+        <translation>Rouvy की तरह वही क्रमिक गियर बदलने की प्रोफ़ाइल चुनें।</translation>
+    </message>
+    <message>
+        <source>Use Zwift Right Controller Only</source>
+        <translation>केवल दाएँ Zwift कंट्रोलर का उपयोग करें</translation>
+    </message>
+    <message>
+        <source>Doesn&apos;t require a Zwift unlock.</source>
+        <translation>Zwift अनलॉक करने की आवश्यकता नहीं है।</translation>
+    </message>
+    <message>
+        <source>Wear OS Watch Heart Rate Sleeps Between Workouts</source>
+        <translation>वर्कआउट के बीच Wear OS घड़ी पर हृदय गति की माप रोकें</translation>
+    </message>
+    <message>
+        <source>With the QZ app on a Wear OS watch, the watch measures heart rate only during a workout and sleeps in between, which saves its battery. Turn off to keep it measuring whenever QZ is open on the phone, for example for workouts where the equipment reports no speed or cadence.</source>
+        <translation>Wear OS घड़ी पर QZ ऐप इस्तेमाल करने पर घड़ी सिर्फ़ वर्कआउट के दौरान हृदय गति मापती है और बैटरी बचाने के लिए बीच में माप रोक देती है। फ़ोन पर QZ खुला रहने तक माप जारी रखने के लिए यह विकल्प बंद करें, जैसे उन वर्कआउट में जिनमें उपकरण गति या कैडेंस का डेटा नहीं भेजता।</translation>
+    </message>
+    <message>
+        <source>Shimano Di2 Options</source>
+        <translation>Shimano Di2 के विकल्प</translation>
+    </message>
+    <message>
+        <source>Shimano Di2 (D-FLY)</source>
+        <translation>Shimano Di2 (D-FLY)</translation>
+    </message>
+    <message>
+        <source>Use your Di2 hood buttons to change gears on QZ. In E-TUBE Project, assign one button to D-FLY Ch1 (gear up) and one to D-FLY Ch2 (gear down), then close E-TUBE so the derailleur is free to connect.</source>
+        <translation>QZ में गियर बदलने के लिए ब्रेक लीवर पर लगे Di2 बटन इस्तेमाल करें। E-TUBE Project में एक बटन D-FLY Ch1 (ऊँचा गियर) और दूसरा D-FLY Ch2 (नीचा गियर) को असाइन करें। फिर E-TUBE बंद करें, ताकि डिरेलर कनेक्ट हो सके।</translation>
+    </message>
+    <message>
+        <source>Swap Ch1 / Ch2</source>
+        <translation>Ch1 और Ch2 की अदला-बदली करें</translation>
+    </message>
+    <message>
+        <source>Ch1 becomes gear down and Ch2 gear up.</source>
+        <translation>Ch1 से नीचा गियर और Ch2 से ऊँचा गियर लगेगा।</translation>
+    </message>
+    <message>
+        <source>ProForm/NordicTrack Generic (Experimental)</source>
+        <translation>ProForm/NordicTrack सामान्य (प्रायोगिक)</translation>
+    </message>
+    <message>
+        <source>Experimental BLE protocol. Restart QZ. For first testing stand beside the belt, attach the safety key and use the physical STOP button if communication fails.</source>
+        <translation>प्रायोगिक BLE प्रोटोकॉल। QZ को पुनः प्रारंभ करें। पहली बार परीक्षण करते समय ट्रेडमिल के बेल्ट के बगल में खड़े हों, सुरक्षा कुंजी लगाएँ और संचार विफल होने पर भौतिक STOP बटन का उपयोग करें।</translation>
+    </message>
+    <message>
+        <source>Bike Calories from Cycling Model</source>
+        <translation>साइकिलिंग मॉडल से बाइक की कैलोरी</translation>
+    </message>
+    <message>
+        <source>Use the ACSM cycling model to estimate calories from power and body weight. Turn off to use the legacy formula. Calories reported by the bike and heart rate calories when enabled still take priority.</source>
+        <translation>पावर और शरीर के वज़न से कैलोरी का अनुमान लगाने के लिए ACSM साइकिलिंग मॉडल का उपयोग करें। पुराने फ़ॉर्मूले का उपयोग करने के लिए बंद करें। बाइक द्वारा बताई गई कैलोरी और सक्षम होने पर हृदय गति से गणना की गई कैलोरी को प्राथमिकता मिलती रहेगी।</translation>
+    </message>
+    <message>
+        <source>Native iOS Workout Session (Experimental)</source>
+        <translation>नेटिव iOS वर्कआउट सत्र (प्रायोगिक)</translation>
+    </message>
+    <message>
+        <source>Receive heart rate from supported AirPods or other HealthKit sources even when the iPhone screen is off or locked. Requires iOS 26 or newer. If prompted, allow access to workout data while locked. Default is off. Restart QZ after changing this setting.</source>
+        <translation>iPhone की स्क्रीन बंद या लॉक होने पर भी समर्थित AirPods या अन्य HealthKit स्रोतों से हृदय गति प्राप्त करें। iOS 26 या नया संस्करण आवश्यक है। पूछे जाने पर लॉक होने के दौरान वर्कआउट डेटा तक पहुँच की अनुमति दें। डिफ़ॉल्ट रूप से बंद है। सेटिंग बदलने के बाद QZ पुनः शुरू करें।</translation>
+    </message>
+    <message>
+        <source>Speed Sensor Options</source>
+        <translation>गति सेंसर के विकल्प</translation>
+    </message>
+    <message>
+        <source>Speed Sensor as a Bike</source>
+        <translation>गति सेंसर को बाइक के रूप में उपयोग करें</translation>
+    </message>
+    <message>
+        <source>Use wheel speed as the primary bike speed and estimate watts from it. A separate cadence sensor can remain connected as an accessory. Default is off.</source>
+        <translation>पहिए की गति को बाइक की मुख्य गति मानें और उससे वाट में शक्ति का अनुमान लगाएँ। अलग कैडेंस सेंसर एक सहायक उपकरण के रूप में जुड़ा रह सकता है। डिफ़ॉल्ट रूप से बंद है।</translation>
+    </message>
+    <message>
+        <source>Speed Sensor:</source>
+        <translation>गति सेंसर:</translation>
+    </message>
+    <message>
+        <source>Select the Bluetooth CSC speed sensor mounted on the wheel. The wheel circumference is taken from the Gear settings. The watt value is an estimate and should be validated on the trainer.</source>
+        <translation>पहिए पर लगे Bluetooth CSC गति सेंसर का चयन करें। पहिए की परिधि गियर सेटिंग से ली जाती है। वाट में शक्ति का मान एक अनुमान है और इसे ट्रेनर पर सत्यापित किया जाना चाहिए।</translation>
+    </message>
+    <message>
+        <source>External Power Meter ERG Bias Compensation</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>For bikes with native ERG and an external power meter, compensate the difference between trainer and power meter readings. The Up and Down Watt Filters limit the correction in each direction. Default is off (legacy compensation).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Volava USB Bike Options</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>ADC at minimum resistance:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>ADC at maximum resistance:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Nordictrack T Series 8</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Bulgarian</source>
+        <translation>बल्गेरियाई</translation>
+    </message>
+    <message>
+        <source>Slovak</source>
+        <translation>स्लोवाक</translation>
+    </message>
+    <message>
+        <source>Slovenian</source>
+        <translation>स्लोवेनियाई</translation>
+    </message>
+    <message>
+        <source>Estonian</source>
+        <translation>एस्टोनियाई</translation>
+    </message>
+    <message>
+        <source>Latvian</source>
+        <translation>लातवियाई</translation>
+    </message>
+    <message>
+        <source>Lithuanian</source>
+        <translation>लिथुआनियाई</translation>
+    </message>
+    <message>
+        <source>Croatian</source>
+        <translation>क्रोएशियाई</translation>
+    </message>
+    <message>
+        <source>Gears Max:</source>
+        <translation>अधिकतम गियर:</translation>
+    </message>
+    <message>
+        <source>Maximum gear value allowed. Default is 999.</source>
+        <translation>गियर का अधिकतम अनुमत मान। डिफ़ॉल्ट मान 999 है।</translation>
+    </message>
+    <message>
+        <source>Gears Min:</source>
+        <translation>न्यूनतम गियर:</translation>
+    </message>
+    <message>
+        <source>Minimum gear value allowed. Default is -999.</source>
+        <translation>गियर का न्यूनतम अनुमत मान। डिफ़ॉल्ट मान -999 है।</translation>
+    </message>
+    <message>
+        <source>DKN H2O AR (TC174, experimental)</source>
+        <translation>DKN H2O AR (TC174, प्रायोगिक)</translation>
+    </message>
+    <message>
+        <source>Only for the legacy DKN TC174 rower. Set FTMS Bike and FTMS Rower to Disabled and restart QZ. Diagnostic read-only support.</source>
+        <translation>केवल पुराने DKN TC174 रोइंग मशीन के लिए। FTMS Bike और FTMS Rower को अक्षम पर सेट करें और QZ को पुनः प्रारंभ करें। केवल पढ़ने के लिए नैदानिक सहायता।</translation>
     </message>
 </context>
 <context>
@@ -10023,7 +10587,7 @@ Default: A = -0.96, B = 1.33</source>
     </message>
     <message>
         <source>Speed</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">गति</translation>
     </message>
     <message>
         <source>Order index:</source>
@@ -10043,11 +10607,11 @@ Default: A = -0.96, B = 1.33</source>
     </message>
     <message>
         <source>Inclination</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">ढलान</translation>
     </message>
     <message>
         <source>Cadence</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">कैडेंस</translation>
     </message>
     <message>
         <source>Enable Cadence color</source>
@@ -10075,7 +10639,7 @@ Default: A = -0.96, B = 1.33</source>
     </message>
     <message>
         <source>Calories</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">कैलोरी</translation>
     </message>
     <message>
         <source>Estimated calories burned during session, calculated on weight, age, and watts.</source>
@@ -10083,7 +10647,7 @@ Default: A = -0.96, B = 1.33</source>
     </message>
     <message>
         <source>Odometer</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">कुल दूरी</translation>
     </message>
     <message>
         <source>Estimated distance traveled during the session.</source>
@@ -10091,7 +10655,7 @@ Default: A = -0.96, B = 1.33</source>
     </message>
     <message>
         <source>Pace</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">पेस</translation>
     </message>
     <message>
         <source>Average Pace</source>
@@ -10111,7 +10675,7 @@ Default: A = -0.96, B = 1.33</source>
     </message>
     <message>
         <source>Resistance</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">प्रतिरोध</translation>
     </message>
     <message>
         <source>Displays your bike’s resistance. The +/- buttons can be used to change resistance, if your bike is compatible.</source>
@@ -10119,7 +10683,7 @@ Default: A = -0.96, B = 1.33</source>
     </message>
     <message>
         <source>Watt</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">पावर</translation>
     </message>
     <message>
         <source>Displays the watts generated by your current effort. Watt is also referred to as output (for example, in Peloton). If your equipment does not communicate watts, QZ will calculate watts using resistance and cadence.</source>
@@ -10135,7 +10699,7 @@ Default: A = -0.96, B = 1.33</source>
     </message>
     <message>
         <source>AVG Watt</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">औसत पावर</translation>
     </message>
     <message>
         <source>Average watts produced for the session.</source>
@@ -10163,7 +10727,7 @@ Default: A = -0.96, B = 1.33</source>
     </message>
     <message>
         <source>Fan</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">पंखा</translation>
     </message>
     <message>
         <source>Built-in treadmill fan speed (Treadmill only)</source>
@@ -10171,7 +10735,7 @@ Default: A = -0.96, B = 1.33</source>
     </message>
     <message>
         <source>Jouls</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">कार्य (kJ)</translation>
     </message>
     <message>
         <source>Cumulative power produced during the session in kilojoules.</source>
@@ -10179,7 +10743,7 @@ Default: A = -0.96, B = 1.33</source>
     </message>
     <message>
         <source>Elapsed</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">बीता समय</translation>
     </message>
     <message>
         <source>Total time from start of the session.</source>
@@ -10187,7 +10751,7 @@ Default: A = -0.96, B = 1.33</source>
     </message>
     <message>
         <source>Moving Time</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">गतिमान समय</translation>
     </message>
     <message>
         <source>Total time moving during the session.</source>
@@ -10195,7 +10759,7 @@ Default: A = -0.96, B = 1.33</source>
     </message>
     <message>
         <source>Peloton Offset</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Peloton समय अंतर</translation>
     </message>
     <message>
         <source>Allows you to sync resistance and cadence target changes with the Peloton coach’s callouts. If the targets are changing in QZ after the coach’s callouts, use the ‘+’ button to add seconds (essentially speeding QZ up). Use the ‘-’ button to slow QZ down. Use this tile in conjunction with the Remaining Time/Row tile (see below).</source>
@@ -10211,11 +10775,11 @@ Default: A = -0.96, B = 1.33</source>
     </message>
     <message>
         <source>Lap Elapsed</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">लैप समय</translation>
     </message>
     <message>
         <source>Peloton Resistance</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Peloton प्रतिरोध</translation>
     </message>
     <message>
         <source>Enable Peloton Resistance color</source>
@@ -10227,11 +10791,11 @@ Default: A = -0.96, B = 1.33</source>
     </message>
     <message>
         <source>Target Resistance</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">लक्ष्य प्रतिरोध</translation>
     </message>
     <message>
         <source>Target Peloton Resistance</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">लक्ष्य Peloton प्रतिरोध</translation>
     </message>
     <message>
         <source>Displays target resistance converted to the Peloton bike scale of 1 to 100. For example, during a Peloton class, you want the resistance displayed in this tile to match the Peloton Resistance Tile.</source>
@@ -10239,7 +10803,7 @@ Default: A = -0.96, B = 1.33</source>
     </message>
     <message>
         <source>Target Cadence</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">लक्ष्य कैडेंस</translation>
     </message>
     <message>
         <source>Displays target cadence.</source>
@@ -10247,7 +10811,7 @@ Default: A = -0.96, B = 1.33</source>
     </message>
     <message>
         <source>Target Power</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">लक्ष्य पावर</translation>
     </message>
     <message>
         <source>Displays target output (watts) when this information is provided by third-party apps.</source>
@@ -10275,7 +10839,7 @@ Default: A = -0.96, B = 1.33</source>
     </message>
     <message>
         <source>Watt/Kg</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">W/kg</translation>
     </message>
     <message>
         <source>Calculates your output (watts) divided by your weight. This is the primary metric used by Zwift and similar apps to calculate your virtual speed. NOTE: This is a much better metric to use than Output/Watts when comparing your effort to other users. This is why Peloton’s leaderboard, which uses only Output, is flawed.</source>
@@ -10716,6 +11280,26 @@ Default: A = -0.96, B = 1.33</source>
         <translation>(केवल Concept2 PM5) ड्रैग फ़ैक्टर दिखाता है: फ़्लाईव्हील का वास्तविक प्रतिरोध, जो डैम्पर लीवर से बदलता है।</translation>
     </message>
     <message>
+        <source>Preset Speed 6</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Preset Speed 7</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Preset Speed 8</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Preset Speed 9</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Preset Speed 10</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Pace (Bike)</source>
         <translation>पेस (बाइक)</translation>
     </message>
@@ -10742,6 +11326,34 @@ Default: A = -0.96, B = 1.33</source>
     <message>
         <source>Off</source>
         <translation>बंद</translation>
+    </message>
+    <message>
+        <source>Peloton Rowing Pace Level</source>
+        <translation>Peloton रोइंग गति स्तर</translation>
+    </message>
+    <message>
+        <source>Adjust the Peloton rowing pace level during a workout.</source>
+        <translation>वर्कआउट के दौरान Peloton रोइंग गति स्तर समायोजित करें।</translation>
+    </message>
+    <message>
+        <source>order index:</source>
+        <translation>क्रम सूचकांक:</translation>
+    </message>
+    <message>
+        <source>Steering Big Buttons</source>
+        <translation>स्टीयरिंग के बड़े बटन</translation>
+    </message>
+    <message>
+        <source>Shows left and right steering buttons on the dashboard for connected apps. Restart QZ to enable the virtual Bluetooth steering service for Zwift.</source>
+        <translation>कनेक्ट किए गए ऐप्स के लिए डैशबोर्ड पर बाएँ और दाएँ मोड़ने के बटन दिखाता है। Zwift के लिए वर्चुअल Bluetooth स्टीयरिंग सेवा सक्षम करने के लिए QZ को पुनः प्रारंभ करें।</translation>
+    </message>
+    <message>
+        <source>Navigation Big Buttons</source>
+        <translation>नेविगेशन के बड़े बटन</translation>
+    </message>
+    <message>
+        <source>Shows left and right navigation buttons for OpenBikeControl apps such as MyWhoosh. These buttons select directions rather than steer the bike.</source>
+        <translation>MyWhoosh जैसे OpenBikeControl ऐप्स के लिए बाएँ और दाएँ नेविगेशन बटन दिखाता है। ये बटन साइकिल को मोड़ने के बजाय मार्ग की दिशा चुनते हैं।</translation>
     </message>
 </context>
 <context>

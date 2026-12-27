@@ -157,12 +157,52 @@
 <context>
     <name>ConsoleTypeHint</name>
     <message>
+        <source>QZ found %1 but doesn&apos;t know it. What is it?</source>
+        <translation>QZが%1を見つけましたが、未対応の名前です。これは何ですか？</translation>
+    </message>
+    <message>
+        <source>Your choice opens the setting to turn on. QZ changes nothing by itself.</source>
+        <translation>選択すると、オンにする設定が開きます。QZが自動で変更することはありません。</translation>
+    </message>
+    <message>
+        <source>%1 is connected but sends no data. If you are already exercising, what is it?</source>
+        <translation>%1は接続されていますが、データが届いていません。すでに運動中の場合、これは何ですか？</translation>
+    </message>
+    <message>
+        <source>%1 works with QZ now. Send the debug log, so that QZ connects it by itself for everyone?</source>
+        <translation>%1がQZで動作しました。すべてのユーザーでQZが自動接続できるように、デバッグログを送信しますか？</translation>
+    </message>
+    <message>
+        <source>You see the email before it is sent.</source>
+        <translation>送信前にメールの内容を確認できます。</translation>
+    </message>
+    <message>
+        <source>Send log</source>
+        <translation>ログを送信</translation>
+    </message>
+    <message>
+        <source>Treadmill</source>
+        <translation>トレッドミル</translation>
+    </message>
+    <message>
+        <source>Rower</source>
+        <translation>ローイングマシン</translation>
+    </message>
+    <message>
+        <source>Help</source>
+        <translation>ヘルプ</translation>
+    </message>
+    <message>
         <source>%1 says it is a bike or an elliptical, not a treadmill. Which one is it?</source>
         <translation>%1 はトレッドミルではなく、自転車またはエリプティカルだと応答しています。どちらですか？</translation>
     </message>
     <message>
         <source>%1 says it is a bike, not a treadmill.</source>
         <translation>%1 はトレッドミルではなく、自転車だと応答しています。</translation>
+    </message>
+    <message>
+        <source>%1 sends bike data, not treadmill data. If it is a bike, choose it in FTMS Bike.</source>
+        <translation>%1 はトレッドミルではなく自転車のデータを送っています。自転車の場合は「FTMS規格対応バイクの個別選択」で選んでください。</translation>
     </message>
     <message>
         <source>No data with Bike? Then try Toorx FTMS Bike.</source>
@@ -409,7 +449,6 @@
     </message>
     <message>
         <source>d MMMM yyyy</source>
-        <extracomment>The same with the year</extracomment>
         <translation>yyyy年M月d日</translation>
     </message>
     <message>
@@ -433,6 +472,37 @@
         <source>Remove %1 from the list</source>
         <extracomment>%1: the name of a device</extracomment>
         <translation>%1 をリストから削除</translation>
+    </message>
+</context>
+<context>
+    <name>DeviceComboBox</name>
+    <message>
+        <source>recognized as a bike</source>
+        <translation>バイクとして認識</translation>
+    </message>
+    <message>
+        <source>recognized as a treadmill</source>
+        <translation>トレッドミルとして認識</translation>
+    </message>
+    <message>
+        <source>recognized as an elliptical</source>
+        <translation>エリプティカルとして認識</translation>
+    </message>
+    <message>
+        <source>recognized as a rower</source>
+        <translation>ローイングマシンとして認識</translation>
+    </message>
+    <message>
+        <source>recognized as a stair climber</source>
+        <translation>ステアクライマーとして認識</translation>
+    </message>
+    <message>
+        <source>recognized as a jump rope</source>
+        <translation>縄跳びとして認識</translation>
+    </message>
+    <message>
+        <source>All other Bluetooth devices found</source>
+        <translation>検出されたその他すべてのBluetoothデバイス</translation>
     </message>
 </context>
 <context>
@@ -1638,6 +1708,14 @@ QZの設定を更新しますか?</translation>
         <source>Coach S connected!</source>
         <translation>Coach Sに接続しました！</translation>
     </message>
+    <message>
+        <source>Shimano Di2 Connected!</source>
+        <translation>Shimano Di2に接続しました！</translation>
+    </message>
+    <message>
+        <source>Kingsmith treadmill Bluetooth service unavailable. Retrying connection; if the problem persists, restart the treadmill.</source>
+        <translation>Kingsmith ランニングマシンの Bluetooth サービスを利用できません。再接続を試みています。問題が続く場合は、ランニングマシンを再起動してください。</translation>
+    </message>
 </context>
 <context>
     <name>QPlatformTheme</name>
@@ -1937,7 +2015,7 @@ QZの設定を更新しますか?</translation>
     </message>
     <message>
         <source>Training programs (*.xml *.zwo *.mrc *.erg *.json *.xsr)</source>
-        <translation>トレーニングプログラム (*.xml *.zwo *.mrc *.erg *.json *.xsr)</translation>
+        <translation type="vanished">トレーニングプログラム (*.xml *.zwo *.mrc *.erg *.json *.xsr)</translation>
     </message>
     <message>
         <source>All files (*)</source>
@@ -1967,6 +2045,10 @@ QZの設定を更新しますか?</translation>
         <source>Other folders</source>
         <translation>その他のフォルダー</translation>
     </message>
+    <message>
+        <source>Training programs</source>
+        <translation>トレーニングプログラム</translation>
+    </message>
 </context>
 <context>
     <name>TrainingProgramsListJS</name>
@@ -1976,7 +2058,7 @@ QZの設定を更新しますか?</translation>
     </message>
     <message>
         <source>Training programs (*.xml *.zwo *.mrc *.erg *.json *.xsr)</source>
-        <translation>トレーニングプログラム (*.xml *.zwo *.mrc *.erg *.json *.xsr)</translation>
+        <translation type="vanished">トレーニングプログラム (*.xml *.zwo *.mrc *.erg *.json *.xsr)</translation>
     </message>
     <message>
         <source>All files (*)</source>
@@ -2041,6 +2123,10 @@ QZの設定を更新しますか?</translation>
     <message>
         <source>Start Workout</source>
         <translation>ワークアウトを開始</translation>
+    </message>
+    <message>
+        <source>Training programs</source>
+        <translation>トレーニングプログラム</translation>
     </message>
 </context>
 <context>
@@ -3308,6 +3394,10 @@ QZの設定を更新しますか?</translation>
         <source>Training Programs</source>
         <extracomment>The title of the page with the list of training programs: a screen reader says it as the name of the page.</extracomment>
         <translation>トレーニングプログラム</translation>
+    </message>
+    <message>
+        <source>Total Elevation Gain</source>
+        <translation>累積上昇高度</translation>
     </message>
 </context>
 <context>
@@ -4615,7 +4705,7 @@ This may take a few moments on first startup.</source>
     </message>
     <message>
         <source>N/A</source>
-        <translation>該当なし</translation>
+        <translation type="vanished">該当なし</translation>
     </message>
     <message>
         <source>3s avg</source>
@@ -5365,6 +5455,14 @@ QZを再起動してください</translation>
         <translation>Bluetoothがオフです</translation>
     </message>
     <message>
+        <source>The workout was opened but could not be saved.</source>
+        <translation>ワークアウトを開きましたが、保存できませんでした。</translation>
+    </message>
+    <message>
+        <source>This workout sport does not match the connected device.</source>
+        <translation>このワークアウトの種目は接続中の機器と一致しません。</translation>
+    </message>
+    <message>
         <source>BLACK SCREEN</source>
         <extracomment>Button tile on the home page: covers QZ with a black layer during a workout (OLED screens); press and hold anywhere to remove it</extracomment>
         <translation>黒い画面</translation>
@@ -5383,6 +5481,26 @@ QZを再起動してください</translation>
         <source>Drag Factor</source>
         <extracomment>Tile title (rower): resistance of the flywheel as the Concept2 PM5 measures it, usually 90-140</extracomment>
         <translation>ドラッグファクター</translation>
+    </message>
+    <message>
+        <source>Pace Level</source>
+        <translation>ペースレベル</translation>
+    </message>
+    <message>
+        <source>Steer Left</source>
+        <translation>左に操舵</translation>
+    </message>
+    <message>
+        <source>Steer Right</source>
+        <translation>右に操舵</translation>
+    </message>
+    <message>
+        <source>Nav Left</source>
+        <translation>左へナビゲーション</translation>
+    </message>
+    <message>
+        <source>Nav Right</source>
+        <translation>右へナビゲーション</translation>
     </message>
     <message>
         <source>Cadence (spm)</source>
@@ -5459,7 +5577,7 @@ QZ Classificaを有効にして
     </message>
     <message>
         <source>Disabled</source>
-        <translation>無効</translation>
+        <translation type="vanished">無効</translation>
     </message>
     <message>
         <source>Select a device</source>
@@ -5670,6 +5788,16 @@ No: QZ keeps it as a treadmill and won&apos;t ask again (a bike can still be set
 いいえ：QZはトレッドミルとして扱い、今後は確認しません（バイクは手動でも設定できます：「Fitplusバイク設定」の「Fit Plusバイク接続有効化」）。</translation>
     </message>
     <message>
+        <source>This FitShow device looks like a rower. Is it a rower?</source>
+        <translation>このFitShowデバイスはローイングマシンのようです。ローイングマシンですか？</translation>
+    </message>
+    <message>
+        <source>Yes: QZ enables &quot;FitShow Rower&quot; and closes, open it again to connect to it as a rower.
+No: QZ keeps it as a treadmill and won&apos;t ask again (a rower can still be set by hand: &quot;FitShow Rower&quot; in Rower Options).</source>
+        <translation>はい：QZは「FitShow ローイングマシン」を有効にして終了します。もう一度開くとローイングマシンとして接続します。
+いいえ：QZはトレッドミルとして扱い、今後は確認しません（ローイングマシンは手動でも設定できます：「ローイング（ボート漕ぎ）設定」の「FitShow ローイングマシン」）。</translation>
+    </message>
+    <message>
         <source>You are already connected to Peloton. Do you want to log out?</source>
         <translation>Pelotonにすでに接続されています。ログアウトしますか？</translation>
     </message>
@@ -5747,7 +5875,7 @@ No: QZ keeps it as a treadmill and won&apos;t ask again (a bike can still be set
     </message>
     <message>
         <source>Lock tiles</source>
-        <translation>タイルをロック</translation>
+        <translation type="vanished">タイルをロック</translation>
     </message>
     <message>
         <source>Disable auto resistance</source>
@@ -6027,6 +6155,14 @@ Open the permission screen?</source>
         <source>Black screen</source>
         <translation>黒い画面</translation>
     </message>
+    <message>
+        <source>Build %1 · %2 UTC</source>
+        <translation>ビルド %1 · %2 UTC</translation>
+    </message>
+    <message>
+        <source>Build %1 UTC</source>
+        <translation>ビルド %1 UTC</translation>
+    </message>
 </context>
 <context>
     <name>peloton</name>
@@ -6136,6 +6272,17 @@ Open the permission screen?</source>
     <message>
         <source>Restore files</source>
         <translation>ファイルを復元</translation>
+    </message>
+</context>
+<context>
+    <name>proformtreadmill</name>
+    <message>
+        <source>FitPro generic communication failed. Use the treadmill&apos;s physical STOP button.</source>
+        <translation>汎用 FitPro プロトコルでの通信に失敗しました。トレッドミル本体の STOP ボタンを使用してください。</translation>
+    </message>
+    <message>
+        <source>FitPro remote control rejected. Use the treadmill console.</source>
+        <translation>FitProの遠隔操作が拒否されました。トレッドミルのコンソールを使用してください。</translation>
     </message>
 </context>
 <context>
@@ -7438,20 +7585,20 @@ Open the permission screen?</source>
         <translation>カタルーニャ語</translation>
     </message>
     <message>
-        <source>Croatian</source>
-        <translation>クロアチア語</translation>
-    </message>
-    <message>
-        <source>Lithuanian</source>
-        <translation>リトアニア語</translation>
+        <source>Estonian</source>
+        <translation>エストニア語</translation>
     </message>
     <message>
         <source>Latvian</source>
         <translation>ラトビア語</translation>
     </message>
     <message>
-        <source>Estonian</source>
-        <translation>エストニア語</translation>
+        <source>Lithuanian</source>
+        <translation>リトアニア語</translation>
+    </message>
+    <message>
+        <source>Croatian</source>
+        <translation>クロアチア語</translation>
     </message>
     <message>
         <source>Slovenian</source>
@@ -8702,10 +8849,6 @@ Please enter it below:</source>
         <translation>グラファイト</translation>
     </message>
     <message>
-        <source>Black (OLED)</source>
-        <translation type="vanished">ブラック (OLED)</translation>
-    </message>
-    <message>
         <source>Black / white</source>
         <translation>ブラック / ホワイト</translation>
     </message>
@@ -8720,14 +8863,6 @@ Please enter it below:</source>
     <message>
         <source>Accent color</source>
         <translation>アクセントカラー</translation>
-    </message>
-    <message>
-        <source>Text size</source>
-        <translation type="vanished">文字サイズ</translation>
-    </message>
-    <message>
-        <source>Size of the text of the modern interface, in percent, from 80 to 170. The default is 100.</source>
-        <translation type="vanished">モダンインターフェースの文字サイズ（パーセント、80～170）。既定値は 100 です。</translation>
     </message>
     <message>
         <source>Violet</source>
@@ -9024,6 +9159,18 @@ Please enter it below:</source>
     <message>
         <source>Allows you to force QZ to connect to your FTMS Rower. If you are in doubt, leave this Disabled and send an email to the QZ support. Default is “Disabled.”</source>
         <translation>QZをFTMSローイングマシンに強制接続できます。不明な場合は、これを無効のままにして、QZサポートにメールしてください。初期設定は「無効」です。</translation>
+    </message>
+    <message>
+        <source>Choose your rower here if QZ doesn&apos;t connect to it or shows no data, but it works as an FTMS rower in other apps (for example, Kinomap). If QZ already shows your data, leave this Disabled. Default is “Disabled.”</source>
+        <translation>QZがローイングマシンに接続しない、またはデータを表示しないのに、他のアプリ（Kinomapなど）ではFTMSローイングマシンとして動作する場合、ここで選択してください。QZがすでにデータを表示している場合は「無効」のままにしてください。デフォルトは「無効」です。</translation>
+    </message>
+    <message>
+        <source>FitShow Rower</source>
+        <translation>FitShow ローイングマシン</translation>
+    </message>
+    <message>
+        <source>Use the proprietary FitShow rower protocol for devices whose name starts with FS-. This takes precedence over other FS- device options.</source>
+        <translation>名前が FS- で始まる機器に FitShow 独自のローイングマシン用プロトコルを使用します。この設定は、FS- 機器の他の設定より優先されます。</translation>
     </message>
     <message>
         <source>WaterRower USB</source>
@@ -9930,10 +10077,6 @@ AとBの両方が0の場合、QZはデフォルトの計算式（9.8 × 体重 �
         <translation>バイクパワーセンサーとして接続</translation>
     </message>
     <message>
-        <source>This changes the virtual Bluetooth bridge from the standard FMTS to the Power Sensor interface. Default is off.</source>
-        <translation type="vanished">仮想Bluetooth接続の方式を&#x3000;標準のFTMSからパワーセンサーインターフェース（CPS）へと切り替えます&#x3000;デフォルトはオフです</translation>
-    </message>
-    <message>
         <source>This changes the virtual Bluetooth bridge from the standard FTMS to the Power Sensor interface. Default is off.</source>
         <translation>仮想Bluetooth接続の方式を&#x3000;標準のFTMSからパワーセンサーインターフェース（CPS）へと切り替えます&#x3000;デフォルトはオフです</translation>
     </message>
@@ -10071,7 +10214,7 @@ AとBの両方が0の場合、QZはデフォルトの計算式（9.8 × 体重 �
     </message>
     <message>
         <source>Fake Device</source>
-        <translation>仮想デバイス（バイク）のシミュレート</translation>
+        <translation type="vanished">仮想デバイス（バイク）のシミュレート</translation>
     </message>
     <message>
         <source>Fake Device (Bike)</source>
@@ -10348,6 +10491,234 @@ AとBの両方が0の場合、QZはデフォルトの計算式（9.8 × 体重 �
     <message>
         <source>Treadmills whose console does not report calories. Calories come from belt speed, incline and your weight, height, age and sex, using a walking model below your walk-to-run speed (set by your height) and a running model above it. Turn off to use the power-based value instead. A console that reports calories, an external power sensor (Stryd etc.), and Calculate Calories from Heart Rate when it is on, still take priority.</source>
         <translation>コンソールが消費カロリーを送らないトレッドミル向けです。ベルト速度、傾斜、体重・身長・年齢・性別から計算し、身長から決まる歩行から走行への切り替え速度より遅いときは歩行モデル、速いときは走行モデルを使います。オフにするとパワーに基づく値を使います。コンソールが送る消費カロリー、外部パワーセンサー（Stryd など）、オンのときの「心拍数ベースで消費カロリーを計算」が引き続き優先されます。</translation>
+    </message>
+    <message>
+        <source>Trixter X-Dream Bike Options (Windows/Linux only)</source>
+        <translation>Trixter X-Dream バイク設定（Windows/Linux のみ）</translation>
+    </message>
+    <message>
+        <source>Trixter X-Dream Bike Enabled</source>
+        <translation>Trixter X-Dream バイクを有効化</translation>
+    </message>
+    <message>
+        <source>Use this to enable or disable detection of the Trixter X-Dream Bike. Not supported in iOS.</source>
+        <translation>Trixter X-Dream バイクの検出を有効または無効にします。iOS ではサポートされません。</translation>
+    </message>
+    <message>
+        <source>Initial connection timeout (ms)</source>
+        <translation>初回接続タイムアウト（ms）</translation>
+    </message>
+    <message>
+        <source>The number of milliseconds the app will wait for data from the bike when searching a port.</source>
+        <translation>ポート検索時にバイクからのデータを待つ時間（ミリ秒）。</translation>
+    </message>
+    <message>
+        <source>The number of milliseconds the app will wait for data from the bike when searching a port : </source>
+        <translation>ポート検索時にバイクからのデータを待つ時間（ミリ秒） : </translation>
+    </message>
+    <message>
+        <source>Heart Rate Signal Enabled</source>
+        <translation>心拍信号を有効化</translation>
+    </message>
+    <message>
+        <source>Use this to enable or disable the heart rate signal.</source>
+        <translation>心拍信号を有効または無効にします。</translation>
+    </message>
+    <message>
+        <source>Steering Enabled</source>
+        <translation>ステアリングを有効化</translation>
+    </message>
+    <message>
+        <source>Use this to enable or disable steering.</source>
+        <translation>ステアリングを有効または無効にします。</translation>
+    </message>
+    <message>
+        <source>Steering Calibration (Use values from Steering Tile with default calibration)</source>
+        <translation>ステアリングのキャリブレーション（初期設定でステアリングタイルに表示される値を使用）</translation>
+    </message>
+    <message>
+        <source>Unadjusted steering angle that is 100% left.</source>
+        <translation>左100%に対応する未補正のステアリング角度。</translation>
+    </message>
+    <message>
+        <source>Unadjusted steering angle that is 100% left : </source>
+        <translation>左100%に対応する未補正のステアリング角度 : </translation>
+    </message>
+    <message>
+        <source>Leftmost unadjusted steering angle to be mapped to 0 degrees.</source>
+        <translation>0度に割り当てる左端の未補正ステアリング角度。</translation>
+    </message>
+    <message>
+        <source>Leftmost unadjusted steering angle to be mapped to 0 degrees : </source>
+        <translation>0度に割り当てる左端の未補正ステアリング角度 : </translation>
+    </message>
+    <message>
+        <source>Rightmost unadjusted steering angle to be mapped to 0 degrees.</source>
+        <translation>0度に割り当てる右端の未補正ステアリング角度。</translation>
+    </message>
+    <message>
+        <source>Rightmost unadjusted steering angle to be mapped to 0 degrees : </source>
+        <translation>0度に割り当てる右端の未補正ステアリング角度 : </translation>
+    </message>
+    <message>
+        <source>Unadjusted steering angle that is 100% right.</source>
+        <translation>右100%に対応する未補正のステアリング角度。</translation>
+    </message>
+    <message>
+        <source>Unadjusted steering angle that is 100% right : </source>
+        <translation>右100%に対応する未補正のステアリング角度 : </translation>
+    </message>
+    <message>
+        <source>Virtual Gearing Profile</source>
+        <translation>仮想ギアプロファイル</translation>
+    </message>
+    <message>
+        <source>Mixed Terrain (1×24)</source>
+        <translation>ミックス地形（1×24）</translation>
+    </message>
+    <message>
+        <source>Flat</source>
+        <translation>平坦</translation>
+    </message>
+    <message>
+        <source>All-Arounder</source>
+        <translation>オールラウンド</translation>
+    </message>
+    <message>
+        <source>Climbing</source>
+        <translation>登坂</translation>
+    </message>
+    <message>
+        <source>Select the same sequential gearing profile as in Rouvy.</source>
+        <translation>Rouvy と同じシーケンシャルギアプロファイルを選択します。</translation>
+    </message>
+    <message>
+        <source>Use Zwift Right Controller Only</source>
+        <translation>Zwiftの右コントローラーのみ使用</translation>
+    </message>
+    <message>
+        <source>Doesn&apos;t require a Zwift unlock.</source>
+        <translation>Zwiftのロック解除は不要です。</translation>
+    </message>
+    <message>
+        <source>Wear OS Watch Heart Rate Sleeps Between Workouts</source>
+        <translation>ワークアウト間はWear OSウォッチの心拍数測定を一時停止</translation>
+    </message>
+    <message>
+        <source>With the QZ app on a Wear OS watch, the watch measures heart rate only during a workout and sleeps in between, which saves its battery. Turn off to keep it measuring whenever QZ is open on the phone, for example for workouts where the equipment reports no speed or cadence.</source>
+        <translation>Wear OSウォッチでQZアプリを使うと、ウォッチはワークアウト中だけ心拍数を測定し、バッテリーを節約するためワークアウト間は測定を一時停止します。トレーニング機器から速度やケイデンスのデータが送られない場合など、スマートフォンでQZを開いている間も測定を続けるには、この設定をオフにします。</translation>
+    </message>
+    <message>
+        <source>Shimano Di2 Options</source>
+        <translation>Shimano Di2のオプション</translation>
+    </message>
+    <message>
+        <source>Shimano Di2 (D-FLY)</source>
+        <translation>Shimano Di2 (D-FLY)</translation>
+    </message>
+    <message>
+        <source>Use your Di2 hood buttons to change gears on QZ. In E-TUBE Project, assign one button to D-FLY Ch1 (gear up) and one to D-FLY Ch2 (gear down), then close E-TUBE so the derailleur is free to connect.</source>
+        <translation>Di2のブラケットにあるボタンでQZのギアを切り替えます。E-TUBE Projectで片方のボタンにD-FLY Ch1（ギアを上げる）、もう片方にD-FLY Ch2（ギアを下げる）を割り当てます。その後、ディレイラーが接続できるようにE-TUBEを閉じます。</translation>
+    </message>
+    <message>
+        <source>Swap Ch1 / Ch2</source>
+        <translation>Ch1とCh2を入れ替える</translation>
+    </message>
+    <message>
+        <source>Ch1 becomes gear down and Ch2 gear up.</source>
+        <translation>Ch1でギアを下げ、Ch2でギアを上げます。</translation>
+    </message>
+    <message>
+        <source>ProForm/NordicTrack Generic (Experimental)</source>
+        <translation>ProForm/NordicTrack 汎用（試験的）</translation>
+    </message>
+    <message>
+        <source>Experimental BLE protocol. Restart QZ. For first testing stand beside the belt, attach the safety key and use the physical STOP button if communication fails.</source>
+        <translation>試験的な BLE プロトコルです。QZ を再起動してください。初回のテストではベルトの横に立ち、安全キーを取り付け、通信に失敗した場合は物理的な STOP ボタンを使用してください。</translation>
+    </message>
+    <message>
+        <source>Bike Calories from Cycling Model</source>
+        <translation>自転車のカロリーをサイクリングモデルで計算</translation>
+    </message>
+    <message>
+        <source>Use the ACSM cycling model to estimate calories from power and body weight. Turn off to use the legacy formula. Calories reported by the bike and heart rate calories when enabled still take priority.</source>
+        <translation>ACSMのサイクリングモデルを使用して、パワーと体重からカロリーを推定します。オフにすると従来の計算式を使用します。自転車から報告されたカロリーと、有効な場合の心拍数によるカロリー計算が引き続き優先されます。</translation>
+    </message>
+    <message>
+        <source>Native iOS Workout Session (Experimental)</source>
+        <translation>iOS ネイティブワークアウトセッション（実験的機能）</translation>
+    </message>
+    <message>
+        <source>Receive heart rate from supported AirPods or other HealthKit sources even when the iPhone screen is off or locked. Requires iOS 26 or newer. If prompted, allow access to workout data while locked. Default is off. Restart QZ after changing this setting.</source>
+        <translation>iPhone の画面がオフまたはロックされていても、対応する AirPods やその他の HealthKit ソースから心拍数を取得します。iOS 26 以降が必要です。確認が表示されたら、ロック中のワークアウトデータへのアクセスを許可してください。既定ではオフです。変更後は QZ を再起動してください。</translation>
+    </message>
+    <message>
+        <source>Speed Sensor Options</source>
+        <translation>速度センサーの設定</translation>
+    </message>
+    <message>
+        <source>Speed Sensor as a Bike</source>
+        <translation>速度センサーをバイクとして使用</translation>
+    </message>
+    <message>
+        <source>Use wheel speed as the primary bike speed and estimate watts from it. A separate cadence sensor can remain connected as an accessory. Default is off.</source>
+        <translation>車輪の速度をバイクの主速度として使用し、それを基に出力（ワット）を推定します。別のケイデンスセンサーはアクセサリーとして接続したままにできます。既定ではオフです。</translation>
+    </message>
+    <message>
+        <source>Speed Sensor:</source>
+        <translation>速度センサー：</translation>
+    </message>
+    <message>
+        <source>Select the Bluetooth CSC speed sensor mounted on the wheel. The wheel circumference is taken from the Gear settings. The watt value is an estimate and should be validated on the trainer.</source>
+        <translation>車輪に取り付けた Bluetooth CSC 速度センサーを選択してください。車輪の周長はギア設定から取得します。出力（ワット）は推定値であり、トレーナーで確認する必要があります。</translation>
+    </message>
+    <message>
+        <source>External Power Meter ERG Bias Compensation</source>
+        <translation>外部パワーメーターのERG偏差補正</translation>
+    </message>
+    <message>
+        <source>For bikes with native ERG and an external power meter, compensate the difference between trainer and power meter readings. The Up and Down Watt Filters limit the correction in each direction. Default is off (legacy compensation).</source>
+        <translation>ネイティブERGと外部パワーメーターを搭載したバイクで、トレーナーとパワーメーターの測定値の差を補正します。上昇・下降ワットフィルターは各方向の補正量を制限します。デフォルトはオフ（従来の補正）です。</translation>
+    </message>
+    <message>
+        <source>Volava USB Bike Options</source>
+        <translation>Volava USBバイク設定</translation>
+    </message>
+    <message>
+        <source>ADC at minimum resistance:</source>
+        <translation>最小抵抗時のADC:</translation>
+    </message>
+    <message>
+        <source>ADC at maximum resistance:</source>
+        <translation>最大抵抗時のADC:</translation>
+    </message>
+    <message>
+        <source>Nordictrack T Series 8</source>
+        <translation>Nordictrack T Series 8</translation>
+    </message>
+    <message>
+        <source>Gears Max:</source>
+        <translation>最大ギア：</translation>
+    </message>
+    <message>
+        <source>Maximum gear value allowed. Default is 999.</source>
+        <translation>設定可能なギアの最大値。既定値は999です。</translation>
+    </message>
+    <message>
+        <source>Gears Min:</source>
+        <translation>最小ギア：</translation>
+    </message>
+    <message>
+        <source>Minimum gear value allowed. Default is -999.</source>
+        <translation>設定可能なギアの最小値。既定値は-999です。</translation>
+    </message>
+    <message>
+        <source>DKN H2O AR (TC174, experimental)</source>
+        <translation>DKN H2O AR（TC174、実験的）</translation>
+    </message>
+    <message>
+        <source>Only for the legacy DKN TC174 rower. Set FTMS Bike and FTMS Rower to Disabled and restart QZ. Diagnostic read-only support.</source>
+        <translation>旧型のDKN TC174ローイングマシン専用です。FTMS BikeとFTMS Rowerを無効に設定し、QZを再起動してください。診断用の読み取り専用サポートです。</translation>
     </message>
 </context>
 <context>
@@ -11210,6 +11581,26 @@ AとBの両方が0の場合、QZはデフォルトの計算式（9.8 × 体重 �
         <translation>（Concept2 PM5のみ）ドラッグファクターを表示します。フライホイールの実際の抵抗で、ダンパーレバーで変わります。</translation>
     </message>
     <message>
+        <source>Preset Speed 6</source>
+        <translation>プリセット速度 6</translation>
+    </message>
+    <message>
+        <source>Preset Speed 7</source>
+        <translation>プリセット速度 7</translation>
+    </message>
+    <message>
+        <source>Preset Speed 8</source>
+        <translation>プリセット速度 8</translation>
+    </message>
+    <message>
+        <source>Preset Speed 9</source>
+        <translation>プリセット速度 9</translation>
+    </message>
+    <message>
+        <source>Preset Speed 10</source>
+        <translation>プリセット速度 10</translation>
+    </message>
+    <message>
         <source>Pace (Bike)</source>
         <translation>ペース（バイク）</translation>
     </message>
@@ -11236,6 +11627,34 @@ AとBの両方が0の場合、QZはデフォルトの計算式（9.8 × 体重 �
     <message>
         <source>Off</source>
         <translation>オフ</translation>
+    </message>
+    <message>
+        <source>Peloton Rowing Pace Level</source>
+        <translation>Peloton ローイングのペースレベル</translation>
+    </message>
+    <message>
+        <source>Adjust the Peloton rowing pace level during a workout.</source>
+        <translation>ワークアウト中に Peloton ローイングのペースレベルを調整します。</translation>
+    </message>
+    <message>
+        <source>order index:</source>
+        <translation>表示順：</translation>
+    </message>
+    <message>
+        <source>Steering Big Buttons</source>
+        <translation>大きな操舵ボタン</translation>
+    </message>
+    <message>
+        <source>Shows left and right steering buttons on the dashboard for connected apps. Restart QZ to enable the virtual Bluetooth steering service for Zwift.</source>
+        <translation>接続したアプリで左右に操舵するためのボタンをダッシュボードに表示します。Zwift用の仮想Bluetooth操舵サービスを有効にするには、QZを再起動してください。</translation>
+    </message>
+    <message>
+        <source>Navigation Big Buttons</source>
+        <translation>大きなナビゲーションボタン</translation>
+    </message>
+    <message>
+        <source>Shows left and right navigation buttons for OpenBikeControl apps such as MyWhoosh. These buttons select directions rather than steer the bike.</source>
+        <translation>MyWhooshなどのOpenBikeControlアプリ用に左右のナビゲーションボタンを表示します。これらのボタンは自転車の操舵ではなく、ルートの方向を選択します。</translation>
     </message>
 </context>
 <context>

@@ -93,8 +93,17 @@
     // hidden from the reader and each value cell starts with its label in a span the screen does not
     // show. A label row: some cells with data-i18n, the others empty (a gap in the grid). Run again after
     // the labels change (translations, below) and after the page writes the values (they replace the span)
+    // A label cell may hold several labels in spans, one of them shown (Resistance, or Total Elevation Gain
+    // on a treadmill)
     function isLabelCell(cell) {
-        return cell.hasAttribute('data-i18n');
+        return cell.hasAttribute('data-i18n') || cell.querySelector('[data-i18n]') !== null;
+    }
+    function labelOf(cell) {
+        if (cell.hasAttribute('data-i18n')) {
+            return spokenOf(cell);
+        }
+        const shown = Array.prototype.find.call(cell.querySelectorAll('[data-i18n]'), (el) => el.style.display !== 'none' && el.style.visibility !== 'hidden');
+        return shown ? spokenOf(shown) : '';
     }
     window.qzPairReaderLabels = function (table) {
         if (!table || !table.rows) {
@@ -116,7 +125,7 @@
                     }
                 });
                 labels[i].setAttribute('aria-hidden', 'true');
-                const label = spokenOf(labels[i]).trim();
+                const label = labelOf(labels[i]).trim();
                 if (!label) {
                     continue;
                 }

@@ -167,6 +167,17 @@ void DeviceTestDataIndex::Initialize() {
             info.setValue(QZSettings::cadence_sensor_as_bike, enable);
         });
 
+    // Explicit speed sensor mode must not require a separate cadence sensor.
+    const QString cscSpeedName = QStringLiteral("WheelSpeedSensor-");
+    RegisterNewDeviceTestData(DeviceIndex::CSCSpeedBike)
+        ->expectDevice<cscbike>()
+        ->acceptDeviceName(cscSpeedName, DeviceNameComparison::StartsWith)
+        ->rejectDeviceName("X" + cscSpeedName, DeviceNameComparison::Exact)
+        ->configureSettingsWith([cscSpeedName](DeviceDiscoveryInfo &info, bool enable) -> void {
+            info.setValue(QZSettings::speed_sensor_name, enable ? cscSpeedName : QStringLiteral("Disabled"));
+            info.setValue(QZSettings::speed_sensor_as_bike, enable);
+        });
+
     // CSafe Rower
     RegisterNewDeviceTestData(DeviceIndex::CSafeRower)
         ->expectDevice<csaferower>()
@@ -413,11 +424,17 @@ void DeviceTestDataIndex::Initialize() {
         ->expectDevice<fitplusrower>()
         ->acceptDeviceName("MRK-R28-6B51", DeviceNameComparison::Exact);
 
+    // FitPlus Rower - Merach R02 (observed BLE name in the support log)
+    RegisterNewDeviceTestData(DeviceIndex::FitPlusRower_MRK_R02)
+        ->expectDevice<fitplusrower>()
+        ->acceptDeviceName("MRK-R02-73C2", DeviceNameComparison::Exact);
+
     // FitPlus MRK
     RegisterNewDeviceTestData(DeviceIndex::FitPlusBike_MRK_NoSettings)
         ->expectDevice<fitplusbike>()
         ->acceptDeviceName("MRK-", DeviceNameComparison::StartsWith)
         ->rejectDeviceName("MRK-R28-", DeviceNameComparison::StartsWithIgnoreCase)
+        ->rejectDeviceName("MRK-R02-", DeviceNameComparison::StartsWithIgnoreCase)
         ->excluding<ftmsbike>()
         ->excluding<fitplusrower>()
         ->excluding<snodebike>();
@@ -778,7 +795,7 @@ void DeviceTestDataIndex::Initialize() {
     // FTMS Rower
     RegisterNewDeviceTestData(DeviceIndex::FTMSRower)
         ->expectDevice<ftmsrower>()        
-        ->acceptDeviceNames({"CR 00","KAYAKPRO","WHIPR", "KS-WLT", "I-ROWER", "S4 COMMS", "FIT-RW-"}, DeviceNameComparison::StartsWithIgnoreCase)
+        ->acceptDeviceNames({"CR 00","KAYAKPRO","WHIPR", "KS-WLT", "I-ROWER", "S4 COMMS", "FIT-RW-", "YS_R1PLUS"}, DeviceNameComparison::StartsWithIgnoreCase)
         // FED Fitness app (Feier / YOSUDA) rower name list
         ->acceptDeviceNames({"YOSUDA-RM", "FEIER-RM", "NICEDAY-RM", "YSD-RM"}, DeviceNameComparison::StartsWithIgnoreCase)
         ->acceptDeviceNames({"PM5ROW","PM5XROW","SF-RW"}, DeviceNameComparison::IgnoreCase);
@@ -801,6 +818,8 @@ void DeviceTestDataIndex::Initialize() {
     RegisterNewDeviceTestData(DeviceIndex::HorizonTreadmill)
         ->expectDevice<horizontreadmill>()        
         ->acceptDeviceNames({"HORIZON","AFG SPORT","WLT2541"}, DeviceNameComparison::StartsWithIgnoreCase)
+        ->acceptDeviceName("FIT3000", DeviceNameComparison::IgnoreCase)
+        ->rejectDeviceName("FIT3000X", DeviceNameComparison::IgnoreCase)
         ->acceptDeviceName("Tread-SE", DeviceNameComparison::IgnoreCase)
         ->rejectDeviceName("Tread-SEG", DeviceNameComparison::IgnoreCase)
         ->acceptDeviceNames(
@@ -809,7 +828,9 @@ void DeviceTestDataIndex::Initialize() {
              "MOBVOI TM", "DK202000725", "CTM780102C6BB32D62", "MX-TM ", "MATRIXTF50", "MOBVOI TM",
              "KETTLER TREADMILL", "ASSAULTRUNNER", "TM55-", "YPTM-", "YPOO-MINI PRO-"}, DeviceNameComparison::StartsWithIgnoreCase)
         // FED Fitness app (Feier / YOSUDA) treadmill name list
-        ->acceptDeviceNames({"YOSUDA-TM", "FEIER-TM", "YSD-TM", "ND-TM", "FED_TM", "FED_TREADMILL"}, DeviceNameComparison::StartsWithIgnoreCase);
+        ->acceptDeviceNames({"YOSUDA-TM", "FEIER-TM", "YSD-TM", "ND-TM", "FED_TM", "FED_TREADMILL"}, DeviceNameComparison::StartsWithIgnoreCase)
+        ->acceptDeviceName("KETTLER TREADMILL", DeviceNameComparison::IgnoreCase)
+        ->acceptDeviceName("KETTLER TREADMILL 1234", DeviceNameComparison::IgnoreCase);
 
     // Urevo SpaceWalk S2 walking pad (model SYWP006): FTMS like the URTM models.
     RegisterNewDeviceTestData(DeviceIndex::HorizonTreadmill_UrevoS2)
@@ -916,6 +937,28 @@ void DeviceTestDataIndex::Initialize() {
     RegisterNewDeviceTestData(DeviceIndex::KeepBike)
         ->expectDevice<keepbike>()
         ->acceptDeviceName("KEEP_BIKE_", DeviceNameComparison::StartsWithIgnoreCase);
+
+    // Kettler RUN BLE: observed RUN 7 and existing RUN## names,
+    // with one optional separator after RUN, on all platforms.
+    RegisterNewDeviceTestData(DeviceIndex::KettlerRun7Treadmill)
+        ->expectDevice<kettlerrun7treadmill>()
+        ->acceptDeviceName("RUN71", DeviceNameComparison::IgnoreCase)
+        ->acceptDeviceName("RUN 71", DeviceNameComparison::IgnoreCase)
+        ->acceptDeviceName("RUN09", DeviceNameComparison::IgnoreCase)
+        ->acceptDeviceName("RUN 09", DeviceNameComparison::IgnoreCase)
+        ->acceptDeviceName("RUN00", DeviceNameComparison::IgnoreCase)
+        ->acceptDeviceName("RUN7", DeviceNameComparison::IgnoreCase)
+        ->acceptDeviceName("RUN 7", DeviceNameComparison::IgnoreCase)
+        ->rejectDeviceName("RUN8", DeviceNameComparison::IgnoreCase)
+        ->rejectDeviceName("RUN 8", DeviceNameComparison::IgnoreCase)
+        ->rejectDeviceName("RUN  7", DeviceNameComparison::IgnoreCase)
+        ->rejectDeviceName("RUN  71", DeviceNameComparison::IgnoreCase)
+        ->rejectDeviceName("RUN123", DeviceNameComparison::IgnoreCase)
+        ->rejectDeviceName("RUN 711", DeviceNameComparison::IgnoreCase)
+        ->rejectDeviceName("RUN7A", DeviceNameComparison::IgnoreCase)
+        ->rejectDeviceName("RUN A1", DeviceNameComparison::IgnoreCase)
+        ->rejectDeviceName("RUNAA", DeviceNameComparison::IgnoreCase)
+        ->rejectDeviceName("XRUN71", DeviceNameComparison::IgnoreCase);
 
     // The two Classic Bluetooth Kettler devices share framing, not driver or metrics.
     RegisterNewDeviceTestData(DeviceIndex::KettlerClassicBike)
@@ -1575,6 +1618,9 @@ void DeviceTestDataIndex::Initialize() {
     RegisterNewDeviceTestData(DeviceIndex::TacxNeoBike)
         ->expectDevice<tacxneo2>()        
         ->acceptDeviceNames({"TACX ", "TACX SMART BIKE","THINK X"}, DeviceNameComparison::StartsWithIgnoreCase)
+        ->acceptDeviceName("NEO 2T", DeviceNameComparison::IgnoreCase)
+        ->rejectDeviceName("NEO 2T EXTRA", DeviceNameComparison::IgnoreCase)
+        ->rejectDeviceName("NEO 3M ", DeviceNameComparison::StartsWithIgnoreCase)
         ->rejectDeviceName("TACX SATORI", DeviceNameComparison::StartsWithIgnoreCase);
 
     // Tacx Neo 2 Bike
@@ -1870,9 +1916,14 @@ void DeviceTestDataIndex::Initialize() {
         ->rejectDeviceName("SCH_490G", DeviceNameComparison::IgnoreCase)
         ->rejectDeviceName("QMSEG", DeviceNameComparison::IgnoreCase)
         ->expectDevice<ypooelliptical>()        
-        ->acceptDeviceNames({"YPOO-U3-", "SCH_590E", "KETTLER"}, DeviceNameComparison::StartsWithIgnoreCase)
+        ->acceptDeviceNames({"YPOO-U3-", "SCH_590E", "KETTLER ELLIPTICAL"}, DeviceNameComparison::StartsWithIgnoreCase)
+        // Horizon Andes 7.1: BLE name is sufficient, including scans without FTMS UUID.
+        ->acceptDeviceName("JFEPANDES7.1 ", DeviceNameComparison::StartsWithIgnoreCase)
+        ->acceptDeviceName("JFEPANDES7.1 500", DeviceNameComparison::IgnoreCase)
         // FED Fitness app (Feier / YOSUDA) elliptical name list
-        ->acceptDeviceNames({"FEIER-EM-", "YOSUDA-EM", "NICEDAY-EM", "UPGO-EM", "YSD-EM", "ND-EM", "FED_EM", "FED-TYJ-EV"}, DeviceNameComparison::StartsWithIgnoreCase);
+        ->acceptDeviceNames({"FEIER-EM-", "YOSUDA-EM", "NICEDAY-EM", "UPGO-EM", "YSD-EM", "ND-EM", "FED_EM", "FED-TYJ-EV"}, DeviceNameComparison::StartsWithIgnoreCase)
+        ->rejectDeviceName("KETTLER TREADMILL", DeviceNameComparison::IgnoreCase)
+        ->rejectDeviceName("KETTLER TREADMILL 1234", DeviceNameComparison::IgnoreCase);
 
     // Ypoo Elliptical 2
     RegisterNewDeviceTestData(DeviceIndex::YpooElliptical2)

@@ -47,8 +47,8 @@ class bike : public bluetoothdevice {
     uint16_t lastCrankEventTime() override;
     bool connected() override;
     double defaultMaxGears() { return 9999.0; }
-    virtual double maxGears() { return defaultMaxGears(); }
-    virtual double minGears() { return -9999.0; }
+    virtual double maxGears();
+    virtual double minGears();
     virtual uint16_t watts();
     virtual resistance_t pelotonToBikeResistance(int pelotonResistance);
     virtual resistance_t resistanceFromPowerRequest(uint16_t power);
@@ -66,6 +66,7 @@ class bike : public bluetoothdevice {
     double gears();
     double gearsModifier();
     double gearsModifier(double gear);
+    double lastRequestedInclination() const { return lastRawRequestedInclinationValue; }
     // Virtual-shifting bikes add the gear modifier to resistance/power. A
     // device with a physical gearbox can opt out of that software offset.
     virtual bool applyGearModifier() const { return true; }
@@ -74,6 +75,7 @@ class bike : public bluetoothdevice {
     virtual bool currentResistanceIncludesGears() const { return true; }
     // the difficulty in the level that reaches the bike: 1.0 when the driver writes the request without it
     virtual double resistanceDifficult() { return difficult(); }
+    virtual bool replayResistanceOnGearChange() const { return true; }
     double gearsZwiftRatio();
     void setSpeedLimit(double speed) { m_speedLimit = speed; }
     double speedLimit() { return m_speedLimit; }
@@ -84,7 +86,19 @@ class bike : public bluetoothdevice {
      * for the Elite Sterzo or emulating device. Expected range -45 to +45 degrees.
      * @return A metric object.
      */
-    metric currentSteeringAngle() { return m_steeringAngle; }
+    metric currentSteeringAngle() {
+        if (!m_dashboardSteeringLeft && !m_dashboardSteeringRight)
+            return m_steeringAngle;
+        metric angle = m_steeringAngle;
+        angle.setValue(30.0 * (int(m_dashboardSteeringRight) - int(m_dashboardSteeringLeft)), false);
+        return angle;
+    }
+    void setDashboardSteering(bool left, bool right) {
+        m_dashboardSteeringLeft = left;
+        m_dashboardSteeringRight = right;
+        if (auto *virtualDevice = VirtualBike())
+            virtualDevice->publishSteeringAngle();
+    }
     virtual bool inclinationAvailableByHardware();
     virtual bool inclinationAvailableBySoftware();
     bool ergModeSupportedAvailableByHardware() { return ergModeSupported; }
@@ -96,14 +110,14 @@ class bike : public bluetoothdevice {
     void setTargetPowerOverrideActive(bool active) { m_targetPowerOverrideActive = active; }
     bool targetPowerReleaseAvailable();
     // resistance from the app's grade or resistance level (FTMS, Wahoo, Zwift Hub, iOS bridge)
-    void changeResistanceFromApp(resistance_t resistance);
+    virtual void changeResistanceFromApp(resistance_t resistance);
     // target power sent by the app (ERG); the tile's own target doesn't come through here
     void rememberAppPower(int32_t power);
     // stops the override and re-applies the app's last command; false if the app sent none
     bool releaseTargetPowerToApp();
     // the app's client disconnected (BLE, DIRCON, iOS bridge): drops the stored command, so another app that
     // connects next can't get it back with Return to app; the app that comes back is followed from its next command
-    void forgetAppCommand();
+    virtual void forgetAppCommand();
 
   public Q_SLOTS:
     void changeResistance(resistance_t res) override;
@@ -164,6 +178,8 @@ class bike : public bluetoothdevice {
     metric m_pelotonResistance;
 
     metric m_steeringAngle;
+    bool m_dashboardSteeringLeft = false;
+    bool m_dashboardSteeringRight = false;
 
     double m_speedLimit = 0;
 

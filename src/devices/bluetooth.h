@@ -3,6 +3,7 @@
 
 #include <QBluetoothDeviceDiscoveryAgent>
 #include <QFile>
+#include <QHash>
 #include <QObject>
 #include <QtBluetooth/qlowenergyadvertisingdata.h>
 #include <QtBluetooth/qlowenergyadvertisingparameters.h>
@@ -38,6 +39,7 @@
 #ifndef Q_OS_IOS
 #include "devices/computrainerbike/computrainerbike.h"
 #include "devices/kettlerusbbike/kettlerusbbike.h"
+#include "devices/volavausbbike/volavausbbike.h"
 #include "devices/daumbike/daumbike.h"
 #include "devices/freebeatbike/freebeatbike.h"
 #include "devices/csaferower/csaferower.h"
@@ -68,6 +70,7 @@
 #include "devices/fitmetria_fanfit/fitmetria_fanfit.h"
 #include "devices/fitplusbike/fitplusbike.h"
 #include "devices/fitplusrower/fitplusrower.h"
+#include "devices/fitshowrower/fitshowrower.h"
 
 #include "devices/fitshowtreadmill/fitshowtreadmill.h"
 #include "devices/flywheelbike/flywheelbike.h"
@@ -138,7 +141,9 @@
 #include "devices/sportstechelliptical/sportstechelliptical.h"
 #include "devices/sportstechrower/sportstechrower.h"
 #include "devices/sramAXSController/sramAXSController.h"
+#include "devices/shimanoDi2Controller/shimanoDi2Controller.h"
 #include "devices/stagesbike/stagesbike.h"
+#include "devices/kettlerracersbike/kettlerracersbike.h"
 #include "devices/kettlerc12bike/kettlerc12bike.h"
 
 #include "devices/renphobike/renphobike.h"
@@ -152,6 +157,7 @@
 #include "technogymbike/technogymbike.h"
 #include "devices/toorxtreadmill/toorxtreadmill.h"
 #include "devices/kettlerclassicbike/kettlerclassicbike.h"
+#include "devices/kettlerrun7treadmill/kettlerrun7treadmill.h"
 #include "devices/kettlercoachrower/kettlercoachrower.h"
 #include "devices/iconsolebike/iconsolebike.h"
 #include "devices/treadmill.h"
@@ -249,10 +255,39 @@ class bluetooth : public QObject, public SignalHandler {
      */
     void searchForDeviceList();
 
+    /**
+     * @brief recognizedMachine The kind of fitness machine (BIKE, TREADMILL, ELLIPTICAL, ...) the DeviceRegistry
+     * recognizes for a device found with this Bluetooth name, or UNKNOWN: the lists of devices show these machines
+     * first, labelled. Nothing is connected.
+     */
+    BLUETOOTH_TYPE recognizedMachine(const QString &name) const;
+
     // True when the advertised services include one of a fitness machine (FTMS, Cycling Power, Cycling Speed and
     // Cadence, the Concept2 PM5 or Echelon service), as QZ's own virtual devices and most machines advertise next
     // to Heart Rate: such a device is not offered as a heart rate sensor (heartRateSensorScan()).
     static bool advertisesFitnessMachine(const QList<QBluetoothUuid> &services);
+    // FTMS (0x1826) only, among the services Qt gives or in the list of ftmsAdvertisers(). Doesn't work on Windows, as
+    // deviceHasService()
+    static bool advertisesFtms(const QBluetoothDeviceInfo &device, const QStringList &ftmsAddresses);
+    // Android: the addresses of the devices with FTMS anywhere in the advertisement, from the same search
+    // (qt-patches/android/5.15.0/0010). Qt gives only the first service of a list there, and many machines have
+    // another one, as FFF0, before it. For the questions about a machine only (homeform::FtmsHint): the drivers are
+    // still picked by what Qt gives. Empty on the other systems
+    static QStringList ftmsAdvertisers();
+    // Whether a machine is chosen in one of FTMS Bike, FTMS Treadmill, FTMS Rower and FTMS Elliptical
+    static bool ftmsMachineChosen();
+    // Whether one of these settings holds this very device
+    static bool ftmsMachineChosen(const QString &name);
+    // Among the devices found, the FTMS machine to ask about (homeform::UnknownFtmsHint): not known by its name
+    // (DeviceRegistry), not a virtual device of another QZ or a SmartSpin2k, and the strongest signal. With a
+    // Manual Device (the wizard saves the machine chosen there) only that one. Empty: none.
+    // strongestRssi: from keepStrongestRssi(); a device not in it goes by its own rssi(). Not measured - left out
+    static QString unknownFtmsMachine(const QList<QBluetoothDeviceInfo> &found, const QString &manualDevice,
+                                      const QStringList &ftmsAddresses = QStringList(),
+                                      const QHash<QString, qint16> &strongestRssi = QHash<QString, qint16>());
+    // Keeps the strongest signal of the device, by deviceAddress(). The measurements of one search are often 20 dB
+    // apart, so the first one alone may leave out a machine right next to the user
+    static void keepStrongestRssi(QHash<QString, qint16> &strongestRssi, const QBluetoothDeviceInfo &device);
     // Whether a heart rate sensor found nearby goes on the bar (homeform::heartRateSensorFound()): none chosen
     // (sensorChosen false), no heart rate, not hidden with Not now, and found by the search a tap on the heart rate
     // tile or the Bluetooth icon started (onTap) or by the background one with it on (backgroundSearch:
@@ -298,6 +333,7 @@ class bluetooth : public QObject, public SignalHandler {
 #ifndef Q_OS_IOS
     computrainerbike *computrainerBike = nullptr;
     kettlerusbbike *kettlerUsbBike = nullptr;
+    volavausbbike *volavaUsbBike = nullptr;
     daumbike *daumBike = nullptr;
     freebeatbike *freebeatBike = nullptr;
     csaferower *csafeRower = nullptr;
@@ -314,6 +350,7 @@ class bluetooth : public QObject, public SignalHandler {
     iconsolebike *iconsole = nullptr;
     iconceptbike *iConceptBike = nullptr;
     kettlerclassicbike *kettlerClassicBike = nullptr;
+    kettlerrun7treadmill *kettlerRun7Treadmill = nullptr;
     kettlercoachrower *kettlerCoachRower = nullptr;
     iconceptelliptical *iConceptElliptical = nullptr;
     trxappgateusbtreadmill *trxappgateusb = nullptr;
@@ -371,6 +408,7 @@ class bluetooth : public QObject, public SignalHandler {
     mcfbike *mcfBike = nullptr;
     npecablebike *npeCableBike = nullptr;
     stagesbike *stagesBike = nullptr;
+    kettlerracersbike *kettlerRacerSBike = nullptr;
     kettlerc12bike *kettlerC12Bike = nullptr;
     solebike *soleBike = nullptr;
     soleelliptical *soleElliptical = nullptr;
@@ -379,6 +417,7 @@ class bluetooth : public QObject, public SignalHandler {
     chronobike *chronoBike = nullptr;
     fitplusbike *fitPlusBike = nullptr;
     fitplusrower *fitPlusRower = nullptr;
+    fitshowrower *fitShowRower = nullptr;
     echelonrower *echelonRower = nullptr;
     ftmsrower *ftmsRower = nullptr;
     smartrowrower *smartrowRower = nullptr;
@@ -431,6 +470,7 @@ class bluetooth : public QObject, public SignalHandler {
     cycplusbc2controller* cycplusBC2Controller = nullptr;
     thinkridercontroller* thinkriderController = nullptr;
     sramaxscontroller* sramAXSController = nullptr;
+    shimanodi2controller* shimanoDi2Controller = nullptr;
     elitesquarecontroller* eliteSquareController = nullptr;
     QString filterDevice = QLatin1String("");
     QString gymModeSessionDevice = QLatin1String("");
@@ -468,12 +508,14 @@ class bluetooth : public QObject, public SignalHandler {
     bool heartRateBeltAvaiable();
     bool ftmsAccessoryAvaiable();
     bool cscSensorAvaiable();
+    bool speedSensorAvaiable();
     bool powerSensorAvaiable();
     bool eliteRizerAvaiable();
     bool eliteSterzoSmartAvaiable();
     bool fitmetriaFanfitAvaiable();
     bool zwiftDeviceAvaiable();
     bool sramDeviceAvaiable();
+    bool shimanoDi2DeviceAvaiable();
     bool cycplusBC2DeviceAvaiable();
     bool thinkriderDeviceAvaiable();
     bool tryConnectSelectedDirconDevice();
@@ -493,6 +535,9 @@ class bluetooth : public QObject, public SignalHandler {
     qint64 heartRateSensorScanStartedMs = 0;
     // weaker sensors are someone else's (another bike in the gym), not the user's own
     static constexpr int heartRateSensorSuggestMinRssi = -80;
+    static constexpr int unknownFtmsMinRssi = -80;
+    // of each device since the list of the devices found was emptied, for unknownFtmsMachine()
+    QHash<QString, qint16> strongestRssi;
     // hrmDiscoveryAgent is the scan a tap on the heart rate tile or the Bluetooth icon started
     // (heartRateSensorSearch()), and how many sensors it offered
     bool hrmDiscoveryOnTap = false;
@@ -531,6 +576,8 @@ class bluetooth : public QObject, public SignalHandler {
     void deviceConnected(QBluetoothDeviceInfo b);
     void deviceFound(QString name);
     void manualDeviceNotFound(QString name);
+    // Nothing connected after two searches, and an FTMS machine nearby QZ doesn't know (unknownFtmsMachine())
+    void unknownFtmsMachineFound(const QString &name);
     void searchingStop();
     // A heart rate sensor nearby while none is chosen and no heart rate comes (heartRateSensorScan()).
     // address: the Bluetooth address, the device UUID on iOS; onTap: found by the search a tap started

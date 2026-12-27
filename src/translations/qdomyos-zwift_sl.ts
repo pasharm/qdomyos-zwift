@@ -157,12 +157,52 @@
 <context>
     <name>ConsoleTypeHint</name>
     <message>
+        <source>QZ found %1 but doesn&apos;t know it. What is it?</source>
+        <translation>QZ je našel %1, vendar te naprave ne pozna. Kaj je to?</translation>
+    </message>
+    <message>
+        <source>Your choice opens the setting to turn on. QZ changes nothing by itself.</source>
+        <translation>Vaša izbira odpre nastavitev, ki jo je treba vklopiti. QZ sam ničesar ne spremeni.</translation>
+    </message>
+    <message>
+        <source>%1 is connected but sends no data. If you are already exercising, what is it?</source>
+        <translation>Naprava %1 je povezana, vendar ne pošilja podatkov. Če že vadite, kaj je to?</translation>
+    </message>
+    <message>
+        <source>%1 works with QZ now. Send the debug log, so that QZ connects it by itself for everyone?</source>
+        <translation>Naprava %1 zdaj deluje s QZ. Želite poslati dnevnik razhroščevanja, da jo bo QZ pri vseh povezal samodejno?</translation>
+    </message>
+    <message>
+        <source>You see the email before it is sent.</source>
+        <translation>E-pošto boste videli, preden bo poslana.</translation>
+    </message>
+    <message>
+        <source>Send log</source>
+        <translation>Pošlji dnevnik</translation>
+    </message>
+    <message>
+        <source>Treadmill</source>
+        <translation>Tekalna steza</translation>
+    </message>
+    <message>
+        <source>Rower</source>
+        <translation>Veslaški trenažer</translation>
+    </message>
+    <message>
+        <source>Help</source>
+        <translation>Pomoč</translation>
+    </message>
+    <message>
         <source>%1 says it is a bike or an elliptical, not a treadmill. Which one is it?</source>
         <translation>%1 sporoča, da je sobno kolo ali eliptični trenažer, ne tekalna steza. Kaj od tega je?</translation>
     </message>
     <message>
         <source>%1 says it is a bike, not a treadmill.</source>
         <translation>%1 sporoča, da je sobno kolo, ne tekalna steza.</translation>
+    </message>
+    <message>
+        <source>%1 sends bike data, not treadmill data. If it is a bike, choose it in FTMS Bike.</source>
+        <translation>%1 pošilja podatke kolesa, ne tekalne steze. Če je to sobno kolo, ga izberite v »Kolo FTMS«.</translation>
     </message>
     <message>
         <source>No data with Bike? Then try Toorx FTMS Bike.</source>
@@ -409,7 +449,6 @@
     </message>
     <message>
         <source>d MMMM yyyy</source>
-        <extracomment>The same with the year</extracomment>
         <translation>d. MMMM yyyy</translation>
     </message>
     <message>
@@ -433,6 +472,37 @@
         <source>Remove %1 from the list</source>
         <extracomment>%1: the name of a device</extracomment>
         <translation>Odstrani %1 s seznama</translation>
+    </message>
+</context>
+<context>
+    <name>DeviceComboBox</name>
+    <message>
+        <source>recognized as a bike</source>
+        <translation>prepoznano kot sobno kolo</translation>
+    </message>
+    <message>
+        <source>recognized as a treadmill</source>
+        <translation>prepoznano kot tekalna steza</translation>
+    </message>
+    <message>
+        <source>recognized as an elliptical</source>
+        <translation>prepoznano kot eliptični trenažer</translation>
+    </message>
+    <message>
+        <source>recognized as a rower</source>
+        <translation>prepoznano kot veslaški trenažer</translation>
+    </message>
+    <message>
+        <source>recognized as a stair climber</source>
+        <translation>prepoznano kot stopniščni trenažer</translation>
+    </message>
+    <message>
+        <source>recognized as a jump rope</source>
+        <translation>prepoznano kot kolebnica</translation>
+    </message>
+    <message>
+        <source>All other Bluetooth devices found</source>
+        <translation>Vse druge najdene naprave Bluetooth</translation>
     </message>
 </context>
 <context>
@@ -1622,6 +1692,14 @@ Ali želite posodobiti nastavitve QZ?</translation>
         <source>Coach S connected!</source>
         <translation>Povezano: Coach S!</translation>
     </message>
+    <message>
+        <source>Shimano Di2 Connected!</source>
+        <translation>Povezano: Shimano Di2!</translation>
+    </message>
+    <message>
+        <source>Kingsmith treadmill Bluetooth service unavailable. Retrying connection; if the problem persists, restart the treadmill.</source>
+        <translation>Storitev Bluetooth tekalne steze Kingsmith ni na voljo. Poskus ponovne povezave; če težava ne izgine, znova zaženite tekalno stezo.</translation>
+    </message>
 </context>
 <context>
     <name>QPlatformTheme</name>
@@ -1951,6 +2029,10 @@ Ali želite posodobiti nastavitve QZ?</translation>
         <source>Other folders</source>
         <translation>Druge mape</translation>
     </message>
+    <message>
+        <source>Training programs</source>
+        <translation>Programi vadbe</translation>
+    </message>
 </context>
 <context>
     <name>TrainingProgramsListJS</name>
@@ -2021,6 +2103,10 @@ Ali želite posodobiti nastavitve QZ?</translation>
     <message>
         <source>Start Workout</source>
         <translation>Začni vadbo</translation>
+    </message>
+    <message>
+        <source>Training programs</source>
+        <translation>Programi vadbe</translation>
     </message>
 </context>
 <context>
@@ -3289,6 +3375,10 @@ Ali želite posodobiti nastavitve QZ?</translation>
         <extracomment>The title of the page with the list of training programs: a screen reader says it as the name of the page.</extracomment>
         <translation>Programi vadbe</translation>
     </message>
+    <message>
+        <source>Total Elevation Gain</source>
+        <translation>Skupni vzpon</translation>
+    </message>
 </context>
 <context>
     <name>Wizard</name>
@@ -4381,6 +4471,22 @@ Naslednja vprašanja bodo QZ prilagodila vaši opremi in ciljem.</translation>
         <translation>Prestava-</translation>
     </message>
     <message>
+        <source>Steer Left</source>
+        <translation>Krmili levo</translation>
+    </message>
+    <message>
+        <source>Steer Right</source>
+        <translation>Krmili desno</translation>
+    </message>
+    <message>
+        <source>Nav Left</source>
+        <translation>Navig. levo</translation>
+    </message>
+    <message>
+        <source>Nav Right</source>
+        <translation>Navig. desno</translation>
+    </message>
+    <message>
         <source>Cruise</source>
         <translation>Križarjenje</translation>
     </message>
@@ -5321,6 +5427,14 @@ in znova zaženite QZ</translation>
         <translation>Bluetooth je izklopljen</translation>
     </message>
     <message>
+        <source>The workout was opened but could not be saved.</source>
+        <translation>Vadba je bila odprta, vendar je ni bilo mogoče shraniti.</translation>
+    </message>
+    <message>
+        <source>This workout sport does not match the connected device.</source>
+        <translation>Šport te vadbe se ne ujema s povezano napravo.</translation>
+    </message>
+    <message>
         <source>BLACK SCREEN</source>
         <extracomment>Button tile on the home page: covers QZ with a black layer during a workout (OLED screens); press and hold anywhere to remove it</extracomment>
         <translation>ČRN ZASLON</translation>
@@ -5339,6 +5453,10 @@ in znova zaženite QZ</translation>
         <source>Drag Factor</source>
         <extracomment>Tile title (rower): resistance of the flywheel as the Concept2 PM5 measures it, usually 90-140</extracomment>
         <translation>Faktor upora</translation>
+    </message>
+    <message>
+        <source>Pace Level</source>
+        <translation>Raven tempa</translation>
     </message>
     <message>
         <source>Cadence (spm)</source>
@@ -5408,10 +5526,6 @@ znova zaženite aplikacijo.</translation>
     <message>
         <source>QZ found the nearby Bluetooth trainers. Choose the machine you want to use for this session.</source>
         <translation>QZ je v bližini našel trenažerje Bluetooth. Izberite napravo, ki jo želite uporabljati v tej seji.</translation>
-    </message>
-    <message>
-        <source>Disabled</source>
-        <translation type="vanished">Izklopljeno</translation>
     </message>
     <message>
         <source>Select a device</source>
@@ -5636,6 +5750,16 @@ V naslednjem oknu dovolite dostop do mape QZ.</translation>
 No: QZ keeps it as a treadmill and won&apos;t ask again (a bike can still be set by hand: &quot;Fit Plus Bike&quot; in Fitplus Bike Options).</source>
         <translation>Da: QZ vklopi »Kolo Fit Plus« in se zapre; znova ga odprite, da se z napravo povežete kot s sobnim kolesom.
 Ne: QZ jo obravnava še naprej kot tekalno stezo in ne bo več vprašal (sobno kolo lahko še vedno nastavite ročno: »Kolo Fit Plus« v »Možnosti kolesa Fitplus«).</translation>
+    </message>
+    <message>
+        <source>This FitShow device looks like a rower. Is it a rower?</source>
+        <translation>Ta naprava FitShow je videti kot veslaški trenažer. Ali je to veslaški trenažer?</translation>
+    </message>
+    <message>
+        <source>Yes: QZ enables &quot;FitShow Rower&quot; and closes, open it again to connect to it as a rower.
+No: QZ keeps it as a treadmill and won&apos;t ask again (a rower can still be set by hand: &quot;FitShow Rower&quot; in Rower Options).</source>
+        <translation>Da: QZ vklopi »Veslaški trenažer FitShow« in se zapre; znova ga odprite, da se z napravo povežete kot z veslaškim trenažerjem.
+Ne: QZ jo obravnava še naprej kot tekalno stezo in ne bo več vprašal (veslaški trenažer lahko še vedno nastavite ročno: »Veslaški trenažer FitShow« v »Možnosti veslaškega trenažerja«).</translation>
     </message>
     <message>
         <source>Back</source>
@@ -5965,6 +6089,14 @@ Ali želite odpreti zaslon z dovoljenjem?</translation>
         <source>Black screen</source>
         <translation>Črn zaslon</translation>
     </message>
+    <message>
+        <source>Build %1 · %2 UTC</source>
+        <translation>Graditev %1 · %2 UTC</translation>
+    </message>
+    <message>
+        <source>Build %1 UTC</source>
+        <translation>Graditev %1 UTC</translation>
+    </message>
 </context>
 <context>
     <name>peloton</name>
@@ -6074,6 +6206,17 @@ Ali želite odpreti zaslon z dovoljenjem?</translation>
     <message>
         <source>Restore files</source>
         <translation>Obnovi datoteke</translation>
+    </message>
+</context>
+<context>
+    <name>proformtreadmill</name>
+    <message>
+        <source>FitPro generic communication failed. Use the treadmill&apos;s physical STOP button.</source>
+        <translation>Splošna komunikacija FitPro ni uspela. Uporabite fizični gumb STOP na tekalni stezi.</translation>
+    </message>
+    <message>
+        <source>FitPro remote control rejected. Use the treadmill console.</source>
+        <translation>Daljinsko upravljanje FitPro je zavrnjeno. Uporabite konzolo tekalne steze.</translation>
     </message>
 </context>
 <context>
@@ -6207,32 +6350,24 @@ Ali želite odpreti zaslon z dovoljenjem?</translation>
         <translation>Katalonščina</translation>
     </message>
     <message>
-        <source>Bulgarian</source>
-        <translation>Bolgarščina</translation>
-    </message>
-    <message>
-        <source>Slovak</source>
-        <translation>Slovaščina</translation>
-    </message>
-    <message>
-        <source>Slovenian</source>
-        <translation>Slovenščina</translation>
-    </message>
-    <message>
-        <source>Croatian</source>
-        <translation>Hrvaščina</translation>
-    </message>
-    <message>
-        <source>Lithuanian</source>
-        <translation>Litovščina</translation>
+        <source>Estonian</source>
+        <translation>Estonščina</translation>
     </message>
     <message>
         <source>Latvian</source>
         <translation>Latvijščina</translation>
     </message>
     <message>
-        <source>Estonian</source>
-        <translation>Estonščina</translation>
+        <source>Lithuanian</source>
+        <translation>Litovščina</translation>
+    </message>
+    <message>
+        <source>Croatian</source>
+        <translation>Hrvaščina</translation>
+    </message>
+    <message>
+        <source>Slovenian</source>
+        <translation>Slovenščina</translation>
     </message>
     <message>
         <source>Search settings</source>
@@ -6269,10 +6404,6 @@ Ali želite odpreti zaslon z dovoljenjem?</translation>
     <message>
         <source>Changed settings</source>
         <translation>Spremenjene nastavitve</translation>
-    </message>
-    <message>
-        <source>Open</source>
-        <translation type="vanished">Odpri</translation>
     </message>
     <message>
         <source>General Options</source>
@@ -6521,6 +6652,14 @@ Ali želite odpreti zaslon z dovoljenjem?</translation>
     <message>
         <source>Disabled</source>
         <translation>Izklopljeno</translation>
+    </message>
+    <message>
+        <source>Bulgarian</source>
+        <translation>Bolgarščina</translation>
+    </message>
+    <message>
+        <source>Slovak</source>
+        <translation>Slovaščina</translation>
     </message>
     <message>
         <source>Elevation</source>
@@ -6837,6 +6976,22 @@ Ali želite odpreti zaslon z dovoljenjem?</translation>
     <message>
         <source>Applies an offset to the gears. Default is 0.</source>
         <translation>Prestavam doda odmik. Privzeto: 0.</translation>
+    </message>
+    <message>
+        <source>Gears Max:</source>
+        <translation>Najv. prestava:</translation>
+    </message>
+    <message>
+        <source>Maximum gear value allowed. Default is 999.</source>
+        <translation>Največja dovoljena prestava. Privzeto: 999.</translation>
+    </message>
+    <message>
+        <source>Gears Min:</source>
+        <translation>Najm. prestava:</translation>
+    </message>
+    <message>
+        <source>Minimum gear value allowed. Default is -999.</source>
+        <translation>Najmanjša dovoljena prestava. Privzeto: -999.</translation>
     </message>
     <message>
         <source>Automatic Virtual Shifting</source>
@@ -8864,6 +9019,14 @@ Vnesite jo spodaj:</translation>
         <translation>Možnosti veslaškega trenažerja</translation>
     </message>
     <message>
+        <source>DKN H2O AR (TC174, experimental)</source>
+        <translation>DKN H2O AR (TC174, preizkusno)</translation>
+    </message>
+    <message>
+        <source>Only for the legacy DKN TC174 rower. Set FTMS Bike and FTMS Rower to Disabled and restart QZ. Diagnostic read-only support.</source>
+        <translation>Samo za starejši veslaški trenažer DKN TC174. Nastavitvi »Kolo FTMS« in »Veslaški trenažer FTMS« nastavite na »Izklopljeno« in znova zaženite QZ. Podpora samo za branje, namenjena diagnostiki.</translation>
+    </message>
+    <message>
         <source>PM3, PM4 Options</source>
         <translation>Možnosti PM3, PM4</translation>
     </message>
@@ -8874,6 +9037,18 @@ Vnesite jo spodaj:</translation>
     <message>
         <source>Allows you to force QZ to connect to your FTMS Rower. If you are in doubt, leave this Disabled and send an email to the QZ support. Default is “Disabled.”</source>
         <translation>Omogoča, da QZ prisilite v povezavo z vašim veslaškim trenažerjem FTMS. Če ste v dvomih, pustite to na »Izklopljeno« in pošljite e-pošto podpori QZ. Privzeto: »Izklopljeno«.</translation>
+    </message>
+    <message>
+        <source>Choose your rower here if QZ doesn&apos;t connect to it or shows no data, but it works as an FTMS rower in other apps (for example, Kinomap). If QZ already shows your data, leave this Disabled. Default is “Disabled.”</source>
+        <translation>Tukaj izberite svoj veslaški trenažer, če se QZ z njim ne poveže ali ne prikazuje podatkov, v drugih aplikacijah (na primer Kinomap) pa deluje kot veslaški trenažer FTMS. Če QZ že prikazuje vaše podatke, pustite »Izklopljeno«. Privzeto: »Izklopljeno«.</translation>
+    </message>
+    <message>
+        <source>FitShow Rower</source>
+        <translation>Veslaški trenažer FitShow</translation>
+    </message>
+    <message>
+        <source>Use the proprietary FitShow rower protocol for devices whose name starts with FS-. This takes precedence over other FS- device options.</source>
+        <translation>Uporablja lastniški protokol veslaških trenažerjev FitShow za naprave, katerih ime se začne s FS-. Ima prednost pred drugimi možnostmi za naprave FS-.</translation>
     </message>
     <message>
         <source>WaterRower USB</source>
@@ -10199,6 +10374,210 @@ Privzeto: A = -0.96, B = 1.33</translation>
         <source>Treadmills whose console does not report calories. Calories come from belt speed, incline and your weight, height, age and sex, using a walking model below your walk-to-run speed (set by your height) and a running model above it. Turn off to use the power-based value instead. A console that reports calories, an external power sensor (Stryd etc.), and Calculate Calories from Heart Rate when it is on, still take priority.</source>
         <translation>Za tekalne steze, katerih konzola ne sporoča kalorij. Kalorije se izračunajo iz hitrosti traku, naklona ter vaše teže, višine, starosti in spola: pod hitrostjo prehoda iz hoje v tek (določeno z vašo višino) po modelu hoje, nad njo pa po modelu teka. Izklopite, če želite namesto tega vrednost na podlagi moči. Prednost imajo še vedno konzola, ki sporoča kalorije, zunanji senzor moči (Stryd itd.) in nastavitev »Računaj kalorije iz srčnega utripa«, če je vklopljena.</translation>
     </message>
+    <message>
+        <source>Trixter X-Dream Bike Options (Windows/Linux only)</source>
+        <translation>Kolo Trixter X-Dream (samo Windows/Linux)</translation>
+    </message>
+    <message>
+        <source>Trixter X-Dream Bike Enabled</source>
+        <translation>Sobno kolo Trixter X-Dream vklopljeno</translation>
+    </message>
+    <message>
+        <source>Use this to enable or disable detection of the Trixter X-Dream Bike. Not supported in iOS.</source>
+        <translation>S tem vklopite ali izklopite zaznavanje sobnega kolesa Trixter X-Dream. V iOS ni podprto.</translation>
+    </message>
+    <message>
+        <source>Initial connection timeout (ms)</source>
+        <translation>Časovna omejitev prve povezave (ms)</translation>
+    </message>
+    <message>
+        <source>The number of milliseconds the app will wait for data from the bike when searching a port.</source>
+        <translation>Število milisekund, kolikor aplikacija med iskanjem vrat čaka na podatke s kolesa.</translation>
+    </message>
+    <message>
+        <source>The number of milliseconds the app will wait for data from the bike when searching a port : </source>
+        <translation>Število milisekund, kolikor aplikacija med iskanjem vrat čaka na podatke s kolesa : </translation>
+    </message>
+    <message>
+        <source>Heart Rate Signal Enabled</source>
+        <translation>Signal srčnega utripa vklopljen</translation>
+    </message>
+    <message>
+        <source>Use this to enable or disable the heart rate signal.</source>
+        <translation>S tem vklopite ali izklopite signal srčnega utripa.</translation>
+    </message>
+    <message>
+        <source>Steering Enabled</source>
+        <translation>Krmiljenje vklopljeno</translation>
+    </message>
+    <message>
+        <source>Use this to enable or disable steering.</source>
+        <translation>S tem vklopite ali izklopite krmiljenje.</translation>
+    </message>
+    <message>
+        <source>Steering Calibration (Use values from Steering Tile with default calibration)</source>
+        <translation>Umerjanje krmiljenja (uporabite vrednosti s ploščice krmiljenja s privzetim umerjanjem)</translation>
+    </message>
+    <message>
+        <source>Unadjusted steering angle that is 100% left.</source>
+        <translation>Neprilagojeni kot krmiljenja, ki pomeni 100 % levo.</translation>
+    </message>
+    <message>
+        <source>Unadjusted steering angle that is 100% left : </source>
+        <translation>Neprilagojeni kot krmiljenja, ki pomeni 100 % levo : </translation>
+    </message>
+    <message>
+        <source>Leftmost unadjusted steering angle to be mapped to 0 degrees.</source>
+        <translation>Skrajni levi neprilagojeni kot krmiljenja, ki se preslika v 0 stopinj.</translation>
+    </message>
+    <message>
+        <source>Leftmost unadjusted steering angle to be mapped to 0 degrees : </source>
+        <translation>Skrajni levi neprilagojeni kot krmiljenja, ki se preslika v 0 stopinj : </translation>
+    </message>
+    <message>
+        <source>Rightmost unadjusted steering angle to be mapped to 0 degrees.</source>
+        <translation>Skrajni desni neprilagojeni kot krmiljenja, ki se preslika v 0 stopinj.</translation>
+    </message>
+    <message>
+        <source>Rightmost unadjusted steering angle to be mapped to 0 degrees : </source>
+        <translation>Skrajni desni neprilagojeni kot krmiljenja, ki se preslika v 0 stopinj : </translation>
+    </message>
+    <message>
+        <source>Unadjusted steering angle that is 100% right.</source>
+        <translation>Neprilagojeni kot krmiljenja, ki pomeni 100 % desno.</translation>
+    </message>
+    <message>
+        <source>Unadjusted steering angle that is 100% right : </source>
+        <translation>Neprilagojeni kot krmiljenja, ki pomeni 100 % desno : </translation>
+    </message>
+    <message>
+        <source>Virtual Gearing Profile</source>
+        <translation>Profil navideznega prestavljanja</translation>
+    </message>
+    <message>
+        <source>Mixed Terrain (1×24)</source>
+        <translation>Mešan teren (1×24)</translation>
+    </message>
+    <message>
+        <source>Flat</source>
+        <translation>Ravnina</translation>
+    </message>
+    <message>
+        <source>All-Arounder</source>
+        <translation>Vsestranski</translation>
+    </message>
+    <message>
+        <source>Climbing</source>
+        <translation>Vzpenjanje</translation>
+    </message>
+    <message>
+        <source>Select the same sequential gearing profile as in Rouvy.</source>
+        <translation>Izberite enak profil zaporednega prestavljanja kot v Rouvy.</translation>
+    </message>
+    <message>
+        <source>Use Zwift Right Controller Only</source>
+        <translation>Uporabljaj samo desni krmilnik Zwift</translation>
+    </message>
+    <message>
+        <source>Doesn&apos;t require a Zwift unlock.</source>
+        <translation>Ne zahteva odklepanja Zwift.</translation>
+    </message>
+    <message>
+        <source>Wear OS Watch Heart Rate Sleeps Between Workouts</source>
+        <translation>Ura z Wear OS med vadbami ne meri utripa</translation>
+    </message>
+    <message>
+        <source>With the QZ app on a Wear OS watch, the watch measures heart rate only during a workout and sleeps in between, which saves its battery. Turn off to keep it measuring whenever QZ is open on the phone, for example for workouts where the equipment reports no speed or cadence.</source>
+        <translation>Z aplikacijo QZ na uri z Wear OS ura meri srčni utrip le med vadbo, vmes pa miruje, kar varčuje z baterijo. Izklopite, če naj meri, kadar koli je QZ odprt na telefonu, na primer pri vadbah, kjer naprava ne sporoča hitrosti ali kadence.</translation>
+    </message>
+    <message>
+        <source>Shimano Di2 Options</source>
+        <translation>Možnosti Shimano Di2</translation>
+    </message>
+    <message>
+        <source>Shimano Di2 (D-FLY)</source>
+        <translation>Shimano Di2 (D-FLY)</translation>
+    </message>
+    <message>
+        <source>Use your Di2 hood buttons to change gears on QZ. In E-TUBE Project, assign one button to D-FLY Ch1 (gear up) and one to D-FLY Ch2 (gear down), then close E-TUBE so the derailleur is free to connect.</source>
+        <translation>Z gumbi na ročicah Di2 menjajte prestave v QZ. V programu E-TUBE Project enemu gumbu dodelite D-FLY Ch1 (višja prestava), drugemu pa D-FLY Ch2 (nižja prestava), nato zaprite E-TUBE, da se lahko menjalnik poveže.</translation>
+    </message>
+    <message>
+        <source>Swap Ch1 / Ch2</source>
+        <translation>Zamenjaj Ch1 / Ch2</translation>
+    </message>
+    <message>
+        <source>Ch1 becomes gear down and Ch2 gear up.</source>
+        <translation>Ch1 postane nižja prestava, Ch2 pa višja prestava.</translation>
+    </message>
+    <message>
+        <source>ProForm/NordicTrack Generic (Experimental)</source>
+        <translation>ProForm/NordicTrack splošni (preizkusno)</translation>
+    </message>
+    <message>
+        <source>Experimental BLE protocol. Restart QZ. For first testing stand beside the belt, attach the safety key and use the physical STOP button if communication fails.</source>
+        <translation>Preizkusni protokol BLE. Znova zaženite QZ. Pri prvem preizkusu stojte ob traku, pritrdite varnostni ključ in ob napaki v komunikaciji uporabite fizični gumb STOP.</translation>
+    </message>
+    <message>
+        <source>Bike Calories from Cycling Model</source>
+        <translation>Kalorije na kolesu po kolesarskem modelu</translation>
+    </message>
+    <message>
+        <source>Use the ACSM cycling model to estimate calories from power and body weight. Turn off to use the legacy formula. Calories reported by the bike and heart rate calories when enabled still take priority.</source>
+        <translation>Za oceno kalorij iz moči in telesne teže uporabite kolesarski model ACSM. Izklopite, če želite uporabljati staro formulo. Kalorije, ki jih sporoča kolo, in kalorije iz srčnega utripa (če je to vklopljeno) imajo še vedno prednost.</translation>
+    </message>
+    <message>
+        <source>Native iOS Workout Session (Experimental)</source>
+        <translation>Izvorna vadbena seja iOS (preizkusno)</translation>
+    </message>
+    <message>
+        <source>Receive heart rate from supported AirPods or other HealthKit sources even when the iPhone screen is off or locked. Requires iOS 26 or newer. If prompted, allow access to workout data while locked. Default is off. Restart QZ after changing this setting.</source>
+        <translation>Prejemajte srčni utrip iz podprtih slušalk AirPods ali drugih virov HealthKit, tudi ko je zaslon iPhona izklopljen ali zaklenjen. Potreben je iOS 26 ali novejši. Če se pojavi poziv, dovolite dostop do podatkov o vadbi, ko je naprava zaklenjena. Privzeto: izklopljeno. Po spremembi te nastavitve znova zaženite QZ.</translation>
+    </message>
+    <message>
+        <source>Speed Sensor Options</source>
+        <translation>Možnosti senzorja hitrosti</translation>
+    </message>
+    <message>
+        <source>Speed Sensor as a Bike</source>
+        <translation>Senzor hitrosti kot sobno kolo</translation>
+    </message>
+    <message>
+        <source>Use wheel speed as the primary bike speed and estimate watts from it. A separate cadence sensor can remain connected as an accessory. Default is off.</source>
+        <translation>Hitrost vrtenja obroča uporabi kot glavno hitrost kolesa in iz nje oceni moč v vatih. Ločen senzor kadence lahko ostane povezan kot dodatek. Privzeto: izklopljeno.</translation>
+    </message>
+    <message>
+        <source>Speed Sensor:</source>
+        <translation>Senzor hitrosti:</translation>
+    </message>
+    <message>
+        <source>Select the Bluetooth CSC speed sensor mounted on the wheel. The wheel circumference is taken from the Gear settings. The watt value is an estimate and should be validated on the trainer.</source>
+        <translation>Izberite senzor hitrosti Bluetooth CSC, nameščen na kolesu. Obseg kolesa se vzame iz nastavitev prestav. Vrednost moči je ocena, ki jo je treba preveriti na trenažerju.</translation>
+    </message>
+    <message>
+        <source>External Power Meter ERG Bias Compensation</source>
+        <translation>Izravnava odstopanja ERG z zunanjim merilnikom moči</translation>
+    </message>
+    <message>
+        <source>For bikes with native ERG and an external power meter, compensate the difference between trainer and power meter readings. The Up and Down Watt Filters limit the correction in each direction. Default is off (legacy compensation).</source>
+        <translation>Pri sobnih kolesih z vgrajenim načinom ERG in zunanjim merilnikom moči izravna razliko med odčitki trenažerja in merilnika moči. Filtra za povečanje in zmanjšanje vatov omejujeta popravek v vsaki smeri. Privzeto: izklopljeno (prejšnji način izravnave).</translation>
+    </message>
+    <message>
+        <source>Volava USB Bike Options</source>
+        <translation>Možnosti sobnega kolesa Volava USB</translation>
+    </message>
+    <message>
+        <source>ADC at minimum resistance:</source>
+        <translation>ADC pri najmanjšem uporu:</translation>
+    </message>
+    <message>
+        <source>ADC at maximum resistance:</source>
+        <translation>ADC pri največjem uporu:</translation>
+    </message>
+    <message>
+        <source>Nordictrack T Series 8</source>
+        <translation>Nordictrack T Series 8</translation>
+    </message>
 </context>
 <context>
     <name>settings-shortcuts</name>
@@ -10358,10 +10737,6 @@ Privzeto: A = -0.96, B = 1.33</translation>
         <translation>Hitrost</translation>
     </message>
     <message>
-        <source>Order index:</source>
-        <translation>Vrstni red:</translation>
-    </message>
-    <message>
         <source>OK</source>
         <translation>V redu</translation>
     </message>
@@ -10464,6 +10839,10 @@ Privzeto: A = -0.96, B = 1.33</translation>
     <message>
         <source>Displays the watts generated by your current effort. Watt is also referred to as output (for example, in Peloton). If your equipment does not communicate watts, QZ will calculate watts using resistance and cadence.</source>
         <translation>Prikazuje moč v vatih, ki jo trenutno razvijate. Vati se imenujejo tudi output (na primer v Peloton). Če vaša naprava ne sporoča moči, jo QZ izračuna iz upora in kadence.</translation>
+    </message>
+    <message>
+        <source>Order index:</source>
+        <translation>Vrstni red:</translation>
     </message>
     <message>
         <source>Weight loss</source>
@@ -10696,6 +11075,22 @@ Privzeto: A = -0.96, B = 1.33</translation>
         <translation>Možnosti ploščic</translation>
     </message>
     <message>
+        <source>Steering Big Buttons</source>
+        <translation>Veliki gumbi za krmiljenje</translation>
+    </message>
+    <message>
+        <source>Shows left and right steering buttons on the dashboard for connected apps. Restart QZ to enable the virtual Bluetooth steering service for Zwift.</source>
+        <translation>Na nadzorni plošči prikaže levi in desni gumb za krmiljenje za povezane aplikacije. Za vklop navidezne storitve krmiljenja Bluetooth za Zwift znova zaženite QZ.</translation>
+    </message>
+    <message>
+        <source>Navigation Big Buttons</source>
+        <translation>Veliki gumbi za navigacijo</translation>
+    </message>
+    <message>
+        <source>Shows left and right navigation buttons for OpenBikeControl apps such as MyWhoosh. These buttons select directions rather than steer the bike.</source>
+        <translation>Prikaže levi in desni gumb za navigacijo za aplikacije OpenBikeControl, kot je MyWhoosh. Ta gumba izbirata smeri in ne krmilita kolesa.</translation>
+    </message>
+    <message>
         <source>Stroke Length</source>
         <translation>Dolžina zavesljaja</translation>
     </message>
@@ -10772,18 +11167,6 @@ Privzeto: A = -0.96, B = 1.33</translation>
         <translation>Prednastavljen upor 1</translation>
     </message>
     <message>
-        <source>Value:</source>
-        <translation>Vrednost:</translation>
-    </message>
-    <message>
-        <source>Label:</source>
-        <translation>Napis:</translation>
-    </message>
-    <message>
-        <source>Color:</source>
-        <translation>Barva:</translation>
-    </message>
-    <message>
         <source>Please choose a color</source>
         <translation>Izberite barvo</translation>
     </message>
@@ -10854,10 +11237,6 @@ Privzeto: A = -0.96, B = 1.33</translation>
     <message>
         <source>Preset Power Zone 1</source>
         <translation>Prednastavljeno območje moči 1</translation>
-    </message>
-    <message>
-        <source>Zone value:</source>
-        <translation>Vrednost območja:</translation>
     </message>
     <message>
         <source>Preset Power Zone 2</source>
@@ -11048,6 +11427,42 @@ Privzeto: A = -0.96, B = 1.33</translation>
         <translation>(Samo Concept2 PM5) Prikazuje faktor upora: dejanski upor vztrajnika, ki ga spreminja ročica zračne lopute.</translation>
     </message>
     <message>
+        <source>Preset Speed 6</source>
+        <translation>Prednastavljena hitrost 6</translation>
+    </message>
+    <message>
+        <source>Value:</source>
+        <translation>Vrednost:</translation>
+    </message>
+    <message>
+        <source>Label:</source>
+        <translation>Napis:</translation>
+    </message>
+    <message>
+        <source>Color:</source>
+        <translation>Barva:</translation>
+    </message>
+    <message>
+        <source>Preset Speed 7</source>
+        <translation>Prednastavljena hitrost 7</translation>
+    </message>
+    <message>
+        <source>Preset Speed 8</source>
+        <translation>Prednastavljena hitrost 8</translation>
+    </message>
+    <message>
+        <source>Preset Speed 9</source>
+        <translation>Prednastavljena hitrost 9</translation>
+    </message>
+    <message>
+        <source>Preset Speed 10</source>
+        <translation>Prednastavljena hitrost 10</translation>
+    </message>
+    <message>
+        <source>Zone value:</source>
+        <translation>Vrednost območja:</translation>
+    </message>
+    <message>
         <source>Pace (Bike)</source>
         <translation>Tempo (kolo)</translation>
     </message>
@@ -11074,6 +11489,18 @@ Privzeto: A = -0.96, B = 1.33</translation>
     <message>
         <source>Off</source>
         <translation>Izklopljeno</translation>
+    </message>
+    <message>
+        <source>Peloton Rowing Pace Level</source>
+        <translation>Raven tempa veslanja Peloton</translation>
+    </message>
+    <message>
+        <source>Adjust the Peloton rowing pace level during a workout.</source>
+        <translation>Med vadbo prilagodite raven tempa veslanja Peloton.</translation>
+    </message>
+    <message>
+        <source>order index:</source>
+        <translation>Vrstni indeks:</translation>
     </message>
 </context>
 <context>

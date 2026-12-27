@@ -51,6 +51,7 @@ public:
     DEFINE_DEVICE(CSafeRower, "CSafe Rower");
     DEFINE_DEVICE(CSafeElliptical, "CSafe Elliptical");
     DEFINE_DEVICE(CSCBike_Named, "CSC Bike (Named)");
+    DEFINE_DEVICE(CSCSpeedBike, "CSC Speed Sensor Bike");
     DEFINE_DEVICE(CSCBike, "CSC Bike");
     DEFINE_DEVICE(Chronobike, "Chronobike");
     DEFINE_DEVICE(ComputrainerBike, "Computrainer Bike");
@@ -86,6 +87,7 @@ public:
     DEFINE_DEVICE(FakeTreadmill, "Fake Treadmill");
     DEFINE_DEVICE(FitPlusBike_MRK_NoSettings, "FitPlus Bike (MRK, no settings)");
     DEFINE_DEVICE(FitPlusRower_MRK_R28, "FitPlus Rower (Merach R28)");
+    DEFINE_DEVICE(FitPlusRower_MRK_R02, "FitPlus Rower (Merach R02)");
     DEFINE_DEVICE(FitPlusF5, "FitPlus F5");
     DEFINE_DEVICE(FitPlusVirtufitEtappeX100, "FitPlus VirtuFit Etappe 2.0i (X100)");
     DEFINE_DEVICE(FitShowBF, "FitShow BF");
@@ -108,6 +110,7 @@ public:
     DEFINE_DEVICE(InspireBike, "Inspire Bike");
     DEFINE_DEVICE(KeepBike, "Keep Bike");
     DEFINE_DEVICE(KettlerClassicBike, "Kettler Classic Bike");
+    DEFINE_DEVICE(KettlerRun7Treadmill, "Kettler RUN 7 BLE Treadmill");
     DEFINE_DEVICE(KettlerCoachRower, "Kettler Coach S Rower");
     DEFINE_DEVICE(KingsmithR1ProTreadmill, "Kingsmith R1 Pro Treadmill");
     DEFINE_DEVICE(KingsmithR2Treadmill, "Kingsmith R2 Treadmill");

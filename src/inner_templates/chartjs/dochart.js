@@ -382,6 +382,7 @@ function process_arr(arr) {
     let speed_avg = 0;
     let calories = 0;
     let distance = 0;
+    let totalAscent = null;
     saveScreenshot[0] = false;
     saveScreenshot[1] = false;
     saveScreenshot[2] = false;
@@ -429,6 +430,8 @@ function process_arr(arr) {
         speed_avg = el.speed_avg;
         cadence_avg = el.cadence_avg;
         distance = el.distance;
+        if (Number.isFinite(el.elevation) && el.elevation >= 0)
+            totalAscent = el.elevation;
         calories = el.calories;
         maxEl = time;
         wattel.x = time;
@@ -528,19 +531,38 @@ function process_arr(arr) {
               spokenValue(Math.floor(jouls / 1000.0), 'unit.kjSpoken', '{value} kilojoule', '{value} kilojoules'));
     $('.summary_calories').text(Math.floor(calories) + ' ' + t('unit.kcal', 'kcal'));
     $('.summary_distance').text((distance * miles).toFixed(1) + ' ' + (miles === 1 ? t('unit.km', 'km') : t('unit.mi', 'mi')));
+    const stepSummary = arr.length ? arr[arr.length - 1] : null;
+    const hasSteps = !!stepSummary && Number.isFinite(stepSummary.stepCount) && stepSummary.stepCount > 0;
+    if (hasSteps) {
+        $('.summary_steps_label').text(stepSummary.stepCountLabel || 'Step Count');
+        $('.summary_steps').text(Math.floor(stepSummary.stepCount));
+    }
+    // Below the summary as its own block; the summary above loses its bottom corners in the modern look
+    $('.summary_steps_table').css('display', hasSteps ? '' : 'none');
+    if (hasSteps)
+        $('table[background]').attr('data-has-steps', 'true');
+    else
+        $('table[background]').removeAttr('data-has-steps');
     // Stair climbers and jump ropes send no cadence (it was shown as "NaN rpm"): no cell and no empty chart
     let has_cadence = arr.length === 0 || arr[arr.length - 1].cadence !== undefined;
     $('.cadence_label, .summary_cadence_avg').css('display', has_cadence ? '' : 'none');
     if (has_cadence)
         $('.summary_cadence_avg').text(Math.floor(cadence_avg) + ' ' + t('unit.rpm', 'rpm'));
+    // Treadmills have elevation gain, not resistance; leave the other device summaries unchanged.
+    const isTreadmill = deviceType === 1;
+    $('.summary_resistance_avg, .summary_resistance_label').css('display', isTreadmill ? 'none' : '');
+    $('.summary_elevation, .summary_elevation_label').css('display', isTreadmill ? '' : 'none');
+    if (isTreadmill) {
+        $('.summary_elevation').text(totalAscent === null ? '–' :
+            Math.round(totalAscent * (miles === 1 ? 1 : 3.28084)) + ' ' + (miles === 1 ? 'm' : 'ft'));
+    }
     // Use resistance_avg for ellipticals (deviceType 4), peloton_resistance_avg for bikes/rowers
     let summary_resistance_avg = deviceType === 4 ? resistance_avg : peloton_resistance_avg;
-    // Treadmills have no resistance and send no average (it was shown as "NaN lvl"):
-    // show the average speed in this cell and hide the empty resistance charts.
+    // A machine without resistance sends no average (it was shown as "NaN lvl"): show the average speed in
+    // this cell (a treadmill shows the elevation gain there) and hide the empty resistance charts.
     // The label key changes too, so a late translation pass keeps the right label.
-    let has_resistance_avg = Number.isFinite(summary_resistance_avg);
-    // Not a "summary_" class: the modern look styles those cells as values
-    let summary_label = $('.resistance_label');
+    let has_resistance_avg = !isTreadmill && Number.isFinite(summary_resistance_avg);
+    let summary_label = $('.summary_resistance_label');
     if (has_resistance_avg) {
         // the spoken key too: qzApplyTranslations rewrites the cell by both attributes
         summary_label.attr({'data-i18n': 'chart.avgResistance', 'data-i18n-spoken': 'chart.avgResistanceSpoken'});
@@ -548,7 +570,7 @@ function process_arr(arr) {
         let resistanceAvg = Math.floor(summary_resistance_avg);
         setSpoken('.summary_resistance_avg', resistanceAvg + ' ' + t('unit.level', 'lvl'),
                   spokenText('unit.levelSpoken', resistanceAvg));
-    } else {
+    } else if (!isTreadmill) {
         summary_label.attr({'data-i18n': 'chart.avgSpeed', 'data-i18n-spoken': 'chart.avgSpeedSpoken'});
         setSpoken(summary_label, t('chart.avgSpeed', 'AVG Speed'), spokenText('chart.avgSpeedSpoken', ''));
         $('.summary_resistance_avg').text((Number(speed_avg) * miles).toFixed(1) + ' ' + (miles === 1 ? t('unit.kmh', 'km/h') : t('unit.mph', 'mph')));
