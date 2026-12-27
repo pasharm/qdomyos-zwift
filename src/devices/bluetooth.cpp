@@ -2323,6 +2323,7 @@ void bluetooth::deviceDiscovered(const QBluetoothDeviceInfo &device) {
                         b.name().toUpper().startsWith(QStringLiteral("KS-K20S")) ||
                         b.name().toUpper().startsWith(QStringLiteral("KS-PB001")) ||
                         b.name().toUpper().startsWith(QStringLiteral("KS-K50S")) ||
+                        b.name().toUpper().startsWith(QStringLiteral("KS-KAP-C2S")) ||
                         b.name().toUpper().startsWith(QStringLiteral("KS-RT-C2")) ||
                         b.name().toUpper().startsWith(QStringLiteral("KS-SD-H1BF")) ||
                         b.name().toUpper().startsWith(QStringLiteral("KS-SD-H1MXBF")) ||
@@ -2331,6 +2332,8 @@ void bluetooth::deviceDiscovered(const QBluetoothDeviceInfo &device) {
                         b.name().toUpper().startsWith(QStringLiteral("KS-SK-ZWORK")) ||
                         b.name().toUpper().startsWith(QStringLiteral("KS-SO-G15")) ||
                         b.name().toUpper().startsWith(QStringLiteral("KS-SO-Z1")) ||
+                        b.name().toUpper().startsWith(QStringLiteral("KS-TASKTREK")) ||
+                        b.name().toUpper().startsWith(QStringLiteral("KS-TM-480HA")) ||
                         b.name().toUpper().startsWith(QStringLiteral("KS-TM-BSS")) ||
                         b.name().toUpper().startsWith(QStringLiteral("KS-TM-H1")) ||
                         b.name().toUpper().startsWith(QStringLiteral("KS-TM-MT1")) ||
