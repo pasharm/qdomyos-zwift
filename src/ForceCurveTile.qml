@@ -101,6 +101,8 @@ Item {
             Item {
                 readonly property var number: tileItem.numbers[index] || ["", ""]
                 width: rowNumbers.width / Math.max(1, tileItem.numbers.length)
+                // Row leaves out an item without a height
+                height: tileItem.height
                 Text {
                     anchors.horizontalCenter: parent.horizontalCenter
                     width: parent.width - 4

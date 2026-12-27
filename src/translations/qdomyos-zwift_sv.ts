@@ -506,6 +506,64 @@
     </message>
 </context>
 <context>
+    <name>ForceCurveLegend</name>
+    <message>
+        <source>last</source>
+        <extracomment>Legend of the force curve of a rowing stroke: the last stroke. Lower case, short</extracomment>
+        <translation>senaste</translation>
+    </message>
+    <message>
+        <source>previous</source>
+        <extracomment>Legend of the force curve of a rowing stroke: the stroke before the last one. Lower case, short</extracomment>
+        <translation>föregående</translation>
+    </message>
+    <message>
+        <source>workout average</source>
+        <extracomment>Legend of the force curve of a rowing stroke: the average of the whole workout (&quot;average 5&quot; - of the last 5 strokes). Lower case, short</extracomment>
+        <translation>passets medel</translation>
+    </message>
+    <message>
+        <source>average 5</source>
+        <translation>medel av 5</translation>
+    </message>
+    <message>
+        <source>my best</source>
+        <extracomment>Legend of the force curve of a rowing stroke: the curve to aim at, from the best strokes of the user (&quot;goal&quot; - a calculated arch). Lower case, short</extracomment>
+        <translation>mina bästa</translation>
+    </message>
+    <message>
+        <source>goal</source>
+        <translation>mål</translation>
+    </message>
+</context>
+<context>
+    <name>ForceCurvePage</name>
+    <message>
+        <source>Peak</source>
+        <extracomment>Force curve of a rowing stroke: its highest force, e.g. &quot;Peak 649 N&quot;</extracomment>
+        <translation>Topp</translation>
+    </message>
+    <message>
+        <source>Force Curve</source>
+        <translation>Kraftkurva</translation>
+    </message>
+    <message>
+        <source>%1 N</source>
+        <extracomment>A force in newtons</extracomment>
+        <translation>%1 N</translation>
+    </message>
+    <message>
+        <source>catch</source>
+        <extracomment>Force curve of a rowing stroke, the left end of the time axis: the start of the drive (the catch)</extracomment>
+        <translation>dragets start</translation>
+    </message>
+    <message>
+        <source>finish</source>
+        <extracomment>Force curve of a rowing stroke, the right end of the time axis: the end of the drive (the finish)</extracomment>
+        <translation>dragets slut</translation>
+    </message>
+</context>
+<context>
     <name>GPXList</name>
     <message>
         <source>Please choose a file</source>
@@ -5497,6 +5555,26 @@ och starta om QZ</translation>
     <message>
         <source>T.Stroke Rate</source>
         <translation>Måltagfrekvens</translation>
+    </message>
+    <message>
+        <source>Force Curve (N)</source>
+        <extracomment>Tile title (rower): the force on the handle over the time of the drive, in newtons (N)</extracomment>
+        <translation>Kraftkurva (N)</translation>
+    </message>
+    <message>
+        <source>Peak at</source>
+        <extracomment>Force curve of a rowing stroke: where in the time of the drive its force was the highest, e.g. &quot;Peak at 45 %&quot;</extracomment>
+        <translation>Topp vid</translation>
+    </message>
+    <message>
+        <source>Average / peak</source>
+        <extracomment>Force curve of a rowing stroke: the average force of the drive divided by the highest one, e.g. &quot;Average / peak 64 %&quot;</extracomment>
+        <translation>Medel / topp</translation>
+    </message>
+    <message>
+        <source>Match</source>
+        <extracomment>Force curve of a rowing stroke: how much of the goal curve the stroke follows, e.g. &quot;Match 84 %&quot;</extracomment>
+        <translation>Överensstämmelse</translation>
     </message>
 </context>
 <context>
@@ -11567,6 +11645,52 @@ Standard: A = -0.96, B = 1.33</translation>
     <message>
         <source>Shows left and right navigation buttons for OpenBikeControl apps such as MyWhoosh. These buttons select directions rather than steer the bike.</source>
         <translation>Visar vänster och höger navigeringsknappar för OpenBikeControl-appar som MyWhoosh. Dessa knappar väljer färdriktning i stället för att styra cykeln.</translation>
+    </message>
+    <message>
+        <source>Force Curve</source>
+        <translation>Kraftkurva</translation>
+    </message>
+    <message>
+        <source>(Concept2 PM5 only) Displays the force on the handle during the drive of each stroke, next to your other strokes and a goal. The tile appears on the home page with the first stroke.</source>
+        <translation>(Bara Concept2 PM5) Visar kraften på handtaget under draget i varje tag, bredvid dina andra tag och ett mål. Panelen visas på startsidan vid det första taget.</translation>
+    </message>
+    <message>
+        <source>Show the numbers</source>
+        <translation>Visa siffrorna</translation>
+    </message>
+    <message>
+        <source>Show the previous stroke</source>
+        <translation>Visa föregående tag</translation>
+    </message>
+    <message>
+        <source>Average:</source>
+        <extracomment>Force Curve tile (rower): which average is drawn next to the last stroke</extracomment>
+        <translation>Medel:</translation>
+    </message>
+    <message>
+        <source>Last 5 strokes</source>
+        <translation>Senaste 5 tagen</translation>
+    </message>
+    <message>
+        <source>Whole workout</source>
+        <translation>Hela passet</translation>
+    </message>
+    <message>
+        <source>Goal:</source>
+        <extracomment>Force Curve tile (rower): the curve the stroke is compared with</extracomment>
+        <translation>Mål:</translation>
+    </message>
+    <message>
+        <source>Smooth arch</source>
+        <translation>Jämn båge</translation>
+    </message>
+    <message>
+        <source>My best strokes</source>
+        <translation>Mina bästa tag</translation>
+    </message>
+    <message>
+        <source>Peak of the arch, % of the drive time:</source>
+        <translation>Bågens topp, % av dragets tid:</translation>
     </message>
 </context>
 <context>

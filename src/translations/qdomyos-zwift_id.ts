@@ -506,6 +506,64 @@
     </message>
 </context>
 <context>
+    <name>ForceCurveLegend</name>
+    <message>
+        <source>last</source>
+        <extracomment>Legend of the force curve of a rowing stroke: the last stroke. Lower case, short</extracomment>
+        <translation>terakhir</translation>
+    </message>
+    <message>
+        <source>previous</source>
+        <extracomment>Legend of the force curve of a rowing stroke: the stroke before the last one. Lower case, short</extracomment>
+        <translation>sebelumnya</translation>
+    </message>
+    <message>
+        <source>workout average</source>
+        <extracomment>Legend of the force curve of a rowing stroke: the average of the whole workout (&quot;average 5&quot; - of the last 5 strokes). Lower case, short</extracomment>
+        <translation>rata-rata latihan</translation>
+    </message>
+    <message>
+        <source>average 5</source>
+        <translation>rata-rata 5</translation>
+    </message>
+    <message>
+        <source>my best</source>
+        <extracomment>Legend of the force curve of a rowing stroke: the curve to aim at, from the best strokes of the user (&quot;goal&quot; - a calculated arch). Lower case, short</extracomment>
+        <translation>terbaik saya</translation>
+    </message>
+    <message>
+        <source>goal</source>
+        <translation>target</translation>
+    </message>
+</context>
+<context>
+    <name>ForceCurvePage</name>
+    <message>
+        <source>Peak</source>
+        <extracomment>Force curve of a rowing stroke: its highest force, e.g. &quot;Peak 649 N&quot;</extracomment>
+        <translation>Puncak</translation>
+    </message>
+    <message>
+        <source>Force Curve</source>
+        <translation>Kurva gaya</translation>
+    </message>
+    <message>
+        <source>%1 N</source>
+        <extracomment>A force in newtons</extracomment>
+        <translation>%1 N</translation>
+    </message>
+    <message>
+        <source>catch</source>
+        <extracomment>Force curve of a rowing stroke, the left end of the time axis: the start of the drive (the catch)</extracomment>
+        <translation>awal tarikan</translation>
+    </message>
+    <message>
+        <source>finish</source>
+        <extracomment>Force curve of a rowing stroke, the right end of the time axis: the end of the drive (the finish)</extracomment>
+        <translation>akhir tarikan</translation>
+    </message>
+</context>
+<context>
     <name>GPXList</name>
     <message>
         <source>Please choose a file</source>
@@ -5472,6 +5530,26 @@ lalu mulai ulang QZ</translation>
     <message>
         <source>T.Stroke Rate</source>
         <translation>T.laju kayuhan</translation>
+    </message>
+    <message>
+        <source>Force Curve (N)</source>
+        <extracomment>Tile title (rower): the force on the handle over the time of the drive, in newtons (N)</extracomment>
+        <translation>Kurva gaya (N)</translation>
+    </message>
+    <message>
+        <source>Peak at</source>
+        <extracomment>Force curve of a rowing stroke: where in the time of the drive its force was the highest, e.g. &quot;Peak at 45 %&quot;</extracomment>
+        <translation>Puncak di</translation>
+    </message>
+    <message>
+        <source>Average / peak</source>
+        <extracomment>Force curve of a rowing stroke: the average force of the drive divided by the highest one, e.g. &quot;Average / peak 64 %&quot;</extracomment>
+        <translation>Rata-rata / puncak</translation>
+    </message>
+    <message>
+        <source>Match</source>
+        <extracomment>Force curve of a rowing stroke: how much of the goal curve the stroke follows, e.g. &quot;Match 84 %&quot;</extracomment>
+        <translation>Kecocokan</translation>
     </message>
 </context>
 <context>
@@ -11504,6 +11582,52 @@ Bawaan: A = -0.96, B = 1.33</translation>
     <message>
         <source>Shows left and right navigation buttons for OpenBikeControl apps such as MyWhoosh. These buttons select directions rather than steer the bike.</source>
         <translation>Menampilkan tombol navigasi kiri dan kanan untuk aplikasi OpenBikeControl seperti MyWhoosh. Tombol ini memilih arah rute, bukan mengemudikan sepeda.</translation>
+    </message>
+    <message>
+        <source>Force Curve</source>
+        <translation>Kurva gaya</translation>
+    </message>
+    <message>
+        <source>(Concept2 PM5 only) Displays the force on the handle during the drive of each stroke, next to your other strokes and a goal. The tile appears on the home page with the first stroke.</source>
+        <translation>(Khusus Concept2 PM5) Menampilkan gaya pada gagang selama tarikan setiap kayuhan, di samping kayuhan Anda yang lain dan sebuah target. Ubin muncul di halaman utama pada kayuhan pertama.</translation>
+    </message>
+    <message>
+        <source>Show the numbers</source>
+        <translation>Tampilkan angka</translation>
+    </message>
+    <message>
+        <source>Show the previous stroke</source>
+        <translation>Tampilkan kayuhan sebelumnya</translation>
+    </message>
+    <message>
+        <source>Average:</source>
+        <extracomment>Force Curve tile (rower): which average is drawn next to the last stroke</extracomment>
+        <translation>Rata-rata:</translation>
+    </message>
+    <message>
+        <source>Last 5 strokes</source>
+        <translation>5 kayuhan terakhir</translation>
+    </message>
+    <message>
+        <source>Whole workout</source>
+        <translation>Seluruh latihan</translation>
+    </message>
+    <message>
+        <source>Goal:</source>
+        <extracomment>Force Curve tile (rower): the curve the stroke is compared with</extracomment>
+        <translation>Target:</translation>
+    </message>
+    <message>
+        <source>Smooth arch</source>
+        <translation>Lengkung halus</translation>
+    </message>
+    <message>
+        <source>My best strokes</source>
+        <translation>Kayuhan terbaik saya</translation>
+    </message>
+    <message>
+        <source>Peak of the arch, % of the drive time:</source>
+        <translation>Puncak lengkung, % waktu tarikan:</translation>
     </message>
 </context>
 <context>

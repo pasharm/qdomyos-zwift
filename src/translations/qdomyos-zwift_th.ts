@@ -506,6 +506,64 @@
     </message>
 </context>
 <context>
+    <name>ForceCurveLegend</name>
+    <message>
+        <source>last</source>
+        <extracomment>Legend of the force curve of a rowing stroke: the last stroke. Lower case, short</extracomment>
+        <translation>ล่าสุด</translation>
+    </message>
+    <message>
+        <source>previous</source>
+        <extracomment>Legend of the force curve of a rowing stroke: the stroke before the last one. Lower case, short</extracomment>
+        <translation>ก่อนหน้า</translation>
+    </message>
+    <message>
+        <source>workout average</source>
+        <extracomment>Legend of the force curve of a rowing stroke: the average of the whole workout (&quot;average 5&quot; - of the last 5 strokes). Lower case, short</extracomment>
+        <translation>เฉลี่ยทั้งหมด</translation>
+    </message>
+    <message>
+        <source>average 5</source>
+        <translation>เฉลี่ย 5</translation>
+    </message>
+    <message>
+        <source>my best</source>
+        <extracomment>Legend of the force curve of a rowing stroke: the curve to aim at, from the best strokes of the user (&quot;goal&quot; - a calculated arch). Lower case, short</extracomment>
+        <translation>ดีที่สุด</translation>
+    </message>
+    <message>
+        <source>goal</source>
+        <translation>เป้าหมาย</translation>
+    </message>
+</context>
+<context>
+    <name>ForceCurvePage</name>
+    <message>
+        <source>Peak</source>
+        <extracomment>Force curve of a rowing stroke: its highest force, e.g. &quot;Peak 649 N&quot;</extracomment>
+        <translation>สูงสุด</translation>
+    </message>
+    <message>
+        <source>Force Curve</source>
+        <translation>กราฟแรงดึง</translation>
+    </message>
+    <message>
+        <source>%1 N</source>
+        <extracomment>A force in newtons</extracomment>
+        <translation>%1 N</translation>
+    </message>
+    <message>
+        <source>catch</source>
+        <extracomment>Force curve of a rowing stroke, the left end of the time axis: the start of the drive (the catch)</extracomment>
+        <translation>เริ่มดึง</translation>
+    </message>
+    <message>
+        <source>finish</source>
+        <extracomment>Force curve of a rowing stroke, the right end of the time axis: the end of the drive (the finish)</extracomment>
+        <translation>สิ้นสุดการดึง</translation>
+    </message>
+</context>
+<context>
     <name>GPXList</name>
     <message>
         <source>Please choose a file</source>
@@ -5472,6 +5530,26 @@ and restart QZ</source>
     <message>
         <source>T.Stroke Rate</source>
         <translation>อัตราการพายเป้า</translation>
+    </message>
+    <message>
+        <source>Force Curve (N)</source>
+        <extracomment>Tile title (rower): the force on the handle over the time of the drive, in newtons (N)</extracomment>
+        <translation>กราฟแรงดึง (N)</translation>
+    </message>
+    <message>
+        <source>Peak at</source>
+        <extracomment>Force curve of a rowing stroke: where in the time of the drive its force was the highest, e.g. &quot;Peak at 45 %&quot;</extracomment>
+        <translation>จุดสูงสุดที่</translation>
+    </message>
+    <message>
+        <source>Average / peak</source>
+        <extracomment>Force curve of a rowing stroke: the average force of the drive divided by the highest one, e.g. &quot;Average / peak 64 %&quot;</extracomment>
+        <translation>เฉลี่ย / สูงสุด</translation>
+    </message>
+    <message>
+        <source>Match</source>
+        <extracomment>Force curve of a rowing stroke: how much of the goal curve the stroke follows, e.g. &quot;Match 84 %&quot;</extracomment>
+        <translation>ความใกล้เคียง</translation>
     </message>
 </context>
 <context>
@@ -11504,6 +11582,52 @@ Default: A = -0.96, B = 1.33</source>
     <message>
         <source>Shows left and right navigation buttons for OpenBikeControl apps such as MyWhoosh. These buttons select directions rather than steer the bike.</source>
         <translation>แสดงปุ่มนำทางซ้ายและขวาสำหรับแอป OpenBikeControl เช่น MyWhoosh ปุ่มเหล่านี้ใช้เลือกทิศทางของเส้นทางแทนการบังคับเลี้ยวจักรยาน</translation>
+    </message>
+    <message>
+        <source>Force Curve</source>
+        <translation>กราฟแรงดึง</translation>
+    </message>
+    <message>
+        <source>(Concept2 PM5 only) Displays the force on the handle during the drive of each stroke, next to your other strokes and a goal. The tile appears on the home page with the first stroke.</source>
+        <translation>(เฉพาะ Concept2 PM5) แสดงแรงที่มือจับในช่วงดึงของแต่ละจังหวะพาย เทียบกับจังหวะอื่นของคุณและเป้าหมาย ไทล์จะปรากฏบนหน้าหลักเมื่อพายจังหวะแรก</translation>
+    </message>
+    <message>
+        <source>Show the numbers</source>
+        <translation>แสดงตัวเลข</translation>
+    </message>
+    <message>
+        <source>Show the previous stroke</source>
+        <translation>แสดงจังหวะก่อนหน้า</translation>
+    </message>
+    <message>
+        <source>Average:</source>
+        <extracomment>Force Curve tile (rower): which average is drawn next to the last stroke</extracomment>
+        <translation>ค่าเฉลี่ย:</translation>
+    </message>
+    <message>
+        <source>Last 5 strokes</source>
+        <translation>5 จังหวะล่าสุด</translation>
+    </message>
+    <message>
+        <source>Whole workout</source>
+        <translation>ทั้งการออกกำลังกาย</translation>
+    </message>
+    <message>
+        <source>Goal:</source>
+        <extracomment>Force Curve tile (rower): the curve the stroke is compared with</extracomment>
+        <translation>เป้าหมาย:</translation>
+    </message>
+    <message>
+        <source>Smooth arch</source>
+        <translation>เส้นโค้งเรียบ</translation>
+    </message>
+    <message>
+        <source>My best strokes</source>
+        <translation>จังหวะที่ดีที่สุดของฉัน</translation>
+    </message>
+    <message>
+        <source>Peak of the arch, % of the drive time:</source>
+        <translation>จุดสูงสุดของเส้นโค้ง, % ของเวลาดึง:</translation>
     </message>
 </context>
 <context>

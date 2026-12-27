@@ -506,6 +506,64 @@
     </message>
 </context>
 <context>
+    <name>ForceCurveLegend</name>
+    <message>
+        <source>last</source>
+        <extracomment>Legend of the force curve of a rowing stroke: the last stroke. Lower case, short</extracomment>
+        <translation>paskutinis</translation>
+    </message>
+    <message>
+        <source>previous</source>
+        <extracomment>Legend of the force curve of a rowing stroke: the stroke before the last one. Lower case, short</extracomment>
+        <translation>ankstesnis</translation>
+    </message>
+    <message>
+        <source>workout average</source>
+        <extracomment>Legend of the force curve of a rowing stroke: the average of the whole workout (&quot;average 5&quot; - of the last 5 strokes). Lower case, short</extracomment>
+        <translation>treniruotės vidurkis</translation>
+    </message>
+    <message>
+        <source>average 5</source>
+        <translation>5 vidurkis</translation>
+    </message>
+    <message>
+        <source>my best</source>
+        <extracomment>Legend of the force curve of a rowing stroke: the curve to aim at, from the best strokes of the user (&quot;goal&quot; - a calculated arch). Lower case, short</extracomment>
+        <translation>geriausi</translation>
+    </message>
+    <message>
+        <source>goal</source>
+        <translation>tikslas</translation>
+    </message>
+</context>
+<context>
+    <name>ForceCurvePage</name>
+    <message>
+        <source>Peak</source>
+        <extracomment>Force curve of a rowing stroke: its highest force, e.g. &quot;Peak 649 N&quot;</extracomment>
+        <translation>Pikas</translation>
+    </message>
+    <message>
+        <source>Force Curve</source>
+        <translation>Jėgos kreivė</translation>
+    </message>
+    <message>
+        <source>%1 N</source>
+        <extracomment>A force in newtons</extracomment>
+        <translation>%1 N</translation>
+    </message>
+    <message>
+        <source>catch</source>
+        <extracomment>Force curve of a rowing stroke, the left end of the time axis: the start of the drive (the catch)</extracomment>
+        <translation>traukimo pradžia</translation>
+    </message>
+    <message>
+        <source>finish</source>
+        <extracomment>Force curve of a rowing stroke, the right end of the time axis: the end of the drive (the finish)</extracomment>
+        <translation>traukimo pabaiga</translation>
+    </message>
+</context>
+<context>
     <name>GPXList</name>
     <message>
         <source>Please choose a file</source>
@@ -5474,6 +5532,26 @@ ir paleiskite QZ iš naujo</translation>
     <message>
         <source>T.Stroke Rate</source>
         <translation>Tiksl. yriai/min</translation>
+    </message>
+    <message>
+        <source>Force Curve (N)</source>
+        <extracomment>Tile title (rower): the force on the handle over the time of the drive, in newtons (N)</extracomment>
+        <translation>Jėgos kreivė (N)</translation>
+    </message>
+    <message>
+        <source>Peak at</source>
+        <extracomment>Force curve of a rowing stroke: where in the time of the drive its force was the highest, e.g. &quot;Peak at 45 %&quot;</extracomment>
+        <translation>Pikas ties</translation>
+    </message>
+    <message>
+        <source>Average / peak</source>
+        <extracomment>Force curve of a rowing stroke: the average force of the drive divided by the highest one, e.g. &quot;Average / peak 64 %&quot;</extracomment>
+        <translation>Vidurkis / pikas</translation>
+    </message>
+    <message>
+        <source>Match</source>
+        <extracomment>Force curve of a rowing stroke: how much of the goal curve the stroke follows, e.g. &quot;Match 84 %&quot;</extracomment>
+        <translation>Atitikimas</translation>
     </message>
 </context>
 <context>
@@ -11506,6 +11584,52 @@ Numatyta: A = -0.96, B = 1.33</translation>
     <message>
         <source>order index:</source>
         <translation>Rikiavimo indeksas:</translation>
+    </message>
+    <message>
+        <source>Force Curve</source>
+        <translation>Jėgos kreivė</translation>
+    </message>
+    <message>
+        <source>(Concept2 PM5 only) Displays the force on the handle during the drive of each stroke, next to your other strokes and a goal. The tile appears on the home page with the first stroke.</source>
+        <translation>(Tik Concept2 PM5) Rodo rankeną veikiančią jėgą kiekvieno yrio traukimo metu, greta kitų jūsų yrių ir tikslo. Plytelė pradžios puslapyje atsiranda su pirmuoju yriu.</translation>
+    </message>
+    <message>
+        <source>Show the numbers</source>
+        <translation>Rodyti skaičius</translation>
+    </message>
+    <message>
+        <source>Show the previous stroke</source>
+        <translation>Rodyti ankstesnį yrį</translation>
+    </message>
+    <message>
+        <source>Average:</source>
+        <extracomment>Force Curve tile (rower): which average is drawn next to the last stroke</extracomment>
+        <translation>Vidurkis:</translation>
+    </message>
+    <message>
+        <source>Last 5 strokes</source>
+        <translation>Paskutiniai 5 yriai</translation>
+    </message>
+    <message>
+        <source>Whole workout</source>
+        <translation>Visa treniruotė</translation>
+    </message>
+    <message>
+        <source>Goal:</source>
+        <extracomment>Force Curve tile (rower): the curve the stroke is compared with</extracomment>
+        <translation>Tikslas:</translation>
+    </message>
+    <message>
+        <source>Smooth arch</source>
+        <translation>Tolygus lankas</translation>
+    </message>
+    <message>
+        <source>My best strokes</source>
+        <translation>Mano geriausi yriai</translation>
+    </message>
+    <message>
+        <source>Peak of the arch, % of the drive time:</source>
+        <translation>Lanko pikas, % traukimo laiko:</translation>
     </message>
 </context>
 <context>
