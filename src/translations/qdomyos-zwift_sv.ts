@@ -5412,6 +5412,10 @@ och starta om QZ</translation>
         <source>Cadence (spm)</source>
         <translation>Kadens (spm)</translation>
     </message>
+    <message>
+        <source>T.Stroke Rate</source>
+        <translation>Måltagfrekvens</translation>
+    </message>
 </context>
 <context>
     <name>main</name>

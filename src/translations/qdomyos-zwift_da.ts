@@ -5412,6 +5412,10 @@ og genstart QZ</translation>
         <source>Cadence (spm)</source>
         <translation>Kadence (spm)</translation>
     </message>
+    <message>
+        <source>T.Stroke Rate</source>
+        <translation>Måltagfrekvens</translation>
+    </message>
 </context>
 <context>
     <name>main</name>

@@ -5389,6 +5389,10 @@ i ponovno pokrenite QZ</translation>
         <source>Cadence (spm)</source>
         <translation>Kadenca (kor/min)</translation>
     </message>
+    <message>
+        <source>T.Stroke Rate</source>
+        <translation>Cilj. zaveslaji/min</translation>
+    </message>
 </context>
 <context>
     <name>main</name>
