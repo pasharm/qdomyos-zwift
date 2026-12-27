@@ -1221,6 +1221,7 @@ const QString QZSettings::ios_live_activity_compact_trailing_metric =
 const QString QZSettings::default_ios_live_activity_compact_trailing_metric = QStringLiteral("Watt");
 const QString QZSettings::calories_active_only = QStringLiteral("calories_active_only");
 const QString QZSettings::calories_from_hr = QStringLiteral("calories_from_hr");
+const QString QZSettings::treadmill_ftms_stop_saves_workout = QStringLiteral("treadmill_ftms_stop_saves_workout");
 const QString QZSettings::confirm_stop_workout = QStringLiteral("confirm_stop_workout");
 const QString QZSettings::height = QStringLiteral("height");
 const QString QZSettings::taurua_ic90 = QStringLiteral("taurua_ic90");
@@ -1489,6 +1490,8 @@ const QString QZSettings::tile_chart_minutes = QStringLiteral("tile_chart_minute
 const QString QZSettings::chart_auto_advance_seconds = QStringLiteral("chart_auto_advance_seconds");
 const QString QZSettings::tile_sizes = QStringLiteral("tile_sizes");
 const QString QZSettings::default_tile_sizes = QLatin1String("");
+const QString QZSettings::tile_averages_hidden = QStringLiteral("tile_averages_hidden");
+const QString QZSettings::default_tile_averages_hidden = QLatin1String("");
 
 QVariant allSettings[][2] = {
     {QZSettings::cryptoKeySettingsProfiles, QZSettings::default_cryptoKeySettingsProfiles},
@@ -2468,6 +2471,7 @@ QVariant allSettings[][2] = {
     {QZSettings::calories_active_only, QZSettings::default_calories_active_only},
     {QZSettings::calories_from_hr, QZSettings::default_calories_from_hr},
     {QZSettings::confirm_stop_workout, QZSettings::default_confirm_stop_workout},
+    {QZSettings::treadmill_ftms_stop_saves_workout, QZSettings::default_treadmill_ftms_stop_saves_workout},
     {QZSettings::height, QZSettings::default_height},
     {QZSettings::taurua_ic90, QZSettings::default_taurua_ic90},
     {QZSettings::proform_csx210, QZSettings::default_proform_csx210},
@@ -2671,6 +2675,7 @@ QVariant allSettings[][2] = {
     {QZSettings::tile_rower_pace_level_order, QZSettings::default_tile_rower_pace_level_order},
     {QZSettings::tile_sizes, QZSettings::default_tile_sizes},
     {QZSettings::ftms_hint_device, QZSettings::default_ftms_hint_device},
+    {QZSettings::tile_averages_hidden, QZSettings::default_tile_averages_hidden},
 };
 
 // Keep the count in sync with the actual array entries when new settings are added.

@@ -174,8 +174,9 @@ jobs:
         uses: actions/cache@v4
         with:
           path: .ccache
-          key: ccache-android-ndk21_1-${{ hashFiles('src/**/*.cpp', 'src/**/*.h', 'src/*.pro') }}
+          key: ccache-android-ndk21_1-lto-${{ hashFiles('src/**/*.cpp', 'src/**/*.h', 'src/*.pro') }}
           restore-keys: |
+            ccache-android-ndk21_1-lto-
             ccache-android-ndk21_1-
 
       - name: Setup NDK environment with ccache
@@ -253,7 +254,7 @@ jobs:
           # src/qdomyos-zwift_metatypes.json, qdomyos-zwift.qmltypes and
           # qdomyos-zwift_qmltyperegistrations.cpp, and with a plain make -j4 two ABIs can
           # write them at the same time ("Error parsing qdomyos-zwift_metatypes.json").
-          qmake -spec android-clang 'ANDROID_ABIS=arm64-v8a x86_64' 'ANDROID_NDK_ROOT=/usr/local/lib/android/sdk/ndk/21.1.6352462' 'CONFIG-=debug' 'CONFIG+=release' 'DEFINES+=QT_MESSAGELOGCONTEXT QT_FORCE_ASSERTS' -after 'ANDROID_ABIS=arm64-v8a x86_64'
+          qmake -spec android-clang 'ANDROID_ABIS=arm64-v8a x86_64' 'ANDROID_NDK_ROOT=/usr/local/lib/android/sdk/ndk/21.1.6352462' 'CONFIG-=debug' 'CONFIG+=release' 'DEFINES+=QT_MESSAGELOGCONTEXT QT_FORCE_ASSERTS' -after 'ANDROID_ABIS=arm64-v8a x86_64' 'QMAKE_LFLAGS_RELEASE+=-Wl,-plugin-opt,cache-dir=${{ github.workspace }}/.ccache/thinlto' 'QMAKE_LFLAGS_RELEASE+=-Wl,-plugin-opt,cache-policy=cache_size_bytes=400m'
           make qmake_all
           for abi in arm64-v8a x86_64; do
             make -j4 -C src -f Makefile.qdomyos-zwift "$abi-all"
