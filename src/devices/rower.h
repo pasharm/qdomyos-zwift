@@ -2,6 +2,7 @@
 #define ROWER_H
 
 #include "devices/bluetoothdevice.h"
+#include "devices/forcecurve.h"
 #include <QObject>
 
 class rower : public bluetoothdevice {
@@ -31,6 +32,8 @@ class rower : public bluetoothdevice {
     static StrokesRatioRange strokesRatioRange(double strokesPerMinute);
     // metres travelled in one stroke; 0 when the rower does not send them
     metric currentStrokesDistance();
+    // the force on the handle over the drive of the last stroke, in newtons; empty when the rower does not send it
+    QVector<double> lastForceCurve() { return ForceCurve.points(); }
     // drag factor of the flywheel; 0 when the rower does not send it
     metric currentDragFactor();
     QTime currentPace() override;
@@ -69,6 +72,8 @@ class rower : public bluetoothdevice {
     void bikeStarted();
     void resistanceChanged(resistance_t resistance);
     void resistanceRead(resistance_t resistance);
+    // lastForceCurve() has a new stroke
+    void forceCurveChanged();
 
   protected:
     QMap<QString, WorkoutMetric> workoutMetrics() override;
@@ -85,6 +90,7 @@ class rower : public bluetoothdevice {
     StrokesRatioRange m_strokesRatioRange;
     metric StrokesDistance;
     metric DragFactor;
+    ForceCurveReader ForceCurve;
     metric StrokesCount;
     uint16_t LastCrankEventTime = 0;
     resistance_t requestResistance = -1;

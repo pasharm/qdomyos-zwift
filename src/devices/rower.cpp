@@ -151,6 +151,7 @@ void rower::clearStats() {
     m_strokesRatioRange = StrokesRatioRange();
     StrokesDistance.clear(false);
     DragFactor.clear(false);
+    ForceCurve.clear();
 
     RequestedPelotonResistance.clear(false);
     RequestedResistance.clear(false);
