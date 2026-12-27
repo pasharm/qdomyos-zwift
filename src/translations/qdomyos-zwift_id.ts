@@ -5551,6 +5551,16 @@ lalu mulai ulang QZ</translation>
         <extracomment>Force curve of a rowing stroke: how much of the goal curve the stroke follows, e.g. &quot;Match 84 %&quot;</extracomment>
         <translation>Kecocokan</translation>
     </message>
+    <message>
+        <source>Cadence (jpm)</source>
+        <extracomment>Tile title on a jump rope: jumps per minute</extracomment>
+        <translation>Kadens (lomp./mnt)</translation>
+    </message>
+    <message>
+        <source>T.Cadence(jpm)</source>
+        <extracomment>Tile title on a jump rope: target jumps per minute</extracomment>
+        <translation>T.kadens (lomp./mnt)</translation>
+    </message>
 </context>
 <context>
     <name>main</name>

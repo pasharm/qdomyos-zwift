@@ -5553,6 +5553,16 @@ ir paleiskite QZ iš naujo</translation>
         <extracomment>Force curve of a rowing stroke: how much of the goal curve the stroke follows, e.g. &quot;Match 84 %&quot;</extracomment>
         <translation>Atitikimas</translation>
     </message>
+    <message>
+        <source>Cadence (jpm)</source>
+        <extracomment>Tile title on a jump rope: jumps per minute</extracomment>
+        <translation>Kad. (šuol./min)</translation>
+    </message>
+    <message>
+        <source>T.Cadence(jpm)</source>
+        <extracomment>Tile title on a jump rope: target jumps per minute</extracomment>
+        <translation>Tiksl. kad. (šuol./min)</translation>
+    </message>
 </context>
 <context>
     <name>main</name>

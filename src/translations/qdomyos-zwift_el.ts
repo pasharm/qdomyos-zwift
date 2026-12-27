@@ -5551,6 +5551,16 @@ and restart QZ</source>
         <extracomment>Force curve of a rowing stroke: how much of the goal curve the stroke follows, e.g. &quot;Match 84 %&quot;</extracomment>
         <translation>Ταύτιση</translation>
     </message>
+    <message>
+        <source>Cadence (jpm)</source>
+        <extracomment>Tile title on a jump rope: jumps per minute</extracomment>
+        <translation>Συχνότητα (άλμ./λ)</translation>
+    </message>
+    <message>
+        <source>T.Cadence(jpm)</source>
+        <extracomment>Tile title on a jump rope: target jumps per minute</extracomment>
+        <translation>Στόχος συχνότητας (άλμ./λ)</translation>
+    </message>
 </context>
 <context>
     <name>main</name>

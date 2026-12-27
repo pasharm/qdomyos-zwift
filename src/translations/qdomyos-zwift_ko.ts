@@ -5589,6 +5589,16 @@ QZ를 다시 시작하세요</translation>
         <extracomment>Force curve of a rowing stroke: how much of the goal curve the stroke follows, e.g. &quot;Match 84 %&quot;</extracomment>
         <translation>일치도</translation>
     </message>
+    <message>
+        <source>Cadence (jpm)</source>
+        <extracomment>Tile title on a jump rope: jumps per minute</extracomment>
+        <translation>케이던스 (회/분)</translation>
+    </message>
+    <message>
+        <source>T.Cadence(jpm)</source>
+        <extracomment>Tile title on a jump rope: target jumps per minute</extracomment>
+        <translation>목표 케이던스(회/분)</translation>
+    </message>
 </context>
 <context>
     <name>main</name>
