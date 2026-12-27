@@ -5392,6 +5392,10 @@ QZを再起動してください</translation>
         <source>T.Cadence(spm)</source>
         <translation>目標ケイデンス(spm)</translation>
     </message>
+    <message>
+        <source>T.Stroke Rate</source>
+        <translation>目標ストロークレート</translation>
+    </message>
 </context>
 <context>
     <name>main</name>

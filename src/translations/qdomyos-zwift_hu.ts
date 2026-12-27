@@ -5383,6 +5383,10 @@ majd indítsa újra a QZ-t</translation>
         <source>T.Cadence(spm)</source>
         <translation>Célkad.(spm)</translation>
     </message>
+    <message>
+        <source>T.Stroke Rate</source>
+        <translation>Célcsapásszám</translation>
+    </message>
 </context>
 <context>
     <name>main</name>

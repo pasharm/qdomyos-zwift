@@ -805,9 +805,9 @@ homeform::homeform(QQmlApplicationEngine *engine, bluetooth *bl) {
     peloton_remaining =
         new DataObject(QString(), QStringLiteral("icons/icons/clock.png"), QStringLiteral("0"),
                        true, QStringLiteral("peloton_remaining"), valueElapsedFontSize, labelFontSize);
-    strokesCount = new DataObject(QString(), QStringLiteral("icons/icons/cadence.png"),
+    strokesCount = new DataObject(QString(), QStringLiteral("icons/icons/numbers.png"),
                                   QStringLiteral("0"), false, QStringLiteral("strokes_count"), 48, labelFontSize);
-    strokesLength = new DataObject(QString(), QStringLiteral("icons/icons/cadence.png"),
+    strokesLength = new DataObject(QString(), QStringLiteral("icons/icons/ruler.png"),
                                    QStringLiteral("0"), false, QStringLiteral("strokes_length"), 48, labelFontSize);
     strokesRatio = new DataObject(QString(), QStringLiteral("icons/icons/cadence.png"), QString(QChar(0x2013)), false,
                                   QStringLiteral("strokes_ratio"), 48, labelFontSize);
@@ -6256,6 +6256,11 @@ bool homeform::fillTiles(QList<QObject *> &list, bool all) {
             }
         }
     } else if (bluetoothManager->device()->deviceType() == ROWING) {
+        // strokes, not the turns of a crank
+        cadence->setName(tr("Stroke Rate"));
+        cadence->setIcon(QStringLiteral("icons/icons/rowing.png"));
+        target_cadence->setName(tr("T.Stroke Rate"));
+        target_cadence->setIcon(QStringLiteral("icons/icons/rowing.png"));
         for (int i = 0; i < 100; i++) {
             if ((all || settings.value(QZSettings::tile_speed_enabled, true).toBool()) &&
                 settings.value(QZSettings::tile_speed_order, 0).toInt() == i) {
@@ -6266,7 +6271,6 @@ bool homeform::fillTiles(QList<QObject *> &list, bool all) {
             if ((all || settings.value(QZSettings::tile_cadence_enabled, true).toBool()) &&
                 settings.value(QZSettings::tile_cadence_order, 0).toInt() == i) {
                 cadence->setGridId(i);
-                cadence->setName(tr("Stroke Rate"));
                 addTile(list, cadence, QZSettings::tile_cadence_enabled, QZSettings::tile_cadence_order);
             }
 

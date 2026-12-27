@@ -5379,6 +5379,10 @@ and restart QZ</source>
         <source>T.Cadence(spm)</source>
         <translation>Cadență țintă (spm)</translation>
     </message>
+    <message>
+        <source>T.Stroke Rate</source>
+        <translation>Ritm vâslire țintă</translation>
+    </message>
 </context>
 <context>
     <name>main</name>

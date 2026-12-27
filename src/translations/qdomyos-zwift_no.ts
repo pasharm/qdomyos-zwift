@@ -5387,6 +5387,10 @@ og start QZ på nytt</translation>
         <source>T.Cadence(spm)</source>
         <translation>Målkadens (spm)</translation>
     </message>
+    <message>
+        <source>T.Stroke Rate</source>
+        <translation>Måltakfrekvens</translation>
+    </message>
 </context>
 <context>
     <name>main</name>

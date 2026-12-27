@@ -5384,6 +5384,10 @@ QZ를 다시 시작하세요</translation>
         <source>T.Cadence(spm)</source>
         <translation>목표 케이던스(spm)</translation>
     </message>
+    <message>
+        <source>T.Stroke Rate</source>
+        <translation>목표 스트로크 속도</translation>
+    </message>
 </context>
 <context>
     <name>main</name>

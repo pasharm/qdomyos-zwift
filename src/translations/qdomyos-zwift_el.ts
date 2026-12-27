@@ -5379,6 +5379,10 @@ and restart QZ</source>
         <source>T.Cadence(spm)</source>
         <translation>Στόχος συχνότητας (spm)</translation>
     </message>
+    <message>
+        <source>T.Stroke Rate</source>
+        <translation>Στόχος ρυθμού κουπιού</translation>
+    </message>
 </context>
 <context>
     <name>main</name>

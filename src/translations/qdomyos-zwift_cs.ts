@@ -5387,6 +5387,10 @@ a restartujte QZ</translation>
         <source>T.Cadence(spm)</source>
         <translation>Cíl. kadence (kr/min)</translation>
     </message>
+    <message>
+        <source>T.Stroke Rate</source>
+        <translation>Cíl. frekv. záběrů</translation>
+    </message>
 </context>
 <context>
     <name>main</name>

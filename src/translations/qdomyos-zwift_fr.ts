@@ -5395,6 +5395,10 @@ et redémarrez QZ</translation>
         <source>T.Cadence(spm)</source>
         <translation>Cadence C.(pas/min)</translation>
     </message>
+    <message>
+        <source>T.Stroke Rate</source>
+        <translation>Cadence de rame C.</translation>
+    </message>
 </context>
 <context>
     <name>main</name>

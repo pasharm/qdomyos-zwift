@@ -5379,6 +5379,10 @@ ja käynnistä QZ uudelleen</translation>
         <source>T.Cadence(spm)</source>
         <translation>Tavoitekadenssi (spm)</translation>
     </message>
+    <message>
+        <source>T.Stroke Rate</source>
+        <translation>Tavoitevetotiheys</translation>
+    </message>
 </context>
 <context>
     <name>main</name>

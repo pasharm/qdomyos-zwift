@@ -5384,6 +5384,10 @@ i uruchom ponownie QZ</translation>
         <source>T.Cadence(spm)</source>
         <translation>Doc. kadencja (spm)</translation>
     </message>
+    <message>
+        <source>T.Stroke Rate</source>
+        <translation>Doc. tempo wiosł.</translation>
+    </message>
 </context>
 <context>
     <name>main</name>

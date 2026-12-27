@@ -5379,6 +5379,10 @@ and restart QZ</source>
         <source>T.Cadence(spm)</source>
         <translation>目標步頻（spm）</translation>
     </message>
+    <message>
+        <source>T.Stroke Rate</source>
+        <translation>目標槳頻</translation>
+    </message>
 </context>
 <context>
     <name>main</name>

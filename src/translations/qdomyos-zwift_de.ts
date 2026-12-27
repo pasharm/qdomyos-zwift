@@ -5395,6 +5395,10 @@ und QZ neu starten</translation>
         <source>T.Cadence(spm)</source>
         <translation>T.Kadenz(spm)</translation>
     </message>
+    <message>
+        <source>T.Stroke Rate</source>
+        <translation>Z.Schlagfrequenz</translation>
+    </message>
 </context>
 <context>
     <name>main</name>

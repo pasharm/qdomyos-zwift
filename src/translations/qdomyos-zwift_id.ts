@@ -5379,6 +5379,10 @@ lalu mulai ulang QZ</translation>
         <source>T.Cadence(spm)</source>
         <translation>T.kadens (spm)</translation>
     </message>
+    <message>
+        <source>T.Stroke Rate</source>
+        <translation>T.laju kayuhan</translation>
+    </message>
 </context>
 <context>
     <name>main</name>

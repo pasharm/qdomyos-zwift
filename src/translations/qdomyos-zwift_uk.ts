@@ -5387,6 +5387,10 @@ and restart QZ</source>
         <source>T.Cadence(spm)</source>
         <translation>Ц.каденс (кр/хв)</translation>
     </message>
+    <message>
+        <source>T.Stroke Rate</source>
+        <translation>Ц.темп веслування</translation>
+    </message>
 </context>
 <context>
     <name>main</name>

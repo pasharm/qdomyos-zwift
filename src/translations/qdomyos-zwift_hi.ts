@@ -5264,6 +5264,10 @@ and restart QZ</source>
         <source>T.Cadence(spm)</source>
         <translation>लक्ष्य कैडेंस (spm)</translation>
     </message>
+    <message>
+        <source>T.Stroke Rate</source>
+        <translation>लक्ष्य स्ट्रोक दर</translation>
+    </message>
 </context>
 <context>
     <name>main</name>

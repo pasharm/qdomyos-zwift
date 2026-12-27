@@ -5387,6 +5387,10 @@ ve QZ&apos;yi yeniden başlatın</translation>
         <source>T.Cadence(spm)</source>
         <translation>Hedef kadans (spm)</translation>
     </message>
+    <message>
+        <source>T.Stroke Rate</source>
+        <translation>Hedef kürek temposu</translation>
+    </message>
 </context>
 <context>
     <name>main</name>

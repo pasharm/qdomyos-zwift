@@ -5348,6 +5348,10 @@ ja taaskäivitage QZ</translation>
         <source>T.Cadence(spm)</source>
         <translation>Sihtkadents (s/min)</translation>
     </message>
+    <message>
+        <source>T.Stroke Rate</source>
+        <translation>Sihttõmbesagedus</translation>
+    </message>
 </context>
 <context>
     <name>main</name>

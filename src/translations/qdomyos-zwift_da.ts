@@ -5387,6 +5387,10 @@ og genstart QZ</translation>
         <source>T.Cadence(spm)</source>
         <translation>Målkadence (spm)</translation>
     </message>
+    <message>
+        <source>T.Stroke Rate</source>
+        <translation>Måltagfrekvens</translation>
+    </message>
 </context>
 <context>
     <name>main</name>
