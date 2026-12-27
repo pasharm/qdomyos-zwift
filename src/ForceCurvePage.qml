@@ -27,18 +27,30 @@ Page {
     function close() { window.navigateBack(true) }
 
     // the screen reader starts at the name, as on the other pages
-    Text {
-        id: titleText
+    Image {
+        id: titleIcon
         x: page.margin
         anchors.verticalCenter: closeButton.verticalCenter
+        width: 24
+        height: 24
+        source: "icons/icons/force_curve.png"
+        fillMode: Image.PreserveAspectFit
+        mipmap: true
+        Accessible.ignored: true
+    }
+    Text {
+        id: titleText
+        x: titleIcon.x + titleIcon.width + 12
+        anchors.verticalCenter: closeButton.verticalCenter
         width: closeButton.x - x - 8
-        text: page.title
+        // with the unit, as on the tile
+        text: qsTranslate("homeform", "Force Curve (N)")
         color: window.ui.textMain
         font.pixelSize: window.ui.fontTitle
         font.weight: Font.Medium
         elide: Text.ElideRight
         Accessible.role: Accessible.Heading
-        Accessible.name: text
+        Accessible.name: page.title
         Accessible.focusable: true
     }
     // 48 of touch around an icon of 24, which ends 16 from the edge
