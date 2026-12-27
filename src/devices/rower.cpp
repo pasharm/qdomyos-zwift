@@ -132,6 +132,15 @@ void rower::workoutResumed(const QMap<QString, metric::State> &state) {
     speedLast500mValues.clear();
 }
 
+void rower::addForceCurve(const QVector<double> &points) {
+    const int before = ForceCurves.count();
+    ForceCurves.add(points);
+    if (ForceCurves.count() == before)
+        return;
+    m_sendsForceCurve = true;
+    emit forceCurveChanged();
+}
+
 void rower::clearStats() {
 
     moving.clear(true);

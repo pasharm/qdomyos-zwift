@@ -356,10 +356,8 @@ void ftmsrower::characteristicChanged(const QLowEnergyCharacteristic &characteri
 
     // Apart from parseConcept2Data(), which adds calories and a crank revolution for every packet: a stroke has about 5 of these
     if (PM5 && characteristic.uuid() == QBluetoothUuid(QStringLiteral("ce06003d-43e5-11e4-916c-0800200c9a66"))) {
-        if (forceCurveReader.add(newValue)) {
-            ForceCurves.add(forceCurveReader.points());
-            emit forceCurveChanged();
-        }
+        if (forceCurveReader.add(newValue))
+            addForceCurve(forceCurveReader.points());
         return;
     }
 

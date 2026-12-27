@@ -23,6 +23,8 @@ Item {
     readonly property int tileRows: tile ? Math.max(1, tile.cellRows) : 1
     // The tile has AVG and MAX to show or to hide
     readonly property bool hasAverages: tile !== null && tile.averages.maximum !== undefined
+    // The Force Curve tile of a rower has options of its own
+    readonly property bool forceCurve: tile !== null && tile.chartMetric === "force_curve"
     signal closeRequested()
     signal sizeChosen(int columns, int rows)
 
@@ -32,6 +34,9 @@ Item {
     readonly property string sizeCaption: qsTr("Size")
     readonly property string styleCaption: qsTranslate("settings-tiles", "Chart style:")
     readonly property string minutesCaption: qsTranslate("settings-tiles", "Minutes shown (all chart tiles):")
+    readonly property string averageCaption: qsTranslate("settings-tiles", "Average:")
+    readonly property string goalCaption: qsTranslate("settings-tiles", "Goal:")
+    readonly property string peakCaption: qsTranslate("settings-tiles", "Peak of the arch, % of the drive time:")
     // as homeform::tileChartStyle
     readonly property string style: !tile || tile.chartMetric === "" ? "off" : tile.chartFull ? "full" : "curve"
 
@@ -139,7 +144,8 @@ Item {
             x: 16
             width: panel.width - 32
             // To the bottom of the last chips: they are 8 above the end of their touch area
-            height: !panel.hasChart ? sizes.y + sizes.height
+            height: panel.forceCurve ? Math.max(sizes.y + sizes.height, curveLines.y + curveLines.height - 8)
+                                    : !panel.hasChart ? sizes.y + sizes.height
                                     : Math.max(styles.y + styles.height, minutes.y + minutes.height - 8)
 
             Text {
@@ -200,6 +206,118 @@ Item {
                     Accessible.checkable: true
                     Accessible.checked: checked
                     Accessible.onPressAction: { toggle(); clicked() }
+                }
+                UiSwitchDelegate {
+                    visible: panel.forceCurve
+                    width: parent.width
+                    text: qsTranslate("settings-tiles", "Show the numbers")
+                    font.pixelSize: window.ui.fontBody
+                    pageWrap: true
+                    leftPadding: 0
+                    rightPadding: 0
+                    checked: rootItem.forceCurve.numbersShown
+                    onClicked: {
+                        rootItem.setForceCurveOption("numbers", checked)
+                        // the tap has taken the place of the binding
+                        checked = Qt.binding(function() { return rootItem.forceCurve.numbersShown })
+                    }
+                    Accessible.name: text
+                    Accessible.checkable: true
+                    Accessible.checked: checked
+                    Accessible.onPressAction: { toggle(); clicked() }
+                }
+                UiSwitchDelegate {
+                    visible: panel.forceCurve
+                    width: parent.width
+                    text: qsTranslate("settings-tiles", "Show the previous stroke")
+                    font.pixelSize: window.ui.fontBody
+                    pageWrap: true
+                    leftPadding: 0
+                    rightPadding: 0
+                    checked: rootItem.forceCurve.previousShown
+                    onClicked: {
+                        rootItem.setForceCurveOption("previous", checked)
+                        // the tap has taken the place of the binding
+                        checked = Qt.binding(function() { return rootItem.forceCurve.previousShown })
+                    }
+                    Accessible.name: text
+                    Accessible.checkable: true
+                    Accessible.checked: checked
+                    Accessible.onPressAction: { toggle(); clicked() }
+                }
+            }
+            // The lines of the Force Curve tile of a rower (homeform::setForceCurveOption)
+            Column {
+                id: curveLines
+                visible: panel.forceCurve
+                x: panel.twoColumns ? sizes.width + 24 : 0
+                // the first caption has 8 of its own above it
+                y: panel.twoColumns ? sizes.y - 8 : sizes.y + sizes.height
+                width: sizes.width
+                Text {
+                    visible: true
+                    topPadding: 8
+                    width: parent.width
+                    text: panel.averageCaption
+                    color: window.ui.textMuted
+                    font.pixelSize: window.ui.fontLabelLarge
+                    font.weight: Font.Medium
+                    wrapMode: Text.WordWrap
+                    Accessible.ignored: true
+                }
+                UiChips {
+                    visible: true
+                    width: parent.width + 8
+                    base: window.ui.surfaceHigh
+                    caption: panel.averageCaption
+                    values: ["off", "last5", "workout"]
+                    labels: ({ "off": qsTranslate("settings-tiles", "Off"), "last5": qsTranslate("settings-tiles", "Last 5 strokes"),
+                               "workout": qsTranslate("settings-tiles", "Whole workout") })
+                    current: rootItem.forceCurve.averageKind
+                    onChosen: (value) => rootItem.setForceCurveOption("average", value)
+                }
+                Text {
+                    visible: true
+                    topPadding: 8
+                    width: parent.width
+                    text: panel.goalCaption
+                    color: window.ui.textMuted
+                    font.pixelSize: window.ui.fontLabelLarge
+                    font.weight: Font.Medium
+                    wrapMode: Text.WordWrap
+                    Accessible.ignored: true
+                }
+                UiChips {
+                    visible: true
+                    width: parent.width + 8
+                    base: window.ui.surfaceHigh
+                    caption: panel.goalCaption
+                    values: rootItem.forceCurve.archOffered ? ["off", "arch", "best"] : ["off", "best"]
+                    labels: ({ "off": qsTranslate("settings-tiles", "Off"), "arch": qsTranslate("settings-tiles", "Smooth arch"),
+                               "best": qsTranslate("settings-tiles", "My best strokes") })
+                    current: rootItem.forceCurve.goalKind
+                    onChosen: (value) => rootItem.setForceCurveOption("goal", value)
+                }
+                Text {
+                    visible: rootItem.forceCurve.goalKind === "arch"
+                    topPadding: 8
+                    width: parent.width
+                    text: panel.peakCaption
+                    color: window.ui.textMuted
+                    font.pixelSize: window.ui.fontLabelLarge
+                    font.weight: Font.Medium
+                    wrapMode: Text.WordWrap
+                    Accessible.ignored: true
+                }
+                UiChips {
+                    visible: rootItem.forceCurve.goalKind === "arch"
+                    width: parent.width + 8
+                    base: window.ui.surfaceHigh
+                    caption: panel.peakCaption
+                    values: [40, 45, 50]
+                    labels: ({})
+                    current: rootItem.forceCurve.goalPeak
+                    onChosen: (value) => rootItem.setForceCurveOption("peak", value)
                 }
             }
             Column {

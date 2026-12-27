@@ -184,6 +184,11 @@
         <file>inner_templates/trainingbrowser/browser.html</file>
         <file>ChartFooter.qml</file>
         <file>ChartTile.qml</file>
+        <file>ForceCurveChart.qml</file>
+        <file>ForceCurveLegend.qml</file>
+        <file>ForceCurveTile.qml</file>
+        <file>ForceCurvePage.qml</file>
+        <file>ForceCurveRows.qml</file>
         <file>TileLayout.js</file>
         <file>TileAverages.qml</file>
         <file>TileColumns.qml</file>

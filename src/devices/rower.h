@@ -34,6 +34,8 @@ class rower : public bluetoothdevice {
     metric currentStrokesDistance();
     // the force on the handle over the drive of the strokes, in newtons; count() is 0 when the rower does not send it
     const ForceCurveHistory &forceCurves() { return ForceCurves; }
+    // a curve has come since the connection; stays true when a workout ends and clears them
+    bool sendsForceCurve() { return m_sendsForceCurve; }
     // drag factor of the flywheel; 0 when the rower does not send it
     metric currentDragFactor();
     QTime currentPace() override;
@@ -90,7 +92,10 @@ class rower : public bluetoothdevice {
     StrokesRatioRange m_strokesRatioRange;
     metric StrokesDistance;
     metric DragFactor;
+    // the points of one stroke as the machine sent them, in newtons
+    void addForceCurve(const QVector<double> &points);
     ForceCurveHistory ForceCurves;
+    bool m_sendsForceCurve = false;
     metric StrokesCount;
     uint16_t LastCrankEventTime = 0;
     resistance_t requestResistance = -1;
