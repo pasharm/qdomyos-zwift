@@ -1241,6 +1241,7 @@ ios {
 
 HEADERS += \
     mqttpublisher.h \
+    accessibletextedit.h \
     androidstatusbar.h \
     fontmanager.h
 
