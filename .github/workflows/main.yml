@@ -22,6 +22,11 @@ jobs:
   android-build:
     # The type of runner that the job will run on
     runs-on: ubuntu-22.04
+    # T-1274: ccache knew the compiler by its mtime, and the NDK installed anew has a new one - no hits at all.
+    # The limits: set by `ccache --set-config` below they do not work, CCACHE_DIR is not in force there yet
+    env:
+      CCACHE_COMPILERCHECK: content
+      CCACHE_MAXSIZE: 2G
 
     # Steps represent a sequence of tasks that will be executed as part of the job
     steps:
@@ -159,9 +164,10 @@ jobs:
         uses: actions/cache@v4
         with:
           path: .ccache
-          key: ccache-android-ndk21_1-${{ hashFiles('src/**/*.cpp', 'src/**/*.h', 'src/*.pro') }}
+          # not the prefix of the test branches: their objects are built without -g and would only miss
+          key: ccache-android-ndk21_1-beta-${{ hashFiles('src/**/*.cpp', 'src/**/*.h', 'src/*.pro') }}
           restore-keys: |
-            ccache-android-ndk21_1-
+            ccache-android-ndk21_1-beta-
 
       - name: Setup NDK environment with ccache
         run: |
@@ -244,7 +250,9 @@ jobs:
           # writes the same src/qdomyos-zwift_metatypes.json, qdomyos-zwift.qmltypes and
           # qdomyos-zwift_qmltyperegistrations.cpp, and with a plain make -j4 two ABIs can
           # write them at the same time ("Error parsing qdomyos-zwift_metatypes.json").
-          qmake -spec android-clang 'ANDROID_ABIS=arm64-v8a x86_64' 'ANDROID_NDK_ROOT=/usr/local/lib/android/sdk/ndk/21.1.6352462' 'CONFIG-=debug' 'CONFIG+=release' 'CONFIG+=force_debug_info' 'DEFINES+=QT_MESSAGELOGCONTEXT QT_FORCE_ASSERTS' -after 'ANDROID_ABIS=arm64-v8a x86_64' 'QMAKE_LFLAGS_RELEASE-=-s'
+          # The ThinLTO cache (T-1274): three links took 16 of the 32 minutes, the code is the same with it.
+          # QMAKE_LFLAGS, not QMAKE_LFLAGS_RELEASE: with force_debug_info default_post.prf assigns that one anew
+          qmake -spec android-clang 'ANDROID_ABIS=arm64-v8a x86_64' 'ANDROID_NDK_ROOT=/usr/local/lib/android/sdk/ndk/21.1.6352462' 'CONFIG-=debug' 'CONFIG+=release' 'CONFIG+=force_debug_info' 'DEFINES+=QT_MESSAGELOGCONTEXT QT_FORCE_ASSERTS' -after 'ANDROID_ABIS=arm64-v8a x86_64' 'QMAKE_LFLAGS_RELEASE-=-s' 'QMAKE_LFLAGS+=-Wl,-plugin-opt,cache-dir=${{ github.workspace }}/.ccache/thinlto' 'QMAKE_LFLAGS+=-Wl,-plugin-opt,cache-policy=cache_size_bytes=3g'
           make qmake_all
           for abi in arm64-v8a x86_64; do
             make -j4 -C src -f Makefile.qdomyos-zwift "$abi-all"
@@ -330,7 +338,7 @@ jobs:
 
       - name: Show ccache stats
         if: always()
-        run: ccache --show-stats
+        run: ccache --show-stats; du -sh .ccache .ccache/thinlto
 
       - name: Archive apk binary
         uses: actions/upload-artifact@v4
