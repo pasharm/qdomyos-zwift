@@ -22,7 +22,7 @@ class rower : public bluetoothdevice {
     virtual metric currentStrokesLength();
     // the time of the recovery divided by the time of the drive; 0 when the rower does not send them
     metric currentStrokesRatio();
-    // the usual ratio at the rate of that stroke, low() to high(); low() is 0 when the rower does not send the ratio
+    // the usual ratio at the rate of that stroke, from low to high; low is 0 when the rower does not send the ratio
     struct StrokesRatioRange {
         double low = 0;
         double high = 0;

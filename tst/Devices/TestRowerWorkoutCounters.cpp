@@ -248,7 +248,7 @@ TEST(RowerStrokeData, RangeOfTheRatioFollowsTheStrokeRate) {
     };
     const Advice advices[] = {{18, 2.5, true},  {20, 2.5, true},  {20, 2.0, true},  {22, 2.0, true},  {24, 2.0, true},
                               {24, 2.6, true},  {26, 1.5, true},  {26, 2.0, true},  {28, 1.5, true},  {28, 2.0, true},
-                              {30, 1.5, true},  {34, 1.2, true},  {36, 1.4, true},  {36, 1.0, true},  {10, 2.5, true},
+                              {30, 1.2, true},  {34, 1.5, true},  {36, 1.4, true},  {36, 1.0, true},  {10, 2.5, true},
                               {60, 1.0, true},  {20, 3.5, false}, {23, 1.3, false}, {24, 3.2, false}, {36, 2.0, false}};
     for (const Advice &a : advices) {
         const auto range = rower::strokesRatioRange(a.rate);

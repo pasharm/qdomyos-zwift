@@ -11139,8 +11139,10 @@ void homeform::update() {
                 strokesRatioLine += tr("Target: %1")
                                         .arg(QStringLiteral("1:") + QString::number(ratioRange.low, 'f', 1) +
                                              QChar(0x2013) + QString::number(ratioRange.high, 'f', 1));
-                const bool inRange =
-                    strokesRatio.value() >= ratioRange.low && strokesRatio.value() <= ratioRange.high;
+                // the numbers as they are shown, with one digit: 1:2.8 is inside a target up to 2.8
+                const auto shown = [](double ratio) { return QString::number(ratio, 'f', 1).toDouble(); };
+                const bool inRange = shown(strokesRatio.value()) >= shown(ratioRange.low) &&
+                                     shown(strokesRatio.value()) <= shown(ratioRange.high);
                 this->strokesRatio->setValueFontColor(inRange ? QStringLiteral("limegreen") : QStringLiteral("gold"));
             } else {
                 this->strokesRatio->setValueFontColor(QStringLiteral("white"));

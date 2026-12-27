@@ -80,8 +80,8 @@ metric rower::currentStrokesCount() { return StrokesCount; }
 metric rower::currentStrokesLength() { return StrokesLength; }
 metric rower::currentStrokesRatio() { return StrokesRatio; }
 // A guide, not a norm: the coaches do not agree with each other. 1:2.5 at 18-20 strokes a minute, 1:2 at 22-24,
-// 1:1.5-1:2 at 26-28, 1:1.2-1:1.5 at 30-34 (Ergmaniac); 1:2 at 20, 1:2.6 at 24, 1:1.4 at 36 (British Rowing). The middle
-// goes from 1:2.5 at 18 to 1:1 at 36, and the range around it holds all of them.
+// 1:1.5-1:2 at 26-28, 1:1.2-1:1.5 at 30-34, 1:1 from 36 (Ergmaniac); 1:2 at 20, 1:2.6 at 24, 1:1.4 at 36 (British
+// Rowing). The middle goes from 1:2.5 at 18 to 1:1 at 36, and the range around it holds all of them.
 rower::StrokesRatioRange rower::strokesRatioRange(double strokesPerMinute) {
     const double middle = qBound(1.0, 2.5 - (strokesPerMinute - 18.0) / 12.0, 2.5);
     StrokesRatioRange range;
