@@ -668,8 +668,12 @@ void fitplusbike::characteristicChanged(const QLowEnergyCharacteristic &characte
             noteWorkoutStatus(status, nowMs);
         }
 
-        if (newValue.length() != 15 && newValue.length() != 13)
+        if (newValue.length() != 15 && newValue.length() != 13) {
+            // A stopped bike sends only short status frames (02 42 00 42 03), without the heart rate
+            if (newValue.length() >= 5 && (uint8_t)newValue.at(0) == 0x02 && (uint8_t)newValue.at(1) == 0x42)
+                updateHeart(0);
             return;
+        }
 
         if (newValue.length() == 15) {
             resistance_t res = newValue.at(5);
@@ -815,14 +819,7 @@ void fitplusbike::characteristicChanged(const QLowEnergyCharacteristic &characte
 
     lastRefreshCharacteristicChanged = now;
 
-#ifdef Q_OS_ANDROID
-    if (settings.value(QZSettings::ant_heart, QZSettings::default_ant_heart).toBool())
-        Heart = (uint8_t)KeepAwakeHelper::heart();
-    else
-#endif
-    {
-        updateHeartFromDeviceOrExternal(heart);
-    }
+    updateHeart(heart);
 
 #ifdef Q_OS_IOS
 #ifndef IO_UNDER_QT
@@ -854,6 +851,17 @@ resistance_t fitplusbike::pelotonToBikeResistance(int pelotonResistance) {
     double adjustedPelotonResistance = (pelotonResistance - settings.value(QZSettings::peloton_offset, QZSettings::default_peloton_offset).toDouble()) /
                                        settings.value(QZSettings::peloton_gain, QZSettings::default_peloton_gain).toDouble();
     return (adjustedPelotonResistance * max_resistance) / 100;
+}
+
+void fitplusbike::updateHeart(uint8_t heart) {
+#ifdef Q_OS_ANDROID
+    QSettings settings;
+    if (settings.value(QZSettings::ant_heart, QZSettings::default_ant_heart).toBool()) {
+        Heart = (uint8_t)KeepAwakeHelper::heart();
+        return;
+    }
+#endif
+    updateHeartFromDeviceOrExternal(heart);
 }
 
 uint8_t fitplusbike::heartFromStatusFrame(const QByteArray &frame) {

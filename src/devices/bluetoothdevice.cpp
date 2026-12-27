@@ -492,7 +492,8 @@ void bluetoothdevice::updateHeartFromDeviceOrExternal(double deviceHeart) {
         bool deviceHeartRecent = !ignoreBuiltin && lastDeviceHeartRateMs > 0 && nowMs - lastDeviceHeartRateMs < 3000;
         if (lastDeviceHeartRateMs > 0 && !deviceHeartRecent) {
             // On desktop update_hr_from_external() has no source and would leave the last device value forever
-            Heart = 0;
+            if (!heartRateIsFromCompanion())
+                Heart = 0;
             lastDeviceHeartRateMs = 0;
         }
         update_hr_from_external(!deviceHeartRecent);
