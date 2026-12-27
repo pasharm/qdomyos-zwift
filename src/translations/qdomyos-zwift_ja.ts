@@ -5437,6 +5437,16 @@ QZを再起動してください</translation>
         <source>T.Stroke Rate</source>
         <translation>目標ストロークレート</translation>
     </message>
+    <message>
+        <source>Cadence (jpm)</source>
+        <extracomment>Tile title on a jump rope: jumps per minute</extracomment>
+        <translation>ケイデンス (回/分)</translation>
+    </message>
+    <message>
+        <source>T.Cadence(jpm)</source>
+        <extracomment>Tile title on a jump rope: target jumps per minute</extracomment>
+        <translation>目標ケイデンス(回/分)</translation>
+    </message>
 </context>
 <context>
     <name>main</name>

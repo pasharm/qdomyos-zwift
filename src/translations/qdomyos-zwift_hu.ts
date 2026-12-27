@@ -5416,6 +5416,16 @@ majd indítsa újra a QZ-t</translation>
         <source>T.Stroke Rate</source>
         <translation>Célcsapásszám</translation>
     </message>
+    <message>
+        <source>Cadence (jpm)</source>
+        <extracomment>Tile title on a jump rope: jumps per minute</extracomment>
+        <translation>Kadencia (ugrás/p)</translation>
+    </message>
+    <message>
+        <source>T.Cadence(jpm)</source>
+        <extracomment>Tile title on a jump rope: target jumps per minute</extracomment>
+        <translation>Célkad.(ugrás/p)</translation>
+    </message>
 </context>
 <context>
     <name>main</name>

@@ -5440,6 +5440,16 @@ e riavvia QZ</translation>
         <source>T.Stroke Rate</source>
         <translation>T.Freq. di vogata</translation>
     </message>
+    <message>
+        <source>Cadence (jpm)</source>
+        <extracomment>Tile title on a jump rope: jumps per minute</extracomment>
+        <translation>Cadenza (salti/min)</translation>
+    </message>
+    <message>
+        <source>T.Cadence(jpm)</source>
+        <extracomment>Tile title on a jump rope: target jumps per minute</extracomment>
+        <translation>T.Cadenza(salti/min)</translation>
+    </message>
 </context>
 <context>
     <name>main</name>

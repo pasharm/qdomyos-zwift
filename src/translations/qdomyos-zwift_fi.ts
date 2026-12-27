@@ -5391,6 +5391,16 @@ ja käynnistä QZ uudelleen</translation>
         <source>T.Stroke Rate</source>
         <translation>Tavoitevetotiheys</translation>
     </message>
+    <message>
+        <source>Cadence (jpm)</source>
+        <extracomment>Tile title on a jump rope: jumps per minute</extracomment>
+        <translation>Kadenssi (hyp/min)</translation>
+    </message>
+    <message>
+        <source>T.Cadence(jpm)</source>
+        <extracomment>Tile title on a jump rope: target jumps per minute</extracomment>
+        <translation>Tavoitekadenssi (hyp/min)</translation>
+    </message>
 </context>
 <context>
     <name>main</name>

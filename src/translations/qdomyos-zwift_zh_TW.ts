@@ -5391,6 +5391,16 @@ and restart QZ</source>
         <source>T.Stroke Rate</source>
         <translation>目標槳頻</translation>
     </message>
+    <message>
+        <source>Cadence (jpm)</source>
+        <extracomment>Tile title on a jump rope: jumps per minute</extracomment>
+        <translation>跳繩頻率（次/分）</translation>
+    </message>
+    <message>
+        <source>T.Cadence(jpm)</source>
+        <extracomment>Tile title on a jump rope: target jumps per minute</extracomment>
+        <translation>目標跳繩頻率（次/分）</translation>
+    </message>
 </context>
 <context>
     <name>main</name>

@@ -5391,6 +5391,16 @@ and restart QZ</source>
         <source>T.Stroke Rate</source>
         <translation>อัตราการพายเป้า</translation>
     </message>
+    <message>
+        <source>Cadence (jpm)</source>
+        <extracomment>Tile title on a jump rope: jumps per minute</extracomment>
+        <translation>แคเดนซ์ (ครั้ง/น.)</translation>
+    </message>
+    <message>
+        <source>T.Cadence(jpm)</source>
+        <extracomment>Tile title on a jump rope: target jumps per minute</extracomment>
+        <translation>แคเดนซ์เป้า (ครั้ง/น.)</translation>
+    </message>
 </context>
 <context>
     <name>main</name>

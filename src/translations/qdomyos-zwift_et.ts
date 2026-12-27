@@ -5393,6 +5393,16 @@ ja taaskäivitage QZ</translation>
         <source>T.Stroke Rate</source>
         <translation>Sihttõmbesagedus</translation>
     </message>
+    <message>
+        <source>Cadence (jpm)</source>
+        <extracomment>Tile title on a jump rope: jumps per minute</extracomment>
+        <translation>Kad. (hüp/min)</translation>
+    </message>
+    <message>
+        <source>T.Cadence(jpm)</source>
+        <extracomment>Tile title on a jump rope: target jumps per minute</extracomment>
+        <translation>Sihtkad. (hüp/min)</translation>
+    </message>
 </context>
 <context>
     <name>main</name>

@@ -5440,6 +5440,16 @@ und QZ neu starten</translation>
         <source>T.Stroke Rate</source>
         <translation>Z.Schlagfrequenz</translation>
     </message>
+    <message>
+        <source>Cadence (jpm)</source>
+        <extracomment>Tile title on a jump rope: jumps per minute</extracomment>
+        <translation>Kadenz (Spr./min)</translation>
+    </message>
+    <message>
+        <source>T.Cadence(jpm)</source>
+        <extracomment>Tile title on a jump rope: target jumps per minute</extracomment>
+        <translation>T.Kadenz(Spr./min)</translation>
+    </message>
 </context>
 <context>
     <name>main</name>

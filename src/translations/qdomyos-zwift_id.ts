@@ -5391,6 +5391,16 @@ lalu mulai ulang QZ</translation>
         <source>T.Stroke Rate</source>
         <translation>T.laju kayuhan</translation>
     </message>
+    <message>
+        <source>Cadence (jpm)</source>
+        <extracomment>Tile title on a jump rope: jumps per minute</extracomment>
+        <translation>Kadens (lomp./mnt)</translation>
+    </message>
+    <message>
+        <source>T.Cadence(jpm)</source>
+        <extracomment>Tile title on a jump rope: target jumps per minute</extracomment>
+        <translation>T.kadens (lomp./mnt)</translation>
+    </message>
 </context>
 <context>
     <name>main</name>

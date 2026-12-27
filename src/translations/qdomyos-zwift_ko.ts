@@ -5429,6 +5429,16 @@ QZ를 다시 시작하세요</translation>
         <source>T.Stroke Rate</source>
         <translation>목표 스트로크 속도</translation>
     </message>
+    <message>
+        <source>Cadence (jpm)</source>
+        <extracomment>Tile title on a jump rope: jumps per minute</extracomment>
+        <translation>케이던스 (회/분)</translation>
+    </message>
+    <message>
+        <source>T.Cadence(jpm)</source>
+        <extracomment>Tile title on a jump rope: target jumps per minute</extracomment>
+        <translation>목표 케이던스(회/분)</translation>
+    </message>
 </context>
 <context>
     <name>main</name>

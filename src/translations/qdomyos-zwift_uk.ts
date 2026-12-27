@@ -5432,6 +5432,16 @@ and restart QZ</source>
         <source>T.Stroke Rate</source>
         <translation>Ц.темп веслування</translation>
     </message>
+    <message>
+        <source>Cadence (jpm)</source>
+        <extracomment>Tile title on a jump rope: jumps per minute</extracomment>
+        <translation>Каденс (ст/хв)</translation>
+    </message>
+    <message>
+        <source>T.Cadence(jpm)</source>
+        <extracomment>Tile title on a jump rope: target jumps per minute</extracomment>
+        <translation>Ц.каденс (ст/хв)</translation>
+    </message>
 </context>
 <context>
     <name>main</name>

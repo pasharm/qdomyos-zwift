@@ -5353,6 +5353,16 @@ and restart QZ</source>
         <source>T.Stroke Rate</source>
         <translation>קצב חתירה יעד</translation>
     </message>
+    <message>
+        <source>Cadence (jpm)</source>
+        <extracomment>Tile title on a jump rope: jumps per minute</extracomment>
+        <translation>קדנס (קפיצות/דק&apos;)</translation>
+    </message>
+    <message>
+        <source>T.Cadence(jpm)</source>
+        <extracomment>Tile title on a jump rope: target jumps per minute</extracomment>
+        <translation>קדנס יעד (קפיצות/דק&apos;)</translation>
+    </message>
 </context>
 <context>
     <name>main</name>

@@ -5440,6 +5440,16 @@ et redémarrez QZ</translation>
         <source>T.Stroke Rate</source>
         <translation>Cadence de rame C.</translation>
     </message>
+    <message>
+        <source>Cadence (jpm)</source>
+        <extracomment>Tile title on a jump rope: jumps per minute</extracomment>
+        <translation>Cadence (sauts/min)</translation>
+    </message>
+    <message>
+        <source>T.Cadence(jpm)</source>
+        <extracomment>Tile title on a jump rope: target jumps per minute</extracomment>
+        <translation>Cad. C.(sauts/min)</translation>
+    </message>
 </context>
 <context>
     <name>main</name>

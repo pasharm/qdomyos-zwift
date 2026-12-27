@@ -5393,6 +5393,16 @@ and restart QZ</source>
             <source>T.Stroke Rate</source>
             <translation>Целева честота загр.</translation>
         </message>
+        <message>
+            <source>Cadence (jpm)</source>
+            <extracomment>Tile title on a jump rope: jumps per minute</extracomment>
+            <translation>Каданс (ск./мин)</translation>
+        </message>
+        <message>
+            <source>T.Cadence(jpm)</source>
+            <extracomment>Tile title on a jump rope: target jumps per minute</extracomment>
+            <translation>Целеви каданс (ск./мин)</translation>
+        </message>
 </context>
 <context>
     <name>main</name>

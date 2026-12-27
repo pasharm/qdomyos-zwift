@@ -5391,6 +5391,16 @@ rồi khởi động lại QZ</translation>
         <source>T.Stroke Rate</source>
         <translation>Nhịp chèo mục tiêu</translation>
     </message>
+    <message>
+        <source>Cadence (jpm)</source>
+        <extracomment>Tile title on a jump rope: jumps per minute</extracomment>
+        <translation>Nhịp nhảy (lần/ph)</translation>
+    </message>
+    <message>
+        <source>T.Cadence(jpm)</source>
+        <extracomment>Tile title on a jump rope: target jumps per minute</extracomment>
+        <translation>Nhịp mục tiêu (lần/ph)</translation>
+    </message>
 </context>
 <context>
     <name>main</name>
