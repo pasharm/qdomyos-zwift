@@ -731,6 +731,8 @@ void bluetooth::endDiscovery() {
     discoveryTimeout.stop();
     bluetoothOffPoll.stop();
     heartRateSensorScanTimer.stop();
+    if (hrmWatchWindow)
+        hrmWatchWindow->stop(); // it would connect the heart rate of the watch again
     // disconnected too, not only stopped: a device found just before is still on its way as a queued event
     stopHeartRateBeltDiscovery();
     if (dirconDiscovery)
