@@ -2738,6 +2738,11 @@ void QZSettings::restoreAll() {
         if (allSettings[i][0].toString() == cryptoKeySettingsProfiles) {
             continue;
         }
+        // The id belongs to this phone, not to the profile: with 0 again it would be the same device for Zwift as
+        // another QZ in the network (DirconManager::chooseIdForNewInstall)
+        if (allSettings[i][0].toString() == dircon_id && settings.contains(dircon_id)) {
+            continue;
+        }
         settings.setValue(allSettings[i][0].toString(), allSettings[i][1]);
     }
 }

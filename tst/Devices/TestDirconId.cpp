@@ -76,3 +76,15 @@ TEST_F(DirconIdTest, ASavedZeroStays) {
     DirconManager::chooseIdForNewInstall(true);
     EXPECT_EQ(savedId(), 0);
 }
+
+TEST_F(DirconIdTest, ANewProfileKeepsTheIdOfThePhone) {
+    settings.qsettings.setValue(QZSettings::dircon_id, 1234);
+    settings.qsettings.sync();
+    QZSettings::restoreAll();
+    EXPECT_EQ(savedId(), 1234);
+}
+
+TEST_F(DirconIdTest, ANewProfileWithoutAnIdGetsTheDefault) {
+    QZSettings::restoreAll();
+    EXPECT_EQ(savedId(), QZSettings::default_dircon_id);
+}
