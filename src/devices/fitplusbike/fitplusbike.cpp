@@ -407,8 +407,7 @@ void fitplusbike::characteristicChanged(const QLowEnergyCharacteristic &characte
     // qDebug() << "characteristicChanged" << characteristic.uuid() << newValue << newValue.length();
     Q_UNUSED(characteristic);
     QSettings settings;
-    QString heartRateBeltName =
-        settings.value(QZSettings::heart_rate_belt_name, QZSettings::default_heart_rate_belt_name).toString();
+    uint8_t heart = 0;
 
     qDebug() << QStringLiteral(" << ") + newValue.toHex(' ');
 
@@ -657,6 +656,7 @@ void fitplusbike::characteristicChanged(const QLowEnergyCharacteristic &characte
                 .startsWith(QStringLiteral("Disabled"))) {
                     m_watt = (double)((((uint8_t)newValue.at(10)) << 8) | ((uint8_t)newValue.at(9))) / 10.0;
             }
+            heart = heartFromStatusFrame(newValue);
 
             /*if (!settings.value(QZSettings::speed_power_based, QZSettings::default_speed_power_based).toBool())
                 Speed = (double)((((uint8_t)newValue.at(4)) << 10) | ((uint8_t)newValue.at(9))) / 100.0;
@@ -730,9 +730,7 @@ void fitplusbike::characteristicChanged(const QLowEnergyCharacteristic &characte
     else
 #endif
     {
-        if (heartRateBeltName.startsWith(QStringLiteral("Disabled"))) {
-            update_hr_from_external();
-        }
+        updateHeartFromDeviceOrExternal(heart);
     }
 
 #ifdef Q_OS_IOS
@@ -765,6 +763,13 @@ resistance_t fitplusbike::pelotonToBikeResistance(int pelotonResistance) {
     double adjustedPelotonResistance = (pelotonResistance - settings.value(QZSettings::peloton_offset, QZSettings::default_peloton_offset).toDouble()) /
                                        settings.value(QZSettings::peloton_gain, QZSettings::default_peloton_gain).toDouble();
     return (adjustedPelotonResistance * max_resistance) / 100;
+}
+
+uint8_t fitplusbike::heartFromStatusFrame(const QByteArray &frame) {
+    if (frame.length() != 15 || (uint8_t)frame.at(0) != 0x02 || (uint8_t)frame.at(1) != 0x42)
+        return 0;
+    uint8_t heart = (uint8_t)frame.at(8);
+    return heart == 0xFF ? 0 : heart;
 }
 
 double fitplusbike::pelotonResistanceFromBikeLevel(double resistance, double maxResistance, double gain, double offset) {
