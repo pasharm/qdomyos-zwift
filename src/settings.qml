@@ -1204,9 +1204,6 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                 // and the modern page has none for these
                 if (window.ui.modern && classicOnlyKeys.indexOf(searchableSettings[i].key) >= 0)
                     continue
-                // and the modern page has none for these
-                if (window.ui.modern && classicOnlyKeys.indexOf(searchableSettings[i].key) >= 0)
-                    continue
                 if (changedOnly && !isChanged(searchableSettings[i]))
                     continue
                 if (!changedOnly && searchHiddenSettings[searchableSettings[i].key])

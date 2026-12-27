@@ -7739,10 +7739,6 @@ void homeform::deviceConnected(QBluetoothDeviceInfo b) {
         resumeUnfinishedWorkout(b.name());
     }
 
-    if (m_resumeWhenConnected) {
-        resumeUnfinishedWorkout(b.name());
-    }
-
     sortTiles();
 
     QObject *rootObject = engine->rootObjects().constFirst();

@@ -188,10 +188,6 @@ function process_arr(arr) {
     distributionPowerZones[4] = 0;
     distributionPowerZones[5] = 0;
     distributionPowerZones[6] = 0;
-    let distributionHeartZones = [0, 0, 0, 0, 0];
-    let wattsRow = [];
-    let pace = [];
-    let sport = '';
     let totalAscent = null;
 
     for (let el of arr) {

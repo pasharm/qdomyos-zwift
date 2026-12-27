@@ -2612,8 +2612,6 @@ void horizontreadmill::processCharacteristic(const QBluetoothUuid &uuid, const Q
             emit cadenceChanged(cadence);
             emit debug(QStringLiteral("Current Cadence: ") + QString::number(cadence));
         }
-    } else {
-        rememberUnusedDeviceHeart(heart);
     }
 
     qint64 nowMs = QDateTime::currentMSecsSinceEpoch();

@@ -102,7 +102,7 @@
         if (cell.hasAttribute('data-i18n')) {
             return spokenOf(cell);
         }
-        const shown = Array.prototype.find.call(cell.querySelectorAll('[data-i18n]'), (el) => el.style.display !== 'none');
+        const shown = Array.prototype.find.call(cell.querySelectorAll('[data-i18n]'), (el) => el.style.display !== 'none' && el.style.visibility !== 'hidden');
         return shown ? spokenOf(shown) : '';
     }
     window.qzPairReaderLabels = function (table) {
