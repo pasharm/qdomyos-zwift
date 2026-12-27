@@ -26,6 +26,7 @@
 #include <QObject>
 #include <QString>
 
+#include "devices/forcecurve.h"
 #include "rower.h"
 #include "virtualdevices/virtualbike.h"
 #include "virtualdevices/virtualrower.h"
@@ -61,6 +62,7 @@ class ftmsrower : public rower {
 
     uint8_t sec1Update = 0;
     QByteArray lastPacket;
+    ForceCurveReader forceCurveReader;
     QDateTime lastRefreshCharacteristicChanged = QDateTime::currentDateTime();
     uint8_t firstStateChanged = 0;
     volatile int notificationSubscribed = 0;

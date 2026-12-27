@@ -154,7 +154,7 @@ void rower::clearStats() {
     StrokesDistance = 0;
     StrokesDistance.clear(false);
     DragFactor.clear(false);
-    ForceCurve.clear();
+    ForceCurves.clear();
 
     RequestedPelotonResistance.clear(false);
     RequestedResistance.clear(false);
