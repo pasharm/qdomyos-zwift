@@ -1424,8 +1424,10 @@ const QString QZSettings::chart_auto_advance_seconds = QStringLiteral("chart_aut
 const QString QZSettings::cadence_hint_dismissed = QStringLiteral("cadence_hint_dismissed");
 const QString QZSettings::tile_sizes = QStringLiteral("tile_sizes");
 const QString QZSettings::default_tile_sizes = QLatin1String("");
+const QString QZSettings::tile_averages_hidden = QStringLiteral("tile_averages_hidden");
+const QString QZSettings::default_tile_averages_hidden = QLatin1String("");
 
-const uint32_t allSettingsCount = 1108;
+const uint32_t allSettingsCount = 1109;
 
 QVariant allSettings[allSettingsCount][2] = {
     {QZSettings::cryptoKeySettingsProfiles, QZSettings::default_cryptoKeySettingsProfiles},
@@ -2562,6 +2564,7 @@ QVariant allSettings[allSettingsCount][2] = {
     {QZSettings::treadmill_auto_resume, QZSettings::default_treadmill_auto_resume},
     {QZSettings::cadence_hint_dismissed, QZSettings::default_cadence_hint_dismissed},
     {QZSettings::tile_sizes, QZSettings::default_tile_sizes},
+    {QZSettings::tile_averages_hidden, QZSettings::default_tile_averages_hidden},
 };
 
 void QZSettings::qDebugAllSettings(bool showDefaults) {

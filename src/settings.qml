@@ -3232,6 +3232,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
             property bool treadmill_auto_resume: false
             property bool cadence_hint_dismissed: false
             property string tile_sizes: ""
+            property string tile_averages_hidden: ""
 
         }
 
