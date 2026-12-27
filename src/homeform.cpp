@@ -814,6 +814,12 @@ homeform::homeform(QQmlApplicationEngine *engine, bluetooth *bl) {
                                   QStringLiteral("0"), false, QStringLiteral("strokes_count"), 48, labelFontSize);
     strokesLength = new DataObject(QString(), QStringLiteral("icons/icons/ruler.png"),
                                    QStringLiteral("0"), false, QStringLiteral("strokes_length"), 48, labelFontSize);
+    strokesRatio = new DataObject(QString(), QStringLiteral("icons/icons/rowing.png"), QString(QChar(0x2013)), false,
+                                  QStringLiteral("strokes_ratio"), 48, labelFontSize);
+    strokesDistance = new DataObject(QString(), QStringLiteral("icons/icons/odometer.png"), QString(QChar(0x2013)), false,
+                                     QStringLiteral("strokes_distance"), 48, labelFontSize);
+    dragFactor = new DataObject(QString(), QStringLiteral("icons/icons/resistance.png"), QString(QChar(0x2013)), false,
+                                QStringLiteral("drag_factor"), 48, labelFontSize);
     gears = new DataObject(QString(), QStringLiteral("icons/icons/elevationgain.png"),
                            QStringLiteral("0"), true, QStringLiteral("gears"), 48, labelFontSize);
     biggearsPlus = new DataObject(QString(), QStringLiteral("icons/icons/elevationgain.png"),
@@ -4424,6 +4430,12 @@ void homeform::setTileNames() {
     peloton_remaining->setName(tr("Peloton Rem."));
     strokesCount->setName(tr("Strokes Count"));
     strokesLength->setName(tr("Strokes Length"));
+    //: Tile title (rower): time of the drive against time of the recovery, shown as 1:2.0
+    strokesRatio->setName(tr("Stroke Ratio"));
+    //: Tile title (rower): metres travelled in one stroke
+    strokesDistance->setName(tr("Meters per Stroke"));
+    //: Tile title (rower): resistance of the flywheel as the Concept2 PM5 measures it, for example 112
+    dragFactor->setName(tr("Drag Factor"));
     gears->setName(tr("Gears"));
     biggearsPlus->setName(tr("GearsPlus"));
     biggearsMinus->setName(tr("GearsMinus"));
@@ -6564,6 +6576,24 @@ bool homeform::fillTiles(QList<QObject *> &list, bool all) {
                 settings.value(QZSettings::tile_strokes_length_order, 21).toInt() == i) {
                 strokesLength->setGridId(i);
                 addTile(list, strokesLength, QZSettings::tile_strokes_length_enabled, QZSettings::tile_strokes_length_order);
+            }
+
+            if ((all || settings.value(QZSettings::tile_strokes_ratio_enabled, QZSettings::default_tile_strokes_ratio_enabled).toBool()) &&
+                settings.value(QZSettings::tile_strokes_ratio_order, QZSettings::default_tile_strokes_ratio_order).toInt() == i) {
+                strokesRatio->setGridId(i);
+                addTile(list, strokesRatio, QZSettings::tile_strokes_ratio_enabled, QZSettings::tile_strokes_ratio_order);
+            }
+
+            if ((all || settings.value(QZSettings::tile_strokes_distance_enabled, QZSettings::default_tile_strokes_distance_enabled).toBool()) &&
+                settings.value(QZSettings::tile_strokes_distance_order, QZSettings::default_tile_strokes_distance_order).toInt() == i) {
+                strokesDistance->setGridId(i);
+                addTile(list, strokesDistance, QZSettings::tile_strokes_distance_enabled, QZSettings::tile_strokes_distance_order);
+            }
+
+            if ((all || settings.value(QZSettings::tile_drag_factor_enabled, QZSettings::default_tile_drag_factor_enabled).toBool()) &&
+                settings.value(QZSettings::tile_drag_factor_order, QZSettings::default_tile_drag_factor_order).toInt() == i) {
+                dragFactor->setGridId(i);
+                addTile(list, dragFactor, QZSettings::tile_drag_factor_enabled, QZSettings::tile_drag_factor_order);
             }
 
             if ((all || settings.value(QZSettings::tile_strokes_count_enabled, false).toBool()) &&
@@ -10774,6 +10804,43 @@ void homeform::update() {
             this->strokesLength->setAverages(
                 QString::number(((rower *)bluetoothManager->device())->currentStrokesLength().average(), 'f', 1),
                 QString::number(((rower *)bluetoothManager->device())->currentStrokesLength().max(), 'f', 1));
+            // only the PM5 sends these: a dash until the first value
+            const QString noValue = QString(QChar(0x2013));
+            metric strokesRatio = ((rower *)bluetoothManager->device())->currentStrokesRatio();
+            this->strokesRatio->setValue(
+                strokesRatio.value() > 0 ? QStringLiteral("1:") + QString::number(strokesRatio.value(), 'f', 1) : noValue);
+            QString strokesRatioLine;
+            if (strokesRatio.average() > 0)
+                strokesRatioLine =
+                    QObject::tr("AVG: ") + QStringLiteral("1:") + QString::number(strokesRatio.average(), 'f', 1);
+            const rower::StrokesRatioRange ratioRange =
+                ((rower *)bluetoothManager->device())->currentStrokesRatioRange();
+            if (strokesRatio.value() > 0 && ratioRange.low > 0) {
+                if (!strokesRatioLine.isEmpty())
+                    strokesRatioLine += QLatin1Char(' ');
+                //: Rowing, second line of the Stroke Ratio tile: the usual ratio of the drive to the recovery, %1 is 1:1.7–2.8
+                strokesRatioLine += tr("Target: %1")
+                                        .arg(QStringLiteral("1:") + QString::number(ratioRange.low, 'f', 1) +
+                                             QChar(0x2013) + QString::number(ratioRange.high, 'f', 1));
+                // the numbers as they are shown, with one digit: 1:2.8 is inside a target up to 2.8
+                const auto shown = [](double ratio) { return QString::number(ratio, 'f', 1).toDouble(); };
+                const bool inRange = shown(strokesRatio.value()) >= shown(ratioRange.low) &&
+                                     shown(strokesRatio.value()) <= shown(ratioRange.high);
+                this->strokesRatio->setValueFontColor(inRange ? QStringLiteral("limegreen") : QStringLiteral("gold"));
+            } else {
+                this->strokesRatio->setValueFontColor(QStringLiteral("white"));
+            }
+            this->strokesRatio->setSecondLine(strokesRatioLine);
+            metric strokesDistance = ((rower *)bluetoothManager->device())->currentStrokesDistance();
+            this->strokesDistance->setValue(
+                strokesDistance.value() > 0 ? QString::number(strokesDistance.value(), 'f', 1) : noValue);
+            if (strokesDistance.average() > 0)
+                this->strokesDistance->setAverages(QString::number(strokesDistance.average(), 'f', 1),
+                                                   QString::number(strokesDistance.max(), 'f', 1));
+            else
+                this->strokesDistance->setSecondLine(QString());
+            const double dragFactor = ((rower *)bluetoothManager->device())->currentDragFactor().value();
+            this->dragFactor->setValue(dragFactor > 0 ? QString::number(dragFactor, 'f', 0) : noValue);
 
             // if there is no training program, the color is based on presets
             if (!trainProgram || trainProgram->currentRow().speed == -1) {

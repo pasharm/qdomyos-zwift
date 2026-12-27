@@ -5233,6 +5233,26 @@ og start QZ på nytt</translation>
         <source>Avg %1 / %2 min</source>
         <translation>Snitt %1 / %2 min</translation>
     </message>
+    <message>
+        <source>Stroke Ratio</source>
+        <extracomment>Tile title (rower): time of the drive against time of the recovery, shown as 1:2.0</extracomment>
+        <translation>Takforhold</translation>
+    </message>
+    <message>
+        <source>Meters per Stroke</source>
+        <extracomment>Tile title (rower): metres travelled in one stroke</extracomment>
+        <translation>Meter per tak</translation>
+    </message>
+    <message>
+        <source>Drag Factor</source>
+        <extracomment>Tile title (rower): resistance of the flywheel as the Concept2 PM5 measures it, for example 112</extracomment>
+        <translation>Drag factor</translation>
+    </message>
+    <message>
+        <source>Target: %1</source>
+        <extracomment>Rowing, second line of the Stroke Ratio tile: the usual ratio of the drive to the recovery, %1 is 1:1.7–2.8</extracomment>
+        <translation>Mål: %1</translation>
+    </message>
 </context>
 <context>
     <name>main</name>
@@ -11194,6 +11214,30 @@ Standard: A = -0.96, B = 1.33</translation>
     <message>
         <source>Treadmill only. Displays the speed needed to reach a target average by a chosen duration. Tap the tile to change either goal; it never controls the treadmill.</source>
         <translation>Kun tredemølle. Viser hastigheten som kreves for å nå ønsket gjennomsnitt innen valgt tid. Trykk på flisen for å endre målene; den styrer ikke tredemøllen.</translation>
+    </message>
+    <message>
+        <source>Stroke Ratio</source>
+        <translation>Takforhold</translation>
+    </message>
+    <message>
+        <source>Meters per Stroke</source>
+        <translation>Meter per tak</translation>
+    </message>
+    <message>
+        <source>Drag Factor</source>
+        <translation>Drag factor</translation>
+    </message>
+    <message>
+        <source>(Concept2 PM5 only) Displays the drive time against the recovery time of the stroke. 1:2.0 means that the recovery took twice as long as the drive.</source>
+        <translation>(Bare for Concept2 PM5) Viser tiden for draget i forhold til hviletiden i taket. 1:2.0 betyr at hvilen varte dobbelt så lenge som draget.</translation>
+    </message>
+    <message>
+        <source>(Concept2 PM5 only) Displays how many meters one stroke takes you.</source>
+        <translation>(Bare for Concept2 PM5) Viser hvor mange meter ett tak gir.</translation>
+    </message>
+    <message>
+        <source>(Concept2 PM5 only) Displays the drag factor: the real resistance of the flywheel, which the damper lever changes.</source>
+        <translation>(Bare for Concept2 PM5) Viser drag factor: den faktiske motstanden i svinghjulet, som endres med spjeldspaken.</translation>
     </message>
 </context>
 <context>

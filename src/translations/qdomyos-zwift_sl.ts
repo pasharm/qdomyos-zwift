@@ -5199,6 +5199,26 @@ in znova zaženite QZ</translation>
         <source>Avg %1 / %2 min</source>
         <translation>Povp. %1 / %2 min</translation>
     </message>
+    <message>
+        <source>Stroke Ratio</source>
+        <extracomment>Tile title (rower): time of the drive against time of the recovery, shown as 1:2.0</extracomment>
+        <translation>Razm. zavesljaja</translation>
+    </message>
+    <message>
+        <source>Meters per Stroke</source>
+        <extracomment>Tile title (rower): metres travelled in one stroke</extracomment>
+        <translation>Metri na zavesljaj</translation>
+    </message>
+    <message>
+        <source>Drag Factor</source>
+        <extracomment>Tile title (rower): resistance of the flywheel as the Concept2 PM5 measures it, for example 112</extracomment>
+        <translation>Faktor upora</translation>
+    </message>
+    <message>
+        <source>Target: %1</source>
+        <extracomment>Rowing, second line of the Stroke Ratio tile: the usual ratio of the drive to the recovery, %1 is 1:1.7–2.8</extracomment>
+        <translation>Cilj: %1</translation>
+    </message>
 </context>
 <context>
     <name>main</name>
@@ -11114,6 +11134,30 @@ Privzeto: A = -0.96, B = 1.33</translation>
     <message>
         <source>Treadmill only. Displays the speed needed to reach a target average by a chosen duration. Tap the tile to change either goal; it never controls the treadmill.</source>
         <translation>Samo tekalna steza. Prikaže hitrost, potrebno za dosego ciljnega povprečja v izbranem času. Tapnite ploščico za spremembo ciljev; ne upravlja steze.</translation>
+    </message>
+    <message>
+        <source>Stroke Ratio</source>
+        <translation>Razm. zavesljaja</translation>
+    </message>
+    <message>
+        <source>Meters per Stroke</source>
+        <translation>Metri na zavesljaj</translation>
+    </message>
+    <message>
+        <source>Drag Factor</source>
+        <translation>Faktor upora</translation>
+    </message>
+    <message>
+        <source>(Concept2 PM5 only) Displays the drive time against the recovery time of the stroke. 1:2.0 means that the recovery took twice as long as the drive.</source>
+        <translation>(Samo Concept2 PM5) Prikazuje razmerje med časom potega in časom vračanja pri zavesljaju. 1:2.0 pomeni, da je vračanje trajalo dvakrat dlje kot poteg.</translation>
+    </message>
+    <message>
+        <source>(Concept2 PM5 only) Displays how many meters one stroke takes you.</source>
+        <translation>(Samo Concept2 PM5) Prikazuje, koliko metrov naredite z enim zavesljajem.</translation>
+    </message>
+    <message>
+        <source>(Concept2 PM5 only) Displays the drag factor: the real resistance of the flywheel, which the damper lever changes.</source>
+        <translation>(Samo Concept2 PM5) Prikazuje faktor upora: dejanski upor vztrajnika, ki ga spreminja ročica zračne lopute.</translation>
     </message>
 </context>
 <context>

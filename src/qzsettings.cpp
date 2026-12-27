@@ -1505,6 +1505,12 @@ const QString QZSettings::tile_required_speed_3_enabled = QStringLiteral("tile_r
 const QString QZSettings::tile_required_speed_3_order = QStringLiteral("tile_required_speed_3_order");
 const QString QZSettings::required_speed_3_target_average_kmh = QStringLiteral("required_speed_3_target_average_kmh");
 const QString QZSettings::required_speed_3_target_duration_minutes = QStringLiteral("required_speed_3_target_duration_minutes");
+const QString QZSettings::tile_strokes_ratio_enabled = QStringLiteral("tile_strokes_ratio_enabled");
+const QString QZSettings::tile_strokes_ratio_order = QStringLiteral("tile_strokes_ratio_order");
+const QString QZSettings::tile_strokes_distance_enabled = QStringLiteral("tile_strokes_distance_enabled");
+const QString QZSettings::tile_strokes_distance_order = QStringLiteral("tile_strokes_distance_order");
+const QString QZSettings::tile_drag_factor_enabled = QStringLiteral("tile_drag_factor_enabled");
+const QString QZSettings::tile_drag_factor_order = QStringLiteral("tile_drag_factor_order");
 
 QVariant allSettings[][2] = {
     {QZSettings::cryptoKeySettingsProfiles, QZSettings::default_cryptoKeySettingsProfiles},
@@ -2701,6 +2707,12 @@ QVariant allSettings[][2] = {
     {QZSettings::tile_required_speed_3_order, QZSettings::default_tile_required_speed_3_order},
     {QZSettings::required_speed_3_target_average_kmh, QZSettings::default_required_speed_3_target_average_kmh},
     {QZSettings::required_speed_3_target_duration_minutes, QZSettings::default_required_speed_3_target_duration_minutes},
+    {QZSettings::tile_strokes_ratio_enabled, QZSettings::default_tile_strokes_ratio_enabled},
+    {QZSettings::tile_strokes_ratio_order, QZSettings::default_tile_strokes_ratio_order},
+    {QZSettings::tile_strokes_distance_enabled, QZSettings::default_tile_strokes_distance_enabled},
+    {QZSettings::tile_strokes_distance_order, QZSettings::default_tile_strokes_distance_order},
+    {QZSettings::tile_drag_factor_enabled, QZSettings::default_tile_drag_factor_enabled},
+    {QZSettings::tile_drag_factor_order, QZSettings::default_tile_drag_factor_order},
 };
 
 // Keep the count in sync with the actual array entries when new settings are added.

@@ -5199,6 +5199,26 @@ ja taaskäivitage QZ</translation>
         <source>Avg %1 / %2 min</source>
         <translation>Kesk. %1 / %2 min</translation>
     </message>
+    <message>
+        <source>Stroke Ratio</source>
+        <extracomment>Tile title (rower): time of the drive against time of the recovery, shown as 1:2.0</extracomment>
+        <translation>Tõmbe suhe</translation>
+    </message>
+    <message>
+        <source>Meters per Stroke</source>
+        <extracomment>Tile title (rower): metres travelled in one stroke</extracomment>
+        <translation>Meetrit/tõmme</translation>
+    </message>
+    <message>
+        <source>Drag Factor</source>
+        <extracomment>Tile title (rower): resistance of the flywheel as the Concept2 PM5 measures it, for example 112</extracomment>
+        <translation>Takistustegur</translation>
+    </message>
+    <message>
+        <source>Target: %1</source>
+        <extracomment>Rowing, second line of the Stroke Ratio tile: the usual ratio of the drive to the recovery, %1 is 1:1.7–2.8</extracomment>
+        <translation>Siht: %1</translation>
+    </message>
 </context>
 <context>
     <name>main</name>
@@ -11114,6 +11134,30 @@ Vaikimisi: A = -0.96, B = 1.33</translation>
     <message>
         <source>Treadmill only. Displays the speed needed to reach a target average by a chosen duration. Tap the tile to change either goal; it never controls the treadmill.</source>
         <translation>Ainult jooksulindile. Kuvab kiiruse, mis on vajalik keskmise sihtkiiruse saavutamiseks valitud kestuse jooksul. Mõlema eesmärgi muutmiseks puuduta paani; paan ei juhi kunagi jooksulinti.</translation>
+    </message>
+    <message>
+        <source>Stroke Ratio</source>
+        <translation>Tõmbe suhe</translation>
+    </message>
+    <message>
+        <source>Meters per Stroke</source>
+        <translation>Meetrit/tõmme</translation>
+    </message>
+    <message>
+        <source>Drag Factor</source>
+        <translation>Takistustegur</translation>
+    </message>
+    <message>
+        <source>(Concept2 PM5 only) Displays the drive time against the recovery time of the stroke. 1:2.0 means that the recovery took twice as long as the drive.</source>
+        <translation>(Ainult Concept2 PM5) Näitab tõmbe veofaasi ja taastumisfaasi aja suhet. 1:2.0 tähendab, et taastumine kestis veofaasist kaks korda kauem.</translation>
+    </message>
+    <message>
+        <source>(Concept2 PM5 only) Displays how many meters one stroke takes you.</source>
+        <translation>(Ainult Concept2 PM5) Näitab, mitu meetrit te ühe tõmbega läbite.</translation>
+    </message>
+    <message>
+        <source>(Concept2 PM5 only) Displays the drag factor: the real resistance of the flywheel, which the damper lever changes.</source>
+        <translation>(Ainult Concept2 PM5) Näitab takistustegurit: hooratta tegelikku takistust, mida muudab õhuklapi hoob.</translation>
     </message>
 </context>
 <context>

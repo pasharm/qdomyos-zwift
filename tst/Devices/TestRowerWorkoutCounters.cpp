@@ -12,6 +12,12 @@ public:
     void concept2Idle() {
         parseConcept2Data(QBluetoothUuid(QStringLiteral("ce060031-43e5-11e4-916c-0800200c9a66")), QByteArray(10, '\0'));
     }
+    void concept2StrokeData(const QByteArray &packet) {
+        parseConcept2Data(QBluetoothUuid(QStringLiteral("ce060035-43e5-11e4-916c-0800200c9a66")), packet);
+    }
+    void concept2Status(const QByteArray &packet) {
+        parseConcept2Data(QBluetoothUuid(QStringLiteral("ce060031-43e5-11e4-916c-0800200c9a66")), packet);
+    }
     void ftmsStroke(uint16_t count) { updatePM5StrokeCount(count, PM5StrokeSource::Ftms); }
     void advanceDistance(double km) { Distance += km; }
     void setHardwareDistance(double km) { Distance = km; }
@@ -187,6 +193,119 @@ TEST(RowerWorkoutCounters, ContinuedWorkoutTellsAKeptStrokeCountFromAResetOne) {
     EXPECT_DOUBLE_EQ(400, secondPiece.currentStrokesCount().value());
     secondPiece.ftmsStroke(107);
     EXPECT_DOUBLE_EQ(402, secondPiece.currentStrokesCount().value());
+}
+
+// CE060035 packets of strokes 4 and 5 from the log of issue 1481, 23 May 2023. The PM5 sends a stroke at the end
+// of its drive (the recovery is still the one of the stroke before) and again at the end of its recovery.
+TEST(RowerStrokeData, TakesTheRecoveryOfTheSameStroke) {
+    ReplayRower device;
+    EXPECT_DOUBLE_EQ(0, device.currentStrokesRatio().value());
+    EXPECT_DOUBLE_EQ(0, device.currentStrokesDistance().value());
+
+    const auto drive4 = QByteArray::fromHex("f4 03 00 e1 00 00 55 59 89 00 89 02 4e 02 70 01 0c 05 04 00");
+    const auto recovery4 = QByteArray::fromHex("9b 04 00 0d 01 00 55 59 9b 00 89 02 4e 02 70 01 0c 05 04 00");
+    device.concept2StrokeData(drive4);
+    device.concept2StrokeData(drive4); // duplicate notification
+    EXPECT_DOUBLE_EQ(0, device.currentStrokesRatio().value());
+    EXPECT_NEAR(6.49, device.currentStrokesDistance().value(), 1e-9);
+    device.concept2StrokeData(recovery4);
+    EXPECT_NEAR(155.0 / 89.0, device.currentStrokesRatio().value(), 1e-9);
+    // 0.89 s and 1.55 s are 24.6 strokes a minute
+    EXPECT_NEAR(1.95 - 0.4, device.currentStrokesRatioRange().low, 0.01);
+    EXPECT_NEAR(1.95 + 0.7, device.currentStrokesRatioRange().high, 0.01);
+
+    device.concept2StrokeData(QByteArray::fromHex("08 05 00 2b 01 00 64 68 9b 00 e5 02 3a 02 6c 01 d9 05 05 00"));
+    EXPECT_NEAR(155.0 / 89.0, device.currentStrokesRatio().value(), 1e-9);
+    EXPECT_NEAR(7.41, device.currentStrokesDistance().value(), 1e-9);
+    device.concept2StrokeData(QByteArray::fromHex("a3 05 00 54 01 00 64 68 8f 00 e5 02 3a 02 6c 01 d9 05 05 00"));
+    EXPECT_NEAR(143.0 / 104.0, device.currentStrokesRatio().value(), 1e-9);
+
+    // one sample for every stroke
+    EXPECT_NEAR((155.0 / 89.0 + 143.0 / 104.0) / 2.0, device.currentStrokesRatio().average(), 1e-9);
+    EXPECT_NEAR((6.49 + 7.41) / 2.0, device.currentStrokesDistance().average(), 1e-9);
+
+    device.clearStats();
+    EXPECT_DOUBLE_EQ(0, device.currentStrokesRatio().average());
+    EXPECT_DOUBLE_EQ(0, device.currentStrokesRatioRange().low);
+    EXPECT_DOUBLE_EQ(0, device.currentStrokesDistance().average());
+}
+
+TEST(RowerStrokeData, IgnoresEmptyAndShortPackets) {
+    ReplayRower device;
+    device.concept2StrokeData(QByteArray(20, '\0')); // the PM5 sends it before the first stroke
+    device.concept2StrokeData(QByteArray::fromHex("88 00 00 19 00 00 58 77"));
+    EXPECT_DOUBLE_EQ(0, device.currentStrokesRatio().value());
+    EXPECT_DOUBLE_EQ(0, device.currentStrokesDistance().value());
+    EXPECT_NEAR(0.88, device.currentStrokesLength().value(), 1e-9);
+}
+
+// drive and recovery in 0.01 s, distance in 0.01 m
+static QByteArray strokePacket(int drive, int recovery, int distance, int count) {
+    QByteArray packet(20, '\0');
+    packet[7] = static_cast<char>(drive);
+    packet[8] = static_cast<char>(recovery & 0xff);
+    packet[9] = static_cast<char>(recovery >> 8);
+    packet[10] = static_cast<char>(distance & 0xff);
+    packet[11] = static_cast<char>(distance >> 8);
+    packet[18] = static_cast<char>(count & 0xff);
+    packet[19] = static_cast<char>(count >> 8);
+    return packet;
+}
+
+TEST(RowerStrokeData, FirstStrokeHasNoDriveTime) {
+    ReplayRower device;
+    // the first stroke of a real PM5: the drive time is 0 in both packets
+    device.concept2StrokeData(strokePacket(0, 0, 267, 1));
+    device.concept2StrokeData(strokePacket(0, 258, 267, 1));
+    EXPECT_NEAR(2.67, device.currentStrokesDistance().value(), 1e-9);
+    EXPECT_DOUBLE_EQ(0, device.currentStrokesRatio().value());
+    EXPECT_DOUBLE_EQ(0, device.currentStrokesRatioRange().low);
+}
+
+TEST(RowerStrokeData, ReadsBothBytesAndNoSign) {
+    ReplayRower device;
+    device.concept2StrokeData(strokePacket(144, 200, 700, 1));
+    device.concept2StrokeData(strokePacket(144, 400, 700, 1));
+    EXPECT_NEAR(400.0 / 144.0, device.currentStrokesRatio().value(), 1e-9);
+    // only the high byte of the count changes: another stroke, still with the recovery of the one before
+    device.concept2StrokeData(strokePacket(100, 400, 800, 257));
+    EXPECT_NEAR(400.0 / 144.0, device.currentStrokesRatio().value(), 1e-9);
+    EXPECT_NEAR(8.0, device.currentStrokesDistance().value(), 1e-9);
+    // without the last byte there is no stroke count
+    device.concept2StrokeData(strokePacket(100, 300, 900, 258).left(19));
+    EXPECT_NEAR(400.0 / 144.0, device.currentStrokesRatio().value(), 1e-9);
+    EXPECT_NEAR(8.0, device.currentStrokesDistance().value(), 1e-9);
+}
+
+// what the coaches advise is inside the range at every rate, a rushed or a very long recovery is not
+TEST(RowerStrokeData, RangeOfTheRatioFollowsTheStrokeRate) {
+    struct Advice {
+        double rate;
+        double ratio;
+        bool inside;
+    };
+    const Advice advices[] = {{18, 2.5, true},  {20, 2.5, true},  {20, 2.0, true},  {22, 2.0, true},  {24, 2.0, true},
+                              {24, 2.6, true},  {26, 1.5, true},  {26, 2.0, true},  {28, 1.5, true},  {28, 2.0, true},
+                              {30, 1.2, true},  {34, 1.5, true},  {36, 1.4, true},  {36, 1.0, true},  {10, 2.5, true},
+                              {60, 1.0, true},  {20, 3.5, false}, {23, 1.3, false}, {24, 3.2, false}, {36, 2.0, false}};
+    for (const Advice &a : advices) {
+        const auto range = rower::strokesRatioRange(a.rate);
+        EXPECT_EQ(a.inside, a.ratio >= range.low && a.ratio <= range.high) << "1:" << a.ratio << " at " << a.rate;
+    }
+}
+
+TEST(RowerStrokeData, KeepsTheDragFactorWhenThePm5HasNone) {
+    ReplayRower device;
+    QByteArray status(19, '\0');
+    device.concept2Status(status);
+    EXPECT_DOUBLE_EQ(0, device.currentDragFactor().value());
+    status[18] = static_cast<char>(190);
+    device.concept2Status(status);
+    EXPECT_DOUBLE_EQ(190, device.currentDragFactor().value());
+    status[18] = 0;
+    device.concept2Status(status);
+    device.concept2Status(QByteArray(10, '\0'));
+    EXPECT_DOUBLE_EQ(190, device.currentDragFactor().value());
 }
 
 TEST(RowerWorkoutCounters, RetainsEstimatedStrokesWithoutHardwareCounter) {

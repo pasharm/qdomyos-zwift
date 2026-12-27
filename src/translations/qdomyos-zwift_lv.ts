@@ -5199,6 +5199,26 @@ un restartējiet QZ</translation>
         <source>Avg %1 / %2 min</source>
         <translation>Vid. %1 / %2 min</translation>
     </message>
+    <message>
+        <source>Stroke Ratio</source>
+        <extracomment>Tile title (rower): time of the drive against time of the recovery, shown as 1:2.0</extracomment>
+        <translation>Vēziena attiec.</translation>
+    </message>
+    <message>
+        <source>Meters per Stroke</source>
+        <extracomment>Tile title (rower): metres travelled in one stroke</extracomment>
+        <translation>Metri vēzienā</translation>
+    </message>
+    <message>
+        <source>Drag Factor</source>
+        <extracomment>Tile title (rower): resistance of the flywheel as the Concept2 PM5 measures it, for example 112</extracomment>
+        <translation>Pretest. faktors</translation>
+    </message>
+    <message>
+        <source>Target: %1</source>
+        <extracomment>Rowing, second line of the Stroke Ratio tile: the usual ratio of the drive to the recovery, %1 is 1:1.7–2.8</extracomment>
+        <translation>Mērķis: %1</translation>
+    </message>
 </context>
 <context>
     <name>main</name>
@@ -11114,6 +11134,30 @@ Pēc noklusējuma: A = -0.96, B = 1.33</translation>
     <message>
         <source>Treadmill only. Displays the speed needed to reach a target average by a chosen duration. Tap the tile to change either goal; it never controls the treadmill.</source>
         <translation>Tikai skrejceliņam. Parāda ātrumu, kas vajadzīgs, lai izvēlētajā laikā sasniegtu mērķa vidējo ātrumu. Pieskarieties flīzei, lai mainītu jebkuru no mērķiem; tā nekad nevada skrejceliņu.</translation>
+    </message>
+    <message>
+        <source>Stroke Ratio</source>
+        <translation>Vēziena attiec.</translation>
+    </message>
+    <message>
+        <source>Meters per Stroke</source>
+        <translation>Metri vēzienā</translation>
+    </message>
+    <message>
+        <source>Drag Factor</source>
+        <translation>Pretest. faktors</translation>
+    </message>
+    <message>
+        <source>(Concept2 PM5 only) Displays the drive time against the recovery time of the stroke. 1:2.0 means that the recovery took twice as long as the drive.</source>
+        <translation>(Tikai Concept2 PM5) Rāda vēziena vilkuma laika attiecību pret atgriešanās laiku. 1:2.0 nozīmē, ka atgriešanās ilga divreiz ilgāk nekā vilkums.</translation>
+    </message>
+    <message>
+        <source>(Concept2 PM5 only) Displays how many meters one stroke takes you.</source>
+        <translation>(Tikai Concept2 PM5) Rāda, cik metrus veicat ar vienu vēzienu.</translation>
+    </message>
+    <message>
+        <source>(Concept2 PM5 only) Displays the drag factor: the real resistance of the flywheel, which the damper lever changes.</source>
+        <translation>(Tikai Concept2 PM5) Rāda pretestības faktoru: spararata patieso pretestību, ko maina gaisa aizbīdņa svira.</translation>
     </message>
 </context>
 <context>

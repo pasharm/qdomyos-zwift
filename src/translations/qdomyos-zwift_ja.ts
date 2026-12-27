@@ -5257,6 +5257,26 @@ QZを再起動してください</translation>
         <source>Avg %1 / %2 min</source>
         <translation>平均 %1 / %2 分</translation>
     </message>
+    <message>
+        <source>Stroke Ratio</source>
+        <extracomment>Tile title (rower): time of the drive against time of the recovery, shown as 1:2.0</extracomment>
+        <translation>ストローク比</translation>
+    </message>
+    <message>
+        <source>Meters per Stroke</source>
+        <extracomment>Tile title (rower): metres travelled in one stroke</extracomment>
+        <translation>ストローク距離 (m)</translation>
+    </message>
+    <message>
+        <source>Drag Factor</source>
+        <extracomment>Tile title (rower): resistance of the flywheel as the Concept2 PM5 measures it, for example 112</extracomment>
+        <translation>ドラッグファクター</translation>
+    </message>
+    <message>
+        <source>Target: %1</source>
+        <extracomment>Rowing, second line of the Stroke Ratio tile: the usual ratio of the drive to the recovery, %1 is 1:1.7–2.8</extracomment>
+        <translation>目標: %1</translation>
+    </message>
 </context>
 <context>
     <name>main</name>
@@ -11290,6 +11310,30 @@ AとBの両方が0の場合、QZはデフォルトの計算式（9.8 × 体重 �
     <message>
         <source>Treadmill only. Displays the speed needed to reach a target average by a chosen duration. Tap the tile to change either goal; it never controls the treadmill.</source>
         <translation>トレッドミル専用。指定時間で目標平均速度に到達するために必要な速度を表示します。タイルをタップして目標を変更できます。トレッドミルは制御しません。</translation>
+    </message>
+    <message>
+        <source>Stroke Ratio</source>
+        <translation>ストローク比</translation>
+    </message>
+    <message>
+        <source>Meters per Stroke</source>
+        <translation>ストローク距離 (m)</translation>
+    </message>
+    <message>
+        <source>Drag Factor</source>
+        <translation>ドラッグファクター</translation>
+    </message>
+    <message>
+        <source>(Concept2 PM5 only) Displays the drive time against the recovery time of the stroke. 1:2.0 means that the recovery took twice as long as the drive.</source>
+        <translation>（Concept2 PM5のみ）ストロークのドライブ時間とリカバリー時間の比を表示します。1:2.0は、リカバリーがドライブの2倍の時間だったことを示します。</translation>
+    </message>
+    <message>
+        <source>(Concept2 PM5 only) Displays how many meters one stroke takes you.</source>
+        <translation>（Concept2 PM5のみ）1ストロークで進む距離をメートルで表示します。</translation>
+    </message>
+    <message>
+        <source>(Concept2 PM5 only) Displays the drag factor: the real resistance of the flywheel, which the damper lever changes.</source>
+        <translation>（Concept2 PM5のみ）ドラッグファクターを表示します。フライホイールの実際の抵抗で、ダンパーレバーで変わります。</translation>
     </message>
 </context>
 <context>

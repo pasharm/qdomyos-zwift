@@ -5199,6 +5199,26 @@ i reinicia QZ</translation>
         <source>Avg %1 / %2 min</source>
         <translation>Mitjana %1 / %2 min</translation>
     </message>
+    <message>
+        <source>Stroke Ratio</source>
+        <extracomment>Tile title (rower): time of the drive against time of the recovery, shown as 1:2.0</extracomment>
+        <translation>Ràtio de palada</translation>
+    </message>
+    <message>
+        <source>Meters per Stroke</source>
+        <extracomment>Tile title (rower): metres travelled in one stroke</extracomment>
+        <translation>Metres per palada</translation>
+    </message>
+    <message>
+        <source>Drag Factor</source>
+        <extracomment>Tile title (rower): resistance of the flywheel as the Concept2 PM5 measures it, for example 112</extracomment>
+        <translation>Factor de resistència</translation>
+    </message>
+    <message>
+        <source>Target: %1</source>
+        <extracomment>Rowing, second line of the Stroke Ratio tile: the usual ratio of the drive to the recovery, %1 is 1:1.7–2.8</extracomment>
+        <translation>Objectiu: %1</translation>
+    </message>
 </context>
 <context>
     <name>main</name>
@@ -11122,6 +11142,30 @@ Per defecte: A = -0.96, B = 1.33</translation>
     <message>
         <source>Treadmill only. Displays the speed needed to reach a target average by a chosen duration. Tap the tile to change either goal; it never controls the treadmill.</source>
         <translation>Només per a cinta de córrer. Mostra la velocitat necessària per assolir la mitjana objectiu en la durada triada. Toca la rajola per canviar els objectius; no controla la cinta.</translation>
+    </message>
+    <message>
+        <source>Stroke Ratio</source>
+        <translation>Ràtio de palada</translation>
+    </message>
+    <message>
+        <source>Meters per Stroke</source>
+        <translation>Metres per palada</translation>
+    </message>
+    <message>
+        <source>Drag Factor</source>
+        <translation>Factor de resistència</translation>
+    </message>
+    <message>
+        <source>(Concept2 PM5 only) Displays the drive time against the recovery time of the stroke. 1:2.0 means that the recovery took twice as long as the drive.</source>
+        <translation>(Només Concept2 PM5) Mostra el temps de tracció respecte al temps de recuperació de la palada. 1:2.0 vol dir que la recuperació ha durat el doble que la tracció.</translation>
+    </message>
+    <message>
+        <source>(Concept2 PM5 only) Displays how many meters one stroke takes you.</source>
+        <translation>(Només Concept2 PM5) Mostra quants metres avances amb una palada.</translation>
+    </message>
+    <message>
+        <source>(Concept2 PM5 only) Displays the drag factor: the real resistance of the flywheel, which the damper lever changes.</source>
+        <translation>(Només Concept2 PM5) Mostra el factor de resistència (drag factor): la resistència real del volant, que canvia amb la palanca del regulador d'aire.</translation>
     </message>
 </context>
 <context>

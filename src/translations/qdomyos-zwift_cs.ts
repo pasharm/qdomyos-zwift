@@ -5249,6 +5249,26 @@ a restartujte QZ</translation>
         <source>Avg %1 / %2 min</source>
         <translation>Prům. %1 / %2 min</translation>
     </message>
+    <message>
+        <source>Stroke Ratio</source>
+        <extracomment>Tile title (rower): time of the drive against time of the recovery, shown as 1:2.0</extracomment>
+        <translation>Poměr záběru</translation>
+    </message>
+    <message>
+        <source>Meters per Stroke</source>
+        <extracomment>Tile title (rower): metres travelled in one stroke</extracomment>
+        <translation>Metry na záběr</translation>
+    </message>
+    <message>
+        <source>Drag Factor</source>
+        <extracomment>Tile title (rower): resistance of the flywheel as the Concept2 PM5 measures it, for example 112</extracomment>
+        <translation>Drag faktor</translation>
+    </message>
+    <message>
+        <source>Target: %1</source>
+        <extracomment>Rowing, second line of the Stroke Ratio tile: the usual ratio of the drive to the recovery, %1 is 1:1.7–2.8</extracomment>
+        <translation>Cíl: %1</translation>
+    </message>
 </context>
 <context>
     <name>main</name>
@@ -11218,6 +11238,30 @@ Výchozí: A = -0.96, B = 1.33</translation>
     <message>
         <source>Treadmill only. Displays the speed needed to reach a target average by a chosen duration. Tap the tile to change either goal; it never controls the treadmill.</source>
         <translation>Pouze běžecký pás. Zobrazuje rychlost potřebnou k dosažení cílového průměru ve zvolené době. Klepnutím na dlaždici změníte cíle; pás neovládá.</translation>
+    </message>
+    <message>
+        <source>Stroke Ratio</source>
+        <translation>Poměr záběru</translation>
+    </message>
+    <message>
+        <source>Meters per Stroke</source>
+        <translation>Metry na záběr</translation>
+    </message>
+    <message>
+        <source>Drag Factor</source>
+        <translation>Drag faktor</translation>
+    </message>
+    <message>
+        <source>(Concept2 PM5 only) Displays the drive time against the recovery time of the stroke. 1:2.0 means that the recovery took twice as long as the drive.</source>
+        <translation>(Pouze Concept2 PM5) Zobrazuje dobu záběru vůči době návratu. 1:2.0 znamená, že návrat trval dvakrát déle než záběr.</translation>
+    </message>
+    <message>
+        <source>(Concept2 PM5 only) Displays how many meters one stroke takes you.</source>
+        <translation>(Pouze Concept2 PM5) Zobrazuje, kolik metrů ujedete na jeden záběr.</translation>
+    </message>
+    <message>
+        <source>(Concept2 PM5 only) Displays the drag factor: the real resistance of the flywheel, which the damper lever changes.</source>
+        <translation>(Pouze Concept2 PM5) Zobrazuje drag faktor: skutečný odpor setrvačníku, který se mění páčkou klapky.</translation>
     </message>
 </context>
 <context>

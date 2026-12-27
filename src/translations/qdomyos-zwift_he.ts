@@ -5184,6 +5184,26 @@ and restart QZ</source>
         <source>Avg %1 / %2 min</source>
         <translation>ממוצע %1 / %2 דקות</translation>
     </message>
+    <message>
+        <source>Stroke Ratio</source>
+        <extracomment>Tile title (rower): time of the drive against time of the recovery, shown as 1:2.0</extracomment>
+        <translation>יחס המשיכה</translation>
+    </message>
+    <message>
+        <source>Meters per Stroke</source>
+        <extracomment>Tile title (rower): metres travelled in one stroke</extracomment>
+        <translation>מטרים למשיכה</translation>
+    </message>
+    <message>
+        <source>Drag Factor</source>
+        <extracomment>Tile title (rower): resistance of the flywheel as the Concept2 PM5 measures it, for example 112</extracomment>
+        <translation>מקדם גרר</translation>
+    </message>
+    <message>
+        <source>Target: %1</source>
+        <extracomment>Rowing, second line of the Stroke Ratio tile: the usual ratio of the drive to the recovery, %1 is 1:1.7–2.8</extracomment>
+        <translation>יעד: %1</translation>
+    </message>
 </context>
 <context>
     <name>main</name>
@@ -11048,6 +11068,30 @@ Default: A = -0.96, B = 1.33</source>
     <message>
         <source>Treadmill only. Displays the speed needed to reach a target average by a chosen duration. Tap the tile to change either goal; it never controls the treadmill.</source>
         <translation>להליכון בלבד. מציג את המהירות הנדרשת להשגת ממוצע היעד במשך הזמן שנבחר. יש להקיש על האריח כדי לשנות יעדים; הוא אינו שולט בהליכון.</translation>
+    </message>
+    <message>
+        <source>Stroke Ratio</source>
+        <translation>יחס המשיכה</translation>
+    </message>
+    <message>
+        <source>Meters per Stroke</source>
+        <translation>מטרים למשיכה</translation>
+    </message>
+    <message>
+        <source>Drag Factor</source>
+        <translation>מקדם גרר</translation>
+    </message>
+    <message>
+        <source>(Concept2 PM5 only) Displays the drive time against the recovery time of the stroke. 1:2.0 means that the recovery took twice as long as the drive.</source>
+        <translation>(Concept2 PM5 בלבד) מציג את זמן המשיכה מול זמן ההחזרה. 1:2.0 פירושו שההחזרה נמשכה פי שניים מהמשיכה.</translation>
+    </message>
+    <message>
+        <source>(Concept2 PM5 only) Displays how many meters one stroke takes you.</source>
+        <translation>(Concept2 PM5 בלבד) מציג כמה מטרים מתקדמים במשיכה אחת.</translation>
+    </message>
+    <message>
+        <source>(Concept2 PM5 only) Displays the drag factor: the real resistance of the flywheel, which the damper lever changes.</source>
+        <translation>(Concept2 PM5 בלבד) מציג את מקדם הגרר: ההתנגדות בפועל של גלגל התנופה, שמשתנה בעזרת ידית המנחת.</translation>
     </message>
 </context>
 <context>

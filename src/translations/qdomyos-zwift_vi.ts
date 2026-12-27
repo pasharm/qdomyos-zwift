@@ -5199,6 +5199,26 @@ rồi khởi động lại QZ</translation>
         <source>Avg %1 / %2 min</source>
         <translation>TB %1 / %2 phút</translation>
     </message>
+    <message>
+        <source>Stroke Ratio</source>
+        <extracomment>Tile title (rower): time of the drive against time of the recovery, shown as 1:2.0</extracomment>
+        <translation>Tỷ lệ nhát chèo</translation>
+    </message>
+    <message>
+        <source>Meters per Stroke</source>
+        <extracomment>Tile title (rower): metres travelled in one stroke</extracomment>
+        <translation>Mét mỗi nhát chèo</translation>
+    </message>
+    <message>
+        <source>Drag Factor</source>
+        <extracomment>Tile title (rower): resistance of the flywheel as the Concept2 PM5 measures it, for example 112</extracomment>
+        <translation>Hệ số cản</translation>
+    </message>
+    <message>
+        <source>Target: %1</source>
+        <extracomment>Rowing, second line of the Stroke Ratio tile: the usual ratio of the drive to the recovery, %1 is 1:1.7–2.8</extracomment>
+        <translation>Mục tiêu: %1</translation>
+    </message>
 </context>
 <context>
     <name>main</name>
@@ -11122,6 +11142,30 @@ Mặc định: A = -0.96, B = 1.33</translation>
     <message>
         <source>Treadmill only. Displays the speed needed to reach a target average by a chosen duration. Tap the tile to change either goal; it never controls the treadmill.</source>
         <translation>Chỉ dành cho máy chạy bộ. Hiển thị tốc độ cần thiết để đạt mức trung bình mục tiêu trong thời gian đã chọn. Nhấn ô để thay đổi mục tiêu; ô không điều khiển máy chạy.</translation>
+    </message>
+    <message>
+        <source>Stroke Ratio</source>
+        <translation>Tỷ lệ nhát chèo</translation>
+    </message>
+    <message>
+        <source>Meters per Stroke</source>
+        <translation>Mét mỗi nhát chèo</translation>
+    </message>
+    <message>
+        <source>Drag Factor</source>
+        <translation>Hệ số cản</translation>
+    </message>
+    <message>
+        <source>(Concept2 PM5 only) Displays the drive time against the recovery time of the stroke. 1:2.0 means that the recovery took twice as long as the drive.</source>
+        <translation>(Chỉ Concept2 PM5) Hiển thị thời gian kéo so với thời gian hồi của nhát chèo. 1:2.0 nghĩa là thời gian hồi dài gấp đôi thời gian kéo.</translation>
+    </message>
+    <message>
+        <source>(Concept2 PM5 only) Displays how many meters one stroke takes you.</source>
+        <translation>(Chỉ Concept2 PM5) Hiển thị số mét đi được trong một nhát chèo.</translation>
+    </message>
+    <message>
+        <source>(Concept2 PM5 only) Displays the drag factor: the real resistance of the flywheel, which the damper lever changes.</source>
+        <translation>(Chỉ Concept2 PM5) Hiển thị hệ số cản (drag factor): lực cản thực của bánh đà, thay đổi bằng cần gạt damper.</translation>
     </message>
 </context>
 <context>

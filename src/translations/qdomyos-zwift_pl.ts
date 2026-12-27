@@ -5249,6 +5249,26 @@ i uruchom ponownie QZ</translation>
         <source>Avg %1 / %2 min</source>
         <translation>Śr. %1 / %2 min</translation>
     </message>
+    <message>
+        <source>Stroke Ratio</source>
+        <extracomment>Tile title (rower): time of the drive against time of the recovery, shown as 1:2.0</extracomment>
+        <translation>Proporcja pociągnięcia</translation>
+    </message>
+    <message>
+        <source>Meters per Stroke</source>
+        <extracomment>Tile title (rower): metres travelled in one stroke</extracomment>
+        <translation>Metry na pociągnięcie</translation>
+    </message>
+    <message>
+        <source>Drag Factor</source>
+        <extracomment>Tile title (rower): resistance of the flywheel as the Concept2 PM5 measures it, for example 112</extracomment>
+        <translation>Drag factor</translation>
+    </message>
+    <message>
+        <source>Target: %1</source>
+        <extracomment>Rowing, second line of the Stroke Ratio tile: the usual ratio of the drive to the recovery, %1 is 1:1.7–2.8</extracomment>
+        <translation>Cel: %1</translation>
+    </message>
 </context>
 <context>
     <name>main</name>
@@ -11218,6 +11238,30 @@ Domyślnie: A = -0.96, B = 1.33</translation>
     <message>
         <source>Treadmill only. Displays the speed needed to reach a target average by a chosen duration. Tap the tile to change either goal; it never controls the treadmill.</source>
         <translation>Tylko bieżnia. Pokazuje prędkość potrzebną do osiągnięcia docelowej średniej w wybranym czasie. Dotknij kafelka, aby zmienić cele; nie steruje on bieżnią.</translation>
+    </message>
+    <message>
+        <source>Stroke Ratio</source>
+        <translation>Proporcja pociągnięcia</translation>
+    </message>
+    <message>
+        <source>Meters per Stroke</source>
+        <translation>Metry na pociągnięcie</translation>
+    </message>
+    <message>
+        <source>Drag Factor</source>
+        <translation>Drag factor</translation>
+    </message>
+    <message>
+        <source>(Concept2 PM5 only) Displays the drive time against the recovery time of the stroke. 1:2.0 means that the recovery took twice as long as the drive.</source>
+        <translation>(Tylko Concept2 PM5) Wyświetla czas pociągnięcia względem czasu powrotu. 1:2.0 oznacza, że powrót trwał dwa razy dłużej niż pociągnięcie.</translation>
+    </message>
+    <message>
+        <source>(Concept2 PM5 only) Displays how many meters one stroke takes you.</source>
+        <translation>(Tylko Concept2 PM5) Wyświetla, ile metrów pokonujesz jednym pociągnięciem.</translation>
+    </message>
+    <message>
+        <source>(Concept2 PM5 only) Displays the drag factor: the real resistance of the flywheel, which the damper lever changes.</source>
+        <translation>(Tylko Concept2 PM5) Wyświetla drag factor: rzeczywisty opór koła zamachowego, który zmienia dźwignia przepustnicy.</translation>
     </message>
 </context>
 <context>

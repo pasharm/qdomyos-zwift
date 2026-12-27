@@ -58,6 +58,19 @@ metric rower::lastRequestedPower() { return RequestedPower; }
 metric rower::currentResistance() { return Resistance; }
 metric rower::currentStrokesCount() { return StrokesCount; }
 metric rower::currentStrokesLength() { return StrokesLength; }
+metric rower::currentStrokesRatio() { return StrokesRatio; }
+// A guide, not a norm: the coaches do not agree with each other. 1:2.5 at 18-20 strokes a minute, 1:2 at 22-24,
+// 1:1.5-1:2 at 26-28, 1:1.2-1:1.5 at 30-34, 1:1 from 36 (Ergmaniac); 1:2 at 20, 1:2.6 at 24, 1:1.4 at 36 (British
+// Rowing). The middle goes from 1:2.5 at 18 to 1:1 at 36, and the range around it holds all of them.
+rower::StrokesRatioRange rower::strokesRatioRange(double strokesPerMinute) {
+    const double middle = qBound(1.0, 2.5 - (strokesPerMinute - 18.0) / 12.0, 2.5);
+    StrokesRatioRange range;
+    range.low = middle - 0.4;
+    range.high = middle + 0.7;
+    return range;
+}
+metric rower::currentStrokesDistance() { return StrokesDistance; }
+metric rower::currentDragFactor() { return DragFactor; }
 uint8_t rower::fanSpeed() { return FanSpeed; }
 bool rower::connected() { return false; }
 uint16_t rower::watts() { return 0; }
@@ -87,6 +100,8 @@ QMap<QString, bluetoothdevice::WorkoutMetric> rower::workoutMetrics() {
     r.insert(QStringLiteral("pelotonresistance"), {&m_pelotonResistance, metric::RESUME_AVERAGE});
     r.insert(QStringLiteral("strokes"), {&StrokesCount, metric::RESUME_COUNTER});
     r.insert(QStringLiteral("strokeslength"), {&StrokesLength, metric::RESUME_AVERAGE});
+    r.insert(QStringLiteral("strokesratio"), {&StrokesRatio, metric::RESUME_AVERAGE});
+    r.insert(QStringLiteral("strokesdistance"), {&StrokesDistance, metric::RESUME_AVERAGE});
     return r;
 }
 
@@ -112,6 +127,10 @@ void rower::clearStats() {
     WeightLoss.clear(false);
     StrokesCount.clear(false);
     StrokesLength.clear(false);
+    StrokesRatio.clear(false);
+    m_strokesRatioRange = StrokesRatioRange();
+    StrokesDistance.clear(false);
+    DragFactor.clear(false);
 
     RequestedPelotonResistance.clear(false);
     RequestedResistance.clear(false);
@@ -152,6 +171,9 @@ void rower::setPaused(bool p) {
     RequestedPower.setPaused(p);
     StrokesCount.setPaused(p);
     StrokesLength.setPaused(p);
+    StrokesRatio.setPaused(p);
+    StrokesDistance.setPaused(p);
+    DragFactor.setPaused(p);
     WattKg.setPaused(p);
 
     for(int i=0; i<maxHeartZone(); i++) {
@@ -173,6 +195,9 @@ void rower::setLap() {
     WeightLoss.setLap(false);
     StrokesCount.setLap(false);
     StrokesLength.setLap(false);
+    StrokesRatio.setLap(false);
+    StrokesDistance.setLap(false);
+    DragFactor.setLap(false);
 
     RequestedPelotonResistance.setLap(false);
     RequestedResistance.setLap(false);

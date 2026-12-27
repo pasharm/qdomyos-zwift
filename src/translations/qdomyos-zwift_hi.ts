@@ -5184,6 +5184,26 @@ and restart QZ</source>
         <source>Avg %1 / %2 min</source>
         <translation>औसत %1 / %2 मिनट</translation>
     </message>
+    <message>
+        <source>Stroke Ratio</source>
+        <extracomment>Tile title (rower): time of the drive against time of the recovery, shown as 1:2.0</extracomment>
+        <translation>स्ट्रोक अनुपात</translation>
+    </message>
+    <message>
+        <source>Meters per Stroke</source>
+        <extracomment>Tile title (rower): metres travelled in one stroke</extracomment>
+        <translation>मीटर प्रति स्ट्रोक</translation>
+    </message>
+    <message>
+        <source>Drag Factor</source>
+        <extracomment>Tile title (rower): resistance of the flywheel as the Concept2 PM5 measures it, for example 112</extracomment>
+        <translation>ड्रैग फ़ैक्टर</translation>
+    </message>
+    <message>
+        <source>Target: %1</source>
+        <extracomment>Rowing, second line of the Stroke Ratio tile: the usual ratio of the drive to the recovery, %1 is 1:1.7–2.8</extracomment>
+        <translation>लक्ष्य: %1</translation>
+    </message>
 </context>
 <context>
     <name>main</name>
@@ -11048,6 +11068,30 @@ Default: A = -0.96, B = 1.33</source>
     <message>
         <source>Treadmill only. Displays the speed needed to reach a target average by a chosen duration. Tap the tile to change either goal; it never controls the treadmill.</source>
         <translation>केवल ट्रेडमिल के लिए। चुनी गई अवधि में लक्ष्य औसत तक पहुँचने के लिए आवश्यक गति दिखाता है। लक्ष्य बदलने के लिए टाइल पर टैप करें; यह ट्रेडमिल को नियंत्रित नहीं करता।</translation>
+    </message>
+    <message>
+        <source>Stroke Ratio</source>
+        <translation>स्ट्रोक अनुपात</translation>
+    </message>
+    <message>
+        <source>Meters per Stroke</source>
+        <translation>मीटर प्रति स्ट्रोक</translation>
+    </message>
+    <message>
+        <source>Drag Factor</source>
+        <translation>ड्रैग फ़ैक्टर</translation>
+    </message>
+    <message>
+        <source>(Concept2 PM5 only) Displays the drive time against the recovery time of the stroke. 1:2.0 means that the recovery took twice as long as the drive.</source>
+        <translation>(केवल Concept2 PM5) स्ट्रोक में खींचने के समय और वापसी के समय का अनुपात दिखाता है। 1:2.0 का मतलब है कि वापसी में खींचने से दोगुना समय लगा।</translation>
+    </message>
+    <message>
+        <source>(Concept2 PM5 only) Displays how many meters one stroke takes you.</source>
+        <translation>(केवल Concept2 PM5) दिखाता है कि एक स्ट्रोक में आप कितने मीटर आगे बढ़ते हैं।</translation>
+    </message>
+    <message>
+        <source>(Concept2 PM5 only) Displays the drag factor: the real resistance of the flywheel, which the damper lever changes.</source>
+        <translation>(केवल Concept2 PM5) ड्रैग फ़ैक्टर दिखाता है: फ़्लाईव्हील का वास्तविक प्रतिरोध, जो डैम्पर लीवर से बदलता है।</translation>
     </message>
 </context>
 <context>

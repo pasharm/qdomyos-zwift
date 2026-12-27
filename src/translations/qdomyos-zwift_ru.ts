@@ -5249,6 +5249,26 @@ and restart QZ</source>
         <source>Avg %1 / %2 min</source>
         <translation>Сред. %1 / %2 мин</translation>
     </message>
+    <message>
+        <source>Stroke Ratio</source>
+        <extracomment>Tile title (rower): time of the drive against time of the recovery, shown as 1:2.0</extracomment>
+        <translation>Гребок / отдых</translation>
+    </message>
+    <message>
+        <source>Meters per Stroke</source>
+        <extracomment>Tile title (rower): metres travelled in one stroke</extracomment>
+        <translation>Метров за гребок</translation>
+    </message>
+    <message>
+        <source>Drag Factor</source>
+        <extracomment>Tile title (rower): resistance of the flywheel as the Concept2 PM5 measures it, for example 112</extracomment>
+        <translation>Драг-фактор</translation>
+    </message>
+    <message>
+        <source>Target: %1</source>
+        <extracomment>Rowing, second line of the Stroke Ratio tile: the usual ratio of the drive to the recovery, %1 is 1:1.7–2.8</extracomment>
+        <translation>Цель: %1</translation>
+    </message>
 </context>
 <context>
     <name>main</name>
@@ -11222,6 +11242,30 @@ Default: A = -0.96, B = 1.33</source>
     <message>
         <source>Treadmill only. Displays the speed needed to reach a target average by a chosen duration. Tap the tile to change either goal; it never controls the treadmill.</source>
         <translation>Только беговая дорожка. Показывает скорость, необходимую для достижения целевой средней за выбранное время. Нажмите плитку для изменения целей; она не управляет дорожкой.</translation>
+    </message>
+    <message>
+        <source>Stroke Ratio</source>
+        <translation>Гребок / отдых</translation>
+    </message>
+    <message>
+        <source>Meters per Stroke</source>
+        <translation>Метров за гребок</translation>
+    </message>
+    <message>
+        <source>Drag Factor</source>
+        <translation>Драг-фактор</translation>
+    </message>
+    <message>
+        <source>(Concept2 PM5 only) Displays the drive time against the recovery time of the stroke. 1:2.0 means that the recovery took twice as long as the drive.</source>
+        <translation>(Только Concept2 PM5) Время гребка к времени отдыха. 1:2.0 – отдых был вдвое дольше гребка.</translation>
+    </message>
+    <message>
+        <source>(Concept2 PM5 only) Displays how many meters one stroke takes you.</source>
+        <translation>(Только Concept2 PM5) Сколько метров вы проходите за один гребок.</translation>
+    </message>
+    <message>
+        <source>(Concept2 PM5 only) Displays the drag factor: the real resistance of the flywheel, which the damper lever changes.</source>
+        <translation>(Только Concept2 PM5) Драг-фактор: настоящее сопротивление маховика, которое меняет рычаг демпфера.</translation>
     </message>
 </context>
 <context>

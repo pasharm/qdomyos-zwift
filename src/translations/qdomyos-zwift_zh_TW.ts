@@ -5199,6 +5199,26 @@ and restart QZ</source>
         <source>Avg %1 / %2 min</source>
         <translation>平均 %1 / %2 分鐘</translation>
     </message>
+    <message>
+        <source>Stroke Ratio</source>
+        <extracomment>Tile title (rower): time of the drive against time of the recovery, shown as 1:2.0</extracomment>
+        <translation>划槳節奏比</translation>
+    </message>
+    <message>
+        <source>Meters per Stroke</source>
+        <extracomment>Tile title (rower): metres travelled in one stroke</extracomment>
+        <translation>每槳公尺數</translation>
+    </message>
+    <message>
+        <source>Drag Factor</source>
+        <extracomment>Tile title (rower): resistance of the flywheel as the Concept2 PM5 measures it, for example 112</extracomment>
+        <translation>阻力係數</translation>
+    </message>
+    <message>
+        <source>Target: %1</source>
+        <extracomment>Rowing, second line of the Stroke Ratio tile: the usual ratio of the drive to the recovery, %1 is 1:1.7–2.8</extracomment>
+        <translation>目標：%1</translation>
+    </message>
 </context>
 <context>
     <name>main</name>
@@ -11122,6 +11142,30 @@ Stryd 感測器請使用：A = -0.96, B = 1.33
     <message>
         <source>Treadmill only. Displays the speed needed to reach a target average by a chosen duration. Tap the tile to change either goal; it never controls the treadmill.</source>
         <translation>僅適用於跑步機。顯示在選定時間內達到目標平均速度所需的速度。點按卡片可更改目標；此功能不會控制跑步機。</translation>
+    </message>
+    <message>
+        <source>Stroke Ratio</source>
+        <translation>划槳節奏比</translation>
+    </message>
+    <message>
+        <source>Meters per Stroke</source>
+        <translation>每槳公尺數</translation>
+    </message>
+    <message>
+        <source>Drag Factor</source>
+        <translation>阻力係數</translation>
+    </message>
+    <message>
+        <source>(Concept2 PM5 only) Displays the drive time against the recovery time of the stroke. 1:2.0 means that the recovery took twice as long as the drive.</source>
+        <translation>（僅限 Concept2 PM5）顯示拉槳時間與回槳時間之比。1:2.0 表示回槳時間是拉槳的兩倍。</translation>
+    </message>
+    <message>
+        <source>(Concept2 PM5 only) Displays how many meters one stroke takes you.</source>
+        <translation>（僅限 Concept2 PM5）顯示每划一槳前進的公尺數。</translation>
+    </message>
+    <message>
+        <source>(Concept2 PM5 only) Displays the drag factor: the real resistance of the flywheel, which the damper lever changes.</source>
+        <translation>（僅限 Concept2 PM5）顯示阻力係數 (drag factor)：飛輪的實際阻力，可用風門撥桿調節。</translation>
     </message>
 </context>
 <context>
