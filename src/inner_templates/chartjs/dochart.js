@@ -543,9 +543,10 @@ function process_arr(arr) {
         $('table[background]').attr('data-has-steps', 'true');
     else
         $('table[background]').removeAttr('data-has-steps');
-    // Stair climbers and jump ropes send no cadence (it was shown as "NaN rpm"): no cell and no empty chart
+    // Stair climbers and jump ropes send no cadence (it was shown as "NaN rpm"): an empty cell and no empty chart.
+    // Hidden by visibility: without the cell its neighbour would move to the left column, over the logo
     let has_cadence = arr.length === 0 || arr[arr.length - 1].cadence !== undefined;
-    $('.cadence_label, .summary_cadence_avg').css('display', has_cadence ? '' : 'none');
+    $('.cadence_label, .summary_cadence_avg').css('visibility', has_cadence ? '' : 'hidden');
     if (has_cadence)
         $('.summary_cadence_avg').text(Math.floor(cadence_avg) + ' ' + t('unit.rpm', 'rpm'));
     // Treadmills have elevation gain, not resistance; leave the other device summaries unchanged.

@@ -2604,7 +2604,9 @@ void homeform::resumeUnfinishedWorkout(const QString &equipmentName) {
         m_resumedDevice = dev;
         dev->setPaused(true);
         emit workoutEventStateChanged(bluetoothdevice::PAUSED);
-        // the buttons of the modern look: Resume and Stop
+        // the buttons of the modern look: Resume and Stop, with their own text at once
+        emit startTextChanged(startText());
+        emit startIconChanged(startIcon());
         emit workoutStateChanged();
     }
     if (unfinishedProgramGoesOn()) {

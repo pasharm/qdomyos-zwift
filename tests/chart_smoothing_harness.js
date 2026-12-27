@@ -32,7 +32,7 @@ function render() {
 }
 
 function jquery(selector) {
-    // $() of a selection is that selection: setSpoken() gets $('.resistance_label') wrapped
+    // $() of a selection is that selection: setSpoken() gets $('.summary_resistance_label') wrapped
     if (selector && selector.isStubSelection)
         return selector;
     const key = typeof selector === 'string' ? selector : '';
