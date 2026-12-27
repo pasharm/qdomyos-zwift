@@ -3757,41 +3757,28 @@ ScrollView {
                         onClicked: {settings.tile_preset_speed_6_label = presetSpeed6LabelTextField.displayText; toast.show(qsTr("Setting saved!")); }
                     }
                 }
-					 RowLayout {
+					 UiSettingsRow {
 					     Label {
+						      Layout.columnSpan: parent.stackedRow ? parent.columns : 1
 						      id: labelPresetSpeed6Color
 								text: qsTr("Color:")
 								wrapMode: window.ui.modern ? Text.WordWrap : window.labelWrap
 								Layout.fillWidth: true
-								horizontalAlignment: Text.AlignRight
+								horizontalAlignment: parent.stackedRow ? Text.AlignLeft : Text.AlignRight
 								}
-						  ColorDialog {
-						      id: colorPresetSpeed6
-								title: qsTr("Please choose a color")
-								onAccepted: {
-								    presetSpeed6ColorTextField.text = colorPresetSpeed6.color
-									}
-								onRejected: {
-
-                        }
-						  }
-						  SettingsTextField {
+						  ColorComboBox {
 						      id: presetSpeed6ColorTextField
-						      Accessible.name: presetSpeed6EnabledAccordion.title + ", " + labelPresetSpeed6Color.text + " " + text
+						      name: presetSpeed6EnabledAccordion.title + ", " + labelPresetSpeed6Color.text
 								savedText: settings.tile_preset_speed_6_color
 								Layout.fillHeight: false
 								Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
-								onActiveFocusChanged: if(this.focus) this.cursorPosition = this.text.length
-								onPressed: {
-                                    if(OS_VERSION !== "Android") colorPresetSpeed6.visible = true
-								}
 						  }
 						  UiButton {
 						      id: okPresetSpeed6ColorButton
 								text: qsTr("OK")
 								enabled: presetSpeed6ColorTextField.dirty
 								Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
-								onClicked: {settings.tile_preset_speed_6_color = presetSpeed6ColorTextField.displayText; toast.show(qsTr("Setting saved!")); }
+								onClicked: {settings.tile_preset_speed_6_color = presetSpeed6ColorTextField.value; toast.show(qsTr("Setting saved!")); }
 						  }
 					 }
             }
@@ -3883,41 +3870,28 @@ ScrollView {
                         onClicked: {settings.tile_preset_speed_7_label = presetSpeed7LabelTextField.displayText; toast.show(qsTr("Setting saved!")); }
                     }
                 }
-					 RowLayout {
+					 UiSettingsRow {
 					     Label {
+						      Layout.columnSpan: parent.stackedRow ? parent.columns : 1
 						      id: labelPresetSpeed7Color
 								text: qsTr("Color:")
 								wrapMode: window.ui.modern ? Text.WordWrap : window.labelWrap
 								Layout.fillWidth: true
-								horizontalAlignment: Text.AlignRight
+								horizontalAlignment: parent.stackedRow ? Text.AlignLeft : Text.AlignRight
 								}
-						  ColorDialog {
-						      id: colorPresetSpeed7
-								title: qsTr("Please choose a color")
-								onAccepted: {
-								    presetSpeed7ColorTextField.text = colorPresetSpeed7.color
-									}
-								onRejected: {
-
-                        }
-						  }
-						  SettingsTextField {
+						  ColorComboBox {
 						      id: presetSpeed7ColorTextField
-						      Accessible.name: presetSpeed7EnabledAccordion.title + ", " + labelPresetSpeed7Color.text + " " + text
+						      name: presetSpeed7EnabledAccordion.title + ", " + labelPresetSpeed7Color.text
 								savedText: settings.tile_preset_speed_7_color
 								Layout.fillHeight: false
 								Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
-								onActiveFocusChanged: if(this.focus) this.cursorPosition = this.text.length
-								onPressed: {
-                                    if(OS_VERSION !== "Android") colorPresetSpeed7.visible = true
-								}
 						  }
 						  UiButton {
 						      id: okPresetSpeed7ColorButton
 								text: qsTr("OK")
 								enabled: presetSpeed7ColorTextField.dirty
 								Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
-								onClicked: {settings.tile_preset_speed_7_color = presetSpeed7ColorTextField.displayText; toast.show(qsTr("Setting saved!")); }
+								onClicked: {settings.tile_preset_speed_7_color = presetSpeed7ColorTextField.value; toast.show(qsTr("Setting saved!")); }
 						  }
 					 }
             }
@@ -4009,41 +3983,28 @@ ScrollView {
                         onClicked: {settings.tile_preset_speed_8_label = presetSpeed8LabelTextField.displayText; toast.show(qsTr("Setting saved!")); }
                     }
                 }
-					 RowLayout {
+					 UiSettingsRow {
 					     Label {
+						      Layout.columnSpan: parent.stackedRow ? parent.columns : 1
 						      id: labelPresetSpeed8Color
 								text: qsTr("Color:")
 								wrapMode: window.ui.modern ? Text.WordWrap : window.labelWrap
 								Layout.fillWidth: true
-								horizontalAlignment: Text.AlignRight
+								horizontalAlignment: parent.stackedRow ? Text.AlignLeft : Text.AlignRight
 								}
-						  ColorDialog {
-						      id: colorPresetSpeed8
-								title: qsTr("Please choose a color")
-								onAccepted: {
-								    presetSpeed8ColorTextField.text = colorPresetSpeed8.color
-									}
-								onRejected: {
-
-                        }
-						  }
-						  SettingsTextField {
+						  ColorComboBox {
 						      id: presetSpeed8ColorTextField
-						      Accessible.name: presetSpeed8EnabledAccordion.title + ", " + labelPresetSpeed8Color.text + " " + text
+						      name: presetSpeed8EnabledAccordion.title + ", " + labelPresetSpeed8Color.text
 								savedText: settings.tile_preset_speed_8_color
 								Layout.fillHeight: false
 								Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
-								onActiveFocusChanged: if(this.focus) this.cursorPosition = this.text.length
-								onPressed: {
-                                    if(OS_VERSION !== "Android") colorPresetSpeed8.visible = true
-								}
 						  }
 						  UiButton {
 						      id: okPresetSpeed8ColorButton
 								text: qsTr("OK")
 								enabled: presetSpeed8ColorTextField.dirty
 								Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
-								onClicked: {settings.tile_preset_speed_8_color = presetSpeed8ColorTextField.displayText; toast.show(qsTr("Setting saved!")); }
+								onClicked: {settings.tile_preset_speed_8_color = presetSpeed8ColorTextField.value; toast.show(qsTr("Setting saved!")); }
 						  }
 					 }
             }
@@ -4135,41 +4096,28 @@ ScrollView {
                         onClicked: {settings.tile_preset_speed_9_label = presetSpeed9LabelTextField.displayText; toast.show(qsTr("Setting saved!")); }
                     }
                 }
-					 RowLayout {
+					 UiSettingsRow {
 					     Label {
+						      Layout.columnSpan: parent.stackedRow ? parent.columns : 1
 						      id: labelPresetSpeed9Color
 								text: qsTr("Color:")
 								wrapMode: window.ui.modern ? Text.WordWrap : window.labelWrap
 								Layout.fillWidth: true
-								horizontalAlignment: Text.AlignRight
+								horizontalAlignment: parent.stackedRow ? Text.AlignLeft : Text.AlignRight
 								}
-						  ColorDialog {
-						      id: colorPresetSpeed9
-								title: qsTr("Please choose a color")
-								onAccepted: {
-								    presetSpeed9ColorTextField.text = colorPresetSpeed9.color
-									}
-								onRejected: {
-
-                        }
-						  }
-						  SettingsTextField {
+						  ColorComboBox {
 						      id: presetSpeed9ColorTextField
-						      Accessible.name: presetSpeed9EnabledAccordion.title + ", " + labelPresetSpeed9Color.text + " " + text
+						      name: presetSpeed9EnabledAccordion.title + ", " + labelPresetSpeed9Color.text
 								savedText: settings.tile_preset_speed_9_color
 								Layout.fillHeight: false
 								Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
-								onActiveFocusChanged: if(this.focus) this.cursorPosition = this.text.length
-								onPressed: {
-                                    if(OS_VERSION !== "Android") colorPresetSpeed9.visible = true
-								}
 						  }
 						  UiButton {
 						      id: okPresetSpeed9ColorButton
 								text: qsTr("OK")
 								enabled: presetSpeed9ColorTextField.dirty
 								Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
-								onClicked: {settings.tile_preset_speed_9_color = presetSpeed9ColorTextField.displayText; toast.show(qsTr("Setting saved!")); }
+								onClicked: {settings.tile_preset_speed_9_color = presetSpeed9ColorTextField.value; toast.show(qsTr("Setting saved!")); }
 						  }
 					 }
             }
@@ -4261,41 +4209,28 @@ ScrollView {
                         onClicked: {settings.tile_preset_speed_10_label = presetSpeed10LabelTextField.displayText; toast.show(qsTr("Setting saved!")); }
                     }
                 }
-					 RowLayout {
+					 UiSettingsRow {
 					     Label {
+						      Layout.columnSpan: parent.stackedRow ? parent.columns : 1
 						      id: labelPresetSpeed10Color
 								text: qsTr("Color:")
 								wrapMode: window.ui.modern ? Text.WordWrap : window.labelWrap
 								Layout.fillWidth: true
-								horizontalAlignment: Text.AlignRight
+								horizontalAlignment: parent.stackedRow ? Text.AlignLeft : Text.AlignRight
 								}
-						  ColorDialog {
-						      id: colorPresetSpeed10
-								title: qsTr("Please choose a color")
-								onAccepted: {
-								    presetSpeed10ColorTextField.text = colorPresetSpeed10.color
-									}
-								onRejected: {
-
-                        }
-						  }
-						  SettingsTextField {
+						  ColorComboBox {
 						      id: presetSpeed10ColorTextField
-						      Accessible.name: presetSpeed10EnabledAccordion.title + ", " + labelPresetSpeed10Color.text + " " + text
+						      name: presetSpeed10EnabledAccordion.title + ", " + labelPresetSpeed10Color.text
 								savedText: settings.tile_preset_speed_10_color
 								Layout.fillHeight: false
 								Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
-								onActiveFocusChanged: if(this.focus) this.cursorPosition = this.text.length
-								onPressed: {
-                                    if(OS_VERSION !== "Android") colorPresetSpeed10.visible = true
-								}
 						  }
 						  UiButton {
 						      id: okPresetSpeed10ColorButton
 								text: qsTr("OK")
 								enabled: presetSpeed10ColorTextField.dirty
 								Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
-								onClicked: {settings.tile_preset_speed_10_color = presetSpeed10ColorTextField.displayText; toast.show(qsTr("Setting saved!")); }
+								onClicked: {settings.tile_preset_speed_10_color = presetSpeed10ColorTextField.value; toast.show(qsTr("Setting saved!")); }
 						  }
 					 }
             }
