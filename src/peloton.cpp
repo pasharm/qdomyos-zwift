@@ -23,6 +23,35 @@ static const QString kPelotonRedirectUri = QStringLiteral("https://www.qzfitness
 static constexpr quint16 kPelotonDesktopRelayPort = 18080;
 #endif
 
+QStringList peloton::spotifyTracksFromRide(const QJsonObject &ride) {
+    QStringList tracks;
+    const QJsonArray songs = ride.value(QStringLiteral("playlist")).toObject().value(QStringLiteral("songs")).toArray();
+    for (const QJsonValue &songValue : songs) {
+        const QJsonObject song = songValue.toObject();
+        const QString title = song.value(QStringLiteral("title")).toString().trimmed();
+        if (title.isEmpty()) {
+            continue;
+        }
+
+        QStringList artists;
+        const QJsonArray artistArray = song.value(QStringLiteral("artists")).toArray();
+        for (const QJsonValue &artistValue : artistArray) {
+            const QString artist = artistValue.toObject().value(QStringLiteral("artist_name")).toString().trimmed();
+            if (!artist.isEmpty()) {
+                artists.append(artist);
+            }
+        }
+
+        const QString artistText = artists.join(QStringLiteral(", "));
+        const QString searchText = artistText.isEmpty() ? title : title + QStringLiteral(" ") + artistText;
+        const QString spotifyUrl = QStringLiteral("https://open.spotify.com/search/") +
+                                   QString::fromUtf8(QUrl::toPercentEncoding(searchText));
+        tracks.append(artistText.isEmpty() ? QStringLiteral("%1: %2").arg(title, spotifyUrl)
+                                           : QStringLiteral("%1 - %2: %3").arg(title, artistText, spotifyUrl));
+    }
+    return tracks;
+}
+
 #define RAWHEADER request.setHeader(QNetworkRequest::ContentTypeHeader, QStringLiteral("application/json"));request.setHeader(QNetworkRequest::UserAgentHeader, QStringLiteral("qdomyos-zwift/") + QCoreApplication::applicationVersion());request.setRawHeader(QByteArray("Authorization"), QByteArray("Bearer ") + (tempAccessToken.isEmpty() ?  getPelotonTokenForUser(QZSettings::peloton_accesstoken, userId, QZSettings::default_peloton_accesstoken).toString().toUtf8() : tempAccessToken.toUtf8()));
 
 peloton::peloton(bluetooth *bl, QObject *parent) : QObject(parent) {
@@ -1144,6 +1173,7 @@ void peloton::ride_onfinish(QNetworkReply *reply) {
     QJsonParseError parseError;
     QJsonDocument document = QJsonDocument::fromJson(payload, &parseError);
     QJsonObject ride = document.object();
+    current_spotify_tracks = spotifyTracksFromRide(ride);
 
     // ride.pedaling_start_offset and instructor_cues[0].offset.start is
     // generally 60s for the intro, but let's ignore this since we assume
@@ -2307,9 +2337,7 @@ void peloton::performance_onfinish(QNetworkReply *reply) {
             if (metrics_ar.count() > 1 && !offset.isEmpty()) {
                 QJsonObject strokes_rate = metrics_ar.at(0).toObject();
                 QJsonObject pace_intensity = metrics_ar.at(1).toObject();
-                int peloton_rower_level =
-                    settings.value(QZSettings::peloton_rower_level, QZSettings::default_peloton_rower_level).toInt() -
-                    1;
+                int peloton_rower_level = qBound(1, settings.value(QZSettings::peloton_rower_level, QZSettings::default_peloton_rower_level).toInt(), 10) - 1;
                 double strokes_rate_lower = strokes_rate[QStringLiteral("lower")].toDouble();
                 double strokes_rate_upper = strokes_rate[QStringLiteral("upper")].toDouble();
                 int pace_intensity_lower = pace_intensity[QStringLiteral("lower")].toInt() + rower_pace_offset;
@@ -2329,14 +2357,12 @@ void peloton::performance_onfinish(QNetworkReply *reply) {
                 }
 
                 if (pace_intensity_lower >= 0 && pace_intensity_lower < 5) {
-                    r.average_speed =
-                        (rowerpaceToSpeed(rower_pace[pace_intensity_lower].levels[peloton_rower_level].fast_pace) +
-                         rowerpaceToSpeed(rower_pace[pace_intensity_lower].levels[peloton_rower_level].slow_pace)) /
-                        2.0;
-                    r.upper_speed =
-                        rowerpaceToSpeed(rower_pace[pace_intensity_lower].levels[peloton_rower_level].fast_pace);
-                    r.lower_speed =
-                        rowerpaceToSpeed(rower_pace[pace_intensity_lower].levels[peloton_rower_level].slow_pace);
+                    r.peloton_rower_intensity = pace_intensity_lower;
+                    r.peloton_rower_difficulty = !difficulty.toUpper().compare(QStringLiteral("LOWER")) ? -1 :
+                                                !difficulty.toUpper().compare(QStringLiteral("UPPER")) ? 1 : 0;
+                    applyRowingPace(r,
+                        rowerpaceToSpeed(rower_pace[pace_intensity_lower].levels[peloton_rower_level].slow_pace),
+                        rowerpaceToSpeed(rower_pace[pace_intensity_lower].levels[peloton_rower_level].fast_pace));
 
                     if (!difficulty.toUpper().compare(QStringLiteral("LOWER"))) {
                         r.pace_intensity = pace_intensity_lower;
@@ -2404,6 +2430,32 @@ void peloton::performance_onfinish(QNetworkReply *reply) {
     }
 
     timer->start(30s); // check for a status changed
+}
+
+int peloton::rowingLevelStep(int level, int delta) {
+    return qBound(1, qBound(1, level, 10) + delta, 10);
+}
+
+void peloton::applyRowingPace(trainrow &row, double slowSpeed, double fastSpeed) {
+    row.lower_speed = slowSpeed;
+    row.upper_speed = fastSpeed;
+    row.average_speed = (slowSpeed + fastSpeed) / 2.0;
+    row.speed = row.peloton_rower_difficulty < 0 ? slowSpeed :
+                row.peloton_rower_difficulty > 0 ? fastSpeed : row.average_speed;
+}
+
+bool peloton::updateRowingLevel(QList<trainrow> &rows, int level) {
+    const int index = qBound(1, level, 10) - 1;
+    bool changed = false;
+    for (trainrow &row : rows) {
+        const int intensity = row.peloton_rower_intensity;
+        if (intensity < 0 || intensity >= 5)
+            continue;
+        const auto &pace = rower_pace[intensity].levels[index];
+        applyRowingPace(row, rowerpaceToSpeed(pace.slow_pace), rowerpaceToSpeed(pace.fast_pace));
+        changed = true;
+    }
+    return changed;
 }
 
 double peloton::rowerpaceToSpeed(double pace) {
@@ -2840,7 +2892,7 @@ bool peloton::exchangeAuthorizationCode(const QString &code) {
         if (homeform::singleton()) {
             homeform::singleton()->setToastRequested(QObject::tr("Peloton Auth Failed!"));
         }
-        qDebug() << QStringLiteral("Got error") << reply->errorString().toStdString().c_str();
+        qDebug() << QStringLiteral("Got error") << qUtf8Printable(reply->errorString());
         return false;
     }
 
@@ -3065,7 +3117,7 @@ void peloton::peloton_refreshtoken() {
     // oops, no dice
     if (reply->error() != 0) {
         homeform::singleton()->setToastRequested(QObject::tr("Peloton Auth Failed!"));
-        qDebug() << QStringLiteral("Got error") << reply->errorString().toStdString().c_str();
+        qDebug() << QStringLiteral("Got error") << qUtf8Printable(reply->errorString());
         return;
     }
 

@@ -76,7 +76,8 @@ void moxy5sensor::characteristicChanged(const QLowEnergyCharacteristic &characte
         homeform::singleton()->setToastRequested(QObject::tr("Current SmO2: %1% Previous SmO2: %2% THb: %3 g/dL")
                                                      .arg(QString::number(m_currentSaturatedHemoglobin, 'f', 2),
                                                           QString::number(m_previousSaturatedHemoglobin, 'f', 2),
-                                                          QString::number(m_totalHemoglobinConcentration, 'f', 2)));
+                                                          QString::number(m_totalHemoglobinConcentration, 'f', 2)),
+                                                     QStringLiteral("moxy"));
     }
 }
 
@@ -217,6 +218,6 @@ void moxy5sensor::controllerStateChanged(QLowEnergyController::ControllerState s
     
     if (state == QLowEnergyController::UnconnectedState && m_control) {
         qDebug() << QStringLiteral("trying to connect back again...");
-        m_control->connectToDevice();
+        connectBackLater();
     }
 }
