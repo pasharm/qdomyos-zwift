@@ -98,6 +98,7 @@ SOURCES += \
         Devices/TestHrPidResistanceStep.cpp \
         Devices/TestTargetResistanceGears.cpp \
         Devices/TestPausePower.cpp \
+        Devices/TestWattKgAfterStop.cpp \
         Devices/TestRowerWorkoutCounters.cpp \
         Devices/TestTargetZoneStart.cpp \
         Devices/TestTargetZoneStep.cpp \
