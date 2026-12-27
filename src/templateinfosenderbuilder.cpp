@@ -152,6 +152,12 @@ void TemplateInfoSenderBuilder::stop() {
     }
 }
 
+void TemplateInfoSenderBuilder::deviceLost() {
+    // bluetooth::restart() deletes the machine right after this
+    updateTimer.stop();
+    device = nullptr;
+}
+
 TemplateInfoSenderBuilder *TemplateInfoSenderBuilder::getInstance(const QString &idInfo, const QStringList &folders,
                                                                   QObject *parent) {
     TemplateInfoSenderBuilder *instance = instanceMap.value(idInfo, nullptr);
