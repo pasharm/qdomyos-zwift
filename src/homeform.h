@@ -1479,6 +1479,8 @@ public:
     DataObject *forceCurveTile;
     QVariantMap m_forceCurve;
     bool m_tilesEdited = false;
+    // the rower whose first curve has put the tile on the page
+    QPointer<bluetoothdevice> m_forceCurveDevice;
     DataObject *strokesDistance;
     DataObject *dragFactor;
     DataObject *strokesCount;

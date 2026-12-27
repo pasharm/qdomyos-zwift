@@ -5032,7 +5032,10 @@ void homeform::forceCurveReceived() {
     if (dataList.contains(forceCurveTile) || dataList.isEmpty() ||
         !settings.value(QZSettings::tile_force_curve_enabled, QZSettings::default_tile_force_curve_enabled).toBool())
         return;
-    // the first curve of this rower
+    // the first curve of this rower; once, also when the tile finds no place (an order out of range)
+    if (m_forceCurveDevice == bluetoothManager->device())
+        return;
+    m_forceCurveDevice = bluetoothManager->device();
     emit tileAppears();
     sortTiles();
 }
@@ -5057,8 +5060,11 @@ void homeform::updateForceCurve() {
     QString goal = settings.value(QZSettings::tile_force_curve_goal, QZSettings::default_tile_force_curve_goal).toString();
     if (goal == QLatin1String("arch") && !archOffered)
         goal = QStringLiteral("best");
-    const int peak =
-        qBound(30, settings.value(QZSettings::tile_force_curve_peak, QZSettings::default_tile_force_curve_peak).toInt(), 60);
+    bool isNumber = false;
+    int peak =
+        settings.value(QZSettings::tile_force_curve_peak, QZSettings::default_tile_force_curve_peak).toInt(&isNumber);
+    if (!isNumber || peak < 30 || peak > 60)
+        peak = QZSettings::default_tile_force_curve_peak;
 
     ForceCurveHistory::Curve averageCurve, goalCurve;
     if (average == QLatin1String("last5"))
