@@ -10509,11 +10509,11 @@ void homeform::update() {
             metric strokesDistance = ((rower *)bluetoothManager->device())->currentStrokesDistance();
             this->strokesDistance->setValue(
                 strokesDistance.value() > 0 ? QString::number(strokesDistance.value(), 'f', 1) : noValue);
-            this->strokesDistance->setSecondLine(
-                strokesDistance.average() > 0
-                    ? QObject::tr("AVG: ") + QString::number(strokesDistance.average(), 'f', 1) + QObject::tr(" MAX: ") +
-                          QString::number(strokesDistance.max(), 'f', 1)
-                    : QString());
+            if (strokesDistance.average() > 0)
+                this->strokesDistance->setAverages(QString::number(strokesDistance.average(), 'f', 1),
+                                                   QString::number(strokesDistance.max(), 'f', 1));
+            else
+                this->strokesDistance->setSecondLine(QString());
             const double dragFactor = ((rower *)bluetoothManager->device())->currentDragFactor().value();
             this->dragFactor->setValue(dragFactor > 0 ? QString::number(dragFactor, 'f', 0) : noValue);
 
