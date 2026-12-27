@@ -56,6 +56,10 @@
         <source>Size</source>
         <translation>Méret</translation>
     </message>
+    <message>
+        <source>Show AVG and MAX</source>
+        <translation>ÁTL és MAX megjelenítése</translation>
+    </message>
 </context>
 <context>
     <name>ChartsEndWorkoutForm.ui</name>

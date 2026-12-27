@@ -56,6 +56,10 @@
         <source>Size</source>
         <translation>Velikost</translation>
     </message>
+    <message>
+        <source>Show AVG and MAX</source>
+        <translation>Zobrazit prům. a max.</translation>
+    </message>
 </context>
 <context>
     <name>ChartsEndWorkoutForm.ui</name>

@@ -56,6 +56,10 @@
         <source>Size</source>
         <translation>크기</translation>
     </message>
+    <message>
+        <source>Show AVG and MAX</source>
+        <translation>평균 및 최대 표시</translation>
+    </message>
 </context>
 <context>
     <name>ChartsEndWorkoutForm.ui</name>
