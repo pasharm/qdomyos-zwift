@@ -922,6 +922,7 @@ qfit.h \
 qmdnsengine_export.h \
 qzsettings.h \
 devices/renphobike/renphobike.h \
+devices/forcecurve.h \
 devices/rower.h \
 devices/schwinnic4bike/schwinnic4bike.h \
 screencapture.h \

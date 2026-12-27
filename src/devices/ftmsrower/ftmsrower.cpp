@@ -358,6 +358,13 @@ void ftmsrower::characteristicChanged(const QLowEnergyCharacteristic &characteri
 
     qDebug() << QStringLiteral(" << ") << characteristic.uuid() << " " << newValue.toHex(' ');
 
+    // Apart from parseConcept2Data(), which adds calories and a crank revolution for every packet: a stroke has about 5 of these
+    if (PM5 && characteristic.uuid() == QBluetoothUuid(QStringLiteral("ce06003d-43e5-11e4-916c-0800200c9a66"))) {
+        if (ForceCurve.add(newValue))
+            emit forceCurveChanged();
+        return;
+    }
+
     // Handle Concept2 PM5 characteristics as fallback when FTMS is not available
     if (PM5 && (characteristic.uuid() == QBluetoothUuid(QStringLiteral("ce060031-43e5-11e4-916c-0800200c9a66")) ||
                 characteristic.uuid() == QBluetoothUuid(QStringLiteral("ce060032-43e5-11e4-916c-0800200c9a66")) ||

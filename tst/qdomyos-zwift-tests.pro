@@ -120,6 +120,7 @@ SOURCES += \
         Devices/TestPausePower.cpp \
         Devices/TestWattKgAfterStop.cpp \
         Devices/TestRowerWorkoutCounters.cpp \
+        Devices/TestForceCurve.cpp \
         Devices/TestTargetZoneStart.cpp \
         Devices/TestTargetZoneStep.cpp \
         ToolTests/TestTemplateSenderDeviceLost.cpp \
