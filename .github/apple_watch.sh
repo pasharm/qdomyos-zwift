@@ -2,6 +2,7 @@
 # T-1322: builds only the watch app of QZ and saves its screens on two simulators.
 # $1 - checkout of cagnulein/qdomyos-zwift, $2 - folder for the frames
 set -o pipefail
+ROOT=$PWD
 OUT=$PWD/$2
 mkdir -p "$OUT"
 cd "$1/build-qdomyos-zwift-Qt_5_15_2_for_iOS-Debug" || exit 1
@@ -33,6 +34,7 @@ open(p, 'w').write(s)
 EOF
 [ $? = 0 ] || exit 1
 
+python3 "$ROOT/.github/drop_packages.py" qdomyoszwift.xcodeproj/project.pbxproj || exit 1
 xcodebuild -version
 xcodebuild -project qdomyoszwift.xcodeproj -target watchkit -configuration Debug -sdk watchsimulator \
   ARCHS=arm64 ONLY_ACTIVE_ARCH=NO CODE_SIGNING_ALLOWED=NO SYMROOT="$PWD/wbuild" build > "$OUT/xcodebuild.log" 2>&1
