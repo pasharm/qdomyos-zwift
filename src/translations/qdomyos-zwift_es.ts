@@ -1803,6 +1803,10 @@ Do you want to update QZ settings?</source>
         <translation>Cargar</translation>
     </message>
     <message>
+        <source>Selected</source>
+        <translation>Seleccionado</translation>
+    </message>
+    <message>
         <source>No saved settings</source>
         <translation>No hay configuraciones guardadas</translation>
     </message>
@@ -6173,6 +6177,10 @@ No: QZ turns on Without Wheel Diameter Protocol (Settings &gt; Bike Options &gt;
     <message>
         <source>Load</source>
         <translation>Cargar</translation>
+    </message>
+    <message>
+        <source>Selected</source>
+        <translation>Seleccionado</translation>
     </message>
     <message>
         <source>Profiles</source>

@@ -1787,6 +1787,10 @@ Kas soovite QZ sätteid värskendada?</translation>
         <translation>Laadi</translation>
     </message>
     <message>
+        <source>Selected</source>
+        <translation>Valitud</translation>
+    </message>
+    <message>
         <source>No saved settings</source>
         <translation>Salvestatud sätteid pole</translation>
     </message>
@@ -6104,6 +6108,10 @@ Ei: QZ lülitab sisse sätte „Ilma ratta läbimõõdu protokollita“ (Sätted
     <message>
         <source>Load</source>
         <translation>Laadi</translation>
+    </message>
+    <message>
+        <source>Selected</source>
+        <translation>Valitud</translation>
     </message>
     <message>
         <source>Profiles</source>

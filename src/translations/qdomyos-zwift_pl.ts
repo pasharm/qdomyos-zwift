@@ -1803,6 +1803,10 @@ Zaktualizować ustawienia QZ?</translation>
         <translation>Wczytaj</translation>
     </message>
     <message>
+        <source>Selected</source>
+        <translation>Wybrano</translation>
+    </message>
+    <message>
         <source>No saved settings</source>
         <translation>Brak zapisanych ustawień</translation>
     </message>
@@ -6158,6 +6162,10 @@ Zezwolić QZ na zmianę tej wartości?
     <message>
         <source>Load</source>
         <translation>Wczytaj</translation>
+    </message>
+    <message>
+        <source>Selected</source>
+        <translation>Wybrano</translation>
     </message>
     <message>
         <source>Profiles</source>

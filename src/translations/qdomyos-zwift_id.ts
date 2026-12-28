@@ -1795,6 +1795,10 @@ Perbarui pengaturan QZ?</translation>
         <translation>Muat</translation>
     </message>
     <message>
+        <source>Selected</source>
+        <translation>Dipilih</translation>
+    </message>
+    <message>
         <source>No saved settings</source>
         <translation>Tidak ada pengaturan tersimpan</translation>
     </message>
@@ -6114,6 +6118,10 @@ Jika memilih Tidak, QZ mengaktifkan Without Wheel Diameter Protocol (Pengaturan 
     <message>
         <source>Load</source>
         <translation>Muat</translation>
+    </message>
+    <message>
+        <source>Selected</source>
+        <translation>Dipilih</translation>
     </message>
 </context>
 <context>

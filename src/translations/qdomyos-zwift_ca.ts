@@ -1795,6 +1795,10 @@ Vols actualitzar la configuració de QZ?</translation>
         <translation>Carrega</translation>
     </message>
     <message>
+        <source>Selected</source>
+        <translation>Seleccionat</translation>
+    </message>
+    <message>
         <source>No saved settings</source>
         <translation>No hi ha configuracions desades</translation>
     </message>
@@ -6114,6 +6118,10 @@ Si tries No, QZ activa Protocol sense diàmetre de roda (Configuració &gt; Opci
     <message>
         <source>Load</source>
         <translation>Carrega</translation>
+    </message>
+    <message>
+        <source>Selected</source>
+        <translation>Seleccionat</translation>
     </message>
 </context>
 <context>

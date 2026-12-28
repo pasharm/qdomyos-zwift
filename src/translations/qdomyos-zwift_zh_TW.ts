@@ -1795,6 +1795,10 @@ Do you want to update QZ settings?</source>
         <translation>載入</translation>
     </message>
     <message>
+        <source>Selected</source>
+        <translation>已選取</translation>
+    </message>
+    <message>
         <source>No saved settings</source>
         <translation>沒有已儲存的設定</translation>
     </message>
@@ -6114,6 +6118,10 @@ No: QZ turns on Without Wheel Diameter Protocol (Settings &gt; Bike Options &gt;
     <message>
         <source>Load</source>
         <translation>載入</translation>
+    </message>
+    <message>
+        <source>Selected</source>
+        <translation>已選取</translation>
     </message>
 </context>
 <context>

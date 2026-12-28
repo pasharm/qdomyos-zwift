@@ -1803,6 +1803,10 @@ Wil je de QZ-instellingen bijwerken?</translation>
         <translation>Laden</translation>
     </message>
     <message>
+        <source>Selected</source>
+        <translation>Geselecteerd</translation>
+    </message>
+    <message>
         <source>No saved settings</source>
         <translation>Geen opgeslagen instellingen</translation>
     </message>
@@ -6161,6 +6165,10 @@ Mag QZ deze waarde wijzigen?
     <message>
         <source>Load</source>
         <translation>Laden</translation>
+    </message>
+    <message>
+        <source>Selected</source>
+        <translation>Geselecteerd</translation>
     </message>
     <message>
         <source>Profiles</source>

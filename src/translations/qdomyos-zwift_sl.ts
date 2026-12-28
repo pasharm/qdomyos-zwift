@@ -1787,6 +1787,10 @@ Ali želite posodobiti nastavitve QZ?</translation>
         <translation>Naloži</translation>
     </message>
     <message>
+        <source>Selected</source>
+        <translation>Izbrano</translation>
+    </message>
+    <message>
         <source>No saved settings</source>
         <translation>Ni shranjenih nastavitev</translation>
     </message>
@@ -6104,6 +6108,10 @@ Ne: QZ vklopi »Brez protokola premera kolesa« (Nastavitve &gt; Možnosti sobne
     <message>
         <source>Load</source>
         <translation>Naloži</translation>
+    </message>
+    <message>
+        <source>Selected</source>
+        <translation>Izbrano</translation>
     </message>
     <message>
         <source>Profiles</source>

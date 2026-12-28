@@ -1803,6 +1803,10 @@ QZの設定を更新しますか?</translation>
         <translation>読み込み</translation>
     </message>
     <message>
+        <source>Selected</source>
+        <translation>選択中</translation>
+    </message>
+    <message>
         <source>No saved settings</source>
         <translation>保存された設定はありません</translation>
     </message>
@@ -6170,6 +6174,10 @@ QZ がこの値を変更することを許可しますか？
     <message>
         <source>Load</source>
         <translation>読み込み</translation>
+    </message>
+    <message>
+        <source>Selected</source>
+        <translation>選択中</translation>
     </message>
     <message>
         <source>Profiles</source>
