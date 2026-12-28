@@ -1348,6 +1348,9 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
         }
 
         function isChanged(entry) {
+            // A new install gets an id of its own in the network, and Reset all must not take it away
+            if (entry.key === "dircon_id")
+                return false
             // A picker over one switch per model: changed when one of its switches is. Not by the
             // picked index - a switch on by default (nordictrack_10_treadmill) picks a model there
             if (entry.catalogKind === "virtual") {

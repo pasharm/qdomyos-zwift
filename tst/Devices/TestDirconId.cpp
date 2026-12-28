@@ -1,9 +1,12 @@
 #include <gtest/gtest.h>
 
 #include <QSet>
+#include <QTemporaryDir>
+#include <QUrl>
 
 #include "Tools/testsettings.h"
 #include "devices/dircon/dirconmanager.h"
+#include "homeform.h"
 #include "qzsettings.h"
 
 // Zwift tells the DIRCON devices of the network apart by the serial-number of their mDNS record: two QZ with the same
@@ -87,4 +90,40 @@ TEST_F(DirconIdTest, ANewProfileKeepsTheIdOfThePhone) {
 TEST_F(DirconIdTest, ANewProfileWithoutAnIdGetsTheDefault) {
     QZSettings::restoreAll();
     EXPECT_EQ(savedId(), QZSettings::default_dircon_id);
+}
+
+namespace {
+// Loads a profile file with this id over the saved one
+void loadProfileWithId(int id) {
+    QTemporaryDir folder;
+    const QString path = folder.filePath(QStringLiteral("profile.qzs"));
+    {
+        QSettings profile(path, QSettings::IniFormat);
+        profile.setValue(QZSettings::dircon_id, id);
+        profile.setValue(QZSettings::age, 41);
+    }
+    homeform::loadSettings(QUrl::fromLocalFile(path));
+}
+} // namespace
+
+TEST_F(DirconIdTest, ALoadedProfileKeepsTheIdOfThePhone) {
+    settings.qsettings.setValue(QZSettings::dircon_id, 1234);
+    settings.qsettings.sync();
+    loadProfileWithId(0);
+    EXPECT_EQ(savedId(), 1234);
+    loadProfileWithId(77);
+    EXPECT_EQ(savedId(), 1234);
+    EXPECT_EQ(QSettings().value(QZSettings::age).toInt(), 41); // the rest is loaded
+}
+
+TEST_F(DirconIdTest, ALoadedProfileKeepsASavedZero) {
+    settings.qsettings.setValue(QZSettings::dircon_id, 0);
+    settings.qsettings.sync();
+    loadProfileWithId(77);
+    EXPECT_EQ(savedId(), 0);
+}
+
+TEST_F(DirconIdTest, ALoadedProfileGivesItsIdToAPhoneWithoutOne) {
+    loadProfileWithId(77);
+    EXPECT_EQ(savedId(), 77);
 }

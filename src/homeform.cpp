@@ -16108,7 +16108,12 @@ void homeform::loadSettings(const QUrl &filename) {
     QSettings settings;
     QSettings settings2Load(settingsFile, QSettings::IniFormat);
     auto settings2LoadAllKeys = settings2Load.allKeys();
+    // The id tells this phone from another QZ in the network (DirconManager::chooseIdForNewInstall): a profile of
+    // another phone, or one saved before this phone had an id, must not replace it. A saved 0 stays as well
+    const bool hasDirconId = settings.contains(QZSettings::dircon_id);
     for (const QString &s : qAsConst(settings2LoadAllKeys)) {
+        if (hasDirconId && s == QZSettings::dircon_id)
+            continue;
         if (!s.contains(QZSettings::cryptoKeySettingsProfiles)) {
             // peloton refresh token must not be changed because it has one refresh token for peloton user saved locally on the device
             if(!s.contains(QStringLiteral("peloton_refreshtoken"))) {
