@@ -66,3 +66,22 @@ jobs:
           name: wear-shots-${{ matrix.name }}
           path: out
           if-no-files-found: error
+
+  apple-watch:
+    runs-on: macos-26
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: cagnulein/qdomyos-zwift
+          path: qz
+          sparse-checkout: |
+            build-qdomyos-zwift-Qt_5_15_2_for_iOS-Debug
+            src/ios
+      - run: bash .github/apple_watch.sh qz out
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: apple-watch
+          path: out

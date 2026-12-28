@@ -46,13 +46,29 @@ EOF
   adb shell input tap $xy
 }
 
-launch() { adb shell am start -W -n $PKG/.MainActivity | grep -E "Status|TotalTime"; }
+# starts the app and waits until it, or a permission question, is on top
+launch() {
+  adb shell am start -W -n $PKG/.MainActivity | grep -E "Status|TotalTime"
+  local i
+  for i in $(seq 1 40); do
+    adb shell dumpsys window | grep mCurrentFocus | grep -qE "$PKG|permissioncontroller" && { echo "on top after $i"; return 0; }
+    sleep 1
+  done
+  echo "!! the app did not come to the top"
+}
 
 service() { echo "service: $(adb shell dumpsys activity services $PKG | grep -c 'ServiceRecord.*HeartRateService') running"; }
 
 adb logcat -c
 echo "size $(adb shell wm size), density $(adb shell wm density), Android $(adb shell getprop ro.build.version.release)"
-adb shell svc power stayon true
+adb shell dumpsys battery unplug
+adb shell input keyevent KEYCODE_WAKEUP
+for i in $(seq 1 60); do
+  adb shell dumpsys window | grep mCurrentFocus | grep -q TrayInit || break
+  sleep 2
+done
+adb shell input keyevent KEYCODE_HOME
+sleep 3
 adb shell settings put system screen_off_timeout 600000
 
 echo "=== first run, nothing granted"
@@ -135,7 +151,6 @@ adb shell settings put system font_scale 1.0
 
 echo "=== ambient"
 adb shell am force-stop $PKG
-adb shell svc power stayon false
 adb shell settings put global ambient_enabled 1
 adb shell settings put secure doze_always_on 1
 launch
