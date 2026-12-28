@@ -517,6 +517,10 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Selected</source>
+        <translation>Selecionado</translation>
+    </message>
+    <message>
         <source>No GPX files here</source>
         <translation type="unfinished"></translation>
     </message>

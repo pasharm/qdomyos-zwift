@@ -505,6 +505,10 @@
         <translation>Odpri</translation>
     </message>
     <message>
+        <source>Selected</source>
+        <translation>Izbrano</translation>
+    </message>
+    <message>
         <source>No GPX files here</source>
         <translation>Tukaj ni datotek GPX</translation>
     </message>

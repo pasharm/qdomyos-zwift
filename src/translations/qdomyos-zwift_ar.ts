@@ -517,6 +517,10 @@
         <translation>فتح</translation>
     </message>
     <message>
+        <source>Selected</source>
+        <translation>محدد</translation>
+    </message>
+    <message>
         <source>No GPX files here</source>
         <translation>لا توجد ملفات GPX هنا</translation>
     </message>
