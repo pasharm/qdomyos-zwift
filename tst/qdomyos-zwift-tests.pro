@@ -122,6 +122,7 @@ SOURCES += \
         Devices/TestRowerWorkoutCounters.cpp \
         Devices/TestForceCurve.cpp \
         Devices/TestForceCurveHistory.cpp \
+        Devices/TestConcept2SkiErgStrokes.cpp \
         Devices/TestTargetZoneStart.cpp \
         Devices/TestTargetZoneStep.cpp \
         ToolTests/TestTemplateSenderDeviceLost.cpp \

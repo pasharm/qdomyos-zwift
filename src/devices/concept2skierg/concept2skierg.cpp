@@ -137,6 +137,38 @@ double concept2skierg::distanceKm(const QByteArray &packet) {
     return distance_dm / 10000.0;
 }
 
+void concept2skierg::parseDragFactor(const QByteArray &packet) {
+    // Byte 19: 0 until the flywheel has been measured
+    if (packet.length() >= 20 && (uint8_t)packet.at(19) > 0) {
+        DragFactor = (uint8_t)packet.at(19);
+    }
+}
+
+// The same data as ce060035 of the rower (ftmsrower::parseConcept2Data()): the first byte is the number of the
+// packet, and there is no work per stroke, so the stroke count is in bytes 17-18. No range for the ratio: the one
+// of the rower does not fit the SkiErg.
+void concept2skierg::parseStrokeData(const QByteArray &packet) {
+    if (packet.length() < 19 || packet == lastStrokeData) {
+        return;
+    }
+    // The PM5 of a rower sends every stroke twice, with the same stroke count: at the end of the drive, still with
+    // the recovery of the stroke before, and at the end of the recovery, with its own one. There is no log of a
+    // SkiErg yet: if it sends a stroke once, the ratio stays unknown
+    if (packet.mid(17, 2) != lastStrokeData.mid(17, 2)) {
+        // Bytes 11-12: distance of the stroke (little endian) in 0.01 m
+        const uint16_t strokeDistance = ((uint8_t)packet.at(12) << 8) | (uint8_t)packet.at(11);
+        if (strokeDistance > 0) {
+            StrokesDistance = strokeDistance * 0.01;
+        }
+    } else {
+        // Byte 8: drive time, bytes 9-10: recovery time (little endian), both in 0.01 s
+        const uint8_t driveTime = (uint8_t)packet.at(8);
+        const uint16_t recoveryTime = ((uint8_t)packet.at(10) << 8) | (uint8_t)packet.at(9);
+        StrokesRatio = driveTime > 0 && recoveryTime > 0 ? (double)recoveryTime / (double)driveTime : 0;
+    }
+    lastStrokeData = packet;
+}
+
 void concept2skierg::characteristicChanged(const QLowEnergyCharacteristic &characteristic, const QByteArray &newValue) {
     QDateTime now = QDateTime::currentDateTime();
 
@@ -173,6 +205,7 @@ void concept2skierg::characteristicChanged(const QLowEnergyCharacteristic &chara
                 }
                 uint8_t drag_factor = newValue.at(19);
                 Resistance = drag_factor;
+                parseDragFactor(newValue);
             }
             break;
         case 0x32:
@@ -213,6 +246,7 @@ void concept2skierg::characteristicChanged(const QLowEnergyCharacteristic &chara
             break;
         case 0x35:
             qDebug() << "35";
+            parseStrokeData(newValue);
             if (newValue.length() >= 19) {
                 uint16_t stroke_count =
                     (((uint16_t)((uint16_t)newValue.at(18)) << 8) | (uint16_t)((uint8_t)newValue.at(17)));

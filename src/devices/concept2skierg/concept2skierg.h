@@ -41,6 +41,11 @@ class concept2skierg : public rower {
     // From a 0x31 packet of ce060080, at least 7 bytes long: bytes 4-6, little endian, in 0.1 m
     static double distanceKm(const QByteArray &packet);
 
+  protected:
+    // the packets 0x31 and 0x35 of ce060080, with their first byte
+    void parseDragFactor(const QByteArray &packet);
+    void parseStrokeData(const QByteArray &packet);
+
   private:
     void writeCharacteristic(uint8_t *data, uint8_t data_len, const QString &info, bool disable_log = false,
                              bool wait_for_response = false);
@@ -56,6 +61,7 @@ class concept2skierg : public rower {
 
     uint8_t sec1Update = 0;
     QByteArray lastPacket;
+    QByteArray lastStrokeData;
     QDateTime lastRefreshCharacteristicChanged = QDateTime::currentDateTime();
     uint8_t firstStateChanged = 0;
 
