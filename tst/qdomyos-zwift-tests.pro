@@ -125,6 +125,7 @@ SOURCES += \
         Devices/TestTargetZoneStart.cpp \
         Devices/TestTargetZoneStep.cpp \
         ToolTests/TestTemplateSenderDeviceLost.cpp \
+        Devices/TestConcept2SkiErgDistance.cpp \
         VirtualRowerCadenceTest.cpp \
         main.cpp
 
