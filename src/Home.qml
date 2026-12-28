@@ -1001,8 +1001,8 @@ HomeForm {
             rootItem.accessibilityFocus(chartPanel.item.heading)
     }
     // Close and Android Back: a screen reader goes back to the button that opened the panel. The page may have been
-    // scrolled away from its tile meanwhile: the tile comes back first, as VoiceOver does not stand on a button off the
-    // page, and the button of a tile far from it is hidden. Only for a screen reader, others stay where they scrolled to
+    // scrolled away from its tile meanwhile: the tile comes back first, as the button of a tile far from the page is
+    // hidden. Only for TalkBack (VoiceOver comes with its branch), others stay where they scrolled to
     function closeChartPanel() {
         var tile = chartPanelTile
         chartPanelTile = null
