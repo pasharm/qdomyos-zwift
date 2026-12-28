@@ -28,6 +28,9 @@ Flickable {
     contentHeight: content.height + 24
     flickableDirection: Flickable.AutoFlickIfNeeded
     ScrollIndicator.vertical: ScrollIndicator {}
+    // Android: a node of its own, so TalkBack scrolls the page to the rows below the screen, as the tiles of Home.qml
+    Accessible.role: Accessible.Pane
+    Accessible.ignored: Qt.platform.os !== "android"
 
     StackView.onActivating: {
         // left visible by the settings page a row opened
