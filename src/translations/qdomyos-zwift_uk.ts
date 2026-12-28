@@ -594,6 +594,10 @@
         <translation>Відкрити</translation>
     </message>
     <message>
+        <source>Selected</source>
+        <translation>Вибрано</translation>
+    </message>
+    <message>
         <source>No GPX files here</source>
         <translation>Тут немає GPX-файлів</translation>
     </message>

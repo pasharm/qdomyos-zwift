@@ -594,6 +594,10 @@
         <translation>Åbn</translation>
     </message>
     <message>
+        <source>Selected</source>
+        <translation>Valgt</translation>
+    </message>
+    <message>
         <source>No GPX files here</source>
         <translation>Ingen GPX-filer her</translation>
     </message>
