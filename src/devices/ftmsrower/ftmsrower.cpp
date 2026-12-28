@@ -295,6 +295,10 @@ void ftmsrower::parseConcept2Data(const QBluetoothUuid &uuid, const QByteArray &
                     if (driveTime > 0 && recoveryTime > 0) {
                         StrokesRatio = (double)recoveryTime / (double)driveTime;
                         m_strokesRatioRange = strokesRatioRange(6000.0 / (driveTime + recoveryTime));
+                    } else {
+                        // No drive time: the first stroke, and every stroke while the monitor shows its drag factor
+                        StrokesRatio = 0;
+                        m_strokesRatioRange = StrokesRatioRange();
                     }
                 }
                 pm5LastStrokeData = newValue;
