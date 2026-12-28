@@ -1880,6 +1880,10 @@ Vill du uppdatera QZ-inställningarna?</translation>
         <translation>Läs in</translation>
     </message>
     <message>
+        <source>Selected</source>
+        <translation>Vald</translation>
+    </message>
+    <message>
         <source>No saved settings</source>
         <translation>Inga sparade inställningar</translation>
     </message>
@@ -6337,6 +6341,10 @@ Open the permission screen?</source>
     <message>
         <source>Load</source>
         <translation>Läs in</translation>
+    </message>
+    <message>
+        <source>Selected</source>
+        <translation>Vald</translation>
     </message>
     <message>
         <source>Profiles</source>

@@ -1880,6 +1880,10 @@ Szeretné frissíteni a QZ beállításait?</translation>
         <translation>Betöltés</translation>
     </message>
     <message>
+        <source>Selected</source>
+        <translation>Kiválasztva</translation>
+    </message>
+    <message>
         <source>No saved settings</source>
         <translation>Nincs mentett beállítás</translation>
     </message>
@@ -6337,6 +6341,10 @@ Megnyitja az engedély képernyőjét?</translation>
     <message>
         <source>Load</source>
         <translation>Betöltés</translation>
+    </message>
+    <message>
+        <source>Selected</source>
+        <translation>Kiválasztva</translation>
     </message>
     <message>
         <source>Profiles</source>

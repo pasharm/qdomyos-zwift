@@ -1880,6 +1880,10 @@ Vil du oppdatere QZ-innstillingene?</translation>
         <translation>Last inn</translation>
     </message>
     <message>
+        <source>Selected</source>
+        <translation>Valgt</translation>
+    </message>
+    <message>
         <source>No saved settings</source>
         <translation>Ingen lagrede innstillinger</translation>
     </message>
@@ -6337,6 +6341,10 @@ Vil du åpne skjermen for tillatelsen?</translation>
     <message>
         <source>Load</source>
         <translation>Last inn</translation>
+    </message>
+    <message>
+        <source>Selected</source>
+        <translation>Valgt</translation>
     </message>
     <message>
         <source>Profiles</source>

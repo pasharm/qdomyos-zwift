@@ -1888,6 +1888,10 @@ Perbarui pengaturan QZ?</translation>
         <translation>Muat</translation>
     </message>
     <message>
+        <source>Selected</source>
+        <translation>Dipilih</translation>
+    </message>
+    <message>
         <source>No saved settings</source>
         <translation>Tidak ada pengaturan tersimpan</translation>
     </message>
@@ -6306,6 +6310,10 @@ Buka layar izin?</translation>
     <message>
         <source>Load</source>
         <translation>Muat</translation>
+    </message>
+    <message>
+        <source>Selected</source>
+        <translation>Dipilih</translation>
     </message>
 </context>
 <context>

@@ -1896,6 +1896,10 @@ Wil je de QZ-instellingen bijwerken?</translation>
         <translation>Laden</translation>
     </message>
     <message>
+        <source>Selected</source>
+        <translation>Geselecteerd</translation>
+    </message>
+    <message>
         <source>No saved settings</source>
         <translation>Geen opgeslagen instellingen</translation>
     </message>
@@ -6353,6 +6357,10 @@ Het scherm met de toestemming openen?</translation>
     <message>
         <source>Load</source>
         <translation>Laden</translation>
+    </message>
+    <message>
+        <source>Selected</source>
+        <translation>Geselecteerd</translation>
     </message>
     <message>
         <source>Profiles</source>

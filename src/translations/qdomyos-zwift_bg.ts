@@ -1880,6 +1880,10 @@ Do you want to update QZ settings?</source>
         <translation>Зареди</translation>
     </message>
     <message>
+        <source>Selected</source>
+        <translation>Избрано</translation>
+    </message>
+    <message>
         <source>No saved settings</source>
         <translation>Няма запазени настройки</translation>
     </message>
@@ -6296,6 +6300,10 @@ Open the permission screen?</source>
     <message>
         <source>Load</source>
         <translation>Зареди</translation>
+    </message>
+    <message>
+        <source>Selected</source>
+        <translation>Избрано</translation>
     </message>
     <message>
         <source>Profiles</source>

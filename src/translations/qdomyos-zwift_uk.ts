@@ -1896,6 +1896,10 @@ Do you want to update QZ settings?</source>
         <translation>Завантажити</translation>
     </message>
     <message>
+        <source>Selected</source>
+        <translation>Вибрано</translation>
+    </message>
+    <message>
         <source>No saved settings</source>
         <translation>Немає збережених налаштувань</translation>
     </message>
@@ -6357,6 +6361,10 @@ Open the permission screen?</source>
     <message>
         <source>Load</source>
         <translation>Завантажити</translation>
+    </message>
+    <message>
+        <source>Selected</source>
+        <translation>Вибрано</translation>
     </message>
     <message>
         <source>Profiles</source>

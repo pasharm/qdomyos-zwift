@@ -1896,6 +1896,10 @@ QZ ayarları güncellensin mi?</translation>
         <translation>Yükle</translation>
     </message>
     <message>
+        <source>Selected</source>
+        <translation>Seçili</translation>
+    </message>
+    <message>
         <source>No saved settings</source>
         <translation>Kayıtlı ayar yok</translation>
     </message>
@@ -6353,6 +6357,10 @@ Open the permission screen?</source>
     <message>
         <source>Load</source>
         <translation>Yükle</translation>
+    </message>
+    <message>
+        <source>Selected</source>
+        <translation>Seçili</translation>
     </message>
     <message>
         <source>Profiles</source>

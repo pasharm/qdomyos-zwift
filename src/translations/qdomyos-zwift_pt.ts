@@ -1896,6 +1896,10 @@ Deseja atualizar as configurações do QZ?</translation>
         <translation>Carregar</translation>
     </message>
     <message>
+        <source>Selected</source>
+        <translation>Selecionado</translation>
+    </message>
+    <message>
         <source>No saved settings</source>
         <translation>Nenhuma configuração salva</translation>
     </message>
@@ -6362,6 +6366,10 @@ Abrir o ecrã da autorização?</translation>
     <message>
         <source>Load</source>
         <translation>Carregar</translation>
+    </message>
+    <message>
+        <source>Selected</source>
+        <translation>Selecionado</translation>
     </message>
     <message>
         <source>Profiles</source>

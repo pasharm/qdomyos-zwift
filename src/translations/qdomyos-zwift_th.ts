@@ -1888,6 +1888,10 @@ Do you want to update QZ settings?</source>
         <translation>โหลด</translation>
     </message>
     <message>
+        <source>Selected</source>
+        <translation>เลือกแล้ว</translation>
+    </message>
+    <message>
         <source>No saved settings</source>
         <translation>ไม่มีการตั้งค่าที่​บันทึกไว้</translation>
     </message>
@@ -6306,6 +6310,10 @@ Open the permission screen?</source>
     <message>
         <source>Load</source>
         <translation>โหลด</translation>
+    </message>
+    <message>
+        <source>Selected</source>
+        <translation>เลือกแล้ว</translation>
     </message>
 </context>
 <context>

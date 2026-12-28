@@ -1877,6 +1877,10 @@ Do you want to update QZ settings?</source>
         <translation>טען</translation>
     </message>
     <message>
+        <source>Selected</source>
+        <translation>נבחר</translation>
+    </message>
+    <message>
         <source>No saved settings</source>
         <translation>אין הגדרות שמורות</translation>
     </message>
@@ -6220,6 +6224,10 @@ Open the permission screen?</source>
     <message>
         <source>Load</source>
         <translation>טען</translation>
+    </message>
+    <message>
+        <source>Selected</source>
+        <translation>נבחר</translation>
     </message>
 </context>
 <context>

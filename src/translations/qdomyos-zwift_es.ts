@@ -1896,6 +1896,10 @@ Do you want to update QZ settings?</source>
         <translation>Cargar</translation>
     </message>
     <message>
+        <source>Selected</source>
+        <translation>Seleccionado</translation>
+    </message>
+    <message>
         <source>No saved settings</source>
         <translation>No hay configuraciones guardadas</translation>
     </message>
@@ -6365,6 +6369,10 @@ Open the permission screen?</source>
     <message>
         <source>Load</source>
         <translation>Cargar</translation>
+    </message>
+    <message>
+        <source>Selected</source>
+        <translation>Seleccionado</translation>
     </message>
     <message>
         <source>Profiles</source>

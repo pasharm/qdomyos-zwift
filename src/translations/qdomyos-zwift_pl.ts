@@ -1896,6 +1896,10 @@ Zaktualizować ustawienia QZ?</translation>
         <translation>Wczytaj</translation>
     </message>
     <message>
+        <source>Selected</source>
+        <translation>Wybrano</translation>
+    </message>
+    <message>
         <source>No saved settings</source>
         <translation>Brak zapisanych ustawień</translation>
     </message>
@@ -6350,6 +6354,10 @@ Otworzyć ekran uprawnienia?</translation>
     <message>
         <source>Load</source>
         <translation>Wczytaj</translation>
+    </message>
+    <message>
+        <source>Selected</source>
+        <translation>Wybrano</translation>
     </message>
     <message>
         <source>Profiles</source>

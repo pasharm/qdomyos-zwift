@@ -1880,6 +1880,10 @@ Ali želite posodobiti nastavitve QZ?</translation>
         <translation>Naloži</translation>
     </message>
     <message>
+        <source>Selected</source>
+        <translation>Izbrano</translation>
+    </message>
+    <message>
         <source>No saved settings</source>
         <translation>Ni shranjenih nastavitev</translation>
     </message>
@@ -6296,6 +6300,10 @@ Ali želite odpreti zaslon z dovoljenjem?</translation>
     <message>
         <source>Load</source>
         <translation>Naloži</translation>
+    </message>
+    <message>
+        <source>Selected</source>
+        <translation>Izbrano</translation>
     </message>
     <message>
         <source>Profiles</source>

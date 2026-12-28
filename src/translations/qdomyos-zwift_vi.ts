@@ -1888,6 +1888,10 @@ Bạn có muốn cập nhật cài đặt QZ không?</translation>
         <translation>Tải</translation>
     </message>
     <message>
+        <source>Selected</source>
+        <translation>Đã chọn</translation>
+    </message>
+    <message>
         <source>No saved settings</source>
         <translation>Không có cài đặt đã lưu</translation>
     </message>
@@ -6306,6 +6310,10 @@ Mở màn hình cấp quyền?</translation>
     <message>
         <source>Load</source>
         <translation>Tải</translation>
+    </message>
+    <message>
+        <source>Selected</source>
+        <translation>Đã chọn</translation>
     </message>
 </context>
 <context>

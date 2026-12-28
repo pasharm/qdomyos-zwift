@@ -1888,6 +1888,10 @@ Haluatko päivittää QZ:n asetukset?</translation>
         <translation>Lataa</translation>
     </message>
     <message>
+        <source>Selected</source>
+        <translation>Valittu</translation>
+    </message>
+    <message>
         <source>No saved settings</source>
         <translation>Ei tallennettuja asetuksia</translation>
     </message>
@@ -6306,6 +6310,10 @@ Avataanko käyttöoikeusnäyttö?</translation>
     <message>
         <source>Load</source>
         <translation>Lataa</translation>
+    </message>
+    <message>
+        <source>Selected</source>
+        <translation>Valittu</translation>
     </message>
 </context>
 <context>
