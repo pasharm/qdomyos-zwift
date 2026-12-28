@@ -4538,11 +4538,11 @@ Nasledujúce otázky prispôsobia QZ vášmu zariadeniu a cieľom.</translation>
     </message>
     <message>
         <source>Nav Left</source>
-        <translation>Navigácia doľava</translation>
+        <translation>Nav. vľavo</translation>
     </message>
     <message>
         <source>Nav Right</source>
-        <translation>Navigácia doprava</translation>
+        <translation>Nav. vpravo</translation>
     </message>
     <message>
         <source>Cruise</source>
@@ -8872,6 +8872,14 @@ Zadajte ho nižšie:</translation>
         <translation>Rýchlosť</translation>
     </message>
     <message>
+        <source>Save workout when treadmill stops</source>
+        <translation>Uložiť tréning pri zastavení pásu</translation>
+    </message>
+    <message>
+        <source>Finish and save the QZ workout when a compatible FTMS treadmill reports a Stop from its console. Pause does not finish the workout. Default is off.</source>
+        <translation>Ukončí a uloží tréning v QZ, keď kompatibilný bežecký pás FTMS ohlási zastavenie (Stop) zo svojej konzoly. Pauza tréning neukončí. Predvolené: vypnuté.</translation>
+    </message>
+    <message>
         <source>Echelon Options</source>
         <translation>Možnosti Echelon</translation>
     </message>
@@ -9117,7 +9125,7 @@ Zadajte ho nižšie:</translation>
     </message>
     <message>
         <source>Only for the legacy DKN TC174 rower. Set FTMS Bike and FTMS Rower to Disabled and restart QZ. Diagnostic read-only support.</source>
-        <translation>Iba pre starší veslársky trenažér DKN TC174. Nastavte Bicykel FTMS a Veslársky trenažér FTMS na Vypnuté a reštartujte QZ. Diagnostická podpora iba na čítanie.</translation>
+        <translation>Iba pre starší veslársky trenažér DKN TC174. Nastavte „Bicykel FTMS“ a „Veslársky trenažér FTMS“ na „Vypnuté“ a reštartujte QZ. Diagnostická podpora iba na čítanie.</translation>
     </message>
     <message>
         <source>PM3, PM4 Options</source>
@@ -11593,7 +11601,7 @@ Predvolené: A = -0.96, B = 1.33</translation>
     </message>
     <message>
         <source>order index:</source>
-        <translation>Index poradia:</translation>
+        <translation type="vanished">Index poradia:</translation>
     </message>
     <message>
         <source>Force Curve</source>

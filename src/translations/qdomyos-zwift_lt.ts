@@ -4538,11 +4538,11 @@ Toliau pateikti klausimai pritaikys QZ prie jūsų treniruoklio ir tikslų.</tra
     </message>
     <message>
         <source>Nav Left</source>
-        <translation>Naršyti kairėn</translation>
+        <translation>Nav. kairėn</translation>
     </message>
     <message>
         <source>Nav Right</source>
-        <translation>Naršyti dešinėn</translation>
+        <translation>Nav. dešinėn</translation>
     </message>
     <message>
         <source>Cruise</source>
@@ -8872,6 +8872,14 @@ Please enter it below:</source>
         <translation>Greitis</translation>
     </message>
     <message>
+        <source>Save workout when treadmill stops</source>
+        <translation>Įrašyti treniruotę sustojus bėgimo takeliui</translation>
+    </message>
+    <message>
+        <source>Finish and save the QZ workout when a compatible FTMS treadmill reports a Stop from its console. Pause does not finish the workout. Default is off.</source>
+        <translation>Užbaigia ir įrašo QZ treniruotę, kai suderinamas FTMS bėgimo takelis iš savo pulto praneša apie sustabdymą (Stop). Pauzė treniruotės neužbaigia. Numatyta: išjungta.</translation>
+    </message>
+    <message>
         <source>Echelon Options</source>
         <translation>Bėgimo takelio Echelon parinktys</translation>
     </message>
@@ -11593,7 +11601,7 @@ Numatyta: A = -0.96, B = 1.33</translation>
     </message>
     <message>
         <source>order index:</source>
-        <translation>Rikiavimo indeksas:</translation>
+        <translation type="vanished">Rikiavimo indeksas:</translation>
     </message>
     <message>
         <source>Force Curve</source>
