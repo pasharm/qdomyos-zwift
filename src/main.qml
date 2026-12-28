@@ -3324,6 +3324,10 @@ ApplicationWindow {
             // did not move
             flickableDirection: Flickable.VerticalFlick
             ScrollIndicator.vertical: ScrollIndicator { }
+            // Android: a node of its own, so TalkBack scrolls the menu to the entries below the screen, as the
+            // page of CurrentSetup.qml
+            Accessible.role: Accessible.Pane
+            Accessible.ignored: Qt.platform.os !== "android"
 
             Column {
                 id: modernDrawerColumn
@@ -3433,6 +3437,8 @@ ApplicationWindow {
                                 font.weight: Font.Medium
                                 color: window.ui.textMain
                                 elide: Text.ElideRight
+                                // The button over it has the name: in a menu that scrolls TalkBack would stop on both
+                                Accessible.ignored: Qt.platform.os === "android"
                             }
                         }
                         MouseArea {
