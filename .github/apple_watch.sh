@@ -14,10 +14,10 @@ p = 'watchkit Extension/MainController.swift'
 s = open(p).read()
 mark = '        print("AWAKE")\n'
 assert s.count(mark) == 1
-s = s.replace(mark, mark + '''        DispatchQueue.main.asyncAfter(deadline: .now() + 12) {
+s = s.replace(mark, mark + '''        DispatchQueue.main.asyncAfter(deadline: .now() + 25) {
             self.scroll(to: self.cmbSports, at: .bottom, animated: false)
         }
-        DispatchQueue.main.asyncAfter(deadline: .now() + 24) {
+        DispatchQueue.main.asyncAfter(deadline: .now() + 55) {
             WatchKitConnection.distance = 5.23
             WatchKitConnection.kcal = 187
             self.startButton.setTitle("Stop")
@@ -26,7 +26,7 @@ s = s.replace(mark, mark + '''        DispatchQueue.main.asyncAfter(deadline: .n
             self.didReceiveHealthKitHeartRate(142)
             self.scroll(to: self.userNameLabel, at: .top, animated: false)
         }
-        DispatchQueue.main.asyncAfter(deadline: .now() + 36) {
+        DispatchQueue.main.asyncAfter(deadline: .now() + 85) {
             self.scroll(to: self.distanceLabel, at: .bottom, animated: false)
         }
 ''')
@@ -37,7 +37,7 @@ EOF
 python3 "$ROOT/.github/drop_packages.py" qdomyoszwift.xcodeproj/project.pbxproj || exit 1
 xcodebuild -version
 xcodebuild -project qdomyoszwift.xcodeproj -target watchkit -configuration Debug -sdk watchsimulator \
-  ARCHS=arm64 ONLY_ACTIVE_ARCH=NO CODE_SIGNING_ALLOWED=NO SYMROOT="$PWD/wbuild" build > "$OUT/xcodebuild.log" 2>&1
+  ARCHS=$(uname -m) ONLY_ACTIVE_ARCH=NO CODE_SIGNING_ALLOWED=NO SYMROOT="$PWD/wbuild" build > "$OUT/xcodebuild.log" 2>&1
 code=$?
 grep -E "error:|BUILD" "$OUT/xcodebuild.log" | head -20
 [ $code = 0 ] || exit 1
@@ -67,9 +67,9 @@ while read -r label id runtime name; do
   xcrun simctl install "$id" "$APP" < /dev/null || echo "!! install failed"
   xcrun simctl launch "$id" org.cagnulein.qdomyoszwift.watchkitapp < /dev/null || echo "!! launch failed"
   start=$SECONDS
-  while [ $((SECONDS - start)) -lt 52 ]; do
-    xcrun simctl io "$id" screenshot "$OUT/$label-$(printf %02d $((SECONDS - start))).png" < /dev/null > /dev/null 2>&1
-    sleep 3
+  while [ $((SECONDS - start)) -lt 120 ]; do
+    xcrun simctl io "$id" screenshot "$OUT/$label-$(printf %03d $((SECONDS - start))).png" < /dev/null > /dev/null 2>&1
+    sleep 5
   done
   xcrun simctl shutdown "$id" < /dev/null
 done < "$OUT/pick.txt"
