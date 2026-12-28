@@ -1,0 +1,68 @@
+name: CI
+# T-1322: screenshots of the unmodified Wear OS app (cagnulein/QZ_WearOS) in the emulator
+on:
+  workflow_dispatch:
+    inputs:
+      rev:
+        description: revision of cagnulein/QZ_WearOS
+        default: 09a000f
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: cagnulein/QZ_WearOS
+          fetch-depth: 0
+      - run: git checkout ${{ inputs.rev }}
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - run: sed -i '/org.gradle.java.home/d' gradle.properties
+      - run: ./gradlew :app:assembleDebug --stacktrace
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wear-apk
+          path: app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
+
+  shots:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: small-34, api: 34, arch: x86_64, profile: wearos_small_round }
+          - { name: large-34, api: 34, arch: x86_64, profile: wearos_large_round }
+          - { name: small-30, api: 30, arch: x86, profile: wearos_small_round }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: wear-apk
+          path: apk
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ matrix.api }}
+          target: android-wear
+          arch: ${{ matrix.arch }}
+          profile: ${{ matrix.profile }}
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          disable-animations: true
+          script: bash .github/wear_shots.sh apk out
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: wear-shots-${{ matrix.name }}
+          path: out
+          if-no-files-found: error
