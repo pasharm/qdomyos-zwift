@@ -13,10 +13,10 @@ p = 'watchkit Extension/MainController.swift'
 s = open(p).read()
 mark = '        print("AWAKE")\n'
 assert s.count(mark) == 1
-s = s.replace(mark, mark + '''        DispatchQueue.main.asyncAfter(deadline: .now() + 20) {
+s = s.replace(mark, mark + '''        DispatchQueue.main.asyncAfter(deadline: .now() + 12) {
             self.scroll(to: self.cmbSports, at: .bottom, animated: false)
         }
-        DispatchQueue.main.asyncAfter(deadline: .now() + 35) {
+        DispatchQueue.main.asyncAfter(deadline: .now() + 24) {
             WatchKitConnection.distance = 5.23
             WatchKitConnection.kcal = 187
             self.startButton.setTitle("Stop")
@@ -25,7 +25,7 @@ s = s.replace(mark, mark + '''        DispatchQueue.main.asyncAfter(deadline: .n
             self.didReceiveHealthKitHeartRate(142)
             self.scroll(to: self.userNameLabel, at: .top, animated: false)
         }
-        DispatchQueue.main.asyncAfter(deadline: .now() + 50) {
+        DispatchQueue.main.asyncAfter(deadline: .now() + 36) {
             self.scroll(to: self.distanceLabel, at: .bottom, animated: false)
         }
 ''')
@@ -65,7 +65,7 @@ while read -r label id runtime name; do
   xcrun simctl install "$id" "$APP" < /dev/null || echo "!! install failed"
   xcrun simctl launch "$id" org.cagnulein.qdomyoszwift.watchkitapp < /dev/null || echo "!! launch failed"
   start=$SECONDS
-  while [ $((SECONDS - start)) -lt 75 ]; do
+  while [ $((SECONDS - start)) -lt 52 ]; do
     xcrun simctl io "$id" screenshot "$OUT/$label-$(printf %02d $((SECONDS - start))).png" < /dev/null > /dev/null 2>&1
     sleep 3
   done
