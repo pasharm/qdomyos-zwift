@@ -3868,9 +3868,9 @@ class QZSettings {
     static constexpr bool default_cadence_hint_dismissed = false;
 
     /**
-     * @brief The size of the tiles of the home page in cells, width x height: "watt:2x1,heart:2x2", the names as in
-     * tile_*_enabled. A tile that is not here takes one cell. Read and written by homeform::tileCells() and
-     * tileSizesWith()
+     * @brief The size of the tiles of the home page in cells, width x height: "watt:2x1,heart:1x0.5", the names as in
+     * tile_*_enabled. 1x0.5: half a row, the icon and the value. A tile that is not here takes one cell. Read and
+     * written by homeform::tileCells() and tileSizesWith()
      */
     static const QString tile_sizes;
     static const QString default_tile_sizes;
