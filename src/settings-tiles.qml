@@ -1440,10 +1440,10 @@ ScrollView {
             card: true
             description: qsTr("Adjust the Peloton rowing pace level during a workout.")
             accordionContent: RowLayout {
-                Label { text: qsTr("order index:"); Layout.fillWidth: true }
+                Label { text: qsTr("Order index:"); Layout.fillWidth: true }
                 UiComboBox {
                     id: rowerPaceLevelOrder
-                    Accessible.name: rowerPaceLevelAccordion.title + ", " + qsTr("order index:") + " " + displayText
+                    Accessible.name: rowerPaceLevelAccordion.title + ", " + qsTr("Order index:") + " " + displayText
                     model: rootItem.tile_order
                     savedText: settings.tile_rower_pace_level_order
                     onActivated: displayText = currentValue

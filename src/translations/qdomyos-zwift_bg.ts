@@ -5375,11 +5375,11 @@ and restart QZ</source>
     </message>
     <message>
         <source>Nav Left</source>
-        <translation>Навигация наляво</translation>
+        <translation>Нав. ляво</translation>
     </message>
     <message>
         <source>Nav Right</source>
-        <translation>Навигация надясно</translation>
+        <translation>Нав. дясно</translation>
     </message>
     <message>
         <source>Pace Level</source>
@@ -9424,6 +9424,14 @@ IMPORTANT NOTES:
         <translation>Android 16 и по-нови: при бягаща пътека този показател се показва в лентата на състоянието вместо „Показател за Live Update в Android“. По подразбиране е одометър.</translation>
     </message>
     <message>
+        <source>Save workout when treadmill stops</source>
+        <translation>Запазване на тренировката при спиране на пътеката</translation>
+    </message>
+    <message>
+        <source>Finish and save the QZ workout when a compatible FTMS treadmill reports a Stop from its console. Pause does not finish the workout. Default is off.</source>
+        <translation>Завършва и запазва тренировката в QZ, когато съвместима FTMS пътека съобщи за спиране (Stop) от конзолата си. Паузата не завършва тренировката. По подразбиране е изключено.</translation>
+    </message>
+    <message>
         <source>Inclination Delay:</source>
         <translation>Закъснение на наклона:</translation>
     </message>
@@ -11377,7 +11385,7 @@ Default: A = -0.96, B = 1.33</source>
     </message>
     <message>
         <source>order index:</source>
-        <translation>Индекс на подредбата:</translation>
+        <translation type="vanished">Индекс на подредбата:</translation>
     </message>
 </context>
 <context>

@@ -4616,7 +4616,7 @@ This may take a few moments on first startup.</source>
     </message>
     <message>
         <source>N/A</source>
-        <translation type="vanished">Yok</translation>
+        <translation>Yok</translation>
     </message>
     <message>
         <source>, speed </source>
@@ -8736,6 +8736,14 @@ Kodu aşağıya girin:</translation>
         <translation>Android 16 ve sonrası: koşu bandında durum çubuğundaki çip “Live Update ölçümü (Android)” yerine bunu gösterir. Varsayılan: toplam mesafe.</translation>
     </message>
     <message>
+        <source>Save workout when treadmill stops</source>
+        <translation>Koşu bandı durunca antrenmanı kaydet</translation>
+    </message>
+    <message>
+        <source>Finish and save the QZ workout when a compatible FTMS treadmill reports a Stop from its console. Pause does not finish the workout. Default is off.</source>
+        <translation>Uyumlu bir FTMS koşu bandı konsolundan durdurma (Stop) bildirdiğinde QZ antrenmanını bitirir ve kaydeder. Duraklatma antrenmanı bitirmez. Varsayılan: kapalı.</translation>
+    </message>
+    <message>
         <source>Strava Treadmill Tag</source>
         <translation>Strava koşu bandı etiketi</translation>
     </message>
@@ -10546,7 +10554,7 @@ Varsayılan: A = -0.96, B = 1.33</translation>
     </message>
     <message>
         <source>Maximum gear value allowed. Default is 999.</source>
-        <translation>İzin verilen en yüksek vites değeri. Varsayılan değer 999'dur.</translation>
+        <translation>İzin verilen en yüksek vites değeri. Varsayılan değer 999&apos;dur.</translation>
     </message>
     <message>
         <source>Gears Min:</source>
@@ -10554,7 +10562,7 @@ Varsayılan: A = -0.96, B = 1.33</translation>
     </message>
     <message>
         <source>Minimum gear value allowed. Default is -999.</source>
-        <translation>İzin verilen en düşük vites değeri. Varsayılan değer -999'dur.</translation>
+        <translation>İzin verilen en düşük vites değeri. Varsayılan değer -999&apos;dur.</translation>
     </message>
     <message>
         <source>DKN H2O AR (TC174, experimental)</source>
@@ -10562,7 +10570,7 @@ Varsayılan: A = -0.96, B = 1.33</translation>
     </message>
     <message>
         <source>Only for the legacy DKN TC174 rower. Set FTMS Bike and FTMS Rower to Disabled and restart QZ. Diagnostic read-only support.</source>
-        <translation>Yalnızca eski DKN TC174 kürek cihazı için. FTMS Bike ve FTMS Rower ayarlarını Devre Dışı olarak ayarlayın ve QZ'yi yeniden başlatın. Yalnızca okumaya yönelik tanılama desteği.</translation>
+        <translation>Yalnızca eski DKN TC174 kürek cihazı için. “FTMS bisiklet” ve “FTMS kürek makinesi” ayarlarını “Devre dışı” yapın ve QZ&apos;yi yeniden başlatın. Yalnızca okumaya yönelik tanılama desteği.</translation>
     </message>
 </context>
 <context>
@@ -11446,7 +11454,7 @@ Varsayılan: A = -0.96, B = 1.33</translation>
     </message>
     <message>
         <source>order index:</source>
-        <translation>Sıralama indeksi:</translation>
+        <translation type="vanished">Sıralama indeksi:</translation>
     </message>
     <message>
         <source>Steering Big Buttons</source>
@@ -11454,7 +11462,7 @@ Varsayılan: A = -0.96, B = 1.33</translation>
     </message>
     <message>
         <source>Shows left and right steering buttons on the dashboard for connected apps. Restart QZ to enable the virtual Bluetooth steering service for Zwift.</source>
-        <translation>Bağlı uygulamalar için gösterge panelinde sola ve sağa yönlendirme düğmelerini gösterir. Zwift için sanal Bluetooth yönlendirme hizmetini etkinleştirmek üzere QZ'yi yeniden başlatın.</translation>
+        <translation>Bağlı uygulamalar için gösterge panelinde sola ve sağa yönlendirme düğmelerini gösterir. Zwift için sanal Bluetooth yönlendirme hizmetini etkinleştirmek üzere QZ&apos;yi yeniden başlatın.</translation>
     </message>
     <message>
         <source>Navigation Big Buttons</source>

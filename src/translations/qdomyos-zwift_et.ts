@@ -4440,11 +4440,11 @@ Järgmised küsimused kohandavad QZ teie varustuse ja eesmärkide järgi.</trans
     </message>
     <message>
         <source>Nav Left</source>
-        <translation>Liigu vasakule</translation>
+        <translation>Nav. vasak</translation>
     </message>
     <message>
         <source>Nav Right</source>
-        <translation>Liigu paremale</translation>
+        <translation>Nav. parem</translation>
     </message>
     <message>
         <source>Cruise</source>
@@ -8680,6 +8680,14 @@ Sisestage see allpool:</translation>
         <translation>Kiirus</translation>
     </message>
     <message>
+        <source>Save workout when treadmill stops</source>
+        <translation>Salvesta treening jooksulindi peatumisel</translation>
+    </message>
+    <message>
+        <source>Finish and save the QZ workout when a compatible FTMS treadmill reports a Stop from its console. Pause does not finish the workout. Default is off.</source>
+        <translation>Lõpetab ja salvestab QZ treeningu, kui ühilduv FTMS-jooksulint teatab oma konsoolilt peatamisest (Stop). Paus treeningut ei lõpeta. Vaikimisi: väljas.</translation>
+    </message>
+    <message>
         <source>Echelon Options</source>
         <translation>Echeloni valikud</translation>
     </message>
@@ -11377,7 +11385,7 @@ Vaikimisi: A = -0.96, B = 1.33</translation>
     </message>
     <message>
         <source>order index:</source>
-        <translation>Järjestusindeks:</translation>
+        <translation type="vanished">Järjestusindeks:</translation>
     </message>
 </context>
 <context>
