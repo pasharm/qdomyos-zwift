@@ -106,6 +106,7 @@ SOURCES += \
         Devices/TestHeartRateSensorOffer.cpp \
         Devices/TestCompanionHeartRate.cpp \
         Devices/TestDirconId.cpp \
+        Devices/TestDirconSerialNumber.cpp \
         Devices/TestIConsoleTypeHint.cpp \
         Devices/TestUnknownFtmsHint.cpp \
         Devices/TestFtmsBikeDataHint.cpp \
