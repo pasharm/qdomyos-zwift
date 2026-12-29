@@ -225,7 +225,8 @@ TEST_F(TrainProgramResumeTest, ATextThatCameDueInAPauseIsShown) {
     due.message = QStringLiteral("last seconds");
     rows[1].textEvents = {shown, due};
     trainprogram::State place = secondStep(rows); // 20 s into the step
-    place.shownTextEvents = {QStringLiteral("1:0")};
+    // "faster" by its number (master) and by its offset (this branch until master's ZWO texts are merged)
+    place.shownTextEvents = {QStringLiteral("1:0"), QStringLiteral("1:5")};
     trainprogram program(QList<trainrow>(), manager);
     listen(program);
     program.resume(place);
