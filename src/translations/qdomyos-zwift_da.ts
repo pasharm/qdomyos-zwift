@@ -636,6 +636,14 @@
     </message>
 </context>
 <context>
+    <name>GearTeethField</name>
+    <message>
+        <source>Enter the teeth, e.g. %1. Limits: %2, count: %3</source>
+        <extracomment>%1 - an example, &quot;34, 50&quot;; %2 - the limits of the teeth, &quot;5-80&quot;; %3 - the largest number of chainrings or cogs, &quot;3&quot;</extracomment>
+        <translation>Angiv antal tænder, f.eks. %1. Grænser: %2, antal værdier: maks. %3</translation>
+    </message>
+</context>
+<context>
     <name>HeartRateSuggestion</name>
     <message>
         <source>Heart rate sensor found: %1</source>
@@ -2251,6 +2259,57 @@ Vil du opdatere QZ-indstillingerne?</translation>
     <message>
         <source>sec</source>
         <translation>sek</translation>
+    </message>
+</context>
+<context>
+    <name>WahooGearCards</name>
+    <message>
+        <source>Your bike</source>
+        <translation>Din cykel</translation>
+    </message>
+    <message>
+        <source>The teeth your chain sits on. It stays there while you ride. Zwift Ride: chainring 42, Zwift Cog: cog 14.</source>
+        <translation>Antal tænder på den klinge og det tandhjul, kæden ligger på. Den bliver der, mens du kører. Zwift Ride: klinge 42, Zwift Cog: tandhjul 14.</translation>
+    </message>
+    <message>
+        <source>Virtual gears</source>
+        <translation>Virtuelle gear</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>Egne værdier</translation>
+    </message>
+    <message>
+        <source>Standard (%1)</source>
+        <translation>Standard (%1)</translation>
+    </message>
+    <message>
+        <source>Chainrings</source>
+        <translation>Klinger</translation>
+    </message>
+    <message>
+        <source>Cassette</source>
+        <translation>Kassette</translation>
+    </message>
+    <message>
+        <source>This table was not made of chainrings and a cassette. It stays as it is until you save new ones here.</source>
+        <translation>Denne tabel er ikke lavet ud fra klinger og en kassette. Den forbliver uændret, indtil du gemmer nye her.</translation>
+    </message>
+    <message>
+        <source>Gear %1 · %2 · ×%3</source>
+        <translation>Gear %1 · %2 · ×%3</translation>
+    </message>
+    <message>
+        <source>Gear ratios</source>
+        <translation>Gearforhold</translation>
+    </message>
+    <message>
+        <source>Easier</source>
+        <translation>Lettere</translation>
+    </message>
+    <message>
+        <source>Harder</source>
+        <translation>Tungere</translation>
     </message>
 </context>
 <context>
@@ -4335,6 +4394,14 @@ Det kan tage et øjeblik ved første start.</translation>
     <message>
         <source>Preset Gear Profiles</source>
         <translation>Forudindstillede gearprofiler</translation>
+    </message>
+    <message>
+        <source>Advanced</source>
+        <translation>Avanceret</translation>
+    </message>
+    <message>
+        <source>The table gear by gear, the wheel size and the protocol</source>
+        <translation>Tabellen gear for gear, hjulstørrelsen og protokollen</translation>
     </message>
     <message>
         <source>Select a profile...</source>

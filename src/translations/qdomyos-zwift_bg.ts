@@ -636,6 +636,14 @@
     </message>
 </context>
 <context>
+    <name>GearTeethField</name>
+    <message>
+        <source>Enter the teeth, e.g. %1. Limits: %2, count: %3</source>
+        <extracomment>%1 - an example, &quot;34, 50&quot;; %2 - the limits of the teeth, &quot;5-80&quot;; %3 - the largest number of chainrings or cogs, &quot;3&quot;</extracomment>
+        <translation>Въведете броя на зъбите, напр. %1. Граници: %2, най-много венци: %3</translation>
+    </message>
+</context>
+<context>
     <name>HeartRateSuggestion</name>
     <message>
         <source>Heart rate sensor found: %1</source>
@@ -2247,6 +2255,57 @@ Do you want to update QZ settings?</source>
     <message>
         <source>sec</source>
         <translation>сек</translation>
+    </message>
+</context>
+<context>
+    <name>WahooGearCards</name>
+    <message>
+        <source>Your bike</source>
+        <translation>Вашият велосипед</translation>
+    </message>
+    <message>
+        <source>The teeth your chain sits on. It stays there while you ride. Zwift Ride: chainring 42, Zwift Cog: cog 14.</source>
+        <translation>Зъбите, на които стои веригата. Тя остава там, докато карате. Zwift Ride: преден венец 42, Zwift Cog: задно зъбно колело 14.</translation>
+    </message>
+    <message>
+        <source>Virtual gears</source>
+        <translation>Виртуални предавки</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>Свои стойности</translation>
+    </message>
+    <message>
+        <source>Standard (%1)</source>
+        <translation>Стандартни (%1)</translation>
+    </message>
+    <message>
+        <source>Chainrings</source>
+        <translation>Предни венци</translation>
+    </message>
+    <message>
+        <source>Cassette</source>
+        <translation>Касета</translation>
+    </message>
+    <message>
+        <source>This table was not made of chainrings and a cassette. It stays as it is until you save new ones here.</source>
+        <translation>Тази таблица не е съставена от предни венци и касета. Тя остава както е, докато не запазите нови тук.</translation>
+    </message>
+    <message>
+        <source>Gear %1 · %2 · ×%3</source>
+        <translation>Предавка %1 · %2 · ×%3</translation>
+    </message>
+    <message>
+        <source>Gear ratios</source>
+        <translation>Предавателни отношения</translation>
+    </message>
+    <message>
+        <source>Easier</source>
+        <translation>По-леко</translation>
+    </message>
+    <message>
+        <source>Harder</source>
+        <translation>По-тежко</translation>
     </message>
 </context>
 <context>
@@ -4321,6 +4380,14 @@ The following questions will customize QZ for your equipment and goals.</source>
     <message>
         <source>Preset Gear Profiles</source>
         <translation>Готови профили за предавки</translation>
+    </message>
+    <message>
+        <source>Advanced</source>
+        <translation>Разширени</translation>
+    </message>
+    <message>
+        <source>The table gear by gear, the wheel size and the protocol</source>
+        <translation>Таблицата предавка по предавка, размерът на колелото и протоколът</translation>
     </message>
     <message>
         <source>Select a profile...</source>

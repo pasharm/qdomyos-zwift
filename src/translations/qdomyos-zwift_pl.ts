@@ -636,6 +636,14 @@
     </message>
 </context>
 <context>
+    <name>GearTeethField</name>
+    <message>
+        <source>Enter the teeth, e.g. %1. Limits: %2, count: %3</source>
+        <extracomment>%1 - an example, &quot;34, 50&quot;; %2 - the limits of the teeth, &quot;5-80&quot;; %3 - the largest number of chainrings or cogs, &quot;3&quot;</extracomment>
+        <translation>Wpisz liczbę zębów, np. %1. Zakres: %2, maks. liczba zębatek: %3</translation>
+    </message>
+</context>
+<context>
     <name>HeartRateSuggestion</name>
     <message>
         <source>Heart rate sensor found: %1</source>
@@ -2267,6 +2275,57 @@ Zaktualizować ustawienia QZ?</translation>
     <message>
         <source>sec</source>
         <translation>s</translation>
+    </message>
+</context>
+<context>
+    <name>WahooGearCards</name>
+    <message>
+        <source>Your bike</source>
+        <translation>Twój rower</translation>
+    </message>
+    <message>
+        <source>The teeth your chain sits on. It stays there while you ride. Zwift Ride: chainring 42, Zwift Cog: cog 14.</source>
+        <translation>Zęby zębatek, na których leży łańcuch. Podczas jazdy zostaje on na nich. Zwift Ride: przednia zębatka 42, Zwift Cog: tylna zębatka 14.</translation>
+    </message>
+    <message>
+        <source>Virtual gears</source>
+        <translation>Wirtualne biegi</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>Własne</translation>
+    </message>
+    <message>
+        <source>Standard (%1)</source>
+        <translation>Standardowe (%1)</translation>
+    </message>
+    <message>
+        <source>Chainrings</source>
+        <translation>Zębatki przednie</translation>
+    </message>
+    <message>
+        <source>Cassette</source>
+        <translation>Kaseta</translation>
+    </message>
+    <message>
+        <source>This table was not made of chainrings and a cassette. It stays as it is until you save new ones here.</source>
+        <translation>Ta tabela nie powstała z przednich zębatek i kasety. Pozostanie bez zmian, dopóki nie zapiszesz tu nowych.</translation>
+    </message>
+    <message>
+        <source>Gear %1 · %2 · ×%3</source>
+        <translation>Bieg %1 · %2 · ×%3</translation>
+    </message>
+    <message>
+        <source>Gear ratios</source>
+        <translation>Przełożenia</translation>
+    </message>
+    <message>
+        <source>Easier</source>
+        <translation>Lżej</translation>
+    </message>
+    <message>
+        <source>Harder</source>
+        <translation>Ciężej</translation>
     </message>
 </context>
 <context>
@@ -4351,6 +4410,14 @@ Przy pierwszym uruchomieniu może to chwilę potrwać.</translation>
     <message>
         <source>Preset Gear Profiles</source>
         <translation>Gotowe profile biegów</translation>
+    </message>
+    <message>
+        <source>Advanced</source>
+        <translation>Zaawansowane</translation>
+    </message>
+    <message>
+        <source>The table gear by gear, the wheel size and the protocol</source>
+        <translation>Tabela bieg po biegu, rozmiar koła i protokół</translation>
     </message>
     <message>
         <source>Select a profile...</source>

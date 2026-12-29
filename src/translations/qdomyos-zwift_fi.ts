@@ -636,6 +636,14 @@
     </message>
 </context>
 <context>
+    <name>GearTeethField</name>
+    <message>
+        <source>Enter the teeth, e.g. %1. Limits: %2, count: %3</source>
+        <extracomment>%1 - an example, &quot;34, 50&quot;; %2 - the limits of the teeth, &quot;5-80&quot;; %3 - the largest number of chainrings or cogs, &quot;3&quot;</extracomment>
+        <translation>Anna hammasmäärät, esim. %1. Rajat: %2, lukuja enintään: %3</translation>
+    </message>
+</context>
+<context>
     <name>HeartRateSuggestion</name>
     <message>
         <source>Heart rate sensor found: %1</source>
@@ -2247,6 +2255,57 @@ Haluatko päivittää QZ:n asetukset?</translation>
     <message>
         <source>sec</source>
         <translation>s</translation>
+    </message>
+</context>
+<context>
+    <name>WahooGearCards</name>
+    <message>
+        <source>Your bike</source>
+        <translation>Pyöräsi</translation>
+    </message>
+    <message>
+        <source>The teeth your chain sits on. It stays there while you ride. Zwift Ride: chainring 42, Zwift Cog: cog 14.</source>
+        <translation>Niiden etu- ja takarattaan hammasmäärät, joilla ketjusi on. Ketju pysyy niillä ajon aikana. Zwift Ride: eturatas 42, Zwift Cog: takaratas 14.</translation>
+    </message>
+    <message>
+        <source>Virtual gears</source>
+        <translation>Virtuaalivaihteet</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>Omat arvot</translation>
+    </message>
+    <message>
+        <source>Standard (%1)</source>
+        <translation>Vakio (%1)</translation>
+    </message>
+    <message>
+        <source>Chainrings</source>
+        <translation>Eturattaat</translation>
+    </message>
+    <message>
+        <source>Cassette</source>
+        <translation>Takapakka</translation>
+    </message>
+    <message>
+        <source>This table was not made of chainrings and a cassette. It stays as it is until you save new ones here.</source>
+        <translation>Tätä taulukkoa ei ole tehty eturattaista ja takapakasta. Se pysyy ennallaan, kunnes tallennat tässä uudet.</translation>
+    </message>
+    <message>
+        <source>Gear %1 · %2 · ×%3</source>
+        <translation>Vaihde %1 · %2 · ×%3</translation>
+    </message>
+    <message>
+        <source>Gear ratios</source>
+        <translation>Välitykset</translation>
+    </message>
+    <message>
+        <source>Easier</source>
+        <translation>Kevyempi</translation>
+    </message>
+    <message>
+        <source>Harder</source>
+        <translation>Raskaampi</translation>
     </message>
 </context>
 <context>
@@ -4321,6 +4380,14 @@ Seuraavien kysymysten avulla QZ mukautetaan laitteeseesi ja tavoitteisiisi.</tra
     <message>
         <source>Preset Gear Profiles</source>
         <translation>Esiasetetut vaihdeprofiilit</translation>
+    </message>
+    <message>
+        <source>Advanced</source>
+        <translation>Lisäasetukset</translation>
+    </message>
+    <message>
+        <source>The table gear by gear, the wheel size and the protocol</source>
+        <translation>Taulukko vaihde vaihteelta, renkaan koko ja protokolla</translation>
     </message>
     <message>
         <source>Select a profile...</source>

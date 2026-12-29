@@ -636,6 +636,14 @@
     </message>
 </context>
 <context>
+    <name>GearTeethField</name>
+    <message>
+        <source>Enter the teeth, e.g. %1. Limits: %2, count: %3</source>
+        <extracomment>%1 - an example, &quot;34, 50&quot;; %2 - the limits of the teeth, &quot;5-80&quot;; %3 - the largest number of chainrings or cogs, &quot;3&quot;</extracomment>
+        <translation>Vul de aantallen tanden in, bijv. %1. Grenzen: %2, aantal: max. %3</translation>
+    </message>
+</context>
+<context>
     <name>HeartRateSuggestion</name>
     <message>
         <source>Heart rate sensor found: %1</source>
@@ -2267,6 +2275,57 @@ Wil je de QZ-instellingen bijwerken?</translation>
     <message>
         <source>sec</source>
         <translation>sec</translation>
+    </message>
+</context>
+<context>
+    <name>WahooGearCards</name>
+    <message>
+        <source>Your bike</source>
+        <translation>Je fiets</translation>
+    </message>
+    <message>
+        <source>The teeth your chain sits on. It stays there while you ride. Zwift Ride: chainring 42, Zwift Cog: cog 14.</source>
+        <translation>Het aantal tanden van het kettingblad en het rondsel waar je ketting op ligt. Daar blijft hij tijdens het fietsen. Zwift Ride: kettingblad 42, Zwift Cog: rondsel 14.</translation>
+    </message>
+    <message>
+        <source>Virtual gears</source>
+        <translation>Virtuele versnellingen</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>Eigen waarden</translation>
+    </message>
+    <message>
+        <source>Standard (%1)</source>
+        <translation>Standaard (%1)</translation>
+    </message>
+    <message>
+        <source>Chainrings</source>
+        <translation>Kettingbladen</translation>
+    </message>
+    <message>
+        <source>Cassette</source>
+        <translation>Cassette</translation>
+    </message>
+    <message>
+        <source>This table was not made of chainrings and a cassette. It stays as it is until you save new ones here.</source>
+        <translation>Deze tabel is niet samengesteld uit kettingbladen en een cassette. Hij blijft ongewijzigd tot je hier nieuwe opslaat.</translation>
+    </message>
+    <message>
+        <source>Gear %1 · %2 · ×%3</source>
+        <translation>Versnelling %1 · %2 · ×%3</translation>
+    </message>
+    <message>
+        <source>Gear ratios</source>
+        <translation>Overbrengingen</translation>
+    </message>
+    <message>
+        <source>Easier</source>
+        <translation>Lichter</translation>
+    </message>
+    <message>
+        <source>Harder</source>
+        <translation>Zwaarder</translation>
     </message>
 </context>
 <context>
@@ -4351,6 +4410,14 @@ Bij de eerste start kan dit even duren.</translation>
     <message>
         <source>Preset Gear Profiles</source>
         <translation>Voorinstellingen voor versnellingsprofielen</translation>
+    </message>
+    <message>
+        <source>Advanced</source>
+        <translation>Geavanceerd</translation>
+    </message>
+    <message>
+        <source>The table gear by gear, the wheel size and the protocol</source>
+        <translation>De tabel per versnelling, de wielmaat en het protocol</translation>
     </message>
     <message>
         <source>Select a profile...</source>

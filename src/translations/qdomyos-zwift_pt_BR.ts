@@ -636,6 +636,14 @@
     </message>
 </context>
 <context>
+    <name>GearTeethField</name>
+    <message>
+        <source>Enter the teeth, e.g. %1. Limits: %2, count: %3</source>
+        <extracomment>%1 - an example, &quot;34, 50&quot;; %2 - the limits of the teeth, &quot;5-80&quot;; %3 - the largest number of chainrings or cogs, &quot;3&quot;</extracomment>
+        <translation>Digite o número de dentes, por ex. %1. Limites: %2, quantidade máx.: %3</translation>
+    </message>
+</context>
+<context>
     <name>HeartRateSuggestion</name>
     <message>
         <source>Heart rate sensor found: %1</source>
@@ -2236,6 +2244,57 @@ Do you want to update QZ settings?</source>
     <message>
         <source>sec</source>
         <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>WahooGearCards</name>
+    <message>
+        <source>Your bike</source>
+        <translation>Sua bicicleta</translation>
+    </message>
+    <message>
+        <source>The teeth your chain sits on. It stays there while you ride. Zwift Ride: chainring 42, Zwift Cog: cog 14.</source>
+        <translation>Os dentes da coroa e do pinhão em que a corrente está. Ela fica ali enquanto você pedala. Zwift Ride: coroa 42, Zwift Cog: pinhão 14.</translation>
+    </message>
+    <message>
+        <source>Virtual gears</source>
+        <translation>Marchas virtuais</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>Personalizado</translation>
+    </message>
+    <message>
+        <source>Standard (%1)</source>
+        <translation>Padrão (%1)</translation>
+    </message>
+    <message>
+        <source>Chainrings</source>
+        <translation>Coroas</translation>
+    </message>
+    <message>
+        <source>Cassette</source>
+        <translation>Cassete</translation>
+    </message>
+    <message>
+        <source>This table was not made of chainrings and a cassette. It stays as it is until you save new ones here.</source>
+        <translation>Esta tabela não foi criada a partir de coroas e cassete. Ela fica como está até você salvar novos valores aqui.</translation>
+    </message>
+    <message>
+        <source>Gear %1 · %2 · ×%3</source>
+        <translation>Marcha %1 · %2 · ×%3</translation>
+    </message>
+    <message>
+        <source>Gear ratios</source>
+        <translation>Relações de transmissão</translation>
+    </message>
+    <message>
+        <source>Easier</source>
+        <translation>Mais leve</translation>
+    </message>
+    <message>
+        <source>Harder</source>
+        <translation>Mais pesada</translation>
     </message>
 </context>
 <context>
@@ -4287,6 +4346,14 @@ The following questions will customize QZ for your equipment and goals.</source>
     <message>
         <source>Preset Gear Profiles</source>
         <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Advanced</source>
+        <translation>Avançado</translation>
+    </message>
+    <message>
+        <source>The table gear by gear, the wheel size and the protocol</source>
+        <translation>A tabela marcha por marcha, o tamanho da roda e o protocolo</translation>
     </message>
     <message>
         <source>Select a profile...</source>

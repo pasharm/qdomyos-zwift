@@ -636,6 +636,14 @@
     </message>
 </context>
 <context>
+    <name>GearTeethField</name>
+    <message>
+        <source>Enter the teeth, e.g. %1. Limits: %2, count: %3</source>
+        <extracomment>%1 - an example, &quot;34, 50&quot;; %2 - the limits of the teeth, &quot;5-80&quot;; %3 - the largest number of chainrings or cogs, &quot;3&quot;</extracomment>
+        <translation>Įveskite dantų skaičių, pvz., %1. Ribos: %2, daugiausia žvaigždžių: %3</translation>
+    </message>
+</context>
+<context>
     <name>HeartRateSuggestion</name>
     <message>
         <source>Heart rate sensor found: %1</source>
@@ -2247,6 +2255,57 @@ Ar norite atnaujinti QZ nustatymus?</translation>
     <message>
         <source>sec</source>
         <translation>sek.</translation>
+    </message>
+</context>
+<context>
+    <name>WahooGearCards</name>
+    <message>
+        <source>Your bike</source>
+        <translation>Jūsų dviratis</translation>
+    </message>
+    <message>
+        <source>The teeth your chain sits on. It stays there while you ride. Zwift Ride: chainring 42, Zwift Cog: cog 14.</source>
+        <translation>Žvaigždžių, ant kurių uždėta grandinė, dantys. Važiuojant ji lieka ant jų. Zwift Ride: priekinė žvaigždė 42, Zwift Cog: galinė žvaigždė 14.</translation>
+    </message>
+    <message>
+        <source>Virtual gears</source>
+        <translation>Virtualios pavaros</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>Pasirinktinės</translation>
+    </message>
+    <message>
+        <source>Standard (%1)</source>
+        <translation>Standartinės (%1)</translation>
+    </message>
+    <message>
+        <source>Chainrings</source>
+        <translation>Priekinės žvaigždės</translation>
+    </message>
+    <message>
+        <source>Cassette</source>
+        <translation>Kasetė</translation>
+    </message>
+    <message>
+        <source>This table was not made of chainrings and a cassette. It stays as it is until you save new ones here.</source>
+        <translation>Ši lentelė sudaryta ne iš priekinių žvaigždžių ir kasetės. Ji liks tokia, kokia yra, kol čia neišsaugosite naujų.</translation>
+    </message>
+    <message>
+        <source>Gear %1 · %2 · ×%3</source>
+        <translation>Pavara %1 · %2 · ×%3</translation>
+    </message>
+    <message>
+        <source>Gear ratios</source>
+        <translation>Perdavimo santykiai</translation>
+    </message>
+    <message>
+        <source>Easier</source>
+        <translation>Lengviau</translation>
+    </message>
+    <message>
+        <source>Harder</source>
+        <translation>Sunkiau</translation>
     </message>
 </context>
 <context>
@@ -4321,6 +4380,14 @@ Toliau pateikti klausimai pritaikys QZ prie jūsų treniruoklio ir tikslų.</tra
     <message>
         <source>Preset Gear Profiles</source>
         <translation>Iš anksto nustatyti pavarų profiliai</translation>
+    </message>
+    <message>
+        <source>Advanced</source>
+        <translation>Išplėstiniai</translation>
+    </message>
+    <message>
+        <source>The table gear by gear, the wheel size and the protocol</source>
+        <translation>Kiekvienos pavaros lentelė, rato dydis ir protokolas</translation>
     </message>
     <message>
         <source>Select a profile...</source>

@@ -636,6 +636,14 @@
     </message>
 </context>
 <context>
+    <name>GearTeethField</name>
+    <message>
+        <source>Enter the teeth, e.g. %1. Limits: %2, count: %3</source>
+        <extracomment>%1 - an example, &quot;34, 50&quot;; %2 - the limits of the teeth, &quot;5-80&quot;; %3 - the largest number of chainrings or cogs, &quot;3&quot;</extracomment>
+        <translation>Introdu numărul de dinți, de ex. %1. Limite: %2, câte cel mult: %3</translation>
+    </message>
+</context>
+<context>
     <name>HeartRateSuggestion</name>
     <message>
         <source>Heart rate sensor found: %1</source>
@@ -2247,6 +2255,57 @@ Actualizezi setările QZ?</translation>
     <message>
         <source>sec</source>
         <translation>sec</translation>
+    </message>
+</context>
+<context>
+    <name>WahooGearCards</name>
+    <message>
+        <source>Your bike</source>
+        <translation>Bicicleta ta</translation>
+    </message>
+    <message>
+        <source>The teeth your chain sits on. It stays there while you ride. Zwift Ride: chainring 42, Zwift Cog: cog 14.</source>
+        <translation>Dinții foii și ai pinionului pe care stă lanțul. Rămâne acolo cât pedalezi. Zwift Ride: foaie 42, Zwift Cog: pinion 14.</translation>
+    </message>
+    <message>
+        <source>Virtual gears</source>
+        <translation>Trepte virtuale</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>Personalizat</translation>
+    </message>
+    <message>
+        <source>Standard (%1)</source>
+        <translation>Standard (%1)</translation>
+    </message>
+    <message>
+        <source>Chainrings</source>
+        <translation>Foi</translation>
+    </message>
+    <message>
+        <source>Cassette</source>
+        <translation>Casetă</translation>
+    </message>
+    <message>
+        <source>This table was not made of chainrings and a cassette. It stays as it is until you save new ones here.</source>
+        <translation>Acest tabel nu a fost creat din foi și o casetă. Rămâne așa cum este până când salvezi aici altele noi.</translation>
+    </message>
+    <message>
+        <source>Gear %1 · %2 · ×%3</source>
+        <translation>Treapta %1 · %2 · ×%3</translation>
+    </message>
+    <message>
+        <source>Gear ratios</source>
+        <translation>Rapoarte de transmisie</translation>
+    </message>
+    <message>
+        <source>Easier</source>
+        <translation>Mai ușor</translation>
+    </message>
+    <message>
+        <source>Harder</source>
+        <translation>Mai greu</translation>
     </message>
 </context>
 <context>
@@ -4321,6 +4380,14 @@ Următoarele întrebări vor adapta QZ la echipamentul și obiectivele tale.</tr
     <message>
         <source>Preset Gear Profiles</source>
         <translation>Profiluri de trepte presetate</translation>
+    </message>
+    <message>
+        <source>Advanced</source>
+        <translation>Avansat</translation>
+    </message>
+    <message>
+        <source>The table gear by gear, the wheel size and the protocol</source>
+        <translation>Tabelul treaptă cu treaptă, mărimea roții și protocolul</translation>
     </message>
     <message>
         <source>Select a profile...</source>

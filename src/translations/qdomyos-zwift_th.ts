@@ -636,6 +636,14 @@
     </message>
 </context>
 <context>
+    <name>GearTeethField</name>
+    <message>
+        <source>Enter the teeth, e.g. %1. Limits: %2, count: %3</source>
+        <extracomment>%1 - an example, &quot;34, 50&quot;; %2 - the limits of the teeth, &quot;5-80&quot;; %3 - the largest number of chainrings or cogs, &quot;3&quot;</extracomment>
+        <translation>ป้อนจำนวนฟัน เช่น %1 ช่วงที่ใช้ได้: %2 จำนวนสูงสุด: %3</translation>
+    </message>
+</context>
+<context>
     <name>HeartRateSuggestion</name>
     <message>
         <source>Heart rate sensor found: %1</source>
@@ -2247,6 +2255,57 @@ Do you want to update QZ settings?</source>
     <message>
         <source>sec</source>
         <translation>วินาที</translation>
+    </message>
+</context>
+<context>
+    <name>WahooGearCards</name>
+    <message>
+        <source>Your bike</source>
+        <translation>จักรยานของคุณ</translation>
+    </message>
+    <message>
+        <source>The teeth your chain sits on. It stays there while you ride. Zwift Ride: chainring 42, Zwift Cog: cog 14.</source>
+        <translation>จำนวนฟันของใบจานและเฟืองที่โซ่คล้องอยู่จริง โซ่จะอยู่ตำแหน่งนี้ตลอดขณะปั่น Zwift Ride: ใบจาน 42, Zwift Cog: เฟือง 14</translation>
+    </message>
+    <message>
+        <source>Virtual gears</source>
+        <translation>เกียร์เสมือน</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>กำหนดเอง</translation>
+    </message>
+    <message>
+        <source>Standard (%1)</source>
+        <translation>มาตรฐาน (%1)</translation>
+    </message>
+    <message>
+        <source>Chainrings</source>
+        <translation>ใบจาน</translation>
+    </message>
+    <message>
+        <source>Cassette</source>
+        <translation>เฟืองหลัง</translation>
+    </message>
+    <message>
+        <source>This table was not made of chainrings and a cassette. It stays as it is until you save new ones here.</source>
+        <translation>ตารางนี้ไม่ได้สร้างจากใบจานและเฟืองหลัง และจะคงอยู่ตามเดิมจนกว่าคุณจะบันทึกค่าใหม่ที่นี่</translation>
+    </message>
+    <message>
+        <source>Gear %1 · %2 · ×%3</source>
+        <translation>เกียร์ %1 · %2 · ×%3</translation>
+    </message>
+    <message>
+        <source>Gear ratios</source>
+        <translation>อัตราทดเกียร์</translation>
+    </message>
+    <message>
+        <source>Easier</source>
+        <translation>เบาลง</translation>
+    </message>
+    <message>
+        <source>Harder</source>
+        <translation>หนักขึ้น</translation>
     </message>
 </context>
 <context>
@@ -4321,6 +4380,14 @@ The following questions will customize QZ for your equipment and goals.</source>
     <message>
         <source>Preset Gear Profiles</source>
         <translation>โปรไฟล์เกียร์​สำเร็จรูป</translation>
+    </message>
+    <message>
+        <source>Advanced</source>
+        <translation>ขั้นสูง</translation>
+    </message>
+    <message>
+        <source>The table gear by gear, the wheel size and the protocol</source>
+        <translation>ตารางทีละเกียร์ ขนาดล้อ และโปรโตคอล</translation>
     </message>
     <message>
         <source>Select a profile...</source>
