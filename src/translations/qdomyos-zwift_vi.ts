@@ -255,6 +255,33 @@
     </message>
 </context>
 <context>
+    <name>ControllerButtonsCard</name>
+    <message>
+        <source>Shoulder</source>
+        <translation>Nút vai</translation>
+    </message>
+    <message>
+        <source>Power button</source>
+        <translation>Nút Power</translation>
+    </message>
+    <message>
+        <source>Left arrow</source>
+        <translation>Mũi tên trái</translation>
+    </message>
+    <message>
+        <source>Up arrow</source>
+        <translation>Mũi tên lên</translation>
+    </message>
+    <message>
+        <source>Right arrow</source>
+        <translation>Mũi tên phải</translation>
+    </message>
+    <message>
+        <source>Down arrow</source>
+        <translation>Mũi tên xuống</translation>
+    </message>
+</context>
+<context>
     <name>Credits</name>
     <message>
         <source>Credits</source>

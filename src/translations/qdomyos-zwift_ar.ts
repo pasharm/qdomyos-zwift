@@ -255,6 +255,33 @@
     </message>
 </context>
 <context>
+    <name>ControllerButtonsCard</name>
+    <message>
+        <source>Shoulder</source>
+        <translation>زر الكتف</translation>
+    </message>
+    <message>
+        <source>Power button</source>
+        <translation>زر التشغيل</translation>
+    </message>
+    <message>
+        <source>Left arrow</source>
+        <translation>السهم الأيسر</translation>
+    </message>
+    <message>
+        <source>Up arrow</source>
+        <translation>السهم العلوي</translation>
+    </message>
+    <message>
+        <source>Right arrow</source>
+        <translation>السهم الأيمن</translation>
+    </message>
+    <message>
+        <source>Down arrow</source>
+        <translation>السهم السفلي</translation>
+    </message>
+</context>
+<context>
     <name>Credits</name>
     <message>
         <source>Credits</source>

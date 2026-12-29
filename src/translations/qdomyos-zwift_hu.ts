@@ -255,6 +255,33 @@
     </message>
 </context>
 <context>
+    <name>ControllerButtonsCard</name>
+    <message>
+        <source>Shoulder</source>
+        <translation>Vállgomb</translation>
+    </message>
+    <message>
+        <source>Power button</source>
+        <translation>Power gomb</translation>
+    </message>
+    <message>
+        <source>Left arrow</source>
+        <translation>Balra nyíl</translation>
+    </message>
+    <message>
+        <source>Up arrow</source>
+        <translation>Fel nyíl</translation>
+    </message>
+    <message>
+        <source>Right arrow</source>
+        <translation>Jobbra nyíl</translation>
+    </message>
+    <message>
+        <source>Down arrow</source>
+        <translation>Le nyíl</translation>
+    </message>
+</context>
+<context>
     <name>Credits</name>
     <message>
         <source>Credits</source>

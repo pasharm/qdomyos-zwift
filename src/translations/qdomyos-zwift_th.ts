@@ -255,6 +255,33 @@
     </message>
 </context>
 <context>
+    <name>ControllerButtonsCard</name>
+    <message>
+        <source>Shoulder</source>
+        <translation>ปุ่มไหล่</translation>
+    </message>
+    <message>
+        <source>Power button</source>
+        <translation>ปุ่ม Power</translation>
+    </message>
+    <message>
+        <source>Left arrow</source>
+        <translation>ลูกศรซ้าย</translation>
+    </message>
+    <message>
+        <source>Up arrow</source>
+        <translation>ลูกศรขึ้น</translation>
+    </message>
+    <message>
+        <source>Right arrow</source>
+        <translation>ลูกศรขวา</translation>
+    </message>
+    <message>
+        <source>Down arrow</source>
+        <translation>ลูกศรลง</translation>
+    </message>
+</context>
+<context>
     <name>Credits</name>
     <message>
         <source>Credits</source>

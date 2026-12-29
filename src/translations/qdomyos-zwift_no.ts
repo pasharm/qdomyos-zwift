@@ -255,6 +255,33 @@
     </message>
 </context>
 <context>
+    <name>ControllerButtonsCard</name>
+    <message>
+        <source>Shoulder</source>
+        <translation>Skulderknapp</translation>
+    </message>
+    <message>
+        <source>Power button</source>
+        <translation>Power-knapp</translation>
+    </message>
+    <message>
+        <source>Left arrow</source>
+        <translation>Pil venstre</translation>
+    </message>
+    <message>
+        <source>Up arrow</source>
+        <translation>Pil opp</translation>
+    </message>
+    <message>
+        <source>Right arrow</source>
+        <translation>Pil høyre</translation>
+    </message>
+    <message>
+        <source>Down arrow</source>
+        <translation>Pil ned</translation>
+    </message>
+</context>
+<context>
     <name>Credits</name>
     <message>
         <source>Credits</source>

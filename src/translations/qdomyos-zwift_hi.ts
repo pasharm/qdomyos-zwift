@@ -255,6 +255,33 @@
     </message>
 </context>
 <context>
+    <name>ControllerButtonsCard</name>
+    <message>
+        <source>Shoulder</source>
+        <translation>शोल्डर</translation>
+    </message>
+    <message>
+        <source>Power button</source>
+        <translation>पावर बटन</translation>
+    </message>
+    <message>
+        <source>Left arrow</source>
+        <translation>बायाँ तीर</translation>
+    </message>
+    <message>
+        <source>Up arrow</source>
+        <translation>ऊपर तीर</translation>
+    </message>
+    <message>
+        <source>Right arrow</source>
+        <translation>दायाँ तीर</translation>
+    </message>
+    <message>
+        <source>Down arrow</source>
+        <translation>नीचे तीर</translation>
+    </message>
+</context>
+<context>
     <name>Credits</name>
     <message>
         <source>Credits</source>

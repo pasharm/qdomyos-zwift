@@ -255,6 +255,33 @@
     </message>
 </context>
 <context>
+    <name>ControllerButtonsCard</name>
+    <message>
+        <source>Shoulder</source>
+        <translation>Tombol bahu</translation>
+    </message>
+    <message>
+        <source>Power button</source>
+        <translation>Tombol Power</translation>
+    </message>
+    <message>
+        <source>Left arrow</source>
+        <translation>Panah kiri</translation>
+    </message>
+    <message>
+        <source>Up arrow</source>
+        <translation>Panah atas</translation>
+    </message>
+    <message>
+        <source>Right arrow</source>
+        <translation>Panah kanan</translation>
+    </message>
+    <message>
+        <source>Down arrow</source>
+        <translation>Panah bawah</translation>
+    </message>
+</context>
+<context>
     <name>Credits</name>
     <message>
         <source>Credits</source>

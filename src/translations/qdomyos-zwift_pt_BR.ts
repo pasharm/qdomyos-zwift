@@ -255,6 +255,33 @@
     </message>
 </context>
 <context>
+    <name>ControllerButtonsCard</name>
+    <message>
+        <source>Shoulder</source>
+        <translation>Botão de ombro</translation>
+    </message>
+    <message>
+        <source>Power button</source>
+        <translation>Liga/Desliga</translation>
+    </message>
+    <message>
+        <source>Left arrow</source>
+        <translation>Seta esquerda</translation>
+    </message>
+    <message>
+        <source>Up arrow</source>
+        <translation>Seta para cima</translation>
+    </message>
+    <message>
+        <source>Right arrow</source>
+        <translation>Seta direita</translation>
+    </message>
+    <message>
+        <source>Down arrow</source>
+        <translation>Seta para baixo</translation>
+    </message>
+</context>
+<context>
     <name>Credits</name>
     <message>
         <source>Credits</source>

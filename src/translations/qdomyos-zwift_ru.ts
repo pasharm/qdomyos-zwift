@@ -255,6 +255,33 @@
     </message>
 </context>
 <context>
+    <name>ControllerButtonsCard</name>
+    <message>
+        <source>Shoulder</source>
+        <translation>Верхняя кнопка</translation>
+    </message>
+    <message>
+        <source>Power button</source>
+        <translation>Кнопка питания</translation>
+    </message>
+    <message>
+        <source>Left arrow</source>
+        <translation>Стрелка влево</translation>
+    </message>
+    <message>
+        <source>Up arrow</source>
+        <translation>Стрелка вверх</translation>
+    </message>
+    <message>
+        <source>Right arrow</source>
+        <translation>Стрелка вправо</translation>
+    </message>
+    <message>
+        <source>Down arrow</source>
+        <translation>Стрелка вниз</translation>
+    </message>
+</context>
+<context>
     <name>Credits</name>
     <message>
         <source>Credits</source>

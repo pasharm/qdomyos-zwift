@@ -255,6 +255,33 @@
     </message>
 </context>
 <context>
+    <name>ControllerButtonsCard</name>
+    <message>
+        <source>Shoulder</source>
+        <translation>Õlanupp</translation>
+    </message>
+    <message>
+        <source>Power button</source>
+        <translation>Toitenupp</translation>
+    </message>
+    <message>
+        <source>Left arrow</source>
+        <translation>Nool vasakule</translation>
+    </message>
+    <message>
+        <source>Up arrow</source>
+        <translation>Nool üles</translation>
+    </message>
+    <message>
+        <source>Right arrow</source>
+        <translation>Nool paremale</translation>
+    </message>
+    <message>
+        <source>Down arrow</source>
+        <translation>Nool alla</translation>
+    </message>
+</context>
+<context>
     <name>Credits</name>
     <message>
         <source>Credits</source>

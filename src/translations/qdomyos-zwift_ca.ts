@@ -255,6 +255,33 @@
     </message>
 </context>
 <context>
+    <name>ControllerButtonsCard</name>
+    <message>
+        <source>Shoulder</source>
+        <translation>Botó superior</translation>
+    </message>
+    <message>
+        <source>Power button</source>
+        <translation>Botó Power</translation>
+    </message>
+    <message>
+        <source>Left arrow</source>
+        <translation>Fletxa esquerra</translation>
+    </message>
+    <message>
+        <source>Up arrow</source>
+        <translation>Fletxa amunt</translation>
+    </message>
+    <message>
+        <source>Right arrow</source>
+        <translation>Fletxa dreta</translation>
+    </message>
+    <message>
+        <source>Down arrow</source>
+        <translation>Fletxa avall</translation>
+    </message>
+</context>
+<context>
     <name>Credits</name>
     <message>
         <source>Credits</source>

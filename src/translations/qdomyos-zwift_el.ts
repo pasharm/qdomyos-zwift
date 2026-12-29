@@ -255,6 +255,33 @@
     </message>
 </context>
 <context>
+    <name>ControllerButtonsCard</name>
+    <message>
+        <source>Shoulder</source>
+        <translation>Κουμπί ώμου</translation>
+    </message>
+    <message>
+        <source>Power button</source>
+        <translation>Κουμπί Power</translation>
+    </message>
+    <message>
+        <source>Left arrow</source>
+        <translation>Αριστερό βέλος</translation>
+    </message>
+    <message>
+        <source>Up arrow</source>
+        <translation>Πάνω βέλος</translation>
+    </message>
+    <message>
+        <source>Right arrow</source>
+        <translation>Δεξί βέλος</translation>
+    </message>
+    <message>
+        <source>Down arrow</source>
+        <translation>Κάτω βέλος</translation>
+    </message>
+</context>
+<context>
     <name>Credits</name>
     <message>
         <source>Credits</source>

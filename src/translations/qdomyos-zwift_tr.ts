@@ -255,6 +255,33 @@
     </message>
 </context>
 <context>
+    <name>ControllerButtonsCard</name>
+    <message>
+        <source>Shoulder</source>
+        <translation>Omuz düğmesi</translation>
+    </message>
+    <message>
+        <source>Power button</source>
+        <translation>Güç düğmesi</translation>
+    </message>
+    <message>
+        <source>Left arrow</source>
+        <translation>Sol ok</translation>
+    </message>
+    <message>
+        <source>Up arrow</source>
+        <translation>Yukarı ok</translation>
+    </message>
+    <message>
+        <source>Right arrow</source>
+        <translation>Sağ ok</translation>
+    </message>
+    <message>
+        <source>Down arrow</source>
+        <translation>Aşağı ok</translation>
+    </message>
+</context>
+<context>
     <name>Credits</name>
     <message>
         <source>Credits</source>

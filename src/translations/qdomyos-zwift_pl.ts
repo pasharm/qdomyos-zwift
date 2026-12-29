@@ -255,6 +255,33 @@
     </message>
 </context>
 <context>
+    <name>ControllerButtonsCard</name>
+    <message>
+        <source>Shoulder</source>
+        <translation>Górny przycisk</translation>
+    </message>
+    <message>
+        <source>Power button</source>
+        <translation>Zasilanie</translation>
+    </message>
+    <message>
+        <source>Left arrow</source>
+        <translation>Strzałka w lewo</translation>
+    </message>
+    <message>
+        <source>Up arrow</source>
+        <translation>Strzałka w górę</translation>
+    </message>
+    <message>
+        <source>Right arrow</source>
+        <translation>Strzałka w prawo</translation>
+    </message>
+    <message>
+        <source>Down arrow</source>
+        <translation>Strzałka w dół</translation>
+    </message>
+</context>
+<context>
     <name>Credits</name>
     <message>
         <source>Credits</source>

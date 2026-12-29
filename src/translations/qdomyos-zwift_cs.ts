@@ -255,6 +255,33 @@
     </message>
 </context>
 <context>
+    <name>ControllerButtonsCard</name>
+    <message>
+        <source>Shoulder</source>
+        <translation>Horní tlačítko</translation>
+    </message>
+    <message>
+        <source>Power button</source>
+        <translation>Tlačítko Power</translation>
+    </message>
+    <message>
+        <source>Left arrow</source>
+        <translation>Šipka doleva</translation>
+    </message>
+    <message>
+        <source>Up arrow</source>
+        <translation>Šipka nahoru</translation>
+    </message>
+    <message>
+        <source>Right arrow</source>
+        <translation>Šipka doprava</translation>
+    </message>
+    <message>
+        <source>Down arrow</source>
+        <translation>Šipka dolů</translation>
+    </message>
+</context>
+<context>
     <name>Credits</name>
     <message>
         <source>Credits</source>

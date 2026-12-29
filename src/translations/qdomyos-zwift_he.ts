@@ -255,6 +255,33 @@
     </message>
 </context>
 <context>
+    <name>ControllerButtonsCard</name>
+    <message>
+        <source>Shoulder</source>
+        <translation>כפתור כתף</translation>
+    </message>
+    <message>
+        <source>Power button</source>
+        <translation>כפתור הפעלה</translation>
+    </message>
+    <message>
+        <source>Left arrow</source>
+        <translation>חץ שמאלה</translation>
+    </message>
+    <message>
+        <source>Up arrow</source>
+        <translation>חץ למעלה</translation>
+    </message>
+    <message>
+        <source>Right arrow</source>
+        <translation>חץ ימינה</translation>
+    </message>
+    <message>
+        <source>Down arrow</source>
+        <translation>חץ למטה</translation>
+    </message>
+</context>
+<context>
     <name>Credits</name>
     <message>
         <source>Credits</source>

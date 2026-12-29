@@ -255,6 +255,33 @@
     </message>
 </context>
 <context>
+    <name>ControllerButtonsCard</name>
+    <message>
+        <source>Shoulder</source>
+        <translation>肩鍵</translation>
+    </message>
+    <message>
+        <source>Power button</source>
+        <translation>Power 按鍵</translation>
+    </message>
+    <message>
+        <source>Left arrow</source>
+        <translation>左箭頭</translation>
+    </message>
+    <message>
+        <source>Up arrow</source>
+        <translation>上箭頭</translation>
+    </message>
+    <message>
+        <source>Right arrow</source>
+        <translation>右箭頭</translation>
+    </message>
+    <message>
+        <source>Down arrow</source>
+        <translation>下箭頭</translation>
+    </message>
+</context>
+<context>
     <name>Credits</name>
     <message>
         <source>Credits</source>

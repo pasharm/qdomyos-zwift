@@ -255,6 +255,33 @@
     </message>
 </context>
 <context>
+    <name>ControllerButtonsCard</name>
+    <message>
+        <source>Shoulder</source>
+        <translation>Rameni gumb</translation>
+    </message>
+    <message>
+        <source>Power button</source>
+        <translation>Gumb Power</translation>
+    </message>
+    <message>
+        <source>Left arrow</source>
+        <translation>Strelica lijevo</translation>
+    </message>
+    <message>
+        <source>Up arrow</source>
+        <translation>Strelica gore</translation>
+    </message>
+    <message>
+        <source>Right arrow</source>
+        <translation>Strelica desno</translation>
+    </message>
+    <message>
+        <source>Down arrow</source>
+        <translation>Strelica dolje</translation>
+    </message>
+</context>
+<context>
     <name>Credits</name>
     <message>
         <source>Credits</source>

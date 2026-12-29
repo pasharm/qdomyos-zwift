@@ -575,7 +575,8 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                     // Modern look: the whole frame of the setting - its label, control and
                     // description - or the whole card of a tile, with their corners: M3 lights a
                     // list item whole, and a bar over the label alone cut the frame across
-                    var shape = window.ui.modern ? (row.modernCard === true ? row : settingFrameOf(row)) : null
+                    // litAlone: one setting of a card that draws several, not the frame around all of them
+                    var shape = window.ui.modern ? (row.modernCard === true || row.litAlone === true ? row : settingFrameOf(row)) : null
                     // A switch section that is on (Enable Virtual Device) has no such frame: its switch
                     // row is the top of a block of its own, already as wide as the block. Lit exactly,
                     // with its own corners: the room added below ran over the outline of the block
@@ -587,7 +588,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                         y = p.y
                         width = shape.width
                         height = shape.height
-                        radius = row.modernCard === true ? row.cardRadius : shape.radius
+                        radius = row.modernCard === true ? row.cardRadius : shape.radius !== undefined ? shape.radius : 12
                         return
                     }
                     // Around the row itself (an indented row of a subsection is narrower than
@@ -5832,7 +5833,18 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                                 color: window.ui.modern ? window.ui.textMuted : Material.color(Material.Lime)
                             }
 
+                            // Modern look: the controllers with the action written at each button; the rows below are the
+                            // classic look
+                            Loader {
+                                active: window.ui.modern
+                                visible: active
+                                Layout.fillWidth: true
+                                Layout.topMargin: 8
+                                sourceComponent: ControllerButtonsCard { store: settings }
+                            }
+
                             Label {
+                                visible: !window.ui.modern
                                 text: qsTr("Left Controller Buttons")
                                 // Modern look: a subheader of the section, Title Small 14 Medium in the accent (T-593)
                                 font.weight: window.ui.modern ? Font.Medium : Font.Bold
@@ -5844,6 +5856,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                             }
 
                             UiSettingsRow {
+                                visible: !window.ui.modern
                                 Label {
                                     Layout.columnSpan: parent.stackedRow ? parent.columns : 1
                                     text: qsTr("Left Up:")
@@ -5858,6 +5871,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                             }
 
                             UiSettingsRow {
+                                visible: !window.ui.modern
                                 Label {
                                     Layout.columnSpan: parent.stackedRow ? parent.columns : 1
                                     text: qsTr("Left Down:")
@@ -5872,6 +5886,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                             }
 
                             UiSettingsRow {
+                                visible: !window.ui.modern
                                 Label {
                                     Layout.columnSpan: parent.stackedRow ? parent.columns : 1
                                     text: qsTr("Left Left:")
@@ -5886,6 +5901,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                             }
 
                             UiSettingsRow {
+                                visible: !window.ui.modern
                                 Label {
                                     Layout.columnSpan: parent.stackedRow ? parent.columns : 1
                                     text: qsTr("Left Right:")
@@ -5900,6 +5916,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                             }
 
                             UiSettingsRow {
+                                visible: !window.ui.modern
                                 Label {
                                     Layout.columnSpan: parent.stackedRow ? parent.columns : 1
                                     text: qsTr("Left Shoulder:")
@@ -5914,6 +5931,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                             }
 
                             UiSettingsRow {
+                                visible: !window.ui.modern
                                 Label {
                                     Layout.columnSpan: parent.stackedRow ? parent.columns : 1
                                     text: qsTr("Left Power:")
@@ -5927,7 +5945,16 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                                 }
                             }
 
+                            Loader {
+                                active: window.ui.modern
+                                visible: active
+                                Layout.fillWidth: true
+                                Layout.topMargin: 8
+                                sourceComponent: ControllerButtonsCard { store: settings; rightHand: true }
+                            }
+
                             Label {
+                                visible: !window.ui.modern
                                 text: qsTr("Right Controller Buttons")
                                 // Modern look: a subheader of the section, Title Small 14 Medium in the accent (T-593)
                                 font.weight: window.ui.modern ? Font.Medium : Font.Bold
@@ -5939,6 +5966,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                             }
 
                             UiSettingsRow {
+                                visible: !window.ui.modern
                                 Label {
                                     Layout.columnSpan: parent.stackedRow ? parent.columns : 1
                                     text: qsTr("Right Y:")
@@ -5953,6 +5981,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                             }
 
                             UiSettingsRow {
+                                visible: !window.ui.modern
                                 Label {
                                     Layout.columnSpan: parent.stackedRow ? parent.columns : 1
                                     text: qsTr("Right A:")
@@ -5967,6 +5996,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                             }
 
                             UiSettingsRow {
+                                visible: !window.ui.modern
                                 Label {
                                     Layout.columnSpan: parent.stackedRow ? parent.columns : 1
                                     text: qsTr("Right B:")
@@ -5981,6 +6011,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                             }
 
                             UiSettingsRow {
+                                visible: !window.ui.modern
                                 Label {
                                     Layout.columnSpan: parent.stackedRow ? parent.columns : 1
                                     text: qsTr("Right Z:")
@@ -5995,6 +6026,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                             }
 
                             UiSettingsRow {
+                                visible: !window.ui.modern
                                 Label {
                                     Layout.columnSpan: parent.stackedRow ? parent.columns : 1
                                     text: qsTr("Right Shoulder:")
@@ -6009,6 +6041,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                             }
 
                             UiSettingsRow {
+                                visible: !window.ui.modern
                                 Label {
                                     Layout.columnSpan: parent.stackedRow ? parent.columns : 1
                                     text: qsTr("Right Power:")
