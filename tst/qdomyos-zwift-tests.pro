@@ -74,6 +74,7 @@ SOURCES += \
         Devices/TestEchelonUnlock.cpp \
         Devices/TestFitProProtocol.cpp \
         Devices/TestNautilusTreadmillParser.cpp \
+        Devices/TestBowflexT216TreadmillParser.cpp \
         Devices/TestFtmsBikeResistance.cpp \
         Devices/TestBkoolBikeCadence.cpp \
         Devices/TestMyxBikeSensor.cpp \
@@ -169,6 +170,7 @@ HEADERS += \
     Devices/TestApexBikeParser.h \
     Devices/TestEchelonUnlock.h \
     Devices/TestNautilusTreadmillParser.h \
+    Devices/TestBowflexT216TreadmillParser.h \
     Devices/TestFtmsBikeResistance.h \
     Devices/TestTrxAppGateUsBellipticalParser.h \
     Devices/TestTrxAppGateUsTreadmillParser.h \
