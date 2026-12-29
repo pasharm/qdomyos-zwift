@@ -108,7 +108,7 @@ class horizontreadmill : public treadmill {
     QByteArray lastPacketComplete;
     ParagonXTelemetry::NotificationAssembler paragonPacketAssembler;
     ParagonXTelemetry::SessionState paragonSessionState;
-    QDateTime lastRefreshCharacteristicChanged = QDateTime::currentDateTimeUtc();
+    QDateTime lastRefreshCharacteristicChanged = QDateTime::currentDateTime();
     bool firstDistanceCalculated = false;
     double lastDirectDistance = -1;
     // Time (ms) of the last non-zero cadence from the treadmill (FTMS or RSC). RSC and FTMS arrive in separate packets,

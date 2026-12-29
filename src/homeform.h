@@ -1675,7 +1675,7 @@ public:
     QDateTime automaticShiftingGearDownStartTime = QDateTime::currentDateTime();
 
     // Timer jitter detection variables (same logic as trainprogram::scheduler)
-    QDateTime lastUpdateCall = QDateTime::currentDateTimeUtc();
+    QDateTime lastUpdateCall = QDateTime::currentDateTime();
 
     // Android notification: live line instead of "QZ is running" (machine, state, time, values)
     void updateAndroidNotification(QSettings &settings);

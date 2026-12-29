@@ -291,7 +291,7 @@ private slots:
     QDateTime stepClock() const { return heldSince.isValid() ? heldSince : QDateTime::currentDateTime(); }
     
     int64_t currentTimerJitter = 0;
-    QDateTime lastSchedulerCall = QDateTime::currentDateTimeUtc();
+    QDateTime lastSchedulerCall = QDateTime::currentDateTime();
 
     QUdpSocket* pelotonOCRsocket = nullptr;
     void pelotonOCRcomputeTime(QString t);

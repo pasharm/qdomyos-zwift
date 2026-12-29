@@ -241,7 +241,7 @@ double treadmill::minStepSpeed() { return 0.5; }
 
 void treadmill::update_metrics(bool watt_calc, const double watts, const bool from_accessory) {
 
-    QDateTime current = QDateTime::currentDateTimeUtc();
+    QDateTime current = QDateTime::currentDateTime();
     double deltaTime = (((double)_lastTimeUpdate.msecsTo(current)) / ((double)1000.0));
     QSettings settings;
     bool power_as_treadmill =
@@ -893,7 +893,7 @@ void treadmill::evaluateStepCount(bool cadenceAlreadyInStepsPerMinute) {
     const double stepGain = settings.value(QZSettings::step_gain, QZSettings::default_step_gain).toDouble();
     // a cadence QZ already doubled (Doubling Cadence for Run) counts both legs
     StepCount += stepCountIncrement(Speed.value(), Cadence.value(),
-                                   Cadence.lastChanged().msecsTo(QDateTime::currentDateTimeUtc()),
+                                   Cadence.lastChanged().msecsTo(QDateTime::currentDateTime()),
                                    stepGain, cadenceAlreadyInStepsPerMinute || cadenceDoubled());
 }
 

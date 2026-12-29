@@ -1024,7 +1024,7 @@ void horizontreadmill::update() {
         update_metrics(!powerReceivedFromPowerSensor, watts(settings.value(QZSettings::weight, QZSettings::default_weight).toFloat()));
 
         if (firstDistanceCalculated) {
-            QDateTime now = QDateTime::currentDateTimeUtc();
+            QDateTime now = QDateTime::currentDateTime();
             KCal +=
                 ((((0.048 * ((double)watts(settings.value(QZSettings::weight, QZSettings::default_weight).toFloat())) +
             1.19) *
@@ -1693,7 +1693,7 @@ void horizontreadmill::serviceDiscovered(const QBluetoothUuid &gatt) {
 // added, as with the distance calculated from speed. The counter is followed in both modes, so turning
 // the option on during a workout adds nothing twice
 void horizontreadmill::setDirectDistance(double treadmillDistance, bool increment) {
-    QDateTime now = QDateTime::currentDateTimeUtc();
+    QDateTime now = QDateTime::currentDateTime();
     if (!increment) {
         Distance = treadmillDistance;
     } else if (lastDirectDistance < 0) {
@@ -1738,7 +1738,7 @@ void horizontreadmill::processCharacteristic(const QBluetoothUuid &uuid, const Q
         settings.value(QZSettings::treadmill_direct_distance_increment,
                        QZSettings::default_treadmill_direct_distance_increment).toBool();
 
-    QDateTime now = QDateTime::currentDateTimeUtc();
+    QDateTime now = QDateTime::currentDateTime();
     double weight = settings.value(QZSettings::weight, QZSettings::default_weight).toFloat();
 
     emit debug(QStringLiteral(" << ") + uuid.toString() + " " + QString::number(newValue.length()) +

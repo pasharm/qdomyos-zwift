@@ -6,7 +6,7 @@ elliptical::elliptical() {}
 
 void elliptical::update_metrics(bool watt_calc, const double watts) {
 
-    QDateTime current = QDateTime::currentDateTimeUtc();
+    QDateTime current = QDateTime::currentDateTime();
     double deltaTime = (((double)_lastTimeUpdate.msecsTo(current)) / ((double)1000.0));
     QSettings settings;
     const bool motion = motionCounts();

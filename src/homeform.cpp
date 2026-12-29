@@ -10348,7 +10348,7 @@ void homeform::update() {
     double ftpZone = 1;
 
     // Timer jitter detection (same logic as trainprogram::scheduler)
-    QDateTime now = QDateTime::currentDateTimeUtc();
+    QDateTime now = QDateTime::currentDateTime();
     qint64 msecsElapsed = lastUpdateCall.msecsTo(now);
     
     // Reset jitter if it's getting too large
