@@ -223,10 +223,11 @@ ApplicationWindow {
     // The modal QML popups open now. On Android a WebView is a native view drawn over
     // everything QML draws (QTBUG-58365): a popup opened while a page with one is shown (the
     // Strava question after Stop, under the charts) stayed under it, and its dimming blocked the
-    // header. The web views move off the screen meanwhile (nativeViewOffset). Android only: the
-    // defect is seen there, on iOS the Strava question was reported to work
+    // header. The web views move off the screen meanwhile (nativeViewOffset). Android, where the
+    // defect is seen, and macOS, whose WebView is a native view too; on iOS the Strava question was
+    // reported to work
     property var popupsOverNativeViews: []
-    readonly property real nativeViewOffset: Qt.platform.os === "android" && popupsOverNativeViews.length > 0
+    readonly property real nativeViewOffset: (Qt.platform.os === "android" || Qt.platform.os === "osx") && popupsOverNativeViews.length > 0
                                              ? Screen.width + Screen.height : 0
     // The side menu or a modal popup is open: the items under it leave the accessibility tree. Qt 5 has no modality
     // for screen readers (QTBUG-140200: Qt 6.11 and 6.12)
