@@ -228,6 +228,9 @@ ApplicationWindow {
     property var popupsOverNativeViews: []
     readonly property real nativeViewOffset: Qt.platform.os === "android" && popupsOverNativeViews.length > 0
                                              ? Screen.width + Screen.height : 0
+    // The side menu or a modal popup is open: the items under it leave the accessibility tree. Qt 5 has no modality
+    // for screen readers (QTBUG-140200: Qt 6.11 and 6.12)
+    readonly property bool modalOpen: drawer.opened || popupsOverNativeViews.length > 0
     // From aboutToShow (before the enter transition) to aboutToHide, and on destruction: a popup
     // destroyed while open would keep the web views away
     function popupOverNativeViewsShown(popup) {
