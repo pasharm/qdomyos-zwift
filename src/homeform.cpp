@@ -10758,7 +10758,8 @@ void homeform::update() {
                 qDebug() << QStringLiteral("continued workout: the belt moves");
                 Start_inner(false);
             } else {
-                autoResumeCheck(bluetoothManager->device()->currentSpeed().value());
+                bluetoothdevice *device = bluetoothManager->device();
+                autoResumeCheck(device->connectionMissing() ? 0 : device->currentSpeed().value());
             }
         } else if (bluetoothManager->device()->deviceType() == STAIRCLIMBER) {
             odometer->setValue(QString::number(bluetoothManager->device()->odometer() * unit_conversion, 'f', 2));
