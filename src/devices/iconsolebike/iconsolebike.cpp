@@ -240,13 +240,11 @@ void iconsolebike::readSocket() {
     // Parse metrics if this is a polling response
     if (initDone && data.length() >= 20 && data[0] == (char)0xF0 && data[1] == (char)0xB2) {
         // Metrics packet received.
-        // packet[8] == 0x01 marks a valid cadence/speed/power frame.
-        // When packet[8] == 0x02 the cadence field (packet[9]) carries
-        // unrelated data; skip updating those metrics to avoid the
-        // jumping readings seen on the Ride6 iPlus at low resistance.
+        // packet[8] is the hundreds of the cadence, sent + 1: 0x01 below 100 rpm,
+        // 0x02 from 100 rpm. Any other value is not a plausible cadence, so skip it.
         QSettings settings;
         Resistance = GetResistanceFromPacket(data);
-        if ((uint8_t)data[8] == 0x01) {
+        if ((uint8_t)data[8] == 0x01 || (uint8_t)data[8] == 0x02) {
             Cadence = GetCadenceFromPacket(data);
             Speed = GetSpeedFromPacket(data);
             m_watt = GetPowerFromPacket(data);
@@ -375,7 +373,9 @@ uint16_t iconsolebike::GetCadenceFromPacket(const QByteArray &packet) {
 
     // packet[9] encodes cadence in RPM directly (1:1 mapping).
     // Verified against three sessions: [9]=58→60 rpm, [9]=79→80 rpm, [9]=97→100 rpm.
-    uint8_t raw = (uint8_t)packet[9];
+    // packet[8] adds the hundreds, sent + 1. In the log of another iConsole bike with the same frame (issue 3728)
+    // [8]/[9] goes 1/97, 1/100, 2/2, 2/5 while the speed rises steadily.
+    const uint16_t raw = ((uint8_t)packet[8] == 0x02 ? 100 : 0) + (uint8_t)packet[9];
 
     if (raw <= 1) {
         return 0;
@@ -392,13 +392,7 @@ double iconsolebike::GetSpeedFromPacket(const QByteArray &packet) {
     // Speed is derived from cadence via the fixed gear ratio of this bike.
     // Empirically measured constant across three sessions:
     //   22 kph / 58 rpm = 0.379,  30 kph / 79 rpm = 0.380,  37 kph / 97 rpm = 0.381
-    uint8_t raw = (uint8_t)packet[9];
-
-    if (raw <= 1) {
-        return 0.0;
-    }
-
-    return raw * 0.38;
+    return GetCadenceFromPacket(packet) * 0.38;
 }
 
 uint16_t iconsolebike::GetPowerFromPacket(const QByteArray &packet) {
@@ -406,18 +400,37 @@ uint16_t iconsolebike::GetPowerFromPacket(const QByteArray &packet) {
         return 0;
     }
 
-    uint8_t cadence_raw = (uint8_t)packet[9];
-    if (cadence_raw <= 1) {
+    const uint16_t cadence = GetCadenceFromPacket(packet);
+    if (cadence == 0) {
         return 0;
     }
 
+    return powerFromLevel(GetResistanceFromPacket(packet), cadence);
+}
+
+uint16_t iconsolebike::powerFromLevel(double load, double cadence) {
     // Empirical power surface using load (L) and cadence in rpm (R):
     // P(L,R) = -25.7646 - 13.4642*L + 1.3646*R + 0.9992*L^2 + 0.1915*L*R + 0.001468*R^2
-    const double load = GetResistanceFromPacket(packet);
-    const double cadence = cadence_raw;
     const double watts = -25.7646 - (13.4642 * load) + (1.3646 * cadence) + (0.9992 * load * load) +
                          (0.1915 * load * cadence) + (0.001468 * cadence * cadence);
     return qMax(0, qRound(watts));
+}
+
+resistance_t iconsolebike::levelFromPower(uint16_t power, double cadence) {
+    // Below about 55 rpm the formula no longer grows with every level, and a target received while the pedals are
+    // still speeding up would ask for a far too heavy level: use at least 60 rpm.
+    const double rpm = qMax(60.0, cadence);
+    resistance_t best = 1;
+    for (resistance_t level = 2; level <= 32; level++) {
+        if (qAbs(powerFromLevel(level, rpm) - power) < qAbs(powerFromLevel(best, rpm) - power)) {
+            best = level;
+        }
+    }
+    return best;
+}
+
+resistance_t iconsolebike::resistanceFromPowerRequest(uint16_t power) {
+    return levelFromPower(power, Cadence.value());
 }
 
 uint8_t iconsolebike::GetResistanceFromPacket(const QByteArray &packet) {

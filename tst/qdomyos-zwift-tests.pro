@@ -118,6 +118,7 @@ SOURCES += \
         Devices/TestKettlerClassicPower.cpp \
         Devices/TestFitPlusBikeResistance.cpp \
         Devices/TestFitPlusBikeVirtufitLayout.cpp \
+        Devices/TestIConsoleBike.cpp \
         Devices/TestTargetPowerOverride.cpp \
         Devices/TestExternalPowerErg.cpp \
         Devices/TestTargetPowerRelease.cpp \

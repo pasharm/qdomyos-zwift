@@ -39,6 +39,12 @@ class iconsolebike : public bike {
     bool connected() override;
 
     resistance_t pelotonToBikeResistance(int pelotonResistance) override;
+    resistance_t resistanceFromPowerRequest(uint16_t power) override;
+
+    // Static so the frame decoding and the ERG level can be tested without a bike
+    static uint16_t GetCadenceFromPacket(const QByteArray &packet);
+    static uint16_t powerFromLevel(double load, double cadence);
+    static resistance_t levelFromPower(uint16_t power, double cadence);
 
   public slots:
     void deviceDiscovered(const QBluetoothDeviceInfo &device);
@@ -80,7 +86,6 @@ class iconsolebike : public bike {
     void forceResistance(resistance_t requestResistance);
 
     // Packet parsing
-    uint16_t GetCadenceFromPacket(const QByteArray &packet);
     double GetSpeedFromPacket(const QByteArray &packet);
     uint16_t GetPowerFromPacket(const QByteArray &packet);
     uint8_t GetResistanceFromPacket(const QByteArray &packet);
