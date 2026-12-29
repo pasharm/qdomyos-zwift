@@ -127,6 +127,7 @@ const context = {
     location: { host: '', pathname: '/chartjs/chart.htm' },
     document: {
         hidden: false,
+        documentElement: { offsetWidth: 1080 },
         addEventListener() {},
         getElementById(id) {
             if (!canvases[id])
