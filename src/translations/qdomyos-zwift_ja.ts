@@ -2,6 +2,61 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="ja_JP">
 <context>
+    <name>AutoShiftCard</name>
+    <message>
+        <source>Profile in use: %1</source>
+        <translation>使用中のプロファイル: %1</translation>
+    </message>
+    <message>
+        <source>Easier gear at %1 rpm and under, harder gear at %2 rpm and over</source>
+        <translation>%1 rpm 以下で軽いギア、%2 rpm 以上で重いギアに変速</translation>
+    </message>
+    <message>
+        <source>Easier</source>
+        <translation>軽く</translation>
+    </message>
+    <message>
+        <source>Keep the gear</source>
+        <translation>ギアを維持</translation>
+    </message>
+    <message>
+        <source>Harder</source>
+        <translation>重く</translation>
+    </message>
+    <message>
+        <source>rpm</source>
+        <translation>rpm</translation>
+    </message>
+    <message>
+        <source>The easier gear needs a lower cadence than the harder one: from %1 rpm QZ always takes a harder gear.</source>
+        <translation>軽いギアに変えるケイデンスは、重いギアに変えるケイデンスより低くしてください。%1 rpm 以上では、QZは常に重いギアに変速します。</translation>
+    </message>
+    <message>
+        <source>Harder gear</source>
+        <translation>重いギアへ</translation>
+    </message>
+    <message>
+        <source>Easier gear</source>
+        <translation>軽いギアへ</translation>
+    </message>
+    <message>
+        <source>For at least, seconds</source>
+        <translation>継続時間（秒以上）</translation>
+    </message>
+    <message>
+        <source>Cadence at or over, rpm</source>
+        <translation>ケイデンス（rpm 以上）</translation>
+    </message>
+    <message>
+        <source>Cadence at or under, rpm</source>
+        <translation>ケイデンス（rpm 以下）</translation>
+    </message>
+    <message>
+        <source>In between, QZ keeps the gear and starts the time again.</source>
+        <translation>その間のケイデンスでは、QZはギアを維持し、時間を最初から計り直します。</translation>
+    </message>
+</context>
+<context>
     <name>CadenceHint</name>
     <message>
         <source>Cadence %1 is twice the usual one for this speed. Stop doubling it?</source>

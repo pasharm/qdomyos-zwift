@@ -2,6 +2,61 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="el_GR">
 <context>
+    <name>AutoShiftCard</name>
+    <message>
+        <source>Profile in use: %1</source>
+        <translation>Προφίλ σε χρήση: %1</translation>
+    </message>
+    <message>
+        <source>Easier gear at %1 rpm and under, harder gear at %2 rpm and over</source>
+        <translation>Ελαφρύτερη σχέση στις %1 rpm και κάτω, βαρύτερη σχέση στις %2 rpm και πάνω</translation>
+    </message>
+    <message>
+        <source>Easier</source>
+        <translation>Ελαφρύτερη</translation>
+    </message>
+    <message>
+        <source>Keep the gear</source>
+        <translation>Ίδια σχέση</translation>
+    </message>
+    <message>
+        <source>Harder</source>
+        <translation>Βαρύτερη</translation>
+    </message>
+    <message>
+        <source>rpm</source>
+        <translation>rpm</translation>
+    </message>
+    <message>
+        <source>The easier gear needs a lower cadence than the harder one: from %1 rpm QZ always takes a harder gear.</source>
+        <translation>Η ελαφρύτερη σχέση χρειάζεται χαμηλότερη συχνότητα από τη βαρύτερη: από %1 rpm και πάνω το QZ βάζει πάντα βαρύτερη σχέση.</translation>
+    </message>
+    <message>
+        <source>Harder gear</source>
+        <translation>Βαρύτερη σχέση</translation>
+    </message>
+    <message>
+        <source>Easier gear</source>
+        <translation>Ελαφρύτερη σχέση</translation>
+    </message>
+    <message>
+        <source>For at least, seconds</source>
+        <translation>Για τουλάχιστον, δευτερόλεπτα</translation>
+    </message>
+    <message>
+        <source>Cadence at or over, rpm</source>
+        <translation>Συχνότητα από, rpm</translation>
+    </message>
+    <message>
+        <source>Cadence at or under, rpm</source>
+        <translation>Συχνότητα έως, rpm</translation>
+    </message>
+    <message>
+        <source>In between, QZ keeps the gear and starts the time again.</source>
+        <translation>Ανάμεσά τους, το QZ κρατά τη σχέση και μετρά τον χρόνο ξανά από την αρχή.</translation>
+    </message>
+</context>
+<context>
     <name>CadenceHint</name>
     <message>
         <source>Cadence %1 is twice the usual one for this speed. Stop doubling it?</source>

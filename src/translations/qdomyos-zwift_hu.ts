@@ -2,6 +2,61 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="hu_HU">
 <context>
+    <name>AutoShiftCard</name>
+    <message>
+        <source>Profile in use: %1</source>
+        <translation>Használt profil: %1</translation>
+    </message>
+    <message>
+        <source>Easier gear at %1 rpm and under, harder gear at %2 rpm and over</source>
+        <translation>Könnyebb fokozat %1 rpm-nél és alatta, nehezebb fokozat %2 rpm-nél és felette</translation>
+    </message>
+    <message>
+        <source>Easier</source>
+        <translation>Könnyebb</translation>
+    </message>
+    <message>
+        <source>Keep the gear</source>
+        <translation>Marad a fokozat</translation>
+    </message>
+    <message>
+        <source>Harder</source>
+        <translation>Nehezebb</translation>
+    </message>
+    <message>
+        <source>rpm</source>
+        <translation>rpm</translation>
+    </message>
+    <message>
+        <source>The easier gear needs a lower cadence than the harder one: from %1 rpm QZ always takes a harder gear.</source>
+        <translation>A könnyebb fokozathoz alacsonyabb kadencia kell, mint a nehezebbhez: %1 rpm-től a QZ mindig nehezebb fokozatra vált.</translation>
+    </message>
+    <message>
+        <source>Harder gear</source>
+        <translation>Nehezebb fokozat</translation>
+    </message>
+    <message>
+        <source>Easier gear</source>
+        <translation>Könnyebb fokozat</translation>
+    </message>
+    <message>
+        <source>For at least, seconds</source>
+        <translation>Legalább, másodperc</translation>
+    </message>
+    <message>
+        <source>Cadence at or over, rpm</source>
+        <translation>Kadencia legalább, rpm</translation>
+    </message>
+    <message>
+        <source>Cadence at or under, rpm</source>
+        <translation>Kadencia legfeljebb, rpm</translation>
+    </message>
+    <message>
+        <source>In between, QZ keeps the gear and starts the time again.</source>
+        <translation>A kettő között a QZ tartja a fokozatot, és újrakezdi az idő számlálását.</translation>
+    </message>
+</context>
+<context>
     <name>CadenceHint</name>
     <message>
         <source>Cadence %1 is twice the usual one for this speed. Stop doubling it?</source>

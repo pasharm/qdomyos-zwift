@@ -2,6 +2,61 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="vi_VN">
 <context>
+    <name>AutoShiftCard</name>
+    <message>
+        <source>Profile in use: %1</source>
+        <translation>Cấu hình đang dùng: %1</translation>
+    </message>
+    <message>
+        <source>Easier gear at %1 rpm and under, harder gear at %2 rpm and over</source>
+        <translation>Số nhẹ hơn khi từ %1 rpm trở xuống, số nặng hơn khi từ %2 rpm trở lên</translation>
+    </message>
+    <message>
+        <source>Easier</source>
+        <translation>Nhẹ hơn</translation>
+    </message>
+    <message>
+        <source>Keep the gear</source>
+        <translation>Giữ nguyên số</translation>
+    </message>
+    <message>
+        <source>Harder</source>
+        <translation>Nặng hơn</translation>
+    </message>
+    <message>
+        <source>rpm</source>
+        <translation>rpm</translation>
+    </message>
+    <message>
+        <source>The easier gear needs a lower cadence than the harder one: from %1 rpm QZ always takes a harder gear.</source>
+        <translation>Guồng chân để chuyển số nhẹ hơn phải thấp hơn guồng chân để chuyển số nặng hơn: từ %1 rpm, QZ luôn chuyển sang số nặng hơn.</translation>
+    </message>
+    <message>
+        <source>Harder gear</source>
+        <translation>Số nặng hơn</translation>
+    </message>
+    <message>
+        <source>Easier gear</source>
+        <translation>Số nhẹ hơn</translation>
+    </message>
+    <message>
+        <source>For at least, seconds</source>
+        <translation>Trong ít nhất (giây)</translation>
+    </message>
+    <message>
+        <source>Cadence at or over, rpm</source>
+        <translation>Guồng chân tối thiểu (rpm)</translation>
+    </message>
+    <message>
+        <source>Cadence at or under, rpm</source>
+        <translation>Guồng chân tối đa (rpm)</translation>
+    </message>
+    <message>
+        <source>In between, QZ keeps the gear and starts the time again.</source>
+        <translation>Ở khoảng giữa, QZ giữ nguyên số và tính lại thời gian từ đầu.</translation>
+    </message>
+</context>
+<context>
     <name>CadenceHint</name>
     <message>
         <source>Cadence %1 is twice the usual one for this speed. Stop doubling it?</source>

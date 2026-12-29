@@ -2,6 +2,61 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="hi_IN">
 <context>
+    <name>AutoShiftCard</name>
+    <message>
+        <source>Profile in use: %1</source>
+        <translation>इस्तेमाल हो रही प्रोफ़ाइल: %1</translation>
+    </message>
+    <message>
+        <source>Easier gear at %1 rpm and under, harder gear at %2 rpm and over</source>
+        <translation>%1 rpm या उससे कम पर हल्का गियर, %2 rpm या उससे ज़्यादा पर भारी गियर</translation>
+    </message>
+    <message>
+        <source>Easier</source>
+        <translation>हल्का</translation>
+    </message>
+    <message>
+        <source>Keep the gear</source>
+        <translation>वही गियर</translation>
+    </message>
+    <message>
+        <source>Harder</source>
+        <translation>भारी</translation>
+    </message>
+    <message>
+        <source>rpm</source>
+        <translation>rpm</translation>
+    </message>
+    <message>
+        <source>The easier gear needs a lower cadence than the harder one: from %1 rpm QZ always takes a harder gear.</source>
+        <translation>हल्के गियर का कैडेंस भारी गियर के कैडेंस से कम होना चाहिए: %1 rpm से QZ हमेशा भारी गियर लगाता है।</translation>
+    </message>
+    <message>
+        <source>Harder gear</source>
+        <translation>भारी गियर</translation>
+    </message>
+    <message>
+        <source>Easier gear</source>
+        <translation>हल्का गियर</translation>
+    </message>
+    <message>
+        <source>For at least, seconds</source>
+        <translation>कम से कम इतनी देर (सेकंड)</translation>
+    </message>
+    <message>
+        <source>Cadence at or over, rpm</source>
+        <translation>कैडेंस इतना या ज़्यादा (rpm)</translation>
+    </message>
+    <message>
+        <source>Cadence at or under, rpm</source>
+        <translation>कैडेंस इतना या कम (rpm)</translation>
+    </message>
+    <message>
+        <source>In between, QZ keeps the gear and starts the time again.</source>
+        <translation>इनके बीच QZ वही गियर रखता है और समय फिर से गिनना शुरू करता है।</translation>
+    </message>
+</context>
+<context>
     <name>CadenceHint</name>
     <message>
         <source>Cadence %1 is twice the usual one for this speed. Stop doubling it?</source>

@@ -2,6 +2,61 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="th_TH">
 <context>
+    <name>AutoShiftCard</name>
+    <message>
+        <source>Profile in use: %1</source>
+        <translation>โปรไฟล์ที่ใช้อยู่: %1</translation>
+    </message>
+    <message>
+        <source>Easier gear at %1 rpm and under, harder gear at %2 rpm and over</source>
+        <translation>เกียร์เบาลงที่ %1 rpm หรือต่ำกว่า เกียร์หนักขึ้นที่ %2 rpm หรือสูงกว่า</translation>
+    </message>
+    <message>
+        <source>Easier</source>
+        <translation>เบาลง</translation>
+    </message>
+    <message>
+        <source>Keep the gear</source>
+        <translation>คงเกียร์เดิม</translation>
+    </message>
+    <message>
+        <source>Harder</source>
+        <translation>หนักขึ้น</translation>
+    </message>
+    <message>
+        <source>rpm</source>
+        <translation>rpm</translation>
+    </message>
+    <message>
+        <source>The easier gear needs a lower cadence than the harder one: from %1 rpm QZ always takes a harder gear.</source>
+        <translation>แคเดนซ์สำหรับเกียร์เบาลงต้องต่ำกว่าแคเดนซ์สำหรับเกียร์หนักขึ้น: ตั้งแต่ %1 rpm ขึ้นไป QZ จะเปลี่ยนเป็นเกียร์หนักขึ้นเสมอ</translation>
+    </message>
+    <message>
+        <source>Harder gear</source>
+        <translation>เกียร์หนักขึ้น</translation>
+    </message>
+    <message>
+        <source>Easier gear</source>
+        <translation>เกียร์เบาลง</translation>
+    </message>
+    <message>
+        <source>For at least, seconds</source>
+        <translation>นานอย่างน้อย (วินาที)</translation>
+    </message>
+    <message>
+        <source>Cadence at or over, rpm</source>
+        <translation>แคเดนซ์ตั้งแต่ (rpm)</translation>
+    </message>
+    <message>
+        <source>Cadence at or under, rpm</source>
+        <translation>แคเดนซ์ไม่เกิน (rpm)</translation>
+    </message>
+    <message>
+        <source>In between, QZ keeps the gear and starts the time again.</source>
+        <translation>เมื่ออยู่ระหว่างสองค่านี้ QZ จะคงเกียร์เดิมและเริ่มจับเวลาใหม่</translation>
+    </message>
+</context>
+<context>
     <name>CadenceHint</name>
     <message>
         <source>Cadence %1 is twice the usual one for this speed. Stop doubling it?</source>

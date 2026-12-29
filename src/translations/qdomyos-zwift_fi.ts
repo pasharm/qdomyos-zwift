@@ -2,6 +2,61 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="fi_FI">
 <context>
+    <name>AutoShiftCard</name>
+    <message>
+        <source>Profile in use: %1</source>
+        <translation>Käytössä oleva profiili: %1</translation>
+    </message>
+    <message>
+        <source>Easier gear at %1 rpm and under, harder gear at %2 rpm and over</source>
+        <translation>Kevyempi vaihde, kun kadenssi on enintään %1 rpm, raskaampi, kun se on vähintään %2 rpm</translation>
+    </message>
+    <message>
+        <source>Easier</source>
+        <translation>Kevyempi</translation>
+    </message>
+    <message>
+        <source>Keep the gear</source>
+        <translation>Sama vaihde</translation>
+    </message>
+    <message>
+        <source>Harder</source>
+        <translation>Raskaampi</translation>
+    </message>
+    <message>
+        <source>rpm</source>
+        <translation>rpm</translation>
+    </message>
+    <message>
+        <source>The easier gear needs a lower cadence than the harder one: from %1 rpm QZ always takes a harder gear.</source>
+        <translation>Kevyemmän vaihteen kadenssin on oltava pienempi kuin raskaamman: %1 rpm:stä alkaen QZ valitsee aina raskaamman vaihteen.</translation>
+    </message>
+    <message>
+        <source>Harder gear</source>
+        <translation>Raskaampi vaihde</translation>
+    </message>
+    <message>
+        <source>Easier gear</source>
+        <translation>Kevyempi vaihde</translation>
+    </message>
+    <message>
+        <source>For at least, seconds</source>
+        <translation>Vähintään, sekuntia</translation>
+    </message>
+    <message>
+        <source>Cadence at or over, rpm</source>
+        <translation>Kadenssi vähintään, rpm</translation>
+    </message>
+    <message>
+        <source>Cadence at or under, rpm</source>
+        <translation>Kadenssi enintään, rpm</translation>
+    </message>
+    <message>
+        <source>In between, QZ keeps the gear and starts the time again.</source>
+        <translation>Näiden välillä QZ pitää vaihteen ja aloittaa ajan laskemisen alusta.</translation>
+    </message>
+</context>
+<context>
     <name>CadenceHint</name>
     <message>
         <source>Cadence %1 is twice the usual one for this speed. Stop doubling it?</source>

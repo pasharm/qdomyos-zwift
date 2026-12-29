@@ -2,6 +2,61 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="zh_CN">
 <context>
+    <name>AutoShiftCard</name>
+    <message>
+        <source>Profile in use: %1</source>
+        <translation>当前模式：%1</translation>
+    </message>
+    <message>
+        <source>Easier gear at %1 rpm and under, harder gear at %2 rpm and over</source>
+        <translation>踏频不高于 %1 rpm 时换轻档，不低于 %2 rpm 时换重档</translation>
+    </message>
+    <message>
+        <source>Easier</source>
+        <translation>更轻</translation>
+    </message>
+    <message>
+        <source>Keep the gear</source>
+        <translation>保持档位</translation>
+    </message>
+    <message>
+        <source>Harder</source>
+        <translation>更重</translation>
+    </message>
+    <message>
+        <source>rpm</source>
+        <translation>rpm</translation>
+    </message>
+    <message>
+        <source>The easier gear needs a lower cadence than the harder one: from %1 rpm QZ always takes a harder gear.</source>
+        <translation>换轻档的踏频必须低于换重档的踏频：从 %1 rpm 起，QZ 始终换重档。</translation>
+    </message>
+    <message>
+        <source>Harder gear</source>
+        <translation>换重档</translation>
+    </message>
+    <message>
+        <source>Easier gear</source>
+        <translation>换轻档</translation>
+    </message>
+    <message>
+        <source>For at least, seconds</source>
+        <translation>至少持续 (秒)</translation>
+    </message>
+    <message>
+        <source>Cadence at or over, rpm</source>
+        <translation>踏频不低于 (rpm)</translation>
+    </message>
+    <message>
+        <source>Cadence at or under, rpm</source>
+        <translation>踏频不高于 (rpm)</translation>
+    </message>
+    <message>
+        <source>In between, QZ keeps the gear and starts the time again.</source>
+        <translation>介于两者之间时，QZ 保持当前档位并重新计时。</translation>
+    </message>
+</context>
+<context>
     <name>CadenceHint</name>
     <message>
         <source>Cadence %1 is twice the usual one for this speed. Stop doubling it?</source>

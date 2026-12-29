@@ -2,6 +2,61 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="nb_NO">
 <context>
+    <name>AutoShiftCard</name>
+    <message>
+        <source>Profile in use: %1</source>
+        <translation>Aktiv profil: %1</translation>
+    </message>
+    <message>
+        <source>Easier gear at %1 rpm and under, harder gear at %2 rpm and over</source>
+        <translation>Lettere gir ved %1 rpm og under, tyngre gir ved %2 rpm og over</translation>
+    </message>
+    <message>
+        <source>Easier</source>
+        <translation>Lettere</translation>
+    </message>
+    <message>
+        <source>Keep the gear</source>
+        <translation>Behold giret</translation>
+    </message>
+    <message>
+        <source>Harder</source>
+        <translation>Tyngre</translation>
+    </message>
+    <message>
+        <source>rpm</source>
+        <translation>rpm</translation>
+    </message>
+    <message>
+        <source>The easier gear needs a lower cadence than the harder one: from %1 rpm QZ always takes a harder gear.</source>
+        <translation>Kadensen for lettere gir må være lavere enn for tyngre gir: fra %1 rpm velger QZ alltid et tyngre gir.</translation>
+    </message>
+    <message>
+        <source>Harder gear</source>
+        <translation>Tyngre gir</translation>
+    </message>
+    <message>
+        <source>Easier gear</source>
+        <translation>Lettere gir</translation>
+    </message>
+    <message>
+        <source>For at least, seconds</source>
+        <translation>I minst, sekunder</translation>
+    </message>
+    <message>
+        <source>Cadence at or over, rpm</source>
+        <translation>Kadens fra, rpm</translation>
+    </message>
+    <message>
+        <source>Cadence at or under, rpm</source>
+        <translation>Kadens til og med, rpm</translation>
+    </message>
+    <message>
+        <source>In between, QZ keeps the gear and starts the time again.</source>
+        <translation>Mellom disse beholder QZ giret og starter tiden på nytt.</translation>
+    </message>
+</context>
+<context>
     <name>CadenceHint</name>
     <message>
         <source>Cadence %1 is twice the usual one for this speed. Stop doubling it?</source>

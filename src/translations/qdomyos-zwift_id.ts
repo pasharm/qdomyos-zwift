@@ -2,6 +2,61 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="id_ID">
 <context>
+    <name>AutoShiftCard</name>
+    <message>
+        <source>Profile in use: %1</source>
+        <translation>Profil yang dipakai: %1</translation>
+    </message>
+    <message>
+        <source>Easier gear at %1 rpm and under, harder gear at %2 rpm and over</source>
+        <translation>Gigi lebih ringan pada %1 rpm ke bawah, gigi lebih berat pada %2 rpm ke atas</translation>
+    </message>
+    <message>
+        <source>Easier</source>
+        <translation>Lebih ringan</translation>
+    </message>
+    <message>
+        <source>Keep the gear</source>
+        <translation>Gigi tetap</translation>
+    </message>
+    <message>
+        <source>Harder</source>
+        <translation>Lebih berat</translation>
+    </message>
+    <message>
+        <source>rpm</source>
+        <translation>rpm</translation>
+    </message>
+    <message>
+        <source>The easier gear needs a lower cadence than the harder one: from %1 rpm QZ always takes a harder gear.</source>
+        <translation>Gigi lebih ringan memerlukan kadens yang lebih rendah daripada gigi lebih berat: mulai %1 rpm, QZ selalu memilih gigi lebih berat.</translation>
+    </message>
+    <message>
+        <source>Harder gear</source>
+        <translation>Gigi lebih berat</translation>
+    </message>
+    <message>
+        <source>Easier gear</source>
+        <translation>Gigi lebih ringan</translation>
+    </message>
+    <message>
+        <source>For at least, seconds</source>
+        <translation>Selama minimal, detik</translation>
+    </message>
+    <message>
+        <source>Cadence at or over, rpm</source>
+        <translation>Kadens mulai dari, rpm</translation>
+    </message>
+    <message>
+        <source>Cadence at or under, rpm</source>
+        <translation>Kadens hingga, rpm</translation>
+    </message>
+    <message>
+        <source>In between, QZ keeps the gear and starts the time again.</source>
+        <translation>Di antara keduanya, QZ mempertahankan gigi dan menghitung waktu lagi dari awal.</translation>
+    </message>
+</context>
+<context>
     <name>CadenceHint</name>
     <message>
         <source>Cadence %1 is twice the usual one for this speed. Stop doubling it?</source>

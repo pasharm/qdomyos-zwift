@@ -2,6 +2,61 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="es_ES">
 <context>
+    <name>AutoShiftCard</name>
+    <message>
+        <source>Profile in use: %1</source>
+        <translation>Perfil en uso: %1</translation>
+    </message>
+    <message>
+        <source>Easier gear at %1 rpm and under, harder gear at %2 rpm and over</source>
+        <translation>Marcha más suave a %1 rpm o menos, marcha más dura a %2 rpm o más</translation>
+    </message>
+    <message>
+        <source>Easier</source>
+        <translation>Más suave</translation>
+    </message>
+    <message>
+        <source>Keep the gear</source>
+        <translation>Misma marcha</translation>
+    </message>
+    <message>
+        <source>Harder</source>
+        <translation>Más dura</translation>
+    </message>
+    <message>
+        <source>rpm</source>
+        <translation>rpm</translation>
+    </message>
+    <message>
+        <source>The easier gear needs a lower cadence than the harder one: from %1 rpm QZ always takes a harder gear.</source>
+        <translation>La marcha más suave necesita una cadencia más baja que la más dura: a partir de %1 rpm, QZ siempre pone una marcha más dura.</translation>
+    </message>
+    <message>
+        <source>Harder gear</source>
+        <translation>Marcha más dura</translation>
+    </message>
+    <message>
+        <source>Easier gear</source>
+        <translation>Marcha más suave</translation>
+    </message>
+    <message>
+        <source>For at least, seconds</source>
+        <translation>Durante al menos, segundos</translation>
+    </message>
+    <message>
+        <source>Cadence at or over, rpm</source>
+        <translation>Cadencia desde, rpm</translation>
+    </message>
+    <message>
+        <source>Cadence at or under, rpm</source>
+        <translation>Cadencia hasta, rpm</translation>
+    </message>
+    <message>
+        <source>In between, QZ keeps the gear and starts the time again.</source>
+        <translation>Entre ambas, QZ mantiene la marcha y vuelve a contar el tiempo desde cero.</translation>
+    </message>
+</context>
+<context>
     <name>CadenceHint</name>
     <message>
         <source>Cadence %1 is twice the usual one for this speed. Stop doubling it?</source>

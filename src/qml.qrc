@@ -203,6 +203,7 @@
         <file>HeartZones.js</file>
         <file>HeartZonesCard.qml</file>
         <file>HeartZonesModel.qml</file>
+        <file>AutoShiftCard.qml</file>
         <file>ChartFooterInnerJS.qml</file>
         <file>ChartFooterInnerNoJS.qml</file>
         <file>inner_templates/chartjs/dochartliveheart.js</file>

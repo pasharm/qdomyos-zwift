@@ -2,6 +2,61 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="fr_FR">
 <context>
+    <name>AutoShiftCard</name>
+    <message>
+        <source>Profile in use: %1</source>
+        <translation>Profil utilisé : %1</translation>
+    </message>
+    <message>
+        <source>Easier gear at %1 rpm and under, harder gear at %2 rpm and over</source>
+        <translation>Vitesse plus facile à %1 tr/min et moins, vitesse plus dure à %2 tr/min et plus</translation>
+    </message>
+    <message>
+        <source>Easier</source>
+        <translation>Plus facile</translation>
+    </message>
+    <message>
+        <source>Keep the gear</source>
+        <translation>Même vitesse</translation>
+    </message>
+    <message>
+        <source>Harder</source>
+        <translation>Plus dur</translation>
+    </message>
+    <message>
+        <source>rpm</source>
+        <translation>tr/min</translation>
+    </message>
+    <message>
+        <source>The easier gear needs a lower cadence than the harder one: from %1 rpm QZ always takes a harder gear.</source>
+        <translation>La vitesse plus facile demande une cadence plus basse que la vitesse plus dure : à partir de %1 tr/min, QZ passe toujours une vitesse plus dure.</translation>
+    </message>
+    <message>
+        <source>Harder gear</source>
+        <translation>Vitesse plus dure</translation>
+    </message>
+    <message>
+        <source>Easier gear</source>
+        <translation>Vitesse plus facile</translation>
+    </message>
+    <message>
+        <source>For at least, seconds</source>
+        <translation>Pendant au moins, secondes</translation>
+    </message>
+    <message>
+        <source>Cadence at or over, rpm</source>
+        <translation>Cadence à partir de, tr/min</translation>
+    </message>
+    <message>
+        <source>Cadence at or under, rpm</source>
+        <translation>Cadence jusqu&apos;à, tr/min</translation>
+    </message>
+    <message>
+        <source>In between, QZ keeps the gear and starts the time again.</source>
+        <translation>Entre les deux, QZ garde la vitesse et recommence à compter le temps.</translation>
+    </message>
+</context>
+<context>
     <name>CadenceHint</name>
     <message>
         <source>Cadence %1 is twice the usual one for this speed. Stop doubling it?</source>

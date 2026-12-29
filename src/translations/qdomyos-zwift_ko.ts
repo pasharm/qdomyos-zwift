@@ -2,6 +2,61 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="ko_KR">
 <context>
+    <name>AutoShiftCard</name>
+    <message>
+        <source>Profile in use: %1</source>
+        <translation>사용 중인 프로필: %1</translation>
+    </message>
+    <message>
+        <source>Easier gear at %1 rpm and under, harder gear at %2 rpm and over</source>
+        <translation>%1 rpm 이하에서 더 가벼운 기어, %2 rpm 이상에서 더 무거운 기어</translation>
+    </message>
+    <message>
+        <source>Easier</source>
+        <translation>가볍게</translation>
+    </message>
+    <message>
+        <source>Keep the gear</source>
+        <translation>기어 유지</translation>
+    </message>
+    <message>
+        <source>Harder</source>
+        <translation>무겁게</translation>
+    </message>
+    <message>
+        <source>rpm</source>
+        <translation>rpm</translation>
+    </message>
+    <message>
+        <source>The easier gear needs a lower cadence than the harder one: from %1 rpm QZ always takes a harder gear.</source>
+        <translation>가벼운 기어로 바꾸는 케이던스는 무거운 기어로 바꾸는 케이던스보다 낮아야 합니다. %1 rpm부터 QZ는 항상 더 무거운 기어로 바꿉니다.</translation>
+    </message>
+    <message>
+        <source>Harder gear</source>
+        <translation>더 무거운 기어</translation>
+    </message>
+    <message>
+        <source>Easier gear</source>
+        <translation>더 가벼운 기어</translation>
+    </message>
+    <message>
+        <source>For at least, seconds</source>
+        <translation>지속 시간 (초 이상)</translation>
+    </message>
+    <message>
+        <source>Cadence at or over, rpm</source>
+        <translation>케이던스 (rpm 이상)</translation>
+    </message>
+    <message>
+        <source>Cadence at or under, rpm</source>
+        <translation>케이던스 (rpm 이하)</translation>
+    </message>
+    <message>
+        <source>In between, QZ keeps the gear and starts the time again.</source>
+        <translation>그 사이에서는 QZ가 기어를 유지하고 시간을 처음부터 다시 잽니다.</translation>
+    </message>
+</context>
+<context>
     <name>CadenceHint</name>
     <message>
         <source>Cadence %1 is twice the usual one for this speed. Stop doubling it?</source>

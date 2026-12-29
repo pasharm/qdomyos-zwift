@@ -2,6 +2,61 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="ru_RU">
 <context>
+    <name>AutoShiftCard</name>
+    <message>
+        <source>Profile in use: %1</source>
+        <translation>Используемый профиль: %1</translation>
+    </message>
+    <message>
+        <source>Easier gear at %1 rpm and under, harder gear at %2 rpm and over</source>
+        <translation>Передача легче – при %1 об/мин и ниже, тяжелее – при %2 об/мин и выше</translation>
+    </message>
+    <message>
+        <source>Easier</source>
+        <translation>Легче</translation>
+    </message>
+    <message>
+        <source>Keep the gear</source>
+        <translation>Та же передача</translation>
+    </message>
+    <message>
+        <source>Harder</source>
+        <translation>Тяжелее</translation>
+    </message>
+    <message>
+        <source>rpm</source>
+        <translation>об/мин</translation>
+    </message>
+    <message>
+        <source>The easier gear needs a lower cadence than the harder one: from %1 rpm QZ always takes a harder gear.</source>
+        <translation>Каденс для более лёгкой передачи должен быть ниже, чем для более тяжёлой: от %1 об/мин QZ всегда включает передачу тяжелее.</translation>
+    </message>
+    <message>
+        <source>Harder gear</source>
+        <translation>Передача тяжелее</translation>
+    </message>
+    <message>
+        <source>Easier gear</source>
+        <translation>Передача легче</translation>
+    </message>
+    <message>
+        <source>For at least, seconds</source>
+        <translation>Не меньше, секунд</translation>
+    </message>
+    <message>
+        <source>Cadence at or over, rpm</source>
+        <translation>Каденс не ниже, об/мин</translation>
+    </message>
+    <message>
+        <source>Cadence at or under, rpm</source>
+        <translation>Каденс не выше, об/мин</translation>
+    </message>
+    <message>
+        <source>In between, QZ keeps the gear and starts the time again.</source>
+        <translation>Между этими значениями QZ не меняет передачу и начинает отсчёт времени заново.</translation>
+    </message>
+</context>
+<context>
     <name>CadenceHint</name>
     <message>
         <source>Cadence %1 is twice the usual one for this speed. Stop doubling it?</source>

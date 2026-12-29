@@ -2,6 +2,61 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="lv_LV">
 <context>
+    <name>AutoShiftCard</name>
+    <message>
+        <source>Profile in use: %1</source>
+        <translation>Izmantotais profils: %1</translation>
+    </message>
+    <message>
+        <source>Easier gear at %1 rpm and under, harder gear at %2 rpm and over</source>
+        <translation>Vieglāks pārnesums pie %1 apgr./min un mazāk, smagāks pie %2 apgr./min un vairāk</translation>
+    </message>
+    <message>
+        <source>Easier</source>
+        <translation>Vieglāk</translation>
+    </message>
+    <message>
+        <source>Keep the gear</source>
+        <translation>Bez maiņas</translation>
+    </message>
+    <message>
+        <source>Harder</source>
+        <translation>Smagāk</translation>
+    </message>
+    <message>
+        <source>rpm</source>
+        <translation>apgr./min</translation>
+    </message>
+    <message>
+        <source>The easier gear needs a lower cadence than the harder one: from %1 rpm QZ always takes a harder gear.</source>
+        <translation>Vieglākam pārnesumam vajadzīga zemāka kadence nekā smagākam: no %1 apgr./min QZ vienmēr ieslēdz smagāku pārnesumu.</translation>
+    </message>
+    <message>
+        <source>Harder gear</source>
+        <translation>Smagāks pārnesums</translation>
+    </message>
+    <message>
+        <source>Easier gear</source>
+        <translation>Vieglāks pārnesums</translation>
+    </message>
+    <message>
+        <source>For at least, seconds</source>
+        <translation>Vismaz, sekundes</translation>
+    </message>
+    <message>
+        <source>Cadence at or over, rpm</source>
+        <translation>Kadence no, apgr./min</translation>
+    </message>
+    <message>
+        <source>Cadence at or under, rpm</source>
+        <translation>Kadence līdz, apgr./min</translation>
+    </message>
+    <message>
+        <source>In between, QZ keeps the gear and starts the time again.</source>
+        <translation>Starp šīm vērtībām QZ pārnesumu nemaina un laiku sāk skaitīt no jauna.</translation>
+    </message>
+</context>
+<context>
     <name>CadenceHint</name>
     <message>
         <source>Cadence %1 is twice the usual one for this speed. Stop doubling it?</source>

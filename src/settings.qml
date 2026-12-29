@@ -394,6 +394,10 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                 section.isOpen = true
                 container = section
             }
+            // A part that shows one group of numbers at a time turns to this one (AutoShiftCard)
+            var turns = findItem(container, function (item) { return typeof item.showSetting === "function" })
+            if (turns)
+                turns.showSetting(entry.key)
             var names = settingLabels(entry, context)
             function named(item) {
                 // The unit a label carries on the page ("Bike Weight (kg)") is not in the name
@@ -6671,9 +6675,18 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                                 visible: automaticVirtualShiftingEnabledDelegate.checked
                             }
 
+                            // Modern look: the profile, its cadences on one scale and its numbers; the rows below are the
+                            // classic look
+                            Loader {
+                                active: window.ui.modern && automaticVirtualShiftingEnabledDelegate.checked
+                                visible: active
+                                Layout.fillWidth: true
+                                sourceComponent: AutoShiftCard { store: settings }
+                            }
+
                             UiSettingsRow {
                                 spacing: 10
-                                visible: automaticVirtualShiftingEnabledDelegate.checked
+                                visible: automaticVirtualShiftingEnabledDelegate.checked && !window.ui.modern
                                 Label {
                                     Layout.columnSpan: parent.stackedRow ? parent.columns : 1
                                     text: qsTr("Profile:")
@@ -6700,13 +6713,13 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                                 Layout.alignment: Qt.AlignLeft | Qt.AlignTop
                                 Layout.fillWidth: true
                                 color: window.ui.modern ? window.ui.accent : Material.color(Material.Grey)
-                                visible: automaticVirtualShiftingEnabledDelegate.checked
+                                visible: automaticVirtualShiftingEnabledDelegate.checked && !window.ui.modern
                                 wrapMode: window.ui.modern ? Text.WordWrap : window.labelWrap
                             }
 
                             RowLayout {
                                 spacing: 10
-                                visible: automaticVirtualShiftingEnabledDelegate.checked
+                                visible: automaticVirtualShiftingEnabledDelegate.checked && !window.ui.modern
                                 Label {
                                     text: qsTr("Cruise - Gear Up Cadence (RPM):")
                                     wrapMode: window.ui.modern ? Text.WordWrap : window.labelWrap
@@ -6735,7 +6748,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
 
                             RowLayout {
                                 spacing: 10
-                                visible: automaticVirtualShiftingEnabledDelegate.checked
+                                visible: automaticVirtualShiftingEnabledDelegate.checked && !window.ui.modern
                                 Label {
                                     text: qsTr("Cruise - Gear Up Time (seconds):")
                                     wrapMode: window.ui.modern ? Text.WordWrap : window.labelWrap
@@ -6761,7 +6774,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
 
                             RowLayout {
                                 spacing: 10
-                                visible: automaticVirtualShiftingEnabledDelegate.checked
+                                visible: automaticVirtualShiftingEnabledDelegate.checked && !window.ui.modern
                                 Label {
                                     text: qsTr("Cruise - Gear Down Cadence (RPM):")
                                     wrapMode: window.ui.modern ? Text.WordWrap : window.labelWrap
@@ -6790,7 +6803,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
 
                             RowLayout {
                                 spacing: 10
-                                visible: automaticVirtualShiftingEnabledDelegate.checked
+                                visible: automaticVirtualShiftingEnabledDelegate.checked && !window.ui.modern
                                 Label {
                                     text: qsTr("Cruise - Gear Down Time (seconds):")
                                     wrapMode: window.ui.modern ? Text.WordWrap : window.labelWrap
@@ -6822,13 +6835,13 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                                 Layout.alignment: Qt.AlignLeft | Qt.AlignTop
                                 Layout.fillWidth: true
                                 color: window.ui.modern ? window.ui.accent : Material.color(Material.Grey)
-                                visible: automaticVirtualShiftingEnabledDelegate.checked
+                                visible: automaticVirtualShiftingEnabledDelegate.checked && !window.ui.modern
                                 wrapMode: window.ui.modern ? Text.WordWrap : window.labelWrap
                             }
 
                             RowLayout {
                                 spacing: 10
-                                visible: automaticVirtualShiftingEnabledDelegate.checked
+                                visible: automaticVirtualShiftingEnabledDelegate.checked && !window.ui.modern
                                 Label {
                                     text: qsTr("Climb - Gear Up Cadence (RPM):")
                                     wrapMode: window.ui.modern ? Text.WordWrap : window.labelWrap
@@ -6857,7 +6870,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
 
                             RowLayout {
                                 spacing: 10
-                                visible: automaticVirtualShiftingEnabledDelegate.checked
+                                visible: automaticVirtualShiftingEnabledDelegate.checked && !window.ui.modern
                                 Label {
                                     text: qsTr("Climb - Gear Up Time (seconds):")
                                     wrapMode: window.ui.modern ? Text.WordWrap : window.labelWrap
@@ -6883,7 +6896,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
 
                             RowLayout {
                                 spacing: 10
-                                visible: automaticVirtualShiftingEnabledDelegate.checked
+                                visible: automaticVirtualShiftingEnabledDelegate.checked && !window.ui.modern
                                 Label {
                                     text: qsTr("Climb - Gear Down Cadence (RPM):")
                                     wrapMode: window.ui.modern ? Text.WordWrap : window.labelWrap
@@ -6912,7 +6925,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
 
                             RowLayout {
                                 spacing: 10
-                                visible: automaticVirtualShiftingEnabledDelegate.checked
+                                visible: automaticVirtualShiftingEnabledDelegate.checked && !window.ui.modern
                                 Label {
                                     text: qsTr("Climb - Gear Down Time (seconds):")
                                     wrapMode: window.ui.modern ? Text.WordWrap : window.labelWrap
@@ -6944,13 +6957,13 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                                 Layout.alignment: Qt.AlignLeft | Qt.AlignTop
                                 Layout.fillWidth: true
                                 color: window.ui.modern ? window.ui.accent : Material.color(Material.Grey)
-                                visible: automaticVirtualShiftingEnabledDelegate.checked
+                                visible: automaticVirtualShiftingEnabledDelegate.checked && !window.ui.modern
                                 wrapMode: window.ui.modern ? Text.WordWrap : window.labelWrap
                             }
 
                             RowLayout {
                                 spacing: 10
-                                visible: automaticVirtualShiftingEnabledDelegate.checked
+                                visible: automaticVirtualShiftingEnabledDelegate.checked && !window.ui.modern
                                 Label {
                                     text: qsTr("Sprint - Gear Up Cadence (RPM):")
                                     wrapMode: window.ui.modern ? Text.WordWrap : window.labelWrap
@@ -6979,7 +6992,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
 
                             RowLayout {
                                 spacing: 10
-                                visible: automaticVirtualShiftingEnabledDelegate.checked
+                                visible: automaticVirtualShiftingEnabledDelegate.checked && !window.ui.modern
                                 Label {
                                     text: qsTr("Sprint - Gear Up Time (seconds):")
                                     wrapMode: window.ui.modern ? Text.WordWrap : window.labelWrap
@@ -7005,7 +7018,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
 
                             RowLayout {
                                 spacing: 10
-                                visible: automaticVirtualShiftingEnabledDelegate.checked
+                                visible: automaticVirtualShiftingEnabledDelegate.checked && !window.ui.modern
                                 Label {
                                     text: qsTr("Sprint - Gear Down Cadence (RPM):")
                                     wrapMode: window.ui.modern ? Text.WordWrap : window.labelWrap
@@ -7034,7 +7047,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
 
                             RowLayout {
                                 spacing: 10
-                                visible: automaticVirtualShiftingEnabledDelegate.checked
+                                visible: automaticVirtualShiftingEnabledDelegate.checked && !window.ui.modern
                                 Label {
                                     text: qsTr("Sprint - Gear Down Time (seconds):")
                                     wrapMode: window.ui.modern ? Text.WordWrap : window.labelWrap

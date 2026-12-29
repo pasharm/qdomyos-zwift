@@ -2,6 +2,61 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="ro_RO">
 <context>
+    <name>AutoShiftCard</name>
+    <message>
+        <source>Profile in use: %1</source>
+        <translation>Profil folosit: %1</translation>
+    </message>
+    <message>
+        <source>Easier gear at %1 rpm and under, harder gear at %2 rpm and over</source>
+        <translation>Treaptă mai ușoară la %1 rpm și mai puțin, treaptă mai grea la %2 rpm și mai mult</translation>
+    </message>
+    <message>
+        <source>Easier</source>
+        <translation>Mai ușor</translation>
+    </message>
+    <message>
+        <source>Keep the gear</source>
+        <translation>Aceeași treaptă</translation>
+    </message>
+    <message>
+        <source>Harder</source>
+        <translation>Mai greu</translation>
+    </message>
+    <message>
+        <source>rpm</source>
+        <translation>rpm</translation>
+    </message>
+    <message>
+        <source>The easier gear needs a lower cadence than the harder one: from %1 rpm QZ always takes a harder gear.</source>
+        <translation>Treapta mai ușoară are nevoie de o cadență mai mică decât cea mai grea: de la %1 rpm, QZ trece întotdeauna la o treaptă mai grea.</translation>
+    </message>
+    <message>
+        <source>Harder gear</source>
+        <translation>Treaptă mai grea</translation>
+    </message>
+    <message>
+        <source>Easier gear</source>
+        <translation>Treaptă mai ușoară</translation>
+    </message>
+    <message>
+        <source>For at least, seconds</source>
+        <translation>Timp de cel puțin, secunde</translation>
+    </message>
+    <message>
+        <source>Cadence at or over, rpm</source>
+        <translation>Cadență de la, rpm</translation>
+    </message>
+    <message>
+        <source>Cadence at or under, rpm</source>
+        <translation>Cadență până la, rpm</translation>
+    </message>
+    <message>
+        <source>In between, QZ keeps the gear and starts the time again.</source>
+        <translation>Între ele, QZ păstrează treapta și reia cronometrarea de la zero.</translation>
+    </message>
+</context>
+<context>
     <name>CadenceHint</name>
     <message>
         <source>Cadence %1 is twice the usual one for this speed. Stop doubling it?</source>
