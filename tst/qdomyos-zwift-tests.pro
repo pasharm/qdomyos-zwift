@@ -115,6 +115,7 @@ SOURCES += \
         Devices/TestFtmsBikeDataHint.cpp \
         Devices/TestFreebeatBoomBikeParser.cpp \
         Devices/TestKettlerClassicProtocol.cpp \
+        Devices/TestKettlerClassicPower.cpp \
         Devices/TestFitPlusBikeResistance.cpp \
         Devices/TestFitPlusBikeVirtufitLayout.cpp \
         Devices/TestTargetPowerOverride.cpp \

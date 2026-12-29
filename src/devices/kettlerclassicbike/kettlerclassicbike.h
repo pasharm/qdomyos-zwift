@@ -90,7 +90,10 @@ class kettlerclassicbike : public bike {
     void finishSetup();
     void enqueueSetupRequests();
     void enqueueTelemetryRequests();
+    void enqueueControlRequests();
     void enqueueResistanceRequest(resistance_t resistance);
+    void enqueuePowerRequest(int power);
+    void enqueueBrakeMode(bool levelMode);
     void enqueueWorkoutState(bool paused);
     void updateMetricsFromCadence();
     static quint32 readBigEndian(const QByteArray &payload);
@@ -131,6 +134,8 @@ class kettlerclassicbike : public bike {
     int diameterInMM = 2000;
     bool brakeModeLevel = true;
     bool firstStateChanged = false;
+
+    friend struct KettlerClassicPowerTestAccess;
 };
 
 #endif // KETTLERCLASSICBIKE_H

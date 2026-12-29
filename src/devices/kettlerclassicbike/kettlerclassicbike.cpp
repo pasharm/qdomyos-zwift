@@ -29,6 +29,7 @@ kettlerclassicbike::kettlerclassicbike(bool noWriteResistance, bool noHeartServi
 
     m_watt.setType(metric::METRIC_WATT, deviceType());
     Speed.setType(metric::METRIC_SPEED);
+    ergModeSupported = true; // the console holds a target power by itself
     refresh = new QTimer(this);
     connect(refresh, &QTimer::timeout, this, &kettlerclassicbike::update);
     refresh->start(POLL_INTERVAL_MS);
@@ -126,7 +127,11 @@ void kettlerclassicbike::enqueueRead(quint16 function) {
 }
 
 QByteArray kettlerclassicbike::uint16Bytes(quint16 value) {
-    return QByteArray{static_cast<char>((value >> 8) & 0xff), static_cast<char>(value & 0xff)};
+    // Not QByteArray{high, low}: in Qt 5 that is the constructor (size, character)
+    QByteArray bytes;
+    bytes.append(static_cast<char>((value >> 8) & 0xff));
+    bytes.append(static_cast<char>(value & 0xff));
+    return bytes;
 }
 
 quint32 kettlerclassicbike::readBigEndian(const QByteArray &payload) {
@@ -152,7 +157,7 @@ void kettlerclassicbike::enqueueSetupRequests() {
     enqueueRead(SERIAL_NUMBER);
     enqueueRead(ARTICLE_NUMBER);
     enqueueRead(CALIBRATION_VERSION);
-    enqueueRequest(DEVICE_BRAKE_MODE, SUB_WRITE, uint16Bytes(1));
+    enqueueBrakeMode(true);
     enqueueRead(POWER_MIN);
     enqueueRead(POWER_MAX);
     enqueueRead(DEVICE_BRAKE_MODE);
@@ -168,11 +173,44 @@ void kettlerclassicbike::enqueueTelemetryRequests() {
     enqueueRead(PULSE);
 }
 
+void kettlerclassicbike::enqueueBrakeMode(bool levelMode) {
+    // 1: the console keeps a brake level, 0: it keeps the target power
+    enqueueRequest(DEVICE_BRAKE_MODE, SUB_WRITE, uint16Bytes(levelMode ? 1 : 0));
+    brakeModeLevel = levelMode;
+}
+
+void kettlerclassicbike::enqueueControlRequests() {
+    // -1 means no request; a target power wins over a level queued in the same cycle
+    if (requestPower != -1) {
+        enqueuePowerRequest(requestPower);
+    } else if (requestResistance != -1) {
+        enqueueResistanceRequest(requestResistance);
+    }
+    requestPower = -1;
+    requestResistance = -1;
+}
+
+void kettlerclassicbike::enqueuePowerRequest(int power) {
+    if (noWriteResistance) {
+        return;
+    }
+
+    if (brakeModeLevel) {
+        enqueueBrakeMode(false);
+    }
+    // A repeated target is written again: writes are not acknowledged, so this recovers a lost one
+    const quint16 clamped = static_cast<quint16>(qBound<int>(minPower, power, maxPower));
+    enqueueRequest(POWER_TARGET, SUB_WRITE, uint16Bytes(clamped));
+}
+
 void kettlerclassicbike::enqueueResistanceRequest(resistance_t resistance) {
     if (noWriteResistance) {
         return;
     }
 
+    if (!brakeModeLevel) {
+        enqueueBrakeMode(true);
+    }
     const quint8 clamped = static_cast<quint8>(qBound<int>(minLevel, resistance, maxLevel));
     enqueueRequest(BRAKE_LEVEL, SUB_WRITE, QByteArray(1, static_cast<char>(clamped)));
     enqueueRead(BRAKE_LEVEL);
@@ -344,11 +382,7 @@ void kettlerclassicbike::update() {
         return;
     }
 
-    if (requestResistance != -1) {
-        const resistance_t requested = requestResistance;
-        requestResistance = -1;
-        enqueueResistanceRequest(requested);
-    }
+    enqueueControlRequests();
 
     if (!requestInFlight && requestQueue.isEmpty()) {
         enqueueTelemetryRequests();
