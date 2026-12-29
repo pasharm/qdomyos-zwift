@@ -30,8 +30,6 @@
 #include <QSqlQuery>
 #include "material.h"
 #include "qfit.h"
-#include "workoutreplay.h"
-#include "devices/fakerower/fakerower.h"
 #include "simplecrypt.h"
 #include "templateinfosenderbuilder.h"
 #include "workoutmodel.h"
@@ -2362,11 +2360,6 @@ void homeform::storeWorkoutSnapshot(Qt::ConnectionType connection, const QString
     bluetoothdevice *dev = bluetoothManager ? bluetoothManager->device() : nullptr;
     const int seconds = WorkoutSnapshot::secondsWithData(Session);
     if (!dev || !fitBackupThread->isRunning() || seconds < MIN_UNFINISHED_SECONDS || seconds == m_savedSeconds) {
-        return;
-    }
-    // personal (T-1009): a replay is a copy of a workout already recorded. Continued after a restart, it would lose
-    // the mark that keeps it from the uploads (fit_save_clicked)
-    if (WorkoutReplay::instance()->usedInSession()) {
         return;
     }
     WorkoutSnapshot s;
@@ -9729,8 +9722,6 @@ void homeform::Start_inner(bool send_event_to_device) {
                 bluetoothManager->device()->clearStats();
             }
             Session.clear();
-            // personal (T-1009): a new workout is a replay one only with an armed replay
-            WorkoutReplay::instance()->newSession();
             // once per workout; asked with the belt moving before Start, it was asked for this one
             m_cadenceHintAsked = m_cadenceHintAskedBeforeStart;
             m_cadenceHintAskedBeforeStart = false;
@@ -9885,8 +9876,6 @@ void homeform::Stop() {
 
     qDebug() << QStringLiteral("Stop pressed - paused") << paused << QStringLiteral("stopped") << stopped;
 
-    // personal (T-1009): Stop ends a replay as well, also one armed while the workout is already stopped
-    WorkoutReplay::instance()->stop();
 
     watchActiveAt = QDateTime();
     watchWorkoutStarted = false;
@@ -14178,14 +14167,6 @@ void homeform::fit_save_clicked() {
             workoutModel->refresh();
         }
 
-        // personal (T-1009): a workout with a replay is a copy of one already recorded: kept in the
-        // history, not sent to Health Connect, Strava, Garmin or Intervals.icu
-        // the flag lasts until the next workout starts (Start_inner): a manual save from the menu does not clear it
-        if (WorkoutReplay::instance()->usedInSession()) {
-            qDebug() << "fit_save_clicked: workout with a replay, no uploads" << filename;
-            return;
-        }
-
 #ifdef Q_OS_ANDROID
         healthConnectWriteWorkout(Session, dev, workoutName);
 #endif
@@ -15566,49 +15547,6 @@ void homeform::shareWorkoutFile(const QString &filePath) {
     QDesktopServices::openUrl(QUrl::fromLocalFile(QFileInfo(filePath).absolutePath()));
 #endif
 #endif
-}
-
-// personal (T-1009): the texts are Russian only – a function of the user's beta, not for upstream
-bool homeform::fitReplayAvailable() const {
-    QSettings settings;
-    return settings.value(QZSettings::applewatch_fakedevice, QZSettings::default_applewatch_fakedevice).toBool() ||
-           settings.value(QZSettings::fakedevice_rower, QZSettings::default_fakedevice_rower).toBool();
-}
-
-void homeform::startFitReplay(const QString &filePath) {
-    qDebug() << "startFitReplay" << filePath;
-    bluetoothdevice *dev = bluetoothManager ? bluetoothManager->device() : nullptr;
-    const bool isFakeBike = qobject_cast<fakebike *>(dev) != nullptr;
-    const bool isFakeRower = qobject_cast<fakerower *>(dev) != nullptr;
-    if (!isFakeBike && !isFakeRower) {
-        setToastRequested(QStringLiteral("Для повтора включите в настройках, раздел «Экспериментальные функции», "
-                                         "«Фиктивное устройство (велотренажёр)» или «Фиктивный гребной тренажёр» "
-                                         "и перезапустите QZ"));
-        return;
-    }
-    // a continued workout waits for Start: the replay would go into it and keep all of it from the uploads
-    if (m_resumeHeld) {
-        setToastRequested(QStringLiteral("Сначала завершите продолженную тренировку"));
-        return;
-    }
-    // the replay stops the snapshots: the last seconds of the workout before it, too
-    if (!stopped) {
-        storeWorkoutSnapshot(Qt::QueuedConnection);
-    }
-
-    WorkoutReplay *replay = WorkoutReplay::instance();
-    QString error;
-    // a file of another kind is refused inside load() before anything changes: a running replay goes on
-    if (!replay->load(filePath, isFakeRower ? WorkoutReplay::KIND_ROWER : WorkoutReplay::KIND_BIKE, &error)) {
-        setToastRequested(error);
-        return;
-    }
-
-    if (paused || stopped)
-        setToastRequested(QStringLiteral("Повтор готов: ") + replay->summary() +
-                          QStringLiteral(". Нажмите «Старт» на главном экране"));
-    else
-        setToastRequested(QStringLiteral("Повтор идёт: ") + replay->summary());
 }
 
 void homeform::uploadHistoricalWorkoutToStrava(const QString &filePath) {
