@@ -291,6 +291,11 @@ void fitplusbike::forceResistance(resistance_t requestResistance) {
     }
 }
 
+bool fitplusbike::isVirtufitLayoutFrame(const QByteArray &frame) {
+    return frame.length() == 15 && (uint8_t)frame.at(0) == 0x02 && (uint8_t)frame.at(1) == 0x42 &&
+           (uint8_t)frame.at(2) == 0x02;
+}
+
 void fitplusbike::update() {
     if (m_control->state() == QLowEnergyController::UnconnectedState) {
         emit disconnected();
@@ -674,18 +679,18 @@ void fitplusbike::characteristicChanged(const QLowEnergyCharacteristic &characte
 
         if (newValue.length() != 14) {
             // FitShow bikes with the Virtufit Etappe layout send 15-byte 02 42 02 frames that this branch drops:
-            // switch the setting on (like the FTMS fallback in serviceScanDone) and ask for a restart for the init.
+            // switch the setting on. No restart is needed: every Virtufit branch reads the setting when it runs, and
+            // initRequest makes update() send the init of this layout on its next tick, or once the init that is
+            // running now is over.
             // Not for the SX600 (its FFF1 frames land here when it reads data from FTMS) and not for a bike
             // that already sent frames this branch understands.
-            if (!virtufitLayoutDetected && !sportstech_sx600 && !validFrameSeen && newValue.length() == 15 &&
-                (uint8_t)newValue.at(0) == 0x02 && (uint8_t)newValue.at(1) == 0x42 &&
-                (uint8_t)newValue.at(2) == 0x02) {
+            if (!virtufitLayoutDetected && !sportstech_sx600 && !validFrameSeen && isVirtufitLayoutFrame(newValue)) {
                 virtufitLayoutDetected = true;
                 settings.setValue(QZSettings::virtufit_etappe, true);
                 qDebug() << QStringLiteral("Virtufit Etappe data layout detected, setting enabled");
+                initRequest = true;
                 if (homeform::singleton())
-                    homeform::singleton()->requestRestartToApply(
-                        QObject::tr("QZ has detected the data format of this bike and enabled \"Virtufit Etappe 2.0 Bike\" in the settings. QZ must be restarted to read the bike data."));
+                    emit homeform::singleton()->virtufitLayoutEnabled();
             }
             return;
         }
@@ -1116,6 +1121,8 @@ void fitplusbike::controllerStateChanged(QLowEnergyController::ControllerState s
         lastResistanceBeforeDisconnection = Resistance.value();
         qDebug() << QStringLiteral("trying to connect back again...");
         initDone = false;
+        // the next connection asks for its init in descriptorWritten()
+        initRequest = false;
         connectBackLater();
     }
 }

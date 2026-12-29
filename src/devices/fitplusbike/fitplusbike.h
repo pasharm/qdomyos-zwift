@@ -43,6 +43,8 @@ class fitplusbike : public bike {
     resistance_t resistanceFromPowerRequest(uint16_t power) override;
     bool targetPowerReleaseSupported() override;
     static double pelotonResistanceFromBikeLevel(double resistance, double maxResistance, double gain, double offset);
+    // the 15-byte 02 42 02 frame of a running workout, sent by the FitShow bikes with the Virtufit Etappe layout
+    static bool isVirtufitLayoutFrame(const QByteArray &frame);
 
   private:
     resistance_t max_resistance = 24;

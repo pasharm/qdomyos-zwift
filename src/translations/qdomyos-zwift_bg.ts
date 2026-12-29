@@ -1196,10 +1196,6 @@ Would you like to enable the required services?</source>
         <translation>Инициализацията приключи. Вече можете да използвате бягащата пътека!</translation>
     </message>
     <message>
-        <source>QZ has detected the data format of this bike and enabled &quot;Virtufit Etappe 2.0 Bike&quot; in the settings. QZ must be restarted to read the bike data.</source>
-        <translation>QZ откри формата на данните на този велоергометър и включи „Virtufit Etappe 2.0 Bike“ в настройките. Рестартирайте QZ, за да прочете данните от уреда.</translation>
-    </message>
-    <message>
         <source>FTMS bike found, restart the app to apply the change!</source>
         <translation>Намерен е FTMS велоергометър. Рестартирайте приложението, за да приложите промяната!</translation>
     </message>

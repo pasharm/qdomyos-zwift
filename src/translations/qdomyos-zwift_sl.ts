@@ -1476,10 +1476,6 @@ Ali želite posodobiti nastavitve QZ?</translation>
         <translation>Inicializacija je končana, tekalno stezo lahko zdaj uporabljate!</translation>
     </message>
     <message>
-        <source>QZ has detected the data format of this bike and enabled &quot;Virtufit Etappe 2.0 Bike&quot; in the settings. QZ must be restarted to read the bike data.</source>
-        <translation>QZ je zaznal obliko podatkov tega kolesa in v nastavitvah vklopil »Kolo Virtufit Etappe 2.0«. Za branje podatkov kolesa je treba QZ znova zagnati.</translation>
-    </message>
-    <message>
         <source>FTMS bike found, restart the app to apply the change!</source>
         <translation>Najdeno je sobno kolo FTMS, znova zaženite aplikacijo, da uveljavite spremembo!</translation>
     </message>

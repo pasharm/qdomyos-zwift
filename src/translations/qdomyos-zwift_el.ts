@@ -1176,10 +1176,6 @@ Would you like to enable the required services?</source>
         <translation>Η προετοιμασία ολοκληρώθηκε, μπορείτε να χρησιμοποιήσετε τον διάδρομο!</translation>
     </message>
     <message>
-        <source>QZ has detected the data format of this bike and enabled &quot;Virtufit Etappe 2.0 Bike&quot; in the settings. QZ must be restarted to read the bike data.</source>
-        <translation>Το QZ αναγνώρισε τη μορφή δεδομένων αυτού του ποδηλάτου και ενεργοποίησε το «Ποδήλατο Virtufit Etappe 2.0» στις ρυθμίσεις. Πρέπει να επανεκκινήσετε το QZ για να διαβαστούν τα δεδομένα του ποδηλάτου.</translation>
-    </message>
-    <message>
         <source>FTMS bike found, restart the app to apply the change!</source>
         <translation>Βρέθηκε ποδήλατο FTMS, επανεκκινήστε την εφαρμογή για να εφαρμοστεί η αλλαγή!</translation>
     </message>

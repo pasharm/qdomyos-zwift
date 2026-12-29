@@ -1184,10 +1184,6 @@ Vil du slå på de nødvendige tjenestene?</translation>
         <translation>Klargjøring fullført, du kan bruke tredemøllen nå!</translation>
     </message>
     <message>
-        <source>QZ has detected the data format of this bike and enabled &quot;Virtufit Etappe 2.0 Bike&quot; in the settings. QZ must be restarted to read the bike data.</source>
-        <translation>QZ har gjenkjent dataformatet til denne sykkelen og slått på «Virtufit Etappe 2.0-sykkel» i innstillingene. QZ må startes på nytt for å lese sykkeldataene.</translation>
-    </message>
-    <message>
         <source>FTMS bike found, restart the app to apply the change!</source>
         <translation>FTMS-sykkel funnet, start appen på nytt for å bruke endringen!</translation>
     </message>

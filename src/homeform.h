@@ -2057,6 +2057,8 @@ public:
     // the same for Don't ask again of the console type bar (console_type_hint_dismissed, the new list)
     void consoleTypeHintDismissedSaved(const QString &dismissed);
     void ftmsHintDeviceSaved(const QString &name);
+    // fitplusbike turned Virtufit Etappe 2.0 Bike on by itself
+    void virtufitLayoutEnabled();
     void targetPowerReleaseVisibleChanged(bool value);
     void generalPopupVisibleChanged(bool value);
     void pelotonPopupVisibleChanged(bool value);

@@ -3251,6 +3251,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
             // the console type bar (ConsoleTypeHint.qml) is drawn over this page too: keep its Don't ask again
             function onConsoleTypeHintDismissedSaved(dismissed) { settings.console_type_hint_dismissed = dismissed }
             function onFtmsHintDeviceSaved(name) { settings.ftms_hint_device = name }
+            function onVirtufitLayoutEnabled() { settings.virtufit_etappe = true }
         }
 
         // The same for the Wahoo wheel circumference question (main.qml): No turns on the option from C++

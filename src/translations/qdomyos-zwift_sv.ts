@@ -1184,10 +1184,6 @@ Vill du aktivera de tjänster som krävs?</translation>
         <translation>Initieringen är klar, nu kan du använda löpbandet!</translation>
     </message>
     <message>
-        <source>QZ has detected the data format of this bike and enabled &quot;Virtufit Etappe 2.0 Bike&quot; in the settings. QZ must be restarted to read the bike data.</source>
-        <translation>QZ har identifierat dataformatet för den här cykeln och aktiverat ”Virtufit Etappe 2.0-cykel” i inställningarna. QZ måste startas om för att kunna läsa cykelns data.</translation>
-    </message>
-    <message>
         <source>FTMS bike found, restart the app to apply the change!</source>
         <translation>FTMS-cykel hittades, starta om appen så att ändringen börjar gälla!</translation>
     </message>

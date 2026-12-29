@@ -1176,10 +1176,6 @@ Would you like to enable the required services?</source>
         <translation>初始化完成，現在可以使用跑步機了！</translation>
     </message>
     <message>
-        <source>QZ has detected the data format of this bike and enabled &quot;Virtufit Etappe 2.0 Bike&quot; in the settings. QZ must be restarted to read the bike data.</source>
-        <translation>QZ 已偵測到此健身車的資料格式，並在設定中啟用了「Virtufit Etappe 2.0 健身車」。必須重新啟動 QZ 才能讀取健身車資料。</translation>
-    </message>
-    <message>
         <source>FTMS bike found, restart the app to apply the change!</source>
         <translation>發現 FTMS 健身車，請重新啟動應用程式以套用變更！</translation>
     </message>
