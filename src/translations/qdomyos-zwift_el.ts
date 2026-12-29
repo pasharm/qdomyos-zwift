@@ -1214,10 +1214,6 @@ Would you like to enable the required services?</source>
         <translation>Η προετοιμασία ολοκληρώθηκε, μπορείτε να χρησιμοποιήσετε τον διάδρομο!</translation>
     </message>
     <message>
-        <source>QZ has detected the data format of this bike and enabled &quot;Virtufit Etappe 2.0 Bike&quot; in the settings. QZ must be restarted to read the bike data.</source>
-        <translation>Το QZ αναγνώρισε τη μορφή δεδομένων αυτού του ποδηλάτου και ενεργοποίησε το «Ποδήλατο Virtufit Etappe 2.0» στις ρυθμίσεις. Πρέπει να επανεκκινήσετε το QZ για να διαβαστούν τα δεδομένα του ποδηλάτου.</translation>
-    </message>
-    <message>
         <source>FTMS bike found, restart the app to apply the change!</source>
         <translation>Βρέθηκε ποδήλατο FTMS, επανεκκινήστε την εφαρμογή για να εφαρμοστεί η αλλαγή!</translation>
     </message>
@@ -5512,14 +5508,6 @@ restart the app.</source>
 Do you want to do it now?</source>
         <translation>Για να εφαρμοστούν οι αλλαγές, πρέπει να επανεκκινήσετε την εφαρμογή.
 Θέλετε να το κάνετε τώρα;</translation>
-    </message>
-    <message>
-        <source>QZ has detected the data format of this bike. Enable &quot;Virtufit Etappe 2.0 Bike&quot;?</source>
-        <translation>Το QZ αναγνώρισε τη μορφή δεδομένων αυτού του ποδηλάτου. Θέλετε να ενεργοποιήσετε το «Ποδήλατο Virtufit Etappe 2.0»;</translation>
-    </message>
-    <message>
-        <source>Without it QZ uses the default settings, and the data or the resistance may be off.</source>
-        <translation>Χωρίς αυτό, το QZ χρησιμοποιεί τις προεπιλεγμένες ρυθμίσεις και τα δεδομένα ή η αντίσταση μπορεί να μην είναι ακριβή.</translation>
     </message>
     <message>
         <source>Strava</source>

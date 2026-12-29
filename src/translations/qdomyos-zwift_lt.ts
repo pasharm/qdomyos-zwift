@@ -1514,10 +1514,6 @@ Ar norite atnaujinti QZ nustatymus?</translation>
         <translation>Parengimas baigtas, galite naudotis bėgimo takeliu!</translation>
     </message>
     <message>
-        <source>QZ has detected the data format of this bike and enabled &quot;Virtufit Etappe 2.0 Bike&quot; in the settings. QZ must be restarted to read the bike data.</source>
-        <translation>QZ atpažino šio dviračio treniruoklio duomenų formatą ir nustatymuose įjungė „Dviračio treniruoklis Virtufit Etappe 2.0“. Kad būtų nuskaitomi treniruoklio duomenys, QZ reikia paleisti iš naujo.</translation>
-    </message>
-    <message>
         <source>FTMS bike found, restart the app to apply the change!</source>
         <translation>Rastas FTMS dviračio treniruoklis, paleiskite programėlę iš naujo, kad pakeitimas įsigaliotų!</translation>
     </message>
@@ -5518,14 +5514,6 @@ paleiskite programėlę iš naujo.</translation>
 Do you want to do it now?</source>
         <translation>Kad pakeitimai įsigaliotų, programėlę reikia paleisti iš naujo.
 Ar norite tai padaryti dabar?</translation>
-    </message>
-    <message>
-        <source>QZ has detected the data format of this bike. Enable &quot;Virtufit Etappe 2.0 Bike&quot;?</source>
-        <translation>QZ nustatė šio dviračio treniruoklio duomenų formatą. Ar įjungti „Dviračio treniruoklis Virtufit Etappe 2.0“?</translation>
-    </message>
-    <message>
-        <source>Without it QZ uses the default settings, and the data or the resistance may be off.</source>
-        <translation>Be to QZ naudoja numatytuosius nustatymus, todėl duomenys ar pasipriešinimas gali būti netikslūs.</translation>
     </message>
     <message>
         <source>Restart now?</source>

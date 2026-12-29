@@ -292,11 +292,9 @@ void fitplusbike::forceResistance(resistance_t requestResistance) {
     }
 }
 
-// the answer to the Virtufit Etappe question: no restart is needed, every Virtufit branch reads the setting when it
-// runs, and initRequest makes update() call btinit() on its next tick, as after the first connection
-void fitplusbike::virtufitLayoutAnswered(bool enable) {
-    if (enable)
-        initRequest = true;
+bool fitplusbike::isVirtufitLayoutFrame(const QByteArray &frame) {
+    return frame.length() == 15 && (uint8_t)frame.at(0) == 0x02 && (uint8_t)frame.at(1) == 0x42 &&
+           (uint8_t)frame.at(2) == 0x02;
 }
 
 void fitplusbike::update() {
@@ -762,21 +760,18 @@ void fitplusbike::characteristicChanged(const QLowEnergyCharacteristic &characte
 
         if (newValue.length() != 14) {
             // FitShow bikes with the Virtufit Etappe layout send 15-byte 02 42 02 frames that this branch drops:
-            // ask whether to switch the setting on; on Yes virtufitLayoutAnswered() sends the Virtufit init again.
+            // switch the setting on. No restart is needed: every Virtufit branch reads the setting when it runs, and
+            // initRequest makes update() send the init of this layout on its next tick, or once the init that is
+            // running now is over.
             // Not for the SX600 (its FFF1 frames land here when it reads data from FTMS) and not for a bike
-            // that already sent frames this branch understands. Asked once per device object; No turns it off for good.
-            if (!virtufitLayoutDetected && !sportstech_sx600 && !validFrameSeen && newValue.length() == 15 &&
-                settings.value(QZSettings::virtufit_layout_question, QZSettings::default_virtufit_layout_question)
-                    .toBool() &&
-                (uint8_t)newValue.at(0) == 0x02 && (uint8_t)newValue.at(1) == 0x42 &&
-                (uint8_t)newValue.at(2) == 0x02) {
+            // that already sent frames this branch understands.
+            if (!virtufitLayoutDetected && !sportstech_sx600 && !validFrameSeen && isVirtufitLayoutFrame(newValue)) {
                 virtufitLayoutDetected = true;
-                qDebug() << QStringLiteral("Virtufit Etappe data layout detected, asking to enable the setting");
-                if (homeform::singleton()) {
-                    connect(homeform::singleton(), &homeform::virtufitLayoutAnswered, this,
-                            &fitplusbike::virtufitLayoutAnswered, Qt::UniqueConnection);
-                    homeform::singleton()->requestVirtufitLayoutQuestion();
-                }
+                settings.setValue(QZSettings::virtufit_etappe, true);
+                qDebug() << QStringLiteral("Virtufit Etappe data layout detected, setting enabled");
+                initRequest = true;
+                if (homeform::singleton())
+                    homeform::singleton()->virtufitLayoutFound();
             }
             return;
         }
@@ -1226,6 +1221,8 @@ void fitplusbike::controllerStateChanged(QLowEnergyController::ControllerState s
         lastResistanceBeforeDisconnection = Resistance.value();
         qDebug() << QStringLiteral("trying to connect back again...");
         initDone = false;
+        // the next connection asks for its init in descriptorWritten()
+        initRequest = false;
         connectBackLater();
     }
 }

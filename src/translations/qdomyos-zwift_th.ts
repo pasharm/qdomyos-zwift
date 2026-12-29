@@ -1214,10 +1214,6 @@ Would you like to enable the required services?</source>
         <translation>เตรียมพร้อมเสร็จ​แล้ว ใช้ลู่วิ่งได้เลย!</translation>
     </message>
     <message>
-        <source>QZ has detected the data format of this bike and enabled &quot;Virtufit Etappe 2.0 Bike&quot; in the settings. QZ must be restarted to read the bike data.</source>
-        <translation>QZ ตรวจพบรูปแบบ​ข้อมูลของจักรยานนี้​และเปิด “จักรยาน Virtufit Etappe 2.0” ในการตั้งค่าแล้ว ต้องเริ่ม QZ ใหม่เพื่ออ่านข้อมูล​จักรยาน</translation>
-    </message>
-    <message>
         <source>FTMS bike found, restart the app to apply the change!</source>
         <translation>พบจักรยาน FTMS โปรดเริ่มแอปใหม่​เพื่อ​ใช้การเปลี่ยนแปลง!</translation>
     </message>
@@ -5512,14 +5508,6 @@ restart the app.</source>
 Do you want to do it now?</source>
         <translation>ต้องเริ่มแอปใหม่​เพื่อ​ใช้การเปลี่ยนแปลง
 ต้องการเริ่มใหม่​ตอนนี้หรือไม่?</translation>
-    </message>
-    <message>
-        <source>QZ has detected the data format of this bike. Enable &quot;Virtufit Etappe 2.0 Bike&quot;?</source>
-        <translation>QZ ตรวจพบรูปแบบ​ข้อมูลของจักรยานนี้ ต้องการเปิดใช้ “จักรยาน Virtufit Etappe 2.0” หรือไม่?</translation>
-    </message>
-    <message>
-        <source>Without it QZ uses the default settings, and the data or the resistance may be off.</source>
-        <translation>หากไม่เปิด QZ จะใช้การตั้งค่า​เริ่มต้น และข้อมูลหรือ​แรงต้านอาจ​คลาดเคลื่อน</translation>
     </message>
     <message>
         <source>Strava</source>

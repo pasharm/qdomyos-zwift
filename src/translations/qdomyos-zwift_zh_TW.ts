@@ -1214,10 +1214,6 @@ Would you like to enable the required services?</source>
         <translation>初始化完成，現在可以使用跑步機了！</translation>
     </message>
     <message>
-        <source>QZ has detected the data format of this bike and enabled &quot;Virtufit Etappe 2.0 Bike&quot; in the settings. QZ must be restarted to read the bike data.</source>
-        <translation>QZ 已偵測到此健身車的資料格式，並在設定中啟用了「Virtufit Etappe 2.0 健身車」。必須重新啟動 QZ 才能讀取健身車資料。</translation>
-    </message>
-    <message>
         <source>FTMS bike found, restart the app to apply the change!</source>
         <translation>發現 FTMS 健身車，請重新啟動應用程式以套用變更！</translation>
     </message>
@@ -5512,14 +5508,6 @@ restart the app.</source>
 Do you want to do it now?</source>
         <translation>需要重新啟動應用程式才能套用變更。
 要現在重新啟動嗎？</translation>
-    </message>
-    <message>
-        <source>QZ has detected the data format of this bike. Enable &quot;Virtufit Etappe 2.0 Bike&quot;?</source>
-        <translation>QZ 已偵測到這台健身車的資料格式。要啟用「Virtufit Etappe 2.0 健身車」嗎？</translation>
-    </message>
-    <message>
-        <source>Without it QZ uses the default settings, and the data or the resistance may be off.</source>
-        <translation>若不啟用，QZ 會使用預設設定，資料或阻力可能不準確。</translation>
     </message>
     <message>
         <source>Strava</source>

@@ -1214,10 +1214,6 @@ Activezi serviciile necesare?</translation>
         <translation>Inițializare terminată, acum poți folosi banda de alergare!</translation>
     </message>
     <message>
-        <source>QZ has detected the data format of this bike and enabled &quot;Virtufit Etappe 2.0 Bike&quot; in the settings. QZ must be restarted to read the bike data.</source>
-        <translation>QZ a detectat formatul datelor acestei biciclete și a activat „Bicicletă Virtufit Etappe 2.0” în setări. QZ trebuie repornit pentru a citi datele bicicletei.</translation>
-    </message>
-    <message>
         <source>FTMS bike found, restart the app to apply the change!</source>
         <translation>Bicicletă FTMS găsită, repornește aplicația pentru a aplica modificarea!</translation>
     </message>
@@ -5512,14 +5508,6 @@ repornește aplicația.</translation>
 Do you want to do it now?</source>
         <translation>Pentru a aplica modificările, trebuie să repornești aplicația.
 Vrei să o faci acum?</translation>
-    </message>
-    <message>
-        <source>QZ has detected the data format of this bike. Enable &quot;Virtufit Etappe 2.0 Bike&quot;?</source>
-        <translation>QZ a detectat formatul datelor acestei biciclete. Activezi „Bicicletă Virtufit Etappe 2.0”?</translation>
-    </message>
-    <message>
-        <source>Without it QZ uses the default settings, and the data or the resistance may be off.</source>
-        <translation>Fără ea, QZ folosește setările implicite, iar datele sau rezistența pot fi imprecise.</translation>
     </message>
     <message>
         <source>Strava</source>

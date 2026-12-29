@@ -3166,6 +3166,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
             property real trainprogram_inclination_filter: 0.0
             property bool fitshow_bike_question: true
             property bool resistance_buttons_accumulate: false
+            // not used any more: the layout is enabled without a question; kept for the order of the properties
             property bool virtufit_layout_question: true
             // The look of the modern interface: main.qml keeps the same keys and applies them at
             // once. Declared here for the settings catalog; the page and the search read them
@@ -3304,6 +3305,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
             // the console type bar (ConsoleTypeHint.qml) is drawn over this page too: keep its Don't ask again
             function onConsoleTypeHintDismissedSaved(dismissed) { settings.console_type_hint_dismissed = dismissed }
             function onFtmsHintDeviceSaved(name) { settings.ftms_hint_device = name }
+            function onVirtufitLayoutEnabled() { settings.virtufit_etappe = true }
         }
 
         // The same for the Wahoo wheel circumference question (main.qml): No turns on the option from C++

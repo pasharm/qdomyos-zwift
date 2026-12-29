@@ -1250,10 +1250,6 @@ Chcete zapnout požadované služby?</translation>
         <translation>Příprava dokončena, běžecký pás můžete používat!</translation>
     </message>
     <message>
-        <source>QZ has detected the data format of this bike and enabled &quot;Virtufit Etappe 2.0 Bike&quot; in the settings. QZ must be restarted to read the bike data.</source>
-        <translation>QZ rozpoznalo formát dat tohoto kola a v nastavení zapnulo „Kolo Virtufit Etappe 2.0“. Aby QZ mohlo číst data kola, je nutné ho restartovat.</translation>
-    </message>
-    <message>
         <source>FTMS bike found, restart the app to apply the change!</source>
         <translation>Nalezeno kolo FTMS, restartujte aplikaci, aby se změna projevila!</translation>
     </message>
@@ -5557,14 +5553,6 @@ restartujte aplikaci.</translation>
 Do you want to do it now?</source>
         <translation>Aby se změny projevily, je nutné aplikaci restartovat.
 Restartovat nyní?</translation>
-    </message>
-    <message>
-        <source>QZ has detected the data format of this bike. Enable &quot;Virtufit Etappe 2.0 Bike&quot;?</source>
-        <translation>QZ rozpoznalo formát dat tohoto kola. Zapnout „Kolo Virtufit Etappe 2.0“?</translation>
-    </message>
-    <message>
-        <source>Without it QZ uses the default settings, and the data or the resistance may be off.</source>
-        <translation>Bez toho QZ použije výchozí nastavení a data nebo odpor nemusí odpovídat.</translation>
     </message>
     <message>
         <source>Strava</source>

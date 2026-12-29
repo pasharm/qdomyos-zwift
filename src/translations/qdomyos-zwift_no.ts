@@ -1222,10 +1222,6 @@ Vil du slå på de nødvendige tjenestene?</translation>
         <translation>Klargjøring fullført, du kan bruke tredemøllen nå!</translation>
     </message>
     <message>
-        <source>QZ has detected the data format of this bike and enabled &quot;Virtufit Etappe 2.0 Bike&quot; in the settings. QZ must be restarted to read the bike data.</source>
-        <translation>QZ har gjenkjent dataformatet til denne sykkelen og slått på «Virtufit Etappe 2.0-sykkel» i innstillingene. QZ må startes på nytt for å lese sykkeldataene.</translation>
-    </message>
-    <message>
         <source>FTMS bike found, restart the app to apply the change!</source>
         <translation>FTMS-sykkel funnet, start appen på nytt for å bruke endringen!</translation>
     </message>
@@ -5541,14 +5537,6 @@ starter appen på nytt.</translation>
 Do you want to do it now?</source>
         <translation>Du må starte appen på nytt for å bruke endringene.
 Vil du gjøre det nå?</translation>
-    </message>
-    <message>
-        <source>QZ has detected the data format of this bike. Enable &quot;Virtufit Etappe 2.0 Bike&quot;?</source>
-        <translation>QZ har gjenkjent dataformatet til denne sykkelen. Vil du slå på «Virtufit Etappe 2.0-sykkel»?</translation>
-    </message>
-    <message>
-        <source>Without it QZ uses the default settings, and the data or the resistance may be off.</source>
-        <translation>Uten denne innstillingen bruker QZ standardinnstillingene, og dataene eller motstanden kan bli unøyaktige.</translation>
     </message>
     <message>
         <source>Strava</source>

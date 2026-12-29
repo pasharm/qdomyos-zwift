@@ -881,7 +881,7 @@ class QZSettings {
 
     static const QString virtufit_etappe;
     static constexpr bool default_virtufit_etappe = false;
-    // asked when a FitShow bike sends Virtufit Etappe frames; No turns the question off (not on the settings page)
+    // not used any more: the Virtufit Etappe layout is enabled without a question
     static const QString virtufit_layout_question;
     static constexpr bool default_virtufit_layout_question = true;
 

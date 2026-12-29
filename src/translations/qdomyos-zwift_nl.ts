@@ -1250,10 +1250,6 @@ Wil je de vereiste voorzieningen inschakelen?</translation>
         <translation>Initialisatie voltooid, je kunt de loopband nu gebruiken!</translation>
     </message>
     <message>
-        <source>QZ has detected the data format of this bike and enabled &quot;Virtufit Etappe 2.0 Bike&quot; in the settings. QZ must be restarted to read the bike data.</source>
-        <translation>QZ heeft het gegevensformaat van deze fiets herkend en ‘Virtufit Etappe 2.0-fiets’ ingeschakeld in de instellingen. Start QZ opnieuw om de gegevens van de fiets te kunnen lezen.</translation>
-    </message>
-    <message>
         <source>FTMS bike found, restart the app to apply the change!</source>
         <translation>FTMS-fiets gevonden, start de app opnieuw om de wijziging toe te passen!</translation>
     </message>
@@ -5557,14 +5553,6 @@ start de app opnieuw.</translation>
 Do you want to do it now?</source>
         <translation>Om de wijzigingen toe te passen, moet je de app opnieuw starten.
 Wil je dat nu doen?</translation>
-    </message>
-    <message>
-        <source>QZ has detected the data format of this bike. Enable &quot;Virtufit Etappe 2.0 Bike&quot;?</source>
-        <translation>QZ heeft het gegevensformaat van deze fiets herkend. ‘Virtufit Etappe 2.0-fiets’ inschakelen?</translation>
-    </message>
-    <message>
-        <source>Without it QZ uses the default settings, and the data or the resistance may be off.</source>
-        <translation>Zonder deze instelling gebruikt QZ de standaardinstellingen en kunnen de gegevens of de weerstand afwijken.</translation>
     </message>
     <message>
         <source>Strava</source>
