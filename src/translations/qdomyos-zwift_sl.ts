@@ -722,6 +722,121 @@
     </message>
 </context>
 <context>
+    <name>HeartZonesCard</name>
+    <message>
+        <source>Even steps</source>
+        <translation>Enakomerni koraki</translation>
+    </message>
+    <message>
+        <source>Heart rate reserve</source>
+        <translation>Rezerva srčnega utripa</translation>
+    </message>
+    <message>
+        <source>Threshold (Joe Friel, cycling)</source>
+        <translation>Utrip na pragu (Joe Friel, kolesarjenje)</translation>
+    </message>
+    <message>
+        <source>QZ default</source>
+        <translation>Privzeto v QZ</translation>
+    </message>
+    <message>
+        <source>60, 70, 80, 90 % of your maximum. Garmin and Polar use the same steps.</source>
+        <translation>60, 70, 80, 90% vašega največjega utripa. Garmin in Polar uporabljata enake korake.</translation>
+    </message>
+    <message>
+        <source>The same steps, counted from your resting heart rate up to the maximum.</source>
+        <translation>Enaki koraki, šteti od srčnega utripa v mirovanju do največjega.</translation>
+    </message>
+    <message>
+        <source>From the heart rate you can hold in a hard 30 minute test. Enter it above as the threshold.</source>
+        <translation>Po srčnem utripu, ki ga zmorete zadržati v napornem 30-minutnem testu. Vnesite ga zgoraj kot utrip na pragu.</translation>
+    </message>
+    <message>
+        <source>70, 80, 90, 100 % of your maximum. Zone 5 starts at the maximum itself.</source>
+        <translation>70, 80, 90, 100% vašega največjega utripa. Območje 5 se začne šele pri največjem utripu.</translation>
+    </message>
+    <message>
+        <source>Limits of your own.</source>
+        <translation>Vaše lastne meje.</translation>
+    </message>
+    <message>
+        <source>under %1 bpm</source>
+        <translation>pod %1 utr/min</translation>
+    </message>
+    <message>
+        <source>%1 bpm and over</source>
+        <translation>%1 utr/min in več</translation>
+    </message>
+    <message>
+        <source>%1 – %2 bpm</source>
+        <translation>%1 – %2 utr/min</translation>
+    </message>
+    <message>
+        <source>Your heart rate</source>
+        <translation>Vaš srčni utrip</translation>
+    </message>
+    <message>
+        <source>Age</source>
+        <translation>Starost</translation>
+    </message>
+    <message>
+        <source>Maximum, bpm</source>
+        <translation>Največji, utr/min</translation>
+    </message>
+    <message>
+        <source>Resting, bpm</source>
+        <translation>V mirovanju, utr/min</translation>
+    </message>
+    <message>
+        <source>Threshold, bpm</source>
+        <translation>Na pragu, utr/min</translation>
+    </message>
+    <message>
+        <source>not set</source>
+        <translation>ni nastavljeno</translation>
+    </message>
+    <message>
+        <source>The maximum is your own number, not 220 − age.</source>
+        <translation>Največji utrip je vaša lastna vrednost, ne 220 − starost.</translation>
+    </message>
+    <message>
+        <source>The maximum is 220 − age. If you know your own, change it.</source>
+        <translation>Največji utrip je 220 − starost. Če poznate svojega, ga spremenite.</translation>
+    </message>
+    <message>
+        <source>Use 220 − age</source>
+        <translation>Uporabi 220 − starost</translation>
+    </message>
+    <message>
+        <source>Zones</source>
+        <translation>Območja</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>Po meri</translation>
+    </message>
+    <message>
+        <source>The resting heart rate and the threshold must be lower than the maximum.</source>
+        <translation>Srčni utrip v mirovanju in utrip na pragu morata biti nižja od največjega.</translation>
+    </message>
+    <message>
+        <source>bpm</source>
+        <translation>utr/min</translation>
+    </message>
+    <message>
+        <source>Each limit must be higher than the one before, or a zone is never reached.</source>
+        <translation>Vsaka meja mora biti višja od prejšnje, sicer nekega območja nikoli ne dosežete.</translation>
+    </message>
+    <message>
+        <source>Zone %1</source>
+        <translation>Območje %1</translation>
+    </message>
+    <message>
+        <source>Zone %1 ends at, % of the maximum</source>
+        <translation>Zgornja meja območja %1, % največjega utripa</translation>
+    </message>
+</context>
+<context>
     <name>Home</name>
     <message>
         <source>Peloton Workout in progress</source>

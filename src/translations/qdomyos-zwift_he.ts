@@ -722,6 +722,121 @@
     </message>
 </context>
 <context>
+    <name>HeartZonesCard</name>
+    <message>
+        <source>Even steps</source>
+        <translation>חלוקה שווה</translation>
+    </message>
+    <message>
+        <source>Heart rate reserve</source>
+        <translation>רזרבת דופק</translation>
+    </message>
+    <message>
+        <source>Threshold (Joe Friel, cycling)</source>
+        <translation>סף (Joe Friel, רכיבה)</translation>
+    </message>
+    <message>
+        <source>QZ default</source>
+        <translation>ברירת המחדל של QZ</translation>
+    </message>
+    <message>
+        <source>60, 70, 80, 90 % of your maximum. Garmin and Polar use the same steps.</source>
+        <translation>60, 70, 80, 90% מהדופק המרבי שלך. Garmin ו-Polar משתמשות באותה חלוקה.</translation>
+    </message>
+    <message>
+        <source>The same steps, counted from your resting heart rate up to the maximum.</source>
+        <translation>אותה חלוקה, מחושבת מהדופק במנוחה ועד לדופק המרבי.</translation>
+    </message>
+    <message>
+        <source>From the heart rate you can hold in a hard 30 minute test. Enter it above as the threshold.</source>
+        <translation>לפי הדופק שניתן להחזיק במבחן של 30 דקות במאמץ מלא. יש להזין אותו למעלה כסף.</translation>
+    </message>
+    <message>
+        <source>70, 80, 90, 100 % of your maximum. Zone 5 starts at the maximum itself.</source>
+        <translation>70, 80, 90, 100% מהדופק המרבי שלך. אזור 5 מתחיל בדיוק בדופק המרבי.</translation>
+    </message>
+    <message>
+        <source>Limits of your own.</source>
+        <translation>גבולות שהגדרת בעצמך.</translation>
+    </message>
+    <message>
+        <source>under %1 bpm</source>
+        <translation>מתחת ל-%1 פעימות/דקה</translation>
+    </message>
+    <message>
+        <source>%1 bpm and over</source>
+        <translation>%1 פעימות/דקה ומעלה</translation>
+    </message>
+    <message>
+        <source>%1 – %2 bpm</source>
+        <translation>%1 – %2 פעימות/דקה</translation>
+    </message>
+    <message>
+        <source>Your heart rate</source>
+        <translation>הדופק שלך</translation>
+    </message>
+    <message>
+        <source>Age</source>
+        <translation>גיל</translation>
+    </message>
+    <message>
+        <source>Maximum, bpm</source>
+        <translation>מרבי, פעימות/דקה</translation>
+    </message>
+    <message>
+        <source>Resting, bpm</source>
+        <translation>במנוחה, פעימות/דקה</translation>
+    </message>
+    <message>
+        <source>Threshold, bpm</source>
+        <translation>סף, פעימות/דקה</translation>
+    </message>
+    <message>
+        <source>not set</source>
+        <translation>לא הוגדר</translation>
+    </message>
+    <message>
+        <source>The maximum is your own number, not 220 − age.</source>
+        <translation>הדופק המרבי הוא ערך שהזנת בעצמך, ולא 220 − גיל.</translation>
+    </message>
+    <message>
+        <source>The maximum is 220 − age. If you know your own, change it.</source>
+        <translation>הדופק המרבי הוא 220 − גיל. אם הערך האישי שלך ידוע לך, אפשר לשנות אותו.</translation>
+    </message>
+    <message>
+        <source>Use 220 − age</source>
+        <translation>שימוש ב-220 − גיל</translation>
+    </message>
+    <message>
+        <source>Zones</source>
+        <translation>אזורים</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>מותאם אישית</translation>
+    </message>
+    <message>
+        <source>The resting heart rate and the threshold must be lower than the maximum.</source>
+        <translation>הדופק במנוחה והסף חייבים להיות נמוכים מהדופק המרבי.</translation>
+    </message>
+    <message>
+        <source>bpm</source>
+        <translation>פעימות/דקה</translation>
+    </message>
+    <message>
+        <source>Each limit must be higher than the one before, or a zone is never reached.</source>
+        <translation>כל גבול חייב להיות גבוה מהקודם לו, אחרת יהיה אזור שלעולם לא מגיעים אליו.</translation>
+    </message>
+    <message>
+        <source>Zone %1</source>
+        <translation>אזור %1</translation>
+    </message>
+    <message>
+        <source>Zone %1 ends at, % of the maximum</source>
+        <translation>סוף אזור %1, % מהדופק המרבי</translation>
+    </message>
+</context>
+<context>
     <name>Home</name>
     <message>
         <source>Peloton Workout in progress</source>

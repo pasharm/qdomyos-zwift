@@ -722,6 +722,121 @@
     </message>
 </context>
 <context>
+    <name>HeartZonesCard</name>
+    <message>
+        <source>Even steps</source>
+        <translation>Ίσα διαστήματα</translation>
+    </message>
+    <message>
+        <source>Heart rate reserve</source>
+        <translation>Εφεδρεία παλμών</translation>
+    </message>
+    <message>
+        <source>Threshold (Joe Friel, cycling)</source>
+        <translation>Κατώφλι (Joe Friel, ποδηλασία)</translation>
+    </message>
+    <message>
+        <source>QZ default</source>
+        <translation>Προεπιλογή QZ</translation>
+    </message>
+    <message>
+        <source>60, 70, 80, 90 % of your maximum. Garmin and Polar use the same steps.</source>
+        <translation>60, 70, 80, 90 % του μέγιστου. Η Garmin και η Polar χρησιμοποιούν τα ίδια διαστήματα.</translation>
+    </message>
+    <message>
+        <source>The same steps, counted from your resting heart rate up to the maximum.</source>
+        <translation>Τα ίδια διαστήματα, υπολογισμένα από τους παλμούς ηρεμίας έως το μέγιστο.</translation>
+    </message>
+    <message>
+        <source>From the heart rate you can hold in a hard 30 minute test. Enter it above as the threshold.</source>
+        <translation>Από τους παλμούς που μπορείτε να κρατήσετε σε ένα τεστ 30 λεπτών με όλη σας τη δύναμη. Εισαγάγετέ τους παραπάνω ως κατώφλι.</translation>
+    </message>
+    <message>
+        <source>70, 80, 90, 100 % of your maximum. Zone 5 starts at the maximum itself.</source>
+        <translation>70, 80, 90, 100 % του μέγιστου. Η ζώνη 5 αρχίζει ακριβώς στο μέγιστο.</translation>
+    </message>
+    <message>
+        <source>Limits of your own.</source>
+        <translation>Δικά σας όρια.</translation>
+    </message>
+    <message>
+        <source>under %1 bpm</source>
+        <translation>κάτω από %1 bpm</translation>
+    </message>
+    <message>
+        <source>%1 bpm and over</source>
+        <translation>%1 bpm και πάνω</translation>
+    </message>
+    <message>
+        <source>%1 – %2 bpm</source>
+        <translation>%1 – %2 bpm</translation>
+    </message>
+    <message>
+        <source>Your heart rate</source>
+        <translation>Οι παλμοί σας</translation>
+    </message>
+    <message>
+        <source>Age</source>
+        <translation>Ηλικία</translation>
+    </message>
+    <message>
+        <source>Maximum, bpm</source>
+        <translation>Μέγιστο, bpm</translation>
+    </message>
+    <message>
+        <source>Resting, bpm</source>
+        <translation>Ηρεμία, bpm</translation>
+    </message>
+    <message>
+        <source>Threshold, bpm</source>
+        <translation>Κατώφλι, bpm</translation>
+    </message>
+    <message>
+        <source>not set</source>
+        <translation>δεν έχει οριστεί</translation>
+    </message>
+    <message>
+        <source>The maximum is your own number, not 220 − age.</source>
+        <translation>Το μέγιστο είναι δική σας τιμή, όχι 220 − ηλικία.</translation>
+    </message>
+    <message>
+        <source>The maximum is 220 − age. If you know your own, change it.</source>
+        <translation>Το μέγιστο είναι 220 − ηλικία. Αν γνωρίζετε το δικό σας, αλλάξτε το.</translation>
+    </message>
+    <message>
+        <source>Use 220 − age</source>
+        <translation>Χρήση 220 − ηλικία</translation>
+    </message>
+    <message>
+        <source>Zones</source>
+        <translation>Ζώνες</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>Προσαρμοσμένο</translation>
+    </message>
+    <message>
+        <source>The resting heart rate and the threshold must be lower than the maximum.</source>
+        <translation>Οι παλμοί ηρεμίας και το κατώφλι πρέπει να είναι χαμηλότερα από το μέγιστο.</translation>
+    </message>
+    <message>
+        <source>bpm</source>
+        <translation>bpm</translation>
+    </message>
+    <message>
+        <source>Each limit must be higher than the one before, or a zone is never reached.</source>
+        <translation>Κάθε όριο πρέπει να είναι υψηλότερο από το προηγούμενο, αλλιώς κάποια ζώνη δεν θα επιτευχθεί ποτέ.</translation>
+    </message>
+    <message>
+        <source>Zone %1</source>
+        <translation>Ζώνη %1</translation>
+    </message>
+    <message>
+        <source>Zone %1 ends at, % of the maximum</source>
+        <translation>Τέλος ζώνης %1, % του μέγιστου</translation>
+    </message>
+</context>
+<context>
     <name>Home</name>
     <message>
         <source>Peloton Workout in progress</source>

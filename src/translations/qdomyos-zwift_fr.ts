@@ -722,6 +722,121 @@
     </message>
 </context>
 <context>
+    <name>HeartZonesCard</name>
+    <message>
+        <source>Even steps</source>
+        <translation>Paliers égaux</translation>
+    </message>
+    <message>
+        <source>Heart rate reserve</source>
+        <translation>Fréquence cardiaque de réserve</translation>
+    </message>
+    <message>
+        <source>Threshold (Joe Friel, cycling)</source>
+        <translation>Seuil (Joe Friel, cyclisme)</translation>
+    </message>
+    <message>
+        <source>QZ default</source>
+        <translation>Par défaut dans QZ</translation>
+    </message>
+    <message>
+        <source>60, 70, 80, 90 % of your maximum. Garmin and Polar use the same steps.</source>
+        <translation>60, 70, 80, 90 % de votre maximum. Garmin et Polar utilisent les mêmes paliers.</translation>
+    </message>
+    <message>
+        <source>The same steps, counted from your resting heart rate up to the maximum.</source>
+        <translation>Les mêmes paliers, comptés de votre fréquence cardiaque au repos jusqu&apos;au maximum.</translation>
+    </message>
+    <message>
+        <source>From the heart rate you can hold in a hard 30 minute test. Enter it above as the threshold.</source>
+        <translation>D&apos;après la fréquence cardiaque que vous pouvez tenir lors d&apos;un test de 30 minutes à fond. Saisissez-la ci-dessus comme seuil.</translation>
+    </message>
+    <message>
+        <source>70, 80, 90, 100 % of your maximum. Zone 5 starts at the maximum itself.</source>
+        <translation>70, 80, 90, 100 % de votre maximum. La zone 5 commence au maximum lui-même.</translation>
+    </message>
+    <message>
+        <source>Limits of your own.</source>
+        <translation>Vos propres limites.</translation>
+    </message>
+    <message>
+        <source>under %1 bpm</source>
+        <translation>moins de %1 bpm</translation>
+    </message>
+    <message>
+        <source>%1 bpm and over</source>
+        <translation>%1 bpm et plus</translation>
+    </message>
+    <message>
+        <source>%1 – %2 bpm</source>
+        <translation>%1 – %2 bpm</translation>
+    </message>
+    <message>
+        <source>Your heart rate</source>
+        <translation>Votre fréquence cardiaque</translation>
+    </message>
+    <message>
+        <source>Age</source>
+        <translation>Âge</translation>
+    </message>
+    <message>
+        <source>Maximum, bpm</source>
+        <translation>Maximum, bpm</translation>
+    </message>
+    <message>
+        <source>Resting, bpm</source>
+        <translation>Au repos, bpm</translation>
+    </message>
+    <message>
+        <source>Threshold, bpm</source>
+        <translation>Seuil, bpm</translation>
+    </message>
+    <message>
+        <source>not set</source>
+        <translation>non défini</translation>
+    </message>
+    <message>
+        <source>The maximum is your own number, not 220 − age.</source>
+        <translation>Le maximum est votre propre valeur, pas 220 − âge.</translation>
+    </message>
+    <message>
+        <source>The maximum is 220 − age. If you know your own, change it.</source>
+        <translation>Le maximum est 220 − âge. Si vous connaissez le vôtre, modifiez-le.</translation>
+    </message>
+    <message>
+        <source>Use 220 − age</source>
+        <translation>Utiliser 220 − âge</translation>
+    </message>
+    <message>
+        <source>Zones</source>
+        <translation>Zones</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>Personnalisé</translation>
+    </message>
+    <message>
+        <source>The resting heart rate and the threshold must be lower than the maximum.</source>
+        <translation>La fréquence cardiaque au repos et le seuil doivent être inférieurs au maximum.</translation>
+    </message>
+    <message>
+        <source>bpm</source>
+        <translation>bpm</translation>
+    </message>
+    <message>
+        <source>Each limit must be higher than the one before, or a zone is never reached.</source>
+        <translation>Chaque limite doit être supérieure à la précédente, sinon une zone ne sera jamais atteinte.</translation>
+    </message>
+    <message>
+        <source>Zone %1</source>
+        <translation>Zone %1</translation>
+    </message>
+    <message>
+        <source>Zone %1 ends at, % of the maximum</source>
+        <translation>Fin de la zone %1, % du maximum</translation>
+    </message>
+</context>
+<context>
     <name>Home</name>
     <message>
         <source>Peloton Workout in progress</source>

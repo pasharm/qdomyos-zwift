@@ -722,6 +722,121 @@
     </message>
 </context>
 <context>
+    <name>HeartZonesCard</name>
+    <message>
+        <source>Even steps</source>
+        <translation>تقسيم متساوٍ</translation>
+    </message>
+    <message>
+        <source>Heart rate reserve</source>
+        <translation>احتياطي نبض القلب</translation>
+    </message>
+    <message>
+        <source>Threshold (Joe Friel, cycling)</source>
+        <translation>العتبة (Joe Friel، ركوب الدراجات)</translation>
+    </message>
+    <message>
+        <source>QZ default</source>
+        <translation>افتراضي QZ</translation>
+    </message>
+    <message>
+        <source>60, 70, 80, 90 % of your maximum. Garmin and Polar use the same steps.</source>
+        <translation>60 و70 و80 و90% من أقصى نبض لديك. يستخدم Garmin وPolar التقسيم نفسه.</translation>
+    </message>
+    <message>
+        <source>The same steps, counted from your resting heart rate up to the maximum.</source>
+        <translation>التقسيم نفسه، محسوبًا من نبض الراحة حتى أقصى نبض.</translation>
+    </message>
+    <message>
+        <source>From the heart rate you can hold in a hard 30 minute test. Enter it above as the threshold.</source>
+        <translation>بناءً على النبض الذي يمكنك الحفاظ عليه في اختبار بأقصى جهد لمدة 30 دقيقة. أدخله أعلاه كقيمة للعتبة.</translation>
+    </message>
+    <message>
+        <source>70, 80, 90, 100 % of your maximum. Zone 5 starts at the maximum itself.</source>
+        <translation>70 و80 و90 و100% من أقصى نبض لديك. تبدأ المنطقة 5 عند أقصى نبض تمامًا.</translation>
+    </message>
+    <message>
+        <source>Limits of your own.</source>
+        <translation>حدود تضعها بنفسك.</translation>
+    </message>
+    <message>
+        <source>under %1 bpm</source>
+        <translation>أقل من %1 نبضة/د</translation>
+    </message>
+    <message>
+        <source>%1 bpm and over</source>
+        <translation>%1 نبضة/د أو أكثر</translation>
+    </message>
+    <message>
+        <source>%1 – %2 bpm</source>
+        <translation>%1 – %2 نبضة/د</translation>
+    </message>
+    <message>
+        <source>Your heart rate</source>
+        <translation>نبض قلبك</translation>
+    </message>
+    <message>
+        <source>Age</source>
+        <translation>العمر</translation>
+    </message>
+    <message>
+        <source>Maximum, bpm</source>
+        <translation>الأقصى، نبضة/د</translation>
+    </message>
+    <message>
+        <source>Resting, bpm</source>
+        <translation>أثناء الراحة، نبضة/د</translation>
+    </message>
+    <message>
+        <source>Threshold, bpm</source>
+        <translation>العتبة، نبضة/د</translation>
+    </message>
+    <message>
+        <source>not set</source>
+        <translation>غير محددة</translation>
+    </message>
+    <message>
+        <source>The maximum is your own number, not 220 − age.</source>
+        <translation>أقصى نبض هو القيمة التي أدخلتها بنفسك، وليس 220 − العمر.</translation>
+    </message>
+    <message>
+        <source>The maximum is 220 − age. If you know your own, change it.</source>
+        <translation>أقصى نبض هو 220 − العمر. إذا كنت تعرف قيمتك الفعلية، فغيّره.</translation>
+    </message>
+    <message>
+        <source>Use 220 − age</source>
+        <translation>استخدام 220 − العمر</translation>
+    </message>
+    <message>
+        <source>Zones</source>
+        <translation>المناطق</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>مخصص</translation>
+    </message>
+    <message>
+        <source>The resting heart rate and the threshold must be lower than the maximum.</source>
+        <translation>يجب أن يكون نبض الراحة والعتبة أقل من أقصى نبض.</translation>
+    </message>
+    <message>
+        <source>bpm</source>
+        <translation>نبضة/د</translation>
+    </message>
+    <message>
+        <source>Each limit must be higher than the one before, or a zone is never reached.</source>
+        <translation>يجب أن يكون كل حد أعلى من الحد الذي قبله، وإلا فستوجد منطقة لا يمكن بلوغها أبدًا.</translation>
+    </message>
+    <message>
+        <source>Zone %1</source>
+        <translation>المنطقة %1</translation>
+    </message>
+    <message>
+        <source>Zone %1 ends at, % of the maximum</source>
+        <translation>نهاية المنطقة %1، % من أقصى نبض</translation>
+    </message>
+</context>
+<context>
     <name>Home</name>
     <message>
         <source>Peloton Workout in progress</source>

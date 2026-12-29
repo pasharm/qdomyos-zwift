@@ -722,6 +722,121 @@
     </message>
 </context>
 <context>
+    <name>HeartZonesCard</name>
+    <message>
+        <source>Even steps</source>
+        <translation>Rovnomerné kroky</translation>
+    </message>
+    <message>
+        <source>Heart rate reserve</source>
+        <translation>Tepová rezerva</translation>
+    </message>
+    <message>
+        <source>Threshold (Joe Friel, cycling)</source>
+        <translation>Prahový tep (Joe Friel, cyklistika)</translation>
+    </message>
+    <message>
+        <source>QZ default</source>
+        <translation>Predvolené v QZ</translation>
+    </message>
+    <message>
+        <source>60, 70, 80, 90 % of your maximum. Garmin and Polar use the same steps.</source>
+        <translation>60, 70, 80, 90% vášho maxima. Garmin a Polar používajú rovnaké kroky.</translation>
+    </message>
+    <message>
+        <source>The same steps, counted from your resting heart rate up to the maximum.</source>
+        <translation>Rovnaké kroky, ale počítané od pokojového tepu do maxima.</translation>
+    </message>
+    <message>
+        <source>From the heart rate you can hold in a hard 30 minute test. Enter it above as the threshold.</source>
+        <translation>Podľa tepu, ktorý udržíte v náročnom 30-minútovom teste. Zadajte ho vyššie ako prahový.</translation>
+    </message>
+    <message>
+        <source>70, 80, 90, 100 % of your maximum. Zone 5 starts at the maximum itself.</source>
+        <translation>70, 80, 90, 100% vášho maxima. Zóna 5 sa začína až na samotnom maxime.</translation>
+    </message>
+    <message>
+        <source>Limits of your own.</source>
+        <translation>Vaše vlastné hranice.</translation>
+    </message>
+    <message>
+        <source>under %1 bpm</source>
+        <translation>pod %1 tepov/min</translation>
+    </message>
+    <message>
+        <source>%1 bpm and over</source>
+        <translation>%1 tepov/min a viac</translation>
+    </message>
+    <message>
+        <source>%1 – %2 bpm</source>
+        <translation>%1 – %2 tepov/min</translation>
+    </message>
+    <message>
+        <source>Your heart rate</source>
+        <translation>Váš srdcový tep</translation>
+    </message>
+    <message>
+        <source>Age</source>
+        <translation>Vek</translation>
+    </message>
+    <message>
+        <source>Maximum, bpm</source>
+        <translation>Maximálny, tepov/min</translation>
+    </message>
+    <message>
+        <source>Resting, bpm</source>
+        <translation>Pokojový, tepov/min</translation>
+    </message>
+    <message>
+        <source>Threshold, bpm</source>
+        <translation>Prahový, tepov/min</translation>
+    </message>
+    <message>
+        <source>not set</source>
+        <translation>nezadané</translation>
+    </message>
+    <message>
+        <source>The maximum is your own number, not 220 − age.</source>
+        <translation>Maximum je vaša vlastná hodnota, nie 220 − vek.</translation>
+    </message>
+    <message>
+        <source>The maximum is 220 − age. If you know your own, change it.</source>
+        <translation>Maximum je 220 − vek. Ak poznáte svoje, zmeňte ho.</translation>
+    </message>
+    <message>
+        <source>Use 220 − age</source>
+        <translation>Použiť 220 − vek</translation>
+    </message>
+    <message>
+        <source>Zones</source>
+        <translation>Zóny</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>Vlastné</translation>
+    </message>
+    <message>
+        <source>The resting heart rate and the threshold must be lower than the maximum.</source>
+        <translation>Pokojový a prahový tep musia byť nižšie ako maximálny.</translation>
+    </message>
+    <message>
+        <source>bpm</source>
+        <translation>tepov/min</translation>
+    </message>
+    <message>
+        <source>Each limit must be higher than the one before, or a zone is never reached.</source>
+        <translation>Každá hranica musí byť vyššia ako predchádzajúca, inak niektorú zónu nikdy nedosiahnete.</translation>
+    </message>
+    <message>
+        <source>Zone %1</source>
+        <translation>Zóna %1</translation>
+    </message>
+    <message>
+        <source>Zone %1 ends at, % of the maximum</source>
+        <translation>Horná hranica zóny %1, % maxima</translation>
+    </message>
+</context>
+<context>
     <name>Home</name>
     <message>
         <source>Peloton Workout in progress</source>

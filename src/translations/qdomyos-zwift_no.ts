@@ -722,6 +722,121 @@
     </message>
 </context>
 <context>
+    <name>HeartZonesCard</name>
+    <message>
+        <source>Even steps</source>
+        <translation>Like store trinn</translation>
+    </message>
+    <message>
+        <source>Heart rate reserve</source>
+        <translation>Pulsreserve</translation>
+    </message>
+    <message>
+        <source>Threshold (Joe Friel, cycling)</source>
+        <translation>Terskel (Joe Friel, sykling)</translation>
+    </message>
+    <message>
+        <source>QZ default</source>
+        <translation>QZ-standard</translation>
+    </message>
+    <message>
+        <source>60, 70, 80, 90 % of your maximum. Garmin and Polar use the same steps.</source>
+        <translation>60, 70, 80, 90 % av makspulsen din. Garmin og Polar bruker de samme trinnene.</translation>
+    </message>
+    <message>
+        <source>The same steps, counted from your resting heart rate up to the maximum.</source>
+        <translation>De samme trinnene, regnet fra hvilepulsen din opp til makspulsen.</translation>
+    </message>
+    <message>
+        <source>From the heart rate you can hold in a hard 30 minute test. Enter it above as the threshold.</source>
+        <translation>Ut fra pulsen du klarer å holde i en hard 30-minutters test. Angi den ovenfor som terskel.</translation>
+    </message>
+    <message>
+        <source>70, 80, 90, 100 % of your maximum. Zone 5 starts at the maximum itself.</source>
+        <translation>70, 80, 90, 100 % av makspulsen din. Sone 5 starter først ved selve makspulsen.</translation>
+    </message>
+    <message>
+        <source>Limits of your own.</source>
+        <translation>Dine egne grenser.</translation>
+    </message>
+    <message>
+        <source>under %1 bpm</source>
+        <translation>under %1 bpm</translation>
+    </message>
+    <message>
+        <source>%1 bpm and over</source>
+        <translation>%1 bpm og over</translation>
+    </message>
+    <message>
+        <source>%1 – %2 bpm</source>
+        <translation>%1 – %2 bpm</translation>
+    </message>
+    <message>
+        <source>Your heart rate</source>
+        <translation>Pulsen din</translation>
+    </message>
+    <message>
+        <source>Age</source>
+        <translation>Alder</translation>
+    </message>
+    <message>
+        <source>Maximum, bpm</source>
+        <translation>Maksimum, bpm</translation>
+    </message>
+    <message>
+        <source>Resting, bpm</source>
+        <translation>Hvile, bpm</translation>
+    </message>
+    <message>
+        <source>Threshold, bpm</source>
+        <translation>Terskel, bpm</translation>
+    </message>
+    <message>
+        <source>not set</source>
+        <translation>ikke angitt</translation>
+    </message>
+    <message>
+        <source>The maximum is your own number, not 220 − age.</source>
+        <translation>Makspulsen er ditt eget tall, ikke 220 − alder.</translation>
+    </message>
+    <message>
+        <source>The maximum is 220 − age. If you know your own, change it.</source>
+        <translation>Makspulsen er 220 − alder. Hvis du vet din egen, kan du endre den.</translation>
+    </message>
+    <message>
+        <source>Use 220 − age</source>
+        <translation>Bruk 220 − alder</translation>
+    </message>
+    <message>
+        <source>Zones</source>
+        <translation>Soner</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>Egne verdier</translation>
+    </message>
+    <message>
+        <source>The resting heart rate and the threshold must be lower than the maximum.</source>
+        <translation>Hvilepulsen og terskelen må være lavere enn makspulsen.</translation>
+    </message>
+    <message>
+        <source>bpm</source>
+        <translation>bpm</translation>
+    </message>
+    <message>
+        <source>Each limit must be higher than the one before, or a zone is never reached.</source>
+        <translation>Hver grense må være høyere enn den forrige, ellers nås en sone aldri.</translation>
+    </message>
+    <message>
+        <source>Zone %1</source>
+        <translation>Sone %1</translation>
+    </message>
+    <message>
+        <source>Zone %1 ends at, % of the maximum</source>
+        <translation>Sone %1 slutter ved, % av maksimum</translation>
+    </message>
+</context>
+<context>
     <name>Home</name>
     <message>
         <source>Peloton Workout in progress</source>

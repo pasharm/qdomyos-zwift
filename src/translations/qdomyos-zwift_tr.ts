@@ -722,6 +722,121 @@
     </message>
 </context>
 <context>
+    <name>HeartZonesCard</name>
+    <message>
+        <source>Even steps</source>
+        <translation>Eşit adımlar</translation>
+    </message>
+    <message>
+        <source>Heart rate reserve</source>
+        <translation>Nabız rezervi</translation>
+    </message>
+    <message>
+        <source>Threshold (Joe Friel, cycling)</source>
+        <translation>Eşik (Joe Friel, bisiklet)</translation>
+    </message>
+    <message>
+        <source>QZ default</source>
+        <translation>QZ varsayılanı</translation>
+    </message>
+    <message>
+        <source>60, 70, 80, 90 % of your maximum. Garmin and Polar use the same steps.</source>
+        <translation>Maksimum nabzınızın yüzde 60, 70, 80 ve 90&apos;ı. Garmin ve Polar da aynı adımları kullanır.</translation>
+    </message>
+    <message>
+        <source>The same steps, counted from your resting heart rate up to the maximum.</source>
+        <translation>Aynı adımlar, dinlenme nabzınızdan maksimuma kadar hesaplanır.</translation>
+    </message>
+    <message>
+        <source>From the heart rate you can hold in a hard 30 minute test. Enter it above as the threshold.</source>
+        <translation>Zorlu bir 30 dakikalık testte koruyabildiğiniz nabza göre. Bu değeri yukarıya eşik olarak girin.</translation>
+    </message>
+    <message>
+        <source>70, 80, 90, 100 % of your maximum. Zone 5 starts at the maximum itself.</source>
+        <translation>Maksimum nabzınızın yüzde 70, 80, 90 ve 100&apos;ü. Bölge 5 ancak maksimumun kendisinde başlar.</translation>
+    </message>
+    <message>
+        <source>Limits of your own.</source>
+        <translation>Kendi sınırlarınız.</translation>
+    </message>
+    <message>
+        <source>under %1 bpm</source>
+        <translation>%1 bpm altı</translation>
+    </message>
+    <message>
+        <source>%1 bpm and over</source>
+        <translation>%1 bpm ve üzeri</translation>
+    </message>
+    <message>
+        <source>%1 – %2 bpm</source>
+        <translation>%1 – %2 bpm</translation>
+    </message>
+    <message>
+        <source>Your heart rate</source>
+        <translation>Nabzınız</translation>
+    </message>
+    <message>
+        <source>Age</source>
+        <translation>Yaş</translation>
+    </message>
+    <message>
+        <source>Maximum, bpm</source>
+        <translation>Maksimum, bpm</translation>
+    </message>
+    <message>
+        <source>Resting, bpm</source>
+        <translation>Dinlenme, bpm</translation>
+    </message>
+    <message>
+        <source>Threshold, bpm</source>
+        <translation>Eşik, bpm</translation>
+    </message>
+    <message>
+        <source>not set</source>
+        <translation>ayarlanmadı</translation>
+    </message>
+    <message>
+        <source>The maximum is your own number, not 220 − age.</source>
+        <translation>Maksimum, 220 − yaş değil, kendi değerinizdir.</translation>
+    </message>
+    <message>
+        <source>The maximum is 220 − age. If you know your own, change it.</source>
+        <translation>Maksimum, 220 − yaş olarak alınır. Kendi değerinizi biliyorsanız değiştirin.</translation>
+    </message>
+    <message>
+        <source>Use 220 − age</source>
+        <translation>220 − yaş kullan</translation>
+    </message>
+    <message>
+        <source>Zones</source>
+        <translation>Bölgeler</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>Özel</translation>
+    </message>
+    <message>
+        <source>The resting heart rate and the threshold must be lower than the maximum.</source>
+        <translation>Dinlenme nabzı ve eşik, maksimumdan düşük olmalıdır.</translation>
+    </message>
+    <message>
+        <source>bpm</source>
+        <translation>bpm</translation>
+    </message>
+    <message>
+        <source>Each limit must be higher than the one before, or a zone is never reached.</source>
+        <translation>Her sınır bir öncekinden yüksek olmalıdır, aksi halde bir bölgeye hiç ulaşılmaz.</translation>
+    </message>
+    <message>
+        <source>Zone %1</source>
+        <translation>Bölge %1</translation>
+    </message>
+    <message>
+        <source>Zone %1 ends at, % of the maximum</source>
+        <translation>Bölge %1 sonu, maksimumun %&apos;si</translation>
+    </message>
+</context>
+<context>
     <name>Home</name>
     <message>
         <source>Peloton Workout in progress</source>

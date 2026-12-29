@@ -3946,6 +3946,13 @@ class QZSettings {
     static const QString default_tile_gears_drawing;
 
     /**
+     * @brief The heart rate at the lactate threshold, 0 when not known. Only the preset "Threshold" of the heart rate zones
+     * is counted from it (HeartZones.js); the zones themselves are heart_rate_zone1 to heart_rate_zone4
+     */
+    static const QString heart_rate_threshold;
+    static constexpr int default_heart_rate_threshold = 0;
+
+    /**
      * @brief Write the QSettings values using the constants from this namespace.
      * @param showDefaults Optionally indicates if the default should be shown with the key.
      */

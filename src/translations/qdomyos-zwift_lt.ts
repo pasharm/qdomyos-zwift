@@ -722,6 +722,121 @@
     </message>
 </context>
 <context>
+    <name>HeartZonesCard</name>
+    <message>
+        <source>Even steps</source>
+        <translation>Vienodi žingsniai</translation>
+    </message>
+    <message>
+        <source>Heart rate reserve</source>
+        <translation>Pulso rezervas</translation>
+    </message>
+    <message>
+        <source>Threshold (Joe Friel, cycling)</source>
+        <translation>Slenkstinis pulsas (Joe Friel, dviračiai)</translation>
+    </message>
+    <message>
+        <source>QZ default</source>
+        <translation>Numatyta QZ</translation>
+    </message>
+    <message>
+        <source>60, 70, 80, 90 % of your maximum. Garmin and Polar use the same steps.</source>
+        <translation>60, 70, 80, 90% jūsų maksimumo. Garmin ir Polar naudoja tuos pačius žingsnius.</translation>
+    </message>
+    <message>
+        <source>The same steps, counted from your resting heart rate up to the maximum.</source>
+        <translation>Tie patys žingsniai, skaičiuojami nuo pulso ramybėje iki maksimumo.</translation>
+    </message>
+    <message>
+        <source>From the heart rate you can hold in a hard 30 minute test. Enter it above as the threshold.</source>
+        <translation>Pagal pulsą, kurį galite išlaikyti per sunkų 30 minučių testą. Įveskite jį aukščiau kaip slenkstinį.</translation>
+    </message>
+    <message>
+        <source>70, 80, 90, 100 % of your maximum. Zone 5 starts at the maximum itself.</source>
+        <translation>70, 80, 90, 100% jūsų maksimumo. 5 zona prasideda tik pasiekus patį maksimumą.</translation>
+    </message>
+    <message>
+        <source>Limits of your own.</source>
+        <translation>Jūsų pačių nustatytos ribos.</translation>
+    </message>
+    <message>
+        <source>under %1 bpm</source>
+        <translation>mažiau nei %1 tv./min</translation>
+    </message>
+    <message>
+        <source>%1 bpm and over</source>
+        <translation>%1 tv./min ir daugiau</translation>
+    </message>
+    <message>
+        <source>%1 – %2 bpm</source>
+        <translation>%1 – %2 tv./min</translation>
+    </message>
+    <message>
+        <source>Your heart rate</source>
+        <translation>Jūsų pulsas</translation>
+    </message>
+    <message>
+        <source>Age</source>
+        <translation>Amžius</translation>
+    </message>
+    <message>
+        <source>Maximum, bpm</source>
+        <translation>Didžiausias, tv./min</translation>
+    </message>
+    <message>
+        <source>Resting, bpm</source>
+        <translation>Ramybėje, tv./min</translation>
+    </message>
+    <message>
+        <source>Threshold, bpm</source>
+        <translation>Slenkstinis, tv./min</translation>
+    </message>
+    <message>
+        <source>not set</source>
+        <translation>nenustatyta</translation>
+    </message>
+    <message>
+        <source>The maximum is your own number, not 220 − age.</source>
+        <translation>Maksimumas yra jūsų pačių reikšmė, o ne 220 − amžius.</translation>
+    </message>
+    <message>
+        <source>The maximum is 220 − age. If you know your own, change it.</source>
+        <translation>Maksimumas yra 220 − amžius. Jei žinote savo, pakeiskite.</translation>
+    </message>
+    <message>
+        <source>Use 220 − age</source>
+        <translation>Naudoti 220 − amžius</translation>
+    </message>
+    <message>
+        <source>Zones</source>
+        <translation>Zonos</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>Pasirinktinės</translation>
+    </message>
+    <message>
+        <source>The resting heart rate and the threshold must be lower than the maximum.</source>
+        <translation>Pulsas ramybėje ir slenkstinis pulsas turi būti mažesni už didžiausią.</translation>
+    </message>
+    <message>
+        <source>bpm</source>
+        <translation>tv./min</translation>
+    </message>
+    <message>
+        <source>Each limit must be higher than the one before, or a zone is never reached.</source>
+        <translation>Kiekviena riba turi būti didesnė už ankstesnę, kitaip kuri nors zona niekada nebus pasiekta.</translation>
+    </message>
+    <message>
+        <source>Zone %1</source>
+        <translation>Zona %1</translation>
+    </message>
+    <message>
+        <source>Zone %1 ends at, % of the maximum</source>
+        <translation>Viršutinė %1 zonos riba, % maksimumo</translation>
+    </message>
+</context>
+<context>
     <name>Home</name>
     <message>
         <source>Peloton Workout in progress</source>

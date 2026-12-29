@@ -722,6 +722,121 @@
     </message>
 </context>
 <context>
+    <name>HeartZonesCard</name>
+    <message>
+        <source>Even steps</source>
+        <translation>Równe progi</translation>
+    </message>
+    <message>
+        <source>Heart rate reserve</source>
+        <translation>Rezerwa tętna</translation>
+    </message>
+    <message>
+        <source>Threshold (Joe Friel, cycling)</source>
+        <translation>Tętno progowe (Joe Friel, kolarstwo)</translation>
+    </message>
+    <message>
+        <source>QZ default</source>
+        <translation>Domyślne QZ</translation>
+    </message>
+    <message>
+        <source>60, 70, 80, 90 % of your maximum. Garmin and Polar use the same steps.</source>
+        <translation>60, 70, 80, 90% Twojego maksimum. Garmin i Polar używają tych samych progów.</translation>
+    </message>
+    <message>
+        <source>The same steps, counted from your resting heart rate up to the maximum.</source>
+        <translation>Te same progi, ale liczone od tętna spoczynkowego do maksimum.</translation>
+    </message>
+    <message>
+        <source>From the heart rate you can hold in a hard 30 minute test. Enter it above as the threshold.</source>
+        <translation>Na podstawie tętna, które potrafisz utrzymać w ciężkim 30-minutowym teście. Wpisz je powyżej jako progowe.</translation>
+    </message>
+    <message>
+        <source>70, 80, 90, 100 % of your maximum. Zone 5 starts at the maximum itself.</source>
+        <translation>70, 80, 90, 100% Twojego maksimum. Strefa 5 zaczyna się dopiero od samego maksimum.</translation>
+    </message>
+    <message>
+        <source>Limits of your own.</source>
+        <translation>Twoje własne granice.</translation>
+    </message>
+    <message>
+        <source>under %1 bpm</source>
+        <translation>poniżej %1 bpm</translation>
+    </message>
+    <message>
+        <source>%1 bpm and over</source>
+        <translation>%1 bpm i więcej</translation>
+    </message>
+    <message>
+        <source>%1 – %2 bpm</source>
+        <translation>%1 – %2 bpm</translation>
+    </message>
+    <message>
+        <source>Your heart rate</source>
+        <translation>Twoje tętno</translation>
+    </message>
+    <message>
+        <source>Age</source>
+        <translation>Wiek</translation>
+    </message>
+    <message>
+        <source>Maximum, bpm</source>
+        <translation>Maksymalne, bpm</translation>
+    </message>
+    <message>
+        <source>Resting, bpm</source>
+        <translation>Spoczynkowe, bpm</translation>
+    </message>
+    <message>
+        <source>Threshold, bpm</source>
+        <translation>Progowe, bpm</translation>
+    </message>
+    <message>
+        <source>not set</source>
+        <translation>nie ustawiono</translation>
+    </message>
+    <message>
+        <source>The maximum is your own number, not 220 − age.</source>
+        <translation>Maksimum to Twoja własna wartość, a nie 220 − wiek.</translation>
+    </message>
+    <message>
+        <source>The maximum is 220 − age. If you know your own, change it.</source>
+        <translation>Maksimum to 220 − wiek. Jeśli znasz swoje, zmień je.</translation>
+    </message>
+    <message>
+        <source>Use 220 − age</source>
+        <translation>Użyj 220 − wiek</translation>
+    </message>
+    <message>
+        <source>Zones</source>
+        <translation>Strefy</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>Własne</translation>
+    </message>
+    <message>
+        <source>The resting heart rate and the threshold must be lower than the maximum.</source>
+        <translation>Tętno spoczynkowe i progowe muszą być niższe od maksymalnego.</translation>
+    </message>
+    <message>
+        <source>bpm</source>
+        <translation>bpm</translation>
+    </message>
+    <message>
+        <source>Each limit must be higher than the one before, or a zone is never reached.</source>
+        <translation>Każda granica musi być wyższa od poprzedniej, inaczej któraś strefa nigdy nie zostanie osiągnięta.</translation>
+    </message>
+    <message>
+        <source>Zone %1</source>
+        <translation>Strefa %1</translation>
+    </message>
+    <message>
+        <source>Zone %1 ends at, % of the maximum</source>
+        <translation>Górna granica strefy %1, % maksimum</translation>
+    </message>
+</context>
+<context>
     <name>Home</name>
     <message>
         <source>Peloton Workout in progress</source>

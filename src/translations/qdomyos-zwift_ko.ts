@@ -722,6 +722,121 @@
     </message>
 </context>
 <context>
+    <name>HeartZonesCard</name>
+    <message>
+        <source>Even steps</source>
+        <translation>균등 간격</translation>
+    </message>
+    <message>
+        <source>Heart rate reserve</source>
+        <translation>여유 심박수</translation>
+    </message>
+    <message>
+        <source>Threshold (Joe Friel, cycling)</source>
+        <translation>역치 (Joe Friel, 사이클링)</translation>
+    </message>
+    <message>
+        <source>QZ default</source>
+        <translation>QZ 기본값</translation>
+    </message>
+    <message>
+        <source>60, 70, 80, 90 % of your maximum. Garmin and Polar use the same steps.</source>
+        <translation>최대 심박수의 60, 70, 80, 90%입니다. Garmin과 Polar도 같은 간격을 사용합니다.</translation>
+    </message>
+    <message>
+        <source>The same steps, counted from your resting heart rate up to the maximum.</source>
+        <translation>같은 간격을 안정 시 심박수부터 최대 심박수까지의 범위에서 계산합니다.</translation>
+    </message>
+    <message>
+        <source>From the heart rate you can hold in a hard 30 minute test. Enter it above as the threshold.</source>
+        <translation>전력을 다하는 30분 테스트에서 유지할 수 있는 심박수를 기준으로 합니다. 위에 역치로 입력하세요.</translation>
+    </message>
+    <message>
+        <source>70, 80, 90, 100 % of your maximum. Zone 5 starts at the maximum itself.</source>
+        <translation>최대 심박수의 70, 80, 90, 100%입니다. 존 5는 최대 심박수에서 시작합니다.</translation>
+    </message>
+    <message>
+        <source>Limits of your own.</source>
+        <translation>직접 정한 경계값입니다.</translation>
+    </message>
+    <message>
+        <source>under %1 bpm</source>
+        <translation>%1 bpm 미만</translation>
+    </message>
+    <message>
+        <source>%1 bpm and over</source>
+        <translation>%1 bpm 이상</translation>
+    </message>
+    <message>
+        <source>%1 – %2 bpm</source>
+        <translation>%1 – %2 bpm</translation>
+    </message>
+    <message>
+        <source>Your heart rate</source>
+        <translation>내 심박수</translation>
+    </message>
+    <message>
+        <source>Age</source>
+        <translation>나이</translation>
+    </message>
+    <message>
+        <source>Maximum, bpm</source>
+        <translation>최대 (bpm)</translation>
+    </message>
+    <message>
+        <source>Resting, bpm</source>
+        <translation>안정 시 (bpm)</translation>
+    </message>
+    <message>
+        <source>Threshold, bpm</source>
+        <translation>역치 (bpm)</translation>
+    </message>
+    <message>
+        <source>not set</source>
+        <translation>설정 안 됨</translation>
+    </message>
+    <message>
+        <source>The maximum is your own number, not 220 − age.</source>
+        <translation>최대 심박수는 220 − 나이가 아니라 직접 입력한 값입니다.</translation>
+    </message>
+    <message>
+        <source>The maximum is 220 − age. If you know your own, change it.</source>
+        <translation>최대 심박수는 220 − 나이입니다. 본인의 값을 알고 있다면 변경하세요.</translation>
+    </message>
+    <message>
+        <source>Use 220 − age</source>
+        <translation>220 − 나이 사용</translation>
+    </message>
+    <message>
+        <source>Zones</source>
+        <translation>존</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>사용자 지정</translation>
+    </message>
+    <message>
+        <source>The resting heart rate and the threshold must be lower than the maximum.</source>
+        <translation>안정 시 심박수와 역치는 최대 심박수보다 낮아야 합니다.</translation>
+    </message>
+    <message>
+        <source>bpm</source>
+        <translation>bpm</translation>
+    </message>
+    <message>
+        <source>Each limit must be higher than the one before, or a zone is never reached.</source>
+        <translation>각 경계값은 바로 앞의 값보다 높아야 합니다. 그렇지 않으면 도달할 수 없는 존이 생깁니다.</translation>
+    </message>
+    <message>
+        <source>Zone %1</source>
+        <translation>존 %1</translation>
+    </message>
+    <message>
+        <source>Zone %1 ends at, % of the maximum</source>
+        <translation>존 %1 상한, 최대 심박수의 %</translation>
+    </message>
+</context>
+<context>
     <name>Home</name>
     <message>
         <source>Peloton Workout in progress</source>

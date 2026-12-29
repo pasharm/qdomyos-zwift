@@ -722,6 +722,121 @@
     </message>
 </context>
 <context>
+    <name>HeartZonesCard</name>
+    <message>
+        <source>Even steps</source>
+        <translation>等分區間</translation>
+    </message>
+    <message>
+        <source>Heart rate reserve</source>
+        <translation>儲備心率</translation>
+    </message>
+    <message>
+        <source>Threshold (Joe Friel, cycling)</source>
+        <translation>閾值（Joe Friel，自行車）</translation>
+    </message>
+    <message>
+        <source>QZ default</source>
+        <translation>QZ 預設</translation>
+    </message>
+    <message>
+        <source>60, 70, 80, 90 % of your maximum. Garmin and Polar use the same steps.</source>
+        <translation>最大心率的 60、70、80、90%。Garmin 和 Polar 使用相同的劃分。</translation>
+    </message>
+    <message>
+        <source>The same steps, counted from your resting heart rate up to the maximum.</source>
+        <translation>劃分相同，但從靜止心率到最大心率之間計算。</translation>
+    </message>
+    <message>
+        <source>From the heart rate you can hold in a hard 30 minute test. Enter it above as the threshold.</source>
+        <translation>依據您在 30 分鐘全力測試中能維持的心率。請在上方將其輸入為閾值。</translation>
+    </message>
+    <message>
+        <source>70, 80, 90, 100 % of your maximum. Zone 5 starts at the maximum itself.</source>
+        <translation>最大心率的 70、80、90、100%。區間 5 從最大心率開始。</translation>
+    </message>
+    <message>
+        <source>Limits of your own.</source>
+        <translation>您自己設定的界限。</translation>
+    </message>
+    <message>
+        <source>under %1 bpm</source>
+        <translation>低於 %1 bpm</translation>
+    </message>
+    <message>
+        <source>%1 bpm and over</source>
+        <translation>%1 bpm 以上</translation>
+    </message>
+    <message>
+        <source>%1 – %2 bpm</source>
+        <translation>%1 – %2 bpm</translation>
+    </message>
+    <message>
+        <source>Your heart rate</source>
+        <translation>您的心率</translation>
+    </message>
+    <message>
+        <source>Age</source>
+        <translation>年齡</translation>
+    </message>
+    <message>
+        <source>Maximum, bpm</source>
+        <translation>最大（bpm）</translation>
+    </message>
+    <message>
+        <source>Resting, bpm</source>
+        <translation>靜止（bpm）</translation>
+    </message>
+    <message>
+        <source>Threshold, bpm</source>
+        <translation>閾值（bpm）</translation>
+    </message>
+    <message>
+        <source>not set</source>
+        <translation>未設定</translation>
+    </message>
+    <message>
+        <source>The maximum is your own number, not 220 − age.</source>
+        <translation>最大心率是您自己輸入的數值，而不是 220 − 年齡。</translation>
+    </message>
+    <message>
+        <source>The maximum is 220 − age. If you know your own, change it.</source>
+        <translation>最大心率為 220 − 年齡。如果您知道自己的數值，請修改。</translation>
+    </message>
+    <message>
+        <source>Use 220 − age</source>
+        <translation>使用 220 − 年齡</translation>
+    </message>
+    <message>
+        <source>Zones</source>
+        <translation>區間</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>自訂</translation>
+    </message>
+    <message>
+        <source>The resting heart rate and the threshold must be lower than the maximum.</source>
+        <translation>靜止心率和閾值必須低於最大心率。</translation>
+    </message>
+    <message>
+        <source>bpm</source>
+        <translation>bpm</translation>
+    </message>
+    <message>
+        <source>Each limit must be higher than the one before, or a zone is never reached.</source>
+        <translation>每個界限都必須高於前一個，否則會有區間永遠無法達到。</translation>
+    </message>
+    <message>
+        <source>Zone %1</source>
+        <translation>區間 %1</translation>
+    </message>
+    <message>
+        <source>Zone %1 ends at, % of the maximum</source>
+        <translation>區間 %1 的上限，最大心率的 %</translation>
+    </message>
+</context>
+<context>
     <name>Home</name>
     <message>
         <source>Peloton Workout in progress</source>

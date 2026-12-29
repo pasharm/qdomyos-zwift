@@ -722,6 +722,121 @@
     </message>
 </context>
 <context>
+    <name>HeartZonesCard</name>
+    <message>
+        <source>Even steps</source>
+        <translation>Равные ступени</translation>
+    </message>
+    <message>
+        <source>Heart rate reserve</source>
+        <translation>Резерв пульса</translation>
+    </message>
+    <message>
+        <source>Threshold (Joe Friel, cycling)</source>
+        <translation>Пороговый пульс (Joe Friel, велоспорт)</translation>
+    </message>
+    <message>
+        <source>QZ default</source>
+        <translation>По умолчанию в QZ</translation>
+    </message>
+    <message>
+        <source>60, 70, 80, 90 % of your maximum. Garmin and Polar use the same steps.</source>
+        <translation>60, 70, 80, 90% от вашего максимума. Такие же ступени у Garmin и Polar.</translation>
+    </message>
+    <message>
+        <source>The same steps, counted from your resting heart rate up to the maximum.</source>
+        <translation>Те же ступени, но отсчитанные от пульса в покое до максимума.</translation>
+    </message>
+    <message>
+        <source>From the heart rate you can hold in a hard 30 minute test. Enter it above as the threshold.</source>
+        <translation>По пульсу, который вы способны удержать в тяжёлом 30-минутном тесте. Введите его выше как пороговый.</translation>
+    </message>
+    <message>
+        <source>70, 80, 90, 100 % of your maximum. Zone 5 starts at the maximum itself.</source>
+        <translation>70, 80, 90, 100% от вашего максимума. Зона 5 начинается с самого максимума.</translation>
+    </message>
+    <message>
+        <source>Limits of your own.</source>
+        <translation>Ваши собственные границы.</translation>
+    </message>
+    <message>
+        <source>under %1 bpm</source>
+        <translation>ниже %1 уд/мин</translation>
+    </message>
+    <message>
+        <source>%1 bpm and over</source>
+        <translation>%1 уд/мин и выше</translation>
+    </message>
+    <message>
+        <source>%1 – %2 bpm</source>
+        <translation>%1 – %2 уд/мин</translation>
+    </message>
+    <message>
+        <source>Your heart rate</source>
+        <translation>Ваш пульс</translation>
+    </message>
+    <message>
+        <source>Age</source>
+        <translation>Возраст</translation>
+    </message>
+    <message>
+        <source>Maximum, bpm</source>
+        <translation>Максимальный, уд/мин</translation>
+    </message>
+    <message>
+        <source>Resting, bpm</source>
+        <translation>В покое, уд/мин</translation>
+    </message>
+    <message>
+        <source>Threshold, bpm</source>
+        <translation>Пороговый, уд/мин</translation>
+    </message>
+    <message>
+        <source>not set</source>
+        <translation>не задан</translation>
+    </message>
+    <message>
+        <source>The maximum is your own number, not 220 − age.</source>
+        <translation>Максимум – ваше собственное значение, а не 220 − возраст.</translation>
+    </message>
+    <message>
+        <source>The maximum is 220 − age. If you know your own, change it.</source>
+        <translation>Максимум – 220 − возраст. Если знаете свой, измените его.</translation>
+    </message>
+    <message>
+        <source>Use 220 − age</source>
+        <translation>Взять 220 − возраст</translation>
+    </message>
+    <message>
+        <source>Zones</source>
+        <translation>Зоны</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>Свои значения</translation>
+    </message>
+    <message>
+        <source>The resting heart rate and the threshold must be lower than the maximum.</source>
+        <translation>Пульс в покое и пороговый пульс должны быть ниже максимального.</translation>
+    </message>
+    <message>
+        <source>bpm</source>
+        <translation>уд/мин</translation>
+    </message>
+    <message>
+        <source>Each limit must be higher than the one before, or a zone is never reached.</source>
+        <translation>Каждая граница должна быть выше предыдущей, иначе одна из зон никогда не будет достигнута.</translation>
+    </message>
+    <message>
+        <source>Zone %1</source>
+        <translation>Зона %1</translation>
+    </message>
+    <message>
+        <source>Zone %1 ends at, % of the maximum</source>
+        <translation>Верхняя граница зоны %1, % от максимума</translation>
+    </message>
+</context>
+<context>
     <name>Home</name>
     <message>
         <source>Peloton Workout in progress</source>

@@ -722,6 +722,121 @@
     </message>
 </context>
 <context>
+    <name>HeartZonesCard</name>
+    <message>
+        <source>Even steps</source>
+        <translation>Рівні кроки</translation>
+    </message>
+    <message>
+        <source>Heart rate reserve</source>
+        <translation>Резерв пульсу</translation>
+    </message>
+    <message>
+        <source>Threshold (Joe Friel, cycling)</source>
+        <translation>Пороговий пульс (Joe Friel, велоспорт)</translation>
+    </message>
+    <message>
+        <source>QZ default</source>
+        <translation>Типово в QZ</translation>
+    </message>
+    <message>
+        <source>60, 70, 80, 90 % of your maximum. Garmin and Polar use the same steps.</source>
+        <translation>60, 70, 80, 90% від вашого максимуму. Garmin і Polar використовують такі самі кроки.</translation>
+    </message>
+    <message>
+        <source>The same steps, counted from your resting heart rate up to the maximum.</source>
+        <translation>Ті самі кроки, але відлічені від пульсу в спокої до максимуму.</translation>
+    </message>
+    <message>
+        <source>From the heart rate you can hold in a hard 30 minute test. Enter it above as the threshold.</source>
+        <translation>За пульсом, який ви здатні втримати у важкому 30-хвилинному тесті. Введіть його вище як пороговий.</translation>
+    </message>
+    <message>
+        <source>70, 80, 90, 100 % of your maximum. Zone 5 starts at the maximum itself.</source>
+        <translation>70, 80, 90, 100% від вашого максимуму. Зона 5 починається із самого максимуму.</translation>
+    </message>
+    <message>
+        <source>Limits of your own.</source>
+        <translation>Ваші власні межі.</translation>
+    </message>
+    <message>
+        <source>under %1 bpm</source>
+        <translation>нижче %1 уд/хв</translation>
+    </message>
+    <message>
+        <source>%1 bpm and over</source>
+        <translation>%1 уд/хв і вище</translation>
+    </message>
+    <message>
+        <source>%1 – %2 bpm</source>
+        <translation>%1 – %2 уд/хв</translation>
+    </message>
+    <message>
+        <source>Your heart rate</source>
+        <translation>Ваш пульс</translation>
+    </message>
+    <message>
+        <source>Age</source>
+        <translation>Вік</translation>
+    </message>
+    <message>
+        <source>Maximum, bpm</source>
+        <translation>Максимальний, уд/хв</translation>
+    </message>
+    <message>
+        <source>Resting, bpm</source>
+        <translation>У спокої, уд/хв</translation>
+    </message>
+    <message>
+        <source>Threshold, bpm</source>
+        <translation>Пороговий, уд/хв</translation>
+    </message>
+    <message>
+        <source>not set</source>
+        <translation>не задано</translation>
+    </message>
+    <message>
+        <source>The maximum is your own number, not 220 − age.</source>
+        <translation>Максимум – ваше власне значення, а не 220 − вік.</translation>
+    </message>
+    <message>
+        <source>The maximum is 220 − age. If you know your own, change it.</source>
+        <translation>Максимум – 220 − вік. Якщо знаєте свій, змініть його.</translation>
+    </message>
+    <message>
+        <source>Use 220 − age</source>
+        <translation>Взяти 220 − вік</translation>
+    </message>
+    <message>
+        <source>Zones</source>
+        <translation>Зони</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>Власні значення</translation>
+    </message>
+    <message>
+        <source>The resting heart rate and the threshold must be lower than the maximum.</source>
+        <translation>Пульс у спокої та пороговий пульс мають бути нижчими за максимальний.</translation>
+    </message>
+    <message>
+        <source>bpm</source>
+        <translation>уд/хв</translation>
+    </message>
+    <message>
+        <source>Each limit must be higher than the one before, or a zone is never reached.</source>
+        <translation>Кожна межа має бути вищою за попередню, інакше одну із зон ніколи не буде досягнуто.</translation>
+    </message>
+    <message>
+        <source>Zone %1</source>
+        <translation>Зона %1</translation>
+    </message>
+    <message>
+        <source>Zone %1 ends at, % of the maximum</source>
+        <translation>Верхня межа зони %1, % від максимуму</translation>
+    </message>
+</context>
+<context>
     <name>Home</name>
     <message>
         <source>Peloton Workout in progress</source>

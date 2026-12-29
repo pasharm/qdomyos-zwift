@@ -722,6 +722,121 @@
     </message>
 </context>
 <context>
+    <name>HeartZonesCard</name>
+    <message>
+        <source>Even steps</source>
+        <translation>Interval sama</translation>
+    </message>
+    <message>
+        <source>Heart rate reserve</source>
+        <translation>Cadangan detak jantung</translation>
+    </message>
+    <message>
+        <source>Threshold (Joe Friel, cycling)</source>
+        <translation>Ambang (Joe Friel, bersepeda)</translation>
+    </message>
+    <message>
+        <source>QZ default</source>
+        <translation>Bawaan QZ</translation>
+    </message>
+    <message>
+        <source>60, 70, 80, 90 % of your maximum. Garmin and Polar use the same steps.</source>
+        <translation>60, 70, 80, 90 % dari maksimum Anda. Garmin dan Polar memakai interval yang sama.</translation>
+    </message>
+    <message>
+        <source>The same steps, counted from your resting heart rate up to the maximum.</source>
+        <translation>Interval yang sama, dihitung dari detak jantung istirahat Anda hingga maksimum.</translation>
+    </message>
+    <message>
+        <source>From the heart rate you can hold in a hard 30 minute test. Enter it above as the threshold.</source>
+        <translation>Dari detak jantung yang bisa Anda pertahankan dalam tes 30 menit sekuat tenaga. Masukkan di atas sebagai ambang.</translation>
+    </message>
+    <message>
+        <source>70, 80, 90, 100 % of your maximum. Zone 5 starts at the maximum itself.</source>
+        <translation>70, 80, 90, 100 % dari maksimum Anda. Zona 5 dimulai tepat di maksimum.</translation>
+    </message>
+    <message>
+        <source>Limits of your own.</source>
+        <translation>Batas Anda sendiri.</translation>
+    </message>
+    <message>
+        <source>under %1 bpm</source>
+        <translation>di bawah %1 bpm</translation>
+    </message>
+    <message>
+        <source>%1 bpm and over</source>
+        <translation>%1 bpm ke atas</translation>
+    </message>
+    <message>
+        <source>%1 – %2 bpm</source>
+        <translation>%1 – %2 bpm</translation>
+    </message>
+    <message>
+        <source>Your heart rate</source>
+        <translation>Detak jantung Anda</translation>
+    </message>
+    <message>
+        <source>Age</source>
+        <translation>Usia</translation>
+    </message>
+    <message>
+        <source>Maximum, bpm</source>
+        <translation>Maksimum, bpm</translation>
+    </message>
+    <message>
+        <source>Resting, bpm</source>
+        <translation>Istirahat, bpm</translation>
+    </message>
+    <message>
+        <source>Threshold, bpm</source>
+        <translation>Ambang, bpm</translation>
+    </message>
+    <message>
+        <source>not set</source>
+        <translation>belum diatur</translation>
+    </message>
+    <message>
+        <source>The maximum is your own number, not 220 − age.</source>
+        <translation>Maksimum adalah angka Anda sendiri, bukan 220 − usia.</translation>
+    </message>
+    <message>
+        <source>The maximum is 220 − age. If you know your own, change it.</source>
+        <translation>Maksimum adalah 220 − usia. Jika Anda tahu angka Anda sendiri, ubahlah.</translation>
+    </message>
+    <message>
+        <source>Use 220 − age</source>
+        <translation>Gunakan 220 − usia</translation>
+    </message>
+    <message>
+        <source>Zones</source>
+        <translation>Zona</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>Kustom</translation>
+    </message>
+    <message>
+        <source>The resting heart rate and the threshold must be lower than the maximum.</source>
+        <translation>Detak jantung istirahat dan ambang harus lebih rendah daripada maksimum.</translation>
+    </message>
+    <message>
+        <source>bpm</source>
+        <translation>bpm</translation>
+    </message>
+    <message>
+        <source>Each limit must be higher than the one before, or a zone is never reached.</source>
+        <translation>Setiap batas harus lebih tinggi daripada batas sebelumnya, jika tidak, ada zona yang tidak pernah tercapai.</translation>
+    </message>
+    <message>
+        <source>Zone %1</source>
+        <translation>Zona %1</translation>
+    </message>
+    <message>
+        <source>Zone %1 ends at, % of the maximum</source>
+        <translation>Akhir zona %1, % dari maksimum</translation>
+    </message>
+</context>
+<context>
     <name>Home</name>
     <message>
         <source>Peloton Workout in progress</source>

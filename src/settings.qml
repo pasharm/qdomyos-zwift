@@ -106,6 +106,8 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                 settingsSearchTextField.height - settingsSearchTextField.bottomInset
         // A result tapped before the index was built: opened once the index arrives
         property var pendingJump: null
+        // The zones of the heart rate follow the numbers they are counted from, also while their section is closed
+        property Item heartZones: HeartZonesModel { store: settings; follows: window.ui.modern }
         // The glow of the last jump: gone at once when back returns to the results
         property var activeGlow: null
         // Set while back puts the old query into the field: its onDisplayTextChanged must not search
@@ -3309,6 +3311,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
             property string tile_force_curve_goal: "arch"
             property int tile_force_curve_peak: 45
             property string tile_gears_drawing: "cassette"
+            property int heart_rate_threshold: 0
 
         }
 
@@ -5058,8 +5061,17 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                         color: Material.backgroundColor
                         accordionContent: ColumnLayout {
                             spacing: 0
+                            // Modern look: the zones as a bar in beats per minute, with presets; the rows below are the
+                            // classic look
+                            Loader {
+                                active: window.ui.modern
+                                visible: active
+                                Layout.fillWidth: true
+                                sourceComponent: HeartZonesCard { zones: settingsPane.heartZones }
+                            }
                             RowLayout {
                                 spacing: 10
+                                visible: !window.ui.modern
                                 Label {
                                     id: labelheartRateZone1Ratio
                                     text: qsTr("Zone 1 %:")
@@ -5088,6 +5100,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
 
                             RowLayout {
                                 spacing: 10
+                                visible: !window.ui.modern
                                 Label {
                                     id: labelheartRateZone2Ratio
                                     text: qsTr("Zone 2 %:")
@@ -5116,6 +5129,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
 
                             RowLayout {
                                 spacing: 10
+                                visible: !window.ui.modern
                                 Label {
                                     id: labelheartRateZone3Ratio
                                     text: qsTr("Zone 3 %:")
@@ -5144,6 +5158,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
 
                             RowLayout {
                                 spacing: 10
+                                visible: !window.ui.modern
                                 Label {
                                     id: labelheartRateZone4Ratio
                                     text: qsTr("Zone 4 %:")
@@ -5172,6 +5187,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
 
                             Label {
                                 text: qsTr("Zone 5 will be calculated automatically based on Zone 4 end percentage and max HR.")
+                                visible: !window.ui.modern
                                 font.bold: !window.ui.modern
                                 font.italic: !window.ui.modern
                                 font.pixelSize: window.fontHint
@@ -5186,6 +5202,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
 
                             Label {
                                 text: qsTr("Choose the percentages for where you want your zones 1-4 to end and click OK.")
+                                visible: !window.ui.modern
                                 font.bold: !window.ui.modern
                                 font.italic: !window.ui.modern
                                 font.pixelSize: window.fontHint
@@ -5219,6 +5236,12 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                                         Layout.alignment: Qt.AlignLeft | Qt.AlignTop
                                         Layout.fillWidth: true
                                         onClicked: settings.heart_max_override_enable = checked
+                                    }
+                                    // a tap on the switch replaces its binding: the maximum changed on the card of the zones after that
+                                    // still shows here
+                                    Connections {
+                                        target: settings
+                                        function onHeart_max_override_enableChanged() { heartRateMaxOverrideDelegate.checked = settings.heart_max_override_enable }
                                     }
 
                                     RowLayout {

@@ -722,6 +722,121 @@
     </message>
 </context>
 <context>
+    <name>HeartZonesCard</name>
+    <message>
+        <source>Even steps</source>
+        <translation>Chia đều</translation>
+    </message>
+    <message>
+        <source>Heart rate reserve</source>
+        <translation>Nhịp tim dự trữ</translation>
+    </message>
+    <message>
+        <source>Threshold (Joe Friel, cycling)</source>
+        <translation>Ngưỡng (Joe Friel, đạp xe)</translation>
+    </message>
+    <message>
+        <source>QZ default</source>
+        <translation>Mặc định của QZ</translation>
+    </message>
+    <message>
+        <source>60, 70, 80, 90 % of your maximum. Garmin and Polar use the same steps.</source>
+        <translation>60, 70, 80, 90% nhịp tim tối đa. Garmin và Polar dùng cùng các mức này.</translation>
+    </message>
+    <message>
+        <source>The same steps, counted from your resting heart rate up to the maximum.</source>
+        <translation>Cùng các mức đó, nhưng tính từ nhịp tim lúc nghỉ đến nhịp tim tối đa.</translation>
+    </message>
+    <message>
+        <source>From the heart rate you can hold in a hard 30 minute test. Enter it above as the threshold.</source>
+        <translation>Dựa trên nhịp tim bạn duy trì được trong bài kiểm tra gắng hết sức 30 phút. Nhập giá trị đó làm ngưỡng ở trên.</translation>
+    </message>
+    <message>
+        <source>70, 80, 90, 100 % of your maximum. Zone 5 starts at the maximum itself.</source>
+        <translation>70, 80, 90, 100% nhịp tim tối đa. Vùng 5 bắt đầu ngay tại nhịp tim tối đa.</translation>
+    </message>
+    <message>
+        <source>Limits of your own.</source>
+        <translation>Các giới hạn do bạn tự đặt.</translation>
+    </message>
+    <message>
+        <source>under %1 bpm</source>
+        <translation>dưới %1 bpm</translation>
+    </message>
+    <message>
+        <source>%1 bpm and over</source>
+        <translation>từ %1 bpm trở lên</translation>
+    </message>
+    <message>
+        <source>%1 – %2 bpm</source>
+        <translation>%1 – %2 bpm</translation>
+    </message>
+    <message>
+        <source>Your heart rate</source>
+        <translation>Nhịp tim của bạn</translation>
+    </message>
+    <message>
+        <source>Age</source>
+        <translation>Tuổi</translation>
+    </message>
+    <message>
+        <source>Maximum, bpm</source>
+        <translation>Tối đa (bpm)</translation>
+    </message>
+    <message>
+        <source>Resting, bpm</source>
+        <translation>Lúc nghỉ (bpm)</translation>
+    </message>
+    <message>
+        <source>Threshold, bpm</source>
+        <translation>Ngưỡng (bpm)</translation>
+    </message>
+    <message>
+        <source>not set</source>
+        <translation>chưa đặt</translation>
+    </message>
+    <message>
+        <source>The maximum is your own number, not 220 − age.</source>
+        <translation>Nhịp tim tối đa là giá trị bạn tự nhập, không phải 220 − tuổi.</translation>
+    </message>
+    <message>
+        <source>The maximum is 220 − age. If you know your own, change it.</source>
+        <translation>Nhịp tim tối đa là 220 − tuổi. Nếu biết giá trị của mình, hãy thay đổi.</translation>
+    </message>
+    <message>
+        <source>Use 220 − age</source>
+        <translation>Dùng 220 − tuổi</translation>
+    </message>
+    <message>
+        <source>Zones</source>
+        <translation>Vùng</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>Tùy chỉnh</translation>
+    </message>
+    <message>
+        <source>The resting heart rate and the threshold must be lower than the maximum.</source>
+        <translation>Nhịp tim lúc nghỉ và ngưỡng phải thấp hơn nhịp tim tối đa.</translation>
+    </message>
+    <message>
+        <source>bpm</source>
+        <translation>bpm</translation>
+    </message>
+    <message>
+        <source>Each limit must be higher than the one before, or a zone is never reached.</source>
+        <translation>Mỗi giới hạn phải cao hơn giới hạn trước đó, nếu không sẽ có vùng không bao giờ đạt tới.</translation>
+    </message>
+    <message>
+        <source>Zone %1</source>
+        <translation>Vùng %1</translation>
+    </message>
+    <message>
+        <source>Zone %1 ends at, % of the maximum</source>
+        <translation>Giới hạn trên của vùng %1, % nhịp tim tối đa</translation>
+    </message>
+</context>
+<context>
     <name>Home</name>
     <message>
         <source>Peloton Workout in progress</source>

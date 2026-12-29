@@ -722,6 +722,121 @@
     </message>
 </context>
 <context>
+    <name>HeartZonesCard</name>
+    <message>
+        <source>Even steps</source>
+        <translation>แบ่งเท่ากัน</translation>
+    </message>
+    <message>
+        <source>Heart rate reserve</source>
+        <translation>ชีพจรสำรอง</translation>
+    </message>
+    <message>
+        <source>Threshold (Joe Friel, cycling)</source>
+        <translation>เทรชโฮลด์ (Joe Friel, จักรยาน)</translation>
+    </message>
+    <message>
+        <source>QZ default</source>
+        <translation>ค่าเริ่มต้นของ QZ</translation>
+    </message>
+    <message>
+        <source>60, 70, 80, 90 % of your maximum. Garmin and Polar use the same steps.</source>
+        <translation>60, 70, 80, 90% ของชีพจรสูงสุด Garmin และ Polar ใช้การแบ่งแบบเดียวกัน</translation>
+    </message>
+    <message>
+        <source>The same steps, counted from your resting heart rate up to the maximum.</source>
+        <translation>การแบ่งแบบเดียวกัน แต่คำนวณจากชีพจรขณะพักไปจนถึงชีพจรสูงสุด</translation>
+    </message>
+    <message>
+        <source>From the heart rate you can hold in a hard 30 minute test. Enter it above as the threshold.</source>
+        <translation>คิดจากชีพจรที่คุณรักษาไว้ได้ในการทดสอบเต็มกำลัง 30 นาที ป้อนค่านี้เป็นเทรชโฮลด์ด้านบน</translation>
+    </message>
+    <message>
+        <source>70, 80, 90, 100 % of your maximum. Zone 5 starts at the maximum itself.</source>
+        <translation>70, 80, 90, 100% ของชีพจรสูงสุด โซน 5 เริ่มที่ชีพจรสูงสุดพอดี</translation>
+    </message>
+    <message>
+        <source>Limits of your own.</source>
+        <translation>ขอบเขตที่คุณกำหนดเอง</translation>
+    </message>
+    <message>
+        <source>under %1 bpm</source>
+        <translation>ต่ำกว่า %1 bpm</translation>
+    </message>
+    <message>
+        <source>%1 bpm and over</source>
+        <translation>%1 bpm ขึ้นไป</translation>
+    </message>
+    <message>
+        <source>%1 – %2 bpm</source>
+        <translation>%1 – %2 bpm</translation>
+    </message>
+    <message>
+        <source>Your heart rate</source>
+        <translation>ชีพจรของคุณ</translation>
+    </message>
+    <message>
+        <source>Age</source>
+        <translation>อายุ</translation>
+    </message>
+    <message>
+        <source>Maximum, bpm</source>
+        <translation>สูงสุด (bpm)</translation>
+    </message>
+    <message>
+        <source>Resting, bpm</source>
+        <translation>ขณะพัก (bpm)</translation>
+    </message>
+    <message>
+        <source>Threshold, bpm</source>
+        <translation>เทรชโฮลด์ (bpm)</translation>
+    </message>
+    <message>
+        <source>not set</source>
+        <translation>ยังไม่ได้ตั้งค่า</translation>
+    </message>
+    <message>
+        <source>The maximum is your own number, not 220 − age.</source>
+        <translation>ชีพจรสูงสุดเป็นค่าที่คุณกำหนดเอง ไม่ใช่ 220 − อายุ</translation>
+    </message>
+    <message>
+        <source>The maximum is 220 − age. If you know your own, change it.</source>
+        <translation>ชีพจรสูงสุดคือ 220 − อายุ หากคุณทราบค่าของตัวเอง ให้เปลี่ยนได้</translation>
+    </message>
+    <message>
+        <source>Use 220 − age</source>
+        <translation>ใช้ 220 − อายุ</translation>
+    </message>
+    <message>
+        <source>Zones</source>
+        <translation>โซน</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>กำหนดเอง</translation>
+    </message>
+    <message>
+        <source>The resting heart rate and the threshold must be lower than the maximum.</source>
+        <translation>ชีพจรขณะพักและเทรชโฮลด์ต้องต่ำกว่าชีพจรสูงสุด</translation>
+    </message>
+    <message>
+        <source>bpm</source>
+        <translation>bpm</translation>
+    </message>
+    <message>
+        <source>Each limit must be higher than the one before, or a zone is never reached.</source>
+        <translation>ขอบเขตแต่ละค่าต้องสูงกว่าค่าก่อนหน้า มิฉะนั้นจะมีโซนที่ไปไม่ถึงเลย</translation>
+    </message>
+    <message>
+        <source>Zone %1</source>
+        <translation>โซน %1</translation>
+    </message>
+    <message>
+        <source>Zone %1 ends at, % of the maximum</source>
+        <translation>โซน %1 สิ้นสุดที่ (% ของชีพจรสูงสุด)</translation>
+    </message>
+</context>
+<context>
     <name>Home</name>
     <message>
         <source>Peloton Workout in progress</source>

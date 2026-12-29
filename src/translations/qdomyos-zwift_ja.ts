@@ -722,6 +722,121 @@
     </message>
 </context>
 <context>
+    <name>HeartZonesCard</name>
+    <message>
+        <source>Even steps</source>
+        <translation>均等区分</translation>
+    </message>
+    <message>
+        <source>Heart rate reserve</source>
+        <translation>予備心拍数</translation>
+    </message>
+    <message>
+        <source>Threshold (Joe Friel, cycling)</source>
+        <translation>しきい値（Joe Friel、サイクリング）</translation>
+    </message>
+    <message>
+        <source>QZ default</source>
+        <translation>QZのデフォルト</translation>
+    </message>
+    <message>
+        <source>60, 70, 80, 90 % of your maximum. Garmin and Polar use the same steps.</source>
+        <translation>最大心拍数の60、70、80、90%。GarminとPolarも同じ区分を使用しています。</translation>
+    </message>
+    <message>
+        <source>The same steps, counted from your resting heart rate up to the maximum.</source>
+        <translation>同じ区分を、安静時心拍数から最大心拍数までの範囲で計算します。</translation>
+    </message>
+    <message>
+        <source>From the heart rate you can hold in a hard 30 minute test. Enter it above as the threshold.</source>
+        <translation>全力の30分間テストで維持できる心拍数を基準にします。上の欄にしきい値として入力してください。</translation>
+    </message>
+    <message>
+        <source>70, 80, 90, 100 % of your maximum. Zone 5 starts at the maximum itself.</source>
+        <translation>最大心拍数の70、80、90、100%。ゾーン5は最大心拍数から始まります。</translation>
+    </message>
+    <message>
+        <source>Limits of your own.</source>
+        <translation>自分で設定した境界値です。</translation>
+    </message>
+    <message>
+        <source>under %1 bpm</source>
+        <translation>%1 bpm 未満</translation>
+    </message>
+    <message>
+        <source>%1 bpm and over</source>
+        <translation>%1 bpm 以上</translation>
+    </message>
+    <message>
+        <source>%1 – %2 bpm</source>
+        <translation>%1 – %2 bpm</translation>
+    </message>
+    <message>
+        <source>Your heart rate</source>
+        <translation>あなたの心拍数</translation>
+    </message>
+    <message>
+        <source>Age</source>
+        <translation>年齢</translation>
+    </message>
+    <message>
+        <source>Maximum, bpm</source>
+        <translation>最大（bpm）</translation>
+    </message>
+    <message>
+        <source>Resting, bpm</source>
+        <translation>安静時（bpm）</translation>
+    </message>
+    <message>
+        <source>Threshold, bpm</source>
+        <translation>しきい値（bpm）</translation>
+    </message>
+    <message>
+        <source>not set</source>
+        <translation>未設定</translation>
+    </message>
+    <message>
+        <source>The maximum is your own number, not 220 − age.</source>
+        <translation>最大心拍数は、220 − 年齢ではなく、ご自身で入力した値です。</translation>
+    </message>
+    <message>
+        <source>The maximum is 220 − age. If you know your own, change it.</source>
+        <translation>最大心拍数は 220 − 年齢です。ご自身の値がわかる場合は変更してください。</translation>
+    </message>
+    <message>
+        <source>Use 220 − age</source>
+        <translation>220 − 年齢を使用</translation>
+    </message>
+    <message>
+        <source>Zones</source>
+        <translation>ゾーン</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>カスタム</translation>
+    </message>
+    <message>
+        <source>The resting heart rate and the threshold must be lower than the maximum.</source>
+        <translation>安静時心拍数としきい値は、最大心拍数より低くしてください。</translation>
+    </message>
+    <message>
+        <source>bpm</source>
+        <translation>bpm</translation>
+    </message>
+    <message>
+        <source>Each limit must be higher than the one before, or a zone is never reached.</source>
+        <translation>各境界値は、直前の値より高くしてください。そうしないと、到達できないゾーンができます。</translation>
+    </message>
+    <message>
+        <source>Zone %1</source>
+        <translation>ゾーン%1</translation>
+    </message>
+    <message>
+        <source>Zone %1 ends at, % of the maximum</source>
+        <translation>ゾーン%1の上限（最大心拍数に対する%）</translation>
+    </message>
+</context>
+<context>
     <name>Home</name>
     <message>
         <source>Peloton Workout in progress</source>

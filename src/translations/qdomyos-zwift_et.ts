@@ -722,6 +722,121 @@
     </message>
 </context>
 <context>
+    <name>HeartZonesCard</name>
+    <message>
+        <source>Even steps</source>
+        <translation>Võrdsed astmed</translation>
+    </message>
+    <message>
+        <source>Heart rate reserve</source>
+        <translation>Pulsireserv</translation>
+    </message>
+    <message>
+        <source>Threshold (Joe Friel, cycling)</source>
+        <translation>Lävi (Joe Friel, rattasõit)</translation>
+    </message>
+    <message>
+        <source>QZ default</source>
+        <translation>QZ vaikeväärtused</translation>
+    </message>
+    <message>
+        <source>60, 70, 80, 90 % of your maximum. Garmin and Polar use the same steps.</source>
+        <translation>60, 70, 80, 90% teie maksimaalsest pulsist. Garmin ja Polar kasutavad samu astmeid.</translation>
+    </message>
+    <message>
+        <source>The same steps, counted from your resting heart rate up to the maximum.</source>
+        <translation>Samad astmed, arvestatuna teie puhkepulsist kuni maksimaalse pulsini.</translation>
+    </message>
+    <message>
+        <source>From the heart rate you can hold in a hard 30 minute test. Enter it above as the threshold.</source>
+        <translation>Põhineb pulsil, mida suudate hoida raskes 30-minutilises testis. Sisestage see ülal lävena.</translation>
+    </message>
+    <message>
+        <source>70, 80, 90, 100 % of your maximum. Zone 5 starts at the maximum itself.</source>
+        <translation>70, 80, 90, 100% teie maksimaalsest pulsist. Tsoon 5 algab alles maksimaalsest pulsist.</translation>
+    </message>
+    <message>
+        <source>Limits of your own.</source>
+        <translation>Teie enda piirid.</translation>
+    </message>
+    <message>
+        <source>under %1 bpm</source>
+        <translation>alla %1 l/min</translation>
+    </message>
+    <message>
+        <source>%1 bpm and over</source>
+        <translation>alates %1 l/min</translation>
+    </message>
+    <message>
+        <source>%1 – %2 bpm</source>
+        <translation>%1 – %2 l/min</translation>
+    </message>
+    <message>
+        <source>Your heart rate</source>
+        <translation>Teie pulss</translation>
+    </message>
+    <message>
+        <source>Age</source>
+        <translation>Vanus</translation>
+    </message>
+    <message>
+        <source>Maximum, bpm</source>
+        <translation>Maksimum, l/min</translation>
+    </message>
+    <message>
+        <source>Resting, bpm</source>
+        <translation>Puhkepulss, l/min</translation>
+    </message>
+    <message>
+        <source>Threshold, bpm</source>
+        <translation>Lävi, l/min</translation>
+    </message>
+    <message>
+        <source>not set</source>
+        <translation>määramata</translation>
+    </message>
+    <message>
+        <source>The maximum is your own number, not 220 − age.</source>
+        <translation>Maksimaalne pulss on teie enda väärtus, mitte 220 − vanus.</translation>
+    </message>
+    <message>
+        <source>The maximum is 220 − age. If you know your own, change it.</source>
+        <translation>Maksimaalne pulss on 220 − vanus. Kui teate enda oma, muutke seda.</translation>
+    </message>
+    <message>
+        <source>Use 220 − age</source>
+        <translation>Kasuta 220 − vanus</translation>
+    </message>
+    <message>
+        <source>Zones</source>
+        <translation>Tsoonid</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>Oma väärtused</translation>
+    </message>
+    <message>
+        <source>The resting heart rate and the threshold must be lower than the maximum.</source>
+        <translation>Puhkepulss ja lävi peavad olema maksimaalsest pulsist väiksemad.</translation>
+    </message>
+    <message>
+        <source>bpm</source>
+        <translation>l/min</translation>
+    </message>
+    <message>
+        <source>Each limit must be higher than the one before, or a zone is never reached.</source>
+        <translation>Iga piir peab olema eelmisest suurem, muidu ei jõuta mõnda tsooni kunagi.</translation>
+    </message>
+    <message>
+        <source>Zone %1</source>
+        <translation>Tsoon %1</translation>
+    </message>
+    <message>
+        <source>Zone %1 ends at, % of the maximum</source>
+        <translation>Tsooni %1 ülempiir, % maksimumist</translation>
+    </message>
+</context>
+<context>
     <name>Home</name>
     <message>
         <source>Peloton Workout in progress</source>

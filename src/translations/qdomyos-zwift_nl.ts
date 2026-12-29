@@ -722,6 +722,121 @@
     </message>
 </context>
 <context>
+    <name>HeartZonesCard</name>
+    <message>
+        <source>Even steps</source>
+        <translation>Gelijke stappen</translation>
+    </message>
+    <message>
+        <source>Heart rate reserve</source>
+        <translation>Hartslagreserve</translation>
+    </message>
+    <message>
+        <source>Threshold (Joe Friel, cycling)</source>
+        <translation>Drempel (Joe Friel, fietsen)</translation>
+    </message>
+    <message>
+        <source>QZ default</source>
+        <translation>QZ-standaard</translation>
+    </message>
+    <message>
+        <source>60, 70, 80, 90 % of your maximum. Garmin and Polar use the same steps.</source>
+        <translation>60, 70, 80, 90% van je maximum. Garmin en Polar gebruiken dezelfde stappen.</translation>
+    </message>
+    <message>
+        <source>The same steps, counted from your resting heart rate up to the maximum.</source>
+        <translation>Dezelfde stappen, gerekend van je rusthartslag tot het maximum.</translation>
+    </message>
+    <message>
+        <source>From the heart rate you can hold in a hard 30 minute test. Enter it above as the threshold.</source>
+        <translation>Op basis van de hartslag die je in een zware test van 30 minuten kunt volhouden. Vul die hierboven in als drempel.</translation>
+    </message>
+    <message>
+        <source>70, 80, 90, 100 % of your maximum. Zone 5 starts at the maximum itself.</source>
+        <translation>70, 80, 90, 100% van je maximum. Zone 5 begint pas bij het maximum zelf.</translation>
+    </message>
+    <message>
+        <source>Limits of your own.</source>
+        <translation>Je eigen grenzen.</translation>
+    </message>
+    <message>
+        <source>under %1 bpm</source>
+        <translation>onder %1 bpm</translation>
+    </message>
+    <message>
+        <source>%1 bpm and over</source>
+        <translation>%1 bpm en hoger</translation>
+    </message>
+    <message>
+        <source>%1 – %2 bpm</source>
+        <translation>%1 – %2 bpm</translation>
+    </message>
+    <message>
+        <source>Your heart rate</source>
+        <translation>Je hartslag</translation>
+    </message>
+    <message>
+        <source>Age</source>
+        <translation>Leeftijd</translation>
+    </message>
+    <message>
+        <source>Maximum, bpm</source>
+        <translation>Maximum, bpm</translation>
+    </message>
+    <message>
+        <source>Resting, bpm</source>
+        <translation>Rust, bpm</translation>
+    </message>
+    <message>
+        <source>Threshold, bpm</source>
+        <translation>Drempel, bpm</translation>
+    </message>
+    <message>
+        <source>not set</source>
+        <translation>niet ingesteld</translation>
+    </message>
+    <message>
+        <source>The maximum is your own number, not 220 − age.</source>
+        <translation>Het maximum is je eigen waarde, niet 220 − leeftijd.</translation>
+    </message>
+    <message>
+        <source>The maximum is 220 − age. If you know your own, change it.</source>
+        <translation>Het maximum is 220 − leeftijd. Als je je eigen maximum kent, pas het dan aan.</translation>
+    </message>
+    <message>
+        <source>Use 220 − age</source>
+        <translation>220 − leeftijd gebruiken</translation>
+    </message>
+    <message>
+        <source>Zones</source>
+        <translation>Zones</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>Eigen waarden</translation>
+    </message>
+    <message>
+        <source>The resting heart rate and the threshold must be lower than the maximum.</source>
+        <translation>De rusthartslag en de drempel moeten lager zijn dan het maximum.</translation>
+    </message>
+    <message>
+        <source>bpm</source>
+        <translation>bpm</translation>
+    </message>
+    <message>
+        <source>Each limit must be higher than the one before, or a zone is never reached.</source>
+        <translation>Elke grens moet hoger zijn dan de vorige, anders wordt een zone nooit bereikt.</translation>
+    </message>
+    <message>
+        <source>Zone %1</source>
+        <translation>Zone %1</translation>
+    </message>
+    <message>
+        <source>Zone %1 ends at, % of the maximum</source>
+        <translation>Einde van zone %1, % van het maximum</translation>
+    </message>
+</context>
+<context>
     <name>Home</name>
     <message>
         <source>Peloton Workout in progress</source>

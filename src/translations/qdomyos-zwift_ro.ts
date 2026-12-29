@@ -722,6 +722,121 @@
     </message>
 </context>
 <context>
+    <name>HeartZonesCard</name>
+    <message>
+        <source>Even steps</source>
+        <translation>Intervale egale</translation>
+    </message>
+    <message>
+        <source>Heart rate reserve</source>
+        <translation>Rezerva de puls</translation>
+    </message>
+    <message>
+        <source>Threshold (Joe Friel, cycling)</source>
+        <translation>Prag (Joe Friel, ciclism)</translation>
+    </message>
+    <message>
+        <source>QZ default</source>
+        <translation>Implicit în QZ</translation>
+    </message>
+    <message>
+        <source>60, 70, 80, 90 % of your maximum. Garmin and Polar use the same steps.</source>
+        <translation>60, 70, 80, 90 % din pulsul tău maxim. Garmin și Polar folosesc aceleași intervale.</translation>
+    </message>
+    <message>
+        <source>The same steps, counted from your resting heart rate up to the maximum.</source>
+        <translation>Aceleași intervale, calculate de la pulsul tău în repaus până la maxim.</translation>
+    </message>
+    <message>
+        <source>From the heart rate you can hold in a hard 30 minute test. Enter it above as the threshold.</source>
+        <translation>După pulsul pe care îl poți menține într-un test de 30 de minute la efort maxim. Introdu-l mai sus ca prag.</translation>
+    </message>
+    <message>
+        <source>70, 80, 90, 100 % of your maximum. Zone 5 starts at the maximum itself.</source>
+        <translation>70, 80, 90, 100 % din pulsul tău maxim. Zona 5 începe chiar de la maxim.</translation>
+    </message>
+    <message>
+        <source>Limits of your own.</source>
+        <translation>Limitele tale proprii.</translation>
+    </message>
+    <message>
+        <source>under %1 bpm</source>
+        <translation>sub %1 bpm</translation>
+    </message>
+    <message>
+        <source>%1 bpm and over</source>
+        <translation>%1 bpm și peste</translation>
+    </message>
+    <message>
+        <source>%1 – %2 bpm</source>
+        <translation>%1 – %2 bpm</translation>
+    </message>
+    <message>
+        <source>Your heart rate</source>
+        <translation>Pulsul tău</translation>
+    </message>
+    <message>
+        <source>Age</source>
+        <translation>Vârstă</translation>
+    </message>
+    <message>
+        <source>Maximum, bpm</source>
+        <translation>Maxim, bpm</translation>
+    </message>
+    <message>
+        <source>Resting, bpm</source>
+        <translation>În repaus, bpm</translation>
+    </message>
+    <message>
+        <source>Threshold, bpm</source>
+        <translation>Prag, bpm</translation>
+    </message>
+    <message>
+        <source>not set</source>
+        <translation>nesetat</translation>
+    </message>
+    <message>
+        <source>The maximum is your own number, not 220 − age.</source>
+        <translation>Maximul este valoarea ta proprie, nu 220 − vârsta.</translation>
+    </message>
+    <message>
+        <source>The maximum is 220 − age. If you know your own, change it.</source>
+        <translation>Maximul este 220 − vârsta. Dacă îl știi pe al tău, modifică-l.</translation>
+    </message>
+    <message>
+        <source>Use 220 − age</source>
+        <translation>Folosește 220 − vârsta</translation>
+    </message>
+    <message>
+        <source>Zones</source>
+        <translation>Zone</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>Personalizat</translation>
+    </message>
+    <message>
+        <source>The resting heart rate and the threshold must be lower than the maximum.</source>
+        <translation>Pulsul în repaus și pragul trebuie să fie mai mici decât maximul.</translation>
+    </message>
+    <message>
+        <source>bpm</source>
+        <translation>bpm</translation>
+    </message>
+    <message>
+        <source>Each limit must be higher than the one before, or a zone is never reached.</source>
+        <translation>Fiecare limită trebuie să fie mai mare decât cea dinainte, altfel o zonă nu este atinsă niciodată.</translation>
+    </message>
+    <message>
+        <source>Zone %1</source>
+        <translation>Zona %1</translation>
+    </message>
+    <message>
+        <source>Zone %1 ends at, % of the maximum</source>
+        <translation>Sfârșitul zonei %1, % din maxim</translation>
+    </message>
+</context>
+<context>
     <name>Home</name>
     <message>
         <source>Peloton Workout in progress</source>

@@ -722,6 +722,121 @@
     </message>
 </context>
 <context>
+    <name>HeartZonesCard</name>
+    <message>
+        <source>Even steps</source>
+        <translation>समान अंतराल</translation>
+    </message>
+    <message>
+        <source>Heart rate reserve</source>
+        <translation>हृदय गति रिज़र्व</translation>
+    </message>
+    <message>
+        <source>Threshold (Joe Friel, cycling)</source>
+        <translation>थ्रेशोल्ड (Joe Friel, साइकिलिंग)</translation>
+    </message>
+    <message>
+        <source>QZ default</source>
+        <translation>QZ डिफ़ॉल्ट</translation>
+    </message>
+    <message>
+        <source>60, 70, 80, 90 % of your maximum. Garmin and Polar use the same steps.</source>
+        <translation>आपकी अधिकतम हृदय गति का 60, 70, 80, 90%। Garmin और Polar भी यही अंतराल इस्तेमाल करते हैं।</translation>
+    </message>
+    <message>
+        <source>The same steps, counted from your resting heart rate up to the maximum.</source>
+        <translation>यही अंतराल, लेकिन विश्राम हृदय गति से अधिकतम हृदय गति तक गिने हुए।</translation>
+    </message>
+    <message>
+        <source>From the heart rate you can hold in a hard 30 minute test. Enter it above as the threshold.</source>
+        <translation>उस हृदय गति पर आधारित जिसे आप पूरे ज़ोर वाले 30 मिनट के टेस्ट में बनाए रख सकते हैं। इसे ऊपर थ्रेशोल्ड के रूप में डालें।</translation>
+    </message>
+    <message>
+        <source>70, 80, 90, 100 % of your maximum. Zone 5 starts at the maximum itself.</source>
+        <translation>आपकी अधिकतम हृदय गति का 70, 80, 90, 100%। ज़ोन 5 ठीक अधिकतम हृदय गति से शुरू होता है।</translation>
+    </message>
+    <message>
+        <source>Limits of your own.</source>
+        <translation>आपकी अपनी तय की हुई सीमाएँ।</translation>
+    </message>
+    <message>
+        <source>under %1 bpm</source>
+        <translation>%1 bpm से कम</translation>
+    </message>
+    <message>
+        <source>%1 bpm and over</source>
+        <translation>%1 bpm और ज़्यादा</translation>
+    </message>
+    <message>
+        <source>%1 – %2 bpm</source>
+        <translation>%1 – %2 bpm</translation>
+    </message>
+    <message>
+        <source>Your heart rate</source>
+        <translation>आपकी हृदय गति</translation>
+    </message>
+    <message>
+        <source>Age</source>
+        <translation>आयु</translation>
+    </message>
+    <message>
+        <source>Maximum, bpm</source>
+        <translation>अधिकतम (bpm)</translation>
+    </message>
+    <message>
+        <source>Resting, bpm</source>
+        <translation>विश्राम (bpm)</translation>
+    </message>
+    <message>
+        <source>Threshold, bpm</source>
+        <translation>थ्रेशोल्ड (bpm)</translation>
+    </message>
+    <message>
+        <source>not set</source>
+        <translation>सेट नहीं है</translation>
+    </message>
+    <message>
+        <source>The maximum is your own number, not 220 − age.</source>
+        <translation>अधिकतम हृदय गति आपका अपना मान है, 220 − आयु नहीं।</translation>
+    </message>
+    <message>
+        <source>The maximum is 220 − age. If you know your own, change it.</source>
+        <translation>अधिकतम हृदय गति 220 − आयु है। अगर आपको अपना मान पता है, तो इसे बदलें।</translation>
+    </message>
+    <message>
+        <source>Use 220 − age</source>
+        <translation>220 − आयु का उपयोग करें</translation>
+    </message>
+    <message>
+        <source>Zones</source>
+        <translation>ज़ोन</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>कस्टम</translation>
+    </message>
+    <message>
+        <source>The resting heart rate and the threshold must be lower than the maximum.</source>
+        <translation>विश्राम हृदय गति और थ्रेशोल्ड अधिकतम हृदय गति से कम होने चाहिए।</translation>
+    </message>
+    <message>
+        <source>bpm</source>
+        <translation>bpm</translation>
+    </message>
+    <message>
+        <source>Each limit must be higher than the one before, or a zone is never reached.</source>
+        <translation>हर सीमा पिछली सीमा से ज़्यादा होनी चाहिए, वरना कोई ज़ोन कभी नहीं आएगा।</translation>
+    </message>
+    <message>
+        <source>Zone %1</source>
+        <translation>ज़ोन %1</translation>
+    </message>
+    <message>
+        <source>Zone %1 ends at, % of the maximum</source>
+        <translation>ज़ोन %1 की ऊपरी सीमा, अधिकतम हृदय गति का %</translation>
+    </message>
+</context>
+<context>
     <name>Home</name>
     <message>
         <source>Peloton Workout in progress</source>

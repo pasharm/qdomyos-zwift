@@ -722,6 +722,121 @@
     </message>
 </context>
 <context>
+    <name>HeartZonesCard</name>
+    <message>
+        <source>Even steps</source>
+        <translation>Egyenlő lépések</translation>
+    </message>
+    <message>
+        <source>Heart rate reserve</source>
+        <translation>Pulzustartalék</translation>
+    </message>
+    <message>
+        <source>Threshold (Joe Friel, cycling)</source>
+        <translation>Küszöb (Joe Friel, kerékpár)</translation>
+    </message>
+    <message>
+        <source>QZ default</source>
+        <translation>QZ alapértelmezés</translation>
+    </message>
+    <message>
+        <source>60, 70, 80, 90 % of your maximum. Garmin and Polar use the same steps.</source>
+        <translation>A maximális pulzus 60, 70, 80, 90%-a. A Garmin és a Polar is ezeket a lépéseket használja.</translation>
+    </message>
+    <message>
+        <source>The same steps, counted from your resting heart rate up to the maximum.</source>
+        <translation>Ugyanezek a lépések, a nyugalmi pulzustól a maximumig számolva.</translation>
+    </message>
+    <message>
+        <source>From the heart rate you can hold in a hard 30 minute test. Enter it above as the threshold.</source>
+        <translation>Az a pulzus az alapja, amelyet egy kemény, 30 perces teszten tartani tud. Adja meg fent küszöbként.</translation>
+    </message>
+    <message>
+        <source>70, 80, 90, 100 % of your maximum. Zone 5 starts at the maximum itself.</source>
+        <translation>A maximális pulzus 70, 80, 90, 100%-a. Az 5. zóna csak magánál a maximumnál kezdődik.</translation>
+    </message>
+    <message>
+        <source>Limits of your own.</source>
+        <translation>Saját határok.</translation>
+    </message>
+    <message>
+        <source>under %1 bpm</source>
+        <translation>%1 bpm alatt</translation>
+    </message>
+    <message>
+        <source>%1 bpm and over</source>
+        <translation>%1 bpm és felette</translation>
+    </message>
+    <message>
+        <source>%1 – %2 bpm</source>
+        <translation>%1 – %2 bpm</translation>
+    </message>
+    <message>
+        <source>Your heart rate</source>
+        <translation>Az Ön pulzusa</translation>
+    </message>
+    <message>
+        <source>Age</source>
+        <translation>Életkor</translation>
+    </message>
+    <message>
+        <source>Maximum, bpm</source>
+        <translation>Maximum, bpm</translation>
+    </message>
+    <message>
+        <source>Resting, bpm</source>
+        <translation>Nyugalmi, bpm</translation>
+    </message>
+    <message>
+        <source>Threshold, bpm</source>
+        <translation>Küszöb, bpm</translation>
+    </message>
+    <message>
+        <source>not set</source>
+        <translation>nincs megadva</translation>
+    </message>
+    <message>
+        <source>The maximum is your own number, not 220 − age.</source>
+        <translation>A maximum az Ön saját értéke, nem 220 − életkor.</translation>
+    </message>
+    <message>
+        <source>The maximum is 220 − age. If you know your own, change it.</source>
+        <translation>A maximum 220 − életkor. Ha ismeri a sajátját, módosítsa.</translation>
+    </message>
+    <message>
+        <source>Use 220 − age</source>
+        <translation>220 − életkor használata</translation>
+    </message>
+    <message>
+        <source>Zones</source>
+        <translation>Zónák</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>Egyéni</translation>
+    </message>
+    <message>
+        <source>The resting heart rate and the threshold must be lower than the maximum.</source>
+        <translation>A nyugalmi pulzusnak és a küszöbnek alacsonyabbnak kell lennie a maximumnál.</translation>
+    </message>
+    <message>
+        <source>bpm</source>
+        <translation>bpm</translation>
+    </message>
+    <message>
+        <source>Each limit must be higher than the one before, or a zone is never reached.</source>
+        <translation>Minden határnak magasabbnak kell lennie az előzőnél, különben valamelyik zóna soha nem érhető el.</translation>
+    </message>
+    <message>
+        <source>Zone %1</source>
+        <translation>Zóna %1</translation>
+    </message>
+    <message>
+        <source>Zone %1 ends at, % of the maximum</source>
+        <translation>Zóna %1 vége, a maximum %-a</translation>
+    </message>
+</context>
+<context>
     <name>Home</name>
     <message>
         <source>Peloton Workout in progress</source>

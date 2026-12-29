@@ -722,6 +722,121 @@
     </message>
 </context>
 <context>
+    <name>HeartZonesCard</name>
+    <message>
+        <source>Even steps</source>
+        <translation>Vienādi soļi</translation>
+    </message>
+    <message>
+        <source>Heart rate reserve</source>
+        <translation>Pulsa rezerve</translation>
+    </message>
+    <message>
+        <source>Threshold (Joe Friel, cycling)</source>
+        <translation>Sliekšņa pulss (Joe Friel, riteņbraukšana)</translation>
+    </message>
+    <message>
+        <source>QZ default</source>
+        <translation>QZ noklusējums</translation>
+    </message>
+    <message>
+        <source>60, 70, 80, 90 % of your maximum. Garmin and Polar use the same steps.</source>
+        <translation>60, 70, 80, 90% no jūsu maksimuma. Garmin un Polar izmanto tādus pašus soļus.</translation>
+    </message>
+    <message>
+        <source>The same steps, counted from your resting heart rate up to the maximum.</source>
+        <translation>Tādi paši soļi, bet skaitīti no miera pulsa līdz maksimumam.</translation>
+    </message>
+    <message>
+        <source>From the heart rate you can hold in a hard 30 minute test. Enter it above as the threshold.</source>
+        <translation>Pēc pulsa, ko varat noturēt smagā 30 minūšu testā. Ievadiet to augstāk kā sliekšņa pulsu.</translation>
+    </message>
+    <message>
+        <source>70, 80, 90, 100 % of your maximum. Zone 5 starts at the maximum itself.</source>
+        <translation>70, 80, 90, 100% no jūsu maksimuma. 5. zona sākas tikai pie paša maksimuma.</translation>
+    </message>
+    <message>
+        <source>Limits of your own.</source>
+        <translation>Jūsu pašu noteiktas robežas.</translation>
+    </message>
+    <message>
+        <source>under %1 bpm</source>
+        <translation>zem %1 sit./min</translation>
+    </message>
+    <message>
+        <source>%1 bpm and over</source>
+        <translation>%1 sit./min un vairāk</translation>
+    </message>
+    <message>
+        <source>%1 – %2 bpm</source>
+        <translation>%1 – %2 sit./min</translation>
+    </message>
+    <message>
+        <source>Your heart rate</source>
+        <translation>Jūsu pulss</translation>
+    </message>
+    <message>
+        <source>Age</source>
+        <translation>Vecums</translation>
+    </message>
+    <message>
+        <source>Maximum, bpm</source>
+        <translation>Maksimālais, sit./min</translation>
+    </message>
+    <message>
+        <source>Resting, bpm</source>
+        <translation>Miera, sit./min</translation>
+    </message>
+    <message>
+        <source>Threshold, bpm</source>
+        <translation>Sliekšņa, sit./min</translation>
+    </message>
+    <message>
+        <source>not set</source>
+        <translation>nav iestatīts</translation>
+    </message>
+    <message>
+        <source>The maximum is your own number, not 220 − age.</source>
+        <translation>Maksimums ir jūsu pašu vērtība, nevis 220 − vecums.</translation>
+    </message>
+    <message>
+        <source>The maximum is 220 − age. If you know your own, change it.</source>
+        <translation>Maksimums ir 220 − vecums. Ja zināt savu, nomainiet to.</translation>
+    </message>
+    <message>
+        <source>Use 220 − age</source>
+        <translation>Izmantot 220 − vecums</translation>
+    </message>
+    <message>
+        <source>Zones</source>
+        <translation>Zonas</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>Pielāgotas</translation>
+    </message>
+    <message>
+        <source>The resting heart rate and the threshold must be lower than the maximum.</source>
+        <translation>Miera pulsam un sliekšņa pulsam jābūt zemākam par maksimālo.</translation>
+    </message>
+    <message>
+        <source>bpm</source>
+        <translation>sit./min</translation>
+    </message>
+    <message>
+        <source>Each limit must be higher than the one before, or a zone is never reached.</source>
+        <translation>Katrai robežai jābūt augstākai par iepriekšējo, citādi kāda zona nekad netiks sasniegta.</translation>
+    </message>
+    <message>
+        <source>Zone %1</source>
+        <translation>Zona %1</translation>
+    </message>
+    <message>
+        <source>Zone %1 ends at, % of the maximum</source>
+        <translation>Zonas %1 augšējā robeža, % no maksimuma</translation>
+    </message>
+</context>
+<context>
     <name>Home</name>
     <message>
         <source>Peloton Workout in progress</source>
