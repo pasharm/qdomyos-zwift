@@ -73,14 +73,14 @@ TEST(TrxAppGateUsbRowerParserTest, DecodesCapturedOdinR700Session) {
         {"f0b201e70101010101010102010101010101042d0202ce", 0, 0, 0, 1, 0, 224, 0, 0},
         {"f0b201e7010b0106011a011201020101014f071302023e", 10, 5, 25, 17, 78, 378, 1, 1800.0 / 378},
         {"f0b201e7011f010f011b012b010301010152083c0202a3", 30, 14, 26, 42, 81, 479, 2, 1800.0 / 479},
-        // Highest recorded power: 111 W, not the ~700 W from the old parser.
-        {"f0b201e7020c01130124013801040101020d0627020251", 71, 18, 35, 55, 111, 338, 3, 1800.0 / 338},
+        // Highest recorded power: 112 W, not the ~700 W from the old parser.
+        {"f0b201e7020c01130124013801040101020d0627020251", 71, 18, 35, 55, 112, 338, 3, 1800.0 / 338},
         // Paused, then still paused 25 seconds later.
         {"f0b201e70124010f0101012e01040101010101010202ff", 35, 14, 0, 45, 0, 0, 3, 0},
         {"f0b201e70201010f0101012e01040101010101010202dd", 60, 14, 0, 45, 0, 0, 3, 0},
-        // Above the first two-digit distance field: 250 m.
-        {"f0b201e7061a013c01180335010e01010147052f0202c9", 325, 59, 23, 250, 70, 286, 13, 1800.0 / 286},
-        {"f0b201e70626013c01010335010e010101010101020246", 337, 59, 0, 250, 0, 0, 13, 0},
+        // Above the first two-digit distance field: 252 m.
+        {"f0b201e7061a013c01180335010e01010147052f0202c9", 325, 59, 23, 252, 70, 286, 13, 1800.0 / 286},
+        {"f0b201e70626013c01010335010e010101010101020246", 337, 59, 0, 252, 0, 0, 13, 0},
     };
 
     for (const auto &sample : samples) {
@@ -100,13 +100,52 @@ TEST(TrxAppGateUsbRowerParserTest, DecodesCapturedOdinR700Session) {
     }
 }
 
+// Actual BLE notifications of a Merach NovaRow R50 (MRK-R11S-, discussion 3593). The distance crosses a hundred here:
+// 98, 99, 100 m are 01 63, 01 64, 02 01. The console works its power out of the pace, 2.80 / (pace / 500)^3, so the pace
+// of the same frame checks the power.
+TEST(TrxAppGateUsbRowerParserTest, DecodesCapturedMerachR50Session) {
+    struct Sample {
+        const char *hex;
+        int elapsed, strokes, cadence, distanceMeters, watts, paceSeconds, calories, heart, resistance;
+    };
+    const Sample samples[] = {
+        {"f0b201e80132011501240163010501540150032d060241", 49, 20, 35, 98, 79, 164, 4, 83, 5},
+        {"f0b201e80132011501240164010501540150032d060242", 49, 20, 35, 99, 79, 164, 4, 83, 5},
+        {"f0b201e80133011501240201010501540150032d0602e1", 50, 20, 35, 100, 79, 164, 4, 83, 5},
+        {"f0b201e80133011601260202010501540153032b0602e6", 50, 21, 37, 101, 82, 162, 4, 83, 5},
+        {"f0b201e80201011b0113022201070157021f03140b0287", 60, 26, 18, 133, 130, 139, 6, 86, 10},
+        // Stopped: the pace goes back to zero with the stroke rate.
+        {"f0b201e8021a012401010263010b015d010101010602a9", 85, 35, 0, 198, 0, 0, 10, 92, 5},
+    };
+
+    for (const auto &sample : samples) {
+        SCOPED_TRACE(sample.hex);
+        const auto metrics = trxappgateusbrower::iConsoleRowerMetricsFromPacket(QByteArray::fromHex(sample.hex));
+        ASSERT_TRUE(metrics.valid);
+        EXPECT_EQ(metrics.elapsed, sample.elapsed);
+        EXPECT_EQ(metrics.strokes, sample.strokes);
+        EXPECT_EQ(metrics.cadence, sample.cadence);
+        EXPECT_EQ(metrics.distanceMeters, sample.distanceMeters);
+        EXPECT_EQ(metrics.watts, sample.watts);
+        EXPECT_EQ(metrics.paceSeconds, sample.paceSeconds);
+        EXPECT_EQ(metrics.calories, sample.calories);
+        EXPECT_EQ(metrics.heart, sample.heart);
+        EXPECT_EQ(metrics.resistance, sample.resistance);
+        EXPECT_NEAR(metrics.speed, sample.paceSeconds > 0 ? 1800.0 / sample.paceSeconds : 0, 0.000001);
+        if (sample.paceSeconds > 0) {
+            const double pace = sample.paceSeconds / 500.0;
+            EXPECT_NEAR(metrics.watts, 2.80 / (pace * pace * pace), 1.0);
+        }
+    }
+}
+
 TEST(TrxAppGateUsbRowerParserTest, RejectsNonTelemetryAndShortPackets) {
     EXPECT_FALSE(trxappgateusbrower::iConsoleRowerMetricsFromPacket(
         QByteArray::fromHex("f0b701e70493")).valid);
     EXPECT_FALSE(trxappgateusbrower::iConsoleRowerMetricsFromPacket(
         QByteArray::fromHex("f0b201e7010101010101010101010101010101010202")).valid);
     EXPECT_FALSE(trxappgateusbrower::iConsoleRowerMetricsFromPacket(
-        QByteArray::fromHex("f0b201e80101010101010101010101010101010102029e")).valid);
+        QByteArray::fromHex("f0b201010101010101010101010101010101010102029e")).valid);
 }
 
 // The seven-byte identity was captured from the DKN H2O AR; it is not the

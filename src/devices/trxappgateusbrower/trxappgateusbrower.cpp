@@ -213,11 +213,14 @@ double trxappgateusbrower::GetWattFromPacket(const QByteArray &packet) {
 trxappgateusbrower::IConsoleRowerMetrics
 trxappgateusbrower::iConsoleRowerMetricsFromPacket(const QByteArray &packet) {
     IConsoleRowerMetrics metrics;
-    if (packet.size() != 23 || !packet.startsWith(QByteArray::fromHex("f0b201e7")))
+    // The fourth byte is the console type: e7 - rower, e8 - rower with the resistance set on the machine (Merach R50)
+    if (packet.size() != 23 || (!packet.startsWith(QByteArray::fromHex("f0b201e7")) &&
+                                !packet.startsWith(QByteArray::fromHex("f0b201e8"))))
         return metrics;
 
     const auto field = [&packet](int index) { return static_cast<uint8_t>(packet.at(index)) - 1; };
-    const auto pair = [&field](int high, int low) { return field(high) * 99 + field(low); };
+    // Every byte is sent as value + 1 and the low one runs from 0 to 99, so the high one counts hundreds
+    const auto pair = [&field](int high, int low) { return field(high) * 100 + field(low); };
     metrics.valid = true;
     metrics.elapsed = field(4) * 60 + field(5);
     metrics.strokes = pair(6, 7);
@@ -309,7 +312,7 @@ void trxappgateusbrower::characteristicChanged(const QLowEnergyCharacteristic &c
     const bool iconsoleRower = gattCommunicationChannelService->serviceUuid() ==
                               QBluetoothUuid(QStringLiteral("49535343-FE7D-4AE5-8FA9-9FAFD205E455"));
 
-    if (iconsoleRower) {
+    if (iconsoleRower || mearch_novarow_r50) {
         const auto metrics = iConsoleRowerMetricsFromPacket(newValue);
         if (!metrics.valid)
             return;
@@ -323,42 +326,6 @@ void trxappgateusbrower::characteristicChanged(const QLowEnergyCharacteristic &c
         m_watt = metrics.watts;
         Resistance = metrics.resistance;
         Speed = metrics.speed;
-    } else if (mearch_novarow_r50) {
-        // Mearch NovaRow R50 data format parsing
-        // elapsedSecond = (values[4] - 1) * 60 + values[5] - 1
-        int elapsedSeconds = (newValue.at(4) - 1) * 60 + (newValue.at(5) - 1);
-
-        // strokeCount = (values[6] - 1) * 99 + (values[7] - 1)
-        int strokeCount = (newValue.at(6) - 1) * 99 + (newValue.at(7) - 1);
-
-        // strokePerMinute = (values[8] - 1) * 99 + (values[9] - 1)
-        Cadence = ((newValue.at(8) - 1) * 99 + (newValue.at(9) - 1)) * cadence_gain + cadence_offset;
-
-        // distance = (values[10] - 1) * 99 + (values[11] - 1)
-        Distance = ((newValue.at(10) - 1) * 99 + (newValue.at(11) - 1)) / 1000.0; // convert to km
-
-        // calories = (values[12] - 1) * 99 + (values[13] - 1)
-        KCal = (newValue.at(12) - 1) * 99 + (newValue.at(13) - 1);
-
-        // heartbeat = (values[14] - 1) * 99 + (values[15] - 1)
-        deviceHeartRate = (newValue.at(14) - 1) * 99 + (newValue.at(15) - 1);
-
-        // Use device heart rate only if it's valid (> 0) and not ignoring builtin
-        if (!heart_ignore_builtin && deviceHeartRate > 0) {
-            Heart = deviceHeartRate;
-        }
-        // Otherwise, external heart rate will be handled below
-
-        // power = (values[16] - 1) * 99 + (values[17] - 1)
-        m_watt = (newValue.at(16) - 1) * 99 + (newValue.at(17) - 1);
-
-        // gear = values[20] - 1
-        Resistance = newValue.at(20) - 1;
-
-        // Speed calculation based on distance/time (approximate)
-        if (elapsedSeconds > 0) {
-            Speed = (Distance.counter() / elapsedSeconds) * 3.6; // convert m/s to km/h
-        }
     } else {
         // Original I-CONSOLE+ data format
         Resistance = newValue.at(18) - 1;
