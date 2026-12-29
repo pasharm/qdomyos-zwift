@@ -1307,10 +1307,6 @@ Aktifkan layanan yang diperlukan?</translation>
         <translation>Inisialisasi selesai, treadmill siap digunakan!</translation>
     </message>
     <message>
-        <source>QZ has detected the data format of this bike and enabled &quot;Virtufit Etappe 2.0 Bike&quot; in the settings. QZ must be restarted to read the bike data.</source>
-        <translation>QZ mendeteksi format data sepeda ini dan mengaktifkan “Sepeda Virtufit Etappe 2.0” di pengaturan. QZ harus dimulai ulang agar dapat membaca data sepeda.</translation>
-    </message>
-    <message>
         <source>FTMS bike found, restart the app to apply the change!</source>
         <translation>Sepeda FTMS ditemukan, mulai ulang aplikasi untuk menerapkan perubahan!</translation>
     </message>
@@ -5672,14 +5668,6 @@ mulai ulang aplikasi.</translation>
 Do you want to do it now?</source>
         <translation>Untuk menerapkan perubahan, aplikasi perlu dimulai ulang.
 Mulai ulang sekarang?</translation>
-    </message>
-    <message>
-        <source>QZ has detected the data format of this bike. Enable &quot;Virtufit Etappe 2.0 Bike&quot;?</source>
-        <translation>QZ mendeteksi format data sepeda ini. Aktifkan “Sepeda Virtufit Etappe 2.0”?</translation>
-    </message>
-    <message>
-        <source>Without it QZ uses the default settings, and the data or the resistance may be off.</source>
-        <translation>Tanpa pengaturan ini, QZ memakai pengaturan bawaan, dan data atau resistansi bisa tidak akurat.</translation>
     </message>
     <message>
         <source>Strava</source>

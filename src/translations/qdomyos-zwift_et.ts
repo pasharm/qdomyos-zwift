@@ -1607,10 +1607,6 @@ Kas soovite QZ sätteid värskendada?</translation>
         <translation>Lähtestamine on lõpule viidud, võite nüüd jooksulinti kasutada!</translation>
     </message>
     <message>
-        <source>QZ has detected the data format of this bike and enabled &quot;Virtufit Etappe 2.0 Bike&quot; in the settings. QZ must be restarted to read the bike data.</source>
-        <translation>QZ tuvastas selle velotrenažööri andmevormingu ja lülitas sätetes sisse valiku „Virtufit Etappe 2.0 velotrenažöör“. Velotrenažööri andmete lugemiseks tuleb QZ taaskäivitada.</translation>
-    </message>
-    <message>
         <source>FTMS bike found, restart the app to apply the change!</source>
         <translation>Leiti FTMS velotrenažöör, muudatuse rakendamiseks taaskäivitage rakendus!</translation>
     </message>
@@ -5678,14 +5674,6 @@ taaskäivitage rakendus.</translation>
 Do you want to do it now?</source>
         <translation>Muudatuste rakendamiseks tuleb rakendus taaskäivitada.
 Kas soovite seda kohe teha?</translation>
-    </message>
-    <message>
-        <source>QZ has detected the data format of this bike. Enable &quot;Virtufit Etappe 2.0 Bike&quot;?</source>
-        <translation>QZ tuvastas selle velotrenažööri andmevormingu. Kas lülitada sisse „Virtufit Etappe 2.0 velotrenažöör“?</translation>
-    </message>
-    <message>
-        <source>Without it QZ uses the default settings, and the data or the resistance may be off.</source>
-        <translation>Ilma selleta kasutab QZ vaikesätteid ning andmed või takistus võivad olla valed.</translation>
     </message>
     <message>
         <source>Restart now?</source>

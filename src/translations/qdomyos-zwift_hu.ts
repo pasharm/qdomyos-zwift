@@ -1315,10 +1315,6 @@ Szeretné bekapcsolni a szükséges szolgáltatásokat?</translation>
         <translation>Az előkészítés befejeződött, most már használhatja a futópadot!</translation>
     </message>
     <message>
-        <source>QZ has detected the data format of this bike and enabled &quot;Virtufit Etappe 2.0 Bike&quot; in the settings. QZ must be restarted to read the bike data.</source>
-        <translation>A QZ felismerte ennek a kerékpárnak az adatformátumát, és a beállításokban bekapcsolta ezt: „Virtufit Etappe 2.0 kerékpár”. A kerékpár adatainak olvasásához újra kell indítani a QZ-t.</translation>
-    </message>
-    <message>
         <source>FTMS bike found, restart the app to apply the change!</source>
         <translation>FTMS-kerékpár észlelve, a módosítás alkalmazásához indítsa újra az alkalmazást!</translation>
     </message>
@@ -5701,14 +5697,6 @@ majd indítsa újra az alkalmazást.</translation>
 Do you want to do it now?</source>
         <translation>A módosítások alkalmazásához újra kell indítani az alkalmazást.
 Szeretné most újraindítani?</translation>
-    </message>
-    <message>
-        <source>QZ has detected the data format of this bike. Enable &quot;Virtufit Etappe 2.0 Bike&quot;?</source>
-        <translation>A QZ felismerte ennek a kerékpárnak az adatformátumát. Szeretné bekapcsolni ezt: „Virtufit Etappe 2.0 kerékpár”?</translation>
-    </message>
-    <message>
-        <source>Without it QZ uses the default settings, and the data or the resistance may be off.</source>
-        <translation>Enélkül a QZ az alapértelmezett beállításokat használja, így az adatok vagy az ellenállás pontatlan lehet.</translation>
     </message>
     <message>
         <source>Strava</source>

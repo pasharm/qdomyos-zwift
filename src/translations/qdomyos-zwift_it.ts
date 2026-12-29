@@ -1343,10 +1343,6 @@ Vuoi attivare i servizi necessari?</translation>
         <translation>Inizializzazione completata, ora puoi usare il tapis roulant!</translation>
     </message>
     <message>
-        <source>QZ has detected the data format of this bike and enabled &quot;Virtufit Etappe 2.0 Bike&quot; in the settings. QZ must be restarted to read the bike data.</source>
-        <translation>QZ ha rilevato il formato dati di questa bici e ha attivato &quot;Virtufit Etappe 2.0 Bici&quot; nelle impostazioni. Devi riavviare QZ per leggere i dati della bici.</translation>
-    </message>
-    <message>
         <source>FTMS bike found, restart the app to apply the change!</source>
         <translation>Trovata bici FTMS, riavvia l&apos;app per applicare la modifica!</translation>
     </message>
@@ -5723,14 +5719,6 @@ riavvia l&apos;app.</translation>
     <message>
         <source>Saved! Look in the app&apos;s private folder.</source>
         <translation>Salvato! Cerca nella cartella privata dell&apos;app.</translation>
-    </message>
-    <message>
-        <source>QZ has detected the data format of this bike. Enable &quot;Virtufit Etappe 2.0 Bike&quot;?</source>
-        <translation>QZ ha rilevato il formato dati di questa bici. Attivare &quot;Virtufit Etappe 2.0 Bike&quot;?</translation>
-    </message>
-    <message>
-        <source>Without it QZ uses the default settings, and the data or the resistance may be off.</source>
-        <translation>Senza questa opzione QZ usa le impostazioni predefinite e i dati o la resistenza potrebbero essere imprecisi.</translation>
     </message>
     <message>
         <source>Your Strava account is now connected!&lt;br&gt;&lt;br&gt;When you will save a FIT file it will&lt;br&gt;automatically uploaded to Strava!</source>

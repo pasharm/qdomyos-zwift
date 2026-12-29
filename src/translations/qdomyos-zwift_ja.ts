@@ -1343,10 +1343,6 @@ Would you like to enable the required services?</source>
         <translation>初期化が完了しました。トレッドミルを使用できます!</translation>
     </message>
     <message>
-        <source>QZ has detected the data format of this bike and enabled &quot;Virtufit Etappe 2.0 Bike&quot; in the settings. QZ must be restarted to read the bike data.</source>
-        <translation>QZがこのバイクのデータ形式を検出し、設定で「Virtufit Etappe 2.0接続有効化」を有効にしました。バイクのデータを読み取るには QZ を再起動する必要があります。</translation>
-    </message>
-    <message>
         <source>FTMS bike found, restart the app to apply the change!</source>
         <translation>FTMSバイクが見つかりました。変更を適用するにはアプリを再起動してください!</translation>
     </message>
@@ -5878,14 +5874,6 @@ In the next window, allow access to the QZ folder.</source>
 検索しますか？
 
 次の画面でQZフォルダーへのアクセスを許可してください。</translation>
-    </message>
-    <message>
-        <source>QZ has detected the data format of this bike. Enable &quot;Virtufit Etappe 2.0 Bike&quot;?</source>
-        <translation>QZがこのバイクのデータ形式を検出しました。「Virtufit Etappe 2.0 Bike」を有効にしますか？</translation>
-    </message>
-    <message>
-        <source>Without it QZ uses the default settings, and the data or the resistance may be off.</source>
-        <translation>有効にしない場合、QZは既定の設定を使用するため、データや負荷レベルが不正確になることがあります。</translation>
     </message>
     <message>
         <source>This FitShow device looks like a bike. Is it a bike?</source>

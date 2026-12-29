@@ -1327,10 +1327,6 @@ Would you like to enable the required services?</source>
         <translation>Инициализацията приключи. Вече можете да използвате бягащата пътека!</translation>
     </message>
     <message>
-        <source>QZ has detected the data format of this bike and enabled &quot;Virtufit Etappe 2.0 Bike&quot; in the settings. QZ must be restarted to read the bike data.</source>
-        <translation>QZ откри формата на данните на този велоергометър и включи „Virtufit Etappe 2.0 Bike“ в настройките. Рестартирайте QZ, за да прочете данните от уреда.</translation>
-    </message>
-    <message>
         <source>FTMS bike found, restart the app to apply the change!</source>
         <translation>Намерен е FTMS велоергометър. Рестартирайте приложението, за да приложите промяната!</translation>
     </message>
@@ -5690,14 +5686,6 @@ restart the app.</source>
 Do you want to do it now?</source>
         <translation>За да се приложат промените, трябва да рестартирате приложението.
 Искате ли да го направите сега?</translation>
-    </message>
-    <message>
-        <source>QZ has detected the data format of this bike. Enable &quot;Virtufit Etappe 2.0 Bike&quot;?</source>
-        <translation>QZ откри формата на данните на този велоергометър. Да се включи ли „Virtufit Etappe 2.0 Bike“?</translation>
-    </message>
-    <message>
-        <source>Without it QZ uses the default settings, and the data or the resistance may be off.</source>
-        <translation>Без тази настройка QZ използва настройките по подразбиране и данните или съпротивлението може да са неточни.</translation>
     </message>
     <message>
         <source>Restart now?</source>

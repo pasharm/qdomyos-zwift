@@ -16240,7 +16240,7 @@
     {
       "key": "virtufit_layout_question",
       "name": "Ask to enable Virtufit Etappe 2.0 Bike",
-      "description": "When a FitShow bike sends its data in the Virtufit Etappe format, QZ asks whether to enable \"Virtufit Etappe 2.0 Bike\"; answering No turns this question off. Not shown in the settings page.",
+      "description": "Not used any more: QZ enables \"Virtufit Etappe 2.0 Bike\" by itself when a FitShow bike sends its data in this format. Not shown in the settings page.",
       "parent": "Fitplus Bike Options",
       "type": "boolean",
       "qmlType": "bool",

@@ -1607,10 +1607,6 @@ Chcete aktualizovať nastavenia QZ?</translation>
         <translation>Inicializácia dokončená, bežecký pás môžete používať!</translation>
     </message>
     <message>
-        <source>QZ has detected the data format of this bike and enabled &quot;Virtufit Etappe 2.0 Bike&quot; in the settings. QZ must be restarted to read the bike data.</source>
-        <translation>QZ rozpoznal formát údajov tohto bicykla a v nastaveniach zapol „Bicykel Virtufit Etappe 2.0“. Na čítanie údajov bicykla je potrebné QZ reštartovať.</translation>
-    </message>
-    <message>
         <source>FTMS bike found, restart the app to apply the change!</source>
         <translation>Našiel sa bicykel FTMS, reštartujte aplikáciu, aby sa zmena prejavila!</translation>
     </message>
@@ -5678,14 +5674,6 @@ reštartujte aplikáciu.</translation>
 Do you want to do it now?</source>
         <translation>Na použitie zmien treba reštartovať aplikáciu.
 Chcete to urobiť teraz?</translation>
-    </message>
-    <message>
-        <source>QZ has detected the data format of this bike. Enable &quot;Virtufit Etappe 2.0 Bike&quot;?</source>
-        <translation>QZ rozpoznalo formát údajov tohto bicykla. Zapnúť „Bicykel Virtufit Etappe 2.0“?</translation>
-    </message>
-    <message>
-        <source>Without it QZ uses the default settings, and the data or the resistance may be off.</source>
-        <translation>Bez toho QZ používa predvolené nastavenia a údaje alebo odpor môžu byť nepresné.</translation>
     </message>
     <message>
         <source>Restart now?</source>

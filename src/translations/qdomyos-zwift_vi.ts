@@ -1307,10 +1307,6 @@ Bạn có muốn bật các dịch vụ cần thiết không?</translation>
         <translation>Đã khởi tạo xong, giờ bạn có thể dùng máy chạy bộ!</translation>
     </message>
     <message>
-        <source>QZ has detected the data format of this bike and enabled &quot;Virtufit Etappe 2.0 Bike&quot; in the settings. QZ must be restarted to read the bike data.</source>
-        <translation>QZ đã nhận ra định dạng dữ liệu của xe đạp này và bật “Xe đạp Virtufit Etappe 2.0” trong cài đặt. Cần khởi động lại QZ để đọc dữ liệu xe đạp.</translation>
-    </message>
-    <message>
         <source>FTMS bike found, restart the app to apply the change!</source>
         <translation>Đã tìm thấy xe đạp FTMS, hãy khởi động lại ứng dụng để áp dụng thay đổi!</translation>
     </message>
@@ -5672,14 +5668,6 @@ khởi động lại ứng dụng.</translation>
 Do you want to do it now?</source>
         <translation>Để áp dụng thay đổi, cần khởi động lại ứng dụng.
 Bạn có muốn khởi động lại ngay không?</translation>
-    </message>
-    <message>
-        <source>QZ has detected the data format of this bike. Enable &quot;Virtufit Etappe 2.0 Bike&quot;?</source>
-        <translation>QZ đã nhận ra định dạng dữ liệu của xe đạp này. Bật “Xe đạp Virtufit Etappe 2.0”?</translation>
-    </message>
-    <message>
-        <source>Without it QZ uses the default settings, and the data or the resistance may be off.</source>
-        <translation>Nếu không bật, QZ dùng cài đặt mặc định nên dữ liệu hoặc lực cản có thể không chính xác.</translation>
     </message>
     <message>
         <source>Strava</source>

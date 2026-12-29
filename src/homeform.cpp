@@ -3239,7 +3239,8 @@ void homeform::ftmsNoDataCheck() {
     // once per stay on the home page: the timer goes on only to take the bar away. The driver may have turned FTMS
     // Bike, FTMS Treadmill or another setting on by itself meanwhile, and asks to restart QZ (fitplusbike,
     // fitshowtreadmill)
-    if (m_ftmsNoDataSeconds == ftmsNoDataSeconds && m_restartsToApply.isEmpty() && !bluetooth::ftmsMachineChosen() &&
+    if (m_ftmsNoDataSeconds == ftmsNoDataSeconds && m_restartsToApply.isEmpty() && !m_virtufitLayoutFound &&
+        !bluetooth::ftmsMachineChosen() &&
         bluetooth::advertisesFtms(bluetoothManager->device()->bluetoothDevice, bluetooth::ftmsAdvertisers()))
         consoleTypeHintFound(NoDataFtmsHint, bluetoothManager->device()->bluetoothDevice.name());
 }

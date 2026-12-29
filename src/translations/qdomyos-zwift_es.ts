@@ -1343,10 +1343,6 @@ Would you like to enable the required services?</source>
         <translation>¡Listo! Ya puedes usar la cinta de correr.</translation>
     </message>
     <message>
-        <source>QZ has detected the data format of this bike and enabled &quot;Virtufit Etappe 2.0 Bike&quot; in the settings. QZ must be restarted to read the bike data.</source>
-        <translation>QZ ha detectado el formato de datos de esta bicicleta y ha activado &quot;Virtufit Etappe 2.0 Bike&quot; en la configuración. Hay que reiniciar QZ para leer los datos de la bicicleta.</translation>
-    </message>
-    <message>
         <source>FTMS bike found, restart the app to apply the change!</source>
         <translation>¡Bicicleta FTMS encontrada, reinicia la app para aplicar el cambio!</translation>
     </message>
@@ -5881,14 +5877,6 @@ In the next window, allow access to the QZ folder.</source>
 ¿Quieres buscarlos?
 
 En la siguiente ventana, permite el acceso a la carpeta QZ.</translation>
-    </message>
-    <message>
-        <source>QZ has detected the data format of this bike. Enable &quot;Virtufit Etappe 2.0 Bike&quot;?</source>
-        <translation>QZ ha detectado el formato de datos de esta bicicleta. ¿Activar &quot;Virtufit Etappe 2.0 Bike&quot;?</translation>
-    </message>
-    <message>
-        <source>Without it QZ uses the default settings, and the data or the resistance may be off.</source>
-        <translation>Sin ella, QZ usa la configuración predeterminada y los datos o la resistencia pueden no ser exactos.</translation>
     </message>
     <message>
         <source>This FitShow device looks like a bike. Is it a bike?</source>

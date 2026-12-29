@@ -1343,10 +1343,6 @@ Would you like to enable the required services?</source>
         <translation>초기화가 완료되었습니다. 이제 트레드밀을 사용할 수 있습니다!</translation>
     </message>
     <message>
-        <source>QZ has detected the data format of this bike and enabled &quot;Virtufit Etappe 2.0 Bike&quot; in the settings. QZ must be restarted to read the bike data.</source>
-        <translation>QZ가 이 자전거의 데이터 형식을 감지하고 설정에서 [Virtufit Etappe 2.0 자전거]를 켰습니다. 자전거 데이터를 읽으려면 QZ를 다시 시작해야 합니다.</translation>
-    </message>
-    <message>
         <source>FTMS bike found, restart the app to apply the change!</source>
         <translation>FTMS 자전거를 찾았습니다. 변경 사항을 적용하려면 앱을 다시 시작하세요!</translation>
     </message>
@@ -5714,14 +5710,6 @@ QZ Classifica를 켠 다음
 Do you want to do it now?</source>
         <translation>변경 사항을 적용하려면 앱을 다시 시작해야 합니다.
 지금 다시 시작하시겠습니까?</translation>
-    </message>
-    <message>
-        <source>QZ has detected the data format of this bike. Enable &quot;Virtufit Etappe 2.0 Bike&quot;?</source>
-        <translation>QZ가 이 자전거의 데이터 형식을 감지했습니다. [Virtufit Etappe 2.0 자전거]를 켜시겠습니까?</translation>
-    </message>
-    <message>
-        <source>Without it QZ uses the default settings, and the data or the resistance may be off.</source>
-        <translation>켜지 않으면 QZ가 기본 설정을 사용하므로 데이터나 저항이 정확하지 않을 수 있습니다.</translation>
     </message>
     <message>
         <source>Strava</source>

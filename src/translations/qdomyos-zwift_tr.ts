@@ -1343,10 +1343,6 @@ Gerekli hizmetleri açmak ister misiniz?</translation>
         <translation>Hazırlık tamamlandı, koşu bandını artık kullanabilirsiniz!</translation>
     </message>
     <message>
-        <source>QZ has detected the data format of this bike and enabled &quot;Virtufit Etappe 2.0 Bike&quot; in the settings. QZ must be restarted to read the bike data.</source>
-        <translation>QZ bu bisikletin veri biçimini algıladı ve ayarlarda &quot;Virtufit Etappe 2.0 bisiklet&quot; seçeneğini açtı. Bisiklet verilerinin okunması için QZ yeniden başlatılmalıdır.</translation>
-    </message>
-    <message>
         <source>FTMS bike found, restart the app to apply the change!</source>
         <translation>FTMS bisikleti bulundu, değişikliği uygulamak için uygulamayı yeniden başlatın!</translation>
     </message>
@@ -5717,14 +5713,6 @@ uygulamayı yeniden başlatın.</translation>
 Do you want to do it now?</source>
         <translation>Değişikliklerin uygulanması için uygulamanın yeniden başlatılması gerekiyor.
 Şimdi yeniden başlatılsın mı?</translation>
-    </message>
-    <message>
-        <source>QZ has detected the data format of this bike. Enable &quot;Virtufit Etappe 2.0 Bike&quot;?</source>
-        <translation>QZ bu bisikletin veri biçimini algıladı. &quot;Virtufit Etappe 2.0 bisiklet&quot; açılsın mı?</translation>
-    </message>
-    <message>
-        <source>Without it QZ uses the default settings, and the data or the resistance may be off.</source>
-        <translation>Bu ayar olmadan QZ varsayılan ayarları kullanır ve veriler ya da direnç hatalı olabilir.</translation>
     </message>
     <message>
         <source>Strava</source>

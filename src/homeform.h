@@ -930,6 +930,12 @@ class homeform : public QObject {
     // or until clearToasts(): for a driver that sends it at every try
     void setToastUntilTapped(const QString &value, const QString &series = QString());
     void clearToasts(const QString &series);
+    // fitplusbike turned Virtufit Etappe 2.0 Bike on by itself, and no restart is needed: the machine is known, so
+    // ftmsNoDataCheck() doesn't ask what it is while nobody pedals
+    void virtufitLayoutFound() {
+        m_virtufitLayoutFound = true;
+        emit virtufitLayoutEnabled();
+    }
     // a device changed a setting that only takes effect after a restart: say what changed and offer to restart now.
     // Once for each message: some drivers find the same thing at every write or at every connection
     void requestRestartToApply(QString message) {
@@ -960,19 +966,6 @@ class homeform : public QObject {
         else
             settings.setValue(QZSettings::fitshow_rower_question, false);
         qDebug() << "fitshowRowerAnswer" << isRower;
-    }
-    // a FitShow bike sends frames in the Virtufit Etappe layout: ask before switching the setting on
-    void requestVirtufitLayoutQuestion() { emit virtufitLayoutQuestionRequested(); }
-    // the answer: Yes enables the setting, and the bike sends its init again (no restart needed);
-    // No turns the question off for good
-    Q_INVOKABLE void virtufitLayoutAnswer(bool enable) {
-        QSettings settings;
-        if (enable)
-            settings.setValue(QZSettings::virtufit_etappe, true);
-        else
-            settings.setValue(QZSettings::virtufit_layout_question, false);
-        qDebug() << "virtufitLayoutAnswer" << enable;
-        emit virtufitLayoutAnswered(enable);
     }
     // Wahoo trainer at its first connection: true while QZ waits for the answer to the wheel circumference
     // question (asks it once per session), false when it is answered or was never needed
@@ -1743,6 +1736,7 @@ public:
     QSet<QString> m_ftmsHintsClosed; // names: closed with Not now, the search would offer them again
     QTimer m_ftmsNoDataTimer;
     int m_ftmsNoDataSeconds = 0;
+    bool m_virtufitLayoutFound = false;
     bool m_ftmsHintHome = true;
     // a driver found the setting for the machine by itself, and it works after a restart: the messages already asked,
     // and with one of them nothing else to ask about the machine
@@ -2112,8 +2106,6 @@ public:
     void toastAdded();
     void restartToApplyRequested(QString message);
     void fitshowBikeQuestionRequested();
-    void virtufitLayoutQuestionRequested();
-    void virtufitLayoutAnswered(bool enable);
     void fitshowRowerQuestionRequested();
     void stravaUploadRequestedChanged(bool value);
     void garminMfaRequestedChanged(bool value);
@@ -2148,6 +2140,8 @@ public:
     void cadenceDoublingSaved(bool on);
     void cadenceHintTurnedOff();
     void ftmsHintDeviceSaved(const QString &name);
+    // fitplusbike turned Virtufit Etappe 2.0 Bike on by itself
+    void virtufitLayoutEnabled();
     void generalPopupVisibleChanged(bool value);
     void pelotonPopupVisibleChanged(bool value);
     void licensePopupVisibleChanged(bool value);

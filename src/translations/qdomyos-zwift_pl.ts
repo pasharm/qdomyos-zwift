@@ -1343,10 +1343,6 @@ Czy chcesz włączyć wymagane usługi?</translation>
         <translation>Inicjalizacja zakończona, możesz już korzystać z bieżni!</translation>
     </message>
     <message>
-        <source>QZ has detected the data format of this bike and enabled &quot;Virtufit Etappe 2.0 Bike&quot; in the settings. QZ must be restarted to read the bike data.</source>
-        <translation>QZ rozpoznał format danych tego roweru i włączył w ustawieniach opcję „Rower Virtufit Etappe 2.0”. Aby odczytywać dane roweru, musisz ponownie uruchomić QZ.</translation>
-    </message>
-    <message>
         <source>FTMS bike found, restart the app to apply the change!</source>
         <translation>Znaleziono rower FTMS, uruchom ponownie aplikację, aby zastosować zmianę!</translation>
     </message>
@@ -5714,14 +5710,6 @@ uruchom ponownie aplikację.</translation>
 Do you want to do it now?</source>
         <translation>Aby zastosować zmiany, musisz ponownie uruchomić aplikację.
 Uruchomić ją ponownie teraz?</translation>
-    </message>
-    <message>
-        <source>QZ has detected the data format of this bike. Enable &quot;Virtufit Etappe 2.0 Bike&quot;?</source>
-        <translation>QZ rozpoznał format danych tego roweru. Włączyć „Rower Virtufit Etappe 2.0”?</translation>
-    </message>
-    <message>
-        <source>Without it QZ uses the default settings, and the data or the resistance may be off.</source>
-        <translation>Bez tego QZ używa ustawień domyślnych, a dane lub opór mogą być niedokładne.</translation>
     </message>
     <message>
         <source>Strava</source>

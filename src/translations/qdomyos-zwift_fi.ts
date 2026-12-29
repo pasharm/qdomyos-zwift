@@ -1307,10 +1307,6 @@ Haluatko ottaa tarvittavat palvelut käyttöön?</translation>
         <translation>Alustus valmis, voit nyt käyttää juoksumattoa!</translation>
     </message>
     <message>
-        <source>QZ has detected the data format of this bike and enabled &quot;Virtufit Etappe 2.0 Bike&quot; in the settings. QZ must be restarted to read the bike data.</source>
-        <translation>QZ tunnisti tämän pyörän datamuodon ja otti asetuksissa käyttöön asetuksen ”Virtufit Etappe 2.0 -pyörä”. QZ on käynnistettävä uudelleen, jotta pyörän tiedot voidaan lukea.</translation>
-    </message>
-    <message>
         <source>FTMS bike found, restart the app to apply the change!</source>
         <translation>FTMS-pyörä löytyi, käynnistä sovellus uudelleen, jotta muutos tulee voimaan!</translation>
     </message>
@@ -5672,14 +5668,6 @@ käynnistä sovellus uudelleen.</translation>
 Do you want to do it now?</source>
         <translation>Muutokset tulevat voimaan, kun käynnistät sovelluksen uudelleen.
 Haluatko tehdä sen nyt?</translation>
-    </message>
-    <message>
-        <source>QZ has detected the data format of this bike. Enable &quot;Virtufit Etappe 2.0 Bike&quot;?</source>
-        <translation>QZ tunnisti tämän pyörän datamuodon. Haluatko ottaa käyttöön asetuksen ”Virtufit Etappe 2.0 -pyörä”?</translation>
-    </message>
-    <message>
-        <source>Without it QZ uses the default settings, and the data or the resistance may be off.</source>
-        <translation>Ilman asetusta QZ käyttää oletusasetuksia, ja tiedot tai vastus voivat olla virheellisiä.</translation>
     </message>
     <message>
         <source>Strava</source>

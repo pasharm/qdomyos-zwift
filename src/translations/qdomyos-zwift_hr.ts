@@ -1607,10 +1607,6 @@ Do you want to update QZ settings?</source>
         <translation>Inicijalizacija dovršena, traku za trčanje sada možete koristiti!</translation>
     </message>
     <message>
-        <source>QZ has detected the data format of this bike and enabled &quot;Virtufit Etappe 2.0 Bike&quot; in the settings. QZ must be restarted to read the bike data.</source>
-        <translation>QZ je prepoznao format podataka ovog bicikla i u postavkama uključio „Bicikl Virtufit Etappe 2.0”. QZ treba ponovno pokrenuti kako bi mogao čitati podatke bicikla.</translation>
-    </message>
-    <message>
         <source>FTMS bike found, restart the app to apply the change!</source>
         <translation>Pronađen je FTMS sobni bicikl, ponovno pokrenite aplikaciju da biste primijenili promjenu!</translation>
     </message>
@@ -5678,14 +5674,6 @@ ponovno pokrenite aplikaciju.</translation>
 Do you want to do it now?</source>
         <translation>Za primjenu promjena trebate ponovno pokrenuti aplikaciju.
 Želite li to učiniti sada?</translation>
-    </message>
-    <message>
-        <source>QZ has detected the data format of this bike. Enable &quot;Virtufit Etappe 2.0 Bike&quot;?</source>
-        <translation>QZ je prepoznao format podataka ovog bicikla. Želite li uključiti „Bicikl Virtufit Etappe 2.0”?</translation>
-    </message>
-    <message>
-        <source>Without it QZ uses the default settings, and the data or the resistance may be off.</source>
-        <translation>Bez toga QZ koristi zadane postavke pa podaci ili otpor mogu biti netočni.</translation>
     </message>
     <message>
         <source>Restart now?</source>

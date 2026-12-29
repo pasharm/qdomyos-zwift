@@ -33,7 +33,7 @@ UiFrame {
     // the tiles are edited (ChartTilePanel, at the bottom of the home page too)
     readonly property bool atHome: !window.rootReady ||
                                    (stackView.depth === 1 && !window.lockTiles && !popupFitshowBikeQuestion.visible &&
-                                    !popupFitshowRowerQuestion.visible && !popupVirtufitLayoutQuestion.visible &&
+                                    !popupFitshowRowerQuestion.visible &&
                                     !popupRestartAppDetected.visible)
     onAtHomeChanged: if (window.rootReady) rootItem.ftmsHintHomeShown(atHome)
 

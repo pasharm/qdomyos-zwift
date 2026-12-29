@@ -1307,10 +1307,6 @@ Vols activar els serveis necessaris?</translation>
         <translation>Inicialització completada, ja pots fer servir la cinta de córrer!</translation>
     </message>
     <message>
-        <source>QZ has detected the data format of this bike and enabled &quot;Virtufit Etappe 2.0 Bike&quot; in the settings. QZ must be restarted to read the bike data.</source>
-        <translation>QZ ha detectat el format de dades d’aquesta bicicleta i ha activat «Bicicleta Virtufit Etappe 2.0» a la configuració. Cal reiniciar QZ per llegir les dades de la bicicleta.</translation>
-    </message>
-    <message>
         <source>FTMS bike found, restart the app to apply the change!</source>
         <translation>S’ha trobat una bicicleta FTMS. Reinicia l’aplicació per aplicar el canvi!</translation>
     </message>
@@ -5672,14 +5668,6 @@ reinicia l’aplicació.</translation>
 Do you want to do it now?</source>
         <translation>Per aplicar els canvis, cal reiniciar l’aplicació.
 Vols fer-ho ara?</translation>
-    </message>
-    <message>
-        <source>QZ has detected the data format of this bike. Enable &quot;Virtufit Etappe 2.0 Bike&quot;?</source>
-        <translation>QZ ha detectat el format de dades d’aquesta bicicleta. Vols activar «Bicicleta Virtufit Etappe 2.0»?</translation>
-    </message>
-    <message>
-        <source>Without it QZ uses the default settings, and the data or the resistance may be off.</source>
-        <translation>Sense aquesta opció, QZ utilitza la configuració per defecte, i les dades o la resistència poden no ser exactes.</translation>
     </message>
     <message>
         <source>Strava</source>
