@@ -118,6 +118,7 @@ const context = {
     window: window,
     document: {
         hidden: false,
+        documentElement: { offsetWidth: 1080 },
         addEventListener() {},
         getElementById(id) {
             if (!canvases[id])
