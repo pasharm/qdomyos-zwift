@@ -690,7 +690,7 @@ void fitplusbike::characteristicChanged(const QLowEnergyCharacteristic &characte
                 qDebug() << QStringLiteral("Virtufit Etappe data layout detected, setting enabled");
                 initRequest = true;
                 if (homeform::singleton())
-                    emit homeform::singleton()->virtufitLayoutEnabled();
+                    homeform::singleton()->virtufitLayoutFound();
             }
             return;
         }

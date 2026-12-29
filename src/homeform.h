@@ -899,6 +899,12 @@ class homeform : public QObject {
     // or until clearToasts(): for a driver that sends it at every try
     void setToastUntilTapped(const QString &value, const QString &series = QString());
     void clearToasts(const QString &series);
+    // fitplusbike turned Virtufit Etappe 2.0 Bike on by itself, and no restart is needed: the machine is known, so
+    // ftmsNoDataCheck() doesn't ask what it is while nobody pedals
+    void virtufitLayoutFound() {
+        m_virtufitLayoutFound = true;
+        emit virtufitLayoutEnabled();
+    }
     // a device changed a setting that only takes effect after a restart: say what changed and offer to restart now.
     // Once for each message: some drivers find the same thing at every write or at every connection
     void requestRestartToApply(QString message) {
@@ -1673,6 +1679,7 @@ public:
     QSet<QString> m_ftmsHintsClosed; // names: closed with Not now, the search would offer them again
     QTimer m_ftmsNoDataTimer;
     int m_ftmsNoDataSeconds = 0;
+    bool m_virtufitLayoutFound = false;
     bool m_ftmsHintHome = true;
     // a driver found the setting for the machine by itself, and it works after a restart: the messages already asked,
     // and with one of them nothing else to ask about the machine
