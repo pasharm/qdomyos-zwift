@@ -1513,6 +1513,8 @@ const QString QZSettings::default_tile_force_curve_average = QStringLiteral("las
 const QString QZSettings::tile_force_curve_goal = QStringLiteral("tile_force_curve_goal");
 const QString QZSettings::default_tile_force_curve_goal = QStringLiteral("arch");
 const QString QZSettings::tile_force_curve_peak = QStringLiteral("tile_force_curve_peak");
+const QString QZSettings::tile_gears_drawing = QStringLiteral("tile_gears_drawing");
+const QString QZSettings::default_tile_gears_drawing = QStringLiteral("cassette");
 
 QVariant allSettings[][2] = {
     {QZSettings::cryptoKeySettingsProfiles, QZSettings::default_cryptoKeySettingsProfiles},
@@ -2716,6 +2718,7 @@ QVariant allSettings[][2] = {
     {QZSettings::tile_force_curve_average, QZSettings::default_tile_force_curve_average},
     {QZSettings::tile_force_curve_goal, QZSettings::default_tile_force_curve_goal},
     {QZSettings::tile_force_curve_peak, QZSettings::default_tile_force_curve_peak},
+    {QZSettings::tile_gears_drawing, QZSettings::default_tile_gears_drawing},
 };
 
 // Keep the count in sync with the actual array entries when new settings are added.

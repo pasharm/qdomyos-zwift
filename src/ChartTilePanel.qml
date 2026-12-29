@@ -3,7 +3,7 @@ import QtQuick.Controls 2.5
 
 // Modern look, edit mode of the home page: the size and the chart of a tile at the bottom of the page, over the tiles.
 // The chart options are the ones of the tile settings (TileChartRows); a tap stores and shows them at once
-// (homeform::setTileCells, setTileAveragesShown, setTileChart), there is no OK. The page is not dimmed and stays usable:
+// (homeform::setTileCells, setTileAveragesShown, setGearsDrawing, setTileChart), there is no OK. The page is not dimmed and stays usable:
 // the tile changes in sight, a tap on another tile brings its options here
 Item {
     id: panel
@@ -29,6 +29,11 @@ Item {
     readonly property bool hasAverages: tile !== null && tile.averages.maximum !== undefined
     // The Force Curve tile of a rower has options of its own
     readonly property bool forceCurve: tile !== null && tile.chartMetric === "force_curve"
+    // The page has room for two cells side by side: with one column a tile of two is shown in one
+    property bool twoCells: true
+    // Two cells across, one down: the Gears tile has two drawings. Not with a table without teeth (wheelCircumference::gearsDrive)
+    readonly property bool hasDrawings: tile !== null && tile.identificator === "gears" && twoCells && tileColumns === 2 && tileRows === 1
+                                        && tile.drive.rings !== undefined
     signal closeRequested()
     signal sizeChosen(int columns, real rows)
 
@@ -36,6 +41,8 @@ Item {
     readonly property Item heading: titleText
 
     readonly property string sizeCaption: qsTr("Size")
+    //: The picture of the gears on the Gears tile: "Cassette" (the sprockets from behind) or "Chain" (side view)
+    readonly property string drawingCaption: qsTr("Drawing")
     readonly property string styleCaption: qsTranslate("settings-tiles", "Chart style:")
     readonly property string minutesCaption: qsTranslate("settings-tiles", "Minutes shown (all chart tiles):")
     readonly property string averageCaption: qsTranslate("settings-tiles", "Average:")
@@ -264,6 +271,32 @@ Item {
                     Accessible.checkable: true
                     Accessible.checked: checked
                     Accessible.onPressAction: { toggle(); clicked() }
+                }
+                Text {
+                    visible: panel.hasDrawings
+                    width: parent.width
+                    topPadding: 12
+                    text: panel.drawingCaption
+                    color: window.ui.textMuted
+                    font.pixelSize: window.ui.fontLabelLarge
+                    font.weight: Font.Medium
+                    wrapMode: Text.WordWrap
+                    Accessible.ignored: true
+                }
+                Row {
+                    visible: panel.hasDrawings
+                    spacing: 8
+                    Repeater {
+                        model: [{ drawing: "cassette", text: qsTr("Cassette") }, { drawing: "chain", text: qsTr("Chain") }]
+                        GearsDrawingCard {
+                            width: (sizes.width - 8) / 2
+                            drawing: modelData.drawing
+                            text: modelData.text
+                            caption: panel.drawingCaption
+                            selected: panel.tile !== null && panel.tile.drawing === drawing
+                            onChosen: rootItem.setGearsDrawing(drawing)
+                        }
+                    }
                 }
             }
             // The lines of the Force Curve tile of a rower (homeform::setForceCurveOption)

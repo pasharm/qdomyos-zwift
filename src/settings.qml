@@ -3304,6 +3304,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
             property string tile_force_curve_average: "last5"
             property string tile_force_curve_goal: "arch"
             property int tile_force_curve_peak: 45
+            property string tile_gears_drawing: "cassette"
 
         }
 
