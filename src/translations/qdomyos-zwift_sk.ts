@@ -5098,7 +5098,7 @@ Nasledujúce otázky prispôsobia QZ vášmu zariadeniu a cieľom.</translation>
     </message>
     <message>
         <source>Press Start to go on.</source>
-        <translation>Pokračujte stlačením „Štart“.</translation>
+        <translation>Pokračujte stlačením tlačidla Štart.</translation>
     </message>
     <message>
         <source>The workout continues once the equipment is connected.</source>

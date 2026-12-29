@@ -5082,7 +5082,7 @@ The following questions will customize QZ for your equipment and goals.</source>
     </message>
     <message>
         <source>Press Start to go on.</source>
-        <translation>Натиснете „Старт“, за да продължите.</translation>
+        <translation>Натиснете Старт, за да продължите.</translation>
     </message>
     <message>
         <source>The workout continues once the equipment is connected.</source>

@@ -5089,12 +5089,12 @@ Toliau pateikti klausimai pritaikys QZ prie jūsų treniruoklio ir tikslų.</tra
     </message>
     <message>
         <source>Training program: step %1 of %2.</source>
-        <translation>Treniruočių programa: žingsnis %1 iš %2.</translation>
+        <translation>Treniruočių programa: %1 žingsnis iš %2.</translation>
     </message>
     <message>
         <source>Training program: step %1 of %2, %3.</source>
         <extracomment>%3: the targets of the step, e.g. 12.0 km/h, 2.0%</extracomment>
-        <translation>Treniruočių programa: žingsnis %1 iš %2, %3.</translation>
+        <translation>Treniruočių programa: %1 žingsnis iš %2, %3.</translation>
     </message>
     <message>
         <source>Press Start to go on.</source>

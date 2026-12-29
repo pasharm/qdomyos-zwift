@@ -5089,16 +5089,16 @@ Tālākie jautājumi palīdzēs pielāgot QZ jūsu aprīkojumam un mērķiem.</t
     </message>
     <message>
         <source>Training program: step %1 of %2.</source>
-        <translation>Treniņu programma: solis %1 no %2.</translation>
+        <translation>Treniņu programma: %1. solis no %2.</translation>
     </message>
     <message>
         <source>Training program: step %1 of %2, %3.</source>
         <extracomment>%3: the targets of the step, e.g. 12.0 km/h, 2.0%</extracomment>
-        <translation>Treniņu programma: solis %1 no %2, %3.</translation>
+        <translation>Treniņu programma: %1. solis no %2, %3.</translation>
     </message>
     <message>
         <source>Press Start to go on.</source>
-        <translation>Lai turpinātu, nospiediet „Sākt”.</translation>
+        <translation>Nospiediet „Sākt”, lai turpinātu.</translation>
     </message>
     <message>
         <source>The workout continues once the equipment is connected.</source>
