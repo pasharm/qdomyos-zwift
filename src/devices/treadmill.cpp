@@ -585,7 +585,8 @@ treadmill::CadenceMismatch treadmill::cadenceMismatch(double speed, double caden
 treadmill::CadenceMismatch treadmill::checkCadenceAgainstSpeed() {
     const CadenceMismatch mismatch = cadenceMismatch(Speed.value(), Cadence.value());
     // The setting changes only the RSC cadence: for the other sources it would not help
-    const bool fixable = cadenceFromRsc() && ((mismatch == HalfCadence && !cadenceDoubled()) ||
+    // Without the machine its last speed says nothing about the cadence of the sensor
+    const bool fixable = recordsSpeed() && cadenceFromRsc() && ((mismatch == HalfCadence && !cadenceDoubled()) ||
                                               (mismatch == DoubleCadence && cadenceDoubled()));
     if (!fixable) {
         m_cadenceMismatchSeconds = 0;

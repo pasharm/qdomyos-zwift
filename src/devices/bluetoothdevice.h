@@ -197,6 +197,9 @@ class bluetoothdevice : public QObject {
      * @brief connectionLost True from ConnectionLost to ConnectionBack: the metrics are the last ones received.
      */
     bool connectionLost() const { return m_connectionLost; }
+    // The machine was connected and is not now, from the first second and in a pause too: its speed is an old one.
+    // Never true for a driver without its own connected()
+    bool connectionMissing() { return m_wasConnected && !connected(); }
 
     /**
      * @brief setLiveSensors Tells which metrics come from a sensor that is connected on its own: they are recorded
