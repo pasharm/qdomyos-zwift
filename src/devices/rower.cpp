@@ -77,6 +77,12 @@ metric rower::lastRequestedCadence() { return RequestedCadence; }
 metric rower::lastRequestedPower() { return RequestedPower; }
 metric rower::currentResistance() { return Resistance; }
 metric rower::currentStrokesCount() { return StrokesCount; }
+
+void rower::holdCounters(bool on) {
+    bluetoothdevice::holdCounters(on);
+    StrokesCount.hold(on && !liveCadence());
+}
+
 metric rower::currentStrokesLength() { return StrokesLength; }
 metric rower::currentStrokesRatio() { return StrokesRatio; }
 // A guide, not a norm: the coaches do not agree with each other. 1:2.5 at 18-20 strokes a minute, 1:2 at 22-24,

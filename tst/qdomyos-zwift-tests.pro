@@ -125,6 +125,7 @@ SOURCES += \
         Devices/TestHeartZoneCounters.cpp \
         Devices/TestComputrainerInclination.cpp \
         Devices/TestPausePower.cpp \
+        Devices/TestConnectionLost.cpp \
         Devices/TestWattKgAfterStop.cpp \
         Devices/TestRowerWorkoutCounters.cpp \
         Devices/TestForceCurve.cpp \
