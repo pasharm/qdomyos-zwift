@@ -736,6 +736,9 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                 // The page is a focus scope that already holds the focus: forcing it again
                 // changes nothing, so the field gives it up and the scope takes it back
                 item.focus = false
+                // a SpinBox gives the focus back to its text: it goes from the SpinBox too, which then takes what was typed
+                if (item.parent && item.parent.contentItem === item)
+                    item.parent.focus = false
                 Qt.inputMethod.hide()
             }
         }

@@ -21,7 +21,21 @@ ColumnLayout {
     readonly property int down: store[keys + "gear_down_cadence"]
     readonly property int up: store[keys + "gear_up_cadence"]
 
+    // A number typed in a field, with a comma or a point; anything else keeps the number the field had
+    function typed(text, was) {
+        var digits = text.split("%").join("").split(",").join(".").trim()
+        var number = Number(digits)
+        return digits === "" || isNaN(number) ? was : number
+    }
+    // The field with the keyboard
+    property Item editing: null
+    // What was typed belongs to the profile that is left
+    function takeTyped() {
+        if (editing)
+            editing.focus = false
+    }
     function choose(profile) {
+        takeTyped()
         store.automatic_virtual_shifting_profile = profile
         shown = Qt.binding(function () { return inUse })
     }
@@ -29,6 +43,7 @@ ColumnLayout {
     function showSetting(key) {
         if (key.indexOf("_gear_") < 0)
             return
+        takeTyped()
         shown = key.indexOf("_climb_") > 0 ? 1 : key.indexOf("_sprint_") > 0 ? 2 : 0
     }
 
@@ -290,9 +305,27 @@ ColumnLayout {
                             from: 0
                             to: Math.max(number.time ? 600 : 250, saved)
                             stepSize: number.time ? 5 : 1
+                            editable: true
+                            // typed() reads the text; IntValidator would refuse the tenths
+                            validator: null
+                            inputMethodHints: Qt.ImhFormattedNumbersOnly
+                            // SpinBox takes typed text at Enter and when it loses the focus. - and + would count from the number
+                            // before the typing, and a page that is left would forget it
+                            up.onPressedChanged: if (up.pressed) focus = false
+                            down.onPressedChanged: if (down.pressed) focus = false
+                            onVisibleChanged: if (!visible) focus = false
+                            onActiveFocusChanged: {
+                                if (activeFocus)
+                                    card.editing = this
+                                else if (card.editing === this)
+                                    card.editing = null
+                            }
                             value: saved
                             textFromValue: function (value, locale) {
                                 return number.time ? Number(value / 10).toLocaleString(locale, "f", 1) : String(value)
+                            }
+                            valueFromText: function (text) {
+                                return number.time ? Math.round(card.typed(text, value / 10) * 10) : Math.round(card.typed(text, value))
                             }
                             onValueModified: {
                                 if (number.time)

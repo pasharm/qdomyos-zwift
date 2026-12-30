@@ -26,6 +26,12 @@ ColumnLayout {
         "": qsTr("Limits of your own.")
     })
 
+    // A number typed in a field, with a comma or a point; anything else keeps the number the field had
+    function typed(text, was) {
+        var digits = text.split("%").join("").split(",").join(".").trim()
+        var number = Number(digits)
+        return digits === "" || isNaN(number) ? was : number
+    }
     function rangeText(zone) {
         var range = HeartZones.beats(zones.limits, zones.maximum, zone)
         if (zone === 1)
@@ -90,8 +96,18 @@ ColumnLayout {
                     // the limits of the fields of the classic look; no threshold is 0
                     from: number.what === "age" ? 1 : number.what === "maximum" ? 100 : number.what === "resting" ? 20 : 0
                     to: number.what === "age" ? 120 : number.what === "resting" ? 200 : 250
+                    editable: true
+                    // typed() reads the text; IntValidator would refuse a digit after the dash
+                    validator: null
+                    inputMethodHints: Qt.ImhDigitsOnly
+                    // SpinBox takes typed text at Enter and when it loses the focus. - and + would count from the number
+                    // before the typing, and a page that is left would forget it
+                    up.onPressedChanged: if (up.pressed) focus = false
+                    down.onPressedChanged: if (down.pressed) focus = false
+                    onVisibleChanged: if (!visible) focus = false
                     value: number.saved
                     textFromValue: function (value) { return number.what === "threshold" && value === 0 ? "–" : String(value) }
+                    valueFromText: function (text) { return Math.round(card.typed(text.split("–").join(""), value)) }
                     onValueModified: {
                         var entered = value
                         if (number.what === "age")
@@ -100,7 +116,7 @@ ColumnLayout {
                             card.zones.setMaximum(entered)
                         else if (number.what === "resting")
                             card.store.heart_rate_resting = entered
-                        else if (card.store.heart_rate_threshold === 0)
+                        else if (card.store.heart_rate_threshold === 0 && entered === 1)
                             // the first tap: about where the threshold of most riders is, not 1
                             card.store.heart_rate_threshold = Math.round(0.9 * card.zones.maximum)
                         else
@@ -299,10 +315,20 @@ ColumnLayout {
                     from: 10
                     to: 1000
                     stepSize: 10
+                    editable: true
+                    // typed() reads the text; IntValidator would refuse the per cent sign and the tenths
+                    validator: null
+                    inputMethodHints: Qt.ImhFormattedNumbersOnly
+                    // SpinBox takes typed text at Enter and when it loses the focus. - and + would count from the number
+                    // before the typing, and a page that is left would forget it
+                    up.onPressedChanged: if (up.pressed) focus = false
+                    down.onPressedChanged: if (down.pressed) focus = false
+                    onVisibleChanged: if (!visible) focus = false
                     value: zoneRow.zone < 5 ? Math.round(card.zones.limits[index] * 10) : 1000
                     textFromValue: function (value, locale) {
                         return Number(value / 10).toLocaleString(locale, "f", value % 10 === 0 ? 0 : 1) + " %"
                     }
+                    valueFromText: function (text) { return Math.round(card.typed(text, value / 10) * 10) }
                     onValueModified: {
                         var list = card.zones.limits.slice()
                         list[zoneRow.zone - 1] = value / 10
