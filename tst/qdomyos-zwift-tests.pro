@@ -11,6 +11,11 @@ CONFIG += console c++17
 CONFIG -= app_bundle
 CONFIG += thread
 CONFIG += androidextras
+# As in src/qdomyos-zwift.pri: the library is built in debug there and uses QtHttpServer, the tests link with it
+mingw {
+    CONFIG += debug
+    qtHaveModule(httpserver): QT += httpserver
+}
 
 # As in src/qdomyos-zwift.pri: the tests of the web server are skipped without it
 qtHaveModule(httpserver): DEFINES += Q_HTTPSERVER
