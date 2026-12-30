@@ -3953,6 +3953,14 @@ class QZSettings {
     static constexpr int default_heart_rate_threshold = 0;
 
     /**
+     * @brief The kind of machine the settings pages show the settings for: "bike", "treadmill", "rower", "elliptical" or
+     * "all", and after a slash the kind of the machine used last when it was chosen; empty: the kind of the machine used
+     * last (MachineFilter.qml)
+     */
+    static const QString settings_machine;
+    static const QString default_settings_machine;
+
+    /**
      * @brief Write the QSettings values using the constants from this namespace.
      * @param showDefaults Optionally indicates if the default should be shown with the key.
      */

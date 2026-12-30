@@ -205,6 +205,11 @@
         <file>HeartZonesCard.qml</file>
         <file>HeartZonesModel.qml</file>
         <file>AutoShiftCard.qml</file>
+        <file>UiDashedFrame.qml</file>
+        <file>MachineTypes.js</file>
+        <file>MachineFilter.qml</file>
+        <file>MachineChips.qml</file>
+        <file>MachineOthersRow.qml</file>
         <file>ChartFooterInnerJS.qml</file>
         <file>ChartFooterInnerNoJS.qml</file>
         <file>inner_templates/chartjs/dochartliveheart.js</file>

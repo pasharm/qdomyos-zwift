@@ -3,6 +3,7 @@ import QtQml 2.15
 import QtQuick.Layouts 1.3
 import QtQuick.Controls 2.15
 import QtQuick.Controls.Material 2.0
+import "MachineTypes.js" as MachineTypes
 
 ScrollView {
     // Modern look: the rows Body Large, as on the settings page (T-593)
@@ -41,6 +42,19 @@ ScrollView {
     // for all the settings pages, so a page no longer writes back an old copy of what another
     // page changed
     property var settings
+
+    // The tiles of one kind of machine. Told to the cards here, not in each of them: which tile is for which machine
+    // stands in one list (MachineTypes.js)
+    readonly property var machineFilter: MachineFilter { settings: settingsTilesPane.settings }
+    Component.onCompleted: {
+        var kids = tilesColumn.children
+        for (var i = 0; i < kids.length; i++) {
+            if (kids[i].linkedBoolSetting === undefined || kids[i].machines === undefined)
+                continue
+            kids[i].machines = MachineTypes.tiles[kids[i].linkedBoolSetting] || ""
+            kids[i].machineFilter = machineFilter
+        }
+    }
 
     // The chart of a tile (TileChartRows): the stored styles and their labels
     readonly property string chartStyleLabel: qsTr("Chart style:")
@@ -86,6 +100,8 @@ ScrollView {
                 bottomPadding: 8
             }
         }
+
+        MachineChips { filter: settingsTilesPane.machineFilter }
 
         NewPageElement {
             id: labelShortcutsSettings
@@ -6250,5 +6266,7 @@ ScrollView {
                 }
             }
         }
+
+        MachineOthersRow { filter: settingsTilesPane.machineFilter }
     }
 }

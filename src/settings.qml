@@ -93,6 +93,8 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
         property var pendingReveal: null
         // The search (text and "Changed") a result was opened from: back returns to it
         property var searchReturn: null
+        // Which machine the sections are shown for
+        readonly property var machineFilter: MachineFilter { settings: settings }
         // Modern look: the search bar stays on top of the page; once it has scrolled off the top
         // the toolbar shows its search button, which brings the bar back (main.qml). The bottom of
         // the drawn box of the field, not of the row or of the field item: both end with an empty
@@ -371,6 +373,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
             var container = page.contentItem
             var switchedOff = null
             var opened = []
+            var allMachines = false
             for (var i = 0; i < chain.length; i++) {
                 var wanted = qsTranslate(context, chain[i])
                 var english = chain[i]
@@ -383,6 +386,11 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                 console.log("QZ-NAV search chain[" + i + "] " + english + " -> " + (section ? "found open=" + section.isOpen + " visible=" + section.visible : "NOT FOUND"))
                 if (!section)
                     break
+                // Of another machine than the page shows: hidden, the setting could not be found on it
+                if (section.otherMachine) {
+                    page.machineFilter.everything = true
+                    allMachines = true
+                }
                 // A section that is a switched-off setting itself (Wahoo direct connect): opened
                 // by force it showed its switch as on. It is lit instead, to be turned on first
                 if (section.linkedBoolSetting && !section.isOpen) {
@@ -425,6 +433,8 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
             if (!target && searchReturn && findItem(container, named)) {
                 for (var k = 0; k < opened.length; k++)
                     opened[k].isOpen = false
+                if (allMachines)
+                    page.machineFilter.everything = false
                 if (kept.viaPush)
                     stackView.pop()
                 else if (searchReturn)
@@ -894,7 +904,8 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
             for (var key in settings) {
                 // The look applies at once: a change of it alone does not bring up the reminder
                 // to save the profile
-                if (isUiOption(key))
+                // Neither does the machine the pages show the settings for: it changes nothing else
+                if (isUiOption(key) || key === "settings_machine")
                     continue
                 var value = settings[key]
                 if (typeof value === "boolean" || typeof value === "number" || typeof value === "string")
@@ -3319,6 +3330,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
             property int tile_force_curve_peak: 45
             property string tile_gears_drawing: "cassette"
             property int heart_rate_threshold: 0
+            property string settings_machine: ""
 
         }
 
@@ -4161,6 +4173,8 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                 visible: !settingsSearchActive && !changedOnly
                 spacing: 0
                 Layout.fillWidth: true
+
+            MachineChips { filter: settingsPane.machineFilter }
 
             AccordionElement {
                 id: generalOptionsAccordion
@@ -5501,6 +5515,9 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                 id: bikeOptionsAccordion
                 title: qsTr("Bike Options")
                 iconName: "pedal_bike"
+                // Some of its settings are read for the rowers and the ellipticals too
+                machines: "bike rower elliptical"
+                machineFilter: settingsPane.machineFilter
                 indicatRectColor: Material.color(Material.Grey)
                 textColor: Material.color(Material.Grey)
                 color: Material.backgroundColor
@@ -14188,6 +14205,9 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                 id:treadmillAccordion
                 title: qsTr("Treadmill Options")
                 iconName: "directions_run"
+                // Some of its settings are read for the rowers and the ellipticals too
+                machines: "treadmill rower elliptical"
+                machineFilter: settingsPane.machineFilter
                 indicatRectColor: Material.color(Material.Grey)
                 textColor: Material.color(Material.Grey)
                 color: Material.backgroundColor
@@ -16758,6 +16778,8 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
             AccordionElement {
                 title: qsTr("Rower Options")
                 iconName: "rowing"
+                machines: "rower"
+                machineFilter: settingsPane.machineFilter
                 indicatRectColor: Material.color(Material.Grey)
                 textColor: Material.color(Material.Grey)
                 color: Material.backgroundColor
@@ -17025,6 +17047,8 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                 id: ellipticalAccordion
                 title: qsTr("Elliptical Options")
                 iconName: "nordic_walking"
+                machines: "elliptical"
+                machineFilter: settingsPane.machineFilter
                 indicatRectColor: Material.color(Material.Grey)
                 textColor: Material.color(Material.Grey)
                 color: Material.backgroundColor
@@ -22492,6 +22516,8 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                     }
                 }
             }
+
+            MachineOthersRow { filter: settingsPane.machineFilter }
             }
 
             // Modern: a content area taller than the rows (the long page just left for the
