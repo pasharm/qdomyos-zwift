@@ -86,6 +86,7 @@
 
 #if !defined(Q_OS_ANDROID) && !defined(Q_OS_IOS)
 #include "windowonscreen.h"
+#include <QScopeGuard>
 #include <QScreen>
 #include <QSharedPointer>
 #include <QWindow>
@@ -2964,6 +2965,13 @@ int main(int argc, char *argv[]) {
     bluetooth bl(logs, deviceName, noWriteResistance, noHeartService, pollDeviceTime, noConsole, testResistance,
                  bikeResistanceOffset,
                  bikeResistanceGain); // FIXED: clang-analyzer-cplusplus.NewDeleteLeaks - potential leak
+#if !defined(Q_OS_ANDROID) && !defined(Q_OS_IOS)
+    // Runs when main() returns: the window is gone by then with the QML engine, and restart() has started the new QZ
+    const auto finishMail = qScopeGuard([] {
+        if (homeform::singleton())
+            homeform::singleton()->finishMailOnQuit();
+    });
+#endif
 
     QString mqtt_host = settings.value(QZSettings::mqtt_host, QZSettings::default_mqtt_host).toString();
     int mqtt_port = settings.value(QZSettings::mqtt_port, QZSettings::default_mqtt_port).toInt();
