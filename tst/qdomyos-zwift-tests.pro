@@ -131,6 +131,7 @@ SOURCES += \
         Devices/TestComputrainerInclination.cpp \
         Devices/TestPausePower.cpp \
         Devices/TestConnectionLost.cpp \
+        Devices/TestOctaneElliptical.cpp \
         Devices/TestWattKgAfterStop.cpp \
         Devices/TestRowerWorkoutCounters.cpp \
         Devices/TestTargetZoneStart.cpp \
