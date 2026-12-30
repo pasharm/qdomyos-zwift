@@ -67,7 +67,8 @@ Flow {
             Accessible.name: (chips.caption !== "" ? chips.caption + " " : "") + chipText.text
             Accessible.checkable: true
             Accessible.checked: selected
-            Accessible.focusable: true
+            Accessible.focusable: !window.modalOpen
+            Accessible.ignored: window.modalOpen
             Accessible.onPressAction: chips.chosen(modelData)
         }
     }
