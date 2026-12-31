@@ -86,13 +86,21 @@ Page {
             // Room left at the ends of a pill beside its label: smaller in the 148 dp pair, so
             // "Продолжить" (ru) and the like fit there and the short variant is not needed
             readonly property int labelInset: paired ? 12 : 24
-            // A new set of buttons fades in and takes taps only once it is all there: the second
-            // tap of a double tap on Pause would otherwise land on Stop (or Resume) under the finger.
-            // 300 ms is the double tap time of Android; longer would only keep Stop waiting
+            // A new set of buttons fades in and ignores a tap that begins in its first 300 ms (the double
+            // tap time of Android): the second tap of a double tap on Pause would otherwise land on Stop
+            // (or Resume) under the finger. By the clock, not by the end of the fade: Qt 5.15 moves an
+            // animation 1/60 s a frame on Android, so on a 120 Hz screen it ends in half its duration
             readonly property int workoutState: rootItem.workoutStopped ? 2 : (rootItem.workoutPaused ? 1 : 0)
             property real shown: 1
-            readonly property bool ready: shown === 1
-            onWorkoutStateChanged: if (byState) appear.restart()
+            property double changedAt: 0
+            // The press under way counts; a change of the state under the finger (the machine paused by
+            // itself) takes it back: its release would act on the new button
+            property bool taken: false
+            function settled() {
+                var passed = Date.now() - changedAt
+                return passed < 0 || passed >= 300 // below 0: the clock was set back
+            }
+            onWorkoutStateChanged: if (byState) { taken = false; changedAt = Date.now(); appear.restart() }
             NumberAnimation {
                 id: appear
                 target: modernRow
@@ -165,8 +173,8 @@ Page {
                 width: !modernRow.byState ? 120 : (modernRow.paired ? 148 : 248)
                 height: 56
                 opacity: modernRow.shown
-                enabled: modernRow.ready
-                onClicked: start.clicked()
+                onPressed: modernRow.taken = modernRow.settled()
+                onClicked: if (modernRow.taken) start.clicked()
                 background: Rectangle {
                     radius: height / 2
                     // Steady green while stopped/paused ("Start"), accent while running ("Pause");
@@ -209,7 +217,7 @@ Page {
                 Accessible.name: rootItem.startText.split("\u009C")[0]
                 Accessible.description: qsTr("Start workout")
                 Accessible.focusable: true
-                Accessible.onPressAction: if (modernStart.enabled) start.clicked()
+                Accessible.onPressAction: if (modernRow.settled()) start.clicked()
             }
 
             // By the state only while paused, in the place of Lap: the reminder to end the workout
@@ -219,8 +227,8 @@ Page {
                 width: modernRow.byState ? 148 : 120
                 height: 56
                 opacity: modernRow.shown
-                enabled: modernRow.ready
-                onClicked: stop.clicked()
+                onPressed: modernRow.taken = modernRow.settled()
+                onClicked: if (modernRow.taken) stop.clicked()
                 // Outlined at any length of the workout: Resume stays the main button of the pair
                 background: UiFrame {
                     radius: height / 2
@@ -259,7 +267,7 @@ Page {
                 Accessible.name: rootItem.stopText
                 Accessible.description: qsTr("Stop workout")
                 Accessible.focusable: true
-                Accessible.onPressAction: if (modernStop.enabled) stop.clicked()
+                Accessible.onPressAction: if (modernRow.settled()) stop.clicked()
             }
 
             // By the state hidden while paused: Stop takes its place
@@ -268,9 +276,10 @@ Page {
                 visible: !modernRow.paired
                 width: 48
                 height: 56
-                enabled: rootItem.lap && modernRow.ready
+                enabled: rootItem.lap
                 opacity: (rootItem.lap ? 1 : 0.4) * modernRow.shown
-                onClicked: lap.clicked()
+                onPressed: modernRow.taken = modernRow.settled()
+                onClicked: if (modernRow.taken) lap.clicked()
                 background: Rectangle {
                     anchors.centerIn: parent
                     width: 48
@@ -291,7 +300,7 @@ Page {
                 Accessible.name: qsTr("Lap")
                 Accessible.description: qsTr("Record a new lap")
                 Accessible.focusable: true
-                Accessible.onPressAction: if (modernLap.enabled) lap.clicked()
+                Accessible.onPressAction: if (modernLap.enabled && modernRow.settled()) lap.clicked()
             }
         }
 
