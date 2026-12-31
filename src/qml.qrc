@@ -195,6 +195,11 @@
         <file>RouteTile.qml</file>
         <file>HeightTile.qml</file>
         <file>ZonesTile.qml</file>
+        <file>GoalTile.qml</file>
+        <file>GoalLine.qml</file>
+        <file>GoalRing.qml</file>
+        <file>GoalLookCard.qml</file>
+        <file>WorkoutGoalPopup.qml</file>
         <file>TileLayout.js</file>
         <file>TileAverages.qml</file>
         <file>TileColumns.qml</file>

@@ -152,6 +152,25 @@
         <source>Chain</source>
         <translation>Верига</translation>
     </message>
+    <message>
+        <source>Look</source>
+        <translation>Вид</translation>
+    </message>
+    <message>
+        <source>Left</source>
+        <extracomment>Look of the Goal tile: the large number is what is left of the distance or the time</extracomment>
+        <translation>Оставащо</translation>
+    </message>
+    <message>
+        <source>Done</source>
+        <extracomment>Look of the Goal tile: the large number is the distance or the time done so far, not &quot;finished&quot;</extracomment>
+        <translation>Изминато</translation>
+    </message>
+    <message>
+        <source>Ring</source>
+        <extracomment>Look of the Goal tile: a ring that fills up</extracomment>
+        <translation>Пръстен</translation>
+    </message>
 </context>
 <context>
     <name>ChartsEndWorkoutForm.ui</name>
@@ -1194,6 +1213,10 @@ Would you like to enable the required services?</source>
         <source>Turn the route</source>
         <extracomment>For a screen reader, on the Route tile: turns the line of the route so that it is larger</extracomment>
         <translation>Завъртане на маршрута</translation>
+    </message>
+    <message>
+        <source>Edit goal</source>
+        <translation>Промяна на целта</translation>
     </message>
 </context>
 <context>
@@ -4267,6 +4290,53 @@ The following questions will customize QZ for your equipment and goals.</source>
     </message>
 </context>
 <context>
+    <name>WorkoutGoalPopup</name>
+    <message>
+        <source>min</source>
+        <translation>мин</translation>
+    </message>
+    <message>
+        <source>Workout Goal</source>
+        <translation>Цел на тренировката</translation>
+    </message>
+    <message>
+        <source>Goal:</source>
+        <translation>Цел:</translation>
+    </message>
+    <message>
+        <source>Distance</source>
+        <translation>Разстояние</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>Време</translation>
+    </message>
+    <message>
+        <source>Decrease</source>
+        <translation>Намали</translation>
+    </message>
+    <message>
+        <source>Increase</source>
+        <translation>Увеличи</translation>
+    </message>
+    <message>
+        <source>The Goal tile shows how much is left. The goal does not stop the workout.</source>
+        <translation>Плочката „Цел“ показва колко остава. Целта не спира тренировката.</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Запази</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Отказ</translation>
+    </message>
+    <message>
+        <source>No goal</source>
+        <translation>Без цел</translation>
+    </message>
+</context>
+<context>
     <name>WorkoutModel</name>
     <message>
         <source>Let&apos;s create a streak!</source>
@@ -6148,6 +6218,55 @@ and restart QZ</source>
         <extracomment>For a screen reader, on the Elevation tile: how much of the climb of the route is still ahead, &quot;119 m of climb left&quot;</extracomment>
         <translation>остават %1 изкачване</translation>
     </message>
+    <message>
+        <source>%1 left</source>
+        <comment>goal of the workout</comment>
+        <extracomment>Goal tile: the unit under what is left of the goal, &quot;km left&quot;, or the number with it, &quot;6.4 km left&quot;</extracomment>
+        <translation>%1 остават</translation>
+    </message>
+    <message>
+        <source>Goal reached</source>
+        <extracomment>Goal tile: small line once the goal of the workout is behind</extracomment>
+        <translation>Целта е постигната</translation>
+    </message>
+    <message>
+        <source>left</source>
+        <extracomment>Goal tile: small line under the time that is left, &quot;12:30&quot; - &quot;left&quot;</extracomment>
+        <translation>остават</translation>
+    </message>
+    <message>
+        <source>%1 of %2</source>
+        <extracomment>Goal tile: what is done and the goal, &quot;13.6 of 20 km&quot;</extracomment>
+        <translation>%1 от %2</translation>
+    </message>
+    <message>
+        <source>about %1 min to go</source>
+        <extracomment>Goal tile: the time to the goal at the average speed so far</extracomment>
+        <translation>още около %1 мин</translation>
+    </message>
+    <message>
+        <source>%1 min</source>
+        <translation>%1 мин</translation>
+    </message>
+    <message>
+        <source>Goal: %1</source>
+        <extracomment>Tile title: the goal of the workout, &quot;Goal: 20 km&quot;, &quot;Goal: 30 min&quot;</extracomment>
+        <translation>Цел: %1</translation>
+    </message>
+    <message>
+        <source>%1% done</source>
+        <extracomment>Goal tile of the classic look, after what is left: &quot;km left - 68% done&quot;</extracomment>
+        <translation>%1% изпълнено</translation>
+    </message>
+    <message>
+        <source>Goal reached: %1</source>
+        <extracomment>Message, also spoken: the goal of the workout, &quot;Goal reached: 20 km&quot;</extracomment>
+        <translation>Целта е постигната: %1</translation>
+    </message>
+    <message>
+        <source>The goal is saved. Its tile appears once the equipment is connected.</source>
+        <translation>Целта е запазена. Плочката ѝ се появява, след като уредът се свърже.</translation>
+    </message>
 </context>
 <context>
     <name>main</name>
@@ -6766,6 +6885,10 @@ Open the permission screen?</source>
     <message>
         <source>Build %1 UTC</source>
         <translation>Компилация %1 UTC</translation>
+    </message>
+    <message>
+        <source>Workout Goal</source>
+        <translation>Цел на тренировката</translation>
     </message>
 </context>
 <context>
@@ -12278,6 +12401,14 @@ Default: A = -0.96, B = 1.33</source>
     <message>
         <source>The heights along the loaded GPX route: the part done, the place on it, the height there and the climb still ahead.</source>
         <translation>Височините по заредения GPX маршрут: изминатата част, мястото на него, височината там и оставащото изкачване.</translation>
+    </message>
+    <message>
+        <source>Workout Goal</source>
+        <translation>Цел на тренировката</translation>
+    </message>
+    <message>
+        <source>What is left of the goal of the workout, a distance or a time. Choose the goal with Workout Goal in the menu or with a tap on the tile.</source>
+        <translation>Колко остава до целта на тренировката – разстояние или време. Изберете целта от „Цел на тренировката“ в менюто или с докосване на плочката.</translation>
     </message>
 </context>
 <context>

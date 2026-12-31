@@ -152,6 +152,25 @@
         <source>Chain</source>
         <translation>Kæde</translation>
     </message>
+    <message>
+        <source>Look</source>
+        <translation>Udseende</translation>
+    </message>
+    <message>
+        <source>Left</source>
+        <extracomment>Look of the Goal tile: the large number is what is left of the distance or the time</extracomment>
+        <translation>Tilbage</translation>
+    </message>
+    <message>
+        <source>Done</source>
+        <extracomment>Look of the Goal tile: the large number is the distance or the time done so far, not &quot;finished&quot;</extracomment>
+        <translation>Gennemført</translation>
+    </message>
+    <message>
+        <source>Ring</source>
+        <extracomment>Look of the Goal tile: a ring that fills up</extracomment>
+        <translation>Ring</translation>
+    </message>
 </context>
 <context>
     <name>ChartsEndWorkoutForm.ui</name>
@@ -1194,6 +1213,10 @@ Vil du aktivere de nødvendige tjenester?</translation>
         <source>Turn the route</source>
         <extracomment>For a screen reader, on the Route tile: turns the line of the route so that it is larger</extracomment>
         <translation>Drej ruten</translation>
+    </message>
+    <message>
+        <source>Edit goal</source>
+        <translation>Rediger mål</translation>
     </message>
 </context>
 <context>
@@ -4271,6 +4294,53 @@ De følgende spørgsmål tilpasser QZ til dit udstyr og dine mål.</translation>
     </message>
 </context>
 <context>
+    <name>WorkoutGoalPopup</name>
+    <message>
+        <source>min</source>
+        <translation>min</translation>
+    </message>
+    <message>
+        <source>Workout Goal</source>
+        <translation>Træningsmål</translation>
+    </message>
+    <message>
+        <source>Goal:</source>
+        <translation>Mål:</translation>
+    </message>
+    <message>
+        <source>Distance</source>
+        <translation>Distance</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>Tid</translation>
+    </message>
+    <message>
+        <source>Decrease</source>
+        <translation>Sænk</translation>
+    </message>
+    <message>
+        <source>Increase</source>
+        <translation>Øg</translation>
+    </message>
+    <message>
+        <source>The Goal tile shows how much is left. The goal does not stop the workout.</source>
+        <translation>Feltet &quot;Mål&quot; viser, hvor meget der er tilbage. Målet stopper ikke træningen.</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Gem</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Annuller</translation>
+    </message>
+    <message>
+        <source>No goal</source>
+        <translation>Intet mål</translation>
+    </message>
+</context>
+<context>
     <name>WorkoutModel</name>
     <message>
         <source>Let&apos;s create a streak!</source>
@@ -6171,6 +6241,55 @@ og genstart QZ</translation>
         <extracomment>For a screen reader, on the Elevation tile: how much of the climb of the route is still ahead, &quot;119 m of climb left&quot;</extracomment>
         <translation>%1 stigning tilbage</translation>
     </message>
+    <message>
+        <source>%1 left</source>
+        <comment>goal of the workout</comment>
+        <extracomment>Goal tile: the unit under what is left of the goal, &quot;km left&quot;, or the number with it, &quot;6.4 km left&quot;</extracomment>
+        <translation>%1 tilbage</translation>
+    </message>
+    <message>
+        <source>Goal reached</source>
+        <extracomment>Goal tile: small line once the goal of the workout is behind</extracomment>
+        <translation>Målet er nået</translation>
+    </message>
+    <message>
+        <source>left</source>
+        <extracomment>Goal tile: small line under the time that is left, &quot;12:30&quot; - &quot;left&quot;</extracomment>
+        <translation>tilbage</translation>
+    </message>
+    <message>
+        <source>%1 of %2</source>
+        <extracomment>Goal tile: what is done and the goal, &quot;13.6 of 20 km&quot;</extracomment>
+        <translation>%1 af %2</translation>
+    </message>
+    <message>
+        <source>about %1 min to go</source>
+        <extracomment>Goal tile: the time to the goal at the average speed so far</extracomment>
+        <translation>ca. %1 min tilbage</translation>
+    </message>
+    <message>
+        <source>%1 min</source>
+        <translation>%1 min</translation>
+    </message>
+    <message>
+        <source>Goal: %1</source>
+        <extracomment>Tile title: the goal of the workout, &quot;Goal: 20 km&quot;, &quot;Goal: 30 min&quot;</extracomment>
+        <translation>Mål: %1</translation>
+    </message>
+    <message>
+        <source>%1% done</source>
+        <extracomment>Goal tile of the classic look, after what is left: &quot;km left - 68% done&quot;</extracomment>
+        <translation>%1 % gennemført</translation>
+    </message>
+    <message>
+        <source>Goal reached: %1</source>
+        <extracomment>Message, also spoken: the goal of the workout, &quot;Goal reached: 20 km&quot;</extracomment>
+        <translation>Målet er nået: %1</translation>
+    </message>
+    <message>
+        <source>The goal is saved. Its tile appears once the equipment is connected.</source>
+        <translation>Målet er gemt. Feltet vises, når udstyret er tilsluttet.</translation>
+    </message>
 </context>
 <context>
     <name>main</name>
@@ -6811,6 +6930,10 @@ Vil du åbne skærmen med tilladelsen?</translation>
     <message>
         <source>Build %1 UTC</source>
         <translation>Build %1 UTC</translation>
+    </message>
+    <message>
+        <source>Workout Goal</source>
+        <translation>Træningsmål</translation>
     </message>
 </context>
 <context>
@@ -12339,6 +12462,14 @@ Standard: A = -0.96, B = 1.33</translation>
     <message>
         <source>The heights along the loaded GPX route: the part done, the place on it, the height there and the climb still ahead.</source>
         <translation>Højderne langs den indlæste GPX-rute: den tilbagelagte del, stedet på ruten, højden dér og den resterende stigning.</translation>
+    </message>
+    <message>
+        <source>Workout Goal</source>
+        <translation>Træningsmål</translation>
+    </message>
+    <message>
+        <source>What is left of the goal of the workout, a distance or a time. Choose the goal with Workout Goal in the menu or with a tap on the tile.</source>
+        <translation>Hvor meget der er tilbage af træningens mål, en distance eller en tid. Vælg målet med &quot;Træningsmål&quot; i menuen eller med et tryk på feltet.</translation>
     </message>
 </context>
 <context>

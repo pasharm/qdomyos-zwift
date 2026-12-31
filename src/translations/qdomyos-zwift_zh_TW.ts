@@ -152,6 +152,25 @@
         <source>Chain</source>
         <translation>鏈條</translation>
     </message>
+    <message>
+        <source>Look</source>
+        <translation>樣式</translation>
+    </message>
+    <message>
+        <source>Left</source>
+        <extracomment>Look of the Goal tile: the large number is what is left of the distance or the time</extracomment>
+        <translation>剩餘</translation>
+    </message>
+    <message>
+        <source>Done</source>
+        <extracomment>Look of the Goal tile: the large number is the distance or the time done so far, not &quot;finished&quot;</extracomment>
+        <translation>已完成</translation>
+    </message>
+    <message>
+        <source>Ring</source>
+        <extracomment>Look of the Goal tile: a ring that fills up</extracomment>
+        <translation>圓環</translation>
+    </message>
 </context>
 <context>
     <name>ChartsEndWorkoutForm.ui</name>
@@ -1194,6 +1213,10 @@ Would you like to enable the required services?</source>
         <source>Turn the route</source>
         <extracomment>For a screen reader, on the Route tile: turns the line of the route so that it is larger</extracomment>
         <translation>旋轉路線</translation>
+    </message>
+    <message>
+        <source>Edit goal</source>
+        <translation>編輯目標</translation>
     </message>
 </context>
 <context>
@@ -4267,6 +4290,53 @@ The following questions will customize QZ for your equipment and goals.</source>
     </message>
 </context>
 <context>
+    <name>WorkoutGoalPopup</name>
+    <message>
+        <source>min</source>
+        <translation>分鐘</translation>
+    </message>
+    <message>
+        <source>Workout Goal</source>
+        <translation>訓練目標</translation>
+    </message>
+    <message>
+        <source>Goal:</source>
+        <translation>目標：</translation>
+    </message>
+    <message>
+        <source>Distance</source>
+        <translation>距離</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>時間</translation>
+    </message>
+    <message>
+        <source>Decrease</source>
+        <translation>減少</translation>
+    </message>
+    <message>
+        <source>Increase</source>
+        <translation>增加</translation>
+    </message>
+    <message>
+        <source>The Goal tile shows how much is left. The goal does not stop the workout.</source>
+        <translation>「目標」圖磚顯示剩餘量。達到目標不會停止訓練。</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>儲存</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>取消</translation>
+    </message>
+    <message>
+        <source>No goal</source>
+        <translation>無目標</translation>
+    </message>
+</context>
+<context>
     <name>WorkoutModel</name>
     <message>
         <source>Let&apos;s create a streak!</source>
@@ -6146,6 +6216,55 @@ and restart QZ</source>
         <extracomment>For a screen reader, on the Elevation tile: how much of the climb of the route is still ahead, &quot;119 m of climb left&quot;</extracomment>
         <translation>剩餘爬升 %1</translation>
     </message>
+    <message>
+        <source>%1 left</source>
+        <comment>goal of the workout</comment>
+        <extracomment>Goal tile: the unit under what is left of the goal, &quot;km left&quot;, or the number with it, &quot;6.4 km left&quot;</extracomment>
+        <translation>%1 剩餘</translation>
+    </message>
+    <message>
+        <source>Goal reached</source>
+        <extracomment>Goal tile: small line once the goal of the workout is behind</extracomment>
+        <translation>已達成目標</translation>
+    </message>
+    <message>
+        <source>left</source>
+        <extracomment>Goal tile: small line under the time that is left, &quot;12:30&quot; - &quot;left&quot;</extracomment>
+        <translation>剩餘</translation>
+    </message>
+    <message>
+        <source>%1 of %2</source>
+        <extracomment>Goal tile: what is done and the goal, &quot;13.6 of 20 km&quot;</extracomment>
+        <translation>%1 / %2</translation>
+    </message>
+    <message>
+        <source>about %1 min to go</source>
+        <extracomment>Goal tile: the time to the goal at the average speed so far</extracomment>
+        <translation>還需約 %1 分鐘</translation>
+    </message>
+    <message>
+        <source>%1 min</source>
+        <translation>%1 分鐘</translation>
+    </message>
+    <message>
+        <source>Goal: %1</source>
+        <extracomment>Tile title: the goal of the workout, &quot;Goal: 20 km&quot;, &quot;Goal: 30 min&quot;</extracomment>
+        <translation>目標：%1</translation>
+    </message>
+    <message>
+        <source>%1% done</source>
+        <extracomment>Goal tile of the classic look, after what is left: &quot;km left - 68% done&quot;</extracomment>
+        <translation>已完成 %1%</translation>
+    </message>
+    <message>
+        <source>Goal reached: %1</source>
+        <extracomment>Message, also spoken: the goal of the workout, &quot;Goal reached: 20 km&quot;</extracomment>
+        <translation>已達成目標：%1</translation>
+    </message>
+    <message>
+        <source>The goal is saved. Its tile appears once the equipment is connected.</source>
+        <translation>目標已儲存。裝置連線後會顯示其圖磚。</translation>
+    </message>
 </context>
 <context>
     <name>main</name>
@@ -6764,6 +6883,10 @@ Open the permission screen?</source>
     <message>
         <source>Build %1 UTC</source>
         <translation>組建版本 %1 UTC</translation>
+    </message>
+    <message>
+        <source>Workout Goal</source>
+        <translation>訓練目標</translation>
     </message>
 </context>
 <context>
@@ -12276,6 +12399,14 @@ Stryd 感測器請使用：A = -0.96, B = 1.33
     <message>
         <source>The heights along the loaded GPX route: the part done, the place on it, the height there and the climb still ahead.</source>
         <translation>已載入的 GPX 路線沿途的海拔：已完成的部分、目前位置、該處海拔和剩餘爬升。</translation>
+    </message>
+    <message>
+        <source>Workout Goal</source>
+        <translation>訓練目標</translation>
+    </message>
+    <message>
+        <source>What is left of the goal of the workout, a distance or a time. Choose the goal with Workout Goal in the menu or with a tap on the tile.</source>
+        <translation>距訓練目標的剩餘量，可以是距離或時間。透過選單中的「訓練目標」或點一下圖磚來選擇目標。</translation>
     </message>
 </context>
 <context>

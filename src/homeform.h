@@ -21,6 +21,7 @@
 #include "tracklap.h"
 #include "trainprogram.h"
 #include "workoutprofile.h"
+#include "workoutgoal.h"
 #include "workoutmodel.h"
 #include "workoutsnapshot.h"
 #include "fitbackupwriter.h"
@@ -363,7 +364,7 @@ class homeform : public QObject {
     static homeform *singleton() { return m_singleton; }
     // the end of main() on a PC
     void finishMailOnQuit();
-    bluetooth *bluetoothManager;
+    bluetooth *bluetoothManager = nullptr;
     QQmlApplicationEngine *getEngine() { return engine; }
 
     QByteArray currentPelotonImage();
@@ -1141,6 +1142,21 @@ class homeform : public QObject {
     // A short notice (UiNotice: "Saved!", "New lap started!") read by the screen reader, as TalkBack
     // reads a snackbar of Android; nothing with no screen reader on
     Q_INVOKABLE void announceNotice(const QString &text);
+    // The goal of the workout, workoutgoal.h. The Goal tile (GoalTile.qml): value, line, more and eta - its texts, part - 0 to 1,
+    // more once the goal is behind, reached, look - "left", "done" or "ring". workoutGoalChanged() says when to ask again
+    Q_INVOKABLE QVariantMap workoutGoal() const { return m_workoutGoal; }
+    // goal and done: seconds, or a distance in the unit shown. seconds: the time of the workout
+    static QVariantMap workoutGoalMap(const QString &type, double goal, double done, int seconds, const QString &unit,
+                                      const QString &look);
+    // For WorkoutGoalPopup.qml: on, type - "distance" or "time", distance in the unit shown, minutes, unit, distances and times
+    // to choose from
+    Q_INVOKABLE QVariantMap workoutGoalOptions() const;
+    // amount: minutes, or a distance in the unit shown. The tile comes on the page with it and goes with clearWorkoutGoal()
+    Q_INVOKABLE void setWorkoutGoal(const QString &type, double amount);
+    Q_INVOKABLE void clearWorkoutGoal();
+    // from the options of the tile (ChartTilePanel.qml): stored and shown at once
+    Q_INVOKABLE void setWorkoutGoalLook(const QString &look);
+    void updateWorkoutGoal();
     // Contextual support: check the actual link state, not merely whether an object exists.
     Q_INVOKABLE bool supportDeviceConnected() const;
     Q_INVOKABLE bool supportMetricsActive() const;
@@ -1220,7 +1236,7 @@ public:
     // and shown at once
     Q_INVOKABLE void setTileChart(QObject *tile, const QString &style, int minutes);
     static void storeTileChart(const QString &metric, const QString &style, int minutes);
-    // The setting tile_sizes, "watt:2x1,heart:2x2": the cells of one tile, 1 x 1 when it is not there, and the setting
+    // The setting tile_sizes, "watt:2x1,heart:2x2": the cells of one tile, 1 x 1 (Goal: 2 x 1) when it is not there, and the setting
     // with another size for that tile
     static QSizeF tileCells(const QString &sizes, const QString &name);
     static QString tileSizesWith(const QString &sizes, const QString &name, const QSizeF &cells);
@@ -1616,6 +1632,12 @@ public:
     QList<double> m_routeClimbs; // empty in a file without heights
     QVariantMap m_route;
     QVariantMap m_routePlace;
+    DataObject *workoutGoalTile;
+    QVariantMap m_workoutGoal;
+    QString m_goalText;
+    bool m_goalReached = false;
+    int m_goalSeconds = 0;
+    double m_goalDistance = 0; // km
     DataObject *mets;
     DataObject *targetMets;
     DataObject *steeringAngle;
@@ -2192,6 +2214,7 @@ public:
     void routeChanged();
     void routePlaceChanged();
     void heartZoneTimesChanged();
+    void workoutGoalChanged();
     void androidDocumentPicked(QString kind, QUrl localUrl);
     // setAppLanguage() applied a new language
     void appLanguageChanged();

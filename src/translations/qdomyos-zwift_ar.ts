@@ -152,6 +152,25 @@
         <source>Chain</source>
         <translation>السلسلة</translation>
     </message>
+    <message>
+        <source>Look</source>
+        <translation>الشكل</translation>
+    </message>
+    <message>
+        <source>Left</source>
+        <extracomment>Look of the Goal tile: the large number is what is left of the distance or the time</extracomment>
+        <translation>المتبقي</translation>
+    </message>
+    <message>
+        <source>Done</source>
+        <extracomment>Look of the Goal tile: the large number is the distance or the time done so far, not &quot;finished&quot;</extracomment>
+        <translation>المنجز</translation>
+    </message>
+    <message>
+        <source>Ring</source>
+        <extracomment>Look of the Goal tile: a ring that fills up</extracomment>
+        <translation>حلقة</translation>
+    </message>
 </context>
 <context>
     <name>ChartsEndWorkoutForm.ui</name>
@@ -1191,6 +1210,10 @@ Would you like to enable the required services?</source>
         <source>Turn the route</source>
         <extracomment>For a screen reader, on the Route tile: turns the line of the route so that it is larger</extracomment>
         <translation>تدوير المسار</translation>
+    </message>
+    <message>
+        <source>Edit goal</source>
+        <translation>تعديل الهدف</translation>
     </message>
 </context>
 <context>
@@ -4240,6 +4263,53 @@ The following questions will customize QZ for your equipment and goals.</source>
     </message>
 </context>
 <context>
+    <name>WorkoutGoalPopup</name>
+    <message>
+        <source>min</source>
+        <translation>دقيقة</translation>
+    </message>
+    <message>
+        <source>Workout Goal</source>
+        <translation>هدف التمرين</translation>
+    </message>
+    <message>
+        <source>Goal:</source>
+        <translation>الهدف:</translation>
+    </message>
+    <message>
+        <source>Distance</source>
+        <translation>المسافة</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>الوقت</translation>
+    </message>
+    <message>
+        <source>Decrease</source>
+        <translation>إنقاص</translation>
+    </message>
+    <message>
+        <source>Increase</source>
+        <translation>زيادة</translation>
+    </message>
+    <message>
+        <source>The Goal tile shows how much is left. The goal does not stop the workout.</source>
+        <translation>يعرض مربع «الهدف» المقدار المتبقي. الهدف لا يوقف التمرين.</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>حفظ</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>إلغاء</translation>
+    </message>
+    <message>
+        <source>No goal</source>
+        <translation>بلا هدف</translation>
+    </message>
+</context>
+<context>
     <name>WorkoutModel</name>
     <message>
         <source>Let&apos;s create a streak!</source>
@@ -6104,6 +6174,55 @@ and restart QZ</source>
         <extracomment>For a screen reader, on the Elevation tile: how much of the climb of the route is still ahead, &quot;119 m of climb left&quot;</extracomment>
         <translation>يتبقى صعود %1</translation>
     </message>
+    <message>
+        <source>%1 left</source>
+        <comment>goal of the workout</comment>
+        <extracomment>Goal tile: the unit under what is left of the goal, &quot;km left&quot;, or the number with it, &quot;6.4 km left&quot;</extracomment>
+        <translation>%1 متبقية</translation>
+    </message>
+    <message>
+        <source>Goal reached</source>
+        <extracomment>Goal tile: small line once the goal of the workout is behind</extracomment>
+        <translation>تم بلوغ الهدف</translation>
+    </message>
+    <message>
+        <source>left</source>
+        <extracomment>Goal tile: small line under the time that is left, &quot;12:30&quot; - &quot;left&quot;</extracomment>
+        <translation>متبقٍ</translation>
+    </message>
+    <message>
+        <source>%1 of %2</source>
+        <extracomment>Goal tile: what is done and the goal, &quot;13.6 of 20 km&quot;</extracomment>
+        <translation>%1 من %2</translation>
+    </message>
+    <message>
+        <source>about %1 min to go</source>
+        <extracomment>Goal tile: the time to the goal at the average speed so far</extracomment>
+        <translation>يتبقى نحو %1 دقيقة</translation>
+    </message>
+    <message>
+        <source>%1 min</source>
+        <translation>%1 دقيقة</translation>
+    </message>
+    <message>
+        <source>Goal: %1</source>
+        <extracomment>Tile title: the goal of the workout, &quot;Goal: 20 km&quot;, &quot;Goal: 30 min&quot;</extracomment>
+        <translation>الهدف: %1</translation>
+    </message>
+    <message>
+        <source>%1% done</source>
+        <extracomment>Goal tile of the classic look, after what is left: &quot;km left - 68% done&quot;</extracomment>
+        <translation>اكتمل %1%</translation>
+    </message>
+    <message>
+        <source>Goal reached: %1</source>
+        <extracomment>Message, also spoken: the goal of the workout, &quot;Goal reached: 20 km&quot;</extracomment>
+        <translation>تم بلوغ الهدف: %1</translation>
+    </message>
+    <message>
+        <source>The goal is saved. Its tile appears once the equipment is connected.</source>
+        <translation>تم حفظ الهدف. يظهر مربعه بعد توصيل الجهاز.</translation>
+    </message>
 </context>
 <context>
     <name>main</name>
@@ -6686,6 +6805,10 @@ Open the permission screen?</source>
     <message>
         <source>Build %1 UTC</source>
         <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Workout Goal</source>
+        <translation>هدف التمرين</translation>
     </message>
 </context>
 <context>
@@ -12139,6 +12262,14 @@ Default: A = -0.96, B = 1.33</source>
     <message>
         <source>The heights along the loaded GPX route: the part done, the place on it, the height there and the climb still ahead.</source>
         <translation>الارتفاعات على طول مسار GPX المحمّل: الجزء المقطوع والموضع عليه والارتفاع هناك والصعود المتبقي.</translation>
+    </message>
+    <message>
+        <source>Workout Goal</source>
+        <translation>هدف التمرين</translation>
+    </message>
+    <message>
+        <source>What is left of the goal of the workout, a distance or a time. Choose the goal with Workout Goal in the menu or with a tap on the tile.</source>
+        <translation>ما تبقى من هدف التمرين: مسافة أو وقت. اختر الهدف من «هدف التمرين» في القائمة أو بالنقر على المربع.</translation>
     </message>
 </context>
 <context>
