@@ -199,6 +199,14 @@ class homeform : public QObject {
     Q_PROPERTY(QString startIcon READ startIcon NOTIFY startIconChanged)
     Q_PROPERTY(QString startColor READ startColor NOTIFY startColorChanged)
     Q_PROPERTY(QString stopText READ stopText NOTIFY stopTextChanged)
+    // the state of the workout, for the buttons of the modern look; neither of them: stopped or not started
+    Q_PROPERTY(bool workoutRunning READ workoutRunning NOTIFY workoutStateChanged)
+    Q_PROPERTY(bool workoutPaused READ workoutPaused NOTIFY workoutStateChanged)
+    // the belt of a treadmill moves, whatever the workout does: Stop stays, as a driver may still stop it
+    // (stopWhenIdle())
+    Q_PROPERTY(bool beltMoving READ beltMoving NOTIFY workoutStateChanged)
+    // false until the first equipment connects, then true to the end, also when the connection is lost
+    Q_PROPERTY(bool workoutButtonsReady READ workoutButtonsReady NOTIFY workoutStateChanged)
     Q_PROPERTY(QString stopIcon READ stopIcon NOTIFY stopIconChanged)
     Q_PROPERTY(QString stopColor READ stopColor NOTIFY stopColorChanged)
     Q_PROPERTY(QStringList metrics READ metrics)
@@ -323,6 +331,8 @@ class homeform : public QObject {
 
   public:
     static homeform *singleton() { return m_singleton; }
+    // the end of main() on a PC
+    void finishMailOnQuit();
     bluetooth *bluetoothManager;
     QQmlApplicationEngine *getEngine() { return engine; }
 
@@ -394,6 +404,20 @@ class homeform : public QObject {
             bluetoothManager->reconnectHeartRateBelt(name);
         startWearHeart(name);
     }
+    // A tap on the cadence or step count tile: looks for the chosen cadence and power sensors (a footpod too)
+    Q_INVOKABLE void searchChosenSensors() {
+        if (bluetoothManager)
+            bluetoothManager->searchChosenSensors();
+    }
+    // These two tiles are buttons only with such a sensor chosen
+    Q_INVOKABLE bool cadenceOrPowerSensorChosen() const {
+        return bluetoothManager && bluetoothManager->searchesChosenSensors();
+    }
+    // The first data of a cadence or power sensor: a toast and a sound, the user may be walking already
+    void sensorConnected(const QString &text) {
+        setToastRequested(text);
+        emit sensorConnectedSoundRequested();
+    }
     QVariantList heartRateSensorSuggestions() const { return m_heartRateSensorSuggestions; }
     // The bar shows a sensor found by the search a tap started: the user asked, so no "Don't ask again"
     bool heartRateSensorOfferOnTap() const { return m_heartRateSensorOfferOnTap; }
@@ -456,6 +480,15 @@ class homeform : public QObject {
     // The target speed for the session record: always km/h, as the speed of the record and of a training program.
     // The T.Speed tile shows the same target rounded and, with miles, in mph. 0 for a device without a target speed
     static double targetSpeedKmh(bluetoothdevice *device);
+
+    // The Next Rows tile: the next step of the training program as a large value with a small line under it, and as
+    // one line for the floating window, which has no second line
+    struct NextStepTile {
+        QString value;
+        QString secondLine;
+        QString text;
+    };
+    static NextStepTile nextStepTile(const trainrow &next, const trainrow &following, double ftp, bool miles);
 
     Q_INVOKABLE void save_screenshot() {
 
@@ -789,6 +822,13 @@ class homeform : public QObject {
     QString startIcon();
     QString startColor();
     QString stopText();
+    bool workoutRunning() { return !paused && !stopped; }
+    // paused with stopped set ("Pause when App Starts" before the first start) is a stopped workout
+    bool workoutPaused() { return paused && !stopped && !nothingToResume(); }
+    bool workoutButtonsReady() { return m_workoutButtonsReady; }
+    bool beltMoving();
+    // a pause before any workout, see startText()
+    bool nothingToResume();
     QString stopIcon();
     QString stopColor();
     QString workoutStartDate() {
@@ -1488,6 +1528,7 @@ public:
     QPointer<bike> steeringButtonBike;
     DataObject *remaningTimeTrainingProgramCurrentRow;
     DataObject *nextRows;
+    QString nextStepText = QString(QChar(0x2013));
     DataObject *mets;
     DataObject *targetMets;
     DataObject *steeringAngle;
@@ -1628,6 +1669,7 @@ public:
     // set: info() is "<device> found" for this device, m_info is not used
     QString m_infoFoundDevice;
     bool m_labelHelp = true;
+    bool m_workoutButtonsReady = false;
     // last device found by the Bluetooth search, shown by bluetoothSearchStatus() until the equipment is connected
     QString lastFoundDevice;
     bool m_generalPopupVisible = false;
@@ -1813,6 +1855,8 @@ public:
 
     QList<QString> chartImagesFilenames;
     bool mailSent = false;
+    // the threads that send the email of a workout, null once they are done
+    QList<QPointer<QThread>> m_mailThreads;
     void removeOldWorkoutImages();
 
     bool m_autoresistance = true;
@@ -2065,6 +2109,7 @@ public:
     void startIconChanged(QString value);
     void startColorChanged(QString value);
     void stopTextChanged(QString value);
+    void workoutStateChanged();
     void stopIconChanged(QString value);
     void stopColorChanged(QString value);
     void infoChanged(QString value);
@@ -2139,7 +2184,10 @@ public:
     void stopRequestedChanged(bool value);
     // a new workout is about to clear the data of the stopped one, whoever starts it (QZ, the console, a web page)
     void newWorkoutStarting();
+    // QZ is closed on a PC: the pages are still there, and so is the machine
+    void quitting();
     void trainingProgramIntervalSoundRequested();
+    void sensorConnectedSoundRequested();
 
     void previewWorkoutPointsChanged(int value);
     void previewWorkoutDescriptionChanged(QString value);
