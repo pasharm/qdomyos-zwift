@@ -14,7 +14,7 @@ Canvas {
         var ctx = getContext("2d")
         ctx.reset()
         ctx.strokeStyle = stroke
-        ctx.lineWidth = 1.5
+        ctx.lineWidth = 1
         ctx.setLineDash([4, 3])
         ctx.beginPath()
         ctx.roundedRect(1, 1, width - 2, height - 2, radius, radius)
