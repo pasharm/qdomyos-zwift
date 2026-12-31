@@ -11042,8 +11042,8 @@ Výchozí: A = -0.96, B = 1.33</translation>
         <translation>Tlačítka podle stavu tréninku</translation>
     </message>
     <message>
-        <source>Modern interface: one wide Start button, while paused Resume and Stop. In any look the paused button says Resume. Off: Start/Pause and Stop side by side, and the paused button says Start.</source>
-        <translation>Moderní rozhraní: jedno široké tlačítko Start, při pauze Pokračovat a Stop. V každém vzhledu je na tlačítku při pauze Pokračovat. Vypnuto: Start/Pauza a Stop vedle sebe, na tlačítku je při pauze Start.</translation>
+        <source>Modern interface: one wide Start button, while paused Resume and Stop. Off: Start/Pause and Stop side by side.</source>
+        <translation>Moderní rozhraní: jedno široké tlačítko Start, při pauze Pokračovat a Stop. Vypnuto: Start/Pauza a Stop vedle sebe.</translation>
     </message>
     <message>
         <source>Appearance</source>

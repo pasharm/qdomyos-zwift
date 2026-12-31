@@ -5208,7 +5208,10 @@ The following questions will customize QZ for your equipment and goals.</source>
     </message>
     <message>
         <source>Resume</source>
-        <translation>Συνέχεια</translation>
+        <translation variants="yes">
+            <lengthvariant>Συνέχεια</lengthvariant>
+            <lengthvariant>Συνέχ.</lengthvariant>
+        </translation>
     </message>
     <message>
         <source>Rec.</source>
@@ -11147,8 +11150,8 @@ Default: A = -0.96, B = 1.33</source>
         <translation>Κουμπιά ανάλογα με την κατάσταση της προπόνησης</translation>
     </message>
     <message>
-        <source>Modern interface: one wide Start button, while paused Resume and Stop. In any look the paused button says Resume. Off: Start/Pause and Stop side by side, and the paused button says Start.</source>
-        <translation>Σύγχρονη διεπαφή: ένα πλατύ κουμπί Έναρξη και, σε παύση, Συνέχεια και Διακοπή. Σε κάθε εμφάνιση, το κουμπί σε παύση γράφει Συνέχεια. Απενεργοποιημένο: Έναρξη/Παύση και Διακοπή το ένα δίπλα στο άλλο, και το κουμπί σε παύση γράφει Έναρξη.</translation>
+        <source>Modern interface: one wide Start button, while paused Resume and Stop. Off: Start/Pause and Stop side by side.</source>
+        <translation>Σύγχρονη διεπαφή: ένα πλατύ κουμπί Έναρξη και, σε παύση, Συνέχεια και Διακοπή. Απενεργοποιημένο: Έναρξη/Παύση και Διακοπή το ένα δίπλα στο άλλο.</translation>
     </message>
     <message>
         <source>Appearance</source>

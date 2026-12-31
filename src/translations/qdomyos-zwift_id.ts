@@ -5208,7 +5208,10 @@ Pertanyaan berikut akan menyesuaikan QZ dengan alat dan tujuan Anda.</translatio
     </message>
     <message>
         <source>Resume</source>
-        <translation>Lanjutkan</translation>
+        <translation variants="yes">
+            <lengthvariant>Lanjutkan</lengthvariant>
+            <lengthvariant>Lanjut</lengthvariant>
+        </translation>
     </message>
     <message>
         <source>Rec.</source>
@@ -11147,8 +11150,8 @@ Bawaan: A = -0.96, B = 1.33</translation>
         <translation>Tombol mengikuti status latihan</translation>
     </message>
     <message>
-        <source>Modern interface: one wide Start button, while paused Resume and Stop. In any look the paused button says Resume. Off: Start/Pause and Stop side by side, and the paused button says Start.</source>
-        <translation>Antarmuka modern: satu tombol lebar Mulai; saat dijeda, Lanjutkan dan Hentikan. Di tampilan apa pun, tombol saat dijeda bertuliskan Lanjutkan. Nonaktif: Mulai/Jeda dan Hentikan berdampingan, dan tombol saat dijeda bertuliskan Mulai.</translation>
+        <source>Modern interface: one wide Start button, while paused Resume and Stop. Off: Start/Pause and Stop side by side.</source>
+        <translation>Antarmuka modern: satu tombol lebar Mulai; saat dijeda, Lanjutkan dan Hentikan. Nonaktif: Mulai/Jeda dan Hentikan berdampingan.</translation>
     </message>
     <message>
         <source>Appearance</source>

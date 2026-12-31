@@ -11042,8 +11042,8 @@ Standaard: A = -0.96, B = 1.33</translation>
         <translation>Knoppen volgens de trainingsstatus</translation>
     </message>
     <message>
-        <source>Modern interface: one wide Start button, while paused Resume and Stop. In any look the paused button says Resume. Off: Start/Pause and Stop side by side, and the paused button says Start.</source>
-        <translation>Moderne interface: één brede knop Start, tijdens de pauze Hervatten en Stop. In elke weergave staat er tijdens de pauze Hervatten op de knop. Uit: Start/Pauze en Stop naast elkaar, en tijdens de pauze staat er Start op de knop.</translation>
+        <source>Modern interface: one wide Start button, while paused Resume and Stop. Off: Start/Pause and Stop side by side.</source>
+        <translation>Moderne interface: één brede knop Start, tijdens de pauze Hervatten en Stop. Uit: Start/Pauze en Stop naast elkaar.</translation>
     </message>
     <message>
         <source>Appearance</source>

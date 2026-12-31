@@ -9635,8 +9635,8 @@ Please enter it below:</source>
         <translation>ワークアウトの状態に応じたボタン</translation>
     </message>
     <message>
-        <source>Modern interface: one wide Start button, while paused Resume and Stop. In any look the paused button says Resume. Off: Start/Pause and Stop side by side, and the paused button says Start.</source>
-        <translation>モダンインターフェース: 幅の広いスタートボタンを1つ表示し、一時停止中は再開とストップを表示します。どの表示でも、一時停止中のボタンは再開になります。オフ: スタート/一時停止とストップを並べて表示し、一時停止中のボタンはスタートになります。</translation>
+        <source>Modern interface: one wide Start button, while paused Resume and Stop. Off: Start/Pause and Stop side by side.</source>
+        <translation>モダンインターフェース: 幅の広いスタートボタンを1つ表示し、一時停止中は再開とストップを表示します。オフ: スタート/一時停止とストップを並べて表示します。</translation>
     </message>
     <message>
         <source>Appearance</source>

@@ -5292,6 +5292,7 @@ Nasledujúce otázky prispôsobia QZ vášmu zariadeniu a cieľom.</translation>
         <source>Resume</source>
         <translation variants="yes">
             <lengthvariant>Pokračovať</lengthvariant>
+            <lengthvariant>Ďalej</lengthvariant>
         </translation>
     </message>
     <message>
@@ -9477,8 +9478,8 @@ Zadajte ho nižšie:</translation>
         <translation>Tlačidlá podľa stavu tréningu</translation>
     </message>
     <message>
-        <source>Modern interface: one wide Start button, while paused Resume and Stop. In any look the paused button says Resume. Off: Start/Pause and Stop side by side, and the paused button says Start.</source>
-        <translation>Moderné rozhranie: jedno široké tlačidlo „Štart“, počas pauzy „Pokračovať“ a „Stop“. V každom vzhľade má tlačidlo počas pauzy nápis „Pokračovať“. Vypnuté: „Štart/Pauza“ a „Stop“ vedľa seba a počas pauzy má tlačidlo nápis „Štart“.</translation>
+        <source>Modern interface: one wide Start button, while paused Resume and Stop. Off: Start/Pause and Stop side by side.</source>
+        <translation>Moderné rozhranie: jedno široké tlačidlo „Štart“, počas pauzy „Pokračovať“ a „Stop“. Vypnuté: „Štart/Pauza“ a „Stop“ vedľa seba.</translation>
     </message>
     <message>
         <source>Appearance</source>

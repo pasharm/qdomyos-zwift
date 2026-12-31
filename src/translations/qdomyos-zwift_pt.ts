@@ -5270,7 +5270,10 @@ Isso pode levar alguns instantes na primeira inicialização.</translation>
     </message>
     <message>
         <source>Resume</source>
-        <translation>Retomar</translation>
+        <translation variants="yes">
+            <lengthvariant>Retomar</lengthvariant>
+            <lengthvariant>Seguir</lengthvariant>
+        </translation>
     </message>
     <message>
         <source>offset </source>
@@ -8508,8 +8511,8 @@ Abrir o ecrã da autorização?</translation>
         <translation>Botões conforme o estado do treino</translation>
     </message>
     <message>
-        <source>Modern interface: one wide Start button, while paused Resume and Stop. In any look the paused button says Resume. Off: Start/Pause and Stop side by side, and the paused button says Start.</source>
-        <translation>Interface moderna: um botão largo Iniciar; em pausa, Retomar e Parar. Em qualquer aparência, o botão em pausa indica Retomar. Desligado: Iniciar/Pausar e Parar lado a lado, e o botão em pausa indica Iniciar.</translation>
+        <source>Modern interface: one wide Start button, while paused Resume and Stop. Off: Start/Pause and Stop side by side.</source>
+        <translation>Interface moderna: um botão largo Iniciar; em pausa, Retomar e Parar. Desligado: Iniciar/Pausar e Parar lado a lado.</translation>
     </message>
     <message>
         <source>Appearance</source>
