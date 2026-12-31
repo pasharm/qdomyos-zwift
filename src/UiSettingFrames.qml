@@ -35,6 +35,11 @@ Item {
     // A subheader inside a section ("Gear Controls", "Garmin Connect"): the room above it, as M3
     // keeps a new group of a list apart (T-641)
     readonly property int subheaderTop: 20
+    // The settings of other machines in this section (MachineRows.qml), null - none. A setting of another machine,
+    // brought up, has a dashed frame with the machine on top: the room for that line
+    property Item machineRows: null
+    readonly property int machineLine: Math.ceil(machineMetrics.height) + 2
+    FontMetrics { id: machineMetrics; font.pixelSize: window.ui.fontBodySmall }
     // The margins of the holder in the column of the section: the content inside the block and
     // inside the frames of its settings
     readonly property int insetLeft: !window.ui.modern ? 0
@@ -129,6 +134,11 @@ Item {
             return
         }
         var kids = content.children
+        var others = null
+        for (var m = 0; m < kids.length; m++)
+            if (kids[m].hiddenCount !== undefined)
+                others = kids[m]
+        machineRows = others
         var entries = []
         var cur = null
         for (var i = 0; i < kids.length; i++) {
@@ -139,7 +149,7 @@ Item {
             // A list (the profiles, the settings files) is not a setting: it fills its section
             // by its anchors, and layout margins of a frame moved it off its place
             if (!window.ui.modern || !c.visible || (c.height <= 0 && c.implicitHeight <= 0)
-                    || exclude.indexOf(c) >= 0 || c.contentY !== undefined)
+                    || exclude.indexOf(c) >= 0 || c.contentY !== undefined || c === others)
                 continue
             if (isSectionLike(c)) {
                 // Out to the edges of the frames around it
@@ -189,9 +199,10 @@ Item {
                 e.group.first.top += seen ? frameGap : 0
                 e.group.last.bottom += frameGap
             } else {
-                e.group.first.top += framePadV + (seen ? frameGap : 0)
+                var machines = others ? others.othersOf(e.group.first.item) : ""
+                e.group.first.top += framePadV + (seen ? frameGap : 0) + (machines !== "" ? machineLine : 0)
                 e.group.last.bottom += framePadV
-                list.push({ first: e.group.first.item, last: e.group.last.item })
+                list.push({ first: e.group.first.item, last: e.group.last.item, machines: machines })
             }
             seen = true
         }
@@ -206,6 +217,7 @@ Item {
         var same = list.length === itemFrames.length
         for (i = 0; same && i < list.length; i++)
             same = list[i].first === itemFrames[i].first && list[i].last === itemFrames[i].last
+                   && list[i].machines === itemFrames[i].machines
         if (!same)
             itemFrames = list
     }
@@ -323,14 +335,36 @@ Item {
         id: settingFrames
         model: frames.itemFrames
         UiFrame {
+            id: settingFrame
+            // Of another machine: "bike rower"
+            readonly property string machines: modelData.machines || ""
+            readonly property int line: machines !== "" ? frames.machineLine : 0
             z: -1
             x: -frames.framePadH
             width: (frames.holder ? frames.holder.width : 0) + 2 * frames.framePadH
-            y: modelData.first.y - frames.framePadV
-            height: modelData.last.y + modelData.last.height - modelData.first.y + 2 * frames.framePadV
+            y: modelData.first.y - frames.framePadV - line
+            height: modelData.last.y + modelData.last.height - modelData.first.y + 2 * frames.framePadV + line
             radius: 14
             stroke: window.ui.outline
-            strokeWidth: 1
+            strokeWidth: machines !== "" ? 0 : 1
+            Loader {
+                active: settingFrame.machines !== ""
+                anchors.fill: parent
+                sourceComponent: UiDashedFrame {
+                    radius: settingFrame.radius
+                    Text {
+                        x: frames.framePadH
+                        y: frames.framePadV
+                        width: parent.width - 2 * x
+                        elide: Text.ElideRight
+                        text: frames.machineRows ? frames.machineRows.filter.namesOf(settingFrame.machines) : ""
+                        font.pixelSize: window.ui.fontBodySmall
+                        color: window.ui.textMuted
+                        Accessible.role: Accessible.StaticText
+                        Accessible.name: text
+                    }
+                }
+            }
         }
     }
 }
