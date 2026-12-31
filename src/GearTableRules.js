@@ -29,13 +29,15 @@ function setName(list, cassette) {
     return cassette ? list[0] + "-" + list[list.length - 1] : list.slice().reverse().join("/")
 }
 
-// The teeth to choose from, and the ones already in the table when they are out of these limits
+// The teeth to choose from in rows of five, 10 to 14, 15 to 19: 0 is an empty place before the first number. From a smaller
+// and up to a larger number when the table has one
 function choices(cassette, list) {
-    var out = list.slice()
-    for (var i = cassette ? 9 : 20; i <= (cassette ? 52 : 62); i++)
-        if (out.indexOf(i) < 0)
-            out.push(i)
-    return out.sort(function (a, b) { return a - b })
+    var first = Math.min.apply(null, list.concat([cassette ? 9 : 20]))
+    var last = Math.max.apply(null, list.concat([cassette ? 52 : 62]))
+    var out = []
+    for (var i = first - first % 5; i <= last; i++)
+        out.push(i < first ? 0 : i)
+    return out
 }
 
 // The list with this number added or taken away; a full list takes no more

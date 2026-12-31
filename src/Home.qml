@@ -2879,8 +2879,9 @@ HomeForm {
                            : modernTile.buttonsBelow && modernTile.wide ? modernTile.betweenWidth
                            : modernCard.width - (editMode ? 2 * 38 * modernTile.badgeScale : 16 * modernTile.zoom)
                     height: modernTile.secondHeight * modernTile.zoom
+                    // the gears of the table; none out of it: a trainer can have more, and "18 of 12" is wrong
                     //: "4" is the gear in use, in large digits over this line: of 15
-                    text: modernTile.beside ? qsTr("of %1").arg(drive.count) + (modernTile.geared ? " · ×" + (drive.ring / drive.cog).toFixed(2) : "")
+                    text: modernTile.beside ? (modernTile.geared ? qsTr("of %1").arg(drive.count) + " · ×" + (drive.ring / drive.cog).toFixed(2) : "")
                                             : modernTile.line
                     color: window.ui.textMuted
                     horizontalAlignment: Text.AlignHCenter

@@ -48,11 +48,15 @@ TestCase {
 
     function test_choices() {
         var cogs = GearTableRules.choices(true, [])
-        compare(cogs[0], 9)
+        // rows of five from the round numbers, empty places before the first
+        compare(cogs.slice(0, 7), [0, 0, 0, 0, 9, 10, 11])
         compare(cogs[cogs.length - 1], 52)
-        // a number of the saved table is there to be taken away
-        compare(GearTableRules.choices(true, [8, 11, 60]).length, cogs.length + 2)
-        compare(GearTableRules.choices(true, [8, 11, 60])[0], 8)
+        compare(GearTableRules.choices(false, []).slice(0, 2), [20, 21])
+        // a number of the saved table is there to be taken away, in its own column
+        var wide = GearTableRules.choices(true, [8, 11, 60])
+        compare(wide.slice(0, 5), [0, 0, 0, 8, 9])
+        compare(wide[wide.length - 1], 60)
+        compare(wide[10], 15)
     }
 
     // Every usual set can be chosen, and gives a table that is recognized again

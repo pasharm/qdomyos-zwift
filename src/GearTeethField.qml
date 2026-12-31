@@ -175,20 +175,21 @@ ColumnLayout {
                     }
                     Grid {
                         id: grid
-                        // 48 for a finger, more with a larger text
-                        readonly property real least: 48 * Math.max(1, window.textScale)
                         width: parent.width
-                        columns: Math.max(3, Math.min(8, Math.floor(width / least)))
+                        // each row starts with a round number: 10, 15, 20
+                        columns: 5
                         Repeater {
                             model: GearTableRules.choices(field.cassette, field.teeth)
                             Item {
                                 id: cell
                                 readonly property int value: modelData
+                                readonly property bool empty: modelData === 0
                                 readonly property bool on: picker.picked.indexOf(modelData) >= 0
                                 width: grid.width / grid.columns
                                 height: Math.max(48, cellText.implicitHeight + 16)
-                                enabled: on || !picker.full
-                                opacity: enabled ? 1 : 0.5
+                                enabled: !empty && (on || !picker.full)
+                                // not "visible": a Grid would close the empty place
+                                opacity: empty ? 0 : enabled ? 1 : 0.5
                                 function toggle() {
                                     picker.picked = GearTableRules.toggled(picker.picked, modelData, field.most)
                                 }
@@ -196,7 +197,8 @@ ColumnLayout {
                                 Accessible.name: modelData
                                 Accessible.checkable: true
                                 Accessible.checked: on
-                                Accessible.focusable: true
+                                Accessible.focusable: !empty
+                                Accessible.ignored: empty
                                 Accessible.onPressAction: if (enabled) toggle()
                                 Rectangle {
                                     anchors.fill: parent
