@@ -128,7 +128,12 @@ ColumnLayout {
         // iOS: VoiceOver sees only the open card, not the page under it, as the list of UiComboBox
         onAboutToShow: if (Qt.platform.os === "ios") rootItem.setAccessibilityModalPopup(picker, true)
         onClosed: if (Qt.platform.os === "ios") rootItem.setAccessibilityModalPopup(picker, false)
-        onOpened: body.contentY = 0
+        onOpened: {
+            body.contentY = 0
+            // VoiceOver took the element at the place of the pressed field, in the middle of the grid
+            if (Qt.platform.os === "ios")
+                rootItem.accessibilityFocus(title)
+        }
 
         contentItem: Item {
             Label {
