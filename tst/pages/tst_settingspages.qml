@@ -400,6 +400,19 @@ Item {
 
         // ---- the settings of other machines inside the sections (MachineRows.qml)
 
+        // Some of them by hand, one or two of a section: a mark that is lost or wrong shows here, not only in the page
+        readonly property var rowsOf: ({
+            "Rower Level:": "rower",
+            "Treadmill Level:": "treadmill",
+            "Zwift Treadmill Climb Portal": "treadmill elliptical",
+            "Virtual Gearing Profile": "bike",
+            "Treadmill Auto-adjust speed by power": "treadmill",
+            "Default Pace:": "treadmill rower",
+            "Bike Calories from Cycling Model": "bike",
+            "Strava Treadmill Tag": "treadmill",
+            "Zwift Inclination Offset:": "bike treadmill elliptical"
+        })
+
         function machineRows(item) { return find(item, function (it) { return it.hiddenCount !== undefined && it.marked !== undefined }) }
 
         // Every section with such settings, with every chip: a setting is on the page only when it is for the machine
@@ -417,10 +430,17 @@ Item {
                 wait(200)
             }
             var all = collect(page, function (it) { return it.hiddenCount !== undefined && it.marked !== undefined }, [])
+            // A section more or less: a new one, or one that lost its MachineRows
             compare(all.length, 17, "the sections with such settings")
+            function check(kind) {
+                for (var label in rowsOf)
+                    compare(shownRows(page, label).length,
+                            kind === "all" || rowsOf[label].split(" ").indexOf(kind) >= 0 ? 1 : 0, label + " for " + kind)
+            }
             var kinds = MachineTypes.kinds.concat(["all"])
             for (var k = 0; k < kinds.length; k++) {
                 page.machineFilter.choose(kinds[k])
+                check(kinds[k])
                 for (var i = 0; i < all.length; i++) {
                     var rows = all[i]
                     if (!rows.parent.visible)
