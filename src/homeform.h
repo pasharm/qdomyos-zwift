@@ -238,6 +238,9 @@ class homeform : public QObject {
     // one), the scale (highest), peak, numbers ([label, value]) and the options of the tile. See updateForceCurve()
     Q_PROPERTY(QVariantMap forceCurve READ forceCurve NOTIFY forceCurveChanged)
     Q_PROPERTY(bool workoutRunning READ workoutRunning NOTIFY workoutStateChanged)
+    // the belt of a treadmill moves, whatever the workout does: Stop stays, as a driver may still stop it
+    // (stopWhenIdle())
+    Q_PROPERTY(bool beltMoving READ beltMoving NOTIFY workoutStateChanged)
     // false until the first equipment has connected and update() has run with it once; never back to false:
     // a connection lost during a workout leaves the buttons, to pause and to save it
     Q_PROPERTY(bool workoutButtonsReady READ workoutButtonsReady NOTIFY workoutStateChanged)
@@ -875,6 +878,7 @@ class homeform : public QObject {
     bool workoutPaused() { return paused && !stopped && !nothingToResume(); }
     bool workoutRunning() { return !paused && !stopped; }
     bool workoutButtonsReady() { return m_workoutButtonsReady; }
+    bool beltMoving();
     bool nothingToResume();
     QString workoutStartDate() {
         if (!Session.isEmpty()) {

@@ -68,6 +68,8 @@ Page {
         // Modern controls. They forward to the classic buttons below, which Home.qml listens to.
         // The workout state picks them: one wide Start, while running Pause and Stop of the same size
         // (upstream kept them: ending a workout stays one tap), while paused Resume and Stop.
+        // While the belt of a treadmill moves with the workout stopped, Stop stays: homeform::Stop() then
+        // still asks the driver (stopWhenIdle(), YPOO for now).
         // The row is as wide in every state, so Bluetooth stays where it is. With ui_state_buttons
         // off (Experimental Features) Start/Pause, Stop and Lap are there in every state, as before.
         // Until the first equipment connects there is nothing to control: Bluetooth alone
@@ -83,20 +85,25 @@ Page {
             spacing: 8
 
             readonly property bool byState: window.ui.stateButtons
-            readonly property bool paired: byState && rootItem.workoutPaused
             // Not labelHelp: at the connection itself the state is not known yet, and Pause flashed before Start
             readonly property bool ready: typeof rootItem !== "undefined" && rootItem.workoutButtonsReady
-            readonly property bool running: rootItem.workoutRunning
+            // 0 running, 1 paused, 2 stopped, 3 stopped while the belt still moves. One binding on the values
+            // of homeform: from bindings on each other the handler below would see a state in between
+            readonly property int workoutState: !window.rootReady ? 2 : rootItem.workoutPaused ? 1
+                                                : rootItem.workoutRunning ? 0 : rootItem.beltMoving ? 3 : 2
+            readonly property bool paired: byState && workoutState === 1
+            readonly property bool moving: workoutState === 0 || workoutState === 3
+            property int lastState: 2
             // Room left at the ends of the first pill beside its label: smaller in the pair, for more of
             // the word at a larger text
             readonly property int labelInset: paired ? 12 : 24
             // A new set of buttons fades in and ignores a tap that begins in its first 300 ms (the double
             // tap time of Android): the second tap of a double tap on Pause would otherwise land on Stop
-            // (or Resume) under the finger. Both the clock and the fade: Qt 5.15 moves an animation 1/60 s
-            // a frame on Android, so at 120 frames a second it ends in half its duration; and a tap queued
+            // (or Resume) under the finger. Both the clock and the fade: Qt 5.15.0 moves an animation 1/60 s
+            // a frame on Android, so at 120 frames a second it ends in about half its duration (QTBUG-87136,
+            // fixed in 5.15.9 and 6.2.4); and a tap queued
             // while the thread was busy (Stop writes the FIT file) comes late by the clock, but the fade
             // stood still meanwhile
-            readonly property int workoutState: running ? 0 : (rootItem.workoutPaused ? 1 : 2)
             property real shown: 1
             property double quietUntil: 0
             // The press under way counts; a change of the state under the finger (the machine paused by
@@ -112,16 +119,22 @@ Page {
                 quietUntil = now + (left <= 1000 ? Math.max(left, quiet) : quiet)
                 appear.restart()
             }
-            // Longer when the workout starts: Stop comes under the right end of Start and Resume, and a second
-            // tap "it did not take the first" would end the workout
-            onWorkoutStateChanged: if (byState) arrive(running ? 600 : 300)
+            // Longer when Stop comes under the right end of Start and Resume: a second tap "it did not take
+            // the first" would end the workout. The longest when the belt has come to rest: the wide Start
+            // comes where Stop was, seconds after the tap
+            onWorkoutStateChanged: {
+                if (byState)
+                    arrive(workoutState === 2 && lastState === 3 ? 1000
+                                                                 : (workoutState === 0 || workoutState === 3 ? 600 : 300))
+                lastState = workoutState
+            }
             // Longer here: Pause comes where Bluetooth was, and a finger may be on its way to it
             onReadyChanged: if (ready) arrive(1000)
             NumberAnimation {
                 id: appear
                 target: modernRow
                 property: "shown"
-                from: 0
+                from: 0.01 // at 0 a screen reader does not see the buttons
                 to: 1
                 duration: 300
                 easing.type: Easing.OutCubic
@@ -188,7 +201,7 @@ Page {
                 id: modernStart
                 visible: modernRow.ready
                 // alone it takes the place of two buttons and the gap between them
-                width: !modernRow.byState || modernRow.running ? 120 : (modernRow.paired ? 180 : 248)
+                width: !modernRow.byState || modernRow.moving ? 120 : (modernRow.paired ? 180 : 248)
                 height: 56
                 opacity: modernRow.shown
                 onPressed: modernRow.taken = modernRow.settled()
@@ -242,7 +255,7 @@ Page {
             // end the workout
             AbstractButton {
                 id: modernStop
-                visible: modernRow.ready && (modernRow.running || modernRow.paired || !modernRow.byState)
+                visible: modernRow.ready && (modernRow.moving || modernRow.paired || !modernRow.byState)
                 width: modernRow.paired ? 116 : 120
                 height: 56
                 opacity: modernRow.shown
