@@ -83,8 +83,8 @@ Page {
 
             readonly property bool byState: window.ui.stateButtons
             readonly property bool paired: byState && rootItem.workoutPaused
-            // Room left at the ends of a pill beside its label: smaller in the 148 dp pair, so
-            // "Продолжить" (ru) and the like fit there and the short variant is not needed
+            // Room left at the ends of a pill beside its label: smaller in the pair (180 and 116 dp),
+            // so "Продолжить" (ru) and "Arrêter" (fr) fit there
             readonly property int labelInset: paired ? 12 : 24
             // A new set of buttons fades in and ignores a tap that begins in its first 300 ms (the double
             // tap time of Android): the second tap of a double tap on Pause would otherwise land on Stop
@@ -173,7 +173,7 @@ Page {
             AbstractButton {
                 id: modernStart
                 // alone it takes the place of two buttons and the gap between them
-                width: !modernRow.byState ? 120 : (modernRow.paired ? 148 : 248)
+                width: !modernRow.byState ? 120 : (modernRow.paired ? 180 : 248)
                 height: 56
                 opacity: modernRow.shown
                 onPressed: modernRow.taken = modernRow.settled()
@@ -227,12 +227,13 @@ Page {
             AbstractButton {
                 id: modernStop
                 visible: modernRow.paired || !modernRow.byState
-                width: modernRow.byState ? 148 : 120
+                width: modernRow.byState ? 116 : 120
                 height: 56
                 opacity: modernRow.shown
                 onPressed: modernRow.taken = modernRow.settled()
                 onClicked: if (modernRow.taken) stop.clicked()
-                // Outlined at any length of the workout: Resume stays the main button of the pair
+                // Narrower than Resume and outlined at any length of the workout: Resume stays the main
+                // button of the pair
                 background: UiFrame {
                     radius: height / 2
                     fill: modernStop.down ? window.ui.surfaceHighest : window.ui.surfaceHigh
@@ -252,16 +253,15 @@ Page {
                         }
                         Label {
                             anchors.verticalCenter: parent.verticalCenter
-                            // at most what the pill has left beside the icon, as on Start;
-                            // with the switch off the whole word, as before
-                            width: modernRow.byState ? Math.min(implicitWidth, modernStop.width - modernRow.labelInset - 24 - 6)
-                                                     : implicitWidth
-                            elide: Text.ElideRight
+                            // The whole word or, when a large text or a long translation does not fit
+                            // beside the icon, the icon alone; with the switch off the word, as before
+                            readonly property bool fits: !modernRow.byState
+                                                         || implicitWidth <= modernStop.width - modernRow.labelInset - 24 - 6
                             text: rootItem.stopText
                             color: window.ui.textMain
                             font.pixelSize: window.ui.fontBody
                             font.weight: Font.DemiBold
-                            visible: text !== ""
+                            visible: text !== "" && fits
                             Accessible.ignored: true
                         }
                     }
