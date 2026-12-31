@@ -11142,8 +11142,8 @@ Implicit: A = -0.96, B = 1.33</translation>
         <translation>Butoane după starea antrenamentului</translation>
     </message>
     <message>
-        <source>Modern interface: one wide Start or Pause button, while paused Resume and Stop. In any look the paused button says Resume. Off: Start/Pause and Stop side by side, and the paused button says Start.</source>
-        <translation>Interfața modernă: un singur buton lat „Pornește” sau „Pauză”, iar în pauză „Reia” și „Oprește”. În orice aspect, în pauză butonul afișează „Reia”. Dezactivat: „Pornește/Pauză” și „Oprește” alăturate, iar în pauză butonul afișează „Pornește”.</translation>
+        <source>Modern interface: one wide Start button, while paused Resume and Stop. In any look the paused button says Resume. Off: Start/Pause and Stop side by side, and the paused button says Start.</source>
+        <translation>Interfața modernă: un singur buton lat „Pornește”, iar în pauză „Reia” și „Oprește”. În orice aspect, în pauză butonul afișează „Reia”. Dezactivat: „Pornește/Pauză” și „Oprește” alăturate, iar în pauză butonul afișează „Pornește”.</translation>
     </message>
     <message>
         <source>Appearance</source>

@@ -8503,8 +8503,8 @@ Abrir o ecrã da autorização?</translation>
         <translation>Botões conforme o estado do treino</translation>
     </message>
     <message>
-        <source>Modern interface: one wide Start or Pause button, while paused Resume and Stop. In any look the paused button says Resume. Off: Start/Pause and Stop side by side, and the paused button says Start.</source>
-        <translation>Interface moderna: um botão largo Iniciar ou Pausar; em pausa, Retomar e Parar. Em qualquer aparência, o botão em pausa indica Retomar. Desligado: Iniciar/Pausar e Parar lado a lado, e o botão em pausa indica Iniciar.</translation>
+        <source>Modern interface: one wide Start button, while paused Resume and Stop. In any look the paused button says Resume. Off: Start/Pause and Stop side by side, and the paused button says Start.</source>
+        <translation>Interface moderna: um botão largo Iniciar; em pausa, Retomar e Parar. Em qualquer aparência, o botão em pausa indica Retomar. Desligado: Iniciar/Pausar e Parar lado a lado, e o botão em pausa indica Iniciar.</translation>
     </message>
     <message>
         <source>Appearance</source>

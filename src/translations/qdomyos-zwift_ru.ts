@@ -9541,8 +9541,8 @@ Please enter it below:</source>
         <translation>Кнопки по состоянию тренировки</translation>
     </message>
     <message>
-        <source>Modern interface: one wide Start or Pause button, while paused Resume and Stop. In any look the paused button says Resume. Off: Start/Pause and Stop side by side, and the paused button says Start.</source>
-        <translation>Новый интерфейс: одна широкая кнопка «Старт» или «Пауза», на паузе – «Продолжить» и «Стоп». В любом виде на паузе кнопка называется «Продолжить» или, если не влезает, «Далее». Выключено: «Старт/Пауза» и «Стоп» рядом, на паузе кнопка называется «Старт».</translation>
+        <source>Modern interface: one wide Start button, while paused Resume and Stop. In any look the paused button says Resume. Off: Start/Pause and Stop side by side, and the paused button says Start.</source>
+        <translation>Новый интерфейс: одна широкая кнопка «Старт», на паузе – «Продолжить» и «Стоп». В любом виде на паузе кнопка называется «Продолжить» или, если не влезает, «Далее». Выключено: «Старт/Пауза» и «Стоп» рядом, на паузе кнопка называется «Старт».</translation>
     </message>
     <message>
         <source>Appearance</source>

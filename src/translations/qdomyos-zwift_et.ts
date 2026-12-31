@@ -9472,8 +9472,8 @@ Sisestage see allpool:</translation>
         <translation>Nupud järgivad treeningu olekut</translation>
     </message>
     <message>
-        <source>Modern interface: one wide Start or Pause button, while paused Resume and Stop. In any look the paused button says Resume. Off: Start/Pause and Stop side by side, and the paused button says Start.</source>
-        <translation>Modernne liides: üks lai nupp „Alusta“ või „Paus“, pausi ajal „Jätka“ ja „Peata“. Mõlema välimuse korral on pausil oleva nupu nimi „Jätka“. Väljas: „Alusta/paus“ ja „Peata“ kõrvuti ning pausi ajal on nupu nimi „Alusta“.</translation>
+        <source>Modern interface: one wide Start button, while paused Resume and Stop. In any look the paused button says Resume. Off: Start/Pause and Stop side by side, and the paused button says Start.</source>
+        <translation>Modernne liides: üks lai nupp „Alusta“, pausi ajal „Jätka“ ja „Peata“. Mõlema välimuse korral on pausil oleva nupu nimi „Jätka“. Väljas: „Alusta/paus“ ja „Peata“ kõrvuti ning pausi ajal on nupu nimi „Alusta“.</translation>
     </message>
     <message>
         <source>Appearance</source>

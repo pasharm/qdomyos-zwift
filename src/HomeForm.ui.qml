@@ -66,8 +66,8 @@ Page {
         }
 
         // Modern controls. They forward to the classic buttons below, which Home.qml listens to.
-        // The workout state picks them: one wide Start or Pause, while paused Resume and Stop -
-        // stopping takes a pause first, so a running workout is not ended by a slip of the finger.
+        // The workout state picks them: one wide Start, while running Pause and Stop of the same size
+        // (upstream kept them: ending a workout stays one tap), while paused Resume and Stop.
         // The row is as wide in every state, so Bluetooth stays where it is. With ui_state_buttons
         // off (Experimental Features) Start/Pause, Stop and Lap are there in every state, as before.
         // Until the first equipment connects there is nothing to control: Bluetooth alone
@@ -86,8 +86,9 @@ Page {
             readonly property bool paired: byState && rootItem.workoutPaused
             // Not labelHelp: at the connection itself the state is not known yet, and Pause flashed before Start
             readonly property bool ready: typeof rootItem !== "undefined" && rootItem.workoutButtonsReady
-            // Room left at the ends of a pill beside its label: smaller in the pair (180 and 116 dp),
-            // so "Hentikan" (id) fits on Stop, and more of the words at a larger text
+            readonly property bool running: rootItem.workoutRunning
+            // Room left at the ends of the first pill beside its label: smaller in the pair, for more of
+            // the word at a larger text
             readonly property int labelInset: paired ? 12 : 24
             // A new set of buttons fades in and ignores a tap that begins in its first 300 ms (the double
             // tap time of Android): the second tap of a double tap on Pause would otherwise land on Stop
@@ -95,7 +96,7 @@ Page {
             // a frame on Android, so at 120 frames a second it ends in half its duration; and a tap queued
             // while the thread was busy (Stop writes the FIT file) comes late by the clock, but the fade
             // stood still meanwhile
-            readonly property int workoutState: rootItem.workoutStopped ? 2 : (rootItem.workoutPaused ? 1 : 0)
+            readonly property int workoutState: running ? 0 : (rootItem.workoutPaused ? 1 : 2)
             property real shown: 1
             property double quietUntil: 0
             // The press under way counts; a change of the state under the finger (the machine paused by
@@ -111,7 +112,9 @@ Page {
                 quietUntil = now + (left <= 1000 ? Math.max(left, quiet) : quiet)
                 appear.restart()
             }
-            onWorkoutStateChanged: if (byState) arrive(300)
+            // Longer when the workout starts: Stop comes under the right end of Start and Resume, and a second
+            // tap "it did not take the first" would end the workout
+            onWorkoutStateChanged: if (byState) arrive(running ? 600 : 300)
             // Longer here: Pause comes where Bluetooth was, and a finger may be on its way to it
             onReadyChanged: if (ready) arrive(1000)
             NumberAnimation {
@@ -185,7 +188,7 @@ Page {
                 id: modernStart
                 visible: modernRow.ready
                 // alone it takes the place of two buttons and the gap between them
-                width: !modernRow.byState ? 120 : (modernRow.paired ? 180 : 248)
+                width: !modernRow.byState || modernRow.running ? 120 : (modernRow.paired ? 180 : 248)
                 height: 56
                 opacity: modernRow.shown
                 onPressed: modernRow.taken = modernRow.settled()
@@ -235,11 +238,12 @@ Page {
                 Accessible.onPressAction: if (modernRow.settled()) start.clicked()
             }
 
-            // By the state only while paused, in the place of Lap: the reminder to end the workout
+            // By the state not before the workout; while paused also in the place of Lap: the reminder to
+            // end the workout
             AbstractButton {
                 id: modernStop
-                visible: modernRow.ready && (modernRow.paired || !modernRow.byState)
-                width: modernRow.byState ? 116 : 120
+                visible: modernRow.ready && (modernRow.running || modernRow.paired || !modernRow.byState)
+                width: modernRow.paired ? 116 : 120
                 height: 56
                 opacity: modernRow.shown
                 onPressed: modernRow.taken = modernRow.settled()
@@ -266,9 +270,10 @@ Page {
                         Label {
                             anchors.verticalCenter: parent.verticalCenter
                             // The whole word or, when a large text or a long translation does not fit
-                            // beside the icon, the icon alone; with the switch off the word, as before
+                            // beside the icon, the icon alone; with the switch off the word, as before.
+                            // 12 for both ends: "Hentikan" (id) fits at 116 dp
                             readonly property bool fits: !modernRow.byState
-                                                         || implicitWidth <= modernStop.width - modernRow.labelInset - 24 - 6
+                                                         || implicitWidth <= modernStop.width - 12 - 24 - 6
                             text: rootItem.stopText
                             color: window.ui.textMain
                             font.pixelSize: window.ui.fontBody

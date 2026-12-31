@@ -10989,8 +10989,8 @@ Standard: A = -0.96, B = 1.33</translation>
         <translation>Knappene følger treningsøkten</translation>
     </message>
     <message>
-        <source>Modern interface: one wide Start or Pause button, while paused Resume and Stop. In any look the paused button says Resume. Off: Start/Pause and Stop side by side, and the paused button says Start.</source>
-        <translation>Moderne grensesnitt: én bred knapp for Start eller Pause, og under pause Fortsett og Stopp. Uansett utseende står det Fortsett på knappen under pause. Av: Start/pause og Stopp side om side, og knappen viser Start under pause.</translation>
+        <source>Modern interface: one wide Start button, while paused Resume and Stop. In any look the paused button says Resume. Off: Start/Pause and Stop side by side, and the paused button says Start.</source>
+        <translation>Moderne grensesnitt: én bred knapp for Start, og under pause Fortsett og Stopp. Uansett utseende står det Fortsett på knappen under pause. Av: Start/pause og Stopp side om side, og knappen viser Start under pause.</translation>
     </message>
     <message>
         <source>Appearance</source>

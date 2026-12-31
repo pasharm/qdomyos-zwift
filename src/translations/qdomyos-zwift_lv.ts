@@ -9472,8 +9472,8 @@ Ievadiet to zemāk:</translation>
         <translation>Pogas atbilstoši treniņa stāvoklim</translation>
     </message>
     <message>
-        <source>Modern interface: one wide Start or Pause button, while paused Resume and Stop. In any look the paused button says Resume. Off: Start/Pause and Stop side by side, and the paused button says Start.</source>
-        <translation>Mūsdienīga saskarne: viena plata poga „Sākt” vai „Pauze”, pauzes laikā – „Atsākt” un „Apturēt”. Jebkurā izskatā pauzes laikā uz pogas ir rakstīts „Atsākt”. Izslēgts: „Sākt/pauze” un „Apturēt” blakus, un pauzes laikā uz pogas ir rakstīts „Sākt”.</translation>
+        <source>Modern interface: one wide Start button, while paused Resume and Stop. In any look the paused button says Resume. Off: Start/Pause and Stop side by side, and the paused button says Start.</source>
+        <translation>Mūsdienīga saskarne: viena plata poga „Sākt”, pauzes laikā – „Atsākt” un „Apturēt”. Jebkurā izskatā pauzes laikā uz pogas ir rakstīts „Atsākt”. Izslēgts: „Sākt/pauze” un „Apturēt” blakus, un pauzes laikā uz pogas ir rakstīts „Sākt”.</translation>
     </message>
     <message>
         <source>Appearance</source>

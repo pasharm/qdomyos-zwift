@@ -9453,8 +9453,8 @@ Bitte geben Sie ihn unten ein:</translation>
         <translation>Schaltflächen nach Trainingsstatus</translation>
     </message>
     <message>
-        <source>Modern interface: one wide Start or Pause button, while paused Resume and Stop. In any look the paused button says Resume. Off: Start/Pause and Stop side by side, and the paused button says Start.</source>
-        <translation>Moderne Oberfläche: eine breite Schaltfläche Start oder Pause, in der Pause Fortsetzen und Stopp. In jeder Ansicht steht in der Pause Fortsetzen auf der Schaltfläche. Aus: Start/Pause und Stopp nebeneinander, in der Pause steht Start auf der Schaltfläche.</translation>
+        <source>Modern interface: one wide Start button, while paused Resume and Stop. In any look the paused button says Resume. Off: Start/Pause and Stop side by side, and the paused button says Start.</source>
+        <translation>Moderne Oberfläche: eine breite Schaltfläche Start, in der Pause Fortsetzen und Stopp. In jeder Ansicht steht in der Pause Fortsetzen auf der Schaltfläche. Aus: Start/Pause und Stopp nebeneinander, in der Pause steht Start auf der Schaltfläche.</translation>
     </message>
     <message>
         <source>Appearance</source>

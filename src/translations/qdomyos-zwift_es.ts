@@ -9609,8 +9609,8 @@ Por favor, ingrésalo a continuación:</translation>
         <translation>Botones según el estado del entrenamiento</translation>
     </message>
     <message>
-        <source>Modern interface: one wide Start or Pause button, while paused Resume and Stop. In any look the paused button says Resume. Off: Start/Pause and Stop side by side, and the paused button says Start.</source>
-        <translation>Interfaz moderna: un botón ancho Empezar o Pausa; en pausa, Reanudar y Detener. En cualquier aspecto el botón dice Reanudar en pausa. Desactivado: Empezar/Pausa y Detener uno al lado del otro, y en pausa el botón dice Empezar.</translation>
+        <source>Modern interface: one wide Start button, while paused Resume and Stop. In any look the paused button says Resume. Off: Start/Pause and Stop side by side, and the paused button says Start.</source>
+        <translation>Interfaz moderna: un botón ancho Empezar; en pausa, Reanudar y Detener. En cualquier aspecto el botón dice Reanudar en pausa. Desactivado: Empezar/Pausa y Detener uno al lado del otro, y en pausa el botón dice Empezar.</translation>
     </message>
     <message>
         <source>Appearance</source>
