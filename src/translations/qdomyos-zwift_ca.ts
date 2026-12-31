@@ -10323,8 +10323,8 @@ Per defecte: A = -0.96, B = 1.33</translation>
         <translation>Botons segons l’estat de l’entrenament</translation>
     </message>
     <message>
-        <source>Modern interface: one wide Start or Pause button, while paused Resume and Stop. In any look the paused button says Resume. Off: Start/Pause and Stop side by side, and the paused button says Start.</source>
-        <translation>Interfície moderna: un sol botó ample Inicia o Pausa; en pausa, Reprèn i Atura. En qualsevol aspecte, el botó en pausa diu Reprèn. Desactivat: Inicia/Pausa i Atura un al costat de l’altre, i el botó en pausa diu Inicia.</translation>
+        <source>Modern interface: one wide Start button, while paused Resume and Stop. In any look the paused button says Resume. Off: Start/Pause and Stop side by side, and the paused button says Start.</source>
+        <translation>Interfície moderna: un sol botó ample Inicia; en pausa, Reprèn i Atura. En qualsevol aspecte, el botó en pausa diu Reprèn. Desactivat: Inicia/Pausa i Atura un al costat de l’altre, i el botó en pausa diu Inicia.</translation>
     </message>
     <message>
         <source>Appearance</source>

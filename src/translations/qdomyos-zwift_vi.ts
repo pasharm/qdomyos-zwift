@@ -10323,8 +10323,8 @@ Mặc định: A = -0.96, B = 1.33</translation>
         <translation>Nút theo trạng thái buổi tập</translation>
     </message>
     <message>
-        <source>Modern interface: one wide Start or Pause button, while paused Resume and Stop. In any look the paused button says Resume. Off: Start/Pause and Stop side by side, and the paused button says Start.</source>
-        <translation>Giao diện hiện đại: một nút Bắt đầu hoặc Tạm dừng rộng, khi tạm dừng là Tiếp tục và Dừng. Ở mọi giao diện, nút khi tạm dừng ghi Tiếp tục. Tắt: Bắt đầu/Tạm dừng và Dừng cạnh nhau, nút khi tạm dừng ghi Bắt đầu.</translation>
+        <source>Modern interface: one wide Start button, while paused Resume and Stop. In any look the paused button says Resume. Off: Start/Pause and Stop side by side, and the paused button says Start.</source>
+        <translation>Giao diện hiện đại: một nút Bắt đầu rộng, khi tạm dừng là Tiếp tục và Dừng. Ở mọi giao diện, nút khi tạm dừng ghi Tiếp tục. Tắt: Bắt đầu/Tạm dừng và Dừng cạnh nhau, nút khi tạm dừng ghi Bắt đầu.</translation>
     </message>
     <message>
         <source>Appearance</source>

@@ -202,10 +202,10 @@ class homeform : public QObject {
     Q_PROPERTY(QString stopText READ stopText NOTIFY stopTextChanged)
     Q_PROPERTY(QString stopIcon READ stopIcon NOTIFY stopIconChanged)
     Q_PROPERTY(QString stopColor READ stopColor NOTIFY stopColorChanged)
-    // The state of the workout, for the modern controls (one button while running or stopped, two
-    // while paused): QML tells it by these, not by the translated startText
+    // The state of the workout, for the modern controls: Pause and Stop while running, Resume and Stop while
+    // paused, Start in every other state. QML tells it by these, not by the translated startText
     Q_PROPERTY(bool workoutPaused READ workoutPaused NOTIFY workoutStateChanged)
-    Q_PROPERTY(bool workoutStopped READ workoutStopped NOTIFY workoutStateChanged)
+    Q_PROPERTY(bool workoutRunning READ workoutRunning NOTIFY workoutStateChanged)
     // false until the first equipment has connected and update() has run with it once; never back to false:
     // a connection lost during a workout leaves the buttons, to pause and to save it
     Q_PROPERTY(bool workoutButtonsReady READ workoutButtonsReady NOTIFY workoutStateChanged)
@@ -812,7 +812,7 @@ class homeform : public QObject {
     // next start resets the stats; a pause with nothing recorded yet (see startText) gets the
     // single Start button, not Resume and Stop
     bool workoutPaused() { return paused && !stopped && !nothingToResume(); }
-    bool workoutStopped() { return stopped; }
+    bool workoutRunning() { return !paused && !stopped; }
     bool workoutButtonsReady() { return m_workoutButtonsReady; }
     bool nothingToResume();
     QString workoutStartDate() {

@@ -8653,8 +8653,8 @@ Zadajte ho nižšie:</translation>
         <translation>Tlačidlá podľa stavu tréningu</translation>
     </message>
     <message>
-        <source>Modern interface: one wide Start or Pause button, while paused Resume and Stop. In any look the paused button says Resume. Off: Start/Pause and Stop side by side, and the paused button says Start.</source>
-        <translation>Moderné rozhranie: jedno široké tlačidlo „Štart“ alebo „Pauza“, počas pauzy „Pokračovať“ a „Stop“. V každom vzhľade má tlačidlo počas pauzy nápis „Pokračovať“. Vypnuté: „Štart/Pauza“ a „Stop“ vedľa seba a počas pauzy má tlačidlo nápis „Štart“.</translation>
+        <source>Modern interface: one wide Start button, while paused Resume and Stop. In any look the paused button says Resume. Off: Start/Pause and Stop side by side, and the paused button says Start.</source>
+        <translation>Moderné rozhranie: jedno široké tlačidlo „Štart“, počas pauzy „Pokračovať“ a „Stop“. V každom vzhľade má tlačidlo počas pauzy nápis „Pokračovať“. Vypnuté: „Štart/Pauza“ a „Stop“ vedľa seba a počas pauzy má tlačidlo nápis „Štart“.</translation>
     </message>
     <message>
         <source>Appearance</source>

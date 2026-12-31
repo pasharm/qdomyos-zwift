@@ -7772,8 +7772,8 @@ No: QZ turns on Without Wheel Diameter Protocol (Settings &gt; Bike Options &gt;
         <translation>按训练状态显示按钮</translation>
     </message>
     <message>
-        <source>Modern interface: one wide Start or Pause button, while paused Resume and Stop. In any look the paused button says Resume. Off: Start/Pause and Stop side by side, and the paused button says Start.</source>
-        <translation>现代界面：一个宽按钮显示开始或暂停，暂停时显示继续和停止。任何外观下，暂停时按钮都显示继续。关闭：开始/暂停和停止并排显示，暂停时按钮显示开始。</translation>
+        <source>Modern interface: one wide Start button, while paused Resume and Stop. In any look the paused button says Resume. Off: Start/Pause and Stop side by side, and the paused button says Start.</source>
+        <translation>现代界面：一个宽按钮显示开始，暂停时显示继续和停止。任何外观下，暂停时按钮都显示继续。关闭：开始/暂停和停止并排显示，暂停时按钮显示开始。</translation>
     </message>
     <message>
         <source>Appearance</source>

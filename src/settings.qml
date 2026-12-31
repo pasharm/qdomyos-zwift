@@ -20808,7 +20808,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                     }
 
                     Label {
-                        text: qsTr("Modern interface: one wide Start or Pause button, while paused Resume and Stop. In any look the paused button says Resume. Off: Start/Pause and Stop side by side, and the paused button says Start.")
+                        text: qsTr("Modern interface: one wide Start button, while paused Resume and Stop. In any look the paused button says Resume. Off: Start/Pause and Stop side by side, and the paused button says Start.")
                         font.bold: !window.ui.modern
                         font.italic: !window.ui.modern
                         font.pixelSize: window.fontHint

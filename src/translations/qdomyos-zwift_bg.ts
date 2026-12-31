@@ -8665,8 +8665,8 @@ IMPORTANT NOTES:
         <translation>Бутони според състоянието на тренировката</translation>
     </message>
     <message>
-        <source>Modern interface: one wide Start or Pause button, while paused Resume and Stop. In any look the paused button says Resume. Off: Start/Pause and Stop side by side, and the paused button says Start.</source>
-        <translation>Модерен интерфейс: един широк бутон „Старт“ или „Пауза“, а по време на пауза – „Продължи“ и „Стоп“. Във всеки облик по време на пауза бутонът е с надпис „Продължи“. Изключено: „Старт/пауза“ и „Стоп“ един до друг, а по време на пауза бутонът е с надпис „Старт“.</translation>
+        <source>Modern interface: one wide Start button, while paused Resume and Stop. In any look the paused button says Resume. Off: Start/Pause and Stop side by side, and the paused button says Start.</source>
+        <translation>Модерен интерфейс: един широк бутон „Старт“, а по време на пауза – „Продължи“ и „Стоп“. Във всеки облик по време на пауза бутонът е с надпис „Продължи“. Изключено: „Старт/пауза“ и „Стоп“ един до друг, а по време на пауза бутонът е с надпис „Старт“.</translation>
     </message>
     <message>
         <source>Appearance</source>

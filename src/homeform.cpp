@@ -9914,7 +9914,8 @@ QString homeform::startText() {
 
 bool homeform::nothingToResume() {
     bluetoothdevice *device = bluetoothManager ? bluetoothManager->device() : nullptr;
-    return device && device->elapsedTime() == QTime(0, 0, 0, 0);
+    // m_sessionHasData: equipment connected again during a pause counts from zero, but the workout goes on
+    return !m_sessionHasData && (!device || device->elapsedTime() == QTime(0, 0, 0, 0));
 }
 
 // The treadmill paused the workout by itself (autoPauseWhenSpeedIsZero). Only such a pause may end
@@ -10247,6 +10248,7 @@ void homeform::update() {
         emit startTextChanged(startText());
         emit startColorChanged(startColor());
         emit stopColorChanged(stopColor());
+        emit workoutStateChanged(); // with the label: nothingToResume() changes without a press
     }
 
     // nothing to offer any more: the heart rate came from elsewhere (a watch app, the machine), or meanwhile a sensor

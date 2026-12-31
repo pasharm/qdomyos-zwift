@@ -8790,8 +8790,8 @@ Veuillez le saisir ci-dessous :</translation>
         <translation>Boutons selon l&apos;état de l&apos;entraînement</translation>
     </message>
     <message>
-        <source>Modern interface: one wide Start or Pause button, while paused Resume and Stop. In any look the paused button says Resume. Off: Start/Pause and Stop side by side, and the paused button says Start.</source>
-        <translation>Interface moderne : un seul grand bouton Démarrer ou Pause ; en pause, Reprendre et Arrêter. Dans tous les affichages, le bouton indique Reprendre en pause. Désactivé : Démarrer/Pause et Arrêter côte à côte, et le bouton indique Démarrer en pause.</translation>
+        <source>Modern interface: one wide Start button, while paused Resume and Stop. In any look the paused button says Resume. Off: Start/Pause and Stop side by side, and the paused button says Start.</source>
+        <translation>Interface moderne : un seul grand bouton Démarrer ; en pause, Reprendre et Arrêter. Dans tous les affichages, le bouton indique Reprendre en pause. Désactivé : Démarrer/Pause et Arrêter côte à côte, et le bouton indique Démarrer en pause.</translation>
     </message>
     <message>
         <source>Appearance</source>
