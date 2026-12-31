@@ -905,6 +905,14 @@ Bạn có muốn bật các dịch vụ cần thiết không?</translation>
     </message>
 </context>
 <context>
+    <name>MachineRows</name>
+    <message>
+        <source>Hidden for other machines: %1 · Show</source>
+        <extracomment>The end of a settings section, a button: how many settings for other kinds of machine it hides</extracomment>
+        <translation>Đã ẩn cho các máy khác: %1 · Hiện</translation>
+    </message>
+</context>
+<context>
     <name>MainWindow</name>
     <message>
         <source>qDoymos-Zwift</source>

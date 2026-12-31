@@ -921,6 +921,14 @@ Czy chcesz włączyć wymagane usługi?</translation>
     </message>
 </context>
 <context>
+    <name>MachineRows</name>
+    <message>
+        <source>Hidden for other machines: %1 · Show</source>
+        <extracomment>The end of a settings section, a button: how many settings for other kinds of machine it hides</extracomment>
+        <translation>Ukryte dla innych urządzeń: %1 · Pokaż</translation>
+    </message>
+</context>
+<context>
     <name>MainWindow</name>
     <message>
         <source>qDoymos-Zwift</source>
