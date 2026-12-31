@@ -5435,7 +5435,7 @@ void homeform::setTileTargetShown(QObject *tile, bool shown) {
     updateTargetHints();
 }
 
-QVariantMap homeform::targetHintMap(targethint::State state, double missing, const QString &unit, const QString &target) {
+QVariantMap homeform::targetHintMap(targethint::State state, bool farOff, double missing, const QString &unit, const QString &target) {
     using targethint::State;
     if (state == State::None)
         return QVariantMap();
@@ -5454,6 +5454,7 @@ QVariantMap homeform::targetHintMap(targethint::State state, double missing, con
     }
     const bool low = state == State::Low;
     hint.insert(QStringLiteral("state"), low ? QStringLiteral("low") : QStringLiteral("high"));
+    hint.insert(QStringLiteral("far"), farOff);
     //: On a tile: how much is missing to the target of the training program, "29 W more", and how much is too much, "29 W less"
     const QString text = (low ? tr("%1 more") : tr("%1 less")).arg(amount);
     hint.insert(QStringLiteral("line"), (low ? up : down) + text);
@@ -5482,7 +5483,7 @@ void homeform::updateTargetHints() {
         const State now = stateOf(asked, value);
         // while another state waits the texts stay as they are
         if (tracker.next(asked, value) == now)
-            tile->setTargetHint(shown, targetHintMap(now, missing(asked, value), unit, text));
+            tile->setTargetHint(shown, targetHintMap(now, tracker.farOff(), missing(asked, value), unit, text));
     };
 
     // The unit of the cadence is in the name of its tile: rpm, spm or jpm, as the machine has it. Its tile drops the fraction
@@ -5505,8 +5506,10 @@ void homeform::updateTargetHints() {
         const auto from = [&](int i) { return zones.value(i).toMap().value(QStringLiteral("from")).toDouble(); };
         heartTarget.low = std::ceil(from(zone - 1));
         heartTarget.high = zone < zones.size() ? std::ceil(from(zone)) - 1 : 1000;
+        heartTarget.room = 3;
         heartText = QStringLiteral("Z%1").arg(zone);
     }
+    heartTarget.farBelow = false;
     show(heart, m_heartTarget, heartTarget, pulse, bpm, heartText);
 
     const bool cadenceRange = row.lower_cadence > 0 && row.upper_cadence > row.lower_cadence;

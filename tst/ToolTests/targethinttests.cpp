@@ -96,7 +96,7 @@ TEST(TargetHintTile, TheTextFitsTheValueOfEverySecond) {
     for (double value : {133., 161., 158., 133., 134., 133., 133., 150., 161., 162., 163., 164., 139., 140., 165.}) {
         const State state = tracker.next(target, value);
         const double missing = targethint::missing(target, value);
-        const QString spoken = homeform::targetHintMap(state, missing, w, QStringLiteral("150 W")).value(QStringLiteral("spoken")).toString();
+        const QString spoken = homeform::targetHintMap(state, tracker.farOff(), missing, w, QStringLiteral("150 W")).value(QStringLiteral("spoken")).toString();
         if (state == State::Low) {
             more++;
             EXPECT_LT(value, target.low);
@@ -114,16 +114,61 @@ TEST(TargetHintTile, TheTextFitsTheValueOfEverySecond) {
     EXPECT_EQ(2, less);
 }
 
+TEST(TargetHint, FarIsMoreThanTwoRoomsOut) {
+    const targethint::Target target = targethint::power(200); // 190 - 210, room 10
+    EXPECT_FALSE(targethint::isFar(target, 170));
+    EXPECT_TRUE(targethint::isFar(target, 169));
+    EXPECT_FALSE(targethint::isFar(target, 230));
+    EXPECT_TRUE(targethint::isFar(target, 231));
+    EXPECT_FALSE(targethint::isFar(target, std::nan("")));
+    EXPECT_FALSE(targethint::isFar(targethint::Target(), 100));
+    EXPECT_TRUE(targethint::isFar(targethint::cadence(80), 64));
+    EXPECT_FALSE(targethint::isFar(targethint::cadence(80), 65));
+    // the pulse under its target is on its way there
+    targethint::Target pulse = targethint::range(130, 140, 3);
+    pulse.farBelow = false;
+    EXPECT_FALSE(targethint::isFar(pulse, 90));
+    EXPECT_FALSE(targethint::isFar(pulse, 146));
+    EXPECT_TRUE(targethint::isFar(pulse, 147));
+}
+
+TEST(TargetHint, FarShowsAfterFiveSeconds) {
+    targethint::Tracker tracker;
+    const targethint::Target target = targethint::power(200);
+    for (int i = 0; i < 5; i++) {
+        EXPECT_EQ(State::Low, tracker.next(target, 100));
+        EXPECT_FALSE(tracker.farOff()) << i;
+    }
+    EXPECT_EQ(State::Low, tracker.next(target, 100));
+    EXPECT_TRUE(tracker.farOff());
+    // nearer and on target at once
+    EXPECT_EQ(State::Low, tracker.next(target, 180));
+    EXPECT_FALSE(tracker.farOff());
+    // another step begins anew
+    for (int i = 0; i < 6; i++)
+        tracker.next(target, 100);
+    EXPECT_TRUE(tracker.farOff());
+    EXPECT_EQ(State::Low, tracker.next(targethint::power(300), 100));
+    EXPECT_FALSE(tracker.farOff());
+    // never while the target is still shown as met
+    targethint::Tracker met;
+    met.next(target, 200);
+    for (int i = 0; i < 3; i++) {
+        EXPECT_EQ(State::On, met.next(target, 100));
+        EXPECT_FALSE(met.farOff()) << i;
+    }
+}
+
 TEST(TargetHintTile, Texts) {
-    const QVariantMap on = homeform::targetHintMap(State::On, 0, QStringLiteral("%1 W"), QStringLiteral("265 W"));
+    const QVariantMap on = homeform::targetHintMap(State::On, false, 0, QStringLiteral("%1 W"), QStringLiteral("265 W"));
     EXPECT_EQ(QStringLiteral("on"), on.value("state").toString());
     EXPECT_EQ(QStringLiteral("On target \u00b7 265 W"), on.value("line").toString());
     EXPECT_EQ(QStringLiteral("265 W"), on.value("maximum").toString());
-    const QVariantMap low = homeform::targetHintMap(State::Low, 28.6, QStringLiteral("%1 W"), QStringLiteral("265 W"));
+    const QVariantMap low = homeform::targetHintMap(State::Low, false, 28.6, QStringLiteral("%1 W"), QStringLiteral("265 W"));
     EXPECT_EQ(QStringLiteral("low"), low.value("state").toString());
     EXPECT_EQ(QStringLiteral("\u25b2 29 W more"), low.value("line").toString());
     EXPECT_EQ(QStringLiteral("29 W more"), low.value("spoken").toString());
-    const QVariantMap high = homeform::targetHintMap(State::High, 5, QStringLiteral("%1 bpm"), QStringLiteral("Z3"));
+    const QVariantMap high = homeform::targetHintMap(State::High, false, 5, QStringLiteral("%1 bpm"), QStringLiteral("Z3"));
     EXPECT_EQ(QStringLiteral("\u25bc 5 bpm less"), high.value("line").toString());
-    EXPECT_TRUE(homeform::targetHintMap(State::None, 5, QString(), QString()).isEmpty());
+    EXPECT_TRUE(homeform::targetHintMap(State::None, false, 5, QString(), QString()).isEmpty());
 }

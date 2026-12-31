@@ -2322,7 +2322,10 @@ HomeForm {
             Accessible.name: name + (largeButton ? "" : (": " + (workoutSpoken !== "" ? workoutSpoken : value))) + (hinted ? ", " + modelData.targetHint.spoken : "")
             // Whether the target of the training program is met, in the place of AVG and MAX (the modern look)
             readonly property bool hinted: window.ui.modern && tileRowsOf(modelData) >= 1 && modelData.targetHint.state !== undefined
-            readonly property bool targetMet: hinted && modelData.targetHint.state === "on"
+            // The line around the card: green on target, orange next to it, red far from it. The text below the value
+            // says how much is missing without the colour
+            readonly property color targetInk: !hinted ? "transparent" : modelData.targetHint.state === "on" ? window.ui.ok
+                                               : modelData.targetHint.far ? window.ui.targetFar : window.ui.targetNear
             readonly property var shownAverages: !hinted ? modelData.averages : {
                 averageLabel: modelData.targetHint.averageLabel, average: modelData.targetHint.average,
                 maximumLabel: modelData.targetHint.maximumLabel, maximum: modelData.targetHint.maximum,
@@ -2580,12 +2583,11 @@ HomeForm {
                     width: modernTile.width - 2 * modernTile.zoom
                     height: modernTile.height - 2 * modernTile.zoom
                     radius: 16 * modernTile.zoom
-                    // green on target; the colour of the zone stays that of the value
-                    fill: id1.targetMet ? Qt.tint(window.ui.surface, window.ui.alpha(window.ui.ok, 0.18)) : window.ui.surface
+                    fill: window.ui.surface
                     // the tile whose options are open
                     readonly property bool chosen: chartPanelTile !== null && modelData === chartPanelTile
-                    stroke: chosen ? window.ui.accent : window.ui.alpha(window.ui.textMain, 0.06)
-                    strokeWidth: chosen ? 2 : 1
+                    stroke: chosen ? window.ui.accent : id1.hinted ? id1.targetInk : window.ui.alpha(window.ui.textMain, 0.06)
+                    strokeWidth: chosen || id1.hinted ? 2 : 1
                     visible: !largeButton
                     Accessible.ignored: true
                 }
