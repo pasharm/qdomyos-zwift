@@ -759,9 +759,14 @@
 <context>
     <name>GearTeethField</name>
     <message>
-        <source>Enter the teeth, e.g. %1. Limits: %2, count: %3</source>
-        <extracomment>%1 - an example, &quot;34, 50&quot;; %2 - the limits of the teeth, &quot;5-80&quot;; %3 - the largest number of chainrings or cogs, &quot;3&quot;</extracomment>
-        <translation>יש להזין את מספר השיניים, למשל %1. טווח: %2, כמות מרבית: %3</translation>
+        <source>Choose a cassette or its cogs, up to %1</source>
+        <extracomment>%1 - the largest number of cogs</extracomment>
+        <translation>יש לבחור קסטה או את גלגלי השיניים שלה, עד %1</translation>
+    </message>
+    <message>
+        <source>Choose the chainrings, up to %1</source>
+        <extracomment>%1 - the largest number of chainrings</extracomment>
+        <translation>יש לבחור גלגלים קדמיים, עד %1</translation>
     </message>
 </context>
 <context>

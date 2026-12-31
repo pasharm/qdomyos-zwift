@@ -361,10 +361,25 @@ ScrollView {
             }
         }
         UiSectionHeader {
+            id: advancedHeader
             visible: window.ui.modern
             title: qsTr("Advanced")
             isOpen: advancedOpen
             onClicked: advancedOpen = !advancedOpen
+
+            // The groups of the open part stand inside its frame, as in an open section of the settings (UiSettingFrames)
+            readonly property int inset: window.ui.modern && advancedOpen ? 6 : 0
+            UiFrame {
+                visible: advancedHeader.inset > 0
+                z: -1
+                x: -1
+                y: -1
+                width: parent.width + 2
+                height: gearTableGroup.y + gearTableGroup.height + advancedHeader.inset - advancedHeader.y + 2
+                radius: advancedHeader.radius + 1
+                stroke: window.ui.accent
+                strokeWidth: 1
+            }
         }
         Label {
             visible: window.ui.modern && !advancedOpen
@@ -380,12 +395,15 @@ ScrollView {
 
         // Wahoo Options
         UiGroupBox {
+            id: wahooGroup
             framed: true
             visible: !window.ui.modern || advancedOpen
             title: qsTr("Wahoo Options")
             // the title is a stop of its own, as the controls in the group are
             Accessible.focusable: true
             Layout.fillWidth: true
+            Layout.leftMargin: advancedHeader.inset
+            Layout.rightMargin: advancedHeader.inset
 
             ColumnLayout {
                 IndicatorOnlySwitch {
@@ -406,6 +424,7 @@ ScrollView {
                     leftPadding: 0
                     clip: false
                     checked: settings.wahoo_without_wheel_diameter
+                    Layout.maximumWidth: window.ui.modern ? wahooGroup.availableWidth : Number.POSITIVE_INFINITY
                     Layout.alignment: Qt.AlignLeft | Qt.AlignTop
                     Layout.fillWidth: true
                     onClicked: settings.wahoo_without_wheel_diameter = checked
@@ -417,7 +436,7 @@ ScrollView {
                     text: qsTr("Enable this for simplified Wahoo protocol that adds gears directly to grade instead of using wheel diameter changes. Default is false.")
                     wrapMode: Text.WordWrap
                     Layout.fillWidth: true
-                    Layout.maximumWidth: chainringColumn.width - 20
+                    Layout.maximumWidth: window.ui.modern ? wahooGroup.availableWidth : chainringColumn.width - 20
                     font.pixelSize: window.fontHint // modern look: Body Small, as the hints of the settings
                     bottomPadding: window.hintGap
                     color: window.ui.modern ? window.ui.textMuted : Material.accent
@@ -503,6 +522,8 @@ ScrollView {
             title: qsTr("Virtual Wheel Size")
             Accessible.focusable: true
             Layout.fillWidth: true
+            Layout.leftMargin: advancedHeader.inset
+            Layout.rightMargin: advancedHeader.inset
 
             // Modern look: across the card like the profile list below; without a width the
             // layout was as wide as the button text, and the button hung off to the left
@@ -688,11 +709,15 @@ ScrollView {
 
         // Gear Table GroupBox
         UiGroupBox {
+            id: gearTableGroup
             framed: true
             visible: !window.ui.modern || advancedOpen
             title: qsTr("Virtual Gear Table")
             Accessible.focusable: true
             Layout.fillWidth: true
+            Layout.leftMargin: advancedHeader.inset
+            Layout.rightMargin: advancedHeader.inset
+            Layout.bottomMargin: advancedHeader.inset
             // The table is as tall as its rows and the page scrolls as one: a list scrolling inside
             // the scrolling page caught the finger half way down, and in the classic look, which
             // gave the table the rest of the page, the rest was nothing and the rows were not shown

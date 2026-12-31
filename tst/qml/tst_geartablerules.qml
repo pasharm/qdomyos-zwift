@@ -39,13 +39,36 @@ TestCase {
         compare(GearTableRules.numbers(data.text), data.list)
     }
 
-    function test_range() {
-        verify(GearTableRules.isRange("11-32"))
-        verify(GearTableRules.isRange("10 \u2013 44"))
-        verify(!GearTableRules.isRange("11, 32"))
-        verify(!GearTableRules.isRange("11-13-15"))
-        verify(!GearTableRules.isRange("14"))
-        verify(!GearTableRules.isRange(""))
+    function test_toggled() {
+        compare(GearTableRules.toggled([30, 43], 36, 3), [30, 36, 43])
+        compare(GearTableRules.toggled([30, 36, 43], 36, 3), [30, 43])
+        compare(GearTableRules.toggled([30, 36, 43], 50, 3), [30, 36, 43])
+        compare(GearTableRules.toggled([], 11, 14), [11])
+    }
+
+    function test_choices() {
+        var cogs = GearTableRules.choices(true, [])
+        compare(cogs[0], 9)
+        compare(cogs[cogs.length - 1], 52)
+        // a number of the saved table is there to be taken away
+        compare(GearTableRules.choices(true, [8, 11, 60]).length, cogs.length + 2)
+        compare(GearTableRules.choices(true, [8, 11, 60])[0], 8)
+    }
+
+    // Every usual set can be chosen, and gives a table that is recognized again
+    function test_sets() {
+        GearTableRules.CASSETTES.forEach(function (cassette) {
+            verify(GearTableRules.cogsValid(cassette))
+            compare(cassette.length, 12)
+            verify(GearTableRules.described(GearTableRules.build([34, 50], cassette, []), []))
+        })
+        GearTableRules.CHAINRINGS.forEach(function (rings) {
+            verify(GearTableRules.ringsValid(rings))
+            verify(GearTableRules.described(GearTableRules.build(rings, GearTableRules.CASSETTES[0], []), []))
+        })
+        compare(GearTableRules.setName([11, 12, 34], true), "11-34")
+        compare(GearTableRules.setName([34, 50], false), "50/34")
+        compare(GearTableRules.setName([], false), "")
     }
 
     function test_limits() {

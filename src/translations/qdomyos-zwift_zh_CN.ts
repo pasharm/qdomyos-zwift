@@ -759,9 +759,14 @@
 <context>
     <name>GearTeethField</name>
     <message>
-        <source>Enter the teeth, e.g. %1. Limits: %2, count: %3</source>
-        <extracomment>%1 - an example, &quot;34, 50&quot;; %2 - the limits of the teeth, &quot;5-80&quot;; %3 - the largest number of chainrings or cogs, &quot;3&quot;</extracomment>
-        <translation>请输入齿数，例如 %1。范围：%2，最多 %3 个</translation>
+        <source>Choose a cassette or its cogs, up to %1</source>
+        <extracomment>%1 - the largest number of cogs</extracomment>
+        <translation>选择飞轮或其中的齿片，最多 %1 片</translation>
+    </message>
+    <message>
+        <source>Choose the chainrings, up to %1</source>
+        <extracomment>%1 - the largest number of chainrings</extracomment>
+        <translation>选择牙盘，最多 %1 片</translation>
     </message>
 </context>
 <context>

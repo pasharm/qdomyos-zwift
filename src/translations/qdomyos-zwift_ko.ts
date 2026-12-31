@@ -759,9 +759,14 @@
 <context>
     <name>GearTeethField</name>
     <message>
-        <source>Enter the teeth, e.g. %1. Limits: %2, count: %3</source>
-        <extracomment>%1 - an example, &quot;34, 50&quot;; %2 - the limits of the teeth, &quot;5-80&quot;; %3 - the largest number of chainrings or cogs, &quot;3&quot;</extracomment>
-        <translation>톱니 수를 입력하세요(예: %1). 범위: %2, 최대 개수: %3</translation>
+        <source>Choose a cassette or its cogs, up to %1</source>
+        <extracomment>%1 - the largest number of cogs</extracomment>
+        <translation>카세트 또는 코그를 선택하세요(최대 %1개)</translation>
+    </message>
+    <message>
+        <source>Choose the chainrings, up to %1</source>
+        <extracomment>%1 - the largest number of chainrings</extracomment>
+        <translation>체인링을 선택하세요(최대 %1개)</translation>
     </message>
 </context>
 <context>

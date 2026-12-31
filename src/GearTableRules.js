@@ -10,7 +10,42 @@ var MOST_RINGS = 3
 var MOST_COGS = 14
 var FEWEST_TEETH = 5
 
-// The numbers of a typed text: "30, 43", "10-11-13", "30/43" (a range: see isRange). Each once, the smallest first
+// The usual sets offered as they are: the road cassettes of 12 cogs (SRAM from 10, Shimano from 11) and the chainrings
+var CASSETTES = [
+    [10, 11, 12, 13, 14, 15, 16, 17, 19, 21, 24, 28],
+    [10, 11, 12, 13, 14, 15, 17, 19, 21, 24, 27, 30],
+    [10, 11, 12, 13, 14, 15, 17, 19, 21, 24, 28, 33],
+    [10, 11, 12, 13, 15, 17, 19, 21, 24, 28, 32, 36],
+    [11, 12, 13, 14, 15, 16, 17, 19, 21, 23, 25, 28],
+    [11, 12, 13, 14, 15, 16, 17, 19, 21, 24, 27, 30],
+    [11, 12, 13, 14, 15, 17, 19, 21, 24, 27, 30, 34]
+]
+var CHAINRINGS = [[34, 50], [36, 52], [39, 53], [33, 46], [35, 48], [30, 43], [40]]
+
+// "11-34" for a cassette, "50/34" for chainrings
+function setName(list, cassette) {
+    if (list.length === 0)
+        return ""
+    return cassette ? list[0] + "-" + list[list.length - 1] : list.slice().reverse().join("/")
+}
+
+// The teeth to choose from, and the ones already in the table when they are out of these limits
+function choices(cassette, list) {
+    var out = list.slice()
+    for (var i = cassette ? 9 : 20; i <= (cassette ? 52 : 62); i++)
+        if (out.indexOf(i) < 0)
+            out.push(i)
+    return out.sort(function (a, b) { return a - b })
+}
+
+// The list with this number added or taken away; a full list takes no more
+function toggled(list, value, most) {
+    if (list.indexOf(value) >= 0)
+        return list.filter(function (other) { return other !== value })
+    return list.length >= most ? list : list.concat([value]).sort(function (a, b) { return a - b })
+}
+
+// The numbers of a text: "30, 43", "10-11-13", "30/43". Each once, the smallest first
 function numbers(text) {
     var out = []
     var value = -1
@@ -27,13 +62,6 @@ function numbers(text) {
         }
     }
     return out.sort(function (a, b) { return a - b })
-}
-
-// "11-32": how a cassette is named, by its smallest and largest cog. The cogs between them are not known from it, and as
-// two cogs it would leave two or three gears
-function isRange(text) {
-    var dash = String(text).split("-").length + String(text).split("\u2013").length > 2
-    return dash && numbers(text).length === 2
 }
 
 function within(list, count, most) {

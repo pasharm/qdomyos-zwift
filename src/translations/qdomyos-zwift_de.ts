@@ -759,9 +759,14 @@
 <context>
     <name>GearTeethField</name>
     <message>
-        <source>Enter the teeth, e.g. %1. Limits: %2, count: %3</source>
-        <extracomment>%1 - an example, &quot;34, 50&quot;; %2 - the limits of the teeth, &quot;5-80&quot;; %3 - the largest number of chainrings or cogs, &quot;3&quot;</extracomment>
-        <translation>Zähnezahlen eingeben, z. B. %1. Grenzen: %2, Anzahl: max. %3</translation>
+        <source>Choose a cassette or its cogs, up to %1</source>
+        <extracomment>%1 - the largest number of cogs</extracomment>
+        <translation>Kassette oder einzelne Ritzel wählen, max. %1</translation>
+    </message>
+    <message>
+        <source>Choose the chainrings, up to %1</source>
+        <extracomment>%1 - the largest number of chainrings</extracomment>
+        <translation>Kettenblätter wählen, max. %1</translation>
     </message>
 </context>
 <context>

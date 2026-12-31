@@ -25,27 +25,28 @@ ColumnLayout {
     readonly property bool areTeeth: GearTableRules.ringsValid(rings) && GearTableRules.cogsValid(cogs)
     readonly property bool described: GearTableRules.described(rows, presets)
 
-    // Both fields can be read and give another table: other teeth, or the ones of a table made gear by gear
-    readonly property bool canApply: ringsField.valid && cassetteField.valid
-                                     && (ringsField.dirty || cassetteField.dirty || !described)
+    // Chosen while the other list is still missing (a table that is not made of teeth): kept until both are there
+    property var newRings: []
+    property var newCogs: []
+    onRowsChanged: forget()
 
     spacing: 8
 
-    // Enter in a field: only the teeth just typed. A table made gear by gear gives way to the fields nobody changed with
-    // the button alone, under the text that says so
-    function acceptTeeth() {
-        if (ringsField.dirty || cassetteField.dirty)
-            applyTeeth()
-    }
-    // The table of the two fields, when both can be read
-    function applyTeeth() {
-        if (!canApply)
+    // The same teeth again change nothing: a table made gear by gear is not replaced by accident
+    function take(ringList, cogList) {
+        if (areTeeth && ringList.join() === rings.join() && cogList.join() === cogs.join())
             return
-        page.setGearRows(GearTableRules.build(ringsField.teeth, cassetteField.teeth, presets))
-        // a preset and the rule may leave a number out: the fields show what is saved
-        ringsField.showSaved()
-        cassetteField.showSaved()
+        newRings = ringList
+        newCogs = cogList
+        if (ringList.length === 0 || cogList.length === 0)
+            return
+        page.setGearRows(GearTableRules.build(ringList, cogList, presets))
+        forget()
         toast.show(qsTranslate("settings", "Setting saved!"))
+    }
+    function forget() {
+        newRings = []
+        newCogs = []
     }
 
     UiGroupBox {
@@ -163,27 +164,25 @@ ColumnLayout {
                     if (index < 0)
                         return
                     cards.page.setGearRows(GearTableRules.copy(cards.presets[index]))
-                    // the same preset again: what was typed over it goes
-                    ringsField.showSaved()
-                    cassetteField.showSaved()
+                    cards.forget()
                 }
             }
             GearTeethField {
                 id: ringsField
                 Layout.fillWidth: true
                 caption: qsTr("Chainrings")
-                saved: cards.areTeeth ? cards.rings : []
-                needed: cassetteField.dirty
-                onAccepted: cards.acceptTeeth()
+                teeth: cards.areTeeth ? cards.rings : cards.newRings
+                needed: cards.newCogs.length > 0
+                onChosen: cards.take(list, cassetteField.teeth)
             }
             GearTeethField {
                 id: cassetteField
                 Layout.fillWidth: true
                 cassette: true
                 caption: qsTr("Cassette")
-                saved: cards.areTeeth ? cards.cogs : []
-                needed: ringsField.dirty
-                onAccepted: cards.acceptTeeth()
+                teeth: cards.areTeeth ? cards.cogs : cards.newCogs
+                needed: cards.newRings.length > 0
+                onChosen: cards.take(ringsField.teeth, list)
             }
             Label {
                 visible: !cards.described
@@ -193,14 +192,6 @@ ColumnLayout {
                 Layout.fillWidth: true
                 color: window.ui.textMuted
                 font.pixelSize: window.fontHint
-            }
-            UiButton {
-                text: qsTranslate("settings", "OK")
-                applyOnSelect: false
-                saveGated: true
-                Layout.alignment: Qt.AlignRight
-                enabled: cards.canApply
-                onClicked: cards.applyTeeth()
             }
 
             // One bar per gear, as high as its ratio; a tap chooses the gear named below

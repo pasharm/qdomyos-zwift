@@ -3,40 +3,30 @@ import QtQuick.Controls 2.5
 import QtQuick.Layouts 1.3
 import "GearTableRules.js" as GearTableRules
 
-// Wahoo Options, modern look: the teeth of the chainrings ("30, 43") or of the cassette ("10, 11, 12") typed in one field.
-// Nothing is saved here: the page takes `teeth` when it is valid
+// Wahoo Options, modern look: the teeth of the chainrings or of the cassette, each as a chip. A tap opens a card with the
+// usual sets and a grid of teeth: nothing to type. Nothing is saved here: the page takes the list of chosen()
 ColumnLayout {
     id: field
 
     property string caption: ""
     property bool cassette: false
-    // The teeth of the saved table, the smallest first; empty when its numbers are not teeth
-    property var saved: []
-    readonly property var teeth: GearTableRules.numbers(input.text)
-    // The other field waits for this one: an empty one says what is missing
+    // The smallest first; empty when nothing is chosen or the numbers of the table are not teeth
+    property var teeth: []
+    // The other field waits for this one: an empty one is outlined
     property bool needed: false
-    readonly property bool valid: cassette ? GearTableRules.cogsValid(teeth) && !GearTableRules.isRange(input.text)
-                                           : GearTableRules.ringsValid(teeth)
-    // compared as text: a new table with the same teeth must not take away what is being typed
-    readonly property string savedTeeth: saved.join(", ")
-    readonly property bool dirty: teeth.join(", ") !== savedTeeth
-    signal accepted()
+    readonly property int most: cassette ? GearTableRules.MOST_COGS : GearTableRules.MOST_RINGS
+    //: %1 - the largest number of cogs
+    readonly property string hint: (cassette ? qsTr("Choose a cassette or its cogs, up to %1")
+    //: %1 - the largest number of chainrings
+                                             : qsTr("Choose the chainrings, up to %1")).arg(most)
+    signal chosen(var list)
 
-    function showSaved() {
-        input.text = savedTeeth
-        // a cassette wider than the field: its beginning, not its end
-        input.cursorPosition = 0
-    }
-    // Not while the bindings are made: `dirty` reads savedTeeth for the first time then, and a text set from inside that
-    // would leave it at the old value (the OK button lit on a page nobody has touched)
-    property bool ready: false
-    onSavedTeethChanged: if (ready) showSaved()
-    Component.onCompleted: {
-        ready = true
-        showSaved()
+    function open() {
+        picker.picked = teeth
+        picker.open()
     }
 
-    spacing: 0
+    spacing: 4
 
     Label {
         text: field.caption
@@ -47,26 +37,217 @@ ColumnLayout {
         // said with the field
         Accessible.ignored: true
     }
-    UiTextField {
-        id: input
+    UiFrame {
         Layout.fillWidth: true
-        invalid: !field.valid && (field.dirty || field.needed)
-        // digits and what is between them; the numeric keyboards have no comma or dash on some phones
-        inputMethodHints: Qt.ImhPreferNumbers | Qt.ImhNoPredictiveText
-        horizontalAlignment: Text.AlignLeft
-        Accessible.name: field.caption + ": " + text
-        onAccepted: field.accepted()
-    }
-    Label {
-        visible: input.invalid
-        //: %1 - an example, "34, 50"; %2 - the limits of the teeth, "5-80"; %3 - the largest number of chainrings or cogs, "3"
-        text: qsTr("Enter the teeth, e.g. %1. Limits: %2, count: %3").arg(field.cassette ? "11, 13, 15, 17, 19" : "34, 50")
-                  .arg(GearTableRules.FEWEST_TEETH + "-" + (field.cassette ? GearTableRules.MOST_COG : GearTableRules.MOST_RING))
-                  .arg(field.cassette ? GearTableRules.MOST_COGS : GearTableRules.MOST_RINGS)
-        Layout.fillWidth: true
-        wrapMode: Text.WordWrap
-        color: window.ui.danger // style-check: ok the reason of the red ring
-        font.pixelSize: window.fontHint
+        implicitHeight: Math.max(48, chips.height + 16)
+        radius: 12
+        fill: area.pressed ? window.ui.surfaceHigh : window.ui.surfaceHighest
+        stroke: window.ui.danger // style-check: ok the empty field the other one waits for
+        strokeWidth: field.needed && field.teeth.length === 0 ? 1 : 0
+
+        Accessible.role: Accessible.Button
+        Accessible.name: field.caption + ": " + (field.teeth.length > 0 ? field.teeth.join(", ") : field.hint)
         Accessible.focusable: true
+        Accessible.onPressAction: field.open()
+
+        Flow {
+            id: chips
+            anchors.left: parent.left
+            anchors.right: arrow.left
+            anchors.leftMargin: 10
+            anchors.rightMargin: 6
+            anchors.verticalCenter: parent.verticalCenter
+            spacing: 6
+            Repeater {
+                model: field.teeth
+                Rectangle {
+                    width: Math.max(32, number.implicitWidth + 14)
+                    height: Math.max(28, number.implicitHeight + 8)
+                    radius: 8
+                    color: window.ui.surface
+                    Text {
+                        id: number
+                        anchors.centerIn: parent
+                        text: modelData
+                        color: window.ui.textMain
+                        font.pixelSize: window.ui.fontLabelLarge
+                        Accessible.ignored: true
+                    }
+                }
+            }
+            Label {
+                visible: field.teeth.length === 0
+                width: parent.width
+                text: field.hint
+                wrapMode: Text.WordWrap
+                color: window.ui.textMuted
+                font.pixelSize: window.ui.fontLabelLarge
+                Accessible.ignored: true
+            }
+        }
+        UiIcon {
+            id: arrow
+            anchors.right: parent.right
+            anchors.rightMargin: 10
+            anchors.verticalCenter: parent.verticalCenter
+            width: 24
+            height: 24
+            name: "expand_more"
+            color: window.ui.textMuted
+        }
+        MouseArea {
+            id: area
+            anchors.fill: parent
+            cursorShape: Qt.PointingHandCursor
+            onClicked: field.open()
+            Accessible.ignored: true
+        }
+    }
+
+    UiPopup {
+        id: picker
+        property var picked: []
+        readonly property var sets: field.cassette ? GearTableRules.CASSETTES : GearTableRules.CHAINRINGS
+        readonly property bool full: picked.length >= field.most
+
+        parent: Overlay.overlay
+        modernRadius: 28
+        modal: true
+        focus: true
+        padding: 20
+        // the overlay also covers the system bars (edge to edge): the card stays clear of them
+        readonly property real roomTop: 12 + window.getTopPadding()
+        readonly property real roomBottom: 12 + window.getBottomPadding()
+        readonly property real roomLeft: window.getLeftPadding()
+        readonly property real roomRight: window.getRightPadding()
+        width: Math.min(440, parent.width - roomLeft - roomRight - 24)
+        height: Math.min(title.height + body.contentHeight + buttons.height + 2 * 12 + topPadding + bottomPadding,
+                         parent.height - roomTop - roomBottom)
+        x: Math.round(roomLeft + (parent.width - roomLeft - roomRight - width) / 2)
+        y: Math.round(roomTop + (parent.height - roomTop - roomBottom - height) / 2)
+        onOpened: body.contentY = 0
+
+        contentItem: Item {
+            Label {
+                id: title
+                width: parent.width
+                text: field.caption + "  " + picker.picked.length + " / " + field.most
+                wrapMode: Text.WordWrap
+                color: window.ui.textMain
+                font.pixelSize: window.ui.fontTitle
+                font.weight: Font.Medium
+                Accessible.role: Accessible.Heading
+                Accessible.name: text
+            }
+            Flickable {
+                id: body
+                anchors.top: title.bottom
+                anchors.topMargin: 12
+                anchors.bottom: buttons.top
+                anchors.bottomMargin: 12
+                width: parent.width
+                contentHeight: list.height
+                clip: true
+                boundsBehavior: Flickable.StopAtBounds
+
+                Column {
+                    id: list
+                    width: parent.width
+                    spacing: 8
+                    Label {
+                        width: parent.width
+                        text: field.hint
+                        wrapMode: Text.WordWrap
+                        color: window.ui.textMuted
+                        font.pixelSize: window.fontHint
+                        Accessible.focusable: true
+                    }
+                    UiChips {
+                        width: parent.width
+                        base: window.ui.surfaceHigh
+                        inWindow: true
+                        caption: field.caption
+                        values: picker.sets.map(function (set) { return GearTableRules.setName(set, field.cassette) })
+                        // a cassette of one's own can have the ends of a usual one: the whole set is compared
+                        current: picker.sets.some(function (set) { return set.join() === picker.picked.join() })
+                                 ? GearTableRules.setName(picker.picked, field.cassette) : ""
+                        onChosen: picker.picked = picker.sets[values.indexOf(value)]
+                    }
+                    Grid {
+                        id: grid
+                        // 48 for a finger, more with a larger text
+                        readonly property real least: 48 * Math.max(1, window.textScale)
+                        width: parent.width
+                        columns: Math.max(3, Math.min(8, Math.floor(width / least)))
+                        Repeater {
+                            model: GearTableRules.choices(field.cassette, field.teeth)
+                            Item {
+                                id: cell
+                                readonly property int value: modelData
+                                readonly property bool on: picker.picked.indexOf(modelData) >= 0
+                                width: grid.width / grid.columns
+                                height: Math.max(48, cellText.implicitHeight + 16)
+                                enabled: on || !picker.full
+                                opacity: enabled ? 1 : 0.5
+                                function toggle() {
+                                    picker.picked = GearTableRules.toggled(picker.picked, modelData, field.most)
+                                }
+                                Accessible.role: Accessible.CheckBox
+                                Accessible.name: modelData
+                                Accessible.checkable: true
+                                Accessible.checked: on
+                                Accessible.focusable: true
+                                Accessible.onPressAction: if (enabled) toggle()
+                                Rectangle {
+                                    anchors.fill: parent
+                                    anchors.margins: 2
+                                    radius: 12
+                                    color: cell.on ? window.ui.accent : cellArea.pressed ? window.ui.outline : window.ui.surfaceHighest
+                                }
+                                Text {
+                                    id: cellText
+                                    anchors.centerIn: parent
+                                    text: modelData
+                                    color: cell.on ? window.ui.accentInk : window.ui.textMain
+                                    font.pixelSize: window.ui.fontBody
+                                    font.weight: cell.on ? Font.Medium : Font.Normal
+                                    Accessible.ignored: true
+                                }
+                                MouseArea {
+                                    id: cellArea
+                                    anchors.fill: parent
+                                    onClicked: cell.toggle()
+                                    Accessible.ignored: true
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            // At the right, OK the last; one above another when a large text leaves no room
+            Flow {
+                id: buttons
+                anchors.bottom: parent.bottom
+                width: parent.width
+                spacing: 8
+                layoutDirection: Qt.RightToLeft
+                UiButton {
+                    text: qsTranslate("settings", "OK")
+                    applyOnSelect: false
+                    highlighted: true
+                    enabled: picker.picked.length > 0
+                    onClicked: {
+                        picker.close()
+                        field.chosen(picker.picked)
+                    }
+                }
+                UiButton {
+                    text: qsTranslate("settings", "Clear")
+                    cardSurface: true
+                    enabled: picker.picked.length > 0
+                    onClicked: picker.picked = []
+                }
+            }
+        }
     }
 }
