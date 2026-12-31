@@ -2278,6 +2278,13 @@ Do you want to update QZ settings?</source>
     </message>
 </context>
 <context>
+    <name>SharedMachineOptions</name>
+    <message>
+        <source>Shared Machine Options</source>
+        <translation>אפשרויות משותפות למכשירים</translation>
+    </message>
+</context>
+<context>
     <name>SupportHelpButton</name>
     <message>
         <source>Contact QZ support</source>

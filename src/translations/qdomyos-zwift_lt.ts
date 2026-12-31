@@ -2289,6 +2289,13 @@ Ar norite atnaujinti QZ nustatymus?</translation>
     </message>
 </context>
 <context>
+    <name>SharedMachineOptions</name>
+    <message>
+        <source>Shared Machine Options</source>
+        <translation>Bendros treniruoklių parinktys</translation>
+    </message>
+</context>
+<context>
     <name>SupportHelpButton</name>
     <message>
         <source>Contact QZ support</source>

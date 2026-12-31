@@ -2289,6 +2289,13 @@ Haluatko päivittää QZ:n asetukset?</translation>
     </message>
 </context>
 <context>
+    <name>SharedMachineOptions</name>
+    <message>
+        <source>Shared Machine Options</source>
+        <translation>Laitteiden yhteiset asetukset</translation>
+    </message>
+</context>
+<context>
     <name>SupportHelpButton</name>
     <message>
         <source>Contact QZ support</source>

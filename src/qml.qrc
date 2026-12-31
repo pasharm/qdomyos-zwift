@@ -225,6 +225,7 @@
         <file>MachineChips.qml</file>
         <file>MachineOthersRow.qml</file>
         <file>MachineRows.qml</file>
+        <file>SharedMachineOptions.qml</file>
         <file>ChartFooterInnerJS.qml</file>
         <file>ChartFooterInnerNoJS.qml</file>
         <file>inner_templates/chartjs/dochartliveheart.js</file>
