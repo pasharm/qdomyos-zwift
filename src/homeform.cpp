@@ -9043,6 +9043,9 @@ void homeform::deviceConnected(QBluetoothDeviceInfo b) {
 
     m_labelHelp = false;
     emit changeLabelHelp(m_labelHelp);
+    // paused by a key or the web page before the equipment came: nothing to resume (nothingToResume()),
+    // the modern controls show one Start and not Resume and Stop
+    emit workoutStateChanged();
 
     QSettings settings;
 
