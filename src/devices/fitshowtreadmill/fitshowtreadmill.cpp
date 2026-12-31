@@ -153,6 +153,15 @@ void fitshowtreadmill::forceSpeedOrIncline(double requestSpeed, double requestIn
     }
 }
 
+double fitshowtreadmill::inclineToSend(double requested) {
+    // 15% is the end of the override table; a console that goes higher says so (NoblePro 20, Trinfit T15 Pro 40).
+    // It is one byte of a packet, so it is capped at 40%, the highest maximum seen in the logs
+    const double maxIncline = inclineRangeKnown ? qBound(15.0, static_cast<double>(MAX_INCLINE), 40.0) : 15.0;
+    // only 0.5 or 1 changes otherwise it beeps forever
+    const double a = 1.0 / minStepInclination();
+    return qRound(treadmillInclinationOverrideReverse(requested, maxIncline) * a) / a;
+}
+
 void fitshowtreadmill::cancelPendingStartTarget(const QString &reason) {
     if (!m_startSpeedGate.waitingForRunning())
         return;
@@ -222,9 +231,7 @@ void fitshowtreadmill::update() {
                 emit debug(QStringLiteral("writing speed ") + QString::number(requestSpeed));
                 double inc = rawInclination.value();
                 if (requestInclination != -100) {
-                    // only 0.5 or 1 changes otherwise it beeps forever
-                    double a = 1.0 / minStepInclination();
-                    inc = qRound(treadmillInclinationOverrideReverse(requestInclination) * a) / a;
+                    inc = inclineToSend(requestInclination);
                     requestInclination = -100;
                 }
                 forceSpeedOrIncline(requestSpeed, inc);
@@ -234,9 +241,7 @@ void fitshowtreadmill::update() {
 
         if (requestInclination != -100 && canSendTarget) {
             double inc = rawInclination.value();
-            // only 0.5 or 1 changes otherwise it beeps forever
-            double a = 1.0 / minStepInclination();
-            requestInclination = qRound(treadmillInclinationOverrideReverse(requestInclination) * a) / a;
+            requestInclination = inclineToSend(requestInclination);
             if (requestInclination != inc || inclineIgnored) {
                 emit debug(QStringLiteral("writing incline ") + QString::number(requestInclination));
                 inc = requestInclination;

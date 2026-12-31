@@ -92,6 +92,7 @@ class fitshowtreadmill : public treadmill {
     friend class ConnectionLostTestAccess;
     bool checkIncomingPacket(const uint8_t *data, uint8_t data_len) const;
     void forceSpeedOrIncline(double requestSpeed, double requestIncline);
+    double inclineToSend(double requested);
     void cancelPendingStartTarget(const QString &reason);
     void btinit(bool startTape);
     void writeCharacteristic(const uint8_t *data, uint8_t data_len, const QString &info = QString());
