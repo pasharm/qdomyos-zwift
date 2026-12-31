@@ -96,6 +96,7 @@ UiPopup {
                 UiChips {
                     width: parent.width + 8
                     base: goalPopup.modern ? window.ui.surfaceHigh : goalPopup.Material.dialogColor
+                    inWindow: true
                     caption: qsTr("Goal:")
                     values: [qsTr("Distance"), qsTr("Time")]
                     current: values[goalPopup.timed ? 1 : 0]
@@ -142,6 +143,7 @@ UiPopup {
                 UiChips {
                     width: parent.width + 8
                     base: goalPopup.modern ? window.ui.surfaceHigh : goalPopup.Material.dialogColor
+                    inWindow: true
                     caption: goalPopup.timed ? qsTr("Time") : qsTr("Distance")
                     values: goalPopup.presets
                     current: goalPopup.valid ? goalPopup.amount : -1
