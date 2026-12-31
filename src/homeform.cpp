@@ -5457,7 +5457,7 @@ void homeform::updateTargetHints() {
             tile->setTargetHint(shown, targetHintMap(now, missing(asked, value), unit, text));
     };
 
-    // The unit of the cadence is in the name of its tile: rpm, spm or jpm, as the machine has it
+    // The unit of the cadence is in the name of its tile: rpm, spm or jpm, as the machine has it. Its tile drops the fraction
     const QString bpm = tr("%1 bpm"), w = tr("%1 W"), plain = QStringLiteral("%1");
     // With the connection lost the last values stay: they say nothing about the target
     show(watt, m_powerTarget, targethint::power(row.power), device && device->recordsPower() ? device->wattsMetricforUI() : NAN, w,
@@ -5484,7 +5484,7 @@ void homeform::updateTargetHints() {
     const bool cadenceRange = row.lower_cadence > 0 && row.upper_cadence > row.lower_cadence;
     show(cadence, m_cadenceTarget,
          cadenceRange ? range(row.lower_cadence, row.upper_cadence, 5) : targethint::cadence(row.cadence),
-         device && device->recordsCadence() ? device->currentCadence().value() : NAN, plain,
+         device && device->recordsCadence() ? std::floor(device->currentCadence().value()) : NAN, plain,
          cadenceRange ? QString::number(row.lower_cadence) + QChar(0x2013) + QString::number(row.upper_cadence)
                       : QString::number(row.cadence));
 }
