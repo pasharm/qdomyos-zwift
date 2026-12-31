@@ -87,6 +87,33 @@ TEST(TargetHint, ANewStepShowsAtOnceARampDoesNot) {
     EXPECT_EQ(State::Low, ramp.next(targethint::power(115), 95));
 }
 
+// "17 W more" under a value above the target: what is shown fits the value of the same second, the three seconds included
+TEST(TargetHintTile, TheTextFitsTheValueOfEverySecond) {
+    targethint::Tracker tracker;
+    const targethint::Target target = targethint::power(150);
+    const QString w = QStringLiteral("%1 W");
+    int more = 0, less = 0;
+    for (double value : {133., 161., 158., 133., 134., 133., 133., 150., 161., 162., 163., 164., 139., 140., 165.}) {
+        const State state = tracker.next(target, value);
+        const double missing = targethint::missing(target, value);
+        const QString spoken = homeform::targetHintMap(state, missing, w, QStringLiteral("150 W")).value(QStringLiteral("spoken")).toString();
+        if (state == State::Low) {
+            more++;
+            EXPECT_LT(value, target.low);
+            EXPECT_EQ(QStringLiteral("%1 W more").arg(150 - value), spoken);
+        } else if (state == State::High) {
+            less++;
+            EXPECT_GT(value, target.high);
+            EXPECT_EQ(QStringLiteral("%1 W less").arg(value - 150), spoken);
+        } else {
+            EXPECT_EQ(State::On, state);
+            EXPECT_EQ(QStringLiteral("On target, 150 W"), spoken);
+        }
+    }
+    EXPECT_EQ(3, more);
+    EXPECT_EQ(2, less);
+}
+
 TEST(TargetHintTile, Texts) {
     const QVariantMap on = homeform::targetHintMap(State::On, 0, QStringLiteral("%1 W"), QStringLiteral("265 W"));
     EXPECT_EQ(QStringLiteral("on"), on.value("state").toString());

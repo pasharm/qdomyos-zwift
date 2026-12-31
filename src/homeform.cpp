@@ -5497,7 +5497,7 @@ void homeform::updateTargetHints() {
     if (row.HRmin > 0 && row.HRmax > 0) {
         heartTarget = range(row.HRmin, row.HRmax, 3);
         heartText = bpm.arg(row.HRmin == row.HRmax ? QString::number(row.HRmin)
-                                                   : QString::number(row.HRmin) + QChar(0x2013) + QString::number(row.HRmax));
+                                                   : QString::number(row.HRmin) + QLatin1Char('-') + QString::number(row.HRmax));
     } else if (row.zoneHR > 0) {
         // the limits and the colours of the heart rate tile; the last zone has no upper end
         const QVariantList zones = chartZones(QStringLiteral("heart"));
@@ -5513,7 +5513,7 @@ void homeform::updateTargetHints() {
     show(cadence, m_cadenceTarget,
          cadenceRange ? range(row.lower_cadence, row.upper_cadence, 5) : targethint::cadence(row.cadence),
          device && device->recordsCadence() ? std::floor(device->currentCadence().value()) : NAN, plain,
-         cadenceRange ? QString::number(row.lower_cadence) + QChar(0x2013) + QString::number(row.upper_cadence)
+         cadenceRange ? QString::number(row.lower_cadence) + QLatin1Char('-') + QString::number(row.upper_cadence)
                       : QString::number(row.cadence));
 }
 
