@@ -14,6 +14,9 @@ Flow {
     property color base: window.ui.surface
     // A screen reader says it before the text of a chip: "Minutes shown: 5"
     property string caption: ""
+    // In a window of its own: read while it is open, not left out as the chips of the page under it
+    property bool inWindow: false
+    readonly property bool covered: window.modalOpen && !inWindow
     signal chosen(var value)
 
     Repeater {
@@ -67,8 +70,8 @@ Flow {
             Accessible.name: (chips.caption !== "" ? chips.caption + " " : "") + chipText.text
             Accessible.checkable: true
             Accessible.checked: selected
-            Accessible.focusable: !window.modalOpen
-            Accessible.ignored: window.modalOpen
+            Accessible.focusable: !chips.covered
+            Accessible.ignored: chips.covered
             Accessible.onPressAction: chips.chosen(modelData)
         }
     }
