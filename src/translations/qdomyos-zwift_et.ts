@@ -3775,6 +3775,11 @@ Kas soovite QZ sätteid värskendada?</translation>
         <translation>Intervall {number}, {field}: {error}</translation>
     </message>
     <message>
+        <source>The map background needs the internet</source>
+        <extracomment>Shown over the 2D map of a GPX workout while its background (the streets, downloaded from OpenStreetMap) does not come: there is no internet. The route itself is still drawn.</extracomment>
+        <translation>Kaardi taust vajab internetti</translation>
+    </message>
+    <message>
         <source>Average output</source>
         <extracomment>Spoken by a screen reader for the chart summary label &quot;Avg Output&quot;: the full words, no abbreviation.</extracomment>
         <translation>Keskmine võimsus</translation>
