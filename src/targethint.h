@@ -10,14 +10,22 @@ namespace targethint {
 
 enum class State { None, On, Low, High };
 
+// How much either way of the target is still on it, and how much more is next to it: twice as much if not said
+struct Room {
+    double on;
+    double beside;
+    Room(double on) : on(on), beside(2 * on) {}
+    Room(double on, double beside) : on(on), beside(beside) {}
+};
+
 struct Target {
     // on target from low to high, both included
     double low = NAN;
     double high = NAN;
     // the value to come back to: the target itself, NAN for a range - then its nearer end
     double aim = NAN;
-    // how much either way is still on target: a value more than two of it out of the target is far from it
-    double room = NAN;
+    // a value out of the target by more than this is far from it, not only next to it
+    double beside = NAN;
     // a value under the target may be far from it. Not the pulse: it follows the effort only after a minute or two
     bool farBelow = true;
     bool isValid() const { return !std::isnan(low) && !std::isnan(high); }
@@ -25,20 +33,26 @@ struct Target {
 
 // 5 % either way, not less than 10 W: a small target would otherwise ask for more than anyone can hold
 inline Target power(double watts) {
-    const double room = qMax(10.0, watts * 0.05);
-    return watts > 0 ? Target{watts - room, watts + room, watts, room} : Target();
+    const Room room = qMax(10.0, watts * 0.05);
+    return watts > 0 ? Target{watts - room.on, watts + room.on, watts, room.beside} : Target();
 }
 
-inline Target cadence(double rpm) { return rpm > 0 ? Target{rpm - 5, rpm + 5, rpm, 5} : Target(); }
+// A rower makes 18 - 36 strokes a minute, where 5 would be another kind of workout: one stroke either way is on target,
+// two are next to it
+inline Room cadenceRoom(bool strokes) { return strokes ? Room(1, 1) : Room(5); }
+
+inline Target cadence(double rpm, const Room &room) {
+    return rpm > 0 ? Target{rpm - room.on, rpm + room.on, rpm, room.beside} : Target();
+}
 
 // A range of the program: at least `room` either way of its middle
-inline Target range(double low, double high, double room) {
+inline Target range(double low, double high, const Room &room) {
     if (!(low > 0) || !(high >= low))
         return Target();
     const double middle = (low + high) / 2;
     if (high == low)
-        return Target{low - room, high + room, middle, room};
-    return Target{qMin(low, middle - room), qMax(high, middle + room), NAN, room};
+        return Target{low - room.on, high + room.on, middle, room.beside};
+    return Target{qMin(low, middle - room.on), qMax(high, middle + room.on), NAN, room.beside};
 }
 
 inline State stateOf(const Target &target, double value) {
@@ -60,9 +74,9 @@ inline double missing(const Target &target, double value) {
 }
 
 inline bool isFar(const Target &target, double value) {
-    if (!target.isValid() || std::isnan(value) || std::isnan(target.room))
+    if (!target.isValid() || std::isnan(value) || std::isnan(target.beside))
         return false;
-    return (target.farBelow && value < target.low - 2 * target.room) || value > target.high + 2 * target.room;
+    return (target.farBelow && value < target.low - target.beside) || value > target.high + target.beside;
 }
 
 // The state a tile shows, asked once a second. The target is left only after three seconds out of it, so that the tile does

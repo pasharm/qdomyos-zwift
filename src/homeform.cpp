@@ -5506,15 +5506,16 @@ void homeform::updateTargetHints() {
         const auto from = [&](int i) { return zones.value(i).toMap().value(QStringLiteral("from")).toDouble(); };
         heartTarget.low = std::ceil(from(zone - 1));
         heartTarget.high = zone < zones.size() ? std::ceil(from(zone)) - 1 : 1000;
-        heartTarget.room = 3;
+        heartTarget.beside = 6;
         heartText = QStringLiteral("Z%1").arg(zone);
     }
     heartTarget.farBelow = false;
     show(heart, m_heartTarget, heartTarget, pulse, bpm, heartText);
 
     const bool cadenceRange = row.lower_cadence > 0 && row.upper_cadence > row.lower_cadence;
+    const Room cadenceRoom = targethint::cadenceRoom(device && device->deviceType() == ROWING);
     show(cadence, m_cadenceTarget,
-         cadenceRange ? range(row.lower_cadence, row.upper_cadence, 5) : targethint::cadence(row.cadence),
+         cadenceRange ? range(row.lower_cadence, row.upper_cadence, cadenceRoom) : targethint::cadence(row.cadence, cadenceRoom),
          device && device->recordsCadence() ? std::floor(device->currentCadence().value()) : NAN, plain,
          cadenceRange ? QString::number(row.lower_cadence) + QLatin1Char('-') + QString::number(row.upper_cadence)
                       : QString::number(row.cadence));

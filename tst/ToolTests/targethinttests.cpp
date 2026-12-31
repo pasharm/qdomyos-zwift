@@ -114,6 +114,25 @@ TEST(TargetHintTile, TheTextFitsTheValueOfEverySecond) {
     EXPECT_EQ(2, less);
 }
 
+TEST(TargetHint, TheStrokesOfARowerHaveLessRoom) {
+    const targethint::Target strokes = targethint::cadence(24, targethint::cadenceRoom(true)); // 23 - 25
+    EXPECT_EQ(State::On, targethint::stateOf(strokes, 23));
+    EXPECT_EQ(State::Low, targethint::stateOf(strokes, 22));
+    EXPECT_EQ(State::On, targethint::stateOf(strokes, 25));
+    EXPECT_EQ(State::High, targethint::stateOf(strokes, 26));
+    EXPECT_FALSE(targethint::isFar(strokes, 22));
+    EXPECT_TRUE(targethint::isFar(strokes, 21));
+    EXPECT_FALSE(targethint::isFar(strokes, 26));
+    EXPECT_TRUE(targethint::isFar(strokes, 27));
+    // a range of the program: its own ends
+    const targethint::Target pair = targethint::range(22, 24, targethint::cadenceRoom(true));
+    EXPECT_EQ(State::On, targethint::stateOf(pair, 22));
+    EXPECT_EQ(State::Low, targethint::stateOf(pair, 21));
+    EXPECT_TRUE(targethint::isFar(pair, 20));
+    // a bike keeps five
+    EXPECT_EQ(State::On, targethint::stateOf(targethint::cadence(24, targethint::cadenceRoom(false)), 19));
+}
+
 TEST(TargetHint, FarIsMoreThanTwoRoomsOut) {
     const targethint::Target target = targethint::power(200); // 190 - 210, room 10
     EXPECT_FALSE(targethint::isFar(target, 170));
@@ -122,8 +141,8 @@ TEST(TargetHint, FarIsMoreThanTwoRoomsOut) {
     EXPECT_TRUE(targethint::isFar(target, 231));
     EXPECT_FALSE(targethint::isFar(target, std::nan("")));
     EXPECT_FALSE(targethint::isFar(targethint::Target(), 100));
-    EXPECT_TRUE(targethint::isFar(targethint::cadence(80), 64));
-    EXPECT_FALSE(targethint::isFar(targethint::cadence(80), 65));
+    EXPECT_TRUE(targethint::isFar(targethint::cadence(80, 5), 64));
+    EXPECT_FALSE(targethint::isFar(targethint::cadence(80, 5), 65));
     // the pulse under its target is on its way there
     targethint::Target pulse = targethint::range(130, 140, 3);
     pulse.farBelow = false;
