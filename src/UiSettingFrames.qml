@@ -275,6 +275,12 @@ Item {
         ignoreUnknownSignals: true
         function onImplicitHeightChanged() { Qt.callLater(frames.regroup) }
     }
+    // A chip that brings up everything can leave the height as it is: the dashed frames go
+    Connections {
+        target: frames.machineRows
+        ignoreUnknownSignals: true
+        function onHiddenCountChanged() { Qt.callLater(frames.regroup) }
+    }
     Connections {
         target: window.ui
         function onModernChanged() {

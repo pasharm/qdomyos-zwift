@@ -7,7 +7,8 @@ MachineTypes.js has to list every tile that some of the four kinds lack, with th
 A switch that no branch reads by its key (it belongs to another tile) is shown for every kind and is not listed.
 
 In src/settings.qml a setting names its kinds itself (machines: "bike rower"). A misspelt kind would hide the setting for
-everyone, and one in a section without MachineRows would never be hidden, so both are checked too.
+everyone, one in a section without MachineRows would never be hidden, and MachineRows writes over a "visible" of the
+setting ("property bool wanted" is for that), so these are checked too.
 
 Usage: python3 tools/check_machine_tiles.py   (from the repository root)
 """
@@ -83,6 +84,17 @@ def settings_errors(lines):
         elif text.startswith("MachineRows {") and columns:
             columns[-1][3] = True
         elif text.startswith("property string machines:"):
+            count += 1
+            if columns:
+                columns[-1][2] += 1
+            for other, below in enumerate(lines[number:], number + 1):
+                deep = len(below) - len(below.lstrip())
+                if below.strip() and deep < indent:
+                    break
+                if deep == indent and below.strip().startswith("visible:"):
+                    errors.append("%d: visible of a setting with machines, use property bool wanted" % other)
+        elif text.startswith("machines:") and not lines[number].strip().startswith("machineFilter:"):
+            # a section inside a section: MachineRows gives it the filter
             count += 1
             if columns:
                 columns[-1][2] += 1

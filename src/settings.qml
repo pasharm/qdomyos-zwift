@@ -426,17 +426,20 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                     return false
                 return names.indexOf(normalizedLabel(text.substring(0, bracket))) >= 0
             }
+            // A setting of another machine in a section of any machine: the page shows them all, as for a section above.
+            // Looked at before the visible ones: another setting there may differ from it only by the bracket
+            var place = switchedOff ? null : findItem(container, named)
+            if (place && !place.visible && page.machineFilter && !page.machineFilter.everything) {
+                page.machineFilter.everything = true
+                // Hidden for a reason of its own: the chip stays
+                if (place.visible)
+                    allMachines = true
+                else
+                    page.machineFilter.everything = false
+            }
             var target = switchedOff ? switchedOff : findItem(container, function (item) {
                 return item.visible && named(item)
             })
-            // A setting of another machine in a section of any machine: the page shows them all, as for a section above
-            if (!target && page.machineFilter && !page.machineFilter.everything && findItem(container, named)) {
-                page.machineFilter.everything = true
-                allMachines = true
-                target = findItem(container, function (item) {
-                    return item.visible && named(item)
-                })
-            }
             // A setting its page hides with the current values ("Use kg for weight" shows only
             // with miles on) - the whole section was lit instead. Back to the results, the
             // sections opened on the way closed again
@@ -11684,7 +11687,8 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                     }
 
                     IndicatorOnlySwitch {
-                        property string machines: "treadmill elliptical"
+                        // On, QZ asks to record the screen with any machine (bluetooth.cpp)
+                        property string machines: settings.zwift_ocr ? "" : "treadmill elliptical"
                         text: qsTr("Zwift Treadmill Auto Inclination")
                         spacing: 0
                         bottomPadding: 0
@@ -11811,12 +11815,12 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                         onActivated: settings.rouvy_virtual_gearing_profile = currentIndex
                     }
                     Label {
+                        property string machines: "bike"
                         text: qsTr("Select the same sequential gearing profile as in Rouvy.")
                         wrapMode: Text.WordWrap
                         Layout.fillWidth: true
                         color: window.ui.modern ? window.ui.textMuted : Material.color(Material.Lime)
                     }
-
 
                     MachineRows { filter: settingsPane.machineFilter }
                 }
