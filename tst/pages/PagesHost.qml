@@ -53,6 +53,7 @@ Item {
         property string themeMode: "dark"
         property string themeName: "graphite"
         property string accentName: "violet"
+        property var a: ({ violet: "#B69DF8", blue: "#7AB8FF", teal: "#4FD8C4", green: "#7EDC8A", orange: "#FFB36B", pink: "#F7A1C4" })
         property color bg: "#111318"
         property color surface: "#1B1E24"
         property color surfaceHigh: "#23272E"
