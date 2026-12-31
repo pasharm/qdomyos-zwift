@@ -145,6 +145,17 @@ Item {
             verify(s.remote.visible)
         }
 
+        // Brought up, turned on and put away: it is in use now
+        function test_accessory_turned_on_while_shown() {
+            var s = make("bike")
+            s.rows.shown = true
+            s.settings.remote = true
+            s.rows.shown = false
+            verify(s.remote.visible)
+            verify(!s.run.visible)
+            compare(s.rows.hiddenCount, 5)
+        }
+
         function test_condition_of_its_own() {
             var s = make("treadmill", { details: false })
             verify(!s.details.visible)
