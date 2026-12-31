@@ -3,6 +3,7 @@
 
 #include "bluetoothdevicetype.h"
 #include "qdebugfixup.h"
+#include "qzclock.h"
 #include "sessionline.h"
 #include <QDateTime>
 #include <math.h>
