@@ -99,18 +99,22 @@ Page {
             // stood still meanwhile
             readonly property int workoutState: rootItem.workoutStopped ? 2 : (rootItem.workoutPaused ? 1 : 0)
             property real shown: 1
-            property double changedAt: 0
+            property double quietUntil: 0
             // The press under way counts; a change of the state under the finger (the machine paused by
             // itself) takes it back: its release would act on the new button
             property bool taken: false
             function settled() {
-                var passed = Date.now() - changedAt
-                return !appear.running && (passed < 0 || passed >= 300) // below 0: the clock was set back
+                var left = quietUntil - Date.now()
+                return !appear.running && (left <= 0 || left > 1000) // above 1000: the clock was set back
             }
-            function arrive() { taken = false; changedAt = Date.now(); appear.restart() }
-            onWorkoutStateChanged: if (byState) arrive()
-            // The buttons come where a finger may be on its way to Bluetooth, which moves aside
-            onSearchingChanged: if (!searching) arrive()
+            function arrive(quiet) {
+                taken = false
+                quietUntil = Math.max(quietUntil, Date.now() + quiet)
+                appear.restart()
+            }
+            onWorkoutStateChanged: if (byState) arrive(300)
+            // Longer here: Pause comes where Bluetooth was, and a finger may be on its way to it
+            onSearchingChanged: if (!searching) arrive(1000)
             NumberAnimation {
                 id: appear
                 target: modernRow
