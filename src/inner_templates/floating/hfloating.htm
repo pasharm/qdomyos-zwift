@@ -127,7 +127,7 @@
     }
 
     /* The next step of the workout is a text, longer than the numbers of the other metrics: its cell is as wide as
-       the text. fitMetricsBar() puts it on two lines when they fit, else it wraps with no room for one */
+       the text. fitMetricsBar() puts it on two lines when the bar does not scroll more, else it wraps with no room for one */
     .horizontal-bar .metric.nextrow {
       flex: 0 1 auto;
     }
@@ -974,8 +974,8 @@
                         // With a large font of the system the bar can be too high or too wide already without the two lines.
                         // Measured with no scroll bar: one left from the fit of the times would wrap the text and add height
                         bar.style.overflowY = 'hidden';
-                        var width = Math.max(bar.scrollWidth, bar.clientWidth);
-                        var height = Math.max(bar.scrollHeight, bar.clientHeight);
+                        var wide = bar.scrollWidth - bar.clientWidth;
+                        var high = bar.scrollHeight - bar.clientHeight;
 
                         var time = bar.querySelector('.elapsed-value, .rowremainingtime-value');
                         var size = time ? time.style.fontSize : '';
@@ -983,7 +983,8 @@
                         next.innerHTML = lines.join('<br>');
                         fitMetricIcons([size]);
                         // its own width too: a line wider than the cell would wrap to a third one, and the bar may have the height
-                        if (next.scrollWidth <= next.clientWidth && bar.scrollWidth <= width && bar.scrollHeight <= height) return;
+                        if (next.scrollWidth <= next.clientWidth && bar.scrollWidth - bar.clientWidth <= wide &&
+                            bar.scrollHeight - bar.clientHeight <= high) return;
                         // The scroll bar of the two lines goes first: in the narrower bar one line could wrap and keep it
                         bar.style.overflowY = 'hidden';
                         next.style.whiteSpace = '';
