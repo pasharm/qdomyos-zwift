@@ -69,7 +69,9 @@ Page {
         // The workout state picks them: one wide Start or Pause, while paused Resume and Stop -
         // stopping takes a pause first, so a running workout is not ended by a slip of the finger.
         // The row is as wide in every state, so Bluetooth stays where it is. With ui_state_buttons
-        // off (Experimental Features) Start/Pause, Stop and Lap are always there, as before
+        // off (Experimental Features) Start/Pause, Stop and Lap are there in every state, as before.
+        // Until the first equipment connects there is nothing to control: Bluetooth alone, over the
+        // search page
         Row {
             id: modernRow
             visible: page.modernControlsShown
@@ -83,6 +85,9 @@ Page {
 
             readonly property bool byState: window.ui.stateButtons
             readonly property bool paired: byState && rootItem.workoutPaused
+            // The search page is shown (modernEmpty). labelHelp goes off with the first equipment and stays
+            // off: a connection lost during a workout leaves the buttons, to pause and to save it
+            readonly property bool searching: typeof rootItem === "undefined" || rootItem.labelHelp
             // Room left at the ends of a pill beside its label: smaller in the pair (180 and 116 dp),
             // so "Hentikan" (id) fits on Stop, and more of the words at a larger text
             readonly property int labelInset: paired ? 12 : 24
@@ -102,7 +107,10 @@ Page {
                 var passed = Date.now() - changedAt
                 return !appear.running && (passed < 0 || passed >= 300) // below 0: the clock was set back
             }
-            onWorkoutStateChanged: if (byState) { taken = false; changedAt = Date.now(); appear.restart() }
+            function arrive() { taken = false; changedAt = Date.now(); appear.restart() }
+            onWorkoutStateChanged: if (byState) arrive()
+            // The buttons come where a finger may be on its way to Bluetooth, which moves aside
+            onSearchingChanged: if (!searching) arrive()
             NumberAnimation {
                 id: appear
                 target: modernRow
@@ -171,6 +179,7 @@ Page {
 
             AbstractButton {
                 id: modernStart
+                visible: !modernRow.searching
                 // alone it takes the place of two buttons and the gap between them
                 width: !modernRow.byState ? 120 : (modernRow.paired ? 180 : 248)
                 height: 56
@@ -225,7 +234,7 @@ Page {
             // By the state only while paused, in the place of Lap: the reminder to end the workout
             AbstractButton {
                 id: modernStop
-                visible: modernRow.paired || !modernRow.byState
+                visible: !modernRow.searching && (modernRow.paired || !modernRow.byState)
                 width: modernRow.byState ? 116 : 120
                 height: 56
                 opacity: modernRow.shown
@@ -275,7 +284,7 @@ Page {
             // By the state hidden while paused: Stop takes its place
             AbstractButton {
                 id: modernLap
-                visible: !modernRow.paired
+                visible: !modernRow.searching && !modernRow.paired
                 width: 48
                 height: 56
                 enabled: rootItem.lap
