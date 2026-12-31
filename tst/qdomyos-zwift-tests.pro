@@ -64,6 +64,7 @@ SOURCES += \
         ToolTests/charttiletests.cpp \
         ToolTests/tilesizetests.cpp \
         ToolTests/currentsetuptests.cpp \
+        ToolTests/pelotonstarttests.cpp \
         ToolTests/testsettingstestsuite.cpp \
         ToolTests/testsettingssecuritytestsuite.cpp \
         ToolTests/profilesettingsdecrypttests.cpp \
