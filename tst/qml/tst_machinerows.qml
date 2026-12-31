@@ -24,19 +24,20 @@ Item {
     }
 
     Component {
-        id: store
-        QtObject {
-            property string settings_machine: ""
-            property bool remote: false
-            property bool details: true
-        }
-    }
-    Component { id: filterObject; MachineFilter { } }
-    Component {
         id: section
+        // with the page around it: the settings and the filter go away with the section, not before it
         ColumnLayout {
-            property var filter
-            property var settings
+            property alias filter: filter
+            property alias settings: store
+            property alias remoteOn: store.remote
+            property alias detailsOn: store.details
+            QtObject {
+                id: store
+                property string settings_machine: ""
+                property bool remote: false
+                property bool details: true
+            }
+            MachineFilter { id: filter; settings: store }
             property alias rows: rows
             property alias shared: shared
             property alias sharedHint: sharedHint
@@ -81,9 +82,7 @@ Item {
 
         function make(machine, values) {
             rootItem.machine = machine
-            var settings = createTemporaryObject(store, window, values || {})
-            var filter = createTemporaryObject(filterObject, window, { settings: settings })
-            return createTemporaryObject(section, window, { filter: filter, settings: settings })
+            return createTemporaryObject(section, window, values || {})
         }
 
         function test_other_machines_are_left_out_with_their_descriptions() {
@@ -139,7 +138,7 @@ Item {
         // An accessory that is on stays; switched off it stays until the section is opened again
         function test_accessory_in_use() {
             verify(!make("bike").remote.visible)
-            var s = make("bike", { remote: true })
+            var s = make("bike", { remoteOn: true })
             verify(s.remote.visible)
             s.settings.remote = false
             verify(s.remote.visible)
@@ -157,11 +156,11 @@ Item {
         }
 
         function test_condition_of_its_own() {
-            var s = make("treadmill", { details: false })
+            var s = make("treadmill", { detailsOn: false })
             verify(!s.details.visible)
             s.settings.details = true
             verify(s.details.visible)
-            s = make("bike", { details: false })
+            s = make("bike", { detailsOn: false })
             compare(s.rows.hiddenCount, 5)
             s.rows.shown = true
             verify(!s.details.visible)
