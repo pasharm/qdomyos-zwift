@@ -988,6 +988,7 @@ devices/treadmillcalories.h \
 mainwindow.h \
 trainprogram.h \
 targethint.h \
+routeprofile.h \
 tracklap.h \
 workoutprofile.h \
 devices/truetreadmill/truetreadmill.h \

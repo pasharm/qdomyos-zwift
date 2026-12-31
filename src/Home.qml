@@ -763,7 +763,7 @@ HomeForm {
     // to add). Coloured icons (heart, watt, kcal, resistance) stay as they are
     readonly property var monoIcons: ["cadence", "clock", "elevationgain", "fan", "force_curve", "gears", "inclination",
                                       "joul", "jumprope", "link", "numbers", "odometer", "oscillation",
-                                      "pace", "rowing", "ruler", "scale", "speed", "steering", "steps",
+                                      "pace", "route", "routeheight", "rowing", "ruler", "scale", "speed", "steering", "steps",
                                       "thermometer", "timer"]
     function monoTileIcon(source) {
         // the file name of the icon without the folder and ".png"
@@ -1469,7 +1469,8 @@ HomeForm {
                                 height: hiddenCard.height
                                 readonly property string metric: hiddenTile.tile ? hiddenTile.tile.chartMetric : ""
                                 sourceComponent: metric === "force_curve" ? hiddenForceCurve : metric === "nextrows" ? hiddenWorkout
-                                                 : metric === "track" ? hiddenTrack : metric === "heart_zones" ? hiddenZones : hiddenPlainChart
+                                                 : metric === "track" ? hiddenTrack : metric === "route" ? hiddenRoute
+                                                 : metric === "height" ? hiddenHeight : metric === "heart_zones" ? hiddenZones : hiddenPlainChart
                                 Component {
                                     id: hiddenPlainChart
                                     ChartTile {
@@ -1494,6 +1495,24 @@ HomeForm {
                             Component {
                                 id: hiddenZones
                                 ZonesTile {
+                                    tile: hiddenTile.tile
+                                    zoom: hiddenTile.zoom
+                                    badges: true
+                                    sample: true
+                                }
+                            }
+                            Component {
+                                id: hiddenHeight
+                                HeightTile {
+                                    tile: hiddenTile.tile
+                                    zoom: hiddenTile.zoom
+                                    badges: true
+                                    sample: true
+                                }
+                            }
+                            Component {
+                                id: hiddenRoute
+                                RouteTile {
                                     tile: hiddenTile.tile
                                     zoom: hiddenTile.zoom
                                     badges: true
@@ -2314,7 +2333,8 @@ HomeForm {
             // VoiceOver accessibility support. The search on the heart rate tile is its own button (heartTap): a press
             // action here would make every tile clickable for Android, also the ones that do nothing on a tap
             Accessible.role: largeButton ? Accessible.Button : (writable ? Accessible.Pane : Accessible.StaticText)
-            // Next Rows with its chart (WorkoutTile), Track Lap (TrackTile) and Heart Zones (ZonesTile): what the picture shows.
+            // Next Rows with its chart (WorkoutTile), Track Lap (TrackTile), Route (RouteTile), Elevation (HeightTile) and
+            // Heart Zones (ZonesTile): what the picture shows.
             // Away from the page it is hidden and does not follow the workout: the value then
             property Item workoutItem: null
             readonly property string workoutSpoken: workoutItem && workoutItem.visible ? workoutItem.spoken : ""
@@ -2440,6 +2460,30 @@ HomeForm {
                     Component.onCompleted: id1.workoutItem = this
                 }
             }
+            // Route: the line of the loaded GPX file, the modern look only too
+            Component {
+                id: routeTileComponent
+                RouteTile {
+                    tile: modelData
+                    zoom: settings.ui_zoom / 100
+                    badges: editMode
+                    wide: id1.cell.w > 1
+                    tall: id1.cell.h > 1
+                    Component.onCompleted: id1.workoutItem = this
+                }
+            }
+            // Elevation: the heights along the same file, the modern look only too
+            Component {
+                id: heightTileComponent
+                HeightTile {
+                    tile: modelData
+                    zoom: settings.ui_zoom / 100
+                    badges: editMode
+                    wide: id1.cell.w > 1
+                    tall: id1.cell.h > 1
+                    Component.onCompleted: id1.workoutItem = this
+                }
+            }
             // Heart Zones, the modern look only too
             Component {
                 id: zonesTileComponent
@@ -2452,7 +2496,8 @@ HomeForm {
                     Component.onCompleted: id1.workoutItem = this
                 }
             }
-            readonly property bool classicChart: chartMetric !== "" && chartMetric !== "track" && chartMetric !== "heart_zones"
+            readonly property bool classicChart: chartMetric !== "" && chartMetric !== "track" && chartMetric !== "route" &&
+                                                 chartMetric !== "height" && chartMetric !== "heart_zones"
 
             // The heart rate tile: a tap does what a tap on the Bluetooth icon does – with no machine yet it searches
             // for it (bluetoothSearchNow(), nothing with one connected), and it looks for the heart rate sensor
@@ -2473,6 +2518,27 @@ HomeForm {
                 Accessible.focusable: true
                 Accessible.ignored: !enabled
                 Accessible.onPressAction: { if (enabled) { rootItem.bluetoothSearchNow(); rootItem.reconnectHeartRateBelt("", false); } }
+            }
+
+            // The route tile with its line: a tap turns the route so that it is larger, or north up again. A button for a screen
+            // reader, as the heart rate tile. Without a route there is nothing to turn
+            MouseArea {
+                id: routeTap
+                objectName: "routeTap"
+                width: id1.width - 2 * settings.ui_zoom / 100
+                height: id1.height - 2 * settings.ui_zoom / 100
+                enabled: window.ui.modern && identificator === "route" && !window.lockTiles && id1.cell.h >= 1 &&
+                         id1.workoutItem !== null && id1.workoutItem.canTurn === true
+                onClicked: rootItem.turnRoute()
+                Accessible.role: Accessible.Button
+                Accessible.name: name + ": " + (id1.workoutItem !== null && id1.workoutItem.turned === true
+                                                //: For a screen reader, on the Route tile: turns the route back, with north at the top
+                                                ? qsTr("Turn north up")
+                                                //: For a screen reader, on the Route tile: turns the line of the route so that it is larger
+                                                : qsTr("Turn the route"))
+                Accessible.focusable: true
+                Accessible.ignored: !enabled
+                Accessible.onPressAction: { if (enabled) rootItem.turnRoute() }
             }
 
             // The cadence and step count tiles, with a cadence or power sensor (a footpod) chosen: a tap looks for it
@@ -2805,6 +2871,8 @@ HomeForm {
                     active: modernTile.charted
                     sourceComponent: chartMetric === "force_curve" ? forceCurveTileComponent : chartMetric === "nextrows" ? workoutTileComponent
                                      : chartMetric === "track" ? trackTileComponent
+                                     : chartMetric === "route" ? routeTileComponent
+                                     : chartMetric === "height" ? heightTileComponent
                                      : chartMetric === "heart_zones" ? zonesTileComponent : chartTileComponent
                 }
 

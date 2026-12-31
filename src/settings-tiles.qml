@@ -1311,6 +1311,80 @@ ScrollView {
         }
 
         AccordionCheckElement {
+            id: routeEnabledAccordion
+            title: qsTr("Route")
+            linkedBoolSetting: "tile_route_enabled"
+            settings: settingsTilesPane.settings
+            card: true
+            description: qsTr("The line of the loaded GPX route without a map: the part done, the place on it and the distance. A tap on the tile turns the route so that it is larger, or north up again.")
+            accordionContent: RowLayout {
+                spacing: 10
+                Label {
+                    id: labelRouteOrder
+                    text: qsTr("Order index:")
+                    wrapMode: window.ui.modern ? Text.WordWrap : window.labelWrap
+                    Layout.fillWidth: true
+                    horizontalAlignment: window.ui.modern ? Text.AlignLeft : Text.AlignRight
+                }
+                UiComboBox {
+                    id: routeOrderTextField
+                    Accessible.name: routeEnabledAccordion.title + ", " + labelRouteOrder.text + " " + displayText
+                    model: rootItem.tile_order
+                    savedText: settings.tile_route_order
+                    Layout.fillHeight: false
+                    Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
+                    onActivated: {
+                        displayText = routeOrderTextField.currentValue
+                     }
+                }
+                UiButton {
+                    id: okRouteOrderButton
+                    text: qsTr("OK")
+                    enabled: routeOrderTextField.dirty
+                    Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
+                    onClicked: {settings.tile_route_order = routeOrderTextField.displayText; toast.show(qsTr("Setting saved!")); }
+                }
+            }
+        }
+
+        AccordionCheckElement {
+            id: routeHeightEnabledAccordion
+            title: qsTr("Elevation")
+            linkedBoolSetting: "tile_route_height_enabled"
+            settings: settingsTilesPane.settings
+            card: true
+            description: qsTr("The heights along the loaded GPX route: the part done, the place on it, the height there and the climb still ahead.")
+            accordionContent: RowLayout {
+                spacing: 10
+                Label {
+                    id: labelRouteHeightOrder
+                    text: qsTr("Order index:")
+                    wrapMode: window.ui.modern ? Text.WordWrap : window.labelWrap
+                    Layout.fillWidth: true
+                    horizontalAlignment: window.ui.modern ? Text.AlignLeft : Text.AlignRight
+                }
+                UiComboBox {
+                    id: routeHeightOrderTextField
+                    Accessible.name: routeHeightEnabledAccordion.title + ", " + labelRouteHeightOrder.text + " " + displayText
+                    model: rootItem.tile_order
+                    savedText: settings.tile_route_height_order
+                    Layout.fillHeight: false
+                    Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
+                    onActivated: {
+                        displayText = routeHeightOrderTextField.currentValue
+                     }
+                }
+                UiButton {
+                    id: okRouteHeightOrderButton
+                    text: qsTr("OK")
+                    enabled: routeHeightOrderTextField.dirty
+                    Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
+                    onClicked: {settings.tile_route_height_order = routeHeightOrderTextField.displayText; toast.show(qsTr("Setting saved!")); }
+                }
+            }
+        }
+
+        AccordionCheckElement {
             id: pelotonResistanceEnabledAccordion
             title: qsTr("Peloton Resistance")
             linkedBoolSetting: "tile_peloton_resistance_enabled"

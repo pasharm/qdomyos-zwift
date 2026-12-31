@@ -2,7 +2,7 @@
   "$schema": "https://qdomyos-zwift.local/settings-catalog.schema.json",
   "schemaVersion": 1,
   "format": "qdomyos-zwift-settings-catalog",
-  "settingCount": 1170,
+  "settingCount": 1175,
   "pages": [
     {
       "key": "page_custom_gear_table",
@@ -18468,6 +18468,82 @@
       "defaultExpression": "\"\"",
       "options": null,
       "restartRequired": false
+    },
+    {
+      "key": "tile_route_enabled",
+      "name": "Route",
+      "description": "The line of the loaded GPX route without a map: the part done, the place on it and the distance. A tap on the tile turns the route so that it is larger, or north up again.",
+      "parent": "Tiles Options",
+      "type": "boolean",
+      "qmlType": "bool",
+      "control": "switch",
+      "visible": true,
+      "defaultValue": false,
+      "defaultExpression": "false",
+      "options": null,
+      "restartRequired": false
+    },
+    {
+      "key": "tile_route_order",
+      "name": "Order index",
+      "description": null,
+      "parent": "tile_route_enabled",
+      "type": "integer",
+      "qmlType": "int",
+      "control": "select",
+      "visible": true,
+      "defaultValue": 94,
+      "defaultExpression": "94",
+      "options": {
+        "source": "expression",
+        "expression": "rootItem.tile_order"
+      },
+      "restartRequired": false
+    },
+    {
+      "key": "tile_route_turned",
+      "name": "Turn the route",
+      "description": "Internal: the line on the Route tile is turned so that it is larger. Changed by a tap on the tile.",
+      "parent": "tile_route_enabled",
+      "type": "boolean",
+      "qmlType": "bool",
+      "control": "internal",
+      "visible": false,
+      "defaultValue": false,
+      "defaultExpression": "false",
+      "options": null,
+      "restartRequired": false
+    },
+    {
+      "key": "tile_route_height_enabled",
+      "name": "Elevation",
+      "description": "The heights along the loaded GPX route: the part done, the place on it, the height there and the climb still ahead.",
+      "parent": "Tiles Options",
+      "type": "boolean",
+      "qmlType": "bool",
+      "control": "switch",
+      "visible": true,
+      "defaultValue": false,
+      "defaultExpression": "false",
+      "options": null,
+      "restartRequired": false
+    },
+    {
+      "key": "tile_route_height_order",
+      "name": "Order index",
+      "description": null,
+      "parent": "tile_route_height_enabled",
+      "type": "integer",
+      "qmlType": "int",
+      "control": "select",
+      "visible": true,
+      "defaultValue": 93,
+      "defaultExpression": "93",
+      "options": {
+        "source": "expression",
+        "expression": "rootItem.tile_order"
+      },
+      "restartRequired": false
     }
   ],
   "legacyHierarchy": {
@@ -20717,9 +20793,14 @@
       "tile_track_lap_enabled": "settings-tiles.qml",
       "tile_track_lap_order": "settings-tiles.qml",
       "tile_track_lap_length": "settings-tiles.qml",
+      "tile_route_enabled": "settings-tiles.qml",
+      "tile_route_order": "settings-tiles.qml",
+      "tile_route_height_enabled": "settings-tiles.qml",
+      "tile_route_height_order": "settings-tiles.qml",
       "tile_hr_zones_enabled": "settings-tiles.qml",
       "tile_hr_zones_order": "settings-tiles.qml",
       "tile_targets": "settings.qml",
+      "tile_route_turned": "settings.qml",
       "waterrower_usb": "settings.qml",
       "watt_bike_emulator": "settings.qml",
       "watt_gain": "settings.qml",

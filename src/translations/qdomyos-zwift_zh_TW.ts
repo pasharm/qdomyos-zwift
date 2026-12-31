@@ -912,6 +912,19 @@
     </message>
 </context>
 <context>
+    <name>HeightTile</name>
+    <message>
+        <source>No route</source>
+        <extracomment>Tile without a loaded GPX route</extracomment>
+        <translation>無路線</translation>
+    </message>
+    <message>
+        <source>No elevation data</source>
+        <extracomment>Elevation tile: the loaded GPX file has no heights</extracomment>
+        <translation>無海拔資料</translation>
+    </message>
+</context>
+<context>
     <name>Home</name>
     <message>
         <source>Peloton Workout in progress</source>
@@ -1171,6 +1184,16 @@ Would you like to enable the required services?</source>
     <message>
         <source>Tile options: %1</source>
         <translation>資訊磚選項：%1</translation>
+    </message>
+    <message>
+        <source>Turn north up</source>
+        <extracomment>For a screen reader, on the Route tile: turns the route back, with north at the top</extracomment>
+        <translation>轉為北方朝上</translation>
+    </message>
+    <message>
+        <source>Turn the route</source>
+        <extracomment>For a screen reader, on the Route tile: turns the line of the route so that it is larger</extracomment>
+        <translation>旋轉路線</translation>
     </message>
 </context>
 <context>
@@ -2137,6 +2160,19 @@ Do you want to update QZ settings?</source>
     <message>
         <source>Restore Defaults</source>
         <translation>還原預設值</translation>
+    </message>
+</context>
+<context>
+    <name>RouteTile</name>
+    <message>
+        <source>No route</source>
+        <extracomment>Tile without a loaded GPX route</extracomment>
+        <translation>無路線</translation>
+    </message>
+    <message>
+        <source>N</source>
+        <extracomment>The north on a compass, as short as possible</extracomment>
+        <translation>北</translation>
     </message>
 </context>
 <context>
@@ -6080,6 +6116,35 @@ and restart QZ</source>
         <source>T.Cadence(jpm)</source>
         <extracomment>Tile title on a jump rope: target jumps per minute</extracomment>
         <translation>目標跳繩頻率（次/分）</translation>
+    </message>
+    <message>
+        <source>Route</source>
+        <extracomment>Tile title: the line of the loaded GPX route and the place of the workout on it</extracomment>
+        <translation>路線</translation>
+    </message>
+    <message>
+        <source>of %1</source>
+        <extracomment>Route tile: the length of the route after the distance done, &quot;3.8 km&quot; and under it &quot;of 10.8 km&quot;</extracomment>
+        <translation>/ %1</translation>
+    </message>
+    <message>
+        <source>%1 left</source>
+        <extracomment>Route tile: the distance to the finish, &quot;7.0 km left&quot;</extracomment>
+        <translation>剩餘 %1</translation>
+    </message>
+    <message>
+        <source>Elevation</source>
+        <extracomment>Tile title: the heights along the loaded GPX route, not the elevation gain of the workout</extracomment>
+        <translation>海拔</translation>
+    </message>
+    <message>
+        <source>%1 ft</source>
+        <translation>%1 英尺</translation>
+    </message>
+    <message>
+        <source>%1 of climb left</source>
+        <extracomment>For a screen reader, on the Elevation tile: how much of the climb of the route is still ahead, &quot;119 m of climb left&quot;</extracomment>
+        <translation>剩餘爬升 %1</translation>
     </message>
 </context>
 <context>
@@ -12195,6 +12260,22 @@ Stryd 感測器請使用：A = -0.96, B = 1.33
     <message>
         <source>Peak of the arch, % of the drive time:</source>
         <translation>弧線峰值，占拉槳時間的 %：</translation>
+    </message>
+    <message>
+        <source>Route</source>
+        <translation>路線</translation>
+    </message>
+    <message>
+        <source>The line of the loaded GPX route without a map: the part done, the place on it and the distance. A tap on the tile turns the route so that it is larger, or north up again.</source>
+        <translation>以線條顯示已載入的 GPX 路線，不含地圖：已完成的部分、目前位置和距離。點一下圖磚可旋轉路線使其更大，再點一次恢復北方朝上。</translation>
+    </message>
+    <message>
+        <source>Elevation</source>
+        <translation>海拔</translation>
+    </message>
+    <message>
+        <source>The heights along the loaded GPX route: the part done, the place on it, the height there and the climb still ahead.</source>
+        <translation>已載入的 GPX 路線沿途的海拔：已完成的部分、目前位置、該處海拔和剩餘爬升。</translation>
     </message>
 </context>
 <context>

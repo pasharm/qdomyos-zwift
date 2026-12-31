@@ -912,6 +912,19 @@
     </message>
 </context>
 <context>
+    <name>HeightTile</name>
+    <message>
+        <source>No route</source>
+        <extracomment>Tile without a loaded GPX route</extracomment>
+        <translation>ルートなし</translation>
+    </message>
+    <message>
+        <source>No elevation data</source>
+        <extracomment>Elevation tile: the loaded GPX file has no heights</extracomment>
+        <translation>標高データなし</translation>
+    </message>
+</context>
+<context>
     <name>Home</name>
     <message>
         <source>Peloton Workout in progress</source>
@@ -1187,6 +1200,16 @@ Would you like to enable the required services?</source>
     <message>
         <source>Tile options: %1</source>
         <translation>タイルの設定: %1</translation>
+    </message>
+    <message>
+        <source>Turn north up</source>
+        <extracomment>For a screen reader, on the Route tile: turns the route back, with north at the top</extracomment>
+        <translation>北を上にする</translation>
+    </message>
+    <message>
+        <source>Turn the route</source>
+        <extracomment>For a screen reader, on the Route tile: turns the line of the route so that it is larger</extracomment>
+        <translation>ルートを回転</translation>
     </message>
 </context>
 <context>
@@ -2153,6 +2176,19 @@ QZの設定を更新しますか?</translation>
     <message>
         <source>Restore Defaults</source>
         <translation>デフォルトに戻す</translation>
+    </message>
+</context>
+<context>
+    <name>RouteTile</name>
+    <message>
+        <source>No route</source>
+        <extracomment>Tile without a loaded GPX route</extracomment>
+        <translation>ルートなし</translation>
+    </message>
+    <message>
+        <source>N</source>
+        <extracomment>The north on a compass, as short as possible</extracomment>
+        <translation>北</translation>
     </message>
 </context>
 <context>
@@ -6126,6 +6162,35 @@ QZを再起動してください</translation>
         <source>T.Cadence(jpm)</source>
         <extracomment>Tile title on a jump rope: target jumps per minute</extracomment>
         <translation>目標ケイデンス(回/分)</translation>
+    </message>
+    <message>
+        <source>Route</source>
+        <extracomment>Tile title: the line of the loaded GPX route and the place of the workout on it</extracomment>
+        <translation>ルート</translation>
+    </message>
+    <message>
+        <source>of %1</source>
+        <extracomment>Route tile: the length of the route after the distance done, &quot;3.8 km&quot; and under it &quot;of 10.8 km&quot;</extracomment>
+        <translation>/ %1</translation>
+    </message>
+    <message>
+        <source>%1 left</source>
+        <extracomment>Route tile: the distance to the finish, &quot;7.0 km left&quot;</extracomment>
+        <translation>残り %1</translation>
+    </message>
+    <message>
+        <source>Elevation</source>
+        <extracomment>Tile title: the heights along the loaded GPX route, not the elevation gain of the workout</extracomment>
+        <translation>標高</translation>
+    </message>
+    <message>
+        <source>%1 ft</source>
+        <translation>%1 ft</translation>
+    </message>
+    <message>
+        <source>%1 of climb left</source>
+        <extracomment>For a screen reader, on the Elevation tile: how much of the climb of the route is still ahead, &quot;119 m of climb left&quot;</extracomment>
+        <translation>残りの上り %1</translation>
     </message>
 </context>
 <context>
@@ -12351,6 +12416,22 @@ AとBの両方が0の場合、QZはデフォルトの計算式（9.8 × 体重 �
     <message>
         <source>Peak of the arch, % of the drive time:</source>
         <translation>弧のピーク（ドライブ時間の%）:</translation>
+    </message>
+    <message>
+        <source>Route</source>
+        <translation>ルート</translation>
+    </message>
+    <message>
+        <source>The line of the loaded GPX route without a map: the part done, the place on it and the distance. A tap on the tile turns the route so that it is larger, or north up again.</source>
+        <translation>読み込んだ GPX ルートを地図なしの線で表示します。走行済みの部分、現在地、距離がわかります。タイルをタップすると、ルートが大きく見える向きに回転し、もう一度タップすると北が上に戻ります。</translation>
+    </message>
+    <message>
+        <source>Elevation</source>
+        <translation>標高</translation>
+    </message>
+    <message>
+        <source>The heights along the loaded GPX route: the part done, the place on it, the height there and the climb still ahead.</source>
+        <translation>読み込んだ GPX ルートの標高を表示します。走行済みの部分、現在地、その標高、残りの上りがわかります。</translation>
     </message>
 </context>
 <context>

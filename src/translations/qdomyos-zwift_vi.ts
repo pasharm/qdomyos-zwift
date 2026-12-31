@@ -912,6 +912,19 @@
     </message>
 </context>
 <context>
+    <name>HeightTile</name>
+    <message>
+        <source>No route</source>
+        <extracomment>Tile without a loaded GPX route</extracomment>
+        <translation>Không có lộ trình</translation>
+    </message>
+    <message>
+        <source>No elevation data</source>
+        <extracomment>Elevation tile: the loaded GPX file has no heights</extracomment>
+        <translation>Không có dữ liệu độ cao</translation>
+    </message>
+</context>
+<context>
     <name>Home</name>
     <message>
         <source>Peloton Workout in progress</source>
@@ -1171,6 +1184,16 @@ Bạn có muốn bật các dịch vụ cần thiết không?</translation>
     <message>
         <source>Tile options: %1</source>
         <translation>Tùy chọn ô: %1</translation>
+    </message>
+    <message>
+        <source>Turn north up</source>
+        <extracomment>For a screen reader, on the Route tile: turns the route back, with north at the top</extracomment>
+        <translation>Xoay hướng bắc lên trên</translation>
+    </message>
+    <message>
+        <source>Turn the route</source>
+        <extracomment>For a screen reader, on the Route tile: turns the line of the route so that it is larger</extracomment>
+        <translation>Xoay lộ trình</translation>
     </message>
 </context>
 <context>
@@ -2137,6 +2160,19 @@ Bạn có muốn cập nhật cài đặt QZ không?</translation>
     <message>
         <source>Restore Defaults</source>
         <translation>Khôi phục mặc định</translation>
+    </message>
+</context>
+<context>
+    <name>RouteTile</name>
+    <message>
+        <source>No route</source>
+        <extracomment>Tile without a loaded GPX route</extracomment>
+        <translation>Không có lộ trình</translation>
+    </message>
+    <message>
+        <source>N</source>
+        <extracomment>The north on a compass, as short as possible</extracomment>
+        <translation>B</translation>
     </message>
 </context>
 <context>
@@ -6080,6 +6116,35 @@ rồi khởi động lại QZ</translation>
         <source>T.Cadence(jpm)</source>
         <extracomment>Tile title on a jump rope: target jumps per minute</extracomment>
         <translation>Nhịp mục tiêu (lần/ph)</translation>
+    </message>
+    <message>
+        <source>Route</source>
+        <extracomment>Tile title: the line of the loaded GPX route and the place of the workout on it</extracomment>
+        <translation>Lộ trình</translation>
+    </message>
+    <message>
+        <source>of %1</source>
+        <extracomment>Route tile: the length of the route after the distance done, &quot;3.8 km&quot; and under it &quot;of 10.8 km&quot;</extracomment>
+        <translation>/ %1</translation>
+    </message>
+    <message>
+        <source>%1 left</source>
+        <extracomment>Route tile: the distance to the finish, &quot;7.0 km left&quot;</extracomment>
+        <translation>còn %1</translation>
+    </message>
+    <message>
+        <source>Elevation</source>
+        <extracomment>Tile title: the heights along the loaded GPX route, not the elevation gain of the workout</extracomment>
+        <translation>Độ cao</translation>
+    </message>
+    <message>
+        <source>%1 ft</source>
+        <translation>%1 ft</translation>
+    </message>
+    <message>
+        <source>%1 of climb left</source>
+        <extracomment>For a screen reader, on the Elevation tile: how much of the climb of the route is still ahead, &quot;119 m of climb left&quot;</extracomment>
+        <translation>còn leo %1</translation>
     </message>
 </context>
 <context>
@@ -12195,6 +12260,22 @@ Mặc định: A = -0.96, B = 1.33</translation>
     <message>
         <source>Peak of the arch, % of the drive time:</source>
         <translation>Đỉnh vòng cung, % thời gian kéo:</translation>
+    </message>
+    <message>
+        <source>Route</source>
+        <translation>Lộ trình</translation>
+    </message>
+    <message>
+        <source>The line of the loaded GPX route without a map: the part done, the place on it and the distance. A tap on the tile turns the route so that it is larger, or north up again.</source>
+        <translation>Đường vẽ của lộ trình GPX đã tải, không có bản đồ: phần đã đi, vị trí trên lộ trình và quãng đường. Chạm vào ô để xoay lộ trình cho lớn hơn, hoặc đưa hướng bắc trở lại phía trên.</translation>
+    </message>
+    <message>
+        <source>Elevation</source>
+        <translation>Độ cao</translation>
+    </message>
+    <message>
+        <source>The heights along the loaded GPX route: the part done, the place on it, the height there and the climb still ahead.</source>
+        <translation>Độ cao dọc theo lộ trình GPX đã tải: phần đã đi, vị trí trên lộ trình, độ cao tại đó và đoạn leo còn lại.</translation>
     </message>
 </context>
 <context>

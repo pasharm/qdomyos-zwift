@@ -3987,6 +3987,25 @@ class QZSettings {
     static const QString default_tile_targets;
 
     /**
+     * @brief The Route tile: the line of the loaded GPX route, routeprofile.h. Turned: so that the line is larger, not with
+     * north up; a tap on the tile changes it, homeform::turnRoute()
+     */
+    static const QString tile_route_enabled;
+    static constexpr bool default_tile_route_enabled = false;
+    static const QString tile_route_order;
+    static constexpr int default_tile_route_order = 94;
+    static const QString tile_route_turned;
+    static constexpr bool default_tile_route_turned = false;
+
+    /**
+     * @brief The Elevation tile: the heights along the loaded GPX route, routeprofile.h
+     */
+    static const QString tile_route_height_enabled;
+    static constexpr bool default_tile_route_height_enabled = false;
+    static const QString tile_route_height_order;
+    static constexpr int default_tile_route_height_order = 93;
+
+    /**
      * @brief Write the QSettings values using the constants from this namespace.
      * @param showDefaults Optionally indicates if the default should be shown with the key.
      */

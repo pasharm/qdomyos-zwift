@@ -15,6 +15,7 @@
 #include "qmdnsengine/resolver.h"
 #include "screencapture.h"
 #include "sessionline.h"
+#include "routeprofile.h"
 #include "smtpclient/src/SmtpMime"
 #include "targethint.h"
 #include "tracklap.h"
@@ -1192,6 +1193,21 @@ public:
     // The length of the track in metres, from the options of the tile (ChartTilePanel.qml): stored and shown at once
     Q_INVOKABLE void setTrackLength(int metres);
     void updateTrackLap();
+    // The Route and the Elevation tile. route(): line - x, y (km to the east and to the north of the start) and km of its points
+    // one after another; with heights also profile - km and metres of its points, low and high - the lowest and the highest of
+    // them. Empty without a loaded route. routePlace(): x, y and km of the workout on it, distance ("3.8 km"), total
+    // ("of 10.8 km"), left ("7.0 km left") and turned - the line is turned so that it is larger, north is not up.
+    // With heights also altitude (metres), height ("153 m"), climb and climbLeft - up to the finish ("\u2191 119 m" and
+    // "\u2191 119 m left"), climbSpoken - the same for a screen reader.
+    // routeChanged() and routePlaceChanged() say when to ask again
+    Q_INVOKABLE QVariantMap route() const { return m_route; }
+    Q_INVOKABLE QVariantMap routePlace() const { return m_routePlace; }
+    static QVariantMap routeMap(const QList<routeprofile::Point> &route);
+    static QVariantMap routePlaceMap(const QList<routeprofile::Point> &route, const QList<double> &climbs, int row, double kmDone,
+                                     bool turned, bool miles);
+    // A tap on the tile: stored and shown at once
+    Q_INVOKABLE void turnRoute();
+    void updateRoute();
     // The setting tile_charts, "watt:full,heart:curve": the chart style of one tile, "off" without a chart, and the
     // setting with another style for that tile
     Q_INVOKABLE static QString tileChartStyle(const QString &charts, const QString &metric);
@@ -1593,6 +1609,13 @@ public:
     targethint::Tracker m_powerTarget, m_heartTarget, m_cadenceTarget;
     DataObject *trackLapTile;
     QVariantMap m_trackLap;
+    DataObject *routeTile;
+    DataObject *routeHeightTile;
+    QList<trainrow> m_routeRows; // the rows m_routePoints were made from
+    QList<routeprofile::Point> m_routePoints;
+    QList<double> m_routeClimbs; // empty in a file without heights
+    QVariantMap m_route;
+    QVariantMap m_routePlace;
     DataObject *mets;
     DataObject *targetMets;
     DataObject *steeringAngle;
@@ -2166,6 +2189,8 @@ public:
     void workoutHistoryChanged();
     void workoutProfileChanged();
     void trackLapChanged();
+    void routeChanged();
+    void routePlaceChanged();
     void heartZoneTimesChanged();
     void androidDocumentPicked(QString kind, QUrl localUrl);
     // setAppLanguage() applied a new language

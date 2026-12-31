@@ -912,6 +912,19 @@
     </message>
 </context>
 <context>
+    <name>HeightTile</name>
+    <message>
+        <source>No route</source>
+        <extracomment>Tile without a loaded GPX route</extracomment>
+        <translation>경로 없음</translation>
+    </message>
+    <message>
+        <source>No elevation data</source>
+        <extracomment>Elevation tile: the loaded GPX file has no heights</extracomment>
+        <translation>고도 데이터 없음</translation>
+    </message>
+</context>
+<context>
     <name>Home</name>
     <message>
         <source>Peloton Workout in progress</source>
@@ -1187,6 +1200,16 @@ Would you like to enable the required services?</source>
     <message>
         <source>Tile options: %1</source>
         <translation>타일 옵션: %1</translation>
+    </message>
+    <message>
+        <source>Turn north up</source>
+        <extracomment>For a screen reader, on the Route tile: turns the route back, with north at the top</extracomment>
+        <translation>북쪽을 위로 돌리기</translation>
+    </message>
+    <message>
+        <source>Turn the route</source>
+        <extracomment>For a screen reader, on the Route tile: turns the line of the route so that it is larger</extracomment>
+        <translation>경로 회전</translation>
     </message>
 </context>
 <context>
@@ -2153,6 +2176,19 @@ QZ 설정을 업데이트하시겠습니까?</translation>
     <message>
         <source>Restore Defaults</source>
         <translation>기본값 복원</translation>
+    </message>
+</context>
+<context>
+    <name>RouteTile</name>
+    <message>
+        <source>No route</source>
+        <extracomment>Tile without a loaded GPX route</extracomment>
+        <translation>경로 없음</translation>
+    </message>
+    <message>
+        <source>N</source>
+        <extracomment>The north on a compass, as short as possible</extracomment>
+        <translation>북</translation>
     </message>
 </context>
 <context>
@@ -6118,6 +6154,35 @@ QZ를 다시 시작하세요</translation>
         <source>T.Cadence(jpm)</source>
         <extracomment>Tile title on a jump rope: target jumps per minute</extracomment>
         <translation>목표 케이던스(회/분)</translation>
+    </message>
+    <message>
+        <source>Route</source>
+        <extracomment>Tile title: the line of the loaded GPX route and the place of the workout on it</extracomment>
+        <translation>경로</translation>
+    </message>
+    <message>
+        <source>of %1</source>
+        <extracomment>Route tile: the length of the route after the distance done, &quot;3.8 km&quot; and under it &quot;of 10.8 km&quot;</extracomment>
+        <translation>/ %1</translation>
+    </message>
+    <message>
+        <source>%1 left</source>
+        <extracomment>Route tile: the distance to the finish, &quot;7.0 km left&quot;</extracomment>
+        <translation>%1 남음</translation>
+    </message>
+    <message>
+        <source>Elevation</source>
+        <extracomment>Tile title: the heights along the loaded GPX route, not the elevation gain of the workout</extracomment>
+        <translation>고도</translation>
+    </message>
+    <message>
+        <source>%1 ft</source>
+        <translation>%1 ft</translation>
+    </message>
+    <message>
+        <source>%1 of climb left</source>
+        <extracomment>For a screen reader, on the Elevation tile: how much of the climb of the route is still ahead, &quot;119 m of climb left&quot;</extracomment>
+        <translation>남은 오르막 %1</translation>
     </message>
 </context>
 <context>
@@ -12279,6 +12344,22 @@ A와 B가 모두 0이면 QZ는 기본 공식 9.8 × 체중 × (경사도/100)을
     <message>
         <source>Peak of the arch, % of the drive time:</source>
         <translation>곡선의 피크, 드라이브 시간의 %:</translation>
+    </message>
+    <message>
+        <source>Route</source>
+        <translation>경로</translation>
+    </message>
+    <message>
+        <source>The line of the loaded GPX route without a map: the part done, the place on it and the distance. A tap on the tile turns the route so that it is larger, or north up again.</source>
+        <translation>불러온 GPX 경로를 지도 없이 선으로 표시합니다. 지나온 부분, 현재 위치, 거리를 보여 줍니다. 타일을 탭하면 경로가 더 크게 보이도록 회전하고, 다시 탭하면 북쪽이 위로 돌아옵니다.</translation>
+    </message>
+    <message>
+        <source>Elevation</source>
+        <translation>고도</translation>
+    </message>
+    <message>
+        <source>The heights along the loaded GPX route: the part done, the place on it, the height there and the climb still ahead.</source>
+        <translation>불러온 GPX 경로의 고도를 표시합니다. 지나온 부분, 현재 위치, 그곳의 고도, 남은 오르막을 보여 줍니다.</translation>
     </message>
 </context>
 <context>

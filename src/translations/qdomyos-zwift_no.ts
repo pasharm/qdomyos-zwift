@@ -912,6 +912,19 @@
     </message>
 </context>
 <context>
+    <name>HeightTile</name>
+    <message>
+        <source>No route</source>
+        <extracomment>Tile without a loaded GPX route</extracomment>
+        <translation>Ingen rute</translation>
+    </message>
+    <message>
+        <source>No elevation data</source>
+        <extracomment>Elevation tile: the loaded GPX file has no heights</extracomment>
+        <translation>Ingen høydedata</translation>
+    </message>
+</context>
+<context>
     <name>Home</name>
     <message>
         <source>Peloton Workout in progress</source>
@@ -1171,6 +1184,16 @@ Vil du slå på de nødvendige tjenestene?</translation>
     <message>
         <source>Tile options: %1</source>
         <translation>Flisalternativer: %1</translation>
+    </message>
+    <message>
+        <source>Turn north up</source>
+        <extracomment>For a screen reader, on the Route tile: turns the route back, with north at the top</extracomment>
+        <translation>Drei nord opp</translation>
+    </message>
+    <message>
+        <source>Turn the route</source>
+        <extracomment>For a screen reader, on the Route tile: turns the line of the route so that it is larger</extracomment>
+        <translation>Drei ruten</translation>
     </message>
 </context>
 <context>
@@ -2137,6 +2160,19 @@ Vil du oppdatere QZ-innstillingene?</translation>
     <message>
         <source>Restore Defaults</source>
         <translation>Gjenopprett standarder</translation>
+    </message>
+</context>
+<context>
+    <name>RouteTile</name>
+    <message>
+        <source>No route</source>
+        <extracomment>Tile without a loaded GPX route</extracomment>
+        <translation>Ingen rute</translation>
+    </message>
+    <message>
+        <source>N</source>
+        <extracomment>The north on a compass, as short as possible</extracomment>
+        <translation>N</translation>
     </message>
 </context>
 <context>
@@ -6105,6 +6141,35 @@ og start QZ på nytt</translation>
         <source>T.Cadence(jpm)</source>
         <extracomment>Tile title on a jump rope: target jumps per minute</extracomment>
         <translation>Målkadens (hopp/min)</translation>
+    </message>
+    <message>
+        <source>Route</source>
+        <extracomment>Tile title: the line of the loaded GPX route and the place of the workout on it</extracomment>
+        <translation>Rute</translation>
+    </message>
+    <message>
+        <source>of %1</source>
+        <extracomment>Route tile: the length of the route after the distance done, &quot;3.8 km&quot; and under it &quot;of 10.8 km&quot;</extracomment>
+        <translation>av %1</translation>
+    </message>
+    <message>
+        <source>%1 left</source>
+        <extracomment>Route tile: the distance to the finish, &quot;7.0 km left&quot;</extracomment>
+        <translation>%1 igjen</translation>
+    </message>
+    <message>
+        <source>Elevation</source>
+        <extracomment>Tile title: the heights along the loaded GPX route, not the elevation gain of the workout</extracomment>
+        <translation>Høyde</translation>
+    </message>
+    <message>
+        <source>%1 ft</source>
+        <translation>%1 ft</translation>
+    </message>
+    <message>
+        <source>%1 of climb left</source>
+        <extracomment>For a screen reader, on the Elevation tile: how much of the climb of the route is still ahead, &quot;119 m of climb left&quot;</extracomment>
+        <translation>%1 stigning igjen</translation>
     </message>
 </context>
 <context>
@@ -12258,6 +12323,22 @@ Standard: A = -0.96, B = 1.33</translation>
     <message>
         <source>Peak of the arch, % of the drive time:</source>
         <translation>Buens topp, % av dragets tid:</translation>
+    </message>
+    <message>
+        <source>Route</source>
+        <translation>Rute</translation>
+    </message>
+    <message>
+        <source>The line of the loaded GPX route without a map: the part done, the place on it and the distance. A tap on the tile turns the route so that it is larger, or north up again.</source>
+        <translation>Linjen for den innlastede GPX-ruten uten kart: delen som er tilbakelagt, stedet på ruten og distansen. Et trykk på flisen dreier ruten så den blir større, eller setter nord opp igjen.</translation>
+    </message>
+    <message>
+        <source>Elevation</source>
+        <translation>Høyde</translation>
+    </message>
+    <message>
+        <source>The heights along the loaded GPX route: the part done, the place on it, the height there and the climb still ahead.</source>
+        <translation>Høydene langs den innlastede GPX-ruten: delen som er tilbakelagt, stedet på ruten, høyden der og stigningen som gjenstår.</translation>
     </message>
 </context>
 <context>

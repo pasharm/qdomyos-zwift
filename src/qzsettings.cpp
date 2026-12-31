@@ -1525,6 +1525,11 @@ const QString QZSettings::tile_hr_zones_enabled = QStringLiteral("tile_hr_zones_
 const QString QZSettings::tile_hr_zones_order = QStringLiteral("tile_hr_zones_order");
 const QString QZSettings::tile_targets = QStringLiteral("tile_targets");
 const QString QZSettings::default_tile_targets = QLatin1String("");
+const QString QZSettings::tile_route_enabled = QStringLiteral("tile_route_enabled");
+const QString QZSettings::tile_route_order = QStringLiteral("tile_route_order");
+const QString QZSettings::tile_route_turned = QStringLiteral("tile_route_turned");
+const QString QZSettings::tile_route_height_enabled = QStringLiteral("tile_route_height_enabled");
+const QString QZSettings::tile_route_height_order = QStringLiteral("tile_route_height_order");
 
 QVariant allSettings[][2] = {
     {QZSettings::cryptoKeySettingsProfiles, QZSettings::default_cryptoKeySettingsProfiles},
@@ -2737,6 +2742,11 @@ QVariant allSettings[][2] = {
     {QZSettings::tile_hr_zones_enabled, QZSettings::default_tile_hr_zones_enabled},
     {QZSettings::tile_hr_zones_order, QZSettings::default_tile_hr_zones_order},
     {QZSettings::tile_targets, QZSettings::default_tile_targets},
+    {QZSettings::tile_route_enabled, QZSettings::default_tile_route_enabled},
+    {QZSettings::tile_route_order, QZSettings::default_tile_route_order},
+    {QZSettings::tile_route_turned, QZSettings::default_tile_route_turned},
+    {QZSettings::tile_route_height_enabled, QZSettings::default_tile_route_height_enabled},
+    {QZSettings::tile_route_height_order, QZSettings::default_tile_route_height_order},
 };
 
 // Keep the count in sync with the actual array entries when new settings are added.

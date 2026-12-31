@@ -3350,6 +3350,11 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
             property bool tile_hr_zones_enabled: false
             property int tile_hr_zones_order: 95
             property string tile_targets: ""
+            property bool tile_route_enabled: false
+            property int tile_route_order: 94
+            property bool tile_route_turned: false
+            property bool tile_route_height_enabled: false
+            property int tile_route_height_order: 93
 
         }
 

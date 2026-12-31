@@ -910,6 +910,14 @@ homeform::homeform(QQmlApplicationEngine *engine, bluetooth *bl) {
                                   QStringLiteral("track_lap"), valueElapsedFontSize, labelFontSize);
     // the tile always has its picture in the modern look (TrackTile.qml)
     trackLapTile->setChart(QStringLiteral("track"), false, 0);
+    routeTile = new DataObject(QString(), QStringLiteral("icons/icons/route.png"), QString(QChar(0x2013)), false,
+                               QStringLiteral("route"), valueElapsedFontSize, labelFontSize);
+    // the tile always has its picture in the modern look (RouteTile.qml)
+    routeTile->setChart(QStringLiteral("route"), false, 0);
+    routeHeightTile = new DataObject(QString(), QStringLiteral("icons/icons/routeheight.png"), QString(QChar(0x2013)), false,
+                                     QStringLiteral("route_height"), valueElapsedFontSize, labelFontSize);
+    // the tile always has its picture in the modern look (HeightTile.qml)
+    routeHeightTile->setChart(QStringLiteral("height"), false, 0);
     remaningTimeTrainingProgramCurrentRow = new DataObject(
         QString(), QStringLiteral("icons/icons/clock.png"), QStringLiteral("0:00:00"), true,
         QStringLiteral("remainingtimetrainprogramrow"), valueElapsedFontSize, labelFontSize);
@@ -4919,6 +4927,10 @@ void homeform::setTileNames() {
     lapElapsed->setName(tr("Lap Elapsed"));
     //: Tile title: the place on a running track, the number and the time of its lap
     trackLapTile->setName(tr("Track Lap"));
+    //: Tile title: the line of the loaded GPX route and the place of the workout on it
+    routeTile->setName(tr("Route"));
+    //: Tile title: the heights along the loaded GPX route, not the elevation gain of the workout
+    routeHeightTile->setName(tr("Elevation"));
     //: Tile title: the time in each of the heart rate zones
     heartZonesTile->setName(tr("Heart Zones"));
     remaningTimeTrainingProgramCurrentRow->setName(tr("Time to Next"));
@@ -5678,6 +5690,116 @@ void homeform::setTrackLength(int metres) {
     updateTrackLap();
 }
 
+QVariantMap homeform::routeMap(const QList<routeprofile::Point> &route) {
+    if (route.size() < 2)
+        return QVariantMap();
+    QVariantList line;
+    for (const routeprofile::Point &p : routeprofile::drawn(route)) {
+        line.append(p.x);
+        line.append(p.y);
+        line.append(p.km);
+    }
+    QVariantMap map{{QStringLiteral("line"), line}};
+    if (routeprofile::hasHeights(route)) {
+        QVariantList profile;
+        double low = route.first().altitude, high = low;
+        for (const routeprofile::Point &p : routeprofile::drawnProfile(route)) {
+            profile.append(p.km);
+            profile.append(p.altitude);
+            low = qMin(low, p.altitude);
+            high = qMax(high, p.altitude);
+        }
+        map.insert(QStringLiteral("profile"), profile);
+        map.insert(QStringLiteral("low"), low);
+        map.insert(QStringLiteral("high"), high);
+    }
+    return map;
+}
+
+QVariantMap homeform::routePlaceMap(const QList<routeprofile::Point> &route, const QList<double> &climbs, int row, double kmDone,
+                                    bool turned, bool miles) {
+    if (route.size() < 2)
+        return QVariantMap();
+    const routeprofile::Point place = routeprofile::place(route, row, kmDone);
+    const auto text = [miles](double km) {
+        const QString number = QString::number(miles ? km * 0.621371 : km, 'f', 1);
+        return miles ? tr("%1 mi").arg(number) : tr("%1 km").arg(number);
+    };
+    const double total = route.last().km;
+    QVariantMap map{{QStringLiteral("x"), place.x},
+                    {QStringLiteral("y"), place.y},
+                    {QStringLiteral("km"), place.km},
+                    {QStringLiteral("distance"), text(place.km)},
+                    //: Route tile: the length of the route after the distance done, "3.8 km" and under it "of 10.8 km"
+                    {QStringLiteral("total"), tr("of %1").arg(text(total))},
+                    //: Route tile: the distance to the finish, "7.0 km left"
+                    {QStringLiteral("left"), tr("%1 left").arg(text(qMax(0.0, total - place.km)))},
+                    {QStringLiteral("turned"), turned}};
+    if (!climbs.isEmpty()) {
+        const auto metres = [miles](double value) {
+            const int number = qRound(miles ? value * 3.28084 : value);
+            return miles ? tr("%1 ft").arg(number) : tr("%1 m").arg(number);
+        };
+        const QString climb = metres(routeprofile::climbLeft(route, climbs, row, place.altitude));
+        const QString arrow = QStringLiteral("\u2191 ");
+        map.insert(QStringLiteral("altitude"), place.altitude);
+        map.insert(QStringLiteral("height"), metres(place.altitude));
+        map.insert(QStringLiteral("climb"), arrow + climb);
+        map.insert(QStringLiteral("climbLeft"), arrow + tr("%1 left").arg(climb));
+        //: For a screen reader, on the Elevation tile: how much of the climb of the route is still ahead, "119 m of climb left"
+        map.insert(QStringLiteral("climbSpoken"), tr("%1 of climb left").arg(climb));
+    }
+    return map;
+}
+
+void homeform::updateRoute() {
+    // The rows as loaded: those of the running program change with every step. After Stop it has no rows, and there is no
+    // route
+    const QList<trainrow> rows = !trainProgram                                                    ? QList<trainrow>()
+                                 : trainProgram->loadedRows.size() == trainProgram->rows.size() ? trainProgram->loadedRows
+                                                                                                  : trainProgram->rows;
+    // the same list, not only an equal one: cheap for the thousands of rows of a file
+    if (!rows.isSharedWith(m_routeRows)) {
+        m_routeRows = rows;
+        m_routePoints = routeprofile::points(rows);
+        m_routeClimbs = routeprofile::hasHeights(m_routePoints) ? routeprofile::climbs(m_routePoints) : QList<double>();
+        const QVariantMap map = routeMap(m_routePoints);
+        if (map != m_route) {
+            m_route = map;
+            emit routeChanged();
+        }
+    }
+    // With a video the rows of the running program get other lengths (trainprogram::applySpeedFilter())
+    double done = trainProgram ? trainProgram->currentRowDistanceDone() : 0;
+    const int row = trainProgram ? trainProgram->currentRowIndex() : 0;
+    if (trainProgram && row < rows.size() && row < trainProgram->rows.size() && rows.at(row).distance > 0 &&
+        trainProgram->rows.at(row).distance > 0)
+        done *= rows.at(row).distance / trainProgram->rows.at(row).distance;
+    QSettings settings;
+    const QVariantMap place =
+        trainProgram ? routePlaceMap(m_routePoints, m_routeClimbs, row, done,
+                                     settings.value(QZSettings::tile_route_turned, QZSettings::default_tile_route_turned).toBool(),
+                                     settings.value(QZSettings::miles_unit, QZSettings::default_miles_unit).toBool())
+                     : QVariantMap();
+    routeTile->setValue(place.isEmpty() ? QString(QChar(0x2013)) : place.value(QStringLiteral("distance")).toString());
+    routeTile->setSecondLine(place.value(QStringLiteral("total")).toString());
+    const QString height = place.value(QStringLiteral("height")).toString();
+    routeHeightTile->setValue(height.isEmpty() ? QString(QChar(0x2013)) : height);
+    routeHeightTile->setSecondLine(place.value(QStringLiteral("climbLeft")).toString());
+    if (place == m_routePlace)
+        return;
+    m_routePlace = place;
+    emit routePlaceChanged();
+}
+
+void homeform::turnRoute() {
+    QSettings settings;
+    const bool turned = !settings.value(QZSettings::tile_route_turned, QZSettings::default_tile_route_turned).toBool();
+    qDebug() << "turnRoute" << turned;
+    settings.setValue(QZSettings::tile_route_turned, turned);
+    updateRoute();
+}
+
 QVariantMap homeform::workoutProfile(const QList<trainrow> &rows, const WorkoutPlace &place, double ftp, bool miles) {
     using workoutprofile::Metric;
     const Metric metric = workoutprofile::mainMetric(rows);
@@ -6092,6 +6214,18 @@ bool homeform::fillTiles(QList<QObject *> &list, bool all) {
                 settings.value(QZSettings::tile_track_lap_order, QZSettings::default_tile_track_lap_order).toInt() == i) {
                 trackLapTile->setGridId(i);
                 addTile(list, trackLapTile, QZSettings::tile_track_lap_enabled, QZSettings::tile_track_lap_order);
+            }
+
+            if ((all || settings.value(QZSettings::tile_route_enabled, QZSettings::default_tile_route_enabled).toBool()) &&
+                settings.value(QZSettings::tile_route_order, QZSettings::default_tile_route_order).toInt() == i) {
+                routeTile->setGridId(i);
+                addTile(list, routeTile, QZSettings::tile_route_enabled, QZSettings::tile_route_order);
+            }
+
+            if ((all || settings.value(QZSettings::tile_route_height_enabled, QZSettings::default_tile_route_height_enabled).toBool()) &&
+                settings.value(QZSettings::tile_route_height_order, QZSettings::default_tile_route_height_order).toInt() == i) {
+                routeHeightTile->setGridId(i);
+                addTile(list, routeHeightTile, QZSettings::tile_route_height_enabled, QZSettings::tile_route_height_order);
             }
 
             if ((all || settings.value(QZSettings::tile_hr_zones_enabled, QZSettings::default_tile_hr_zones_enabled).toBool()) &&
@@ -6548,6 +6682,18 @@ bool homeform::fillTiles(QList<QObject *> &list, bool all) {
                 settings.value(QZSettings::tile_track_lap_order, QZSettings::default_tile_track_lap_order).toInt() == i) {
                 trackLapTile->setGridId(i);
                 addTile(list, trackLapTile, QZSettings::tile_track_lap_enabled, QZSettings::tile_track_lap_order);
+            }
+
+            if ((all || settings.value(QZSettings::tile_route_enabled, QZSettings::default_tile_route_enabled).toBool()) &&
+                settings.value(QZSettings::tile_route_order, QZSettings::default_tile_route_order).toInt() == i) {
+                routeTile->setGridId(i);
+                addTile(list, routeTile, QZSettings::tile_route_enabled, QZSettings::tile_route_order);
+            }
+
+            if ((all || settings.value(QZSettings::tile_route_height_enabled, QZSettings::default_tile_route_height_enabled).toBool()) &&
+                settings.value(QZSettings::tile_route_height_order, QZSettings::default_tile_route_height_order).toInt() == i) {
+                routeHeightTile->setGridId(i);
+                addTile(list, routeHeightTile, QZSettings::tile_route_height_enabled, QZSettings::tile_route_height_order);
             }
 
             if ((all || settings.value(QZSettings::tile_hr_zones_enabled, QZSettings::default_tile_hr_zones_enabled).toBool()) &&
@@ -7031,6 +7177,18 @@ bool homeform::fillTiles(QList<QObject *> &list, bool all) {
                 settings.value(QZSettings::tile_track_lap_order, QZSettings::default_tile_track_lap_order).toInt() == i) {
                 trackLapTile->setGridId(i);
                 addTile(list, trackLapTile, QZSettings::tile_track_lap_enabled, QZSettings::tile_track_lap_order);
+            }
+
+            if ((all || settings.value(QZSettings::tile_route_enabled, QZSettings::default_tile_route_enabled).toBool()) &&
+                settings.value(QZSettings::tile_route_order, QZSettings::default_tile_route_order).toInt() == i) {
+                routeTile->setGridId(i);
+                addTile(list, routeTile, QZSettings::tile_route_enabled, QZSettings::tile_route_order);
+            }
+
+            if ((all || settings.value(QZSettings::tile_route_height_enabled, QZSettings::default_tile_route_height_enabled).toBool()) &&
+                settings.value(QZSettings::tile_route_height_order, QZSettings::default_tile_route_height_order).toInt() == i) {
+                routeHeightTile->setGridId(i);
+                addTile(list, routeHeightTile, QZSettings::tile_route_height_enabled, QZSettings::tile_route_height_order);
             }
 
             if ((all || settings.value(QZSettings::tile_hr_zones_enabled, QZSettings::default_tile_hr_zones_enabled).toBool()) &&
@@ -7564,6 +7722,18 @@ bool homeform::fillTiles(QList<QObject *> &list, bool all) {
                 addTile(list, trackLapTile, QZSettings::tile_track_lap_enabled, QZSettings::tile_track_lap_order);
             }
 
+            if ((all || settings.value(QZSettings::tile_route_enabled, QZSettings::default_tile_route_enabled).toBool()) &&
+                settings.value(QZSettings::tile_route_order, QZSettings::default_tile_route_order).toInt() == i) {
+                routeTile->setGridId(i);
+                addTile(list, routeTile, QZSettings::tile_route_enabled, QZSettings::tile_route_order);
+            }
+
+            if ((all || settings.value(QZSettings::tile_route_height_enabled, QZSettings::default_tile_route_height_enabled).toBool()) &&
+                settings.value(QZSettings::tile_route_height_order, QZSettings::default_tile_route_height_order).toInt() == i) {
+                routeHeightTile->setGridId(i);
+                addTile(list, routeHeightTile, QZSettings::tile_route_height_enabled, QZSettings::tile_route_height_order);
+            }
+
             if ((all || settings.value(QZSettings::tile_hr_zones_enabled, QZSettings::default_tile_hr_zones_enabled).toBool()) &&
                 settings.value(QZSettings::tile_hr_zones_order, QZSettings::default_tile_hr_zones_order).toInt() == i) {
                 heartZonesTile->setGridId(i);
@@ -7988,6 +8158,18 @@ bool homeform::fillTiles(QList<QObject *> &list, bool all) {
                 addTile(list, trackLapTile, QZSettings::tile_track_lap_enabled, QZSettings::tile_track_lap_order);
             }
 
+            if ((all || settings.value(QZSettings::tile_route_enabled, QZSettings::default_tile_route_enabled).toBool()) &&
+                settings.value(QZSettings::tile_route_order, QZSettings::default_tile_route_order).toInt() == i) {
+                routeTile->setGridId(i);
+                addTile(list, routeTile, QZSettings::tile_route_enabled, QZSettings::tile_route_order);
+            }
+
+            if ((all || settings.value(QZSettings::tile_route_height_enabled, QZSettings::default_tile_route_height_enabled).toBool()) &&
+                settings.value(QZSettings::tile_route_height_order, QZSettings::default_tile_route_height_order).toInt() == i) {
+                routeHeightTile->setGridId(i);
+                addTile(list, routeHeightTile, QZSettings::tile_route_height_enabled, QZSettings::tile_route_height_order);
+            }
+
             if ((all || settings.value(QZSettings::tile_hr_zones_enabled, QZSettings::default_tile_hr_zones_enabled).toBool()) &&
                 settings.value(QZSettings::tile_hr_zones_order, QZSettings::default_tile_hr_zones_order).toInt() == i) {
                 heartZonesTile->setGridId(i);
@@ -8355,6 +8537,18 @@ bool homeform::fillTiles(QList<QObject *> &list, bool all) {
                 settings.value(QZSettings::tile_track_lap_order, QZSettings::default_tile_track_lap_order).toInt() == i) {
                 trackLapTile->setGridId(i);
                 addTile(list, trackLapTile, QZSettings::tile_track_lap_enabled, QZSettings::tile_track_lap_order);
+            }
+
+            if ((all || settings.value(QZSettings::tile_route_enabled, QZSettings::default_tile_route_enabled).toBool()) &&
+                settings.value(QZSettings::tile_route_order, QZSettings::default_tile_route_order).toInt() == i) {
+                routeTile->setGridId(i);
+                addTile(list, routeTile, QZSettings::tile_route_enabled, QZSettings::tile_route_order);
+            }
+
+            if ((all || settings.value(QZSettings::tile_route_height_enabled, QZSettings::default_tile_route_height_enabled).toBool()) &&
+                settings.value(QZSettings::tile_route_height_order, QZSettings::default_tile_route_height_order).toInt() == i) {
+                routeHeightTile->setGridId(i);
+                addTile(list, routeHeightTile, QZSettings::tile_route_height_enabled, QZSettings::tile_route_height_order);
             }
 
             if ((all || settings.value(QZSettings::tile_hr_zones_enabled, QZSettings::default_tile_hr_zones_enabled).toBool()) &&
@@ -10895,6 +11089,7 @@ void homeform::update() {
         bluetoothManager->device()->checkCompanionHeartRate(QDateTime::currentMSecsSinceEpoch());
 #endif
     updateTrackLap();
+    updateRoute();
     updateHeartZoneTimes();
     updateTargetHints();
     double currentHRZone = 1;

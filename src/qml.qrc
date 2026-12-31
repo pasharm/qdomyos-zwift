@@ -192,6 +192,8 @@
         <file>ForceCurveRows.qml</file>
         <file>WorkoutTile.qml</file>
         <file>TrackTile.qml</file>
+        <file>RouteTile.qml</file>
+        <file>HeightTile.qml</file>
         <file>ZonesTile.qml</file>
         <file>TileLayout.js</file>
         <file>TileAverages.qml</file>

@@ -912,6 +912,19 @@
     </message>
 </context>
 <context>
+    <name>HeightTile</name>
+    <message>
+        <source>No route</source>
+        <extracomment>Tile without a loaded GPX route</extracomment>
+        <translation>Καμία διαδρομή</translation>
+    </message>
+    <message>
+        <source>No elevation data</source>
+        <extracomment>Elevation tile: the loaded GPX file has no heights</extracomment>
+        <translation>Χωρίς δεδομένα υψομέτρου</translation>
+    </message>
+</context>
+<context>
     <name>Home</name>
     <message>
         <source>Peloton Workout in progress</source>
@@ -1171,6 +1184,16 @@ Would you like to enable the required services?</source>
     <message>
         <source>Tile options: %1</source>
         <translation>Επιλογές πλακιδίου: %1</translation>
+    </message>
+    <message>
+        <source>Turn north up</source>
+        <extracomment>For a screen reader, on the Route tile: turns the route back, with north at the top</extracomment>
+        <translation>Επαναφορά του βορρά επάνω</translation>
+    </message>
+    <message>
+        <source>Turn the route</source>
+        <extracomment>For a screen reader, on the Route tile: turns the line of the route so that it is larger</extracomment>
+        <translation>Περιστροφή διαδρομής</translation>
     </message>
 </context>
 <context>
@@ -2137,6 +2160,19 @@ Do you want to update QZ settings?</source>
     <message>
         <source>Restore Defaults</source>
         <translation>Επαναφορά προεπιλογών</translation>
+    </message>
+</context>
+<context>
+    <name>RouteTile</name>
+    <message>
+        <source>No route</source>
+        <extracomment>Tile without a loaded GPX route</extracomment>
+        <translation>Καμία διαδρομή</translation>
+    </message>
+    <message>
+        <source>N</source>
+        <extracomment>The north on a compass, as short as possible</extracomment>
+        <translation>Β</translation>
     </message>
 </context>
 <context>
@@ -6080,6 +6116,35 @@ and restart QZ</source>
         <source>T.Cadence(jpm)</source>
         <extracomment>Tile title on a jump rope: target jumps per minute</extracomment>
         <translation>Στόχος συχνότητας (άλμ./λ)</translation>
+    </message>
+    <message>
+        <source>Route</source>
+        <extracomment>Tile title: the line of the loaded GPX route and the place of the workout on it</extracomment>
+        <translation>Διαδρομή</translation>
+    </message>
+    <message>
+        <source>of %1</source>
+        <extracomment>Route tile: the length of the route after the distance done, &quot;3.8 km&quot; and under it &quot;of 10.8 km&quot;</extracomment>
+        <translation>από %1</translation>
+    </message>
+    <message>
+        <source>%1 left</source>
+        <extracomment>Route tile: the distance to the finish, &quot;7.0 km left&quot;</extracomment>
+        <translation>απομένουν %1</translation>
+    </message>
+    <message>
+        <source>Elevation</source>
+        <extracomment>Tile title: the heights along the loaded GPX route, not the elevation gain of the workout</extracomment>
+        <translation>Υψόμετρο</translation>
+    </message>
+    <message>
+        <source>%1 ft</source>
+        <translation>%1 ft</translation>
+    </message>
+    <message>
+        <source>%1 of climb left</source>
+        <extracomment>For a screen reader, on the Elevation tile: how much of the climb of the route is still ahead, &quot;119 m of climb left&quot;</extracomment>
+        <translation>απομένουν %1 ανάβασης</translation>
     </message>
 </context>
 <context>
@@ -12195,6 +12260,22 @@ Default: A = -0.96, B = 1.33</source>
     <message>
         <source>Peak of the arch, % of the drive time:</source>
         <translation>Κορυφή του τόξου, % του χρόνου έλξης:</translation>
+    </message>
+    <message>
+        <source>Route</source>
+        <translation>Διαδρομή</translation>
+    </message>
+    <message>
+        <source>The line of the loaded GPX route without a map: the part done, the place on it and the distance. A tap on the tile turns the route so that it is larger, or north up again.</source>
+        <translation>Η γραμμή της φορτωμένης διαδρομής GPX χωρίς χάρτη: το μέρος που καλύφθηκε, η θέση σε αυτήν και η απόσταση. Ένα πάτημα στο πλακίδιο στρέφει τη διαδρομή ώστε να φαίνεται μεγαλύτερη ή επαναφέρει τον βορρά επάνω.</translation>
+    </message>
+    <message>
+        <source>Elevation</source>
+        <translation>Υψόμετρο</translation>
+    </message>
+    <message>
+        <source>The heights along the loaded GPX route: the part done, the place on it, the height there and the climb still ahead.</source>
+        <translation>Τα υψόμετρα κατά μήκος της φορτωμένης διαδρομής GPX: το μέρος που καλύφθηκε, η θέση σε αυτήν, το υψόμετρο εκεί και η ανάβαση που απομένει.</translation>
     </message>
 </context>
 <context>
