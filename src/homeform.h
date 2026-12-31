@@ -237,6 +237,9 @@ class homeform : public QObject {
     // one), the scale (highest), peak, numbers ([label, value]) and the options of the tile. See updateForceCurve()
     Q_PROPERTY(QVariantMap forceCurve READ forceCurve NOTIFY forceCurveChanged)
     Q_PROPERTY(bool workoutStopped READ workoutStopped NOTIFY workoutStateChanged)
+    // false until the first equipment has connected and update() has run with it once; never back to false:
+    // a connection lost during a workout leaves the buttons, to pause and to save it
+    Q_PROPERTY(bool workoutButtonsReady READ workoutButtonsReady NOTIFY workoutStateChanged)
     Q_PROPERTY(QStringList metrics READ metrics)
     Q_PROPERTY(QStringList translatedLanguages READ translatedLanguages CONSTANT)
     Q_PROPERTY(QStringList bluetoothDevices READ bluetoothDevices NOTIFY bluetoothDevicesChanged)
@@ -867,6 +870,7 @@ class homeform : public QObject {
     // single Start button, not Resume and Stop
     bool workoutPaused() { return paused && !stopped && !nothingToResume(); }
     bool workoutStopped() { return stopped; }
+    bool workoutButtonsReady() { return m_workoutButtonsReady; }
     bool nothingToResume();
     QString workoutStartDate() {
         if (!Session.isEmpty()) {
@@ -1775,6 +1779,7 @@ public:
     // set: info() is "<device> found" for this device, m_info is not used
     QString m_infoFoundDevice;
     bool m_labelHelp = true;
+    bool m_workoutButtonsReady = false;
     // last device found by the Bluetooth search, shown by bluetoothSearchStatus() until the equipment is connected
     QString lastFoundDevice;
     bool m_generalPopupVisible = false;

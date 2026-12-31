@@ -9043,9 +9043,6 @@ void homeform::deviceConnected(QBluetoothDeviceInfo b) {
 
     m_labelHelp = false;
     emit changeLabelHelp(m_labelHelp);
-    // paused by a key or the web page before the equipment came: nothing to resume (nothingToResume()),
-    // the modern controls show one Start and not Resume and Stop
-    emit workoutStateChanged();
 
     QSettings settings;
 
@@ -13912,6 +13909,14 @@ void homeform::update() {
 #endif
         }
         emit workoutStartDateChanged(workoutStartDate());
+
+        // The state is settled from here: a treadmill standing still has been paused above
+        // (autoPauseWhenSpeedIsZero), and a pause made before the equipment came has nothing to resume
+        // (nothingToResume()). Shown right at the connection, the button said Pause until this first tick
+        if (!m_workoutButtonsReady && !m_labelHelp) {
+            m_workoutButtonsReady = true;
+            emit workoutStateChanged();
+        }
     }
 
     emit changeOfdevice();
