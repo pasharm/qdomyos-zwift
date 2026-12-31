@@ -48,6 +48,8 @@ UiPopup {
         var from = isFinite(amount) ? amount : 0
         var next = way > 0 ? Math.floor(from / size + 1e-6) * size + size : Math.ceil(from / size - 1e-6) * size - size
         amountField.text = String(Math.min(next, timed ? 1439 : 1000))
+        // A screen reader stays on the button and does not say the new number by itself
+        rootItem.announceForAccessibility(amountField.text + " " + unit)
     }
 
     parent: Overlay.overlay
@@ -64,6 +66,8 @@ UiPopup {
     padding: 24
     modal: true
     focus: true
+    // iOS: VoiceOver took the element at the place of the pressed tile
+    onOpened: if (Qt.platform.os === "ios") rootItem.accessibilityFocus(title)
 
     contentItem: Item {
         Flickable {
@@ -80,6 +84,7 @@ UiPopup {
                 spacing: 12
 
                 Label {
+                    id: title
                     width: parent.width
                     text: qsTr("Workout Goal")
                     font.pixelSize: goalPopup.modern ? window.ui.fontTitle : window.fontPx(18)

@@ -2391,9 +2391,9 @@ HomeForm {
             Accessible.role: Accessible.StaticText
             Accessible.name: name + ": " + value
             Accessible.description: shownLine !== "" ? shownLine : qsTr("Current value: ") + value
-            // the tile of a speed goal is read by its button (requiredSpeedTap)
-            Accessible.focusable: !largeButton && !writable && !requiredSpeedTap.enabled && id1.enabled && !window.modalOpen
-            Accessible.ignored: largeButton || writable || requiredSpeedTap.enabled || !id1.enabled || window.modalOpen
+            // the tile of a speed goal is read by its button (requiredSpeedTap), the goal too (workoutGoalTap)
+            Accessible.focusable: !largeButton && !writable && !requiredSpeedTap.enabled && !workoutGoalTap.enabled && id1.enabled && !window.modalOpen
+            Accessible.ignored: largeButton || writable || requiredSpeedTap.enabled || workoutGoalTap.enabled || !id1.enabled || window.modalOpen
 
 
             SequentialAnimation on rotation {
@@ -2508,6 +2508,7 @@ HomeForm {
 
             // The Goal tile: a tap opens the goal
             MouseArea {
+                id: workoutGoalTap
                 objectName: "workoutGoalTap"
                 width: id1.width - 2 * settings.ui_zoom / 100
                 height: id1.height - 2 * settings.ui_zoom / 100
@@ -2515,8 +2516,8 @@ HomeForm {
                 onClicked: window.openWorkoutGoal()
                 Accessible.role: Accessible.Button
                 Accessible.name: name + ", " + value + " " + secondLine + ". " + qsTr("Edit goal")
-                Accessible.focusable: true
-                Accessible.ignored: !enabled
+                Accessible.focusable: !window.modalOpen
+                Accessible.ignored: !enabled || window.modalOpen
                 Accessible.onPressAction: { if (enabled) window.openWorkoutGoal() }
             }
 
