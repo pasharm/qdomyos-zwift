@@ -33,6 +33,25 @@
         <source>Show AVG and MAX</source>
         <translation>Tampilkan rata2 dan maks.</translation>
     </message>
+    <message>
+        <source>Look</source>
+        <translation>Tampilan</translation>
+    </message>
+    <message>
+        <source>Left</source>
+        <extracomment>Look of the Goal tile: the large number is what is left of the distance or the time</extracomment>
+        <translation>Tersisa</translation>
+    </message>
+    <message>
+        <source>Done</source>
+        <extracomment>Look of the Goal tile: the large number is the distance or the time done so far, not &quot;finished&quot;</extracomment>
+        <translation>Selesai</translation>
+    </message>
+    <message>
+        <source>Ring</source>
+        <extracomment>Look of the Goal tile: a ring that fills up</extracomment>
+        <translation>Cincin</translation>
+    </message>
 </context>
 <context>
     <name>ChartsEndWorkoutForm.ui</name>
@@ -876,6 +895,10 @@ Aktifkan layanan yang diperlukan?</translation>
     <message>
         <source>Edit speed goal</source>
         <translation>Ubah target kecepatan</translation>
+    </message>
+    <message>
+        <source>Edit goal</source>
+        <translation>Ubah target</translation>
     </message>
 </context>
 <context>
@@ -1729,6 +1752,14 @@ Perbarui pengaturan QZ?</translation>
     <message>
         <source>Kingsmith treadmill Bluetooth service unavailable. Retrying connection; if the problem persists, restart the treadmill.</source>
         <translation>Layanan Bluetooth treadmill Kingsmith tidak tersedia. Mencoba menghubungkan kembali; jika masalah berlanjut, mulai ulang treadmill.</translation>
+    </message>
+    <message>
+        <source>Searching for %1...</source>
+        <translation>Mencari %1...</translation>
+    </message>
+    <message>
+        <source>%1 not found. Make sure it is on and awake.</source>
+        <translation>%1 tidak ditemukan. Pastikan sensor menyala dan aktif.</translation>
     </message>
 </context>
 <context>
@@ -3998,6 +4029,53 @@ Pertanyaan berikut akan menyesuaikan QZ dengan alat dan tujuan Anda.</translatio
     </message>
 </context>
 <context>
+    <name>WorkoutGoalPopup</name>
+    <message>
+        <source>min</source>
+        <translation>mnt</translation>
+    </message>
+    <message>
+        <source>Workout Goal</source>
+        <translation>Target latihan</translation>
+    </message>
+    <message>
+        <source>Goal:</source>
+        <translation>Target:</translation>
+    </message>
+    <message>
+        <source>Distance</source>
+        <translation>Jarak</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>Waktu</translation>
+    </message>
+    <message>
+        <source>Decrease</source>
+        <translation>Kurangi</translation>
+    </message>
+    <message>
+        <source>Increase</source>
+        <translation>Tambah</translation>
+    </message>
+    <message>
+        <source>The Goal tile shows how much is left. The goal does not stop the workout.</source>
+        <translation>Ubin &quot;Target&quot; menunjukkan berapa yang tersisa. Target tidak menghentikan latihan.</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Simpan</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Batal</translation>
+    </message>
+    <message>
+        <source>No goal</source>
+        <translation>Tanpa target</translation>
+    </message>
+</context>
+<context>
     <name>WorkoutModel</name>
     <message>
         <source>Let&apos;s create a streak!</source>
@@ -4480,6 +4558,11 @@ Pertanyaan berikut akan menyesuaikan QZ dengan alat dan tujuan Anda.</translatio
     <message>
         <source>Speed (%1/h)</source>
         <translation>Kecepatan (%1/jam)</translation>
+    </message>
+    <message>
+        <source>%1, incline</source>
+        <extracomment>Small line of the Next Rows tile under the speed and the incline of the next step: %1 is the unit of the speed (km/h or mph)</extracomment>
+        <translation>%1, kemiringan</translation>
     </message>
     <message>
         <source>Resize window</source>
@@ -5720,6 +5803,64 @@ lalu mulai ulang QZ</translation>
         <extracomment>Tile title on a jump rope: target jumps per minute</extracomment>
         <translation>T.kadens (lomp./mnt)</translation>
     </message>
+    <message>
+        <source>of %1</source>
+        <extracomment>Goal tile: the goal of the workout after what is done, &quot;of 20 km&quot;, &quot;of 30:00&quot;</extracomment>
+        <translation>dari %1</translation>
+    </message>
+    <message>
+        <source>%1 left</source>
+        <comment>goal of the workout</comment>
+        <extracomment>Goal tile: the unit under what is left of the goal, &quot;km left&quot;, or the number with it, &quot;6.4 km left&quot;</extracomment>
+        <translation>%1 tersisa</translation>
+    </message>
+    <message>
+        <source>Goal reached</source>
+        <extracomment>Goal tile: small line once the goal of the workout is behind</extracomment>
+        <translation>Target tercapai</translation>
+    </message>
+    <message>
+        <source>left</source>
+        <extracomment>Goal tile: small line under the time that is left, &quot;12:30&quot; - &quot;left&quot;</extracomment>
+        <translation>tersisa</translation>
+    </message>
+    <message>
+        <source>%1 of %2</source>
+        <extracomment>Goal tile: what is done and the goal, &quot;13.6 of 20 km&quot;</extracomment>
+        <translation>%1 dari %2</translation>
+    </message>
+    <message>
+        <source>about %1 min to go</source>
+        <extracomment>Goal tile: the time to the goal at the average speed so far</extracomment>
+        <translation>sekitar %1 mnt lagi</translation>
+    </message>
+    <message>
+        <source>%1 min</source>
+        <translation>%1 mnt</translation>
+    </message>
+    <message>
+        <source>Goal: %1</source>
+        <extracomment>Tile title: the goal of the workout, &quot;Goal: 20 km&quot;, &quot;Goal: 30 min&quot;</extracomment>
+        <translation>Target: %1</translation>
+    </message>
+    <message>
+        <source>%1% done</source>
+        <extracomment>Goal tile of the classic look, after what is left: &quot;km left - 68% done&quot;</extracomment>
+        <translation>%1% selesai</translation>
+    </message>
+    <message>
+        <source>Goal reached: %1</source>
+        <extracomment>Message, also spoken: the goal of the workout, &quot;Goal reached: 20 km&quot;</extracomment>
+        <translation>Target tercapai: %1</translation>
+    </message>
+    <message>
+        <source>The goal is saved. Its tile appears once the equipment is connected.</source>
+        <translation>Target disimpan. Ubinnya muncul setelah alat terhubung.</translation>
+    </message>
+    <message>
+        <source>The Goal tile is added to the home page.</source>
+        <translation>Ubin &quot;Target&quot; ditambahkan ke halaman utama.</translation>
+    </message>
 </context>
 <context>
     <name>main</name>
@@ -6350,6 +6491,10 @@ Jika memilih Tidak, QZ mengaktifkan Without Wheel Diameter Protocol (Pengaturan 
     <message>
         <source>Build %1 UTC</source>
         <translation>Build %1 UTC</translation>
+    </message>
+    <message>
+        <source>Workout Goal</source>
+        <translation>Target latihan</translation>
     </message>
 </context>
 <context>
@@ -12156,6 +12301,14 @@ Bawaan: A = -0.96, B = 1.33</translation>
         <source>Only for the legacy DKN TC174 rower. Set FTMS Bike and FTMS Rower to Disabled and restart QZ. Diagnostic read-only support.</source>
         <translation>Hanya untuk mesin dayung DKN TC174 model lama. Atur “Sepeda FTMS” dan “Mesin dayung FTMS” ke “Nonaktif”, lalu mulai ulang QZ. Dukungan diagnostik hanya baca.</translation>
     </message>
+    <message>
+        <source>The same search looks for the chosen cadence and power sensors (a footpod too) that are not connected yet.</source>
+        <translation>Pencarian yang sama juga mencari sensor kadens dan daya yang dipilih (termasuk footpod) yang belum terhubung.</translation>
+    </message>
+    <message>
+        <source>If QZ does not find the sensor at start, tap the Cadence or Step Count tile on the home page to search again. To search automatically, turn on Search for a Heart Rate Sensor at Start in Heart Rate Options.</source>
+        <translation>Jika QZ tidak menemukan sensor saat mulai, ketuk petak &quot;Kadens&quot; atau &quot;Jumlah langkah&quot; di halaman utama untuk mencari lagi. Untuk mencari otomatis, aktifkan &quot;Cari Sensor Detak Jantung Saat Mulai&quot; di &quot;Opsi detak jantung&quot;.</translation>
+    </message>
 </context>
 <context>
     <name>settings-shortcuts</name>
@@ -13067,6 +13220,14 @@ Bawaan: A = -0.96, B = 1.33</translation>
     <message>
         <source>Treadmill only. Displays the speed needed to reach a target average by a chosen duration. Tap the tile to change either goal; it never controls the treadmill.</source>
         <translation>Khusus treadmill. Menampilkan kecepatan yang diperlukan untuk mencapai rata-rata target dalam durasi yang dipilih. Ketuk ubin untuk mengubah target; ubin tidak mengendalikan treadmill.</translation>
+    </message>
+    <message>
+        <source>Workout Goal</source>
+        <translation>Target latihan</translation>
+    </message>
+    <message>
+        <source>What is left of the goal of the workout, a distance or a time. Choose the goal with Workout Goal in the menu or with a tap on the tile.</source>
+        <translation>Sisa dari target latihan, berupa jarak atau waktu. Pilih target lewat &quot;Target latihan&quot; di menu atau dengan mengetuk ubin.</translation>
     </message>
 </context>
 <context>

@@ -3224,6 +3224,14 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
             property int tile_required_speed_3_order: 99
             property real required_speed_3_target_average_kmh: 10.0
             property int required_speed_3_target_duration_minutes: 60
+            property bool ftms_rower_calibrated_distance: false
+            property bool sportplus_sp_mr_009_ie: false
+            property bool tile_workout_goal_enabled: false
+            property int tile_workout_goal_order: 0
+            property string tile_workout_goal_look: "left"
+            property string workout_goal_type: "distance"
+            property real workout_goal_distance: 5.0
+            property int workout_goal_minutes: 30
 
         }
 
@@ -4972,6 +4980,20 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
 
                     Label {
                         text: qsTr("During the first 5 minutes after the fitness machine connects, while no heart rate comes, QZ searches for a heart rate sensor once a minute: it connects the chosen heart belt as soon as it is found or, with none chosen, offers one found nearby. A tap on the heart rate tile or the Bluetooth icon on the home page searches at any time.")
+                        font.bold: !window.ui.modern
+                        font.italic: !window.ui.modern
+                        font.pixelSize: window.fontHint
+                        bottomPadding: window.hintGap
+                        textFormat: Text.PlainText
+                        wrapMode: Text.WordWrap
+                        verticalAlignment: Text.AlignVCenter
+                        Layout.alignment: Qt.AlignLeft | Qt.AlignTop
+                        Layout.fillWidth: true
+                        color: window.ui.modern ? window.ui.textMuted : Material.color(Material.Lime)
+                    }
+
+                    Label {
+                        text: qsTr("The same search looks for the chosen cadence and power sensors (a footpod too) that are not connected yet.")
                         font.bold: !window.ui.modern
                         font.italic: !window.ui.modern
                         font.pixelSize: window.fontHint
@@ -17097,6 +17119,17 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                         Layout.fillWidth: true
                         color: window.ui.modern ? window.ui.textMuted : Material.color(Material.Lime)
                     }
+                    IndicatorOnlySwitch {
+                        text: qsTr("SportPlus SP-MR-009-iE")
+                        checked: settings.sportplus_sp_mr_009_ie
+                        Layout.alignment: Qt.AlignLeft | Qt.AlignTop
+                        Layout.fillWidth: true
+                        onClicked: {
+                            settings.sportplus_sp_mr_009_ie = checked;
+                            window.settings_restart_to_apply = true;
+                        }
+                        Accessible.onPressAction: { toggle(); settings.sportplus_sp_mr_009_ie = checked; window.settings_restart_to_apply = true; }
+                    }
                     AccordionElement {
                         title: qsTr("PM3, PM4 Options")
                         indicatRectColor: Material.color(Material.Grey)
@@ -17176,6 +17209,36 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
 
                     Label {
                         text: qsTr("Choose your rower here if QZ doesn't connect to it or shows no data, but it works as an FTMS rower in other apps (for example, Kinomap). If QZ already shows your data, leave this Disabled. Default is “Disabled.”")
+                        font.bold: !window.ui.modern
+                        font.italic: !window.ui.modern
+                        font.pixelSize: window.fontHint
+                        bottomPadding: window.hintGap
+                        textFormat: Text.PlainText
+                        wrapMode: Text.WordWrap
+                        verticalAlignment: Text.AlignVCenter
+                        Layout.alignment: Qt.AlignLeft | Qt.AlignTop
+                        Layout.fillWidth: true
+                        color: window.ui.modern ? window.ui.textMuted : Material.color(Material.Lime)
+                    }
+
+                    IndicatorOnlySwitch {
+                        id: ftmsRowerCalibratedDistanceDelegate
+                        text: qsTr("Calculate distance from calibrated speed")
+                        spacing: 0
+                        bottomPadding: 0
+                        topPadding: 0
+                        rightPadding: 0
+                        leftPadding: 0
+                        clip: false
+                        checked: settings.ftms_rower_calibrated_distance
+                        Layout.alignment: Qt.AlignLeft | Qt.AlignTop
+                        Layout.fillWidth: true
+                        Accessible.onPressAction: { toggle(); clicked(); }
+                        onClicked: { settings.ftms_rower_calibrated_distance = checked; window.settings_restart_to_apply = true; }
+                    }
+
+                    Label {
+                        text: qsTr("For FTMS rowers (except Concept2 PM5), calculate distance from the displayed speed including speed gain and offset instead of the rower's distance counter. Change before starting a workout and restart QZ. Default is off.")
                         font.bold: !window.ui.modern
                         font.italic: !window.ui.modern
                         font.pixelSize: window.fontHint
@@ -19044,6 +19107,20 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                                 color: window.ui.modern ? window.ui.textMuted : Material.color(Material.Lime)
                             }
 
+                            Label {
+                                text: qsTr("If QZ does not find the sensor at start, tap the Cadence or Step Count tile on the home page to search again. To search automatically, turn on Search for a Heart Rate Sensor at Start in Heart Rate Options.")
+                                font.bold: !window.ui.modern
+                                font.italic: !window.ui.modern
+                                font.pixelSize: window.fontHint
+                                bottomPadding: window.hintGap
+                                textFormat: Text.PlainText
+                                wrapMode: Text.WordWrap
+                                verticalAlignment: Text.AlignVCenter
+                                Layout.alignment: Qt.AlignLeft | Qt.AlignTop
+                                Layout.fillWidth: true
+                                color: window.ui.modern ? window.ui.textMuted : Material.color(Material.Lime)
+                            }
+
                             RowLayout {
                                 spacing: 10
                                 Label {
@@ -19786,6 +19863,20 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
 
                             Label {
                                 text: qsTr("Leave on Disabled or select from list of found Bluetooth devices.")
+                                font.bold: !window.ui.modern
+                                font.italic: !window.ui.modern
+                                font.pixelSize: window.fontHint
+                                bottomPadding: window.hintGap
+                                textFormat: Text.PlainText
+                                wrapMode: Text.WordWrap
+                                verticalAlignment: Text.AlignVCenter
+                                Layout.alignment: Qt.AlignLeft | Qt.AlignTop
+                                Layout.fillWidth: true
+                                color: window.ui.modern ? window.ui.textMuted : Material.color(Material.Lime)
+                            }
+
+                            Label {
+                                text: qsTr("If QZ does not find the sensor at start, tap the Cadence or Step Count tile on the home page to search again. To search automatically, turn on Search for a Heart Rate Sensor at Start in Heart Rate Options.")
                                 font.bold: !window.ui.modern
                                 font.italic: !window.ui.modern
                                 font.pixelSize: window.fontHint

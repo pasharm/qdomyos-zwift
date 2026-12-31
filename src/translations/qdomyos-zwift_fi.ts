@@ -33,6 +33,25 @@
         <source>Show AVG and MAX</source>
         <translation>Näytä KESKIM. ja MAKS.</translation>
     </message>
+    <message>
+        <source>Look</source>
+        <translation>Ulkoasu</translation>
+    </message>
+    <message>
+        <source>Left</source>
+        <extracomment>Look of the Goal tile: the large number is what is left of the distance or the time</extracomment>
+        <translation>Jäljellä</translation>
+    </message>
+    <message>
+        <source>Done</source>
+        <extracomment>Look of the Goal tile: the large number is the distance or the time done so far, not &quot;finished&quot;</extracomment>
+        <translation>Tehty</translation>
+    </message>
+    <message>
+        <source>Ring</source>
+        <extracomment>Look of the Goal tile: a ring that fills up</extracomment>
+        <translation>Rengas</translation>
+    </message>
 </context>
 <context>
     <name>ChartsEndWorkoutForm.ui</name>
@@ -876,6 +895,10 @@ Haluatko ottaa tarvittavat palvelut käyttöön?</translation>
     <message>
         <source>Edit speed goal</source>
         <translation>Muokkaa nopeustavoitetta</translation>
+    </message>
+    <message>
+        <source>Edit goal</source>
+        <translation>Muokkaa tavoitetta</translation>
     </message>
 </context>
 <context>
@@ -1729,6 +1752,14 @@ Haluatko päivittää QZ:n asetukset?</translation>
     <message>
         <source>Kingsmith treadmill Bluetooth service unavailable. Retrying connection; if the problem persists, restart the treadmill.</source>
         <translation>Kingsmith-juoksumaton Bluetooth-palvelu ei ole käytettävissä. Yhteyttä yritetään muodostaa uudelleen. Jos ongelma jatkuu, käynnistä juoksumatto uudelleen.</translation>
+    </message>
+    <message>
+        <source>Searching for %1...</source>
+        <translation>Etsitään: %1...</translation>
+    </message>
+    <message>
+        <source>%1 not found. Make sure it is on and awake.</source>
+        <translation>%1 ei löytynyt. Varmista, että se on päällä ja hereillä.</translation>
     </message>
 </context>
 <context>
@@ -3998,6 +4029,53 @@ Seuraavien kysymysten avulla QZ mukautetaan laitteeseesi ja tavoitteisiisi.</tra
     </message>
 </context>
 <context>
+    <name>WorkoutGoalPopup</name>
+    <message>
+        <source>min</source>
+        <translation>min</translation>
+    </message>
+    <message>
+        <source>Workout Goal</source>
+        <translation>Harjoituksen tavoite</translation>
+    </message>
+    <message>
+        <source>Goal:</source>
+        <translation>Tavoite:</translation>
+    </message>
+    <message>
+        <source>Distance</source>
+        <translation>Matka</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>Aika</translation>
+    </message>
+    <message>
+        <source>Decrease</source>
+        <translation>Pienennä</translation>
+    </message>
+    <message>
+        <source>Increase</source>
+        <translation>Suurenna</translation>
+    </message>
+    <message>
+        <source>The Goal tile shows how much is left. The goal does not stop the workout.</source>
+        <translation>Ruutu ”Tavoite” näyttää, paljonko on jäljellä. Tavoite ei lopeta harjoitusta.</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Tallenna</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Peruuta</translation>
+    </message>
+    <message>
+        <source>No goal</source>
+        <translation>Ei tavoitetta</translation>
+    </message>
+</context>
+<context>
     <name>WorkoutModel</name>
     <message>
         <source>Let&apos;s create a streak!</source>
@@ -4480,6 +4558,11 @@ Seuraavien kysymysten avulla QZ mukautetaan laitteeseesi ja tavoitteisiisi.</tra
     <message>
         <source>Speed (%1/h)</source>
         <translation>Nopeus (%1/h)</translation>
+    </message>
+    <message>
+        <source>%1, incline</source>
+        <extracomment>Small line of the Next Rows tile under the speed and the incline of the next step: %1 is the unit of the speed (km/h or mph)</extracomment>
+        <translation>%1, kaltevuus</translation>
     </message>
     <message>
         <source>Resize window</source>
@@ -5720,6 +5803,64 @@ ja käynnistä QZ uudelleen</translation>
         <extracomment>Tile title on a jump rope: target jumps per minute</extracomment>
         <translation>Tavoitekadenssi (hyp/min)</translation>
     </message>
+    <message>
+        <source>of %1</source>
+        <extracomment>Goal tile: the goal of the workout after what is done, &quot;of 20 km&quot;, &quot;of 30:00&quot;</extracomment>
+        <translation>/ %1</translation>
+    </message>
+    <message>
+        <source>%1 left</source>
+        <comment>goal of the workout</comment>
+        <extracomment>Goal tile: the unit under what is left of the goal, &quot;km left&quot;, or the number with it, &quot;6.4 km left&quot;</extracomment>
+        <translation>%1 jäljellä</translation>
+    </message>
+    <message>
+        <source>Goal reached</source>
+        <extracomment>Goal tile: small line once the goal of the workout is behind</extracomment>
+        <translation>Tavoite saavutettu</translation>
+    </message>
+    <message>
+        <source>left</source>
+        <extracomment>Goal tile: small line under the time that is left, &quot;12:30&quot; - &quot;left&quot;</extracomment>
+        <translation>jäljellä</translation>
+    </message>
+    <message>
+        <source>%1 of %2</source>
+        <extracomment>Goal tile: what is done and the goal, &quot;13.6 of 20 km&quot;</extracomment>
+        <translation>%1 / %2</translation>
+    </message>
+    <message>
+        <source>about %1 min to go</source>
+        <extracomment>Goal tile: the time to the goal at the average speed so far</extracomment>
+        <translation>vielä noin %1 min</translation>
+    </message>
+    <message>
+        <source>%1 min</source>
+        <translation>%1 min</translation>
+    </message>
+    <message>
+        <source>Goal: %1</source>
+        <extracomment>Tile title: the goal of the workout, &quot;Goal: 20 km&quot;, &quot;Goal: 30 min&quot;</extracomment>
+        <translation>Tavoite: %1</translation>
+    </message>
+    <message>
+        <source>%1% done</source>
+        <extracomment>Goal tile of the classic look, after what is left: &quot;km left - 68% done&quot;</extracomment>
+        <translation>%1 % tehty</translation>
+    </message>
+    <message>
+        <source>Goal reached: %1</source>
+        <extracomment>Message, also spoken: the goal of the workout, &quot;Goal reached: 20 km&quot;</extracomment>
+        <translation>Tavoite saavutettu: %1</translation>
+    </message>
+    <message>
+        <source>The goal is saved. Its tile appears once the equipment is connected.</source>
+        <translation>Tavoite on tallennettu. Sen ruutu tulee näkyviin, kun laite on yhdistetty.</translation>
+    </message>
+    <message>
+        <source>The Goal tile is added to the home page.</source>
+        <translation>Ruutu ”Tavoite” on lisätty aloitussivulle.</translation>
+    </message>
 </context>
 <context>
     <name>main</name>
@@ -6350,6 +6491,10 @@ Jos valitset Ei, QZ ottaa käyttöön asetuksen ”Ilman pyörän halkaisijaa k�
     <message>
         <source>Build %1 UTC</source>
         <translation>Koontiversio %1 UTC</translation>
+    </message>
+    <message>
+        <source>Workout Goal</source>
+        <translation>Harjoituksen tavoite</translation>
     </message>
 </context>
 <context>
@@ -12156,6 +12301,14 @@ Oletus: A = -0.96, B = 1.33</translation>
         <source>Only for the legacy DKN TC174 rower. Set FTMS Bike and FTMS Rower to Disabled and restart QZ. Diagnostic read-only support.</source>
         <translation>Vain vanhalle DKN TC174 -soutulaitteelle. Aseta ”FTMS-pyörä” ja ”FTMS-soutulaite” tilaan ”Pois käytöstä” ja käynnistä QZ uudelleen. Diagnostiikkatuki vain lukutilassa.</translation>
     </message>
+    <message>
+        <source>The same search looks for the chosen cadence and power sensors (a footpod too) that are not connected yet.</source>
+        <translation>Sama haku etsii myös valitut kadenssi- ja tehosensorit (myös jalkasensorin), joita ei ole vielä yhdistetty.</translation>
+    </message>
+    <message>
+        <source>If QZ does not find the sensor at start, tap the Cadence or Step Count tile on the home page to search again. To search automatically, turn on Search for a Heart Rate Sensor at Start in Heart Rate Options.</source>
+        <translation>Jos QZ ei löydä sensoria käynnistyksen yhteydessä, hae uudelleen napauttamalla aloitussivun ruutua ”Kadenssi” tai ”Askelmäärä”. Automaattista hakua varten ota käyttöön ”Etsi sykesensori käynnistyksen yhteydessä” kohdassa ”Sykeasetukset”.</translation>
+    </message>
 </context>
 <context>
     <name>settings-shortcuts</name>
@@ -13067,6 +13220,14 @@ Oletus: A = -0.96, B = 1.33</translation>
     <message>
         <source>Treadmill only. Displays the speed needed to reach a target average by a chosen duration. Tap the tile to change either goal; it never controls the treadmill.</source>
         <translation>Vain juoksumatolle. Näyttää nopeuden, jolla tavoitekeskiarvo saavutetaan valitussa ajassa. Muuta tavoitteita napauttamalla ruutua; se ei ohjaa juoksumattoa.</translation>
+    </message>
+    <message>
+        <source>Workout Goal</source>
+        <translation>Harjoituksen tavoite</translation>
+    </message>
+    <message>
+        <source>What is left of the goal of the workout, a distance or a time. Choose the goal with Workout Goal in the menu or with a tap on the tile.</source>
+        <translation>Paljonko harjoituksen tavoitteesta on jäljellä, matka tai aika. Valitse tavoite valikon kohdasta ”Harjoituksen tavoite” tai napauttamalla ruutua.</translation>
     </message>
 </context>
 <context>

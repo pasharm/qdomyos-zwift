@@ -33,6 +33,25 @@
         <source>Show AVG and MAX</source>
         <translation>Zobrazit prům. a max.</translation>
     </message>
+    <message>
+        <source>Look</source>
+        <translation>Vzhled</translation>
+    </message>
+    <message>
+        <source>Left</source>
+        <extracomment>Look of the Goal tile: the large number is what is left of the distance or the time</extracomment>
+        <translation>Zbývá</translation>
+    </message>
+    <message>
+        <source>Done</source>
+        <extracomment>Look of the Goal tile: the large number is the distance or the time done so far, not &quot;finished&quot;</extracomment>
+        <translation>Hotovo</translation>
+    </message>
+    <message>
+        <source>Ring</source>
+        <extracomment>Look of the Goal tile: a ring that fills up</extracomment>
+        <translation>Kroužek</translation>
+    </message>
 </context>
 <context>
     <name>ChartsEndWorkoutForm.ui</name>
@@ -892,6 +911,10 @@ Chcete zapnout požadované služby?</translation>
     <message>
         <source>Edit speed goal</source>
         <translation>Upravit cíl rychlosti</translation>
+    </message>
+    <message>
+        <source>Edit goal</source>
+        <translation>Upravit cíl</translation>
     </message>
 </context>
 <context>
@@ -1761,6 +1784,14 @@ Aktualizovat nastavení QZ?</translation>
     <message>
         <source>Kingsmith treadmill Bluetooth service unavailable. Retrying connection; if the problem persists, restart the treadmill.</source>
         <translation>Služba Bluetooth běžeckého pásu Kingsmith není dostupná. Zkouší se nové připojení; pokud problém přetrvává, restartujte běžecký pás.</translation>
+    </message>
+    <message>
+        <source>Searching for %1...</source>
+        <translation>Hledání: %1…</translation>
+    </message>
+    <message>
+        <source>%1 not found. Make sure it is on and awake.</source>
+        <translation>Nenalezeno: %1. Zkontrolujte, že je snímač zapnutý a aktivní.</translation>
     </message>
 </context>
 <context>
@@ -4053,6 +4084,53 @@ Následující otázky přizpůsobí QZ vašemu trenažéru a cílům.</translat
     </message>
 </context>
 <context>
+    <name>WorkoutGoalPopup</name>
+    <message>
+        <source>min</source>
+        <translation>min</translation>
+    </message>
+    <message>
+        <source>Workout Goal</source>
+        <translation>Cíl tréninku</translation>
+    </message>
+    <message>
+        <source>Goal:</source>
+        <translation>Cíl:</translation>
+    </message>
+    <message>
+        <source>Distance</source>
+        <translation>Vzdálenost</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>Čas</translation>
+    </message>
+    <message>
+        <source>Decrease</source>
+        <translation>Snížit</translation>
+    </message>
+    <message>
+        <source>Increase</source>
+        <translation>Zvýšit</translation>
+    </message>
+    <message>
+        <source>The Goal tile shows how much is left. The goal does not stop the workout.</source>
+        <translation>Dlaždice „Cíl“ ukazuje, kolik zbývá. Cíl trénink neukončí.</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Uložit</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Zrušit</translation>
+    </message>
+    <message>
+        <source>No goal</source>
+        <translation>Bez cíle</translation>
+    </message>
+</context>
+<context>
     <name>WorkoutModel</name>
     <message>
         <source>Let&apos;s create a streak!</source>
@@ -4545,6 +4623,11 @@ Při prvním spuštění to může chvíli trvat.</translation>
     <message>
         <source>Speed (%1/h)</source>
         <translation>Rychlost (%1/h)</translation>
+    </message>
+    <message>
+        <source>%1, incline</source>
+        <extracomment>Small line of the Next Rows tile under the speed and the incline of the next step: %1 is the unit of the speed (km/h or mph)</extracomment>
+        <translation>%1, sklon</translation>
     </message>
     <message>
         <source>Resize window</source>
@@ -5793,6 +5876,64 @@ a restartujte QZ</translation>
         <extracomment>Tile title on a jump rope: target jumps per minute</extracomment>
         <translation>Cíl. kadence (sk/min)</translation>
     </message>
+    <message>
+        <source>of %1</source>
+        <extracomment>Goal tile: the goal of the workout after what is done, &quot;of 20 km&quot;, &quot;of 30:00&quot;</extracomment>
+        <translation>z %1</translation>
+    </message>
+    <message>
+        <source>%1 left</source>
+        <comment>goal of the workout</comment>
+        <extracomment>Goal tile: the unit under what is left of the goal, &quot;km left&quot;, or the number with it, &quot;6.4 km left&quot;</extracomment>
+        <translation>%1 zbývá</translation>
+    </message>
+    <message>
+        <source>Goal reached</source>
+        <extracomment>Goal tile: small line once the goal of the workout is behind</extracomment>
+        <translation>Cíl splněn</translation>
+    </message>
+    <message>
+        <source>left</source>
+        <extracomment>Goal tile: small line under the time that is left, &quot;12:30&quot; - &quot;left&quot;</extracomment>
+        <translation>zbývá</translation>
+    </message>
+    <message>
+        <source>%1 of %2</source>
+        <extracomment>Goal tile: what is done and the goal, &quot;13.6 of 20 km&quot;</extracomment>
+        <translation>%1 z %2</translation>
+    </message>
+    <message>
+        <source>about %1 min to go</source>
+        <extracomment>Goal tile: the time to the goal at the average speed so far</extracomment>
+        <translation>zbývá asi %1 min</translation>
+    </message>
+    <message>
+        <source>%1 min</source>
+        <translation>%1 min</translation>
+    </message>
+    <message>
+        <source>Goal: %1</source>
+        <extracomment>Tile title: the goal of the workout, &quot;Goal: 20 km&quot;, &quot;Goal: 30 min&quot;</extracomment>
+        <translation>Cíl: %1</translation>
+    </message>
+    <message>
+        <source>%1% done</source>
+        <extracomment>Goal tile of the classic look, after what is left: &quot;km left - 68% done&quot;</extracomment>
+        <translation>%1 % hotovo</translation>
+    </message>
+    <message>
+        <source>Goal reached: %1</source>
+        <extracomment>Message, also spoken: the goal of the workout, &quot;Goal reached: 20 km&quot;</extracomment>
+        <translation>Cíl splněn: %1</translation>
+    </message>
+    <message>
+        <source>The goal is saved. Its tile appears once the equipment is connected.</source>
+        <translation>Cíl je uložen. Dlaždice se zobrazí po připojení zařízení.</translation>
+    </message>
+    <message>
+        <source>The Goal tile is added to the home page.</source>
+        <translation>Dlaždice „Cíl“ byla přidána na domovskou stránku.</translation>
+    </message>
 </context>
 <context>
     <name>main</name>
@@ -6445,6 +6586,10 @@ Povolit QZ tuto hodnotu měnit?
     <message>
         <source>Build %1 UTC</source>
         <translation>Sestavení %1 UTC</translation>
+    </message>
+    <message>
+        <source>Workout Goal</source>
+        <translation>Cíl tréninku</translation>
     </message>
 </context>
 <context>
@@ -12275,6 +12420,14 @@ Výchozí: A = -0.96, B = 1.33</translation>
         <source>Only for the legacy DKN TC174 rower. Set FTMS Bike and FTMS Rower to Disabled and restart QZ. Diagnostic read-only support.</source>
         <translation>Pouze pro starší veslovací trenažér DKN TC174. Nastavte „Kolo FTMS“ a „Veslovací trenažér FTMS“ na „Vypnuto“ a restartujte QZ. Diagnostická podpora pouze pro čtení.</translation>
     </message>
+    <message>
+        <source>The same search looks for the chosen cadence and power sensors (a footpod too) that are not connected yet.</source>
+        <translation>Stejné hledání najde i vybrané snímače kadence a výkonu (také snímač na botu), které ještě nejsou připojené.</translation>
+    </message>
+    <message>
+        <source>If QZ does not find the sensor at start, tap the Cadence or Step Count tile on the home page to search again. To search automatically, turn on Search for a Heart Rate Sensor at Start in Heart Rate Options.</source>
+        <translation>Pokud QZ snímač po spuštění nenajde, klepněte na domovské stránce na dlaždici „Kadence“ nebo „Počet kroků“ a hledejte znovu. Pro automatické hledání zapněte „Hledat snímač tepu po spuštění“ v části „Možnosti tepu“.</translation>
+    </message>
 </context>
 <context>
     <name>settings-shortcuts</name>
@@ -13186,6 +13339,14 @@ Výchozí: A = -0.96, B = 1.33</translation>
     <message>
         <source>Treadmill only. Displays the speed needed to reach a target average by a chosen duration. Tap the tile to change either goal; it never controls the treadmill.</source>
         <translation>Pouze běžecký pás. Zobrazuje rychlost potřebnou k dosažení cílového průměru ve zvolené době. Klepnutím na dlaždici změníte cíle; pás neovládá.</translation>
+    </message>
+    <message>
+        <source>Workout Goal</source>
+        <translation>Cíl tréninku</translation>
+    </message>
+    <message>
+        <source>What is left of the goal of the workout, a distance or a time. Choose the goal with Workout Goal in the menu or with a tap on the tile.</source>
+        <translation>Kolik zbývá do cíle tréninku: vzdálenost nebo čas. Cíl zvolíte položkou „Cíl tréninku“ v nabídce nebo klepnutím na dlaždici.</translation>
     </message>
 </context>
 <context>

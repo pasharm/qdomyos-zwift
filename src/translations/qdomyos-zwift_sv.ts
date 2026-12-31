@@ -33,6 +33,25 @@
         <source>Show AVG and MAX</source>
         <translation>Visa MEDEL och MAX</translation>
     </message>
+    <message>
+        <source>Look</source>
+        <translation>Utseende</translation>
+    </message>
+    <message>
+        <source>Left</source>
+        <extracomment>Look of the Goal tile: the large number is what is left of the distance or the time</extracomment>
+        <translation>Kvar</translation>
+    </message>
+    <message>
+        <source>Done</source>
+        <extracomment>Look of the Goal tile: the large number is the distance or the time done so far, not &quot;finished&quot;</extracomment>
+        <translation>Avklarat</translation>
+    </message>
+    <message>
+        <source>Ring</source>
+        <extracomment>Look of the Goal tile: a ring that fills up</extracomment>
+        <translation>Ring</translation>
+    </message>
 </context>
 <context>
     <name>ChartsEndWorkoutForm.ui</name>
@@ -876,6 +895,10 @@ Vill du aktivera de tjänster som krävs?</translation>
     <message>
         <source>Edit speed goal</source>
         <translation>Ändra hastighetsmål</translation>
+    </message>
+    <message>
+        <source>Edit goal</source>
+        <translation>Ändra mål</translation>
     </message>
 </context>
 <context>
@@ -1745,6 +1768,14 @@ Vill du uppdatera QZ-inställningarna?</translation>
     <message>
         <source>Kingsmith treadmill Bluetooth service unavailable. Retrying connection; if the problem persists, restart the treadmill.</source>
         <translation>Bluetooth-tjänsten för Kingsmith-löpbandet är inte tillgänglig. Försöker ansluta igen. Starta om löpbandet om problemet kvarstår.</translation>
+    </message>
+    <message>
+        <source>Searching for %1...</source>
+        <translation>Söker efter %1...</translation>
+    </message>
+    <message>
+        <source>%1 not found. Make sure it is on and awake.</source>
+        <translation>%1 hittades inte. Kontrollera att den är på och vaken.</translation>
     </message>
 </context>
 <context>
@@ -4037,6 +4068,53 @@ Med följande frågor anpassas QZ efter din utrustning och dina mål.</translati
     </message>
 </context>
 <context>
+    <name>WorkoutGoalPopup</name>
+    <message>
+        <source>min</source>
+        <translation>min</translation>
+    </message>
+    <message>
+        <source>Workout Goal</source>
+        <translation>Träningsmål</translation>
+    </message>
+    <message>
+        <source>Goal:</source>
+        <translation>Mål:</translation>
+    </message>
+    <message>
+        <source>Distance</source>
+        <translation>Distans</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>Tid</translation>
+    </message>
+    <message>
+        <source>Decrease</source>
+        <translation>Minska</translation>
+    </message>
+    <message>
+        <source>Increase</source>
+        <translation>Öka</translation>
+    </message>
+    <message>
+        <source>The Goal tile shows how much is left. The goal does not stop the workout.</source>
+        <translation>Plattan ”Mål” visar hur mycket som är kvar. Målet stoppar inte träningspasset.</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Spara</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Avbryt</translation>
+    </message>
+    <message>
+        <source>No goal</source>
+        <translation>Inget mål</translation>
+    </message>
+</context>
+<context>
     <name>WorkoutModel</name>
     <message>
         <source>Let&apos;s create a streak!</source>
@@ -4529,6 +4607,11 @@ Det kan ta en stund vid första starten.</translation>
     <message>
         <source>Speed (%1/h)</source>
         <translation>Hastighet (%1/h)</translation>
+    </message>
+    <message>
+        <source>%1, incline</source>
+        <extracomment>Small line of the Next Rows tile under the speed and the incline of the next step: %1 is the unit of the speed (km/h or mph)</extracomment>
+        <translation>%1, lutning</translation>
     </message>
     <message>
         <source>Resize window</source>
@@ -5777,6 +5860,64 @@ och starta om QZ</translation>
         <extracomment>Tile title on a jump rope: target jumps per minute</extracomment>
         <translation>Målkadens (hopp/min)</translation>
     </message>
+    <message>
+        <source>of %1</source>
+        <extracomment>Goal tile: the goal of the workout after what is done, &quot;of 20 km&quot;, &quot;of 30:00&quot;</extracomment>
+        <translation>av %1</translation>
+    </message>
+    <message>
+        <source>%1 left</source>
+        <comment>goal of the workout</comment>
+        <extracomment>Goal tile: the unit under what is left of the goal, &quot;km left&quot;, or the number with it, &quot;6.4 km left&quot;</extracomment>
+        <translation>%1 kvar</translation>
+    </message>
+    <message>
+        <source>Goal reached</source>
+        <extracomment>Goal tile: small line once the goal of the workout is behind</extracomment>
+        <translation>Målet är nått</translation>
+    </message>
+    <message>
+        <source>left</source>
+        <extracomment>Goal tile: small line under the time that is left, &quot;12:30&quot; - &quot;left&quot;</extracomment>
+        <translation>kvar</translation>
+    </message>
+    <message>
+        <source>%1 of %2</source>
+        <extracomment>Goal tile: what is done and the goal, &quot;13.6 of 20 km&quot;</extracomment>
+        <translation>%1 av %2</translation>
+    </message>
+    <message>
+        <source>about %1 min to go</source>
+        <extracomment>Goal tile: the time to the goal at the average speed so far</extracomment>
+        <translation>cirka %1 min kvar</translation>
+    </message>
+    <message>
+        <source>%1 min</source>
+        <translation>%1 min</translation>
+    </message>
+    <message>
+        <source>Goal: %1</source>
+        <extracomment>Tile title: the goal of the workout, &quot;Goal: 20 km&quot;, &quot;Goal: 30 min&quot;</extracomment>
+        <translation>Mål: %1</translation>
+    </message>
+    <message>
+        <source>%1% done</source>
+        <extracomment>Goal tile of the classic look, after what is left: &quot;km left - 68% done&quot;</extracomment>
+        <translation>%1 % avklarat</translation>
+    </message>
+    <message>
+        <source>Goal reached: %1</source>
+        <extracomment>Message, also spoken: the goal of the workout, &quot;Goal reached: 20 km&quot;</extracomment>
+        <translation>Målet är nått: %1</translation>
+    </message>
+    <message>
+        <source>The goal is saved. Its tile appears once the equipment is connected.</source>
+        <translation>Målet är sparat. Dess platta visas när utrustningen är ansluten.</translation>
+    </message>
+    <message>
+        <source>The Goal tile is added to the home page.</source>
+        <translation>Plattan ”Mål” har lagts till på startsidan.</translation>
+    </message>
 </context>
 <context>
     <name>main</name>
@@ -6429,6 +6570,10 @@ Vill du tillåta att QZ ändrar värdet?
     <message>
         <source>Build %1 UTC</source>
         <translation>Bygge %1 UTC</translation>
+    </message>
+    <message>
+        <source>Workout Goal</source>
+        <translation>Träningsmål</translation>
     </message>
 </context>
 <context>
@@ -12251,6 +12396,14 @@ Standard: A = -0.96, B = 1.33</translation>
         <source>Only for the legacy DKN TC174 rower. Set FTMS Bike and FTMS Rower to Disabled and restart QZ. Diagnostic read-only support.</source>
         <translation>Endast för den äldre roddmaskinen DKN TC174. Ställ in ”FTMS-cykel” och ”FTMS-roddmaskin” på ”Av” och starta om QZ. Diagnostikstöd med endast läsåtkomst.</translation>
     </message>
+    <message>
+        <source>The same search looks for the chosen cadence and power sensors (a footpod too) that are not connected yet.</source>
+        <translation>Samma sökning letar även efter de valda kadens- och effektsensorerna (även en fotsensor) som inte är anslutna ännu.</translation>
+    </message>
+    <message>
+        <source>If QZ does not find the sensor at start, tap the Cadence or Step Count tile on the home page to search again. To search automatically, turn on Search for a Heart Rate Sensor at Start in Heart Rate Options.</source>
+        <translation>Om QZ inte hittar sensorn vid start trycker du på rutan ”Kadens” eller ”Antal steg” på startsidan för att söka igen. Slå på ”Sök efter en pulsmätare vid start” under ”Pulsalternativ” för att söka automatiskt.</translation>
+    </message>
 </context>
 <context>
     <name>settings-shortcuts</name>
@@ -13162,6 +13315,14 @@ Standard: A = -0.96, B = 1.33</translation>
     <message>
         <source>Treadmill only. Displays the speed needed to reach a target average by a chosen duration. Tap the tile to change either goal; it never controls the treadmill.</source>
         <translation>Endast löpband. Visar hastigheten som krävs för att nå målsnittet inom den valda tiden. Tryck på rutan för att ändra målen; den styr inte löpbandet.</translation>
+    </message>
+    <message>
+        <source>Workout Goal</source>
+        <translation>Träningsmål</translation>
+    </message>
+    <message>
+        <source>What is left of the goal of the workout, a distance or a time. Choose the goal with Workout Goal in the menu or with a tap on the tile.</source>
+        <translation>Hur mycket som är kvar av träningspassets mål, en distans eller en tid. Välj målet med ”Träningsmål” i menyn eller med ett tryck på plattan.</translation>
     </message>
 </context>
 <context>

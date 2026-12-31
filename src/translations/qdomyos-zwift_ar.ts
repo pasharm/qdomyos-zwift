@@ -33,6 +33,25 @@
         <source>Show AVG and MAX</source>
         <translation>إظهار AVG وMAX</translation>
     </message>
+    <message>
+        <source>Look</source>
+        <translation>الشكل</translation>
+    </message>
+    <message>
+        <source>Left</source>
+        <extracomment>Look of the Goal tile: the large number is what is left of the distance or the time</extracomment>
+        <translation>المتبقي</translation>
+    </message>
+    <message>
+        <source>Done</source>
+        <extracomment>Look of the Goal tile: the large number is the distance or the time done so far, not &quot;finished&quot;</extracomment>
+        <translation>المنجز</translation>
+    </message>
+    <message>
+        <source>Ring</source>
+        <extracomment>Look of the Goal tile: a ring that fills up</extracomment>
+        <translation>حلقة</translation>
+    </message>
 </context>
 <context>
     <name>ChartsEndWorkoutForm.ui</name>
@@ -872,6 +891,10 @@ Would you like to enable the required services?</source>
     <message>
         <source>Edit speed goal</source>
         <translation>تعديل هدف السرعة</translation>
+    </message>
+    <message>
+        <source>Edit goal</source>
+        <translation>تعديل الهدف</translation>
     </message>
 </context>
 <context>
@@ -1721,6 +1744,14 @@ Do you want to update QZ settings?</source>
     <message>
         <source>Kingsmith treadmill Bluetooth service unavailable. Retrying connection; if the problem persists, restart the treadmill.</source>
         <translation>خدمة Bluetooth الخاصة بجهاز المشي Kingsmith غير متاحة. تجري إعادة محاولة الاتصال؛ إذا استمرت المشكلة، فأعد تشغيل جهاز المشي.</translation>
+    </message>
+    <message>
+        <source>Searching for %1...</source>
+        <translation>جارٍ البحث عن %1...</translation>
+    </message>
+    <message>
+        <source>%1 not found. Make sure it is on and awake.</source>
+        <translation>تعذر العثور على %1. تأكد من تشغيله وأنه ليس في وضع السكون.</translation>
     </message>
 </context>
 <context>
@@ -3982,6 +4013,53 @@ The following questions will customize QZ for your equipment and goals.</source>
     </message>
 </context>
 <context>
+    <name>WorkoutGoalPopup</name>
+    <message>
+        <source>min</source>
+        <translation>دقيقة</translation>
+    </message>
+    <message>
+        <source>Workout Goal</source>
+        <translation>هدف التمرين</translation>
+    </message>
+    <message>
+        <source>Goal:</source>
+        <translation>الهدف:</translation>
+    </message>
+    <message>
+        <source>Distance</source>
+        <translation>المسافة</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>الوقت</translation>
+    </message>
+    <message>
+        <source>Decrease</source>
+        <translation>إنقاص</translation>
+    </message>
+    <message>
+        <source>Increase</source>
+        <translation>زيادة</translation>
+    </message>
+    <message>
+        <source>The Goal tile shows how much is left. The goal does not stop the workout.</source>
+        <translation>يعرض مربع «الهدف» المقدار المتبقي. الهدف لا يوقف التمرين.</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>حفظ</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>إلغاء</translation>
+    </message>
+    <message>
+        <source>No goal</source>
+        <translation>بلا هدف</translation>
+    </message>
+</context>
+<context>
     <name>WorkoutModel</name>
     <message>
         <source>Let&apos;s create a streak!</source>
@@ -4464,6 +4542,11 @@ The following questions will customize QZ for your equipment and goals.</source>
     <message>
         <source>Speed (%1/h)</source>
         <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>%1, incline</source>
+        <extracomment>Small line of the Next Rows tile under the speed and the incline of the next step: %1 is the unit of the speed (km/h or mph)</extracomment>
+        <translation>%1، الميل</translation>
     </message>
     <message>
         <source>Resize window</source>
@@ -5704,6 +5787,64 @@ and restart QZ</source>
         <extracomment>Tile title on a jump rope: target jumps per minute</extracomment>
         <translation>الإيقاع المستهدف (قفزة/د)</translation>
     </message>
+    <message>
+        <source>of %1</source>
+        <extracomment>Goal tile: the goal of the workout after what is done, &quot;of 20 km&quot;, &quot;of 30:00&quot;</extracomment>
+        <translation>من %1</translation>
+    </message>
+    <message>
+        <source>%1 left</source>
+        <comment>goal of the workout</comment>
+        <extracomment>Goal tile: the unit under what is left of the goal, &quot;km left&quot;, or the number with it, &quot;6.4 km left&quot;</extracomment>
+        <translation>%1 متبقية</translation>
+    </message>
+    <message>
+        <source>Goal reached</source>
+        <extracomment>Goal tile: small line once the goal of the workout is behind</extracomment>
+        <translation>تم بلوغ الهدف</translation>
+    </message>
+    <message>
+        <source>left</source>
+        <extracomment>Goal tile: small line under the time that is left, &quot;12:30&quot; - &quot;left&quot;</extracomment>
+        <translation>متبقٍ</translation>
+    </message>
+    <message>
+        <source>%1 of %2</source>
+        <extracomment>Goal tile: what is done and the goal, &quot;13.6 of 20 km&quot;</extracomment>
+        <translation>%1 من %2</translation>
+    </message>
+    <message>
+        <source>about %1 min to go</source>
+        <extracomment>Goal tile: the time to the goal at the average speed so far</extracomment>
+        <translation>يتبقى نحو %1 دقيقة</translation>
+    </message>
+    <message>
+        <source>%1 min</source>
+        <translation>%1 دقيقة</translation>
+    </message>
+    <message>
+        <source>Goal: %1</source>
+        <extracomment>Tile title: the goal of the workout, &quot;Goal: 20 km&quot;, &quot;Goal: 30 min&quot;</extracomment>
+        <translation>الهدف: %1</translation>
+    </message>
+    <message>
+        <source>%1% done</source>
+        <extracomment>Goal tile of the classic look, after what is left: &quot;km left - 68% done&quot;</extracomment>
+        <translation>اكتمل %1%</translation>
+    </message>
+    <message>
+        <source>Goal reached: %1</source>
+        <extracomment>Message, also spoken: the goal of the workout, &quot;Goal reached: 20 km&quot;</extracomment>
+        <translation>تم بلوغ الهدف: %1</translation>
+    </message>
+    <message>
+        <source>The goal is saved. Its tile appears once the equipment is connected.</source>
+        <translation>تم حفظ الهدف. يظهر مربعه بعد توصيل الجهاز.</translation>
+    </message>
+    <message>
+        <source>The Goal tile is added to the home page.</source>
+        <translation>تمت إضافة مربع «الهدف» إلى الصفحة الرئيسية.</translation>
+    </message>
 </context>
 <context>
     <name>main</name>
@@ -6298,6 +6439,10 @@ No: QZ turns on Without Wheel Diameter Protocol (Settings &gt; Bike Options &gt;
     <message>
         <source>Build %1 UTC</source>
         <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Workout Goal</source>
+        <translation>هدف التمرين</translation>
     </message>
 </context>
 <context>
@@ -12081,6 +12226,14 @@ Default: A = -0.96, B = 1.33</source>
         <source>Only for the legacy DKN TC174 rower. Set FTMS Bike and FTMS Rower to Disabled and restart QZ. Diagnostic read-only support.</source>
         <translation>لجهاز التجديف القديم DKN TC174 فقط. اضبط FTMS Bike وFTMS Rower على معطّل وأعد تشغيل QZ. دعم تشخيصي للقراءة فقط.</translation>
     </message>
+    <message>
+        <source>The same search looks for the chosen cadence and power sensors (a footpod too) that are not connected yet.</source>
+        <translation>يبحث البحث نفسه أيضًا عن مستشعري الإيقاع والقدرة المختارين (وكذلك مستشعر القدم) اللذين لم يتصلا بعد.</translation>
+    </message>
+    <message>
+        <source>If QZ does not find the sensor at start, tap the Cadence or Step Count tile on the home page to search again. To search automatically, turn on Search for a Heart Rate Sensor at Start in Heart Rate Options.</source>
+        <translation>إذا لم يعثر QZ على المستشعر عند البدء، فاضغط على مربع &quot;Cadence / الإيقاع&quot; أو &quot;Step Count&quot; في الصفحة الرئيسية للبحث مجددًا. للبحث تلقائيًا، فعّل &quot;البحث عن مستشعر نبض القلب عند البدء&quot; في &quot;Heart Rate Options&quot;.</translation>
+    </message>
 </context>
 <context>
     <name>settings-shortcuts</name>
@@ -12992,6 +13145,14 @@ Default: A = -0.96, B = 1.33</source>
     <message>
         <source>Treadmill only. Displays the speed needed to reach a target average by a chosen duration. Tap the tile to change either goal; it never controls the treadmill.</source>
         <translation>لجهاز المشي فقط. يعرض السرعة اللازمة لبلوغ المتوسط المستهدف خلال المدة المحددة. اضغط على المربع لتغيير الأهداف؛ لا يتحكم في جهاز المشي.</translation>
+    </message>
+    <message>
+        <source>Workout Goal</source>
+        <translation>هدف التمرين</translation>
+    </message>
+    <message>
+        <source>What is left of the goal of the workout, a distance or a time. Choose the goal with Workout Goal in the menu or with a tap on the tile.</source>
+        <translation>ما تبقى من هدف التمرين: مسافة أو وقت. اختر الهدف من «هدف التمرين» في القائمة أو بالنقر على المربع.</translation>
     </message>
 </context>
 <context>

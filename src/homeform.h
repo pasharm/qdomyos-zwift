@@ -17,6 +17,7 @@
 #include "sessionline.h"
 #include "smtpclient/src/SmtpMime"
 #include "trainprogram.h"
+#include "workoutgoal.h"
 #include "workoutmodel.h"
 #include "workoutsnapshot.h"
 #include "fitbackupwriter.h"
@@ -323,7 +324,9 @@ class homeform : public QObject {
 
   public:
     static homeform *singleton() { return m_singleton; }
-    bluetooth *bluetoothManager;
+    // the end of main() on a PC
+    void finishMailOnQuit();
+    bluetooth *bluetoothManager = nullptr;
     QQmlApplicationEngine *getEngine() { return engine; }
 
     QByteArray currentPelotonImage();
@@ -394,6 +397,20 @@ class homeform : public QObject {
             bluetoothManager->reconnectHeartRateBelt(name);
         startWearHeart(name);
     }
+    // A tap on the cadence or step count tile: looks for the chosen cadence and power sensors (a footpod too)
+    Q_INVOKABLE void searchChosenSensors() {
+        if (bluetoothManager)
+            bluetoothManager->searchChosenSensors();
+    }
+    // These two tiles are buttons only with such a sensor chosen
+    Q_INVOKABLE bool cadenceOrPowerSensorChosen() const {
+        return bluetoothManager && bluetoothManager->searchesChosenSensors();
+    }
+    // The first data of a cadence or power sensor: a toast and a sound, the user may be walking already
+    void sensorConnected(const QString &text) {
+        setToastRequested(text);
+        emit sensorConnectedSoundRequested();
+    }
     QVariantList heartRateSensorSuggestions() const { return m_heartRateSensorSuggestions; }
     // The bar shows a sensor found by the search a tap started: the user asked, so no "Don't ask again"
     bool heartRateSensorOfferOnTap() const { return m_heartRateSensorOfferOnTap; }
@@ -456,6 +473,15 @@ class homeform : public QObject {
     // The target speed for the session record: always km/h, as the speed of the record and of a training program.
     // The T.Speed tile shows the same target rounded and, with miles, in mph. 0 for a device without a target speed
     static double targetSpeedKmh(bluetoothdevice *device);
+
+    // The Next Rows tile: the next step of the training program as a large value with a small line under it, and as
+    // one line for the floating window, which has no second line
+    struct NextStepTile {
+        QString value;
+        QString secondLine;
+        QString text;
+    };
+    static NextStepTile nextStepTile(const trainrow &next, const trainrow &following, double ftp, bool miles);
 
     Q_INVOKABLE void save_screenshot() {
 
@@ -1090,6 +1116,21 @@ class homeform : public QObject {
     Q_INVOKABLE double requiredSpeedTargetAverageKmh2() const { return m_requiredSpeedTargetAverageKmh2; }
     Q_INVOKABLE int requiredSpeedTargetDurationMinutes2() const { return m_requiredSpeedTargetDurationMinutes2; }
     Q_INVOKABLE void configureRequiredSpeedTarget3(double averageSpeedKmh, int durationMinutes);
+    // The goal of the workout, workoutgoal.h. The Goal tile (GoalTile.qml): value, line, more and eta - its texts, part - 0 to 1,
+    // more once the goal is behind, reached, look - "left", "done" or "ring". workoutGoalChanged() says when to ask again
+    Q_INVOKABLE QVariantMap workoutGoal() const { return m_workoutGoal; }
+    // goal and done: seconds, or a distance in the unit shown. seconds: the time of the workout
+    static QVariantMap workoutGoalMap(const QString &type, double goal, double done, int seconds, const QString &unit,
+                                      const QString &look);
+    // For WorkoutGoalPopup.qml: on, type - "distance" or "time", distance in the unit shown, minutes, unit, distances and times
+    // to choose from
+    Q_INVOKABLE QVariantMap workoutGoalOptions() const;
+    // amount: minutes, or a distance in the unit shown. The tile comes on the page with it and goes with clearWorkoutGoal()
+    Q_INVOKABLE void setWorkoutGoal(const QString &type, double amount);
+    Q_INVOKABLE void clearWorkoutGoal();
+    // from the options of the tile (ChartTilePanel.qml): stored and shown at once
+    Q_INVOKABLE void setWorkoutGoalLook(const QString &look);
+    void updateWorkoutGoal();
     Q_INVOKABLE double requiredSpeedTargetAverageKmh3() const { return m_requiredSpeedTargetAverageKmh3; }
     Q_INVOKABLE int requiredSpeedTargetDurationMinutes3() const { return m_requiredSpeedTargetDurationMinutes3; }
     // Contextual support: check the actual link state, not merely whether an object exists.
@@ -1128,7 +1169,7 @@ public:
     // and shown at once
     Q_INVOKABLE void setTileChart(QObject *tile, const QString &style, int minutes);
     static void storeTileChart(const QString &metric, const QString &style, int minutes);
-    // The setting tile_sizes, "watt:2x1,heart:2x2": the cells of one tile, 1 x 1 when it is not there, and the setting
+    // The setting tile_sizes, "watt:2x1,heart:2x2": the cells of one tile, 1 x 1 (Goal: 2 x 1) when it is not there, and the setting
     // with another size for that tile
     static QSizeF tileCells(const QString &sizes, const QString &name);
     static QString tileSizesWith(const QString &sizes, const QString &name, const QSizeF &cells);
@@ -1488,6 +1529,13 @@ public:
     QPointer<bike> steeringButtonBike;
     DataObject *remaningTimeTrainingProgramCurrentRow;
     DataObject *nextRows;
+    QString nextStepText = QString(QChar(0x2013));
+    DataObject *workoutGoalTile;
+    QVariantMap m_workoutGoal;
+    QString m_goalText;
+    bool m_goalReached = false;
+    int m_goalSeconds = 0;
+    double m_goalDistance = 0; // km
     DataObject *mets;
     DataObject *targetMets;
     DataObject *steeringAngle;
@@ -1813,6 +1861,8 @@ public:
 
     QList<QString> chartImagesFilenames;
     bool mailSent = false;
+    // the threads that send the email of a workout, null once they are done
+    QList<QPointer<QThread>> m_mailThreads;
     void removeOldWorkoutImages();
 
     bool m_autoresistance = true;
@@ -2037,6 +2087,7 @@ public:
     void changeOflap();
     // a second was recorded, or a new workout cleared the record: metricHistory() has new values
     void workoutHistoryChanged();
+    void workoutGoalChanged();
     void androidDocumentPicked(QString kind, QUrl localUrl);
     // setAppLanguage() applied a new language
     void appLanguageChanged();
@@ -2139,7 +2190,10 @@ public:
     void stopRequestedChanged(bool value);
     // a new workout is about to clear the data of the stopped one, whoever starts it (QZ, the console, a web page)
     void newWorkoutStarting();
+    // QZ is closed on a PC: the pages are still there, and so is the machine
+    void quitting();
     void trainingProgramIntervalSoundRequested();
+    void sensorConnectedSoundRequested();
 
     void previewWorkoutPointsChanged(int value);
     void previewWorkoutDescriptionChanged(QString value);

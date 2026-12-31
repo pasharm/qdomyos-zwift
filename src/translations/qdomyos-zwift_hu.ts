@@ -33,6 +33,25 @@
         <source>Show AVG and MAX</source>
         <translation>ÁTL és MAX megjelenítése</translation>
     </message>
+    <message>
+        <source>Look</source>
+        <translation>Megjelenés</translation>
+    </message>
+    <message>
+        <source>Left</source>
+        <extracomment>Look of the Goal tile: the large number is what is left of the distance or the time</extracomment>
+        <translation>Hátralévő</translation>
+    </message>
+    <message>
+        <source>Done</source>
+        <extracomment>Look of the Goal tile: the large number is the distance or the time done so far, not &quot;finished&quot;</extracomment>
+        <translation>Kész</translation>
+    </message>
+    <message>
+        <source>Ring</source>
+        <extracomment>Look of the Goal tile: a ring that fills up</extracomment>
+        <translation>Gyűrű</translation>
+    </message>
 </context>
 <context>
     <name>ChartsEndWorkoutForm.ui</name>
@@ -876,6 +895,10 @@ Szeretné bekapcsolni a szükséges szolgáltatásokat?</translation>
     <message>
         <source>Edit speed goal</source>
         <translation>Sebességcél módosítása</translation>
+    </message>
+    <message>
+        <source>Edit goal</source>
+        <translation>Cél szerkesztése</translation>
     </message>
 </context>
 <context>
@@ -1745,6 +1768,14 @@ Szeretné frissíteni a QZ beállításait?</translation>
     <message>
         <source>Kingsmith treadmill Bluetooth service unavailable. Retrying connection; if the problem persists, restart the treadmill.</source>
         <translation>A Kingsmith futópad Bluetooth-szolgáltatása nem érhető el. Újrapróbáljuk a csatlakozást; ha a probléma továbbra is fennáll, indítsa újra a futópadot.</translation>
+    </message>
+    <message>
+        <source>Searching for %1...</source>
+        <translation>%1 keresése...</translation>
+    </message>
+    <message>
+        <source>%1 not found. Make sure it is on and awake.</source>
+        <translation>%1 nem található. Ellenőrizd, hogy be van-e kapcsolva és ébren van-e.</translation>
     </message>
 </context>
 <context>
@@ -4037,6 +4068,53 @@ A következő kérdésekkel a QZ-t az edzőgépéhez és a céljaihoz szabhatja.
     </message>
 </context>
 <context>
+    <name>WorkoutGoalPopup</name>
+    <message>
+        <source>min</source>
+        <translation>perc</translation>
+    </message>
+    <message>
+        <source>Workout Goal</source>
+        <translation>Edzéscél</translation>
+    </message>
+    <message>
+        <source>Goal:</source>
+        <translation>Cél:</translation>
+    </message>
+    <message>
+        <source>Distance</source>
+        <translation>Távolság</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>Idő</translation>
+    </message>
+    <message>
+        <source>Decrease</source>
+        <translation>Csökkentés</translation>
+    </message>
+    <message>
+        <source>Increase</source>
+        <translation>Növelés</translation>
+    </message>
+    <message>
+        <source>The Goal tile shows how much is left. The goal does not stop the workout.</source>
+        <translation>A „Cél” csempe mutatja, mennyi van hátra. A cél nem állítja le az edzést.</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Mentés</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Mégse</translation>
+    </message>
+    <message>
+        <source>No goal</source>
+        <translation>Nincs cél</translation>
+    </message>
+</context>
+<context>
     <name>WorkoutModel</name>
     <message>
         <source>Let&apos;s create a streak!</source>
@@ -4529,6 +4607,11 @@ Az első indításkor ez eltarthat néhány pillanatig.</translation>
     <message>
         <source>Speed (%1/h)</source>
         <translation>Sebesség(%1/h)</translation>
+    </message>
+    <message>
+        <source>%1, incline</source>
+        <extracomment>Small line of the Next Rows tile under the speed and the incline of the next step: %1 is the unit of the speed (km/h or mph)</extracomment>
+        <translation>%1, emelkedés</translation>
     </message>
     <message>
         <source>Resize window</source>
@@ -5777,6 +5860,64 @@ majd indítsa újra a QZ-t</translation>
         <extracomment>Tile title on a jump rope: target jumps per minute</extracomment>
         <translation>Célkad.(ugrás/p)</translation>
     </message>
+    <message>
+        <source>of %1</source>
+        <extracomment>Goal tile: the goal of the workout after what is done, &quot;of 20 km&quot;, &quot;of 30:00&quot;</extracomment>
+        <translation>/ %1</translation>
+    </message>
+    <message>
+        <source>%1 left</source>
+        <comment>goal of the workout</comment>
+        <extracomment>Goal tile: the unit under what is left of the goal, &quot;km left&quot;, or the number with it, &quot;6.4 km left&quot;</extracomment>
+        <translation>%1 van hátra</translation>
+    </message>
+    <message>
+        <source>Goal reached</source>
+        <extracomment>Goal tile: small line once the goal of the workout is behind</extracomment>
+        <translation>Cél elérve</translation>
+    </message>
+    <message>
+        <source>left</source>
+        <extracomment>Goal tile: small line under the time that is left, &quot;12:30&quot; - &quot;left&quot;</extracomment>
+        <translation>van hátra</translation>
+    </message>
+    <message>
+        <source>%1 of %2</source>
+        <extracomment>Goal tile: what is done and the goal, &quot;13.6 of 20 km&quot;</extracomment>
+        <translation>%1 / %2</translation>
+    </message>
+    <message>
+        <source>about %1 min to go</source>
+        <extracomment>Goal tile: the time to the goal at the average speed so far</extracomment>
+        <translation>még kb. %1 perc</translation>
+    </message>
+    <message>
+        <source>%1 min</source>
+        <translation>%1 perc</translation>
+    </message>
+    <message>
+        <source>Goal: %1</source>
+        <extracomment>Tile title: the goal of the workout, &quot;Goal: 20 km&quot;, &quot;Goal: 30 min&quot;</extracomment>
+        <translation>Cél: %1</translation>
+    </message>
+    <message>
+        <source>%1% done</source>
+        <extracomment>Goal tile of the classic look, after what is left: &quot;km left - 68% done&quot;</extracomment>
+        <translation>%1% kész</translation>
+    </message>
+    <message>
+        <source>Goal reached: %1</source>
+        <extracomment>Message, also spoken: the goal of the workout, &quot;Goal reached: 20 km&quot;</extracomment>
+        <translation>Cél elérve: %1</translation>
+    </message>
+    <message>
+        <source>The goal is saved. Its tile appears once the equipment is connected.</source>
+        <translation>A cél mentve. A csempéje az eszköz csatlakozása után jelenik meg.</translation>
+    </message>
+    <message>
+        <source>The Goal tile is added to the home page.</source>
+        <translation>A „Cél” csempe felkerült a kezdőlapra.</translation>
+    </message>
 </context>
 <context>
     <name>main</name>
@@ -6429,6 +6570,10 @@ Engedélyezi, hogy a QZ módosítsa ezt az értéket?
     <message>
         <source>Build %1 UTC</source>
         <translation>Build %1 UTC</translation>
+    </message>
+    <message>
+        <source>Workout Goal</source>
+        <translation>Edzéscél</translation>
     </message>
 </context>
 <context>
@@ -12251,6 +12396,14 @@ Alapértelmezett: A = -0.96, B = 1.33</translation>
         <source>Only for the legacy DKN TC174 rower. Set FTMS Bike and FTMS Rower to Disabled and restart QZ. Diagnostic read-only support.</source>
         <translation>Csak a régebbi DKN TC174 evezőgéphez. Állítsa az „FTMS-kerékpár” és az „FTMS-evezőgép” beállítást „Kikapcsolva” értékre, majd indítsa újra a QZ-t. Csak olvasási diagnosztikai támogatás.</translation>
     </message>
+    <message>
+        <source>The same search looks for the chosen cadence and power sensors (a footpod too) that are not connected yet.</source>
+        <translation>Ugyanez a keresés a kiválasztott, még nem csatlakozott kadencia- és teljesítményérzékelőket (a lépésérzékelőt is) is keresi.</translation>
+    </message>
+    <message>
+        <source>If QZ does not find the sensor at start, tap the Cadence or Step Count tile on the home page to search again. To search automatically, turn on Search for a Heart Rate Sensor at Start in Heart Rate Options.</source>
+        <translation>Ha a QZ induláskor nem találja az érzékelőt, koppints a kezdőlapon a „Kadencia” vagy a „Lépésszám” csempére az újabb kereséshez. Az automatikus kereséshez kapcsold be ezt: „Pulzusmérő keresése induláskor” (itt: „Pulzus beállításai”).</translation>
+    </message>
 </context>
 <context>
     <name>settings-shortcuts</name>
@@ -13162,6 +13315,14 @@ Alapértelmezett: A = -0.96, B = 1.33</translation>
     <message>
         <source>Treadmill only. Displays the speed needed to reach a target average by a chosen duration. Tap the tile to change either goal; it never controls the treadmill.</source>
         <translation>Csak futópadhoz. Megmutatja a célátlag eléréséhez szükséges sebességet a kiválasztott időtartamon belül. A célok módosításához koppints a csempére; az nem vezérli a futópadot.</translation>
+    </message>
+    <message>
+        <source>Workout Goal</source>
+        <translation>Edzéscél</translation>
+    </message>
+    <message>
+        <source>What is left of the goal of the workout, a distance or a time. Choose the goal with Workout Goal in the menu or with a tap on the tile.</source>
+        <translation>Mennyi van hátra az edzés céljából, távolság vagy idő. A cél a menü „Edzéscél” pontjával vagy a csempére koppintva választható ki.</translation>
     </message>
 </context>
 <context>

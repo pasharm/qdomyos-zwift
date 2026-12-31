@@ -223,10 +223,11 @@ ApplicationWindow {
     // The modal QML popups open now. On Android a WebView is a native view drawn over
     // everything QML draws (QTBUG-58365): a popup opened while a page with one is shown (the
     // Strava question after Stop, under the charts) stayed under it, and its dimming blocked the
-    // header. The web views move off the screen meanwhile (nativeViewOffset). Android only: the
-    // defect is seen there, on iOS the Strava question was reported to work
+    // header. The web views move off the screen meanwhile (nativeViewOffset). Android, where the
+    // defect is seen, and macOS, whose WebView is a native view too; on iOS the Strava question was
+    // reported to work
     property var popupsOverNativeViews: []
-    readonly property real nativeViewOffset: Qt.platform.os === "android" && popupsOverNativeViews.length > 0
+    readonly property real nativeViewOffset: (Qt.platform.os === "android" || Qt.platform.os === "osx") && popupsOverNativeViews.length > 0
                                              ? Screen.width + Screen.height : 0
     // The side menu or a modal popup (popupsOverNativeViews: the cards of the modern look) is open:
     // the toolbar and the home page leave the accessibility tree, so TalkBack and VoiceOver stay
@@ -2842,6 +2843,18 @@ ApplicationWindow {
             stackView.currentItem.openSetting(key)
     }
 
+    // The goal of the workout, from the menu and from a tap on its tile. Made on the first use
+    Loader {
+        id: workoutGoalLoader
+        active: false
+        source: "WorkoutGoalPopup.qml"
+    }
+    function openWorkoutGoal() {
+        workoutGoalLoader.active = true
+        if (workoutGoalLoader.item)
+            workoutGoalLoader.item.openGoal()
+    }
+
     // Drawer entries, shared by the classic and the modern drawer
     function drawerAction(key) {
         switch (key) {
@@ -2879,6 +2892,9 @@ ApplicationWindow {
                 stackView.push("ChartJsTest.qml")
             } else
                 stackView.push("ChartsEndWorkout.qml")
+            break
+        case "goal":
+            openWorkoutGoal()
             break
         case "opengpx":
             stackView.push("GPXList.qml")
@@ -3164,6 +3180,12 @@ ApplicationWindow {
                     Accessible.name: qsTr("Charts")
                     Accessible.onPressAction: drawerAction("charts")
                     onClicked: drawerAction("charts")
+                }
+                ItemDelegate {
+                    text: qsTr("Workout Goal")
+                    width: parent.width
+                    onClicked: drawerAction("goal")
+                    Accessible.onPressAction: clicked()
                 }
                 ItemDelegate {
                     id: gpx_open
@@ -3539,6 +3561,7 @@ ApplicationWindow {
                 }
 
                 Loader { property string title: qsTr("Workout"); sourceComponent: drawerSectionHeader }
+                UiDrawerItem { text: qsTr("Workout Goal"); iconName: "target"; onClicked: drawerAction("goal") }
                 UiDrawerItem { text: qsTr("Open Train Program"); iconName: "list_alt"; onClicked: drawerAction("trainprogram") }
                 UiDrawerItem { text: qsTr("Workout Editor"); iconName: "edit_note"; onClicked: drawerAction("editor") }
                 UiDrawerItem { text: qsTr("Open GPX"); iconName: "route"; onClicked: drawerAction("opengpx") }

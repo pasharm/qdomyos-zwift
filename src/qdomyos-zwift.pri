@@ -26,6 +26,11 @@ qtHaveModule(httpserver) {
         QT+= webview
         DEFINES += CHARTJS
     }
+    # macOS: the web view of the system (WKWebView), as on iOS
+    macx:qtHaveModule(webview) {
+        QT+= webview
+        DEFINES += CHARTJS
+    }
 }
 
 # Native iOS mail composer (also compiled with IO_UNDER_QT).
@@ -434,6 +439,7 @@ INCLUDEPATH += fit-sdk/ devices/
 
 HEADERS += \
     $$PWD/requiredspeedgoal.h \
+    $$PWD/workoutgoal.h \
     $$PWD/EventHandler.h \
     $$PWD/characteristics/characteristicnotifier0002.h \
     $$PWD/characteristics/characteristicnotifier0004.h \
@@ -910,6 +916,7 @@ macos/lockscreen.h \
 ios/M3iIOS-Interface.h \
 material.h \
 devices/mcfbike/mcfbike.h \
+qzclock.h \
 metric.h \
 devices/nautiluselliptical/nautiluselliptical.h \
 devices/nautilustreadmill/nautilustreadmill.h \
