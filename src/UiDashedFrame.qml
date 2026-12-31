@@ -17,7 +17,7 @@ Canvas {
         ctx.lineWidth = 1
         ctx.setLineDash([4, 3])
         ctx.beginPath()
-        ctx.roundedRect(1, 1, width - 2, height - 2, radius, radius)
+        ctx.roundedRect(0.5, 0.5, width - 1, height - 1, radius, radius)
         ctx.stroke()
     }
 }
