@@ -10323,8 +10323,8 @@ Default: A = -0.96, B = 1.33</source>
         <translation>ปุ่มตามสถานะ​การออกกำลังกาย</translation>
     </message>
     <message>
-        <source>Modern interface: one wide Start button, while paused Resume and Stop. In any look the paused button says Resume. Off: Start/Pause and Stop side by side, and the paused button says Start.</source>
-        <translation>อินเทอร์เฟซ​สมัยใหม่: ปุ่ม “เริ่ม” กว้างปุ่มเดียว ขณะพักมีปุ่ม “ทำต่อ” และ “หยุด” ในทุกรูปแบบ ปุ่มขณะพักจะแสดง “ทำต่อ” ปิด: ปุ่ม “เริ่ม/พัก” และ “หยุด” อยู่ข้างกัน และปุ่มขณะพักจะ​แสดง “เริ่ม”</translation>
+        <source>Modern interface: one wide Start button, while paused Resume and Stop. Off: Start/Pause and Stop side by side.</source>
+        <translation>อินเทอร์เฟซ​สมัยใหม่: ปุ่ม “เริ่ม” กว้างปุ่มเดียว ขณะพักมีปุ่ม “ทำต่อ” และ “หยุด” ปิด: ปุ่ม “เริ่ม/พัก” และ “หยุด” อยู่ข้างกัน</translation>
     </message>
     <message>
         <source>Appearance</source>

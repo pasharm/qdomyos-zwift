@@ -4661,9 +4661,7 @@ Tālākie jautājumi palīdzēs pielāgot QZ jūsu aprīkojumam un mērķiem.</t
     </message>
     <message>
         <source>Resume</source>
-        <translation variants="yes">
-            <lengthvariant>Atsākt</lengthvariant>
-        </translation>
+        <translation>Atsākt</translation>
     </message>
     <message>
         <source>offset </source>
@@ -8653,8 +8651,8 @@ Ievadiet to zemāk:</translation>
         <translation>Pogas atbilstoši treniņa stāvoklim</translation>
     </message>
     <message>
-        <source>Modern interface: one wide Start button, while paused Resume and Stop. In any look the paused button says Resume. Off: Start/Pause and Stop side by side, and the paused button says Start.</source>
-        <translation>Mūsdienīga saskarne: viena plata poga „Sākt”, pauzes laikā – „Atsākt” un „Apturēt”. Jebkurā izskatā pauzes laikā uz pogas ir rakstīts „Atsākt”. Izslēgts: „Sākt/pauze” un „Apturēt” blakus, un pauzes laikā uz pogas ir rakstīts „Sākt”.</translation>
+        <source>Modern interface: one wide Start button, while paused Resume and Stop. Off: Start/Pause and Stop side by side.</source>
+        <translation>Mūsdienīga saskarne: viena plata poga „Sākt”, pauzes laikā – „Atsākt” un „Apturēt”. Izslēgts: „Sākt/pauze” un „Apturēt” blakus.</translation>
     </message>
     <message>
         <source>Appearance</source>

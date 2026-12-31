@@ -17171,7 +17171,7 @@
     {
       "key": "ui_state_buttons",
       "name": "Buttons follow the workout state",
-      "description": "Modern interface: one wide Start button, while paused Resume and Stop. In any look the paused button says Resume. Off: Start/Pause and Stop side by side, and the paused button says Start.",
+      "description": "Modern interface: one wide Start button, while paused Resume and Stop. Off: Start/Pause and Stop side by side.",
       "parent": "Experimental Features",
       "type": "boolean",
       "qmlType": "bool",

@@ -4661,9 +4661,7 @@ Naslednja vprašanja bodo QZ prilagodila vaši opremi in ciljem.</translation>
     </message>
     <message>
         <source>Resume</source>
-        <translation variants="yes">
-            <lengthvariant>Nadaljuj</lengthvariant>
-        </translation>
+        <translation>Nadaljuj</translation>
     </message>
     <message>
         <source>offset </source>
@@ -8653,8 +8651,8 @@ Vnesite jo spodaj:</translation>
         <translation>Gumbi glede na stanje vadbe</translation>
     </message>
     <message>
-        <source>Modern interface: one wide Start button, while paused Resume and Stop. In any look the paused button says Resume. Off: Start/Pause and Stop side by side, and the paused button says Start.</source>
-        <translation>Novi vmesnik: en širok gumb »Začni«, med premorom pa »Nadaljuj« in »Ustavi«. V vsakem videzu je med premorom na gumbu napis »Nadaljuj«. Izklopljeno: »Začni/premor« in »Ustavi« drug ob drugem, med premorom pa je na gumbu napis »Začni«.</translation>
+        <source>Modern interface: one wide Start button, while paused Resume and Stop. Off: Start/Pause and Stop side by side.</source>
+        <translation>Novi vmesnik: en širok gumb »Začni«, med premorom pa »Nadaljuj« in »Ustavi«. Izklopljeno: »Začni/premor« in »Ustavi« drug ob drugem.</translation>
     </message>
     <message>
         <source>Appearance</source>

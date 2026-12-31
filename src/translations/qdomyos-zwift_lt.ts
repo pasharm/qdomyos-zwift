@@ -4661,9 +4661,7 @@ Toliau pateikti klausimai pritaikys QZ prie jūsų treniruoklio ir tikslų.</tra
     </message>
     <message>
         <source>Resume</source>
-        <translation variants="yes">
-            <lengthvariant>Tęsti</lengthvariant>
-        </translation>
+        <translation>Tęsti</translation>
     </message>
     <message>
         <source>offset </source>
@@ -8653,8 +8651,8 @@ Please enter it below:</source>
         <translation>Mygtukai pagal treniruotės būseną</translation>
     </message>
     <message>
-        <source>Modern interface: one wide Start button, while paused Resume and Stop. In any look the paused button says Resume. Off: Start/Pause and Stop side by side, and the paused button says Start.</source>
-        <translation>Moderni sąsaja: vienas platus mygtukas „Pradėti“, per pauzę – „Tęsti“ ir „Stop“. Bet kurioje išvaizdoje per pauzę ant mygtuko užrašyta „Tęsti“. Išjungta: „Pradėti/pauzė“ ir „Stop“ greta, o per pauzę ant mygtuko užrašyta „Pradėti“.</translation>
+        <source>Modern interface: one wide Start button, while paused Resume and Stop. Off: Start/Pause and Stop side by side.</source>
+        <translation>Moderni sąsaja: vienas platus mygtukas „Pradėti“, per pauzę – „Tęsti“ ir „Stop“. Išjungta: „Pradėti/pauzė“ ir „Stop“ greta.</translation>
     </message>
     <message>
         <source>Appearance</source>

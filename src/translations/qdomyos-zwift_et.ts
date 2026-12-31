@@ -4661,9 +4661,7 @@ Järgmised küsimused kohandavad QZ teie varustuse ja eesmärkide järgi.</trans
     </message>
     <message>
         <source>Resume</source>
-        <translation variants="yes">
-            <lengthvariant>Jätka</lengthvariant>
-        </translation>
+        <translation>Jätka</translation>
     </message>
     <message>
         <source>offset </source>
@@ -8653,8 +8651,8 @@ Sisestage see allpool:</translation>
         <translation>Nupud järgivad treeningu olekut</translation>
     </message>
     <message>
-        <source>Modern interface: one wide Start button, while paused Resume and Stop. In any look the paused button says Resume. Off: Start/Pause and Stop side by side, and the paused button says Start.</source>
-        <translation>Modernne liides: üks lai nupp „Alusta“, pausi ajal „Jätka“ ja „Peata“. Mõlema välimuse korral on pausil oleva nupu nimi „Jätka“. Väljas: „Alusta/paus“ ja „Peata“ kõrvuti ning pausi ajal on nupu nimi „Alusta“.</translation>
+        <source>Modern interface: one wide Start button, while paused Resume and Stop. Off: Start/Pause and Stop side by side.</source>
+        <translation>Modernne liides: üks lai nupp „Alusta“, pausi ajal „Jätka“ ja „Peata“. Väljas: „Alusta/paus“ ja „Peata“ kõrvuti.</translation>
     </message>
     <message>
         <source>Appearance</source>

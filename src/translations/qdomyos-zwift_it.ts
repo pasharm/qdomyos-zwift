@@ -8766,8 +8766,8 @@ NOTE IMPORTANTI:
         <translation>Pulsanti in base allo stato dell&apos;allenamento</translation>
     </message>
     <message>
-        <source>Modern interface: one wide Start button, while paused Resume and Stop. In any look the paused button says Resume. Off: Start/Pause and Stop side by side, and the paused button says Start.</source>
-        <translation>Interfaccia moderna: un solo pulsante largo Inizia; in pausa, Riprendi e Fermare. In ogni aspetto, in pausa il pulsante indica Riprendi. Disattivato: Inizia/Pausa e Fermare affiancati, e in pausa il pulsante indica Inizia.</translation>
+        <source>Modern interface: one wide Start button, while paused Resume and Stop. Off: Start/Pause and Stop side by side.</source>
+        <translation>Interfaccia moderna: un solo pulsante largo Inizia; in pausa, Riprendi e Fermare. Disattivato: Inizia/Pausa e Fermare affiancati.</translation>
     </message>
     <message>
         <source>Appearance</source>

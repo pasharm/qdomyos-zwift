@@ -10218,8 +10218,8 @@ Varsayılan: A = -0.96, B = 1.33</translation>
         <translation>Antrenman durumuna göre düğmeler</translation>
     </message>
     <message>
-        <source>Modern interface: one wide Start button, while paused Resume and Stop. In any look the paused button says Resume. Off: Start/Pause and Stop side by side, and the paused button says Start.</source>
-        <translation>Modern arayüz: tek geniş Başlat düğmesi, duraklatıldığında Devam et ve Durdur. Her görünümde duraklatıldığında düğmede Devam et yazar. Kapalı: Başlat/Duraklat ve Durdur yan yana, duraklatıldığında düğmede Başlat yazar.</translation>
+        <source>Modern interface: one wide Start button, while paused Resume and Stop. Off: Start/Pause and Stop side by side.</source>
+        <translation>Modern arayüz: tek geniş Başlat düğmesi, duraklatıldığında Devam et ve Durdur. Kapalı: Başlat/Duraklat ve Durdur yan yana.</translation>
     </message>
     <message>
         <source>Appearance</source>

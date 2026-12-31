@@ -10215,8 +10215,8 @@ Domyślnie: A = -0.96, B = 1.33</translation>
         <translation>Przyciski według stanu treningu</translation>
     </message>
     <message>
-        <source>Modern interface: one wide Start button, while paused Resume and Stop. In any look the paused button says Resume. Off: Start/Pause and Stop side by side, and the paused button says Start.</source>
-        <translation>Nowoczesny interfejs: jeden szeroki przycisk Start, podczas pauzy Wznów i Stop. W każdym wyglądzie przycisk podczas pauzy to Wznów. Wyłączone: Start/Pauza i Stop obok siebie, a przycisk podczas pauzy to Start.</translation>
+        <source>Modern interface: one wide Start button, while paused Resume and Stop. Off: Start/Pause and Stop side by side.</source>
+        <translation>Nowoczesny interfejs: jeden szeroki przycisk Start, podczas pauzy Wznów i Stop. Wyłączone: Start/Pauza i Stop obok siebie.</translation>
     </message>
     <message>
         <source>Appearance</source>

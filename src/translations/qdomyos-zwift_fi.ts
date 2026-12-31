@@ -10323,8 +10323,8 @@ Oletus: A = -0.96, B = 1.33</translation>
         <translation>Painikkeet harjoituksen tilan mukaan</translation>
     </message>
     <message>
-        <source>Modern interface: one wide Start button, while paused Resume and Stop. In any look the paused button says Resume. Off: Start/Pause and Stop side by side, and the paused button says Start.</source>
-        <translation>Moderni käyttöliittymä: yksi leveä Aloita-painike, tauon aikana Jatka ja Pysäytä. Kummassakin ulkoasussa tauolla olevan painikkeen teksti on Jatka. Pois: Aloita/Tauko ja Pysäytä vierekkäin, ja tauolla painikkeen teksti on Aloita.</translation>
+        <source>Modern interface: one wide Start button, while paused Resume and Stop. Off: Start/Pause and Stop side by side.</source>
+        <translation>Moderni käyttöliittymä: yksi leveä Aloita-painike, tauon aikana Jatka ja Pysäytä. Pois: Aloita/Tauko ja Pysäytä vierekkäin.</translation>
     </message>
     <message>
         <source>Appearance</source>
