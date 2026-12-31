@@ -95,6 +95,7 @@ class fitshowtreadmill : public treadmill {
     friend class FitShowTreadmillFeedbackTest;
     friend class ConnectionLostTestAccess;
     bool checkIncomingPacket(const uint8_t *data, uint8_t data_len) const;
+    double inclineToSend(double requested);
     void forceSpeedOrIncline(double requestSpeed, double requestIncline, bool sendOnce = false);
     void cancelPendingStartTarget(const QString &reason);
     bool supportsFsPauseV11() const;
