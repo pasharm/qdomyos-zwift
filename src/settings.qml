@@ -93,8 +93,10 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
         property var pendingReveal: null
         // The search (text and "Changed") a result was opened from: back returns to it
         property var searchReturn: null
-        // Which machine the sections are shown for
-        readonly property var machineFilter: MachineFilter { settings: settings }
+        // Which machine the sections are shown for. Not readonly: this page is compiled at build time, and
+        // qmlcachegen on Linux loses the mark of a readonly property that starts with an object
+        // (QTBUG-99545): the page did not open at all, "machineFilter" is a read-only property
+        property var machineFilter: MachineFilter { settings: settings }
         // Modern look: the search bar stays on top of the page; once it has scrolled off the top
         // the toolbar shows its search button, which brings the bar back (main.qml). The bottom of
         // the drawn box of the field, not of the row or of the field item: both end with an empty

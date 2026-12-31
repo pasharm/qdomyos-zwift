@@ -44,8 +44,8 @@ ScrollView {
     property var settings
 
     // The tiles of one kind of machine. Told to the cards here, not in each of them: which tile is for which machine
-    // stands in one list (MachineTypes.js)
-    readonly property var machineFilter: MachineFilter { settings: settingsTilesPane.settings }
+    // stands in one list (MachineTypes.js). Not readonly, see settings.qml
+    property var machineFilter: MachineFilter { settings: settingsTilesPane.settings }
     Component.onCompleted: {
         var kids = tilesColumn.children
         for (var i = 0; i < kids.length; i++) {
