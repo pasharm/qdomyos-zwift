@@ -10036,6 +10036,11 @@ void homeform::endAutoPause() {
     cancelWorkoutAlert();
 }
 
+bool homeform::beltMoving() {
+    bluetoothdevice *device = bluetoothManager ? bluetoothManager->device() : nullptr;
+    return device && device->deviceType() == TREADMILL && device->currentSpeed().value() > 0;
+}
+
 QString homeform::startIcon() {
 
     QSettings settings;
@@ -10268,7 +10273,7 @@ void homeform::update() {
         emit startTextChanged(startText());
         emit startColorChanged(startColor());
         emit stopColorChanged(stopColor());
-        emit workoutStateChanged(); // with the label: nothingToResume() changes without a press
+        emit workoutStateChanged(); // with the label: nothingToResume() and beltMoving() change without a press
     }
 
     // nothing to offer any more: the heart rate came from elsewhere (a watch app, the machine), or meanwhile a sensor

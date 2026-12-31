@@ -207,6 +207,9 @@ class homeform : public QObject {
     // paused, Start in every other state. QML tells it by these, not by the translated startText
     Q_PROPERTY(bool workoutPaused READ workoutPaused NOTIFY workoutStateChanged)
     Q_PROPERTY(bool workoutRunning READ workoutRunning NOTIFY workoutStateChanged)
+    // the belt of a treadmill moves, whatever the workout does: Stop stays, as a driver may still stop it
+    // (stopWhenIdle())
+    Q_PROPERTY(bool beltMoving READ beltMoving NOTIFY workoutStateChanged)
     // false until the first equipment has connected and update() has run with it once; never back to false:
     // a connection lost during a workout leaves the buttons, to pause and to save it
     Q_PROPERTY(bool workoutButtonsReady READ workoutButtonsReady NOTIFY workoutStateChanged)
@@ -818,6 +821,7 @@ class homeform : public QObject {
     bool workoutPaused() { return paused && !stopped && !nothingToResume(); }
     bool workoutRunning() { return !paused && !stopped; }
     bool workoutButtonsReady() { return m_workoutButtonsReady; }
+    bool beltMoving();
     bool nothingToResume();
     QString workoutStartDate() {
         if (!Session.isEmpty()) {
