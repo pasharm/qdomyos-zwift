@@ -987,6 +987,7 @@ devices/treadmill.h \
 devices/treadmillcalories.h \
 mainwindow.h \
 trainprogram.h \
+workoutprofile.h \
 devices/truetreadmill/truetreadmill.h \
 devices/trxappgateusbbike/trxappgateusbbike.h \
 devices/trxappgateusbtreadmill/trxappgateusbtreadmill.h \

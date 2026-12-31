@@ -5087,7 +5087,9 @@ QList<homeform::ChartableTile> homeform::chartableTiles() const {
             {peloton_resistance, QStringLiteral("peloton_resistance")},
             {pace, QStringLiteral("pace")},
             {wattKg, QStringLiteral("watt_kg")},
-            {mets, QStringLiteral("mets")}};
+            {mets, QStringLiteral("mets")},
+            // not a recorded metric: the steps of the program (workoutProfile())
+            {nextRows, QStringLiteral("nextrows")}};
 }
 
 QString homeform::tileChartMetric(QObject *tile) const {
@@ -5120,8 +5122,9 @@ void homeform::updateTileCharts() {
     const int minutes = settings.value(QZSettings::tile_chart_minutes, QZSettings::default_tile_chart_minutes).toInt();
     for (const ChartableTile &entry : chartableTiles()) {
         const QString style = tileChartStyle(charts, entry.metric);
+        // Next Rows has one style: its look follows the size of the tile
         entry.tile->setChart(style == QLatin1String("off") ? QString() : tileChartHistory(entry.metric),
-                             style == QLatin1String("full"), minutes);
+                             style == QLatin1String("full") && entry.tile != nextRows, minutes);
     }
 }
 
@@ -5444,6 +5447,99 @@ homeform::NextStepTile homeform::nextStepTile(const trainrow &next, const trainr
         return {target.number + QLatin1Char(' ') + end, after, joinStepParts(target.text, end)};
     }
     return {target.number, joinStepParts(target.label, end), target.text};
+}
+
+QVariantMap homeform::workoutProfile(const QList<trainrow> &rows, const WorkoutPlace &place, double ftp, bool miles) {
+    using workoutprofile::Metric;
+    const Metric metric = workoutprofile::mainMetric(rows);
+    const QList<workoutprofile::Step> steps = workoutprofile::steps(rows, metric);
+    const int current = workoutprofile::stepOfRow(steps, place.row);
+    if (current < 0)
+        return QVariantMap();
+
+    const auto clock = [](int seconds) {
+        return QTime(0, 0, 0).addSecs(seconds).toString(seconds >= 3600 ? QStringLiteral("h:mm:ss") : QStringLiteral("m:ss"));
+    };
+    // What the user has to do in a step: the zone of a power ("Z5", empty without zones) and the target in full
+    const auto describe = [&](int i, int at) {
+        const trainrow &row = rows.at(at);
+        const StepTarget target = stepTarget(row, ftp, miles);
+        // stepTarget() has the zone of the power only for a step without another target
+        const bool power = target.label.isEmpty() && row.power != -1;
+        const bool timed = row.distance == -1 && !trainprogram::isBlockingTransitionRow(row);
+        return QVariantMap{{QStringLiteral("zone"), power && ftp > 0 ? target.number : QString()},
+                           {QStringLiteral("target"), power ? tr("%1 W").arg(row.power) : target.text},
+                           {QStringLiteral("end"), timed ? clock(steps.at(i).seconds) : stepEnd(row, miles)}};
+    };
+
+    QVariantList blocks;
+    for (const workoutprofile::Step &step : steps) {
+        QVariantMap block{{QStringLiteral("seconds"), step.seconds}, {QStringLiteral("open"), step.open}};
+        // without a target: no block
+        if (!std::isnan(step.from) && !std::isnan(step.to)) {
+            block.insert(QStringLiteral("from"), step.from);
+            block.insert(QStringLiteral("to"), step.to);
+        }
+        blocks.append(block);
+    }
+
+    const trainrow &row = rows.at(place.row);
+    const workoutprofile::Step &step = steps.at(current);
+    // of a ramp: to its end
+    int remaining = place.remainingSeconds;
+    for (int i = place.row + 1; i < step.firstRow + step.rows; i++)
+        remaining += trainprogram::previewRowDurationSeconds(rows.at(i));
+    int done = step.seconds - remaining;
+    if (row.distance > 0)
+        // not the time left: with the machine standing it is not known
+        done = qRound(step.seconds * place.distanceDone / row.distance);
+    else if (trainprogram::isBlockingTransitionRow(row))
+        done = place.elapsedSeconds;
+
+    QVariantList following;
+    for (int i = current + 1; i < steps.size() && i <= current + 3; i++)
+        following.append(describe(i, steps.at(i).firstRow));
+
+    const bool ended = row.distance > 0 || trainprogram::isBlockingTransitionRow(row);
+    trainrow rest = row;
+    if (row.distance > 0)
+        rest.distance = qMax(0.0, row.distance - place.distanceDone);
+    const int position = workoutprofile::position(steps, place.row, done);
+    // to the end of the program: the time left of this step may be longer than the step (the program shifted back)
+    int leftTotal = row.distance > 0 ? step.seconds - qBound(0, done, step.seconds) : remaining;
+    bool known = !step.open;
+    for (int i = current + 1; i < steps.size(); i++) {
+        leftTotal += steps.at(i).seconds;
+        known = known && !steps.at(i).open;
+    }
+    return QVariantMap{
+        {QStringLiteral("steps"), blocks},
+        {QStringLiteral("total"), workoutprofile::totalSeconds(steps)},
+        {QStringLiteral("position"), position},
+        {QStringLiteral("step"), current + 1},
+        {QStringLiteral("now"), describe(current, place.row)}, // of a ramp: the target of this second
+        {QStringLiteral("next"), following},
+        // the time to the next step, or what ends this one
+        {QStringLiteral("left"), ended ? stepEnd(rest, miles) : clock(remaining)},
+        {QStringLiteral("leftTotal"), known ? clock(leftTotal) : QString()},
+        {QStringLiteral("metric"), metric == Metric::Power       ? QStringLiteral("watt")
+                                   : metric == Metric::HeartRate ? QStringLiteral("heart")
+                                   : metric == Metric::HeartZone ? QStringLiteral("heart_zone")
+                                                                 : QString()}};
+}
+
+QVariantMap homeform::workoutProfile() {
+    if (!trainProgram || trainProgram->rows.isEmpty() || !trainProgram->fitWorkoutMatchesDevice() ||
+        trainProgram->currentRowIndex() >= trainProgram->rows.size())
+        return QVariantMap();
+    QSettings settings;
+    WorkoutPlace place;
+    place.row = trainProgram->currentRowIndex();
+    place.remainingSeconds = trainProgram->currentRowSecondsLeft();
+    place.elapsedSeconds = trainProgram->currentRowElapsedSeconds();
+    place.distanceDone = trainProgram->currentRowDistanceDone();
+    return workoutProfile(trainProgram->rows, place, settings.value(QZSettings::ftp, QZSettings::default_ftp).toDouble(),
+                          settings.value(QZSettings::miles_unit, QZSettings::default_miles_unit).toBool());
 }
 
 double homeform::targetSpeedKmh(bluetoothdevice *device) {
@@ -10791,6 +10887,14 @@ void homeform::update() {
             nextRows->setValue(nextStep.value);
             nextRows->setSecondLine(nextStep.secondLine);
             nextStepText = nextStep.text;
+            // also before Start and in a pause: a program loaded, a step skipped
+            if (!nextRows->chartMetric().isEmpty()) {
+                const QVariantMap profile = workoutProfile();
+                if (profile != m_shownWorkoutProfile) {
+                    m_shownWorkoutProfile = profile;
+                    emit workoutProfileChanged();
+                }
+            }
         }
         mets->setValue(QString::number(bluetoothManager->device()->currentMETS().value(), 'f', 1));
         mets->setAverages(QString::number(bluetoothManager->device()->currentMETS().average(), 'f', 1),

@@ -2593,6 +2593,16 @@ QTime trainprogram::currentRowRemainingTime() {
     return QTime(0, 0, 0);
 }
 
+int trainprogram::currentRowSecondsLeft() {
+    if (currentStep >= rows.length())
+        return 0;
+    qint64 end = 0;
+    for (int row = 0; row <= currentStep; row++)
+        end += calculateTimeForRow(row);
+    // ticks are below 0 while the program waits for its start
+    return static_cast<int>(qMax<qint64>(0, end - ticks));
+}
+
 QTime trainprogram::remainingTime() {
     uint32_t calculatedLine;
     uint32_t calculatedTotalTime = 0;

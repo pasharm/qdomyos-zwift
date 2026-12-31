@@ -4268,6 +4268,30 @@ The following questions will customize QZ for your equipment and goals.</source>
     </message>
 </context>
 <context>
+    <name>WorkoutTile</name>
+    <message>
+        <source>Now: %1</source>
+        <translation>Τώρα: %1</translation>
+    </message>
+    <message>
+        <source>Last step</source>
+        <translation>Τελευταίο βήμα</translation>
+    </message>
+    <message>
+        <source>Next: %1</source>
+        <translation>Επόμενο: %1</translation>
+    </message>
+    <message>
+        <source>%1 left</source>
+        <translation>απομένουν %1</translation>
+    </message>
+    <message>
+        <source>then %1</source>
+        <extracomment>Next Rows tile: the steps of the workout after the next one, &quot;then Z2 · 140 W · 3:00, Z5 · 265 W · 4:00&quot;</extracomment>
+        <translation>μετά %1</translation>
+    </message>
+</context>
+<context>
     <name>WorkoutsHistory</name>
     <message>
         <source>Workout History</source>
@@ -11963,6 +11987,11 @@ Default: A = -0.96, B = 1.33</source>
     <message>
         <source>Value and curve</source>
         <translation>Τιμή και καμπύλη</translation>
+    </message>
+    <message>
+        <source>Workout chart</source>
+        <extracomment>Style of the Next Rows tile: the steps of the loaded training program as a chart</extracomment>
+        <translation>Γράφημα προπόνησης</translation>
     </message>
     <message>
         <source>Full tile chart</source>

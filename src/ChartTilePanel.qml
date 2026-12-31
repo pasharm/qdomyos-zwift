@@ -19,6 +19,8 @@ Item {
     property bool twoColumns: false
     // The tile can show a chart
     property bool hasChart: true
+    // Next Rows: its chart is the training program, with one style and without the minutes
+    property bool isWorkout: false
     readonly property int tileColumns: tile ? Math.max(1, tile.cellColumns) : 1
     readonly property real tileRows: !tile ? 1 : half ? 0.5 : Math.max(1, tile.cellRows)
     // The tile may be half a row high, and it is: the icon and the value. Its chart, AVG and MAX stay stored for the larger
@@ -159,7 +161,7 @@ Item {
             // To the bottom of the last chips: they are 8 above the end of their touch area
             height: panel.forceCurve ? Math.max(sizes.y + sizes.height, curveLines.y + curveLines.height - 8)
                                     : !panel.hasChart ? sizes.y + sizes.height
-                                    : Math.max(styles.y + styles.height, minutes.y + minutes.height - 8)
+                                    : Math.max(styles.y + styles.height, sizes.y + sizes.height, panel.isWorkout ? 0 : minutes.y + minutes.height - 8)
 
             Text {
                 id: descriptionText
@@ -405,11 +407,12 @@ Item {
                     id: cards
                     spacing: 8
                     // all as high as the one with the longest name
-                    readonly property real nameHeight: Math.max(offCard.nameHeight, curveCard.nameHeight, fullCard.nameHeight)
+                    readonly property real nameHeight: Math.max(offCard.nameHeight, curveCard.nameHeight, panel.isWorkout ? 0 : fullCard.nameHeight)
                     readonly property real cardWidth: (styles.width - 2 * spacing) / 3
+                    readonly property string names: offCard.text + " " + curveCard.text + (panel.isWorkout ? "" : " " + fullCard.text)
                     // one size for the three names: with a large text the longest word was wider than its card
                     readonly property real nameSize: Math.max(10, Math.min(window.ui.fontLabelLarge,
-                        nameMetrics.font.pixelSize * (cardWidth - 16) / nameMetrics.widestWord(offCard.text + " " + curveCard.text + " " + fullCard.text)))
+                        nameMetrics.font.pixelSize * (cardWidth - 16) / nameMetrics.widestWord(names)))
                     FontMetrics {
                         id: nameMetrics
                         font.pixelSize: window.ui.fontLabelLarge
@@ -439,16 +442,18 @@ Item {
                     ChartStyleCard {
                         id: curveCard
                         style: "curve"
+                        workout: panel.isWorkout
                         nameSize: cards.nameSize
                         width: cards.cardWidth
                         height: offCard.height
-                        text: qsTranslate("settings-tiles", "Value and curve")
+                        text: workout ? qsTranslate("settings-tiles", "Workout chart") : qsTranslate("settings-tiles", "Value and curve")
                         caption: panel.styleCaption
                         selected: panel.style === style
                         onChosen: panel.store(style, panel.tile.chartMinutes)
                     }
                     ChartStyleCard {
                         id: fullCard
+                        visible: !panel.isWorkout
                         style: "full"
                         nameSize: cards.nameSize
                         width: cards.cardWidth
@@ -462,7 +467,7 @@ Item {
             }
             Column {
                 id: minutes
-                visible: panel.hasChart
+                visible: panel.hasChart && !panel.isWorkout
                 enabled: !panel.half
                 opacity: enabled ? 1 : 0.38
                 // The caption says that they are of all the charts

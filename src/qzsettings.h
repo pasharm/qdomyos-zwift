@@ -3844,6 +3844,7 @@ class QZSettings {
     /**
      * @brief The tiles with a chart of the last minutes and its style: "watt:full,heart:curve". "curve" - the value
      * with a curve under it, "full" - the chart over the whole tile. A tile that is not here has no chart.
+     * "nextrows:curve" - the Next Rows tile shows the training program as a chart, it has no "full".
      * Read and written by homeform::tileChartStyle() and tileChartsWith()
      */
     static const QString tile_charts;

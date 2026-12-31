@@ -59,6 +59,8 @@ ScrollView {
     // The chart of a tile (TileChartRows): the stored styles and their labels
     readonly property string chartStyleLabel: qsTr("Chart style:")
     readonly property var chartStyleLabels: ({ "off": qsTr("Off"), "curve": qsTr("Value and curve"), "full": qsTr("Full tile chart") })
+    //: Style of the Next Rows tile: the steps of the loaded training program as a chart
+    readonly property var workoutChartLabels: ({ "off": chartStyleLabels["off"], "curve": qsTr("Workout chart") })
     readonly property string chartMinutesLabel: qsTr("Minutes shown (all chart tiles):")
     readonly property var chartMinutes: ["3", "5", "10", "20"]
 
@@ -1888,32 +1890,41 @@ ScrollView {
             settings: settingsTilesPane.settings
             card: true
             description: qsTr("Displays the next Peloton interval with duration and FTP Zone (in Power Zone classes) or Peloton Resistance (non–Power Zone classes).")
-            accordionContent: RowLayout {
-                spacing: 10
-                Label {
-                    id: labelnextRowsTrainingProgramOrder
-                    text: qsTr("Order index:")
-                    wrapMode: window.ui.modern ? Text.WordWrap : window.labelWrap
-                    Layout.fillWidth: true
-                    horizontalAlignment: window.ui.modern ? Text.AlignLeft : Text.AlignRight
+            accordionContent: ColumnLayout {
+                RowLayout {
+                    spacing: 10
+                    Label {
+                        id: labelnextRowsTrainingProgramOrder
+                        text: qsTr("Order index:")
+                        wrapMode: window.ui.modern ? Text.WordWrap : window.labelWrap
+                        Layout.fillWidth: true
+                        horizontalAlignment: window.ui.modern ? Text.AlignLeft : Text.AlignRight
+                    }
+                    UiComboBox {
+                        id: nextRowsTrainingProgramOrderTextField
+                        Accessible.name: nextRowsTrainingProgramRowEnabledAccordion.title + ", " + labelnextRowsTrainingProgramOrder.text + " " + displayText
+                        model: rootItem.tile_order
+                        savedText: settings.tile_nextrowstrainprogram_order
+                        Layout.fillHeight: false
+                        Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
+                        onActivated: {
+                            displayText = nextRowsTrainingProgramOrderTextField.currentValue
+                         }
+                    }
+                    UiButton {
+                        id: oknextRowsTrainingProgramOrderButton
+                        text: qsTr("OK")
+                        enabled: nextRowsTrainingProgramOrderTextField.dirty
+                        Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
+                        onClicked: {settings.tile_nextrowstrainprogram_order = nextRowsTrainingProgramOrderTextField.displayText; toast.show(qsTr("Setting saved!")); }
+                    }
                 }
-                UiComboBox {
-                    id: nextRowsTrainingProgramOrderTextField
-                    Accessible.name: nextRowsTrainingProgramRowEnabledAccordion.title + ", " + labelnextRowsTrainingProgramOrder.text + " " + displayText
-                    model: rootItem.tile_order
-                    savedText: settings.tile_nextrowstrainprogram_order
-                    Layout.fillHeight: false
-                    Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
-                    onActivated: {
-                        displayText = nextRowsTrainingProgramOrderTextField.currentValue
-                     }
-                }
-                UiButton {
-                    id: oknextRowsTrainingProgramOrderButton
-                    text: qsTr("OK")
-                    enabled: nextRowsTrainingProgramOrderTextField.dirty
-                    Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
-                    onClicked: {settings.tile_nextrowstrainprogram_order = nextRowsTrainingProgramOrderTextField.displayText; toast.show(qsTr("Setting saved!")); }
+                TileChartRows {
+                    page: settingsTilesPane
+                    tileTitle: nextRowsTrainingProgramRowEnabledAccordion.title
+                    workout: true
+                    style: rootItem.tileChartStyle(settings.tile_charts, "nextrows")
+                    onStyleSaved: { settings.tile_charts = rootItem.tileChartsWith(settings.tile_charts, "nextrows", value); toast.show(qsTr("Setting saved!")); }
                 }
             }
         }

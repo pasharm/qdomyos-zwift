@@ -4268,6 +4268,30 @@ Următoarele întrebări vor adapta QZ la echipamentul și obiectivele tale.</tr
     </message>
 </context>
 <context>
+    <name>WorkoutTile</name>
+    <message>
+        <source>Now: %1</source>
+        <translation>Acum: %1</translation>
+    </message>
+    <message>
+        <source>Last step</source>
+        <translation>Ultimul pas</translation>
+    </message>
+    <message>
+        <source>Next: %1</source>
+        <translation>Urmează: %1</translation>
+    </message>
+    <message>
+        <source>%1 left</source>
+        <translation>rămas %1</translation>
+    </message>
+    <message>
+        <source>then %1</source>
+        <extracomment>Next Rows tile: the steps of the workout after the next one, &quot;then Z2 · 140 W · 3:00, Z5 · 265 W · 4:00&quot;</extracomment>
+        <translation>apoi %1</translation>
+    </message>
+</context>
+<context>
     <name>WorkoutsHistory</name>
     <message>
         <source>Workout History</source>
@@ -11963,6 +11987,11 @@ Implicit: A = -0.96, B = 1.33</translation>
     <message>
         <source>Value and curve</source>
         <translation>Valoare și curbă</translation>
+    </message>
+    <message>
+        <source>Workout chart</source>
+        <extracomment>Style of the Next Rows tile: the steps of the loaded training program as a chart</extracomment>
+        <translation>Graficul antrenamentului</translation>
     </message>
     <message>
         <source>Full tile chart</source>

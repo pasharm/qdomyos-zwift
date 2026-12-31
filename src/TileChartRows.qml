@@ -14,6 +14,8 @@ ColumnLayout {
     property string tileTitle
     // the stored values
     property string style: "off"
+    // Next Rows: its chart is the training program, with one style
+    property bool workout: false
     property int minutes: 5
     // In every section, also in that of a tile without a chart: the search of the settings opens the first one
     property bool minutesShown: false
@@ -44,8 +46,8 @@ ColumnLayout {
         ValueComboBox {
             id: styleList
             Accessible.name: rows.tileTitle + ", " + styleLabel.text + " " + displayText
-            model: ["off", "curve", "full"]
-            labels: rows.page ? rows.page.chartStyleLabels : ({})
+            model: rows.workout ? ["off", "curve"] : ["off", "curve", "full"]
+            labels: !rows.page ? ({}) : rows.workout ? rows.page.workoutChartLabels : rows.page.chartStyleLabels
             savedText: rows.style
             fitWidestItem: true
             Layout.maximumWidth: rows.listMaxWidth(styleList, okStyleButton)

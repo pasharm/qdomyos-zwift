@@ -1467,7 +1467,8 @@ HomeForm {
                                 active: hiddenTile.tile ? hiddenTile.tile.chartMetric !== "" : false
                                 width: hiddenCard.width
                                 height: hiddenCard.height
-                                sourceComponent: hiddenTile.tile.chartMetric === "force_curve" ? hiddenForceCurve : hiddenPlainChart
+                                readonly property string metric: hiddenTile.tile ? hiddenTile.tile.chartMetric : ""
+                                sourceComponent: metric === "force_curve" ? hiddenForceCurve : metric === "nextrows" ? hiddenWorkout : hiddenPlainChart
                                 Component {
                                     id: hiddenPlainChart
                                     ChartTile {
@@ -1487,6 +1488,15 @@ HomeForm {
                                         badges: true
                                         sample: true
                                     }
+                                }
+                            }
+                            Component {
+                                id: hiddenWorkout
+                                WorkoutTile {
+                                    tile: hiddenTile.tile
+                                    zoom: hiddenTile.zoom
+                                    badges: true
+                                    sample: true
                                 }
                             }
                             Text {
@@ -2285,7 +2295,11 @@ HomeForm {
             // VoiceOver accessibility support. The search on the heart rate tile is its own button (heartTap): a press
             // action here would make every tile clickable for Android, also the ones that do nothing on a tap
             Accessible.role: largeButton ? Accessible.Button : (writable ? Accessible.Pane : Accessible.StaticText)
-            Accessible.name: name + (largeButton ? "" : (": " + value))
+            // Next Rows with its chart (WorkoutTile): what the chart shows. Away from the page it is hidden and does not
+            // follow the program: the value then
+            property Item workoutItem: null
+            readonly property string workoutSpoken: workoutItem && workoutItem.visible ? workoutItem.spoken : ""
+            Accessible.name: name + (largeButton ? "" : (": " + (workoutSpoken !== "" ? workoutSpoken : value)))
             readonly property bool averagesOff: tileAveragesOff(modelData)
             readonly property string shownLine: tileSecondLine(modelData)
             Accessible.description: largeButton ? largeButtonLabel : (shownLine !== "" ? shownLine : (writable ? qsTr("Adjustable. Current value: ") + value : qsTr("Current value: ") + value))
@@ -2334,6 +2348,18 @@ HomeForm {
                     infoRoom: badges ? 38 * Math.min(1, Math.max(zoom, 0.75)) : 0
                     wide: id1.cell.w > 1
                     tall: id1.cell.h > 1
+                }
+            }
+            // Next Rows: the training program in the place of the curve
+            Component {
+                id: workoutTileComponent
+                WorkoutTile {
+                    tile: modelData
+                    zoom: settings.ui_zoom / 100
+                    badges: window.ui.modern && editMode
+                    wide: id1.cell.w > 1
+                    tall: id1.cell.h > 1
+                    Component.onCompleted: id1.workoutItem = this
                 }
             }
 
@@ -2720,7 +2746,7 @@ HomeForm {
                     width: modernCard.width
                     height: modernCard.height
                     active: modernTile.charted
-                    sourceComponent: chartMetric === "force_curve" ? forceCurveTileComponent : chartTileComponent
+                    sourceComponent: chartMetric === "force_curve" ? forceCurveTileComponent : chartMetric === "nextrows" ? workoutTileComponent : chartTileComponent
                 }
 
                 // "Return to app" in the second line of T.Power(W) (empty) and T.Zone, as on the classic tile
@@ -3195,7 +3221,7 @@ HomeForm {
                 width: rect.width
                 height: rect.height
                 active: chartMetric !== ""
-                sourceComponent: chartMetric === "force_curve" ? forceCurveTileComponent : chartTileComponent
+                sourceComponent: chartMetric === "force_curve" ? forceCurveTileComponent : chartMetric === "nextrows" ? workoutTileComponent : chartTileComponent
             }
             // shown in the second line of T.Power(W) (empty) and T.Zone while the tile overrides the app's resistance
             RoundButton {
@@ -3928,6 +3954,7 @@ HomeForm {
                                     : Math.min(0.6 * chartPanel.parent.height,
                                                Math.max(160, chartPanel.parent.height - gridView.cardHeight(1) - 16))
             hasChart: tile !== null && rootItem.tileChartMetric(tile) !== ""
+            isWorkout: tile !== null && rootItem.tileChartMetric(tile) === "nextrows"
             canBeHalf: tile !== null && tileCanBeHalf(tile)
             onSizeChosen: (columns, rows) => chooseTileSize(tile, columns, rows)
             onCloseRequested: closeChartPanel()

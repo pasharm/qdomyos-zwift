@@ -4272,6 +4272,30 @@ Med följande frågor anpassas QZ efter din utrustning och dina mål.</translati
     </message>
 </context>
 <context>
+    <name>WorkoutTile</name>
+    <message>
+        <source>Now: %1</source>
+        <translation>Nu: %1</translation>
+    </message>
+    <message>
+        <source>Last step</source>
+        <translation>Sista steget</translation>
+    </message>
+    <message>
+        <source>Next: %1</source>
+        <translation>Nästa: %1</translation>
+    </message>
+    <message>
+        <source>%1 left</source>
+        <translation>%1 kvar</translation>
+    </message>
+    <message>
+        <source>then %1</source>
+        <extracomment>Next Rows tile: the steps of the workout after the next one, &quot;then Z2 · 140 W · 3:00, Z5 · 265 W · 4:00&quot;</extracomment>
+        <translation>sedan %1</translation>
+    </message>
+</context>
+<context>
     <name>WorkoutsHistory</name>
     <message>
         <source>Workout History</source>
@@ -12026,6 +12050,11 @@ Standard: A = -0.96, B = 1.33</translation>
     <message>
         <source>Value and curve</source>
         <translation>Värde och kurva</translation>
+    </message>
+    <message>
+        <source>Workout chart</source>
+        <extracomment>Style of the Next Rows tile: the steps of the loaded training program as a chart</extracomment>
+        <translation>Träningsdiagram</translation>
     </message>
     <message>
         <source>Full tile chart</source>

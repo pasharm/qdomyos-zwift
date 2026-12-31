@@ -190,6 +190,7 @@
         <file>ForceCurveTile.qml</file>
         <file>ForceCurvePage.qml</file>
         <file>ForceCurveRows.qml</file>
+        <file>WorkoutTile.qml</file>
         <file>TileLayout.js</file>
         <file>TileAverages.qml</file>
         <file>TileColumns.qml</file>

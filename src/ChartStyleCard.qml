@@ -8,6 +8,8 @@ UiFrame {
     // as homeform::tileChartStyle: "off", "curve" under the value, "full" - the chart over the whole tile
     property string style: "off"
     readonly property bool full: style === "full"
+    // the chart is the training program: blocks
+    property bool workout: false
     property bool selected: false
     property string text: ""
     // A screen reader says it before the text
@@ -24,7 +26,7 @@ UiFrame {
 
     Canvas {
         id: picture
-        visible: card.style !== "off"
+        visible: card.style !== "off" && !card.workout
         x: 12
         y: card.full ? 20 : 36
         width: parent.width - 24
@@ -70,6 +72,18 @@ UiFrame {
         }
         Accessible.ignored: true
     }
+    Repeater {
+        model: card.workout ? [["", 0.4], ["limegreen", 0.6], ["orange", 0.95], ["limegreen", 0.5], ["orange", 0.95], ["gold", 0.8], ["", 0.35]] : []
+        Rectangle {
+            readonly property real step: (card.width - 24) / 7
+            x: 12 + index * step
+            y: 60 - height
+            width: step
+            height: 24 * modelData[1]
+            color: window.ui.alpha(modelData[0] === "" ? window.ui.textMuted : Qt.tint(modelData[0], "transparent"), 0.6)
+            Accessible.ignored: true
+        }
+    }
     // Without a chart: the line of AVG and MAX under the value
     Row {
         visible: card.style === "off"
@@ -91,7 +105,7 @@ UiFrame {
     Text {
         x: card.full ? parent.width - 12 - width : (parent.width - width) / 2
         y: card.full ? 10 : card.style === "off" ? 16 : 8
-        text: "142"
+        text: card.workout ? "4:00" : "142"
         color: window.ui.textMain
         font.pixelSize: card.full ? 14 : 22
         font.bold: true

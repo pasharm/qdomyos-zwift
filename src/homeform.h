@@ -17,6 +17,7 @@
 #include "sessionline.h"
 #include "smtpclient/src/SmtpMime"
 #include "trainprogram.h"
+#include "workoutprofile.h"
 #include "workoutmodel.h"
 #include "workoutsnapshot.h"
 #include "fitbackupwriter.h"
@@ -1150,6 +1151,21 @@ public:
     // the colour of its tile. Empty for a metric without zones
     Q_INVOKABLE QVariantList chartZones(const QString &metric);
     static QVariantList chartZones(const QList<double> &limits, const QStringList &colors);
+    // The loaded training program for the chart of the Next Rows tile: steps ({seconds, open, from, to}, the target at
+    // the start and at the end of a step, none without one), total and position in seconds, step (1 - the first), now
+    // and next ({zone, target, end}, up to three steps), left and metric ("watt", "heart", "heart_zone" - in the colours of
+    // their zones - or empty), leftTotal - to the end, empty when a step to come has no known length. Empty without a
+    // program and for one that is not a list of steps. workoutProfileChanged() says when to ask again
+    Q_INVOKABLE QVariantMap workoutProfile();
+    // Where the program is: the row, the seconds left (of the row, not of its ramp) and gone in it, the km of a row
+    // with a distance
+    struct WorkoutPlace {
+        int row = 0;
+        int remainingSeconds = 0;
+        int elapsedSeconds = 0;
+        double distanceDone = 0;
+    };
+    static QVariantMap workoutProfile(const QList<trainrow> &rows, const WorkoutPlace &place, double ftp, bool miles);
     // The setting tile_charts, "watt:full,heart:curve": the chart style of one tile, "off" without a chart, and the
     // setting with another style for that tile
     Q_INVOKABLE static QString tileChartStyle(const QString &charts, const QString &metric);
@@ -1538,6 +1554,7 @@ public:
     DataObject *remaningTimeTrainingProgramCurrentRow;
     DataObject *nextRows;
     QString nextStepText = QString(QChar(0x2013));
+    QVariantMap m_shownWorkoutProfile;
     DataObject *mets;
     DataObject *targetMets;
     DataObject *steeringAngle;
@@ -2107,6 +2124,7 @@ public:
     void changeOflap();
     // a second was recorded, or a new workout cleared the record: metricHistory() has new values
     void workoutHistoryChanged();
+    void workoutProfileChanged();
     void androidDocumentPicked(QString kind, QUrl localUrl);
     // setAppLanguage() applied a new language
     void appLanguageChanged();

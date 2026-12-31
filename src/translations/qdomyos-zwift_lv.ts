@@ -4268,6 +4268,30 @@ Tālākie jautājumi palīdzēs pielāgot QZ jūsu aprīkojumam un mērķiem.</t
     </message>
 </context>
 <context>
+    <name>WorkoutTile</name>
+    <message>
+        <source>Now: %1</source>
+        <translation>Tagad: %1</translation>
+    </message>
+    <message>
+        <source>Last step</source>
+        <translation>Pēdējais solis</translation>
+    </message>
+    <message>
+        <source>Next: %1</source>
+        <translation>Nākamais: %1</translation>
+    </message>
+    <message>
+        <source>%1 left</source>
+        <translation>atlicis %1</translation>
+    </message>
+    <message>
+        <source>then %1</source>
+        <extracomment>Next Rows tile: the steps of the workout after the next one, &quot;then Z2 · 140 W · 3:00, Z5 · 265 W · 4:00&quot;</extracomment>
+        <translation>pēc tam %1</translation>
+    </message>
+</context>
+<context>
     <name>WorkoutsHistory</name>
     <message>
         <source>Workout History</source>
@@ -11981,6 +12005,11 @@ Pēc noklusējuma: A = -0.96, B = 1.33</translation>
     <message>
         <source>Value and curve</source>
         <translation>Vērtība un līkne</translation>
+    </message>
+    <message>
+        <source>Workout chart</source>
+        <extracomment>Style of the Next Rows tile: the steps of the loaded training program as a chart</extracomment>
+        <translation>Treniņa grafiks</translation>
     </message>
     <message>
         <source>Full tile chart</source>

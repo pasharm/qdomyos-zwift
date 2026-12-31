@@ -4288,6 +4288,30 @@ The following questions will customize QZ for your equipment and goals.</source>
     </message>
 </context>
 <context>
+    <name>WorkoutTile</name>
+    <message>
+        <source>Now: %1</source>
+        <translation>現在: %1</translation>
+    </message>
+    <message>
+        <source>Last step</source>
+        <translation>最後のステップ</translation>
+    </message>
+    <message>
+        <source>Next: %1</source>
+        <translation>次: %1</translation>
+    </message>
+    <message>
+        <source>%1 left</source>
+        <translation>残り %1</translation>
+    </message>
+    <message>
+        <source>then %1</source>
+        <extracomment>Next Rows tile: the steps of the workout after the next one, &quot;then Z2 · 140 W · 3:00, Z5 · 265 W · 4:00&quot;</extracomment>
+        <translation>その後 %1</translation>
+    </message>
+</context>
+<context>
     <name>WorkoutsHistory</name>
     <message>
         <source>Workout History</source>
@@ -12119,6 +12143,11 @@ AとBの両方が0の場合、QZはデフォルトの計算式（9.8 × 体重 �
     <message>
         <source>Value and curve</source>
         <translation>値と曲線</translation>
+    </message>
+    <message>
+        <source>Workout chart</source>
+        <extracomment>Style of the Next Rows tile: the steps of the loaded training program as a chart</extracomment>
+        <translation>ワークアウトのグラフ</translation>
     </message>
     <message>
         <source>Full tile chart</source>

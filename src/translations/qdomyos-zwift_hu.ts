@@ -4272,6 +4272,30 @@ A következő kérdésekkel a QZ-t az edzőgépéhez és a céljaihoz szabhatja.
     </message>
 </context>
 <context>
+    <name>WorkoutTile</name>
+    <message>
+        <source>Now: %1</source>
+        <translation>Most: %1</translation>
+    </message>
+    <message>
+        <source>Last step</source>
+        <translation>Utolsó lépés</translation>
+    </message>
+    <message>
+        <source>Next: %1</source>
+        <translation>Következő: %1</translation>
+    </message>
+    <message>
+        <source>%1 left</source>
+        <translation>hátravan %1</translation>
+    </message>
+    <message>
+        <source>then %1</source>
+        <extracomment>Next Rows tile: the steps of the workout after the next one, &quot;then Z2 · 140 W · 3:00, Z5 · 265 W · 4:00&quot;</extracomment>
+        <translation>majd %1</translation>
+    </message>
+</context>
+<context>
     <name>WorkoutsHistory</name>
     <message>
         <source>Workout History</source>
@@ -12026,6 +12050,11 @@ Alapértelmezett: A = -0.96, B = 1.33</translation>
     <message>
         <source>Value and curve</source>
         <translation>Érték és görbe</translation>
+    </message>
+    <message>
+        <source>Workout chart</source>
+        <extracomment>Style of the Next Rows tile: the steps of the loaded training program as a chart</extracomment>
+        <translation>Edzésdiagram</translation>
     </message>
     <message>
         <source>Full tile chart</source>

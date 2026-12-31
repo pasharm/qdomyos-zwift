@@ -126,6 +126,11 @@ class trainprogram : public QObject {
     // the scheduler sends the first one only when the equipment moves, unless continuous_moving is on.
     void sendMapStart(bluetoothdevice *device);
     int currentRowIndex() const { return currentStep; }
+    // km covered in the current row, for a row with a distance
+    double currentRowDistanceDone() const { return currentStepDistance; }
+    // To the end of the current row, for a row with a time. currentRowRemainingTime() looks for the row by the time
+    // again: after a shift back it is an earlier one than the row the program is in
+    int currentRowSecondsLeft();
     int currentLogicalStep() const;
     int totalLogicalSteps() const;
     // The steps among the first count rows: a ramp is one step, whatever number of rows it is split in
