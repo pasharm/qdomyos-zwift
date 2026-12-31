@@ -1644,6 +1644,13 @@ void bluetooth::deviceDiscovered(const QBluetoothDeviceInfo &device) {
                 connectMoxyOrCoreSensor(b);
                 continue;
             }
+            // The machine that has its driver already: a branch checks only its own driver, so the next run went on to
+            // the next branch with the same name, and an ICONSOLE+ bike became a treadmill too
+            if (const bluetoothdevice *connected = this->device()) {
+                const QBluetoothDeviceInfo &info = connected->bluetoothDevice;
+                if (info.name() == b.name() && info.address() == b.address() && info.deviceUuid() == b.deviceUuid())
+                    continue;
+            }
             bool isDrumFit = upperDeviceName.endsWith(QStringLiteral("DRUMFIT"));
             if (isDrumFit) {
                 const int drumFitPrefixLength = deviceName.length() - QStringLiteral("DRUMFIT").length();
