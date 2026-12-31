@@ -206,8 +206,6 @@ class homeform : public QObject {
     // while paused): QML tells it by these, not by the translated startText
     Q_PROPERTY(bool workoutPaused READ workoutPaused NOTIFY workoutStateChanged)
     Q_PROPERTY(bool workoutStopped READ workoutStopped NOTIFY workoutStateChanged)
-    // Read when the state changes, so it holds for the whole pause (the time stands still then)
-    Q_PROPERTY(bool workoutLong READ workoutLong NOTIFY workoutStateChanged)
     Q_PROPERTY(QStringList metrics READ metrics)
     Q_PROPERTY(QStringList translatedLanguages READ translatedLanguages CONSTANT)
     Q_PROPERTY(QStringList bluetoothDevices READ bluetoothDevices NOTIFY bluetoothDevicesChanged)
@@ -804,7 +802,6 @@ class homeform : public QObject {
     bool workoutPaused() { return paused && !stopped && !nothingToResume(); }
     bool workoutStopped() { return stopped; }
     bool nothingToResume();
-    bool workoutLong();
     QString workoutStartDate() {
         if (!Session.isEmpty()) {
             return Session.constFirst().time.toString();
