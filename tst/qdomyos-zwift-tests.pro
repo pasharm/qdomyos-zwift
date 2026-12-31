@@ -54,6 +54,7 @@ SOURCES += \
         ToolTests/workoutsnapshottests.cpp \
         ToolTests/charttiletests.cpp \
         ToolTests/tilesizetests.cpp \
+        ToolTests/gearsdrivetests.cpp \
         ToolTests/currentsetuptests.cpp \
         ToolTests/requiredspeedgoaltests.cpp \
         ToolTests/testsettingstestsuite.cpp \

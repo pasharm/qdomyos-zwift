@@ -355,6 +355,9 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                 stackView.push(where.file, { settings: settings })
                 page = stackView.currentItem
                 context = where.file.replace(/\.qml$/, "")
+                // a page with parts of its own to open (gears.qml)
+                if (page.showSetting !== undefined)
+                    page.showSetting(entry.key)
             }
             // The filter is kept in searchReturn: back brings it up with its results
             changedOnly = false
@@ -3224,6 +3227,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
             property int tile_required_speed_3_order: 99
             property real required_speed_3_target_average_kmh: 10.0
             property int required_speed_3_target_duration_minutes: 60
+            property string tile_gears_drawing: "cassette"
 
         }
 
