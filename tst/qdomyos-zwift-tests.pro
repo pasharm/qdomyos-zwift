@@ -73,6 +73,7 @@ SOURCES += \
         ToolTests/workoutprofiletiletests.cpp \
         ToolTests/currentsetuptests.cpp \
         ToolTests/workoutgoaltests.cpp \
+        ToolTests/pelotonstarttests.cpp \
         ToolTests/testsettingstestsuite.cpp \
         ToolTests/testsettingssecuritytestsuite.cpp \
         ToolTests/profilesettingsdecrypttests.cpp \
