@@ -1275,6 +1275,14 @@ Would you like to enable the required services?</source>
     </message>
 </context>
 <context>
+    <name>MachineRows</name>
+    <message>
+        <source>Hidden for other machines: %1 · Show</source>
+        <extracomment>The end of a settings section, a button: how many settings for other kinds of machine it hides</extracomment>
+        <translation>已隱藏其他器材的設定：%1 · 顯示</translation>
+    </message>
+</context>
+<context>
     <name>MainWindow</name>
     <message>
         <source>qDoymos-Zwift</source>
