@@ -286,6 +286,37 @@ void BluetoothDeviceTestSuite::test_registryMatchesDetection(const bool validNam
     }
 }
 
+void BluetoothDeviceTestSuite::test_oneDriverPerMachine() {
+    auto testData = this->testParam;
+
+    bluetooth bt(this->defaultDiscoveryOptions);
+    QStringList drivers;
+    QObject::connect(&bt, &bluetooth::bluetoothDeviceConnected, &bt,
+                     [&](bluetoothdevice *b) { drivers << QString::fromStdString(this->getTypeName(b)); });
+
+    const QBluetoothUuid otherUuid{QStringLiteral("b8f79bac-32e5-11ed-a261-0242ac120003")};
+    for(const QString &deviceName : this->names)
+    {
+        auto configurations = this->getConfigurations(testData, deviceName, true);
+
+        for(size_t i=0; i<configurations.size(); i++){
+
+            DeviceDiscoveryInfo discoveryInfo = configurations[i];
+            this->testSettings.loadFrom(discoveryInfo);
+            this->applyCiSafeRuntimeSettings();
+
+            drivers.clear();
+            this->tryDetectDevice(bt, *discoveryInfo.DeviceInfo());
+            // the search has not stopped yet: the next advertisement goes through the whole list again
+            this->tryDetectDevice(bt, QBluetoothDeviceInfo(otherUuid, QStringLiteral("Somebody's TV"), 0));
+
+            EXPECT_LE(drivers.size(), 1) << "\"" << deviceName.toStdString() << "\", configuration " << i
+                                         << ": " << drivers.join(QStringLiteral(" + ")).toStdString();
+            bt.restart();
+        }
+    }
+}
+
 void BluetoothDeviceTestSuite::test_deviceDetection_validNames_enabled() {
     this->test_deviceDetection(true, true);
 }

@@ -148,6 +148,11 @@ public:
      */
     void test_deviceDetection_invalidNames_enabled();
 
+    /**
+     * @brief Test that an advertisement received after the machine is connected doesn't create a second driver for it.
+     */
+    void test_oneDriverPerMachine();
+
 };
 
 #define ALLDEVICES
@@ -180,6 +185,10 @@ TEST_P(BluetoothDeviceTestSuite, TestDeviceNotDetectedValidNamesSettingsDisabled
 
 TEST_P(BluetoothDeviceTestSuite, TestDeviceNotDetectedInvalidNamesSettingsEnabled) {
     this->test_deviceDetection_invalidNames_enabled();
+}
+
+TEST_P(BluetoothDeviceTestSuite, TestOneDriverPerMachine) {
+    this->test_oneDriverPerMachine();
 }
 
 TEST_P(BluetoothDeviceTestSuite, TestRegistryMatchesDetectionValidNamesSettingsEnabled) {

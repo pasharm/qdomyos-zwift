@@ -3,6 +3,7 @@
 #include "Tools/testsettings.h"
 #include "devices/bluetooth.h"
 #include "devices/ftmsbike/ftmsbike.h"
+#include "devices/iconsolebike/iconsolebike.h"
 #include "devices/renphobike/renphobike.h"
 #include "devices/trxappgateusbbike/trxappgateusbbike.h"
 #include "devices/trxappgateusbelliptical/trxappgateusbelliptical.h"
@@ -92,6 +93,46 @@ TEST(IConsoleTypeHint, RoutingByTheSettings) {
     // ... none for I-CONSOLE+, so its bar doesn't name it (consoleTypeHintOffersFtms)
     routeWith(testSettings, QZSettings::toorx_ftms, QStringLiteral("I-CONSOLE+0023"), Route::NoIConsoleDriver);
 
+    testSettings.deactivate();
+}
+
+TEST(IConsoleTypeHint, ClassicBluetoothConsoleGetsOneDriver) {
+    TestSettings testSettings(QStringLiteral("Roberto Viola"), QStringLiteral("QDomyos-Zwift iConsole Classic"));
+    testSettings.activate();
+    testSettings.qsettings.clear();
+    testSettings.qsettings.setValue(QZSettings::virtual_device_enabled, false);
+    testSettings.qsettings.setValue(QZSettings::virtual_device_bluetooth, false);
+    testSettings.qsettings.setValue(QZSettings::dircon_yes, false);
+    testSettings.qsettings.setValue(QZSettings::trx_route_key, true);
+
+    // with the other iConsole settings too: whichever driver comes first stays alone
+    for (const QString &setting : {QString(), QZSettings::toorx_bike, QZSettings::iconsole_elliptical,
+                                   QZSettings::toorx_ftms, QZSettings::toorx_ftms_treadmill}) {
+        for (const QString &key : {QZSettings::toorx_bike, QZSettings::iconsole_elliptical, QZSettings::toorx_ftms,
+                                   QZSettings::toorx_ftms_treadmill})
+            testSettings.qsettings.setValue(key, key == setting);
+
+        discoveryoptions options;
+        options.startDiscovery = false;
+        options.logs = false;
+        bluetooth bluetoothDevice(options);
+        bluetoothDevice.homeformLoaded = true;
+        QStringList drivers;
+        QObject::connect(&bluetoothDevice, &bluetooth::bluetoothDeviceConnected, &bluetoothDevice,
+                         [&](bluetoothdevice *b) { drivers << QString(typeid(*b).name()); });
+        const auto advertise = [&](const char *uuid, const char *name) {
+            bluetoothDevice.deviceDiscovered(
+                QBluetoothDeviceInfo(QBluetoothUuid(QString::fromLatin1(uuid)), QString::fromLatin1(name), 0));
+        };
+        advertise("b8f79bac-32e5-11ed-a261-0242ac120002", "iConsole+0001");
+        if (setting.isEmpty()) {
+            EXPECT_NE(dynamic_cast<iconsolebike *>(bluetoothDevice.device()), nullptr);
+        }
+        // the search has not stopped yet: another device nearby is found
+        advertise("b8f79bac-32e5-11ed-a261-0242ac120003", "Somebody's TV");
+        EXPECT_EQ(drivers.size(), 1) << qPrintable(setting) << ": " << qPrintable(drivers.join(QStringLiteral(" + ")));
+        bluetoothDevice.restart();
+    }
     testSettings.deactivate();
 }
 
