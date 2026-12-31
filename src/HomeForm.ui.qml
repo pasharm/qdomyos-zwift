@@ -87,7 +87,8 @@ Page {
             // "Продолжить" (ru) and the like fit there and the short variant is not needed
             readonly property int labelInset: paired ? 12 : 24
             // A new set of buttons fades in and takes taps only once it is all there: the second
-            // tap of a double tap on Pause would otherwise land on Stop (or Resume) under the finger
+            // tap of a double tap on Pause would otherwise land on Stop (or Resume) under the finger.
+            // 300 ms is the double tap time of Android; longer would only keep Stop waiting
             readonly property int workoutState: rootItem.workoutStopped ? 2 : (rootItem.workoutPaused ? 1 : 0)
             property real shown: 1
             readonly property bool ready: shown === 1
@@ -98,7 +99,7 @@ Page {
                 property: "shown"
                 from: 0
                 to: 1
-                duration: 500
+                duration: 300
                 easing.type: Easing.OutCubic
             }
 
@@ -221,15 +222,12 @@ Page {
                 opacity: modernRow.shown
                 enabled: modernRow.ready
                 onClicked: stop.clicked()
-                // Filled red once the workout is long (homeform workoutLong): the pause most likely
-                // ends it. A short one keeps Resume the main button, Stop is outlined as it was
-                readonly property bool filled: modernRow.byState && rootItem.workoutLong
+                // Outlined at any length of the workout: Resume stays the main button of the pair
                 background: UiFrame {
                     radius: height / 2
-                    fill: modernStop.filled ? window.ui.alpha(window.ui.danger, modernStop.down ? 0.8 : 1)
-                                            : (modernStop.down ? window.ui.surfaceHighest : window.ui.surfaceHigh)
+                    fill: modernStop.down ? window.ui.surfaceHighest : window.ui.surfaceHigh
                     stroke: window.ui.alpha(window.ui.danger, 0.45)
-                    strokeWidth: modernStop.filled ? 0 : 1
+                    strokeWidth: 1
                 }
                 contentItem: Item {
                     Row {
@@ -240,7 +238,7 @@ Page {
                             width: 24
                             height: 24
                             name: "stop"
-                            color: modernStop.filled ? window.ui.dangerInk : window.ui.danger
+                            color: window.ui.danger
                         }
                         Label {
                             anchors.verticalCenter: parent.verticalCenter
@@ -250,7 +248,7 @@ Page {
                                                      : implicitWidth
                             elide: Text.ElideRight
                             text: rootItem.stopText
-                            color: modernStop.filled ? window.ui.dangerInk : window.ui.textMain
+                            color: window.ui.textMain
                             font.pixelSize: window.ui.fontBody
                             font.weight: Font.DemiBold
                             visible: text !== ""
