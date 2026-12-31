@@ -374,7 +374,6 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
             // Opened from outside (openSetting): back leaves the page, there is no search to bring up
             searchReturn = entry.fromOutside ? null : kept
 
-            var chain = where ? where.chain : []
             // The setting of the jump before may have been one of another machine (openSetting() twice)
             if (page.machineFilter)
                 page.machineFilter.everything = false

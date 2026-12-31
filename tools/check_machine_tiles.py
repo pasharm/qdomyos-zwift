@@ -8,7 +8,8 @@ A switch that no branch reads by its key (it belongs to another tile) is shown f
 
 In src/settings.qml a setting names its kinds itself (machines: "bike rower"). A misspelt kind would hide the setting for
 everyone, one in a section without MachineRows would never be hidden, and MachineRows writes over a "visible" of the
-setting ("property bool wanted" is for that), so these are checked too.
+setting ("property bool wanted" is for that), so these are checked too. The sections SharedMachineOptions takes its
+settings from (homes: [...]) hide as a whole: there the kinds say who else the setting is for, all four may be named.
 
 Usage: python3 tools/check_machine_tiles.py   (from the repository root)
 """
@@ -70,14 +71,21 @@ def settings_errors(lines):
     errors, count = [], 0
     # [indent of the column, line, settings with kinds, MachineRows in it]; the file keeps an element deeper than its parent
     columns = []
+    homes = [name.strip() for line in lines if line.strip().startswith("homes: [")
+             for name in line.split("[", 1)[1].split("]", 1)[0].split(",")]
+    home = None  # the indent inside the section of homes being read
     for number, line in enumerate(lines, 1):
         text = line.strip()
         if not text:
             continue
         indent = len(line) - len(line.lstrip())
+        if text.startswith("id:") and text[3:].strip() in homes:
+            home = indent
+        elif home is not None and text.startswith("}") and len(line.expandtabs(4)) - len(line.expandtabs(4).lstrip()) < home:
+            home = None
         while columns and text.startswith("}") and indent <= columns[-1][0]:
             _, start, marked, rows = columns.pop()
-            if marked and not rows:
+            if marked and not rows and home is None:
                 errors.append("%d: %d settings with machines, no MachineRows at the end of the section" % (start, marked))
         if text.startswith("accordionContent: ColumnLayout {"):
             columns.append([indent, number, 0, False])
@@ -103,7 +111,7 @@ def settings_errors(lines):
             # settings.x ? "" : "bike", settings.x === "Disabled" ? "bike" : ""
             for kinds in quoted(value.split("?", 1)[-1]):
                 names = kinds.split(" ") if kinds else []
-                if names != [k for k in ORDER if k in names] or len(names) == len(ORDER):
+                if names != [k for k in ORDER if k in names] or len(names) == len(ORDER) and home is None:
                     errors.append('%d: "%s" - some of "%s", in this order' % (number, kinds, " ".join(ORDER)))
     return errors, count
 

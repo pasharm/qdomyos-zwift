@@ -394,6 +394,31 @@ Item {
             }
         }
 
+        // A section of another machine inside a section of any machine has its settings: brought up by the row of the
+        // section, and when its accessory is turned off in it
+        function test_section_inside_data() { return looks() }
+        function test_section_inside(data) {
+            start(data, "treadmill")
+            var page = openSettings()
+            var title = "Shimano Di2 Options"
+            var around = openPath(page, ["Accessories"])
+            verify(!section(page, title).visible)
+            var row = find(around, function (item) { return item.hiddenCount !== undefined })
+            verify(row.visible)
+            tap(page, row.children[0])
+            verify(section(page, title).visible)
+            var inside = openPath(page, ["Accessories", title])
+            verify(shownControls(inside, []).length > 0, "brought up")
+
+            var store = page.machineFilter.settings
+            around.isOpen = false
+            store.shimano_di2_controller = true
+            inside = openPath(page, ["Accessories", title])
+            verify(inside.visible, "on: for any machine")
+            store.shimano_di2_controller = false
+            verify(inside.visible && shownControls(inside, []).length > 0, "turned off")
+        }
+
         // ---- a chip changes nothing else
 
         function test_chips_change_nothing_data() { return looks() }
