@@ -108,8 +108,9 @@ Page {
                 return !appear.running && (left <= 0 || left > 1000) // above 1000: the clock was set back
             }
             function arrive(quiet) {
+                var now = Date.now(), left = quietUntil - now
                 taken = false
-                quietUntil = Math.max(quietUntil, Date.now() + quiet)
+                quietUntil = now + (left <= 1000 ? Math.max(left, quiet) : quiet)
                 appear.restart()
             }
             onWorkoutStateChanged: if (byState) arrive(300)
