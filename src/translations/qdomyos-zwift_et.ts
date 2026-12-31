@@ -125,6 +125,26 @@
         <translation>Näita KESKM. ja MAKS.</translation>
     </message>
     <message>
+        <source>Show if the workout target is met</source>
+        <translation>Näita, kas treeningu eesmärk on täidetud</translation>
+    </message>
+    <message>
+        <source>Track length</source>
+        <translation>Raja pikkus</translation>
+    </message>
+    <message>
+        <source>%1 m</source>
+        <translation>%1 m</translation>
+    </message>
+    <message>
+        <source>%1 km</source>
+        <translation>%1 km</translation>
+    </message>
+    <message>
+        <source>Other</source>
+        <translation>Muu</translation>
+    </message>
+    <message>
         <source>Cassette</source>
         <translation>Kassett</translation>
     </message>
@@ -2323,6 +2343,24 @@ Kas soovite QZ sätteid värskendada?</translation>
     </message>
 </context>
 <context>
+    <name>TrackTile</name>
+    <message>
+        <source>Lap %1</source>
+        <extracomment>Track Lap tile: the number of the lap of the running track</extracomment>
+        <translation>Ring %1</translation>
+    </message>
+    <message>
+        <source>%1 this lap</source>
+        <extracomment>Track Lap tile: the time since the start of this lap, &quot;1:29 this lap&quot;</extracomment>
+        <translation>%1 see ring</translation>
+    </message>
+    <message>
+        <source>%1 last lap</source>
+        <extracomment>Track Lap tile: the time of the lap before this one, &quot;2:17 last lap&quot;</extracomment>
+        <translation>%1 eelmine ring</translation>
+    </message>
+</context>
+<context>
     <name>TrainingProgramsList</name>
     <message>
         <source>Delete workout?</source>
@@ -4499,6 +4537,14 @@ Järgmised küsimused kohandavad QZ teie varustuse ja eesmärkide järgi.</trans
     </message>
 </context>
 <context>
+    <name>ZonesTile</name>
+    <message>
+        <source>Zone %1 and higher: %2</source>
+        <extracomment>Heart Zones tile: the time in the heart rate zone 2 and in the zones above it</extracomment>
+        <translation>Tsoon %1 ja kõrgem: %2</translation>
+    </message>
+</context>
+<context>
     <name>charts</name>
     <message>
         <source>Charts</source>
@@ -4869,6 +4915,16 @@ Järgmised küsimused kohandavad QZ teie varustuse ja eesmärkide järgi.</trans
         <translation>Ringi aeg</translation>
     </message>
     <message>
+        <source>Track Lap</source>
+        <extracomment>Tile title: the place on a running track, the number and the time of its lap</extracomment>
+        <translation>Staadioniring</translation>
+    </message>
+    <message>
+        <source>Heart Zones</source>
+        <extracomment>Tile title: the time in each of the heart rate zones</extracomment>
+        <translation>Pulsitsoonid</translation>
+    </message>
+    <message>
         <source>Time to Next</source>
         <translation>Järgmiseni</translation>
     </message>
@@ -5179,6 +5235,43 @@ Järgmised küsimused kohandavad QZ teie varustuse ja eesmärkide järgi.</trans
     <message>
         <source>N/A</source>
         <translation>N/A</translation>
+    </message>
+    <message>
+        <source>Target</source>
+        <translation>Eesmärk</translation>
+    </message>
+    <message>
+        <source>On target</source>
+        <extracomment>On a tile: the value is as the training program asks</extracomment>
+        <translation>Eesmärgis</translation>
+    </message>
+    <message>
+        <source>%1 more</source>
+        <extracomment>On a tile: how much is missing to the target of the training program, &quot;29 W more&quot;, and how much is too much, &quot;29 W less&quot;</extracomment>
+        <translation>%1 rohkem</translation>
+    </message>
+    <message>
+        <source>%1 less</source>
+        <translation>%1 vähem</translation>
+    </message>
+    <message>
+        <source>More</source>
+        <extracomment>On a tile: the label over how much is missing to the target of the training program (&quot;29 W&quot;) or too much</extracomment>
+        <translation>Rohkem</translation>
+    </message>
+    <message>
+        <source>Less</source>
+        <translation>Vähem</translation>
+    </message>
+    <message>
+        <source>%1 m</source>
+        <extracomment>A distance in metres on the Track Lap tile</extracomment>
+        <translation>%1 m</translation>
+    </message>
+    <message>
+        <source>Lap %1</source>
+        <extracomment>Small line of the Track Lap tile: the number of the lap of the running track</extracomment>
+        <translation>Ring %1</translation>
     </message>
     <message>
         <source>3s avg</source>
@@ -11599,6 +11692,18 @@ Vaikimisi: A = -0.96, B = 1.33</translation>
         <translation>Paanide valikud</translation>
     </message>
     <message>
+        <source>Track Lap</source>
+        <translation>Staadioniring</translation>
+    </message>
+    <message>
+        <source>The distance as laps of a running track: the place on the track, the number and the time of the lap. The laps of the saved workout do not change.</source>
+        <translation>Distants staadioniringidena: koht rajal, ringi number ja aeg. Salvestatud treeningu ringid ei muutu.</translation>
+    </message>
+    <message>
+        <source>Track length (m):</source>
+        <translation>Raja pikkus (m):</translation>
+    </message>
+    <message>
         <source>Steering Big Buttons</source>
         <translation>Suured roolimisnupud</translation>
     </message>
@@ -11805,6 +11910,14 @@ Vaikimisi: A = -0.96, B = 1.33</translation>
     <message>
         <source>Power zone presets allow quick access to specific training zones with customizable labels and values.</source>
         <translation>Võimsustsoonide eelseadistused annavad kiire juurdepääsu kindlatele treeningutsoonidele, mille silte ja väärtusi saab kohandada.</translation>
+    </message>
+    <message>
+        <source>Heart Zones</source>
+        <translation>Pulsitsoonid</translation>
+    </message>
+    <message>
+        <source>The time in each of the heart rate zones on one tile, with the zone of now and the time in zone 2 and higher.</source>
+        <translation>Aeg igas pulsitsoonis ühel paanil koos praeguse tsooni ning ajaga tsoonis 2 ja kõrgemal.</translation>
     </message>
     <message>
         <source>Heart Rate Time in Zone 1+</source>

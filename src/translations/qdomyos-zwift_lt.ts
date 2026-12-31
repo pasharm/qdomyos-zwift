@@ -125,6 +125,26 @@
         <translation>Rodyti VID. ir MAKS.</translation>
     </message>
     <message>
+        <source>Show if the workout target is met</source>
+        <translation>Rodyti, ar pasiektas treniruotės tikslas</translation>
+    </message>
+    <message>
+        <source>Track length</source>
+        <translation>Tako ilgis</translation>
+    </message>
+    <message>
+        <source>%1 m</source>
+        <translation>%1 m</translation>
+    </message>
+    <message>
+        <source>%1 km</source>
+        <translation>%1 km</translation>
+    </message>
+    <message>
+        <source>Other</source>
+        <translation>Kitas</translation>
+    </message>
+    <message>
         <source>Cassette</source>
         <translation>Kasetė</translation>
     </message>
@@ -2323,6 +2343,24 @@ Ar norite atnaujinti QZ nustatymus?</translation>
     </message>
 </context>
 <context>
+    <name>TrackTile</name>
+    <message>
+        <source>Lap %1</source>
+        <extracomment>Track Lap tile: the number of the lap of the running track</extracomment>
+        <translation>Ratas %1</translation>
+    </message>
+    <message>
+        <source>%1 this lap</source>
+        <extracomment>Track Lap tile: the time since the start of this lap, &quot;1:29 this lap&quot;</extracomment>
+        <translation>%1 šis ratas</translation>
+    </message>
+    <message>
+        <source>%1 last lap</source>
+        <extracomment>Track Lap tile: the time of the lap before this one, &quot;2:17 last lap&quot;</extracomment>
+        <translation>%1 ankstesnis ratas</translation>
+    </message>
+</context>
+<context>
     <name>TrainingProgramsList</name>
     <message>
         <source>Delete workout?</source>
@@ -4499,6 +4537,14 @@ Toliau pateikti klausimai pritaikys QZ prie jūsų treniruoklio ir tikslų.</tra
     </message>
 </context>
 <context>
+    <name>ZonesTile</name>
+    <message>
+        <source>Zone %1 and higher: %2</source>
+        <extracomment>Heart Zones tile: the time in the heart rate zone 2 and in the zones above it</extracomment>
+        <translation>%1 zona ir aukštesnės: %2</translation>
+    </message>
+</context>
+<context>
     <name>charts</name>
     <message>
         <source>Charts</source>
@@ -4869,6 +4915,16 @@ Toliau pateikti klausimai pritaikys QZ prie jūsų treniruoklio ir tikslų.</tra
         <translation>Rato laikas</translation>
     </message>
     <message>
+        <source>Track Lap</source>
+        <extracomment>Tile title: the place on a running track, the number and the time of its lap</extracomment>
+        <translation>Tako ratas</translation>
+    </message>
+    <message>
+        <source>Heart Zones</source>
+        <extracomment>Tile title: the time in each of the heart rate zones</extracomment>
+        <translation>Pulso zonos</translation>
+    </message>
+    <message>
         <source>Time to Next</source>
         <translation>Iki kito</translation>
     </message>
@@ -5179,6 +5235,43 @@ Toliau pateikti klausimai pritaikys QZ prie jūsų treniruoklio ir tikslų.</tra
     <message>
         <source>N/A</source>
         <translation>Nėra</translation>
+    </message>
+    <message>
+        <source>Target</source>
+        <translation>Tikslas</translation>
+    </message>
+    <message>
+        <source>On target</source>
+        <extracomment>On a tile: the value is as the training program asks</extracomment>
+        <translation>Tikslas pasiektas</translation>
+    </message>
+    <message>
+        <source>%1 more</source>
+        <extracomment>On a tile: how much is missing to the target of the training program, &quot;29 W more&quot;, and how much is too much, &quot;29 W less&quot;</extracomment>
+        <translation>dar %1</translation>
+    </message>
+    <message>
+        <source>%1 less</source>
+        <translation>%1 mažiau</translation>
+    </message>
+    <message>
+        <source>More</source>
+        <extracomment>On a tile: the label over how much is missing to the target of the training program (&quot;29 W&quot;) or too much</extracomment>
+        <translation>Dar</translation>
+    </message>
+    <message>
+        <source>Less</source>
+        <translation>Mažiau</translation>
+    </message>
+    <message>
+        <source>%1 m</source>
+        <extracomment>A distance in metres on the Track Lap tile</extracomment>
+        <translation>%1 m</translation>
+    </message>
+    <message>
+        <source>Lap %1</source>
+        <extracomment>Small line of the Track Lap tile: the number of the lap of the running track</extracomment>
+        <translation>Ratas %1</translation>
     </message>
     <message>
         <source>3s avg</source>
@@ -11599,6 +11692,18 @@ Numatyta: A = -0.96, B = 1.33</translation>
         <translation>Plytelių parinktys</translation>
     </message>
     <message>
+        <source>Track Lap</source>
+        <translation>Tako ratas</translation>
+    </message>
+    <message>
+        <source>The distance as laps of a running track: the place on the track, the number and the time of the lap. The laps of the saved workout do not change.</source>
+        <translation>Atstumas stadiono tako ratais: vieta take, rato numeris ir laikas. Įrašytos treniruotės ratai nesikeičia.</translation>
+    </message>
+    <message>
+        <source>Track length (m):</source>
+        <translation>Tako ilgis (m):</translation>
+    </message>
+    <message>
         <source>Steering Big Buttons</source>
         <translation>Dideli vairavimo mygtukai</translation>
     </message>
@@ -11805,6 +11910,14 @@ Numatyta: A = -0.96, B = 1.33</translation>
     <message>
         <source>Power zone presets allow quick access to specific training zones with customizable labels and values.</source>
         <translation>Iš anksto nustatytos galios zonos leidžia greitai pasiekti konkrečias treniruočių zonas su pasirinktinėmis etiketėmis ir reikšmėmis.</translation>
+    </message>
+    <message>
+        <source>Heart Zones</source>
+        <translation>Pulso zonos</translation>
+    </message>
+    <message>
+        <source>The time in each of the heart rate zones on one tile, with the zone of now and the time in zone 2 and higher.</source>
+        <translation>Laikas kiekvienoje pulso zonoje vienoje plytelėje, su dabartine zona ir laiku 2 ir aukštesnėse zonose.</translation>
     </message>
     <message>
         <source>Heart Rate Time in Zone 1+</source>

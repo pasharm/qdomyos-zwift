@@ -125,6 +125,26 @@
         <translation>Ø und MAX anzeigen</translation>
     </message>
     <message>
+        <source>Show if the workout target is met</source>
+        <translation>Anzeigen, ob das Trainingsziel erreicht ist</translation>
+    </message>
+    <message>
+        <source>Track length</source>
+        <translation>Bahnlänge</translation>
+    </message>
+    <message>
+        <source>%1 m</source>
+        <translation>%1 m</translation>
+    </message>
+    <message>
+        <source>%1 km</source>
+        <translation>%1 km</translation>
+    </message>
+    <message>
+        <source>Other</source>
+        <translation>Andere</translation>
+    </message>
+    <message>
         <source>Cassette</source>
         <translation>Kassette</translation>
     </message>
@@ -2339,6 +2359,24 @@ Möchten Sie die QZ-Einstellungen aktualisieren?</translation>
     </message>
 </context>
 <context>
+    <name>TrackTile</name>
+    <message>
+        <source>Lap %1</source>
+        <extracomment>Track Lap tile: the number of the lap of the running track</extracomment>
+        <translation>Runde %1</translation>
+    </message>
+    <message>
+        <source>%1 this lap</source>
+        <extracomment>Track Lap tile: the time since the start of this lap, &quot;1:29 this lap&quot;</extracomment>
+        <translation>%1 diese Runde</translation>
+    </message>
+    <message>
+        <source>%1 last lap</source>
+        <extracomment>Track Lap tile: the time of the lap before this one, &quot;2:17 last lap&quot;</extracomment>
+        <translation>%1 letzte Runde</translation>
+    </message>
+</context>
+<context>
     <name>TrainingProgramsList</name>
     <message>
         <source>Delete workout?</source>
@@ -4529,6 +4567,14 @@ Beim ersten Start kann dies einen Moment dauern.</translation>
     </message>
 </context>
 <context>
+    <name>ZonesTile</name>
+    <message>
+        <source>Zone %1 and higher: %2</source>
+        <extracomment>Heart Zones tile: the time in the heart rate zone 2 and in the zones above it</extracomment>
+        <translation>Zone %1 und höher: %2</translation>
+    </message>
+</context>
+<context>
     <name>charts</name>
     <message>
         <source>Charts</source>
@@ -4907,6 +4953,16 @@ Beim ersten Start kann dies einen Moment dauern.</translation>
         <translation>Rundenzeit</translation>
     </message>
     <message>
+        <source>Track Lap</source>
+        <extracomment>Tile title: the place on a running track, the number and the time of its lap</extracomment>
+        <translation>Bahnrunde</translation>
+    </message>
+    <message>
+        <source>Heart Zones</source>
+        <extracomment>Tile title: the time in each of the heart rate zones</extracomment>
+        <translation>Pulszonen</translation>
+    </message>
+    <message>
         <source>Time to Next</source>
         <translation>Bis zum nächsten</translation>
     </message>
@@ -5160,6 +5216,43 @@ Beim ersten Start kann dies einen Moment dauern.</translation>
     <message>
         <source>N/A</source>
         <translation>k. A.</translation>
+    </message>
+    <message>
+        <source>Target</source>
+        <translation>Ziel</translation>
+    </message>
+    <message>
+        <source>On target</source>
+        <extracomment>On a tile: the value is as the training program asks</extracomment>
+        <translation>Im Ziel</translation>
+    </message>
+    <message>
+        <source>%1 more</source>
+        <extracomment>On a tile: how much is missing to the target of the training program, &quot;29 W more&quot;, and how much is too much, &quot;29 W less&quot;</extracomment>
+        <translation>%1 mehr</translation>
+    </message>
+    <message>
+        <source>%1 less</source>
+        <translation>%1 weniger</translation>
+    </message>
+    <message>
+        <source>More</source>
+        <extracomment>On a tile: the label over how much is missing to the target of the training program (&quot;29 W&quot;) or too much</extracomment>
+        <translation>Mehr</translation>
+    </message>
+    <message>
+        <source>Less</source>
+        <translation>Weniger</translation>
+    </message>
+    <message>
+        <source>%1 m</source>
+        <extracomment>A distance in metres on the Track Lap tile</extracomment>
+        <translation>%1 m</translation>
+    </message>
+    <message>
+        <source>Lap %1</source>
+        <extracomment>Small line of the Track Lap tile: the number of the lap of the running track</extracomment>
+        <translation>Runde %1</translation>
     </message>
     <message>
         <source>3s avg</source>
@@ -11482,6 +11575,18 @@ Standard: A = -0.96, B = 1.33</translation>
         <translation>Kacheloptionen</translation>
     </message>
     <message>
+        <source>Track Lap</source>
+        <translation>Bahnrunde</translation>
+    </message>
+    <message>
+        <source>The distance as laps of a running track: the place on the track, the number and the time of the lap. The laps of the saved workout do not change.</source>
+        <translation>Die Distanz als Runden auf einer Laufbahn: die Position auf der Bahn, Nummer und Zeit der Runde. Die Runden des gespeicherten Trainings ändern sich nicht.</translation>
+    </message>
+    <message>
+        <source>Track length (m):</source>
+        <translation>Bahnlänge (m):</translation>
+    </message>
+    <message>
         <source>Weight loss</source>
         <translation>Gewichtsverlust</translation>
     </message>
@@ -11906,6 +12011,14 @@ Standard: A = -0.96, B = 1.33</translation>
     <message>
         <source>Power zone presets allow quick access to specific training zones with customizable labels and values.</source>
         <translation>Power-Zonen-Voreinstellungen ermöglichen den schnellen Zugriff auf spezifische Trainingszonen mit anpassbaren Bezeichnungen und Werten.</translation>
+    </message>
+    <message>
+        <source>Heart Zones</source>
+        <translation>Pulszonen</translation>
+    </message>
+    <message>
+        <source>The time in each of the heart rate zones on one tile, with the zone of now and the time in zone 2 and higher.</source>
+        <translation>Die Zeit in jeder Herzfrequenzzone auf einer Kachel, mit der aktuellen Zone und der Zeit in Zone 2 und höher.</translation>
     </message>
     <message>
         <source>Heart Rate Time in Zone 1+</source>

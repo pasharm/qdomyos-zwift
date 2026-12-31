@@ -125,6 +125,26 @@
         <translation>แสดงเฉลี่ยและ​สูงสุด</translation>
     </message>
     <message>
+        <source>Show if the workout target is met</source>
+        <translation>แสดงว่าทำได้ตามเป้าหมายการออกกำลังกายหรือไม่</translation>
+    </message>
+    <message>
+        <source>Track length</source>
+        <translation>ความยาวลู่</translation>
+    </message>
+    <message>
+        <source>%1 m</source>
+        <translation>%1 ม.</translation>
+    </message>
+    <message>
+        <source>%1 km</source>
+        <translation>%1 กม.</translation>
+    </message>
+    <message>
+        <source>Other</source>
+        <translation>อื่นๆ</translation>
+    </message>
+    <message>
         <source>Cassette</source>
         <translation>เฟืองหลัง</translation>
     </message>
@@ -2323,6 +2343,24 @@ Do you want to update QZ settings?</source>
     </message>
 </context>
 <context>
+    <name>TrackTile</name>
+    <message>
+        <source>Lap %1</source>
+        <extracomment>Track Lap tile: the number of the lap of the running track</extracomment>
+        <translation>รอบ %1</translation>
+    </message>
+    <message>
+        <source>%1 this lap</source>
+        <extracomment>Track Lap tile: the time since the start of this lap, &quot;1:29 this lap&quot;</extracomment>
+        <translation>%1 รอบนี้</translation>
+    </message>
+    <message>
+        <source>%1 last lap</source>
+        <extracomment>Track Lap tile: the time of the lap before this one, &quot;2:17 last lap&quot;</extracomment>
+        <translation>%1 รอบที่แล้ว</translation>
+    </message>
+</context>
+<context>
     <name>TrainingProgramsList</name>
     <message>
         <source>Delete workout?</source>
@@ -4499,6 +4537,14 @@ The following questions will customize QZ for your equipment and goals.</source>
     </message>
 </context>
 <context>
+    <name>ZonesTile</name>
+    <message>
+        <source>Zone %1 and higher: %2</source>
+        <extracomment>Heart Zones tile: the time in the heart rate zone 2 and in the zones above it</extracomment>
+        <translation>โซน %1 ขึ้นไป: %2</translation>
+    </message>
+</context>
+<context>
     <name>charts</name>
     <message>
         <source>Charts</source>
@@ -4869,6 +4915,16 @@ The following questions will customize QZ for your equipment and goals.</source>
         <translation>เวลารอบ</translation>
     </message>
     <message>
+        <source>Track Lap</source>
+        <extracomment>Tile title: the place on a running track, the number and the time of its lap</extracomment>
+        <translation>รอบลู่วิ่ง</translation>
+    </message>
+    <message>
+        <source>Heart Zones</source>
+        <extracomment>Tile title: the time in each of the heart rate zones</extracomment>
+        <translation>โซนหัวใจ</translation>
+    </message>
+    <message>
         <source>Time to Next</source>
         <translation>ถึงช่วงถัดไป</translation>
     </message>
@@ -5075,6 +5131,43 @@ The following questions will customize QZ for your equipment and goals.</source>
     <message>
         <source>N/A</source>
         <translation>ไม่มี</translation>
+    </message>
+    <message>
+        <source>Target</source>
+        <translation>เป้าหมาย</translation>
+    </message>
+    <message>
+        <source>On target</source>
+        <extracomment>On a tile: the value is as the training program asks</extracomment>
+        <translation>ตามเป้า</translation>
+    </message>
+    <message>
+        <source>%1 more</source>
+        <extracomment>On a tile: how much is missing to the target of the training program, &quot;29 W more&quot;, and how much is too much, &quot;29 W less&quot;</extracomment>
+        <translation>เพิ่มอีก %1</translation>
+    </message>
+    <message>
+        <source>%1 less</source>
+        <translation>ลดลง %1</translation>
+    </message>
+    <message>
+        <source>More</source>
+        <extracomment>On a tile: the label over how much is missing to the target of the training program (&quot;29 W&quot;) or too much</extracomment>
+        <translation>เพิ่ม</translation>
+    </message>
+    <message>
+        <source>Less</source>
+        <translation>ลด</translation>
+    </message>
+    <message>
+        <source>%1 m</source>
+        <extracomment>A distance in metres on the Track Lap tile</extracomment>
+        <translation>%1 ม.</translation>
+    </message>
+    <message>
+        <source>Lap %1</source>
+        <extracomment>Small line of the Track Lap tile: the number of the lap of the running track</extracomment>
+        <translation>รอบ %1</translation>
     </message>
     <message>
         <source>, speed </source>
@@ -11761,6 +11854,14 @@ Default: A = -0.96, B = 1.33</source>
         <translation>โซนกำลังที่ตั้งไว้​ช่วยให้เข้าถึงโซน​การฝึกที่ต้องการได้​อย่างรวดเร็ว โดยกำหนด​ป้ายกำกับและค่าได้​เอง</translation>
     </message>
     <message>
+        <source>Heart Zones</source>
+        <translation>โซนหัวใจ</translation>
+    </message>
+    <message>
+        <source>The time in each of the heart rate zones on one tile, with the zone of now and the time in zone 2 and higher.</source>
+        <translation>เวลาในแต่ละโซนอัตราการเต้นของหัวใจในไทล์เดียว พร้อมโซนปัจจุบันและเวลาในโซน 2 ขึ้นไป</translation>
+    </message>
+    <message>
         <source>Heart Rate Time in Zone 1+</source>
         <translation>เวลาในโซนชีพจร 1+</translation>
     </message>
@@ -11915,6 +12016,18 @@ Default: A = -0.96, B = 1.33</source>
     <message>
         <source>Tiles Options</source>
         <translation>ตัวเลือกไทล์</translation>
+    </message>
+    <message>
+        <source>Track Lap</source>
+        <translation>รอบลู่วิ่ง</translation>
+    </message>
+    <message>
+        <source>The distance as laps of a running track: the place on the track, the number and the time of the lap. The laps of the saved workout do not change.</source>
+        <translation>ระยะทางเป็นรอบของลู่วิ่งสนาม: ตำแหน่งบนลู่ หมายเลขและเวลาของรอบ รอบในการออกกำลังกายที่บันทึกไว้จะไม่เปลี่ยน</translation>
+    </message>
+    <message>
+        <source>Track length (m):</source>
+        <translation>ความยาวลู่ (ม.):</translation>
     </message>
     <message>
         <source>Black screen</source>

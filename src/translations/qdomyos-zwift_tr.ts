@@ -125,6 +125,26 @@
         <translation>Ort. ve maks. göster</translation>
     </message>
     <message>
+        <source>Show if the workout target is met</source>
+        <translation>Antrenman hedefinin tutup tutmadığını göster</translation>
+    </message>
+    <message>
+        <source>Track length</source>
+        <translation>Pist uzunluğu</translation>
+    </message>
+    <message>
+        <source>%1 m</source>
+        <translation>%1 m</translation>
+    </message>
+    <message>
+        <source>%1 km</source>
+        <translation>%1 km</translation>
+    </message>
+    <message>
+        <source>Other</source>
+        <translation>Diğer</translation>
+    </message>
+    <message>
         <source>Cassette</source>
         <translation>Kaset</translation>
     </message>
@@ -2339,6 +2359,24 @@ QZ ayarları güncellensin mi?</translation>
     </message>
 </context>
 <context>
+    <name>TrackTile</name>
+    <message>
+        <source>Lap %1</source>
+        <extracomment>Track Lap tile: the number of the lap of the running track</extracomment>
+        <translation>Tur %1</translation>
+    </message>
+    <message>
+        <source>%1 this lap</source>
+        <extracomment>Track Lap tile: the time since the start of this lap, &quot;1:29 this lap&quot;</extracomment>
+        <translation>%1 bu tur</translation>
+    </message>
+    <message>
+        <source>%1 last lap</source>
+        <extracomment>Track Lap tile: the time of the lap before this one, &quot;2:17 last lap&quot;</extracomment>
+        <translation>%1 önceki tur</translation>
+    </message>
+</context>
+<context>
     <name>TrainingProgramsList</name>
     <message>
         <source>Delete workout?</source>
@@ -4529,6 +4567,14 @@ This may take a few moments on first startup.</source>
     </message>
 </context>
 <context>
+    <name>ZonesTile</name>
+    <message>
+        <source>Zone %1 and higher: %2</source>
+        <extracomment>Heart Zones tile: the time in the heart rate zone 2 and in the zones above it</extracomment>
+        <translation>Bölge %1 ve üstü: %2</translation>
+    </message>
+</context>
+<context>
     <name>charts</name>
     <message>
         <source>Charts</source>
@@ -4899,6 +4945,16 @@ This may take a few moments on first startup.</source>
         <translation>Tur süresi</translation>
     </message>
     <message>
+        <source>Track Lap</source>
+        <extracomment>Tile title: the place on a running track, the number and the time of its lap</extracomment>
+        <translation>Pist Turu</translation>
+    </message>
+    <message>
+        <source>Heart Zones</source>
+        <extracomment>Tile title: the time in each of the heart rate zones</extracomment>
+        <translation>Nabız Bölgeleri</translation>
+    </message>
+    <message>
         <source>Time to Next</source>
         <translation>Sonrakine kalan</translation>
     </message>
@@ -5108,6 +5164,43 @@ This may take a few moments on first startup.</source>
     <message>
         <source>N/A</source>
         <translation>Yok</translation>
+    </message>
+    <message>
+        <source>Target</source>
+        <translation>Hedef</translation>
+    </message>
+    <message>
+        <source>On target</source>
+        <extracomment>On a tile: the value is as the training program asks</extracomment>
+        <translation>Hedefte</translation>
+    </message>
+    <message>
+        <source>%1 more</source>
+        <extracomment>On a tile: how much is missing to the target of the training program, &quot;29 W more&quot;, and how much is too much, &quot;29 W less&quot;</extracomment>
+        <translation>%1 daha</translation>
+    </message>
+    <message>
+        <source>%1 less</source>
+        <translation>%1 fazla</translation>
+    </message>
+    <message>
+        <source>More</source>
+        <extracomment>On a tile: the label over how much is missing to the target of the training program (&quot;29 W&quot;) or too much</extracomment>
+        <translation>Eksik</translation>
+    </message>
+    <message>
+        <source>Less</source>
+        <translation>Fazla</translation>
+    </message>
+    <message>
+        <source>%1 m</source>
+        <extracomment>A distance in metres on the Track Lap tile</extracomment>
+        <translation>%1 m</translation>
+    </message>
+    <message>
+        <source>Lap %1</source>
+        <extracomment>Small line of the Track Lap tile: the number of the lap of the running track</extracomment>
+        <translation>Tur %1</translation>
     </message>
     <message>
         <source>, speed </source>
@@ -11626,6 +11719,18 @@ Varsayılan: A = -0.96, B = 1.33</translation>
         <translation>Kutucuk seçenekleri</translation>
     </message>
     <message>
+        <source>Track Lap</source>
+        <translation>Pist Turu</translation>
+    </message>
+    <message>
+        <source>The distance as laps of a running track: the place on the track, the number and the time of the lap. The laps of the saved workout do not change.</source>
+        <translation>Mesafe koşu pisti turları olarak: pistteki yer, turun numarası ve süresi. Kaydedilen antrenmanın turları değişmez.</translation>
+    </message>
+    <message>
+        <source>Track length (m):</source>
+        <translation>Pist uzunluğu (m):</translation>
+    </message>
+    <message>
         <source>Remaining Time/Row</source>
         <extracomment>Tile title: time left in the current step (row) of the workout program, not rowing and not a lap.</extracomment>
         <translation>Kalan süre/satır</translation>
@@ -11850,6 +11955,14 @@ Varsayılan: A = -0.96, B = 1.33</translation>
     <message>
         <source>Power zone presets allow quick access to specific training zones with customizable labels and values.</source>
         <translation>Güç bölgesi ön ayarları, özelleştirilebilir etiket ve değerlerle belirli antrenman bölgelerine hızlı erişim sağlar.</translation>
+    </message>
+    <message>
+        <source>Heart Zones</source>
+        <translation>Nabız Bölgeleri</translation>
+    </message>
+    <message>
+        <source>The time in each of the heart rate zones on one tile, with the zone of now and the time in zone 2 and higher.</source>
+        <translation>Her nabız bölgesindeki süre tek bir kutucukta; şu anki bölge ile bölge 2 ve üstündeki süre de gösterilir.</translation>
     </message>
     <message>
         <source>Heart Rate Time in Zone 1+</source>

@@ -125,6 +125,26 @@
         <translation>Εμφάνιση ΜΕΣΗ και ΜΕΓ.</translation>
     </message>
     <message>
+        <source>Show if the workout target is met</source>
+        <translation>Εμφάνιση αν επιτυγχάνεται ο στόχος της προπόνησης</translation>
+    </message>
+    <message>
+        <source>Track length</source>
+        <translation>Μήκος στίβου</translation>
+    </message>
+    <message>
+        <source>%1 m</source>
+        <translation>%1 μ.</translation>
+    </message>
+    <message>
+        <source>%1 km</source>
+        <translation>%1 χλμ.</translation>
+    </message>
+    <message>
+        <source>Other</source>
+        <translation>Άλλο</translation>
+    </message>
+    <message>
         <source>Cassette</source>
         <translation>Κασέτα</translation>
     </message>
@@ -2323,6 +2343,24 @@ Do you want to update QZ settings?</source>
     </message>
 </context>
 <context>
+    <name>TrackTile</name>
+    <message>
+        <source>Lap %1</source>
+        <extracomment>Track Lap tile: the number of the lap of the running track</extracomment>
+        <translation>Γύρος %1</translation>
+    </message>
+    <message>
+        <source>%1 this lap</source>
+        <extracomment>Track Lap tile: the time since the start of this lap, &quot;1:29 this lap&quot;</extracomment>
+        <translation>%1 αυτός ο γύρος</translation>
+    </message>
+    <message>
+        <source>%1 last lap</source>
+        <extracomment>Track Lap tile: the time of the lap before this one, &quot;2:17 last lap&quot;</extracomment>
+        <translation>%1 προηγούμενος γύρος</translation>
+    </message>
+</context>
+<context>
     <name>TrainingProgramsList</name>
     <message>
         <source>Delete workout?</source>
@@ -4499,6 +4537,14 @@ The following questions will customize QZ for your equipment and goals.</source>
     </message>
 </context>
 <context>
+    <name>ZonesTile</name>
+    <message>
+        <source>Zone %1 and higher: %2</source>
+        <extracomment>Heart Zones tile: the time in the heart rate zone 2 and in the zones above it</extracomment>
+        <translation>Ζώνη %1 και πάνω: %2</translation>
+    </message>
+</context>
+<context>
     <name>charts</name>
     <message>
         <source>Charts</source>
@@ -4869,6 +4915,16 @@ The following questions will customize QZ for your equipment and goals.</source>
         <translation>Χρόνος γύρου</translation>
     </message>
     <message>
+        <source>Track Lap</source>
+        <extracomment>Tile title: the place on a running track, the number and the time of its lap</extracomment>
+        <translation>Γύρος στίβου</translation>
+    </message>
+    <message>
+        <source>Heart Zones</source>
+        <extracomment>Tile title: the time in each of the heart rate zones</extracomment>
+        <translation>Ζώνες παλμών</translation>
+    </message>
+    <message>
         <source>Time to Next</source>
         <translation>Έως το επόμενο</translation>
     </message>
@@ -5075,6 +5131,43 @@ The following questions will customize QZ for your equipment and goals.</source>
     <message>
         <source>N/A</source>
         <translation>Μ/Δ</translation>
+    </message>
+    <message>
+        <source>Target</source>
+        <translation>Στόχος</translation>
+    </message>
+    <message>
+        <source>On target</source>
+        <extracomment>On a tile: the value is as the training program asks</extracomment>
+        <translation>Εντός στόχου</translation>
+    </message>
+    <message>
+        <source>%1 more</source>
+        <extracomment>On a tile: how much is missing to the target of the training program, &quot;29 W more&quot;, and how much is too much, &quot;29 W less&quot;</extracomment>
+        <translation>%1 παραπάνω</translation>
+    </message>
+    <message>
+        <source>%1 less</source>
+        <translation>%1 λιγότερο</translation>
+    </message>
+    <message>
+        <source>More</source>
+        <extracomment>On a tile: the label over how much is missing to the target of the training program (&quot;29 W&quot;) or too much</extracomment>
+        <translation>Παραπάνω</translation>
+    </message>
+    <message>
+        <source>Less</source>
+        <translation>Λιγότερο</translation>
+    </message>
+    <message>
+        <source>%1 m</source>
+        <extracomment>A distance in metres on the Track Lap tile</extracomment>
+        <translation>%1 μ.</translation>
+    </message>
+    <message>
+        <source>Lap %1</source>
+        <extracomment>Small line of the Track Lap tile: the number of the lap of the running track</extracomment>
+        <translation>Γύρος %1</translation>
     </message>
     <message>
         <source>, speed </source>
@@ -11761,6 +11854,14 @@ Default: A = -0.96, B = 1.33</source>
         <translation>Οι προκαθορισμένες ζώνες ισχύος δίνουν γρήγορη πρόσβαση σε συγκεκριμένες ζώνες προπόνησης, με προσαρμόσιμες ετικέτες και τιμές.</translation>
     </message>
     <message>
+        <source>Heart Zones</source>
+        <translation>Ζώνες παλμών</translation>
+    </message>
+    <message>
+        <source>The time in each of the heart rate zones on one tile, with the zone of now and the time in zone 2 and higher.</source>
+        <translation>Ο χρόνος σε κάθε ζώνη καρδιακών παλμών σε ένα πλακίδιο, με την τρέχουσα ζώνη και τον χρόνο στη ζώνη 2 και πάνω.</translation>
+    </message>
+    <message>
         <source>Heart Rate Time in Zone 1+</source>
         <translation>Χρόνος στη ζώνη παλμών 1+</translation>
     </message>
@@ -11915,6 +12016,18 @@ Default: A = -0.96, B = 1.33</source>
     <message>
         <source>Tiles Options</source>
         <translation>Επιλογές πλακιδίων</translation>
+    </message>
+    <message>
+        <source>Track Lap</source>
+        <translation>Γύρος στίβου</translation>
+    </message>
+    <message>
+        <source>The distance as laps of a running track: the place on the track, the number and the time of the lap. The laps of the saved workout do not change.</source>
+        <translation>Η απόσταση ως γύροι σε στίβο: η θέση στον στίβο, ο αριθμός και ο χρόνος του γύρου. Οι γύροι της αποθηκευμένης προπόνησης δεν αλλάζουν.</translation>
+    </message>
+    <message>
+        <source>Track length (m):</source>
+        <translation>Μήκος στίβου (μ.):</translation>
     </message>
     <message>
         <source>Black screen</source>

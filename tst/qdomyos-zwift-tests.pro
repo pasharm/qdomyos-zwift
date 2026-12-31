@@ -65,6 +65,9 @@ SOURCES += \
         ToolTests/charttiletests.cpp \
         ToolTests/tilesizetests.cpp \
         ToolTests/gearsdrivetests.cpp \
+        ToolTests/tracklaptests.cpp \
+        ToolTests/targethinttests.cpp \
+        ToolTests/heartzonestiletests.cpp \
         ToolTests/workoutprofiletests.cpp \
         ToolTests/workoutprofiletiletests.cpp \
         ToolTests/currentsetuptests.cpp \

@@ -1241,6 +1241,76 @@ ScrollView {
         }
 
         AccordionCheckElement {
+            id: trackLapEnabledAccordion
+            title: qsTr("Track Lap")
+            linkedBoolSetting: "tile_track_lap_enabled"
+            settings: settingsTilesPane.settings
+            card: true
+            description: qsTr("The distance as laps of a running track: the place on the track, the number and the time of the lap. The laps of the saved workout do not change.")
+            accordionContent: ColumnLayout {
+                RowLayout {
+                    spacing: 10
+                    Label {
+                        id: labelTrackLapOrder
+                        text: qsTr("Order index:")
+                        wrapMode: window.ui.modern ? Text.WordWrap : window.labelWrap
+                        Layout.fillWidth: true
+                        horizontalAlignment: window.ui.modern ? Text.AlignLeft : Text.AlignRight
+                    }
+                    UiComboBox {
+                        id: trackLapOrderTextField
+                        Accessible.name: trackLapEnabledAccordion.title + ", " + labelTrackLapOrder.text + " " + displayText
+                        model: rootItem.tile_order
+                        savedText: settings.tile_track_lap_order
+                        Layout.fillHeight: false
+                        Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
+                        onActivated: {
+                            displayText = trackLapOrderTextField.currentValue
+                         }
+                    }
+                    UiButton {
+                        id: okTrackLapOrderButton
+                        text: qsTr("OK")
+                        enabled: trackLapOrderTextField.dirty
+                        Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
+                        onClicked: {settings.tile_track_lap_order = trackLapOrderTextField.displayText; toast.show(qsTr("Setting saved!")); }
+                    }
+                }
+                RowLayout {
+                    spacing: 10
+                    Label {
+                        id: labelTrackLapLength
+                        text: qsTr("Track length (m):")
+                        wrapMode: window.ui.modern ? Text.WordWrap : window.labelWrap
+                        Layout.fillWidth: true
+                        horizontalAlignment: window.ui.modern ? Text.AlignLeft : Text.AlignRight
+                    }
+                    SettingsNumberField {
+                        id: trackLapLengthTextField
+                        Accessible.name: trackLapEnabledAccordion.title + ", " + labelTrackLapLength.text + " " + text
+                        decimals: 0
+                        minimum: 50
+                        maximum: 10000
+                        savedText: settings.tile_track_lap_length
+                        horizontalAlignment: Text.AlignRight
+                        Layout.fillHeight: false
+                        Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
+                        inputMethodHints: Qt.ImhFormattedNumbersOnly
+                        onAccepted: if (valid) settings.tile_track_lap_length = value
+                        onActiveFocusChanged: if (focus) cursorPosition = text.length
+                    }
+                    UiButton {
+                        id: okTrackLapLengthButton
+                        text: qsTr("OK")
+                        enabled: trackLapLengthTextField.valid && trackLapLengthTextField.dirty
+                        Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
+                        onClicked: {settings.tile_track_lap_length = trackLapLengthTextField.value; toast.show(qsTr("Setting saved!")); }
+                    }
+                }
+            }
+        }
+
+        AccordionCheckElement {
             id: pelotonResistanceEnabledAccordion
             title: qsTr("Peloton Resistance")
             linkedBoolSetting: "tile_peloton_resistance_enabled"
@@ -5579,6 +5649,43 @@ ScrollView {
                         Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
                         onClicked: {settings.tile_preset_powerzone_7_color = presetPowerzone7ColorTextField.value; toast.show(qsTr("Setting saved!")); }
                     }
+                }
+            }
+        }
+
+        AccordionCheckElement {
+            id: hrZonesEnabledAccordion
+            title: qsTr("Heart Zones")
+            linkedBoolSetting: "tile_hr_zones_enabled"
+            settings: settingsTilesPane.settings
+            card: true
+            description: qsTr("The time in each of the heart rate zones on one tile, with the zone of now and the time in zone 2 and higher.")
+            accordionContent: RowLayout {
+                spacing: 10
+                Label {
+                    id: labelHrZonesOrder
+                    text: qsTr("Order index:")
+                    wrapMode: window.ui.modern ? Text.WordWrap : window.labelWrap
+                    Layout.fillWidth: true
+                    horizontalAlignment: window.ui.modern ? Text.AlignLeft : Text.AlignRight
+                }
+                UiComboBox {
+                    id: hrZonesOrderTextField
+                    Accessible.name: hrZonesEnabledAccordion.title + ", " + labelHrZonesOrder.text + " " + displayText
+                    model: rootItem.tile_order
+                    savedText: settings.tile_hr_zones_order
+                    Layout.fillHeight: false
+                    Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
+                    onActivated: {
+                        displayText = hrZonesOrderTextField.currentValue
+                     }
+                }
+                UiButton {
+                    id: okHrZonesOrderButton
+                    text: qsTr("OK")
+                    enabled: hrZonesOrderTextField.dirty
+                    Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
+                    onClicked: {settings.tile_hr_zones_order = hrZonesOrderTextField.displayText; toast.show(qsTr("Setting saved!")); }
                 }
             }
         }

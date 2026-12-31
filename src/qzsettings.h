@@ -3962,6 +3962,31 @@ class QZSettings {
     static const QString default_settings_machine;
 
     /**
+     * @brief The Track Lap tile: the distance as laps of a running track, tracklap.h. The length of the track is in metres
+     */
+    static const QString tile_track_lap_enabled;
+    static constexpr bool default_tile_track_lap_enabled = false;
+    static const QString tile_track_lap_order;
+    static constexpr int default_tile_track_lap_order = 97;
+    static const QString tile_track_lap_length;
+    static constexpr int default_tile_track_lap_length = 400;
+
+    /**
+     * @brief The Heart Zones tile: the time in each of the heart rate zones
+     */
+    static const QString tile_hr_zones_enabled;
+    static constexpr bool default_tile_hr_zones_enabled = false;
+    static const QString tile_hr_zones_order;
+    static constexpr int default_tile_hr_zones_order = 95;
+
+    /**
+     * @brief The tiles of the home page that show in the modern look whether the target of the training program is met:
+     * "watt,heart,cadence". Chosen in the edit mode of the home page, homeform::setTileTargetShown()
+     */
+    static const QString tile_targets;
+    static const QString default_tile_targets;
+
+    /**
      * @brief Write the QSettings values using the constants from this namespace.
      * @param showDefaults Optionally indicates if the default should be shown with the key.
      */

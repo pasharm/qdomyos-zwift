@@ -1468,7 +1468,8 @@ HomeForm {
                                 width: hiddenCard.width
                                 height: hiddenCard.height
                                 readonly property string metric: hiddenTile.tile ? hiddenTile.tile.chartMetric : ""
-                                sourceComponent: metric === "force_curve" ? hiddenForceCurve : metric === "nextrows" ? hiddenWorkout : hiddenPlainChart
+                                sourceComponent: metric === "force_curve" ? hiddenForceCurve : metric === "nextrows" ? hiddenWorkout
+                                                 : metric === "track" ? hiddenTrack : metric === "heart_zones" ? hiddenZones : hiddenPlainChart
                                 Component {
                                     id: hiddenPlainChart
                                     ChartTile {
@@ -1488,6 +1489,24 @@ HomeForm {
                                         badges: true
                                         sample: true
                                     }
+                                }
+                            }
+                            Component {
+                                id: hiddenZones
+                                ZonesTile {
+                                    tile: hiddenTile.tile
+                                    zoom: hiddenTile.zoom
+                                    badges: true
+                                    sample: true
+                                }
+                            }
+                            Component {
+                                id: hiddenTrack
+                                TrackTile {
+                                    tile: hiddenTile.tile
+                                    zoom: hiddenTile.zoom
+                                    badges: true
+                                    sample: true
                                 }
                             }
                             Component {
@@ -2295,14 +2314,23 @@ HomeForm {
             // VoiceOver accessibility support. The search on the heart rate tile is its own button (heartTap): a press
             // action here would make every tile clickable for Android, also the ones that do nothing on a tap
             Accessible.role: largeButton ? Accessible.Button : (writable ? Accessible.Pane : Accessible.StaticText)
-            // Next Rows with its chart (WorkoutTile): what the chart shows. Away from the page it is hidden and does not
-            // follow the program: the value then
+            // Next Rows with its chart (WorkoutTile), Track Lap (TrackTile) and Heart Zones (ZonesTile): what the picture shows.
+            // Away from the page it is hidden and does not follow the workout: the value then
             property Item workoutItem: null
             readonly property string workoutSpoken: workoutItem && workoutItem.visible ? workoutItem.spoken : ""
-            Accessible.name: name + (largeButton ? "" : (": " + (workoutSpoken !== "" ? workoutSpoken : value)))
-            readonly property bool averagesOff: tileAveragesOff(modelData)
-            readonly property string shownLine: tileSecondLine(modelData)
-            Accessible.description: largeButton ? largeButtonLabel : (shownLine !== "" ? shownLine : (writable ? qsTr("Adjustable. Current value: ") + value : qsTr("Current value: ") + value))
+            // TalkBack does not read the description of an element with a name: the target is in the name
+            Accessible.name: name + (largeButton ? "" : (": " + (workoutSpoken !== "" ? workoutSpoken : value))) + (hinted ? ", " + modelData.targetHint.spoken : "")
+            // Whether the target of the training program is met, in the place of AVG and MAX (the modern look)
+            readonly property bool hinted: window.ui.modern && tileRowsOf(modelData) >= 1 && modelData.targetHint.state !== undefined
+            readonly property bool targetMet: hinted && modelData.targetHint.state === "on"
+            readonly property var shownAverages: !hinted ? modelData.averages : {
+                averageLabel: modelData.targetHint.averageLabel, average: modelData.targetHint.average,
+                maximumLabel: modelData.targetHint.maximumLabel, maximum: modelData.targetHint.maximum,
+                zone: modelData.averages.zone || ""
+            }
+            readonly property bool averagesOff: !hinted && tileAveragesOff(modelData)
+            readonly property string shownLine: hinted ? modelData.targetHint.line : tileSecondLine(modelData)
+            Accessible.description: largeButton ? largeButtonLabel : (shownLine !== "" && !hinted ? shownLine : (writable ? qsTr("Adjustable. Current value: ") + value : qsTr("Current value: ") + value))
             Accessible.focusable: true
 
 
@@ -2397,6 +2425,32 @@ HomeForm {
                 Accessible.onPressAction: openPage()
             }
 
+            // Track Lap: the running track. The modern look only, the classic one shows the texts of the tile
+            Component {
+                id: trackTileComponent
+                TrackTile {
+                    tile: modelData
+                    zoom: settings.ui_zoom / 100
+                    badges: editMode
+                    wide: id1.cell.w > 1
+                    tall: id1.cell.h > 1
+                    Component.onCompleted: id1.workoutItem = this
+                }
+            }
+            // Heart Zones, the modern look only too
+            Component {
+                id: zonesTileComponent
+                ZonesTile {
+                    tile: modelData
+                    zoom: settings.ui_zoom / 100
+                    badges: editMode
+                    wide: id1.cell.w > 1
+                    tall: id1.cell.h > 1
+                    Component.onCompleted: id1.workoutItem = this
+                }
+            }
+            readonly property bool classicChart: chartMetric !== "" && chartMetric !== "track" && chartMetric !== "heart_zones"
+
             // The heart rate tile: a tap does what a tap on the Bluetooth icon does – with no machine yet it searches
             // for it (bluetoothSearchNow(), nothing with one connected), and it looks for the heart rate sensor
             // (homeform::reconnectHeartRateBelt()): the chosen one again or, with none chosen, one nearby to offer.
@@ -2485,11 +2539,11 @@ HomeForm {
                 readonly property bool geared: !charted && drive !== undefined && drive.ring !== undefined
                 readonly property real besideX: beside ? 0.45 * modernCard.width : 0
                 // AVG and MAX as numbers of their own; the others have a line of text
-                readonly property bool blocks: tall && !largeButton && !id1.averagesOff && averages !== undefined && averages.maximum !== undefined
+                readonly property bool blocks: tall && !largeButton && !id1.averagesOff && id1.shownAverages !== undefined && id1.shownAverages.maximum !== undefined
                 // Hidden AVG and MAX, no chart: the value takes their place and the zone goes to the corner (modernZone). Also
                 // before a machine gives the first ones, so that the value does not jump. In the edit mode the circles stop
                 // shrinking at 75 %: a smaller 1x1 tile keeps its line and its value
-                readonly property bool cornerZone: !modernTile.charted && (id1.averagesOff || !modelData.averagesShown && secondLine === "")
+                readonly property bool cornerZone: !modernTile.charted && !modelData.targetShown && (id1.averagesOff || !modelData.averagesShown && secondLine === "")
                                                    && (wide || tall || !editMode || zoom >= 0.75)
                 readonly property string line: cornerZone || narrow && id1.averagesOff ? "" : id1.shownLine
                 // the larger value; a 1x2 tile has the room anyway (narrowEnd), - and + stay where they are
@@ -2526,7 +2580,8 @@ HomeForm {
                     width: modernTile.width - 2 * modernTile.zoom
                     height: modernTile.height - 2 * modernTile.zoom
                     radius: 16 * modernTile.zoom
-                    fill: window.ui.surface
+                    // green on target; the colour of the zone stays that of the value
+                    fill: id1.targetMet ? Qt.tint(window.ui.surface, window.ui.alpha(window.ui.ok, 0.18)) : window.ui.surface
                     // the tile whose options are open
                     readonly property bool chosen: chartPanelTile !== null && modelData === chartPanelTile
                     stroke: chosen ? window.ui.accent : window.ui.alpha(window.ui.textMain, 0.06)
@@ -2641,7 +2696,7 @@ HomeForm {
                     width: modernCard.width
                     height: modernCard.height
                     sourceComponent: TileColumns {
-                        averages: modelData.averages
+                        averages: id1.shownAverages
                         zoom: modernTile.zoom
                         buttons: modernTile.buttonsBelow
                         badges: editMode
@@ -2689,7 +2744,7 @@ HomeForm {
                     width: modernTile.buttonsBelow ? modernTile.betweenWidth
                                                    : modernCard.width - (editMode ? 2 * 40 * modernTile.badgeScale : 20 * modernTile.zoom)
                     sourceComponent: TileAverages {
-                        averages: modelData.averages
+                        averages: id1.shownAverages
                         zoom: modernTile.zoom
                     }
                 }
@@ -2746,7 +2801,9 @@ HomeForm {
                     width: modernCard.width
                     height: modernCard.height
                     active: modernTile.charted
-                    sourceComponent: chartMetric === "force_curve" ? forceCurveTileComponent : chartMetric === "nextrows" ? workoutTileComponent : chartTileComponent
+                    sourceComponent: chartMetric === "force_curve" ? forceCurveTileComponent : chartMetric === "nextrows" ? workoutTileComponent
+                                     : chartMetric === "track" ? trackTileComponent
+                                     : chartMetric === "heart_zones" ? zonesTileComponent : chartTileComponent
                 }
 
                 // "Return to app" in the second line of T.Power(W) (empty) and T.Zone, as on the classic tile
@@ -3188,7 +3245,7 @@ HomeForm {
                 fontSizeMode: Text.Fit
                 minimumPointSize: 10
                 font.bold: true
-                visible: !largeButton && chartMetric === ""
+                visible: !largeButton && !id1.classicChart
 
                 // Ignore for VoiceOver - parent Item handles accessibility
                 Accessible.ignored: true
@@ -3211,7 +3268,7 @@ HomeForm {
                 minimumPointSize: 7
                 font.bold: false
                 // T.Zone: "Return to app" takes the place of its "min-max W %" line
-                visible: !largeButton && !targetPowerRelease.visible && chartMetric === ""
+                visible: !largeButton && !targetPowerRelease.visible && !id1.classicChart
 
                 // Ignore for VoiceOver - parent Item handles accessibility
                 Accessible.ignored: true
@@ -3220,7 +3277,7 @@ HomeForm {
                 id: classicChart
                 width: rect.width
                 height: rect.height
-                active: chartMetric !== ""
+                active: id1.classicChart
                 sourceComponent: chartMetric === "force_curve" ? forceCurveTileComponent : chartMetric === "nextrows" ? workoutTileComponent : chartTileComponent
             }
             // shown in the second line of T.Power(W) (empty) and T.Zone while the tile overrides the app's resistance
@@ -3955,6 +4012,7 @@ HomeForm {
                                                Math.max(160, chartPanel.parent.height - gridView.cardHeight(1) - 16))
             hasChart: tile !== null && rootItem.tileChartMetric(tile) !== ""
             isWorkout: tile !== null && rootItem.tileChartMetric(tile) === "nextrows"
+            isTrack: tile !== null && tile.chartMetric === "track"
             canBeHalf: tile !== null && tileCanBeHalf(tile)
             onSizeChosen: (columns, rows) => chooseTileSize(tile, columns, rows)
             onCloseRequested: closeChartPanel()

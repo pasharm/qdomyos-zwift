@@ -125,6 +125,26 @@
         <translation>평균 및 최대 표시</translation>
     </message>
     <message>
+        <source>Show if the workout target is met</source>
+        <translation>운동 목표 달성 여부 표시</translation>
+    </message>
+    <message>
+        <source>Track length</source>
+        <translation>트랙 길이</translation>
+    </message>
+    <message>
+        <source>%1 m</source>
+        <translation>%1 m</translation>
+    </message>
+    <message>
+        <source>%1 km</source>
+        <translation>%1 km</translation>
+    </message>
+    <message>
+        <source>Other</source>
+        <translation>기타</translation>
+    </message>
+    <message>
         <source>Cassette</source>
         <translation>카세트</translation>
     </message>
@@ -2339,6 +2359,24 @@ QZ 설정을 업데이트하시겠습니까?</translation>
     </message>
 </context>
 <context>
+    <name>TrackTile</name>
+    <message>
+        <source>Lap %1</source>
+        <extracomment>Track Lap tile: the number of the lap of the running track</extracomment>
+        <translation>랩 %1</translation>
+    </message>
+    <message>
+        <source>%1 this lap</source>
+        <extracomment>Track Lap tile: the time since the start of this lap, &quot;1:29 this lap&quot;</extracomment>
+        <translation>이번 랩 %1</translation>
+    </message>
+    <message>
+        <source>%1 last lap</source>
+        <extracomment>Track Lap tile: the time of the lap before this one, &quot;2:17 last lap&quot;</extracomment>
+        <translation>지난 랩 %1</translation>
+    </message>
+</context>
+<context>
     <name>TrainingProgramsList</name>
     <message>
         <source>Delete workout?</source>
@@ -4529,6 +4567,14 @@ This may take a few moments on first startup.</source>
     </message>
 </context>
 <context>
+    <name>ZonesTile</name>
+    <message>
+        <source>Zone %1 and higher: %2</source>
+        <extracomment>Heart Zones tile: the time in the heart rate zone 2 and in the zones above it</extracomment>
+        <translation>존 %1 이상: %2</translation>
+    </message>
+</context>
+<context>
     <name>charts</name>
     <message>
         <source>Charts</source>
@@ -4899,6 +4945,16 @@ This may take a few moments on first startup.</source>
         <translation>랩 경과 시간</translation>
     </message>
     <message>
+        <source>Track Lap</source>
+        <extracomment>Tile title: the place on a running track, the number and the time of its lap</extracomment>
+        <translation>트랙 랩</translation>
+    </message>
+    <message>
+        <source>Heart Zones</source>
+        <extracomment>Tile title: the time in each of the heart rate zones</extracomment>
+        <translation>심박 존</translation>
+    </message>
+    <message>
         <source>Time to Next</source>
         <translation>다음까지</translation>
     </message>
@@ -5105,6 +5161,43 @@ This may take a few moments on first startup.</source>
     <message>
         <source>N/A</source>
         <translation>없음</translation>
+    </message>
+    <message>
+        <source>Target</source>
+        <translation>목표</translation>
+    </message>
+    <message>
+        <source>On target</source>
+        <extracomment>On a tile: the value is as the training program asks</extracomment>
+        <translation>목표 달성</translation>
+    </message>
+    <message>
+        <source>%1 more</source>
+        <extracomment>On a tile: how much is missing to the target of the training program, &quot;29 W more&quot;, and how much is too much, &quot;29 W less&quot;</extracomment>
+        <translation>%1 더</translation>
+    </message>
+    <message>
+        <source>%1 less</source>
+        <translation>%1 초과</translation>
+    </message>
+    <message>
+        <source>More</source>
+        <extracomment>On a tile: the label over how much is missing to the target of the training program (&quot;29 W&quot;) or too much</extracomment>
+        <translation>더</translation>
+    </message>
+    <message>
+        <source>Less</source>
+        <translation>초과</translation>
+    </message>
+    <message>
+        <source>%1 m</source>
+        <extracomment>A distance in metres on the Track Lap tile</extracomment>
+        <translation>%1 m</translation>
+    </message>
+    <message>
+        <source>Lap %1</source>
+        <extracomment>Small line of the Track Lap tile: the number of the lap of the running track</extracomment>
+        <translation>랩 %1</translation>
     </message>
     <message>
         <source>, speed </source>
@@ -11623,6 +11716,18 @@ A와 B가 모두 0이면 QZ는 기본 공식 9.8 × 체중 × (경사도/100)을
         <translation>타일 옵션</translation>
     </message>
     <message>
+        <source>Track Lap</source>
+        <translation>트랙 랩</translation>
+    </message>
+    <message>
+        <source>The distance as laps of a running track: the place on the track, the number and the time of the lap. The laps of the saved workout do not change.</source>
+        <translation>거리를 러닝 트랙의 바퀴로 표시합니다. 트랙에서의 위치, 랩 번호와 시간을 보여 줍니다. 저장되는 운동의 랩은 바뀌지 않습니다.</translation>
+    </message>
+    <message>
+        <source>Track length (m):</source>
+        <translation>트랙 길이 (m):</translation>
+    </message>
+    <message>
         <source>Remaining Time/Row</source>
         <extracomment>Tile title: time left in the current step (row) of the workout program, not rowing and not a lap.</extracomment>
         <translation>남은 시간/행</translation>
@@ -11847,6 +11952,14 @@ A와 B가 모두 0이면 QZ는 기본 공식 9.8 × 체중 × (경사도/100)을
     <message>
         <source>Power zone presets allow quick access to specific training zones with customizable labels and values.</source>
         <translation>파워 존 프리셋으로 레이블과 값을 직접 정한 훈련 존을 빠르게 선택할 수 있습니다.</translation>
+    </message>
+    <message>
+        <source>Heart Zones</source>
+        <translation>심박 존</translation>
+    </message>
+    <message>
+        <source>The time in each of the heart rate zones on one tile, with the zone of now and the time in zone 2 and higher.</source>
+        <translation>각 심박 존의 시간을 타일 하나에 표시합니다. 현재 존과 존 2 이상의 시간도 함께 보여 줍니다.</translation>
     </message>
     <message>
         <source>Heart Rate Time in Zone 1+</source>

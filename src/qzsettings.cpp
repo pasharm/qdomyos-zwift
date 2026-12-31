@@ -1518,6 +1518,13 @@ const QString QZSettings::tile_force_curve_peak = QStringLiteral("tile_force_cur
 const QString QZSettings::tile_gears_drawing = QStringLiteral("tile_gears_drawing");
 const QString QZSettings::default_tile_gears_drawing = QStringLiteral("cassette");
 const QString QZSettings::heart_rate_threshold = QStringLiteral("heart_rate_threshold");
+const QString QZSettings::tile_track_lap_enabled = QStringLiteral("tile_track_lap_enabled");
+const QString QZSettings::tile_track_lap_order = QStringLiteral("tile_track_lap_order");
+const QString QZSettings::tile_track_lap_length = QStringLiteral("tile_track_lap_length");
+const QString QZSettings::tile_hr_zones_enabled = QStringLiteral("tile_hr_zones_enabled");
+const QString QZSettings::tile_hr_zones_order = QStringLiteral("tile_hr_zones_order");
+const QString QZSettings::tile_targets = QStringLiteral("tile_targets");
+const QString QZSettings::default_tile_targets = QLatin1String("");
 
 QVariant allSettings[][2] = {
     {QZSettings::cryptoKeySettingsProfiles, QZSettings::default_cryptoKeySettingsProfiles},
@@ -2724,6 +2731,12 @@ QVariant allSettings[][2] = {
     {QZSettings::tile_gears_drawing, QZSettings::default_tile_gears_drawing},
     {QZSettings::heart_rate_threshold, QZSettings::default_heart_rate_threshold},
     {QZSettings::settings_machine, QZSettings::default_settings_machine},
+    {QZSettings::tile_track_lap_enabled, QZSettings::default_tile_track_lap_enabled},
+    {QZSettings::tile_track_lap_order, QZSettings::default_tile_track_lap_order},
+    {QZSettings::tile_track_lap_length, QZSettings::default_tile_track_lap_length},
+    {QZSettings::tile_hr_zones_enabled, QZSettings::default_tile_hr_zones_enabled},
+    {QZSettings::tile_hr_zones_order, QZSettings::default_tile_hr_zones_order},
+    {QZSettings::tile_targets, QZSettings::default_tile_targets},
 };
 
 // Keep the count in sync with the actual array entries when new settings are added.

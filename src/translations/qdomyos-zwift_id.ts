@@ -125,6 +125,26 @@
         <translation>Tampilkan rata2 dan maks.</translation>
     </message>
     <message>
+        <source>Show if the workout target is met</source>
+        <translation>Tampilkan apakah target latihan tercapai</translation>
+    </message>
+    <message>
+        <source>Track length</source>
+        <translation>Panjang lintasan</translation>
+    </message>
+    <message>
+        <source>%1 m</source>
+        <translation>%1 m</translation>
+    </message>
+    <message>
+        <source>%1 km</source>
+        <translation>%1 km</translation>
+    </message>
+    <message>
+        <source>Other</source>
+        <translation>Lainnya</translation>
+    </message>
+    <message>
         <source>Cassette</source>
         <translation>Kaset</translation>
     </message>
@@ -2323,6 +2343,24 @@ Perbarui pengaturan QZ?</translation>
     </message>
 </context>
 <context>
+    <name>TrackTile</name>
+    <message>
+        <source>Lap %1</source>
+        <extracomment>Track Lap tile: the number of the lap of the running track</extracomment>
+        <translation>Putaran %1</translation>
+    </message>
+    <message>
+        <source>%1 this lap</source>
+        <extracomment>Track Lap tile: the time since the start of this lap, &quot;1:29 this lap&quot;</extracomment>
+        <translation>%1 putaran ini</translation>
+    </message>
+    <message>
+        <source>%1 last lap</source>
+        <extracomment>Track Lap tile: the time of the lap before this one, &quot;2:17 last lap&quot;</extracomment>
+        <translation>%1 putaran lalu</translation>
+    </message>
+</context>
+<context>
     <name>TrainingProgramsList</name>
     <message>
         <source>Delete workout?</source>
@@ -4499,6 +4537,14 @@ Pertanyaan berikut akan menyesuaikan QZ dengan alat dan tujuan Anda.</translatio
     </message>
 </context>
 <context>
+    <name>ZonesTile</name>
+    <message>
+        <source>Zone %1 and higher: %2</source>
+        <extracomment>Heart Zones tile: the time in the heart rate zone 2 and in the zones above it</extracomment>
+        <translation>Zona %1 ke atas: %2</translation>
+    </message>
+</context>
+<context>
     <name>charts</name>
     <message>
         <source>Charts</source>
@@ -4869,6 +4915,16 @@ Pertanyaan berikut akan menyesuaikan QZ dengan alat dan tujuan Anda.</translatio
         <translation>Waktu lap</translation>
     </message>
     <message>
+        <source>Track Lap</source>
+        <extracomment>Tile title: the place on a running track, the number and the time of its lap</extracomment>
+        <translation>Putaran Lintasan</translation>
+    </message>
+    <message>
+        <source>Heart Zones</source>
+        <extracomment>Tile title: the time in each of the heart rate zones</extracomment>
+        <translation>Zona Detak Jantung</translation>
+    </message>
+    <message>
         <source>Time to Next</source>
         <translation>Hingga berikutnya</translation>
     </message>
@@ -5075,6 +5131,43 @@ Pertanyaan berikut akan menyesuaikan QZ dengan alat dan tujuan Anda.</translatio
     <message>
         <source>N/A</source>
         <translation>N/A</translation>
+    </message>
+    <message>
+        <source>Target</source>
+        <translation>Target</translation>
+    </message>
+    <message>
+        <source>On target</source>
+        <extracomment>On a tile: the value is as the training program asks</extracomment>
+        <translation>Sesuai target</translation>
+    </message>
+    <message>
+        <source>%1 more</source>
+        <extracomment>On a tile: how much is missing to the target of the training program, &quot;29 W more&quot;, and how much is too much, &quot;29 W less&quot;</extracomment>
+        <translation>tambah %1</translation>
+    </message>
+    <message>
+        <source>%1 less</source>
+        <translation>kurangi %1</translation>
+    </message>
+    <message>
+        <source>More</source>
+        <extracomment>On a tile: the label over how much is missing to the target of the training program (&quot;29 W&quot;) or too much</extracomment>
+        <translation>Tambah</translation>
+    </message>
+    <message>
+        <source>Less</source>
+        <translation>Kurangi</translation>
+    </message>
+    <message>
+        <source>%1 m</source>
+        <extracomment>A distance in metres on the Track Lap tile</extracomment>
+        <translation>%1 m</translation>
+    </message>
+    <message>
+        <source>Lap %1</source>
+        <extracomment>Small line of the Track Lap tile: the number of the lap of the running track</extracomment>
+        <translation>Putaran %1</translation>
     </message>
     <message>
         <source>, speed </source>
@@ -11761,6 +11854,14 @@ Bawaan: A = -0.96, B = 1.33</translation>
         <translation>Preset zona daya memberi akses cepat ke zona latihan tertentu dengan label dan nilai yang dapat diatur.</translation>
     </message>
     <message>
+        <source>Heart Zones</source>
+        <translation>Zona Detak Jantung</translation>
+    </message>
+    <message>
+        <source>The time in each of the heart rate zones on one tile, with the zone of now and the time in zone 2 and higher.</source>
+        <translation>Waktu di setiap zona detak jantung dalam satu petak, dengan zona saat ini serta waktu di zona 2 ke atas.</translation>
+    </message>
+    <message>
         <source>Heart Rate Time in Zone 1+</source>
         <translation>Waktu di zona detak jantung 1+</translation>
     </message>
@@ -11915,6 +12016,18 @@ Bawaan: A = -0.96, B = 1.33</translation>
     <message>
         <source>Tiles Options</source>
         <translation>Opsi ubin</translation>
+    </message>
+    <message>
+        <source>Track Lap</source>
+        <translation>Putaran Lintasan</translation>
+    </message>
+    <message>
+        <source>The distance as laps of a running track: the place on the track, the number and the time of the lap. The laps of the saved workout do not change.</source>
+        <translation>Jarak sebagai putaran lintasan lari: posisi di lintasan, nomor dan waktu putaran. Putaran pada latihan yang disimpan tidak berubah.</translation>
+    </message>
+    <message>
+        <source>Track length (m):</source>
+        <translation>Panjang lintasan (m):</translation>
     </message>
     <message>
         <source>Black screen</source>

@@ -21,6 +21,8 @@ Item {
     property bool hasChart: true
     // Next Rows: its chart is the training program, with one style and without the minutes
     property bool isWorkout: false
+    // Track Lap: it has the length of its track in the place of the style
+    property bool isTrack: false
     readonly property int tileColumns: tile ? Math.max(1, tile.cellColumns) : 1
     readonly property real tileRows: !tile ? 1 : half ? 0.5 : Math.max(1, tile.cellRows)
     // The tile may be half a row high, and it is: the icon and the value. Its chart, AVG and MAX stay stored for the larger
@@ -36,6 +38,8 @@ Item {
     // Two cells across, one down: the Gears tile has two drawings. Not with a table without teeth (wheelCircumference::gearsDrive)
     readonly property bool hasDrawings: tile !== null && tile.identificator === "gears" && twoCells && tileColumns === 2 && tileRows === 1
                                         && tile.drive.rings !== undefined
+    // The tile can show whether the target of the training program is met
+    readonly property bool hasTarget: tile !== null && rootItem.tileHasTarget(tile)
     signal closeRequested()
     signal sizeChosen(int columns, real rows)
 
@@ -160,6 +164,7 @@ Item {
             width: panel.width - 32
             // To the bottom of the last chips: they are 8 above the end of their touch area
             height: panel.forceCurve ? Math.max(sizes.y + sizes.height, curveLines.y + curveLines.height - 8)
+                                    : panel.isTrack ? Math.max(track.y + track.height, sizes.y + sizes.height)
                                     : !panel.hasChart ? sizes.y + sizes.height
                                     : Math.max(styles.y + styles.height, sizes.y + sizes.height, panel.isWorkout ? 0 : minutes.y + minutes.height - 8)
 
@@ -243,6 +248,26 @@ Item {
                     Accessible.onPressAction: { toggle(); clicked() }
                 }
                 UiSwitchDelegate {
+                    visible: panel.hasTarget
+                    enabled: !panel.half
+                    width: parent.width
+                    text: qsTr("Show if the workout target is met")
+                    font.pixelSize: window.ui.fontBody
+                    pageWrap: true
+                    leftPadding: 0
+                    rightPadding: 0
+                    checked: panel.tile !== null && panel.tile.targetShown
+                    onClicked: {
+                        if (enabled)
+                            rootItem.setTileTargetShown(panel.tile, checked)
+                        checked = Qt.binding(function() { return panel.tile !== null && panel.tile.targetShown })
+                    }
+                    Accessible.name: text
+                    Accessible.checkable: true
+                    Accessible.checked: checked
+                    Accessible.onPressAction: { toggle(); clicked() }
+                }
+                UiSwitchDelegate {
                     visible: panel.forceCurve
                     width: parent.width
                     text: qsTranslate("settings-tiles", "Show the numbers")
@@ -308,6 +333,81 @@ Item {
                             selected: panel.tile !== null && panel.tile.drawing === drawing
                             onChosen: rootItem.setGearsDrawing(drawing)
                         }
+                    }
+                }
+            }
+            Column {
+                id: track
+                visible: panel.isTrack
+                x: panel.twoColumns ? sizes.width + 24 : 0
+                y: panel.twoColumns ? sizes.y : sizes.y + sizes.height + 16
+                width: sizes.width
+                readonly property string caption: qsTr("Track length")
+                readonly property var lengths: [200, 400, 1000]
+                // "260 m": the texts of the chips
+                readonly property var names: [qsTr("%1 m").arg(200), qsTr("%1 m").arg(400), qsTr("%1 km").arg(1), qsTr("Other")]
+                property int length: 400
+                // Other was chosen, its length is still one of the chips
+                property bool other: false
+                readonly property int chosen: other || lengths.indexOf(length) < 0 ? 3 : lengths.indexOf(length)
+                function load() { if (panel.isTrack) length = rootItem.trackLap().length || 400 }
+                Component.onCompleted: load()
+                Connections {
+                    target: panel
+                    function onTileChanged() {
+                        track.other = false
+                        track.load()
+                    }
+                    function onIsTrackChanged() { track.load() }
+                }
+                Connections {
+                    target: rootItem
+                    function onTrackLapChanged() { track.load() }
+                }
+                Text {
+                    width: parent.width
+                    text: track.caption
+                    color: window.ui.textMuted
+                    font.pixelSize: window.ui.fontLabelLarge
+                    font.weight: Font.Medium
+                    wrapMode: Text.WordWrap
+                    Accessible.ignored: true
+                }
+                UiChips {
+                    width: parent.width + 8
+                    base: window.ui.surfaceHigh
+                    caption: track.caption
+                    values: track.names
+                    current: track.names[track.chosen]
+                    onChosen: (value) => {
+                        var i = track.names.indexOf(value)
+                        track.other = i === 3
+                        if (i < 3)
+                            rootItem.setTrackLength(track.lengths[i])
+                    }
+                }
+                UiSpinBox {
+                    id: lengthBox
+                    visible: track.chosen === 3
+                    from: 50
+                    to: 10000
+                    stepSize: 10
+                    value: track.length
+                    textFromValue: function(value) { return qsTr("%1 m").arg(value) }
+                    onValueModified: {
+                        rootItem.setTrackLength(value)
+                        // the press has taken the place of the binding
+                        value = Qt.binding(function() { return track.length })
+                    }
+                    Accessible.name: track.caption + ": " + displayText
+                    // TalkBack changes the value with increase() and decrease(), which do not emit valueModified
+                    Accessible.onIncreaseAction: {
+                        increase()
+                        valueModified()
+                    }
+                    Accessible.onDecreaseAction: {
+                        decrease()
+                        valueModified()
                     }
                 }
             }

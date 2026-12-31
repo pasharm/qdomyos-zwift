@@ -3331,6 +3331,12 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
             property string tile_gears_drawing: "cassette"
             property int heart_rate_threshold: 0
             property string settings_machine: ""
+            property bool tile_track_lap_enabled: false
+            property int tile_track_lap_order: 97
+            property int tile_track_lap_length: 400
+            property bool tile_hr_zones_enabled: false
+            property int tile_hr_zones_order: 95
+            property string tile_targets: ""
 
         }
 

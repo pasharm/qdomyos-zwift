@@ -694,6 +694,13 @@ void DataObject::setDrawing(const QString &drawing) {
     m_drawing = drawing;
     emit drawingChanged();
 }
+void DataObject::setTargetHint(bool shown, const QVariantMap &hint) {
+    if (m_targetShown == shown && m_targetHint == hint)
+        return;
+    m_targetShown = shown;
+    m_targetHint = hint;
+    emit targetHintChanged();
+}
 // "AVG: " of the second line as the label of the chart: "AVG"
 static QString statisticLabel(const QString &text) {
     QString label = text.trimmed();
@@ -894,6 +901,14 @@ homeform::homeform(QQmlApplicationEngine *engine, bluetooth *bl) {
     lapElapsed = new DataObject(QString(), QStringLiteral("icons/icons/clock.png"),
                                 QStringLiteral("0:00:00"), false, QStringLiteral("lapElapsed"), valueElapsedFontSize,
                                 labelFontSize);
+    heartZonesTile = new DataObject(QString(), QStringLiteral("icons/icons/heart_red.png"), QString(QChar(0x2013)), false,
+                                    QStringLiteral("hr_zones"), valueElapsedFontSize, labelFontSize);
+    // the tile always has its picture in the modern look (ZonesTile.qml)
+    heartZonesTile->setChart(QStringLiteral("heart_zones"), false, 0);
+    trackLapTile = new DataObject(QString(), QStringLiteral("icons/icons/odometer.png"), QString(QChar(0x2013)), false,
+                                  QStringLiteral("track_lap"), valueElapsedFontSize, labelFontSize);
+    // the tile always has its picture in the modern look (TrackTile.qml)
+    trackLapTile->setChart(QStringLiteral("track"), false, 0);
     remaningTimeTrainingProgramCurrentRow = new DataObject(
         QString(), QStringLiteral("icons/icons/clock.png"), QStringLiteral("0:00:00"), true,
         QStringLiteral("remainingtimetrainprogramrow"), valueElapsedFontSize, labelFontSize);
@@ -4883,6 +4898,10 @@ void homeform::setTileNames() {
     moving_time->setName(tr("Moving T."));
     datetime->setName(tr("Clock"));
     lapElapsed->setName(tr("Lap Elapsed"));
+    //: Tile title: the place on a running track, the number and the time of its lap
+    trackLapTile->setName(tr("Track Lap"));
+    //: Tile title: the time in each of the heart rate zones
+    heartZonesTile->setName(tr("Heart Zones"));
     remaningTimeTrainingProgramCurrentRow->setName(tr("Time to Next"));
     //: Tile title: the next steps (rows) of the loaded workout program, not a table row and not rowing.
     nextRows->setName(tr("Next Rows"));
@@ -5374,6 +5393,102 @@ void homeform::updateGearsDrawing() {
         gearsDrawing(settings.value(QZSettings::tile_gears_drawing, QZSettings::default_tile_gears_drawing).toString()));
 }
 
+bool homeform::tileHasTarget(QObject *tile) const { return tile == watt || tile == heart || tile == cadence; }
+
+void homeform::setTileTargetShown(QObject *tile, bool shown) {
+    const QString name = tileSizeName(tile);
+    if (name.isEmpty() || !tileHasTarget(tile))
+        return;
+    qDebug() << "setTileTargetShown" << name << shown;
+    QSettings settings;
+    const QString targets = settings.value(QZSettings::tile_targets, QZSettings::default_tile_targets).toString();
+    // the same list of names as tile_averages_hidden: a tile in it is on here
+    settings.setValue(QZSettings::tile_targets, tileAveragesHiddenWith(targets, name, !shown));
+    updateTargetHints();
+}
+
+QVariantMap homeform::targetHintMap(targethint::State state, double missing, const QString &unit, const QString &target) {
+    using targethint::State;
+    if (state == State::None)
+        return QVariantMap();
+    const QString amount = unit.arg(qMax(1, qRound(missing)));
+    const QString up = QStringLiteral("\u25b2 "), down = QStringLiteral("\u25bc ");
+    QVariantMap hint{{QStringLiteral("maximumLabel"), tr("Target")}, {QStringLiteral("maximum"), target}};
+    if (state == State::On) {
+        hint.insert(QStringLiteral("state"), QStringLiteral("on"));
+        // "On target · 265 W"
+        hint.insert(QStringLiteral("line"), tr("On target") + QStringLiteral(" \u00b7 ") + target);
+        hint.insert(QStringLiteral("spoken"), tr("On target") + QStringLiteral(", ") + target);
+        //: On a tile: the value is as the training program asks
+        hint.insert(QStringLiteral("averageLabel"), tr("On target"));
+        hint.insert(QStringLiteral("average"), QStringLiteral("\u2713"));
+        return hint;
+    }
+    const bool low = state == State::Low;
+    hint.insert(QStringLiteral("state"), low ? QStringLiteral("low") : QStringLiteral("high"));
+    //: On a tile: how much is missing to the target of the training program, "29 W more", and how much is too much, "29 W less"
+    const QString text = (low ? tr("%1 more") : tr("%1 less")).arg(amount);
+    hint.insert(QStringLiteral("line"), (low ? up : down) + text);
+    // a screen reader reads the triangle by its name
+    hint.insert(QStringLiteral("spoken"), text);
+    //: On a tile: the label over how much is missing to the target of the training program ("29 W") or too much
+    hint.insert(QStringLiteral("averageLabel"), low ? tr("More") : tr("Less"));
+    hint.insert(QStringLiteral("average"), (low ? up : down) + amount);
+    return hint;
+}
+
+void homeform::updateTargetHints() {
+    using namespace targethint;
+    QSettings settings;
+    const QString targets = settings.value(QZSettings::tile_targets, QZSettings::default_tile_targets).toString();
+    bluetoothdevice *device = bluetoothManager ? bluetoothManager->device() : nullptr;
+    // the target of the training program while it runs
+    trainrow row;
+    if (!targets.isEmpty() && device && !device->isPaused() && trainProgram && trainProgram->isStarted() && !trainProgram->rows.isEmpty())
+        row = trainProgram->currentRow();
+
+    const auto show = [&](DataObject *tile, Tracker &tracker, const Target &target, double value, const QString &unit,
+                          const QString &text) {
+        const bool shown = tileAveragesHidden(targets, tileSizeName(tile));
+        const Target asked = shown ? target : Target();
+        const State now = stateOf(asked, value);
+        // while another state waits the texts stay as they are
+        if (tracker.next(asked, value) == now)
+            tile->setTargetHint(shown, targetHintMap(now, missing(asked, value), unit, text));
+    };
+
+    // The unit of the cadence is in the name of its tile: rpm, spm or jpm, as the machine has it
+    const QString bpm = tr("%1 bpm"), w = tr("%1 W"), plain = QStringLiteral("%1");
+    // With the connection lost the last values stay: they say nothing about the target
+    show(watt, m_powerTarget, targethint::power(row.power), device && device->recordsPower() ? device->wattsMetricforUI() : NAN, w,
+         w.arg(row.power));
+
+    const double pulse = device && device->currentHeart().value() > 0 ? device->currentHeart().value() : NAN;
+    Target heartTarget;
+    QString heartText;
+    if (row.HRmin > 0 && row.HRmax > 0) {
+        heartTarget = range(row.HRmin, row.HRmax, 3);
+        heartText = bpm.arg(row.HRmin == row.HRmax ? QString::number(row.HRmin)
+                                                   : QString::number(row.HRmin) + QChar(0x2013) + QString::number(row.HRmax));
+    } else if (row.zoneHR > 0) {
+        // the limits and the colours of the heart rate tile; the last zone has no upper end
+        const QVariantList zones = chartZones(QStringLiteral("heart"));
+        const int zone = qMin<int>(row.zoneHR, zones.size());
+        const auto from = [&](int i) { return zones.value(i).toMap().value(QStringLiteral("from")).toDouble(); };
+        heartTarget.low = std::ceil(from(zone - 1));
+        heartTarget.high = zone < zones.size() ? std::ceil(from(zone)) - 1 : 1000;
+        heartText = QStringLiteral("Z%1").arg(zone);
+    }
+    show(heart, m_heartTarget, heartTarget, pulse, bpm, heartText);
+
+    const bool cadenceRange = row.lower_cadence > 0 && row.upper_cadence > row.lower_cadence;
+    show(cadence, m_cadenceTarget,
+         cadenceRange ? range(row.lower_cadence, row.upper_cadence, 5) : targethint::cadence(row.cadence),
+         device && device->recordsCadence() ? device->currentCadence().value() : NAN, plain,
+         cadenceRange ? QString::number(row.lower_cadence) + QChar(0x2013) + QString::number(row.upper_cadence)
+                      : QString::number(row.cadence));
+}
+
 double homeform::recordedTargetIncline(const QString &tileValue) {
     bool requested = false;
     const double incline = tileValue.toDouble(&requested);
@@ -5449,6 +5564,97 @@ homeform::NextStepTile homeform::nextStepTile(const trainrow &next, const trainr
     return {target.number, joinStepParts(target.label, end), target.text};
 }
 
+// 95 - "1:35", 3700 - "1:01:40"
+static QString clockText(int seconds) {
+    return QTime(0, 0, 0).addSecs(seconds).toString(seconds >= 3600 ? QStringLiteral("h:mm:ss") : QStringLiteral("m:ss"));
+}
+
+QVariantMap homeform::trackLapMap(const tracklap::Lap &lap, int length) {
+    // not the length itself a moment before the next lap
+    const int metres = qMin(static_cast<int>(lap.metres), length - 1);
+    return QVariantMap{{QStringLiteral("number"), lap.number},
+                       {QStringLiteral("metres"), metres},
+                       {QStringLiteral("part"), double(metres) / length},
+                       //: A distance in metres on the Track Lap tile
+                       {QStringLiteral("distance"), tr("%1 m").arg(metres)},
+                       {QStringLiteral("time"), clockText(lap.seconds)},
+                       {QStringLiteral("last"), lap.lastSeconds >= 0 ? clockText(lap.lastSeconds) : QString()},
+                       {QStringLiteral("length"), length}};
+}
+
+QVariantMap homeform::heartZoneTimes(const QList<int> &seconds, int now, const QStringList &colors) {
+    int total = 0;
+    for (int zone : seconds)
+        total += zone;
+    QVariantList zones;
+    for (int i = 0; i < seconds.size(); i++)
+        zones.append(QVariantMap{{QStringLiteral("name"), QStringLiteral("Z%1").arg(i + 1)},
+                                 {QStringLiteral("seconds"), seconds.at(i)},
+                                 {QStringLiteral("time"), clockText(seconds.at(i))},
+                                 {QStringLiteral("percent"), total > 0 ? qRound(100.0 * seconds.at(i) / total) : 0},
+                                 {QStringLiteral("color"), colors.value(i)}});
+    now = now <= seconds.size() ? qMax(0, now) : seconds.size();
+    return QVariantMap{{QStringLiteral("zones"), zones},
+                       {QStringLiteral("now"), now},
+                       {QStringLiteral("nowTime"), now > 0 ? clockText(seconds.at(now - 1)) : QString()},
+                       {QStringLiteral("total"), clockText(total)},
+                       {QStringLiteral("above"), clockText(total - seconds.value(0))}};
+}
+
+void homeform::updateHeartZoneTimes() {
+    QList<int> seconds{0, 0, 0, 0, 0};
+    int now = 0;
+    bluetoothdevice *device = bluetoothManager ? bluetoothManager->device() : nullptr;
+    // the machine was lost during the workout: its last times stay, as on the other tiles
+    if (!device && !m_heartZoneTimes.isEmpty())
+        return;
+    if (device) {
+        for (int i = 0; i < seconds.size(); i++)
+            seconds[i] = device->secondsForHeartZone(i);
+        // as setHeartZone() counts them
+        if (device->currentHeart().value() > 0)
+            now = qMax(1, static_cast<int>(device->currentHeartZone().value()));
+    }
+    QStringList colors;
+    for (const QVariant &zone : chartZones(QStringLiteral("heart")))
+        colors.append(zone.toMap().value(QStringLiteral("color")).toString());
+    const QVariantMap map = heartZoneTimes(seconds, now, colors);
+    const QString total = map.value(QStringLiteral("total")).toString();
+    now = map.value(QStringLiteral("now")).toInt();
+    heartZonesTile->setValue(now > 0 ? QStringLiteral("Z%1 ").arg(now) + map.value(QStringLiteral("nowTime")).toString() : total);
+    heartZonesTile->setSecondLine(QStringLiteral("Z2+ \u00b7 ") + map.value(QStringLiteral("above")).toString());
+    if (map == m_heartZoneTimes)
+        return;
+    m_heartZoneTimes = map;
+    emit heartZoneTimesChanged();
+}
+
+void homeform::updateTrackLap() {
+    QSettings settings;
+    const int length = qBound(tracklap::minimumLength,
+                              settings.value(QZSettings::tile_track_lap_length, QZSettings::default_tile_track_lap_length).toInt(),
+                              tracklap::maximumLength);
+    bluetoothdevice *device = bluetoothManager ? bluetoothManager->device() : nullptr;
+    // without the machine (it was lost during the workout) the lap stays as recorded
+    const int seconds = device ? QTime(0, 0, 0).secsTo(device->elapsedTime()) : Session.isEmpty() ? 0 : Session.last().elapsedTime;
+    const tracklap::Lap lap = tracklap::at(Session, seconds, length);
+    const QVariantMap map = trackLapMap(lap, length);
+    trackLapTile->setValue(map.value(QStringLiteral("distance")).toString());
+    //: Small line of the Track Lap tile: the number of the lap of the running track
+    trackLapTile->setSecondLine(tr("Lap %1").arg(lap.number) + QStringLiteral(" \u00b7 ") + map.value(QStringLiteral("time")).toString());
+    if (map == m_trackLap)
+        return;
+    m_trackLap = map;
+    emit trackLapChanged();
+}
+
+void homeform::setTrackLength(int metres) {
+    qDebug() << "setTrackLength" << metres;
+    QSettings settings;
+    settings.setValue(QZSettings::tile_track_lap_length, qBound(tracklap::minimumLength, metres, tracklap::maximumLength));
+    updateTrackLap();
+}
+
 QVariantMap homeform::workoutProfile(const QList<trainrow> &rows, const WorkoutPlace &place, double ftp, bool miles) {
     using workoutprofile::Metric;
     const Metric metric = workoutprofile::mainMetric(rows);
@@ -5457,9 +5663,6 @@ QVariantMap homeform::workoutProfile(const QList<trainrow> &rows, const WorkoutP
     if (current < 0)
         return QVariantMap();
 
-    const auto clock = [](int seconds) {
-        return QTime(0, 0, 0).addSecs(seconds).toString(seconds >= 3600 ? QStringLiteral("h:mm:ss") : QStringLiteral("m:ss"));
-    };
     // What the user has to do in a step: the zone of a power ("Z5", empty without zones) and the target in full
     const auto describe = [&](int i, int at) {
         const trainrow &row = rows.at(at);
@@ -5469,7 +5672,7 @@ QVariantMap homeform::workoutProfile(const QList<trainrow> &rows, const WorkoutP
         const bool timed = row.distance == -1 && !trainprogram::isBlockingTransitionRow(row);
         return QVariantMap{{QStringLiteral("zone"), power && ftp > 0 ? target.number : QString()},
                            {QStringLiteral("target"), power ? tr("%1 W").arg(row.power) : target.text},
-                           {QStringLiteral("end"), timed ? clock(steps.at(i).seconds) : stepEnd(row, miles)}};
+                           {QStringLiteral("end"), timed ? clockText(steps.at(i).seconds) : stepEnd(row, miles)}};
     };
 
     QVariantList blocks;
@@ -5520,8 +5723,8 @@ QVariantMap homeform::workoutProfile(const QList<trainrow> &rows, const WorkoutP
         {QStringLiteral("now"), describe(current, place.row)}, // of a ramp: the target of this second
         {QStringLiteral("next"), following},
         // the time to the next step, or what ends this one
-        {QStringLiteral("left"), ended ? stepEnd(rest, miles) : clock(remaining)},
-        {QStringLiteral("leftTotal"), known ? clock(leftTotal) : QString()},
+        {QStringLiteral("left"), ended ? stepEnd(rest, miles) : clockText(remaining)},
+        {QStringLiteral("leftTotal"), known ? clockText(leftTotal) : QString()},
         {QStringLiteral("metric"), metric == Metric::Power       ? QStringLiteral("watt")
                                    : metric == Metric::HeartRate ? QStringLiteral("heart")
                                    : metric == Metric::HeartZone ? QStringLiteral("heart_zone")
@@ -5860,6 +6063,18 @@ bool homeform::fillTiles(QList<QObject *> &list, bool all) {
                 settings.value(QZSettings::tile_lapelapsed_order, 18).toInt() == i) {
                 lapElapsed->setGridId(i);
                 addTile(list, lapElapsed, QZSettings::tile_lapelapsed_enabled, QZSettings::tile_lapelapsed_order);
+            }
+
+            if ((all || settings.value(QZSettings::tile_track_lap_enabled, QZSettings::default_tile_track_lap_enabled).toBool()) &&
+                settings.value(QZSettings::tile_track_lap_order, QZSettings::default_tile_track_lap_order).toInt() == i) {
+                trackLapTile->setGridId(i);
+                addTile(list, trackLapTile, QZSettings::tile_track_lap_enabled, QZSettings::tile_track_lap_order);
+            }
+
+            if ((all || settings.value(QZSettings::tile_hr_zones_enabled, QZSettings::default_tile_hr_zones_enabled).toBool()) &&
+                settings.value(QZSettings::tile_hr_zones_order, QZSettings::default_tile_hr_zones_order).toInt() == i) {
+                heartZonesTile->setGridId(i);
+                addTile(list, heartZonesTile, QZSettings::tile_hr_zones_enabled, QZSettings::tile_hr_zones_order);
             }
 
             if ((all || settings.value(QZSettings::tile_watt_kg_enabled, false).toBool()) &&
@@ -6304,6 +6519,18 @@ bool homeform::fillTiles(QList<QObject *> &list, bool all) {
                 settings.value(QZSettings::tile_lapelapsed_order, 18).toInt() == i) {
                 lapElapsed->setGridId(i);
                 addTile(list, lapElapsed, QZSettings::tile_lapelapsed_enabled, QZSettings::tile_lapelapsed_order);
+            }
+
+            if ((all || settings.value(QZSettings::tile_track_lap_enabled, QZSettings::default_tile_track_lap_enabled).toBool()) &&
+                settings.value(QZSettings::tile_track_lap_order, QZSettings::default_tile_track_lap_order).toInt() == i) {
+                trackLapTile->setGridId(i);
+                addTile(list, trackLapTile, QZSettings::tile_track_lap_enabled, QZSettings::tile_track_lap_order);
+            }
+
+            if ((all || settings.value(QZSettings::tile_hr_zones_enabled, QZSettings::default_tile_hr_zones_enabled).toBool()) &&
+                settings.value(QZSettings::tile_hr_zones_order, QZSettings::default_tile_hr_zones_order).toInt() == i) {
+                heartZonesTile->setGridId(i);
+                addTile(list, heartZonesTile, QZSettings::tile_hr_zones_enabled, QZSettings::tile_hr_zones_order);
             }
 
             if ((all || settings.value(QZSettings::tile_watt_kg_enabled, false).toBool()) &&
@@ -6775,6 +7002,18 @@ bool homeform::fillTiles(QList<QObject *> &list, bool all) {
                 settings.value(QZSettings::tile_lapelapsed_order, 18).toInt() == i) {
                 lapElapsed->setGridId(i);
                 addTile(list, lapElapsed, QZSettings::tile_lapelapsed_enabled, QZSettings::tile_lapelapsed_order);
+            }
+
+            if ((all || settings.value(QZSettings::tile_track_lap_enabled, QZSettings::default_tile_track_lap_enabled).toBool()) &&
+                settings.value(QZSettings::tile_track_lap_order, QZSettings::default_tile_track_lap_order).toInt() == i) {
+                trackLapTile->setGridId(i);
+                addTile(list, trackLapTile, QZSettings::tile_track_lap_enabled, QZSettings::tile_track_lap_order);
+            }
+
+            if ((all || settings.value(QZSettings::tile_hr_zones_enabled, QZSettings::default_tile_hr_zones_enabled).toBool()) &&
+                settings.value(QZSettings::tile_hr_zones_order, QZSettings::default_tile_hr_zones_order).toInt() == i) {
+                heartZonesTile->setGridId(i);
+                addTile(list, heartZonesTile, QZSettings::tile_hr_zones_enabled, QZSettings::tile_hr_zones_order);
             }
 
             if ((all || settings.value(QZSettings::tile_watt_kg_enabled, false).toBool()) &&
@@ -7296,6 +7535,18 @@ bool homeform::fillTiles(QList<QObject *> &list, bool all) {
                 addTile(list, lapElapsed, QZSettings::tile_lapelapsed_enabled, QZSettings::tile_lapelapsed_order);
             }
 
+            if ((all || settings.value(QZSettings::tile_track_lap_enabled, QZSettings::default_tile_track_lap_enabled).toBool()) &&
+                settings.value(QZSettings::tile_track_lap_order, QZSettings::default_tile_track_lap_order).toInt() == i) {
+                trackLapTile->setGridId(i);
+                addTile(list, trackLapTile, QZSettings::tile_track_lap_enabled, QZSettings::tile_track_lap_order);
+            }
+
+            if ((all || settings.value(QZSettings::tile_hr_zones_enabled, QZSettings::default_tile_hr_zones_enabled).toBool()) &&
+                settings.value(QZSettings::tile_hr_zones_order, QZSettings::default_tile_hr_zones_order).toInt() == i) {
+                heartZonesTile->setGridId(i);
+                addTile(list, heartZonesTile, QZSettings::tile_hr_zones_enabled, QZSettings::tile_hr_zones_order);
+            }
+
             if ((all || settings.value(QZSettings::tile_strokes_length_enabled, false).toBool()) &&
                 settings.value(QZSettings::tile_strokes_length_order, 21).toInt() == i) {
                 strokesLength->setGridId(i);
@@ -7708,6 +7959,18 @@ bool homeform::fillTiles(QList<QObject *> &list, bool all) {
                 addTile(list, lapElapsed, QZSettings::tile_lapelapsed_enabled, QZSettings::tile_lapelapsed_order);
             }
 
+            if ((all || settings.value(QZSettings::tile_track_lap_enabled, QZSettings::default_tile_track_lap_enabled).toBool()) &&
+                settings.value(QZSettings::tile_track_lap_order, QZSettings::default_tile_track_lap_order).toInt() == i) {
+                trackLapTile->setGridId(i);
+                addTile(list, trackLapTile, QZSettings::tile_track_lap_enabled, QZSettings::tile_track_lap_order);
+            }
+
+            if ((all || settings.value(QZSettings::tile_hr_zones_enabled, QZSettings::default_tile_hr_zones_enabled).toBool()) &&
+                settings.value(QZSettings::tile_hr_zones_order, QZSettings::default_tile_hr_zones_order).toInt() == i) {
+                heartZonesTile->setGridId(i);
+                addTile(list, heartZonesTile, QZSettings::tile_hr_zones_enabled, QZSettings::tile_hr_zones_order);
+            }
+
             if ((all || settings.value(QZSettings::tile_strokes_length_enabled, false).toBool()) &&
                 settings.value(QZSettings::tile_strokes_length_order, 21).toInt() == i) {
                 strokesLength->setGridId(i);
@@ -8063,6 +8326,18 @@ bool homeform::fillTiles(QList<QObject *> &list, bool all) {
                 settings.value(QZSettings::tile_lapelapsed_order, 18).toInt() == i) {
                 lapElapsed->setGridId(i);
                 addTile(list, lapElapsed, QZSettings::tile_lapelapsed_enabled, QZSettings::tile_lapelapsed_order);
+            }
+
+            if ((all || settings.value(QZSettings::tile_track_lap_enabled, QZSettings::default_tile_track_lap_enabled).toBool()) &&
+                settings.value(QZSettings::tile_track_lap_order, QZSettings::default_tile_track_lap_order).toInt() == i) {
+                trackLapTile->setGridId(i);
+                addTile(list, trackLapTile, QZSettings::tile_track_lap_enabled, QZSettings::tile_track_lap_order);
+            }
+
+            if ((all || settings.value(QZSettings::tile_hr_zones_enabled, QZSettings::default_tile_hr_zones_enabled).toBool()) &&
+                settings.value(QZSettings::tile_hr_zones_order, QZSettings::default_tile_hr_zones_order).toInt() == i) {
+                heartZonesTile->setGridId(i);
+                addTile(list, heartZonesTile, QZSettings::tile_hr_zones_enabled, QZSettings::tile_hr_zones_order);
             }
 
             if ((all || settings.value(QZSettings::tile_watt_kg_enabled, false).toBool()) &&
@@ -10596,6 +10871,9 @@ void homeform::update() {
     if (bluetoothManager && bluetoothManager->device())
         bluetoothManager->device()->checkCompanionHeartRate(QDateTime::currentMSecsSinceEpoch());
 #endif
+    updateTrackLap();
+    updateHeartZoneTimes();
+    updateTargetHints();
     double currentHRZone = 1;
     double ftpZone = 1;
 

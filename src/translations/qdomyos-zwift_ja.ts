@@ -125,6 +125,26 @@
         <translation>平均と最大を表示</translation>
     </message>
     <message>
+        <source>Show if the workout target is met</source>
+        <translation>ワークアウトの目標を達成しているかを表示</translation>
+    </message>
+    <message>
+        <source>Track length</source>
+        <translation>トラックの長さ</translation>
+    </message>
+    <message>
+        <source>%1 m</source>
+        <translation>%1 m</translation>
+    </message>
+    <message>
+        <source>%1 km</source>
+        <translation>%1 km</translation>
+    </message>
+    <message>
+        <source>Other</source>
+        <translation>その他</translation>
+    </message>
+    <message>
         <source>Cassette</source>
         <translation>カセット</translation>
     </message>
@@ -2339,6 +2359,24 @@ QZの設定を更新しますか?</translation>
     </message>
 </context>
 <context>
+    <name>TrackTile</name>
+    <message>
+        <source>Lap %1</source>
+        <extracomment>Track Lap tile: the number of the lap of the running track</extracomment>
+        <translation>ラップ %1</translation>
+    </message>
+    <message>
+        <source>%1 this lap</source>
+        <extracomment>Track Lap tile: the time since the start of this lap, &quot;1:29 this lap&quot;</extracomment>
+        <translation>このラップ %1</translation>
+    </message>
+    <message>
+        <source>%1 last lap</source>
+        <extracomment>Track Lap tile: the time of the lap before this one, &quot;2:17 last lap&quot;</extracomment>
+        <translation>前のラップ %1</translation>
+    </message>
+</context>
+<context>
     <name>TrainingProgramsList</name>
     <message>
         <source>Delete workout?</source>
@@ -4529,6 +4567,14 @@ This may take a few moments on first startup.</source>
     </message>
 </context>
 <context>
+    <name>ZonesTile</name>
+    <message>
+        <source>Zone %1 and higher: %2</source>
+        <extracomment>Heart Zones tile: the time in the heart rate zone 2 and in the zones above it</extracomment>
+        <translation>ゾーン%1以上: %2</translation>
+    </message>
+</context>
+<context>
     <name>charts</name>
     <message>
         <source>Charts</source>
@@ -4907,6 +4953,16 @@ This may take a few moments on first startup.</source>
         <translation>ラップ経過時間</translation>
     </message>
     <message>
+        <source>Track Lap</source>
+        <extracomment>Tile title: the place on a running track, the number and the time of its lap</extracomment>
+        <translation>トラックラップ</translation>
+    </message>
+    <message>
+        <source>Heart Zones</source>
+        <extracomment>Tile title: the time in each of the heart rate zones</extracomment>
+        <translation>心拍ゾーン</translation>
+    </message>
+    <message>
         <source>Time to Next</source>
         <translation>次までの時間</translation>
     </message>
@@ -5157,6 +5213,43 @@ This may take a few moments on first startup.</source>
     <message>
         <source>N/A</source>
         <translation>該当なし</translation>
+    </message>
+    <message>
+        <source>Target</source>
+        <translation>目標</translation>
+    </message>
+    <message>
+        <source>On target</source>
+        <extracomment>On a tile: the value is as the training program asks</extracomment>
+        <translation>目標どおり</translation>
+    </message>
+    <message>
+        <source>%1 more</source>
+        <extracomment>On a tile: how much is missing to the target of the training program, &quot;29 W more&quot;, and how much is too much, &quot;29 W less&quot;</extracomment>
+        <translation>あと %1</translation>
+    </message>
+    <message>
+        <source>%1 less</source>
+        <translation>%1 超過</translation>
+    </message>
+    <message>
+        <source>More</source>
+        <extracomment>On a tile: the label over how much is missing to the target of the training program (&quot;29 W&quot;) or too much</extracomment>
+        <translation>あと</translation>
+    </message>
+    <message>
+        <source>Less</source>
+        <translation>超過</translation>
+    </message>
+    <message>
+        <source>%1 m</source>
+        <extracomment>A distance in metres on the Track Lap tile</extracomment>
+        <translation>%1 m</translation>
+    </message>
+    <message>
+        <source>Lap %1</source>
+        <extracomment>Small line of the Track Lap tile: the number of the lap of the running track</extracomment>
+        <translation>ラップ %1</translation>
     </message>
     <message>
         <source>3s avg</source>
@@ -11519,6 +11612,18 @@ AとBの両方が0の場合、QZはデフォルトの計算式（9.8 × 体重 �
         <translation>画面タイル表示設定</translation>
     </message>
     <message>
+        <source>Track Lap</source>
+        <translation>トラックラップ</translation>
+    </message>
+    <message>
+        <source>The distance as laps of a running track: the place on the track, the number and the time of the lap. The laps of the saved workout do not change.</source>
+        <translation>距離をランニングトラックの周回で表示します。トラック上の位置、ラップの番号とタイムがわかります。保存されるワークアウトのラップは変わりません。</translation>
+    </message>
+    <message>
+        <source>Track length (m):</source>
+        <translation>トラックの長さ (m):</translation>
+    </message>
+    <message>
         <source>Weight loss</source>
         <translation>減量</translation>
     </message>
@@ -11943,6 +12048,14 @@ AとBの両方が0の場合、QZはデフォルトの計算式（9.8 × 体重 �
     <message>
         <source>Power zone presets allow quick access to specific training zones with customizable labels and values.</source>
         <translation>パワーゾーンのプリセットを使うと、ラベルと値をカスタマイズした特定のトレーニングゾーンにすばやくアクセスできます。</translation>
+    </message>
+    <message>
+        <source>Heart Zones</source>
+        <translation>心拍ゾーン</translation>
+    </message>
+    <message>
+        <source>The time in each of the heart rate zones on one tile, with the zone of now and the time in zone 2 and higher.</source>
+        <translation>各心拍ゾーンの時間を1つのタイルに表示します。現在のゾーンと、ゾーン2以上の合計時間も表示します。</translation>
     </message>
     <message>
         <source>Heart Rate Time in Zone 1+</source>

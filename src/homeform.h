@@ -16,6 +16,8 @@
 #include "screencapture.h"
 #include "sessionline.h"
 #include "smtpclient/src/SmtpMime"
+#include "targethint.h"
+#include "tracklap.h"
 #include "trainprogram.h"
 #include "workoutprofile.h"
 #include "workoutmodel.h"
@@ -93,6 +95,11 @@ class DataObject : public QObject {
     // teeth, and what a tile of two cells across draws of them (tile_gears_drawing): "cassette" or "chain"
     Q_PROPERTY(QVariantMap drive READ drive NOTIFY driveChanged)
     Q_PROPERTY(QString drawing READ drawing NOTIFY drawingChanged)
+    // The modern look shows on the tile whether the target of the training program is met (tile_targets)
+    Q_PROPERTY(bool targetShown READ targetShown NOTIFY targetHintChanged)
+    // It in the place of AVG and MAX: state ("on", "low", "high"), line, and the same in the names of averages. Empty without
+    // a target now
+    Q_PROPERTY(QVariantMap targetHint READ targetHint NOTIFY targetHintChanged)
 
   public:
     DataObject(const QString &name, const QString &icon, const QString &value, bool writable, const QString &id,
@@ -117,6 +124,7 @@ class DataObject : public QObject {
     void setAveragesShown(bool shown);
     void setDrive(const QVariantMap &drive);
     void setDrawing(const QString &drawing);
+    void setTargetHint(bool shown, const QVariantMap &hint);
     // The second line "AVG: ... MAX: ...", after the zone if there is one
     void setAverages(const QString &average, const QString &maximum, const QString &zone = QString());
     QString name() { return m_name; }
@@ -144,6 +152,8 @@ class DataObject : public QObject {
     bool averagesShown() { return m_averagesShown; }
     QVariantMap drive() { return m_drive; }
     QString drawing() { return m_drawing; }
+    bool targetShown() { return m_targetShown; }
+    QVariantMap targetHint() { return m_targetHint; }
 
     QString m_id;
     QString m_name;
@@ -167,6 +177,8 @@ class DataObject : public QObject {
     bool m_averagesShown = true;
     QVariantMap m_drive;
     QString m_drawing;
+    bool m_targetShown = false;
+    QVariantMap m_targetHint;
 
   signals:
     void valueChanged(QString value);
@@ -190,6 +202,7 @@ class DataObject : public QObject {
     void averagesShownChanged();
     void driveChanged();
     void drawingChanged();
+    void targetHintChanged();
 };
 
 class homeform : public QObject {
@@ -1166,6 +1179,20 @@ public:
         double distanceDone = 0;
     };
     static QVariantMap workoutProfile(const QList<trainrow> &rows, const WorkoutPlace &place, double ftp, bool miles);
+    // The Heart Zones tile: zones - {name ("Z1"), seconds, time, percent, color} of each, now - the zone of this second (1 - the
+    // first, 0 without a heart rate), nowTime - the time in it, total, above - the time in the second zone and higher.
+    // heartZoneTimesChanged() says when to ask again
+    Q_INVOKABLE QVariantMap heartZoneTimes() const { return m_heartZoneTimes; }
+    static QVariantMap heartZoneTimes(const QList<int> &seconds, int now, const QStringList &colors);
+    void updateHeartZoneTimes();
+    // The Track Lap tile: number, metres and part (0 - 1) of this lap of the running track, distance ("260 m"), time and last
+    // (the time of this lap and of the one before it, empty without one) and length in metres. trackLapChanged() says when to
+    // ask again
+    Q_INVOKABLE QVariantMap trackLap() const { return m_trackLap; }
+    static QVariantMap trackLapMap(const tracklap::Lap &lap, int length);
+    // The length of the track in metres, from the options of the tile (ChartTilePanel.qml): stored and shown at once
+    Q_INVOKABLE void setTrackLength(int metres);
+    void updateTrackLap();
     // The setting tile_charts, "watt:full,heart:curve": the chart style of one tile, "off" without a chart, and the
     // setting with another style for that tile
     Q_INVOKABLE static QString tileChartStyle(const QString &charts, const QString &metric);
@@ -1200,6 +1227,13 @@ public:
     static QString gearsDrawing(const QString &setting);
     // Edit mode of the home page (ChartTilePanel.qml): the drawing of the Gears tile, stored and shown at once
     Q_INVOKABLE void setGearsDrawing(const QString &drawing);
+    // The tiles that can show whether the target of the training program is met, and that option of one of them
+    // (tile_targets, "watt,heart", the names as in tile_averages_hidden)
+    Q_INVOKABLE bool tileHasTarget(QObject *tile) const;
+    Q_INVOKABLE void setTileTargetShown(QObject *tile, bool shown);
+    // DataObject::targetHint: missing with its unit ("%1 W"), target - its text ("265 W")
+    static QVariantMap targetHintMap(targethint::State state, double missing, const QString &unit, const QString &target);
+    void updateTargetHints();
     // The target of the T.Incline tile for the session record. A bike without a requested incline shows "N/A":
     // -100, as bike::lastRequestedInclination(), because 0 is a target like any other
     static double recordedTargetIncline(const QString &tileValue);
@@ -1555,6 +1589,11 @@ public:
     DataObject *nextRows;
     QString nextStepText = QString(QChar(0x2013));
     QVariantMap m_shownWorkoutProfile;
+    DataObject *heartZonesTile;
+    QVariantMap m_heartZoneTimes;
+    targethint::Tracker m_powerTarget, m_heartTarget, m_cadenceTarget;
+    DataObject *trackLapTile;
+    QVariantMap m_trackLap;
     DataObject *mets;
     DataObject *targetMets;
     DataObject *steeringAngle;
@@ -2125,6 +2164,8 @@ public:
     // a second was recorded, or a new workout cleared the record: metricHistory() has new values
     void workoutHistoryChanged();
     void workoutProfileChanged();
+    void trackLapChanged();
+    void heartZoneTimesChanged();
     void androidDocumentPicked(QString kind, QUrl localUrl);
     // setAppLanguage() applied a new language
     void appLanguageChanged();

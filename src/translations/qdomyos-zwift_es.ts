@@ -125,6 +125,26 @@
         <translation>Mostrar PROM y MÁX</translation>
     </message>
     <message>
+        <source>Show if the workout target is met</source>
+        <translation>Mostrar si se cumple el objetivo del entrenamiento</translation>
+    </message>
+    <message>
+        <source>Track length</source>
+        <translation>Longitud de la pista</translation>
+    </message>
+    <message>
+        <source>%1 m</source>
+        <translation>%1 m</translation>
+    </message>
+    <message>
+        <source>%1 km</source>
+        <translation>%1 km</translation>
+    </message>
+    <message>
+        <source>Other</source>
+        <translation>Otra</translation>
+    </message>
+    <message>
         <source>Cassette</source>
         <translation>Casete</translation>
     </message>
@@ -2339,6 +2359,24 @@ Do you want to update QZ settings?</source>
     </message>
 </context>
 <context>
+    <name>TrackTile</name>
+    <message>
+        <source>Lap %1</source>
+        <extracomment>Track Lap tile: the number of the lap of the running track</extracomment>
+        <translation>Vuelta %1</translation>
+    </message>
+    <message>
+        <source>%1 this lap</source>
+        <extracomment>Track Lap tile: the time since the start of this lap, &quot;1:29 this lap&quot;</extracomment>
+        <translation>%1 esta vuelta</translation>
+    </message>
+    <message>
+        <source>%1 last lap</source>
+        <extracomment>Track Lap tile: the time of the lap before this one, &quot;2:17 last lap&quot;</extracomment>
+        <translation>%1 vuelta anterior</translation>
+    </message>
+</context>
+<context>
     <name>TrainingProgramsList</name>
     <message>
         <source>Delete workout?</source>
@@ -4529,6 +4567,14 @@ Esto puede tardar un poco en el primer inicio.</translation>
     </message>
 </context>
 <context>
+    <name>ZonesTile</name>
+    <message>
+        <source>Zone %1 and higher: %2</source>
+        <extracomment>Heart Zones tile: the time in the heart rate zone 2 and in the zones above it</extracomment>
+        <translation>Zona %1 y superiores: %2</translation>
+    </message>
+</context>
+<context>
     <name>charts</name>
     <message>
         <source>Charts</source>
@@ -4907,6 +4953,16 @@ Esto puede tardar un poco en el primer inicio.</translation>
         <translation>Tiempo de vuelta</translation>
     </message>
     <message>
+        <source>Track Lap</source>
+        <extracomment>Tile title: the place on a running track, the number and the time of its lap</extracomment>
+        <translation>Vuelta a la pista</translation>
+    </message>
+    <message>
+        <source>Heart Zones</source>
+        <extracomment>Tile title: the time in each of the heart rate zones</extracomment>
+        <translation>Zonas de pulso</translation>
+    </message>
+    <message>
         <source>Time to Next</source>
         <translation>Tiempo hasta la siguiente</translation>
     </message>
@@ -5160,6 +5216,43 @@ Esto puede tardar un poco en el primer inicio.</translation>
     <message>
         <source>N/A</source>
         <translation>N/D</translation>
+    </message>
+    <message>
+        <source>Target</source>
+        <translation>Objetivo</translation>
+    </message>
+    <message>
+        <source>On target</source>
+        <extracomment>On a tile: the value is as the training program asks</extracomment>
+        <translation>En el objetivo</translation>
+    </message>
+    <message>
+        <source>%1 more</source>
+        <extracomment>On a tile: how much is missing to the target of the training program, &quot;29 W more&quot;, and how much is too much, &quot;29 W less&quot;</extracomment>
+        <translation>%1 más</translation>
+    </message>
+    <message>
+        <source>%1 less</source>
+        <translation>%1 menos</translation>
+    </message>
+    <message>
+        <source>More</source>
+        <extracomment>On a tile: the label over how much is missing to the target of the training program (&quot;29 W&quot;) or too much</extracomment>
+        <translation>Más</translation>
+    </message>
+    <message>
+        <source>Less</source>
+        <translation>Menos</translation>
+    </message>
+    <message>
+        <source>%1 m</source>
+        <extracomment>A distance in metres on the Track Lap tile</extracomment>
+        <translation>%1 m</translation>
+    </message>
+    <message>
+        <source>Lap %1</source>
+        <extracomment>Small line of the Track Lap tile: the number of the lap of the running track</extracomment>
+        <translation>Vuelta %1</translation>
     </message>
     <message>
         <source>3s avg</source>
@@ -11418,6 +11511,18 @@ Predeterminado: A = -0.96, B = 1.33</translation>
         <translation>Opciones de mosaicos</translation>
     </message>
     <message>
+        <source>Track Lap</source>
+        <translation>Vuelta a la pista</translation>
+    </message>
+    <message>
+        <source>The distance as laps of a running track: the place on the track, the number and the time of the lap. The laps of the saved workout do not change.</source>
+        <translation>La distancia en vueltas a una pista de atletismo: el lugar en la pista, el número y el tiempo de la vuelta. Las vueltas del entrenamiento guardado no cambian.</translation>
+    </message>
+    <message>
+        <source>Track length (m):</source>
+        <translation>Longitud de la pista (m):</translation>
+    </message>
+    <message>
         <source>Elevation Gain</source>
         <translation>Ganancia de elevación</translation>
     </message>
@@ -11918,6 +12023,14 @@ Predeterminado: A = -0.96, B = 1.33</translation>
     <message>
         <source>Power zone presets allow quick access to specific training zones with customizable labels and values.</source>
         <translation>Los ajustes preestablecidos de zonas de potencia permiten un acceso rápido a zonas de entrenamiento específicas con etiquetas y valores personalizables.</translation>
+    </message>
+    <message>
+        <source>Heart Zones</source>
+        <translation>Zonas de pulso</translation>
+    </message>
+    <message>
+        <source>The time in each of the heart rate zones on one tile, with the zone of now and the time in zone 2 and higher.</source>
+        <translation>El tiempo en cada zona de frecuencia cardíaca en un solo mosaico, con la zona actual y el tiempo en la zona 2 y superiores.</translation>
     </message>
     <message>
         <source>Heart Rate Time in Zone 1+</source>

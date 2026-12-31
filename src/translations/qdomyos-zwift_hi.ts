@@ -125,6 +125,26 @@
         <translation>AVG और MAX दिखाएँ</translation>
     </message>
     <message>
+        <source>Show if the workout target is met</source>
+        <translation>दिखाएँ कि वर्कआउट का लक्ष्य पूरा हो रहा है या नहीं</translation>
+    </message>
+    <message>
+        <source>Track length</source>
+        <translation>ट्रैक की लंबाई</translation>
+    </message>
+    <message>
+        <source>%1 m</source>
+        <translation>%1 मी</translation>
+    </message>
+    <message>
+        <source>%1 km</source>
+        <translation>%1 किमी</translation>
+    </message>
+    <message>
+        <source>Other</source>
+        <translation>अन्य</translation>
+    </message>
+    <message>
         <source>Cassette</source>
         <translation>कैसेट</translation>
     </message>
@@ -2312,6 +2332,24 @@ Do you want to update QZ settings?</source>
     </message>
 </context>
 <context>
+    <name>TrackTile</name>
+    <message>
+        <source>Lap %1</source>
+        <extracomment>Track Lap tile: the number of the lap of the running track</extracomment>
+        <translation>लैप %1</translation>
+    </message>
+    <message>
+        <source>%1 this lap</source>
+        <extracomment>Track Lap tile: the time since the start of this lap, &quot;1:29 this lap&quot;</extracomment>
+        <translation>%1 यह लैप</translation>
+    </message>
+    <message>
+        <source>%1 last lap</source>
+        <extracomment>Track Lap tile: the time of the lap before this one, &quot;2:17 last lap&quot;</extracomment>
+        <translation>%1 पिछला लैप</translation>
+    </message>
+</context>
+<context>
     <name>TrainingProgramsList</name>
     <message>
         <source>Delete workout?</source>
@@ -4472,6 +4510,14 @@ The following questions will customize QZ for your equipment and goals.</source>
     </message>
 </context>
 <context>
+    <name>ZonesTile</name>
+    <message>
+        <source>Zone %1 and higher: %2</source>
+        <extracomment>Heart Zones tile: the time in the heart rate zone 2 and in the zones above it</extracomment>
+        <translation>ज़ोन %1 और ऊपर: %2</translation>
+    </message>
+</context>
+<context>
     <name>charts</name>
     <message>
         <source>Charts</source>
@@ -4835,6 +4881,16 @@ The following questions will customize QZ for your equipment and goals.</source>
         <translation type="unfinished">लैप समय</translation>
     </message>
     <message>
+        <source>Track Lap</source>
+        <extracomment>Tile title: the place on a running track, the number and the time of its lap</extracomment>
+        <translation>ट्रैक लैप</translation>
+    </message>
+    <message>
+        <source>Heart Zones</source>
+        <extracomment>Tile title: the time in each of the heart rate zones</extracomment>
+        <translation>हार्ट रेट ज़ोन</translation>
+    </message>
+    <message>
         <source>Time to Next</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5037,6 +5093,43 @@ The following questions will customize QZ for your equipment and goals.</source>
     <message>
         <source>N/A</source>
         <translation>उपलब्ध नहीं</translation>
+    </message>
+    <message>
+        <source>Target</source>
+        <translation>लक्ष्य</translation>
+    </message>
+    <message>
+        <source>On target</source>
+        <extracomment>On a tile: the value is as the training program asks</extracomment>
+        <translation>लक्ष्य पर</translation>
+    </message>
+    <message>
+        <source>%1 more</source>
+        <extracomment>On a tile: how much is missing to the target of the training program, &quot;29 W more&quot;, and how much is too much, &quot;29 W less&quot;</extracomment>
+        <translation>%1 और</translation>
+    </message>
+    <message>
+        <source>%1 less</source>
+        <translation>%1 कम</translation>
+    </message>
+    <message>
+        <source>More</source>
+        <extracomment>On a tile: the label over how much is missing to the target of the training program (&quot;29 W&quot;) or too much</extracomment>
+        <translation>और</translation>
+    </message>
+    <message>
+        <source>Less</source>
+        <translation>कम</translation>
+    </message>
+    <message>
+        <source>%1 m</source>
+        <extracomment>A distance in metres on the Track Lap tile</extracomment>
+        <translation>%1 मी</translation>
+    </message>
+    <message>
+        <source>Lap %1</source>
+        <extracomment>Small line of the Track Lap tile: the number of the lap of the running track</extracomment>
+        <translation>लैप %1</translation>
     </message>
     <message>
         <source>, speed </source>
@@ -11624,6 +11717,14 @@ Default: A = -0.96, B = 1.33</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Heart Zones</source>
+        <translation>हार्ट रेट ज़ोन</translation>
+    </message>
+    <message>
+        <source>The time in each of the heart rate zones on one tile, with the zone of now and the time in zone 2 and higher.</source>
+        <translation>एक ही टाइल पर हर हार्ट रेट ज़ोन का समय, मौजूदा ज़ोन और ज़ोन 2 तथा उससे ऊपर के समय के साथ।</translation>
+    </message>
+    <message>
         <source>Heart Rate Time in Zone 1+</source>
         <translation type="unfinished"></translation>
     </message>
@@ -11778,6 +11879,18 @@ Default: A = -0.96, B = 1.33</source>
     <message>
         <source>Tiles Options</source>
         <translation>टाइल विकल्प</translation>
+    </message>
+    <message>
+        <source>Track Lap</source>
+        <translation>ट्रैक लैप</translation>
+    </message>
+    <message>
+        <source>The distance as laps of a running track: the place on the track, the number and the time of the lap. The laps of the saved workout do not change.</source>
+        <translation>रनिंग ट्रैक के लैप के रूप में दूरी: ट्रैक पर स्थान, लैप की संख्या और समय। सहेजे गए वर्कआउट के लैप नहीं बदलते।</translation>
+    </message>
+    <message>
+        <source>Track length (m):</source>
+        <translation>ट्रैक की लंबाई (मी):</translation>
     </message>
     <message>
         <source>Black screen</source>

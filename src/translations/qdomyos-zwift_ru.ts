@@ -125,6 +125,26 @@
         <translation>Показывать ср. и макс.</translation>
     </message>
     <message>
+        <source>Show if the workout target is met</source>
+        <translation>Показывать, выдержана ли цель тренировки</translation>
+    </message>
+    <message>
+        <source>Track length</source>
+        <translation>Длина круга</translation>
+    </message>
+    <message>
+        <source>%1 m</source>
+        <translation>%1 м</translation>
+    </message>
+    <message>
+        <source>%1 km</source>
+        <translation>%1 км</translation>
+    </message>
+    <message>
+        <source>Other</source>
+        <translation>Другая</translation>
+    </message>
+    <message>
         <source>Cassette</source>
         <translation>Кассета</translation>
     </message>
@@ -2339,6 +2359,24 @@ Do you want to update QZ settings?</source>
     </message>
 </context>
 <context>
+    <name>TrackTile</name>
+    <message>
+        <source>Lap %1</source>
+        <extracomment>Track Lap tile: the number of the lap of the running track</extracomment>
+        <translation>Круг %1</translation>
+    </message>
+    <message>
+        <source>%1 this lap</source>
+        <extracomment>Track Lap tile: the time since the start of this lap, &quot;1:29 this lap&quot;</extracomment>
+        <translation>%1 этот круг</translation>
+    </message>
+    <message>
+        <source>%1 last lap</source>
+        <extracomment>Track Lap tile: the time of the lap before this one, &quot;2:17 last lap&quot;</extracomment>
+        <translation>%1 прошлый круг</translation>
+    </message>
+</context>
+<context>
     <name>TrainingProgramsList</name>
     <message>
         <source>Delete workout?</source>
@@ -4529,6 +4567,14 @@ This may take a few moments on first startup.</source>
     </message>
 </context>
 <context>
+    <name>ZonesTile</name>
+    <message>
+        <source>Zone %1 and higher: %2</source>
+        <extracomment>Heart Zones tile: the time in the heart rate zone 2 and in the zones above it</extracomment>
+        <translation>Зона %1 и выше: %2</translation>
+    </message>
+</context>
+<context>
     <name>charts</name>
     <message>
         <source>Charts</source>
@@ -4899,6 +4945,16 @@ This may take a few moments on first startup.</source>
         <translation>Время круга</translation>
     </message>
     <message>
+        <source>Track Lap</source>
+        <extracomment>Tile title: the place on a running track, the number and the time of its lap</extracomment>
+        <translation>Круг стадиона</translation>
+    </message>
+    <message>
+        <source>Heart Zones</source>
+        <extracomment>Tile title: the time in each of the heart rate zones</extracomment>
+        <translation>Зоны пульса</translation>
+    </message>
+    <message>
         <source>Time to Next</source>
         <translation>До следующего</translation>
     </message>
@@ -5194,6 +5250,43 @@ This may take a few moments on first startup.</source>
     <message>
         <source>N/A</source>
         <translation>Н/Д</translation>
+    </message>
+    <message>
+        <source>Target</source>
+        <translation>Цель</translation>
+    </message>
+    <message>
+        <source>On target</source>
+        <extracomment>On a tile: the value is as the training program asks</extracomment>
+        <translation>В цели</translation>
+    </message>
+    <message>
+        <source>%1 more</source>
+        <extracomment>On a tile: how much is missing to the target of the training program, &quot;29 W more&quot;, and how much is too much, &quot;29 W less&quot;</extracomment>
+        <translation>ещё %1</translation>
+    </message>
+    <message>
+        <source>%1 less</source>
+        <translation>лишние %1</translation>
+    </message>
+    <message>
+        <source>More</source>
+        <extracomment>On a tile: the label over how much is missing to the target of the training program (&quot;29 W&quot;) or too much</extracomment>
+        <translation>Ещё</translation>
+    </message>
+    <message>
+        <source>Less</source>
+        <translation>Лишние</translation>
+    </message>
+    <message>
+        <source>%1 m</source>
+        <extracomment>A distance in metres on the Track Lap tile</extracomment>
+        <translation>%1 м</translation>
+    </message>
+    <message>
+        <source>Lap %1</source>
+        <extracomment>Small line of the Track Lap tile: the number of the lap of the running track</extracomment>
+        <translation>Круг %1</translation>
     </message>
     <message>
         <source>3s avg</source>
@@ -11688,6 +11781,18 @@ Default: A = -0.96, B = 1.33</source>
         <translation>Параметры плиток</translation>
     </message>
     <message>
+        <source>Track Lap</source>
+        <translation>Круг стадиона</translation>
+    </message>
+    <message>
+        <source>The distance as laps of a running track: the place on the track, the number and the time of the lap. The laps of the saved workout do not change.</source>
+        <translation>Дистанция кругами стадиона: место на дорожке, номер и время круга. Круги в сохранённой тренировке не меняются.</translation>
+    </message>
+    <message>
+        <source>Track length (m):</source>
+        <translation>Длина круга (м):</translation>
+    </message>
+    <message>
         <source>Stroke Length</source>
         <translation>Длина гребка</translation>
     </message>
@@ -11878,6 +11983,14 @@ Default: A = -0.96, B = 1.33</source>
     <message>
         <source>Power zone presets allow quick access to specific training zones with customizable labels and values.</source>
         <translation>Предустановки зон мощности дают быстрый доступ к нужным тренировочным зонам с настраиваемыми подписями и значениями.</translation>
+    </message>
+    <message>
+        <source>Heart Zones</source>
+        <translation>Зоны пульса</translation>
+    </message>
+    <message>
+        <source>The time in each of the heart rate zones on one tile, with the zone of now and the time in zone 2 and higher.</source>
+        <translation>Время в каждой зоне пульса на одной плитке, с текущей зоной и временем в зоне 2 и выше.</translation>
     </message>
     <message>
         <source>Heart Rate Time in Zone 1+</source>

@@ -125,6 +125,26 @@
         <translation>Hiển thị TB và MAX</translation>
     </message>
     <message>
+        <source>Show if the workout target is met</source>
+        <translation>Hiển thị có đạt mục tiêu bài tập hay không</translation>
+    </message>
+    <message>
+        <source>Track length</source>
+        <translation>Chiều dài đường chạy</translation>
+    </message>
+    <message>
+        <source>%1 m</source>
+        <translation>%1 m</translation>
+    </message>
+    <message>
+        <source>%1 km</source>
+        <translation>%1 km</translation>
+    </message>
+    <message>
+        <source>Other</source>
+        <translation>Khác</translation>
+    </message>
+    <message>
         <source>Cassette</source>
         <translation>Líp</translation>
     </message>
@@ -2323,6 +2343,24 @@ Bạn có muốn cập nhật cài đặt QZ không?</translation>
     </message>
 </context>
 <context>
+    <name>TrackTile</name>
+    <message>
+        <source>Lap %1</source>
+        <extracomment>Track Lap tile: the number of the lap of the running track</extracomment>
+        <translation>Vòng %1</translation>
+    </message>
+    <message>
+        <source>%1 this lap</source>
+        <extracomment>Track Lap tile: the time since the start of this lap, &quot;1:29 this lap&quot;</extracomment>
+        <translation>%1 vòng này</translation>
+    </message>
+    <message>
+        <source>%1 last lap</source>
+        <extracomment>Track Lap tile: the time of the lap before this one, &quot;2:17 last lap&quot;</extracomment>
+        <translation>%1 vòng trước</translation>
+    </message>
+</context>
+<context>
     <name>TrainingProgramsList</name>
     <message>
         <source>Delete workout?</source>
@@ -4499,6 +4537,14 @@ Các câu hỏi sau sẽ giúp tùy chỉnh QZ theo thiết bị và mục tiêu
     </message>
 </context>
 <context>
+    <name>ZonesTile</name>
+    <message>
+        <source>Zone %1 and higher: %2</source>
+        <extracomment>Heart Zones tile: the time in the heart rate zone 2 and in the zones above it</extracomment>
+        <translation>Vùng %1 trở lên: %2</translation>
+    </message>
+</context>
+<context>
     <name>charts</name>
     <message>
         <source>Charts</source>
@@ -4869,6 +4915,16 @@ Các câu hỏi sau sẽ giúp tùy chỉnh QZ theo thiết bị và mục tiêu
         <translation>Thời gian vòng</translation>
     </message>
     <message>
+        <source>Track Lap</source>
+        <extracomment>Tile title: the place on a running track, the number and the time of its lap</extracomment>
+        <translation>Vòng chạy</translation>
+    </message>
+    <message>
+        <source>Heart Zones</source>
+        <extracomment>Tile title: the time in each of the heart rate zones</extracomment>
+        <translation>Vùng nhịp tim</translation>
+    </message>
+    <message>
         <source>Time to Next</source>
         <translation>Đến hàng tiếp theo</translation>
     </message>
@@ -5075,6 +5131,43 @@ Các câu hỏi sau sẽ giúp tùy chỉnh QZ theo thiết bị và mục tiêu
     <message>
         <source>N/A</source>
         <translation>N/A</translation>
+    </message>
+    <message>
+        <source>Target</source>
+        <translation>Mục tiêu</translation>
+    </message>
+    <message>
+        <source>On target</source>
+        <extracomment>On a tile: the value is as the training program asks</extracomment>
+        <translation>Đúng mục tiêu</translation>
+    </message>
+    <message>
+        <source>%1 more</source>
+        <extracomment>On a tile: how much is missing to the target of the training program, &quot;29 W more&quot;, and how much is too much, &quot;29 W less&quot;</extracomment>
+        <translation>thêm %1</translation>
+    </message>
+    <message>
+        <source>%1 less</source>
+        <translation>bớt %1</translation>
+    </message>
+    <message>
+        <source>More</source>
+        <extracomment>On a tile: the label over how much is missing to the target of the training program (&quot;29 W&quot;) or too much</extracomment>
+        <translation>Thêm</translation>
+    </message>
+    <message>
+        <source>Less</source>
+        <translation>Bớt</translation>
+    </message>
+    <message>
+        <source>%1 m</source>
+        <extracomment>A distance in metres on the Track Lap tile</extracomment>
+        <translation>%1 m</translation>
+    </message>
+    <message>
+        <source>Lap %1</source>
+        <extracomment>Small line of the Track Lap tile: the number of the lap of the running track</extracomment>
+        <translation>Vòng %1</translation>
     </message>
     <message>
         <source>, speed </source>
@@ -11761,6 +11854,14 @@ Mặc định: A = -0.96, B = 1.33</translation>
         <translation>Vùng công suất thiết lập sẵn giúp truy cập nhanh các vùng tập luyện cụ thể với nhãn và giá trị tùy chỉnh.</translation>
     </message>
     <message>
+        <source>Heart Zones</source>
+        <translation>Vùng nhịp tim</translation>
+    </message>
+    <message>
+        <source>The time in each of the heart rate zones on one tile, with the zone of now and the time in zone 2 and higher.</source>
+        <translation>Thời gian trong từng vùng nhịp tim trên một ô, kèm vùng hiện tại và thời gian ở vùng 2 trở lên.</translation>
+    </message>
+    <message>
         <source>Heart Rate Time in Zone 1+</source>
         <translation>Thời gian ở vùng nhịp tim 1+</translation>
     </message>
@@ -11915,6 +12016,18 @@ Mặc định: A = -0.96, B = 1.33</translation>
     <message>
         <source>Tiles Options</source>
         <translation>Tùy chọn các ô</translation>
+    </message>
+    <message>
+        <source>Track Lap</source>
+        <translation>Vòng chạy</translation>
+    </message>
+    <message>
+        <source>The distance as laps of a running track: the place on the track, the number and the time of the lap. The laps of the saved workout do not change.</source>
+        <translation>Quãng đường tính theo vòng của đường chạy sân vận động: vị trí trên đường chạy, số và thời gian của vòng. Các vòng của bài tập đã lưu không thay đổi.</translation>
+    </message>
+    <message>
+        <source>Track length (m):</source>
+        <translation>Chiều dài đường chạy (m):</translation>
     </message>
     <message>
         <source>Black screen</source>

@@ -125,6 +125,26 @@
         <translation>Mostra MITJ. i MÀX.</translation>
     </message>
     <message>
+        <source>Show if the workout target is met</source>
+        <translation>Mostra si es compleix l&apos;objectiu de l&apos;entrenament</translation>
+    </message>
+    <message>
+        <source>Track length</source>
+        <translation>Longitud de la pista</translation>
+    </message>
+    <message>
+        <source>%1 m</source>
+        <translation>%1 m</translation>
+    </message>
+    <message>
+        <source>%1 km</source>
+        <translation>%1 km</translation>
+    </message>
+    <message>
+        <source>Other</source>
+        <translation>Una altra</translation>
+    </message>
+    <message>
         <source>Cassette</source>
         <translation>Casset</translation>
     </message>
@@ -2323,6 +2343,24 @@ Vols actualitzar la configuració de QZ?</translation>
     </message>
 </context>
 <context>
+    <name>TrackTile</name>
+    <message>
+        <source>Lap %1</source>
+        <extracomment>Track Lap tile: the number of the lap of the running track</extracomment>
+        <translation>Volta %1</translation>
+    </message>
+    <message>
+        <source>%1 this lap</source>
+        <extracomment>Track Lap tile: the time since the start of this lap, &quot;1:29 this lap&quot;</extracomment>
+        <translation>%1 aquesta volta</translation>
+    </message>
+    <message>
+        <source>%1 last lap</source>
+        <extracomment>Track Lap tile: the time of the lap before this one, &quot;2:17 last lap&quot;</extracomment>
+        <translation>%1 volta anterior</translation>
+    </message>
+</context>
+<context>
     <name>TrainingProgramsList</name>
     <message>
         <source>Delete workout?</source>
@@ -4499,6 +4537,14 @@ Les preguntes següents adaptaran QZ al teu aparell i als teus objectius.</trans
     </message>
 </context>
 <context>
+    <name>ZonesTile</name>
+    <message>
+        <source>Zone %1 and higher: %2</source>
+        <extracomment>Heart Zones tile: the time in the heart rate zone 2 and in the zones above it</extracomment>
+        <translation>Zona %1 i superiors: %2</translation>
+    </message>
+</context>
+<context>
     <name>charts</name>
     <message>
         <source>Charts</source>
@@ -4869,6 +4915,16 @@ Les preguntes següents adaptaran QZ al teu aparell i als teus objectius.</trans
         <translation>Temps de volta</translation>
     </message>
     <message>
+        <source>Track Lap</source>
+        <extracomment>Tile title: the place on a running track, the number and the time of its lap</extracomment>
+        <translation>Volta a la pista</translation>
+    </message>
+    <message>
+        <source>Heart Zones</source>
+        <extracomment>Tile title: the time in each of the heart rate zones</extracomment>
+        <translation>Zones de pols</translation>
+    </message>
+    <message>
         <source>Time to Next</source>
         <translation>Temps fins al següent</translation>
     </message>
@@ -5075,6 +5131,43 @@ Les preguntes següents adaptaran QZ al teu aparell i als teus objectius.</trans
     <message>
         <source>N/A</source>
         <translation>N/A</translation>
+    </message>
+    <message>
+        <source>Target</source>
+        <translation>Objectiu</translation>
+    </message>
+    <message>
+        <source>On target</source>
+        <extracomment>On a tile: the value is as the training program asks</extracomment>
+        <translation>En l&apos;objectiu</translation>
+    </message>
+    <message>
+        <source>%1 more</source>
+        <extracomment>On a tile: how much is missing to the target of the training program, &quot;29 W more&quot;, and how much is too much, &quot;29 W less&quot;</extracomment>
+        <translation>%1 més</translation>
+    </message>
+    <message>
+        <source>%1 less</source>
+        <translation>%1 menys</translation>
+    </message>
+    <message>
+        <source>More</source>
+        <extracomment>On a tile: the label over how much is missing to the target of the training program (&quot;29 W&quot;) or too much</extracomment>
+        <translation>Més</translation>
+    </message>
+    <message>
+        <source>Less</source>
+        <translation>Menys</translation>
+    </message>
+    <message>
+        <source>%1 m</source>
+        <extracomment>A distance in metres on the Track Lap tile</extracomment>
+        <translation>%1 m</translation>
+    </message>
+    <message>
+        <source>Lap %1</source>
+        <extracomment>Small line of the Track Lap tile: the number of the lap of the running track</extracomment>
+        <translation>Volta %1</translation>
     </message>
     <message>
         <source>, speed </source>
@@ -11761,6 +11854,14 @@ Per defecte: A = -0.96, B = 1.33</translation>
         <translation>Les zones de potència predefinides donen accés ràpid a zones d’entrenament concretes amb etiquetes i valors personalitzables.</translation>
     </message>
     <message>
+        <source>Heart Zones</source>
+        <translation>Zones de pols</translation>
+    </message>
+    <message>
+        <source>The time in each of the heart rate zones on one tile, with the zone of now and the time in zone 2 and higher.</source>
+        <translation>El temps en cada zona de freqüència cardíaca en un sol mosaic, amb la zona actual i el temps en la zona 2 i superiors.</translation>
+    </message>
+    <message>
         <source>Heart Rate Time in Zone 1+</source>
         <translation>Temps a la zona FC 1+</translation>
     </message>
@@ -11915,6 +12016,18 @@ Per defecte: A = -0.96, B = 1.33</translation>
     <message>
         <source>Tiles Options</source>
         <translation>Opcions de les rajoles</translation>
+    </message>
+    <message>
+        <source>Track Lap</source>
+        <translation>Volta a la pista</translation>
+    </message>
+    <message>
+        <source>The distance as laps of a running track: the place on the track, the number and the time of the lap. The laps of the saved workout do not change.</source>
+        <translation>La distància en voltes a una pista d&apos;atletisme: el lloc a la pista, el número i el temps de la volta. Les voltes de l&apos;entrenament desat no canvien.</translation>
+    </message>
+    <message>
+        <source>Track length (m):</source>
+        <translation>Longitud de la pista (m):</translation>
     </message>
     <message>
         <source>Black screen</source>

@@ -41,21 +41,28 @@ Item {
     readonly property bool buttons: tile ? tile.writable && !sample : false
     // Hidden AVG and MAX (the modern look only) leave the zone of the heart rate
     readonly property bool averagesShown: !modern || !tile || tile.averagesShown
-    readonly property var averages: !tile ? ({}) : averagesShown ? tile.averages : ({ zone: tile.averages.zone })
+    // In their place: whether the target of the training program is met (the modern look only)
+    readonly property bool hinted: modern && !sample && tile !== null && tile.targetHint.state !== undefined
+    readonly property var averages: !tile ? ({}) : hinted ? ({
+                                        averageLabel: tile.targetHint.averageLabel, average: tile.targetHint.average,
+                                        maximumLabel: tile.targetHint.maximumLabel, maximum: tile.targetHint.maximum,
+                                        zone: tile.averages.zone })
+                                    : averagesShown ? tile.averages : ({ zone: tile.averages.zone })
     readonly property string zone: averages.zone || ""
 
     // The colour of a zone as the tiles show it: on the light cards of the modern look the zone inks
     function ink(zoneColor) { return modern ? window.ui.zoneInk(zoneColor) : zoneColor }
 
-    // Widths are measured at one size and scaled: the layout needs them before any Text has its size
+    // Widths are measured at one size and scaled: the layout needs them before any Text has its size. The two fonts have it as
+    // a number: bound to measuredSize they were measured at the default size once, before the binding had its value
     readonly property int measuredSize: 100
     FontMetrics {
         id: normalFont
-        font.pixelSize: chart.measuredSize
+        font.pixelSize: 100 // style-check: ok the size of the measure, not of a text
     }
     FontMetrics {
         id: boldFont
-        font.pixelSize: chart.measuredSize
+        font.pixelSize: 100 // style-check: ok the size of the measure, not of a text
         font.bold: true
     }
     function widthOf(text, size, bold) { return (bold ? boldFont : normalFont).advanceWidth(text) * size / measuredSize }

@@ -125,6 +125,26 @@
         <translation>הצג AVG ו-MAX</translation>
     </message>
     <message>
+        <source>Show if the workout target is met</source>
+        <translation>הצג אם יעד האימון מושג</translation>
+    </message>
+    <message>
+        <source>Track length</source>
+        <translation>אורך המסלול</translation>
+    </message>
+    <message>
+        <source>%1 m</source>
+        <translation>%1 מ׳</translation>
+    </message>
+    <message>
+        <source>%1 km</source>
+        <translation>%1 ק״מ</translation>
+    </message>
+    <message>
+        <source>Other</source>
+        <translation>אחר</translation>
+    </message>
+    <message>
         <source>Cassette</source>
         <translation>קסטה</translation>
     </message>
@@ -2312,6 +2332,24 @@ Do you want to update QZ settings?</source>
     </message>
 </context>
 <context>
+    <name>TrackTile</name>
+    <message>
+        <source>Lap %1</source>
+        <extracomment>Track Lap tile: the number of the lap of the running track</extracomment>
+        <translation>הקפה %1</translation>
+    </message>
+    <message>
+        <source>%1 this lap</source>
+        <extracomment>Track Lap tile: the time since the start of this lap, &quot;1:29 this lap&quot;</extracomment>
+        <translation>%1 הקפה זו</translation>
+    </message>
+    <message>
+        <source>%1 last lap</source>
+        <extracomment>Track Lap tile: the time of the lap before this one, &quot;2:17 last lap&quot;</extracomment>
+        <translation>%1 הקפה קודמת</translation>
+    </message>
+</context>
+<context>
     <name>TrainingProgramsList</name>
     <message>
         <source>Delete workout?</source>
@@ -4472,6 +4510,14 @@ The following questions will customize QZ for your equipment and goals.</source>
     </message>
 </context>
 <context>
+    <name>ZonesTile</name>
+    <message>
+        <source>Zone %1 and higher: %2</source>
+        <extracomment>Heart Zones tile: the time in the heart rate zone 2 and in the zones above it</extracomment>
+        <translation>אזור %1 ומעלה: %2</translation>
+    </message>
+</context>
+<context>
     <name>charts</name>
     <message>
         <source>Charts</source>
@@ -4835,6 +4881,16 @@ The following questions will customize QZ for your equipment and goals.</source>
         <translation type="unfinished">זמן הקפה</translation>
     </message>
     <message>
+        <source>Track Lap</source>
+        <extracomment>Tile title: the place on a running track, the number and the time of its lap</extracomment>
+        <translation>הקפת מסלול</translation>
+    </message>
+    <message>
+        <source>Heart Zones</source>
+        <extracomment>Tile title: the time in each of the heart rate zones</extracomment>
+        <translation>אזורי דופק</translation>
+    </message>
+    <message>
         <source>Time to Next</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5037,6 +5093,43 @@ The following questions will customize QZ for your equipment and goals.</source>
     <message>
         <source>N/A</source>
         <translation>לא זמין</translation>
+    </message>
+    <message>
+        <source>Target</source>
+        <translation>יעד</translation>
+    </message>
+    <message>
+        <source>On target</source>
+        <extracomment>On a tile: the value is as the training program asks</extracomment>
+        <translation>ביעד</translation>
+    </message>
+    <message>
+        <source>%1 more</source>
+        <extracomment>On a tile: how much is missing to the target of the training program, &quot;29 W more&quot;, and how much is too much, &quot;29 W less&quot;</extracomment>
+        <translation>עוד %1</translation>
+    </message>
+    <message>
+        <source>%1 less</source>
+        <translation>פחות %1</translation>
+    </message>
+    <message>
+        <source>More</source>
+        <extracomment>On a tile: the label over how much is missing to the target of the training program (&quot;29 W&quot;) or too much</extracomment>
+        <translation>עוד</translation>
+    </message>
+    <message>
+        <source>Less</source>
+        <translation>פחות</translation>
+    </message>
+    <message>
+        <source>%1 m</source>
+        <extracomment>A distance in metres on the Track Lap tile</extracomment>
+        <translation>%1 מ׳</translation>
+    </message>
+    <message>
+        <source>Lap %1</source>
+        <extracomment>Small line of the Track Lap tile: the number of the lap of the running track</extracomment>
+        <translation>הקפה %1</translation>
     </message>
     <message>
         <source>, speed </source>
@@ -11624,6 +11717,14 @@ Default: A = -0.96, B = 1.33</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Heart Zones</source>
+        <translation>אזורי דופק</translation>
+    </message>
+    <message>
+        <source>The time in each of the heart rate zones on one tile, with the zone of now and the time in zone 2 and higher.</source>
+        <translation>הזמן בכל אחד מאזורי הדופק באריח אחד, עם האזור הנוכחי והזמן באזור 2 ומעלה.</translation>
+    </message>
+    <message>
         <source>Heart Rate Time in Zone 1+</source>
         <translation type="unfinished"></translation>
     </message>
@@ -11778,6 +11879,18 @@ Default: A = -0.96, B = 1.33</source>
     <message>
         <source>Tiles Options</source>
         <translation>אפשרויות אריחים</translation>
+    </message>
+    <message>
+        <source>Track Lap</source>
+        <translation>הקפת מסלול</translation>
+    </message>
+    <message>
+        <source>The distance as laps of a running track: the place on the track, the number and the time of the lap. The laps of the saved workout do not change.</source>
+        <translation>המרחק כהקפות במסלול ריצה: המיקום במסלול, מספר ההקפה וזמנה. ההקפות של האימון השמור אינן משתנות.</translation>
+    </message>
+    <message>
+        <source>Track length (m):</source>
+        <translation>אורך המסלול (מ׳):</translation>
     </message>
     <message>
         <source>Black screen</source>

@@ -1,0 +1,102 @@
+#include <gtest/gtest.h>
+
+#include "homeform.h"
+#include "targethint.h"
+
+// Whether a tile is on the target of the training program and how much is missing (targethint.h), and its texts
+
+using targethint::State;
+
+TEST(TargetHint, PowerHasFivePercent) {
+    const targethint::Target target = targethint::power(265);
+    EXPECT_EQ(State::On, targethint::stateOf(target, 265));
+    EXPECT_EQ(State::On, targethint::stateOf(target, 252));
+    EXPECT_EQ(State::Low, targethint::stateOf(target, 251));
+    EXPECT_EQ(State::On, targethint::stateOf(target, 278));
+    EXPECT_EQ(State::High, targethint::stateOf(target, 279));
+    EXPECT_DOUBLE_EQ(29, targethint::missing(target, 236));
+    EXPECT_DOUBLE_EQ(35, targethint::missing(target, 300));
+    EXPECT_DOUBLE_EQ(0, targethint::missing(target, 260));
+}
+
+TEST(TargetHint, ASmallPowerHasTenWatts) {
+    EXPECT_EQ(State::On, targethint::stateOf(targethint::power(100), 90));
+    EXPECT_EQ(State::Low, targethint::stateOf(targethint::power(100), 89));
+    EXPECT_EQ(State::None, targethint::stateOf(targethint::power(-1), 89));
+    EXPECT_EQ(State::None, targethint::stateOf(targethint::power(0), 0));
+}
+
+TEST(TargetHint, ARangeGoesToItsNearerEnd) {
+    const targethint::Target target = targethint::range(120, 139, 3);
+    EXPECT_EQ(State::On, targethint::stateOf(target, 120));
+    EXPECT_EQ(State::On, targethint::stateOf(target, 139));
+    EXPECT_DOUBLE_EQ(5, targethint::missing(target, 115));
+    EXPECT_DOUBLE_EQ(6, targethint::missing(target, 145));
+}
+
+TEST(TargetHint, ANarrowRangeGetsRoom) {
+    EXPECT_EQ(State::On, targethint::stateOf(targethint::range(140, 140, 3), 143));
+    EXPECT_EQ(State::High, targethint::stateOf(targethint::range(140, 140, 3), 144));
+    EXPECT_DOUBLE_EQ(4, targethint::missing(targethint::range(140, 140, 3), 144));
+    EXPECT_EQ(State::On, targethint::stateOf(targethint::range(140, 142, 3), 138));
+    EXPECT_FALSE(targethint::range(-1, -1, 3).isValid());
+    EXPECT_FALSE(targethint::range(150, 140, 3).isValid());
+}
+
+TEST(TargetHint, TheTargetIsLeftAfterThreeSeconds) {
+    targethint::Tracker tracker;
+    const targethint::Target target = targethint::power(200);
+    EXPECT_EQ(State::Low, tracker.next(target, 150)); // the first one at once
+    EXPECT_EQ(State::On, tracker.next(target, 200)); // the target too
+    // a second out of it and back
+    EXPECT_EQ(State::On, tracker.next(target, 230));
+    EXPECT_EQ(State::On, tracker.next(target, 200));
+    for (int i = 0; i < 3; i++)
+        EXPECT_EQ(State::On, tracker.next(target, 230)) << i;
+    EXPECT_EQ(State::High, tracker.next(target, 230));
+    // the end of the target and a lost value at once
+    EXPECT_EQ(State::None, tracker.next(targethint::Target(), 230));
+    EXPECT_EQ(State::On, tracker.next(target, 200));
+    EXPECT_EQ(State::None, tracker.next(target, std::nan("")));
+}
+
+TEST(TargetHint, TheOtherSideShowsAtOnce) {
+    targethint::Tracker tracker;
+    const targethint::Target target = targethint::power(200);
+    EXPECT_EQ(State::High, tracker.next(target, 230));
+    EXPECT_EQ(State::Low, tracker.next(target, 186));
+    EXPECT_EQ(State::On, tracker.next(target, 192));
+    // out of it on both sides: the seconds go on
+    EXPECT_EQ(State::On, tracker.next(target, 185));
+    EXPECT_EQ(State::On, tracker.next(target, 220));
+    EXPECT_EQ(State::On, tracker.next(target, 186));
+    EXPECT_EQ(State::High, tracker.next(target, 220));
+}
+
+TEST(TargetHint, ANewStepShowsAtOnceARampDoesNot) {
+    targethint::Tracker tracker;
+    EXPECT_EQ(State::On, tracker.next(targethint::power(150), 150));
+    EXPECT_EQ(State::Low, tracker.next(targethint::power(265), 150));
+    // a ramp from there: 3 W a second, the power stays behind it
+    targethint::Tracker ramp;
+    EXPECT_EQ(State::On, ramp.next(targethint::power(100), 95));
+    EXPECT_EQ(State::On, ramp.next(targethint::power(103), 95));
+    EXPECT_EQ(State::On, ramp.next(targethint::power(106), 95)); // low since this second
+    EXPECT_EQ(State::On, ramp.next(targethint::power(109), 95));
+    EXPECT_EQ(State::On, ramp.next(targethint::power(112), 95));
+    EXPECT_EQ(State::Low, ramp.next(targethint::power(115), 95));
+}
+
+TEST(TargetHintTile, Texts) {
+    const QVariantMap on = homeform::targetHintMap(State::On, 0, QStringLiteral("%1 W"), QStringLiteral("265 W"));
+    EXPECT_EQ(QStringLiteral("on"), on.value("state").toString());
+    EXPECT_EQ(QStringLiteral("On target \u00b7 265 W"), on.value("line").toString());
+    EXPECT_EQ(QStringLiteral("265 W"), on.value("maximum").toString());
+    const QVariantMap low = homeform::targetHintMap(State::Low, 28.6, QStringLiteral("%1 W"), QStringLiteral("265 W"));
+    EXPECT_EQ(QStringLiteral("low"), low.value("state").toString());
+    EXPECT_EQ(QStringLiteral("\u25b2 29 W more"), low.value("line").toString());
+    EXPECT_EQ(QStringLiteral("29 W more"), low.value("spoken").toString());
+    const QVariantMap high = homeform::targetHintMap(State::High, 5, QStringLiteral("%1 bpm"), QStringLiteral("Z3"));
+    EXPECT_EQ(QStringLiteral("\u25bc 5 bpm less"), high.value("line").toString());
+    EXPECT_TRUE(homeform::targetHintMap(State::None, 5, QString(), QString()).isEmpty());
+}

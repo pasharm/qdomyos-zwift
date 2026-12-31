@@ -125,6 +125,26 @@
         <translation>ÁTL és MAX megjelenítése</translation>
     </message>
     <message>
+        <source>Show if the workout target is met</source>
+        <translation>Mutassa, hogy teljesül-e az edzés célja</translation>
+    </message>
+    <message>
+        <source>Track length</source>
+        <translation>A pálya hossza</translation>
+    </message>
+    <message>
+        <source>%1 m</source>
+        <translation>%1 m</translation>
+    </message>
+    <message>
+        <source>%1 km</source>
+        <translation>%1 km</translation>
+    </message>
+    <message>
+        <source>Other</source>
+        <translation>Egyéb</translation>
+    </message>
+    <message>
         <source>Cassette</source>
         <translation>Fogaskeréksor</translation>
     </message>
@@ -2323,6 +2343,24 @@ Szeretné frissíteni a QZ beállításait?</translation>
     </message>
 </context>
 <context>
+    <name>TrackTile</name>
+    <message>
+        <source>Lap %1</source>
+        <extracomment>Track Lap tile: the number of the lap of the running track</extracomment>
+        <translation>%1. kör</translation>
+    </message>
+    <message>
+        <source>%1 this lap</source>
+        <extracomment>Track Lap tile: the time since the start of this lap, &quot;1:29 this lap&quot;</extracomment>
+        <translation>%1 ez a kör</translation>
+    </message>
+    <message>
+        <source>%1 last lap</source>
+        <extracomment>Track Lap tile: the time of the lap before this one, &quot;2:17 last lap&quot;</extracomment>
+        <translation>%1 előző kör</translation>
+    </message>
+</context>
+<context>
     <name>TrainingProgramsList</name>
     <message>
         <source>Delete workout?</source>
@@ -4513,6 +4551,14 @@ Az első indításkor ez eltarthat néhány pillanatig.</translation>
     </message>
 </context>
 <context>
+    <name>ZonesTile</name>
+    <message>
+        <source>Zone %1 and higher: %2</source>
+        <extracomment>Heart Zones tile: the time in the heart rate zone 2 and in the zones above it</extracomment>
+        <translation>%1. zóna és felette: %2</translation>
+    </message>
+</context>
+<context>
     <name>charts</name>
     <message>
         <source>Charts</source>
@@ -4883,6 +4929,16 @@ Az első indításkor ez eltarthat néhány pillanatig.</translation>
         <translation>Köridő</translation>
     </message>
     <message>
+        <source>Track Lap</source>
+        <extracomment>Tile title: the place on a running track, the number and the time of its lap</extracomment>
+        <translation>Pályakör</translation>
+    </message>
+    <message>
+        <source>Heart Zones</source>
+        <extracomment>Tile title: the time in each of the heart rate zones</extracomment>
+        <translation>Pulzuszónák</translation>
+    </message>
+    <message>
         <source>Time to Next</source>
         <translation>Következőig</translation>
     </message>
@@ -5092,6 +5148,43 @@ Az első indításkor ez eltarthat néhány pillanatig.</translation>
     <message>
         <source>N/A</source>
         <translation>N/A</translation>
+    </message>
+    <message>
+        <source>Target</source>
+        <translation>Cél</translation>
+    </message>
+    <message>
+        <source>On target</source>
+        <extracomment>On a tile: the value is as the training program asks</extracomment>
+        <translation>Célban</translation>
+    </message>
+    <message>
+        <source>%1 more</source>
+        <extracomment>On a tile: how much is missing to the target of the training program, &quot;29 W more&quot;, and how much is too much, &quot;29 W less&quot;</extracomment>
+        <translation>még %1</translation>
+    </message>
+    <message>
+        <source>%1 less</source>
+        <translation>%1 a többlet</translation>
+    </message>
+    <message>
+        <source>More</source>
+        <extracomment>On a tile: the label over how much is missing to the target of the training program (&quot;29 W&quot;) or too much</extracomment>
+        <translation>Még</translation>
+    </message>
+    <message>
+        <source>Less</source>
+        <translation>Többlet</translation>
+    </message>
+    <message>
+        <source>%1 m</source>
+        <extracomment>A distance in metres on the Track Lap tile</extracomment>
+        <translation>%1 m</translation>
+    </message>
+    <message>
+        <source>Lap %1</source>
+        <extracomment>Small line of the Track Lap tile: the number of the lap of the running track</extracomment>
+        <translation>%1. kör</translation>
     </message>
     <message>
         <source>, speed </source>
@@ -11602,6 +11695,18 @@ Alapértelmezett: A = -0.96, B = 1.33</translation>
         <translation>Csempék beállításai</translation>
     </message>
     <message>
+        <source>Track Lap</source>
+        <translation>Pályakör</translation>
+    </message>
+    <message>
+        <source>The distance as laps of a running track: the place on the track, the number and the time of the lap. The laps of the saved workout do not change.</source>
+        <translation>A távolság futópálya köreiben: a hely a pályán, a kör száma és ideje. A mentett edzés körei nem változnak.</translation>
+    </message>
+    <message>
+        <source>Track length (m):</source>
+        <translation>A pálya hossza (m):</translation>
+    </message>
+    <message>
         <source>Remaining Time/Row</source>
         <extracomment>Tile title: time left in the current step (row) of the workout program, not rowing and not a lap.</extracomment>
         <translation>Hátralévő idő/sor</translation>
@@ -11826,6 +11931,14 @@ Alapértelmezett: A = -0.96, B = 1.33</translation>
     <message>
         <source>Power zone presets allow quick access to specific training zones with customizable labels and values.</source>
         <translation>A teljesítményzóna-előbeállításokkal gyorsan elérhetők az egyes edzészónák, testre szabható címkékkel és értékekkel.</translation>
+    </message>
+    <message>
+        <source>Heart Zones</source>
+        <translation>Pulzuszónák</translation>
+    </message>
+    <message>
+        <source>The time in each of the heart rate zones on one tile, with the zone of now and the time in zone 2 and higher.</source>
+        <translation>Az egyes pulzuszónákban töltött idő egy csempén, az aktuális zónával és a 2. zónában és felette töltött idővel.</translation>
     </message>
     <message>
         <source>Heart Rate Time in Zone 1+</source>

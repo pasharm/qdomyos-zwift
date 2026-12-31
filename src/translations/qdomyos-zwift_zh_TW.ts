@@ -125,6 +125,26 @@
         <translation>顯示平均和最大</translation>
     </message>
     <message>
+        <source>Show if the workout target is met</source>
+        <translation>顯示是否達到訓練目標</translation>
+    </message>
+    <message>
+        <source>Track length</source>
+        <translation>跑道長度</translation>
+    </message>
+    <message>
+        <source>%1 m</source>
+        <translation>%1 公尺</translation>
+    </message>
+    <message>
+        <source>%1 km</source>
+        <translation>%1 公里</translation>
+    </message>
+    <message>
+        <source>Other</source>
+        <translation>其他</translation>
+    </message>
+    <message>
         <source>Cassette</source>
         <translation>飛輪</translation>
     </message>
@@ -2323,6 +2343,24 @@ Do you want to update QZ settings?</source>
     </message>
 </context>
 <context>
+    <name>TrackTile</name>
+    <message>
+        <source>Lap %1</source>
+        <extracomment>Track Lap tile: the number of the lap of the running track</extracomment>
+        <translation>第 %1 圈</translation>
+    </message>
+    <message>
+        <source>%1 this lap</source>
+        <extracomment>Track Lap tile: the time since the start of this lap, &quot;1:29 this lap&quot;</extracomment>
+        <translation>本圈 %1</translation>
+    </message>
+    <message>
+        <source>%1 last lap</source>
+        <extracomment>Track Lap tile: the time of the lap before this one, &quot;2:17 last lap&quot;</extracomment>
+        <translation>上一圈 %1</translation>
+    </message>
+</context>
+<context>
     <name>TrainingProgramsList</name>
     <message>
         <source>Delete workout?</source>
@@ -4499,6 +4537,14 @@ The following questions will customize QZ for your equipment and goals.</source>
     </message>
 </context>
 <context>
+    <name>ZonesTile</name>
+    <message>
+        <source>Zone %1 and higher: %2</source>
+        <extracomment>Heart Zones tile: the time in the heart rate zone 2 and in the zones above it</extracomment>
+        <translation>區間 %1 以上：%2</translation>
+    </message>
+</context>
+<context>
     <name>charts</name>
     <message>
         <source>Charts</source>
@@ -4869,6 +4915,16 @@ The following questions will customize QZ for your equipment and goals.</source>
         <translation>本圈用時</translation>
     </message>
     <message>
+        <source>Track Lap</source>
+        <extracomment>Tile title: the place on a running track, the number and the time of its lap</extracomment>
+        <translation>跑道圈</translation>
+    </message>
+    <message>
+        <source>Heart Zones</source>
+        <extracomment>Tile title: the time in each of the heart rate zones</extracomment>
+        <translation>心率區間</translation>
+    </message>
+    <message>
         <source>Time to Next</source>
         <translation>距下一段</translation>
     </message>
@@ -5075,6 +5131,43 @@ The following questions will customize QZ for your equipment and goals.</source>
     <message>
         <source>N/A</source>
         <translation>無</translation>
+    </message>
+    <message>
+        <source>Target</source>
+        <translation>目標</translation>
+    </message>
+    <message>
+        <source>On target</source>
+        <extracomment>On a tile: the value is as the training program asks</extracomment>
+        <translation>達標</translation>
+    </message>
+    <message>
+        <source>%1 more</source>
+        <extracomment>On a tile: how much is missing to the target of the training program, &quot;29 W more&quot;, and how much is too much, &quot;29 W less&quot;</extracomment>
+        <translation>再加 %1</translation>
+    </message>
+    <message>
+        <source>%1 less</source>
+        <translation>超出 %1</translation>
+    </message>
+    <message>
+        <source>More</source>
+        <extracomment>On a tile: the label over how much is missing to the target of the training program (&quot;29 W&quot;) or too much</extracomment>
+        <translation>再加</translation>
+    </message>
+    <message>
+        <source>Less</source>
+        <translation>超出</translation>
+    </message>
+    <message>
+        <source>%1 m</source>
+        <extracomment>A distance in metres on the Track Lap tile</extracomment>
+        <translation>%1 公尺</translation>
+    </message>
+    <message>
+        <source>Lap %1</source>
+        <extracomment>Small line of the Track Lap tile: the number of the lap of the running track</extracomment>
+        <translation>第 %1 圈</translation>
     </message>
     <message>
         <source>, speed </source>
@@ -11761,6 +11854,14 @@ Stryd 感測器請使用：A = -0.96, B = 1.33
         <translation>功率區間預設可讓您快速切換到特定訓練區間，標籤和數值皆可自訂。</translation>
     </message>
     <message>
+        <source>Heart Zones</source>
+        <translation>心率區間</translation>
+    </message>
+    <message>
+        <source>The time in each of the heart rate zones on one tile, with the zone of now and the time in zone 2 and higher.</source>
+        <translation>在一個磚格上顯示各心率區間的時間，以及目前區間和區間 2 以上的時間。</translation>
+    </message>
+    <message>
         <source>Heart Rate Time in Zone 1+</source>
         <translation>心率區間 1 及以上時長</translation>
     </message>
@@ -11915,6 +12016,18 @@ Stryd 感測器請使用：A = -0.96, B = 1.33
     <message>
         <source>Tiles Options</source>
         <translation>資訊磚選項</translation>
+    </message>
+    <message>
+        <source>Track Lap</source>
+        <translation>跑道圈</translation>
+    </message>
+    <message>
+        <source>The distance as laps of a running track: the place on the track, the number and the time of the lap. The laps of the saved workout do not change.</source>
+        <translation>以跑道圈數顯示距離：在跑道上的位置、圈號和時間。已儲存訓練的圈數不變。</translation>
+    </message>
+    <message>
+        <source>Track length (m):</source>
+        <translation>跑道長度（公尺）：</translation>
     </message>
     <message>
         <source>Black screen</source>

@@ -1,0 +1,84 @@
+#ifndef TARGETHINT_H
+#define TARGETHINT_H
+
+#include <QtGlobal>
+#include <cmath>
+
+// How a metric of a tile stands to the target of the training program: on it, or how much is missing or too much. For
+// display only
+namespace targethint {
+
+enum class State { None, On, Low, High };
+
+struct Target {
+    // on target from low to high, both included
+    double low = NAN;
+    double high = NAN;
+    // the value to come back to: the target itself, NAN for a range - then its nearer end
+    double aim = NAN;
+    bool isValid() const { return !std::isnan(low) && !std::isnan(high); }
+};
+
+// 5 % either way, not less than 10 W: a small target would otherwise ask for more than anyone can hold
+inline Target power(double watts) {
+    const double room = qMax(10.0, watts * 0.05);
+    return watts > 0 ? Target{watts - room, watts + room, watts} : Target();
+}
+
+inline Target cadence(double rpm) { return rpm > 0 ? Target{rpm - 5, rpm + 5, rpm} : Target(); }
+
+// A range of the program: at least `room` either way of its middle
+inline Target range(double low, double high, double room) {
+    if (!(low > 0) || !(high >= low))
+        return Target();
+    const double middle = (low + high) / 2;
+    if (high == low)
+        return Target{low - room, high + room, middle};
+    return Target{qMin(low, middle - room), qMax(high, middle + room), NAN};
+}
+
+inline State stateOf(const Target &target, double value) {
+    if (!target.isValid() || std::isnan(value))
+        return State::None;
+    return value < target.low ? State::Low : value > target.high ? State::High : State::On;
+}
+
+// How much to add or to take off, 0 on target
+inline double missing(const Target &target, double value) {
+    switch (stateOf(target, value)) {
+    case State::Low:
+        return (std::isnan(target.aim) ? target.low : target.aim) - value;
+    case State::High:
+        return value - (std::isnan(target.aim) ? target.high : target.aim);
+    default:
+        return 0;
+    }
+}
+
+// The state a tile shows, asked once a second. The target is left only after three seconds out of it, so that the tile does
+// not blink at its edge. All the rest shows at once: "17 W more" under a value above the target would be wrong
+class Tracker {
+  public:
+    static constexpr int secondsToChange = 3;
+    State next(const Target &target, double value) {
+        const State now = stateOf(target, value);
+        // a ramp moves its target a little every second: only a step to another one begins anew
+        const bool jumped = target.isValid() && m_target.isValid() && stateOf(target, (m_target.low + m_target.high) / 2) != State::On;
+        m_target = target;
+        if (m_shown != State::On || now == State::None || now == State::On || jumped || ++m_seconds > secondsToChange) {
+            m_shown = now;
+            m_seconds = 0;
+        }
+        return m_shown;
+    }
+
+  private:
+    Target m_target;
+    State m_shown = State::None;
+    // out of the target while it is still shown as met
+    int m_seconds = 0;
+};
+
+} // namespace targethint
+
+#endif // TARGETHINT_H
