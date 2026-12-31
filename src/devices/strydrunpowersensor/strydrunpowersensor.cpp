@@ -500,11 +500,12 @@ void strydrunpowersensor::characteristicChanged(const QLowEnergyCharacteristic &
         // uint8_t: 340 (a doubled 170) would arrive as 84
         emit cadenceChanged(qMin(cadence, 255.0));
         if (treadmill_from_sensor) {
+            // The Zwift RunPod sends the speed 0 once and is silent until the next step: the time after a 0 is a stand
+            const double movedMs = Speed.value() == 0 ? 0 : lastRefreshCadenceChanged.msecsTo(now);
             Speed = speed;
 
             emit speedChanged(speed);
-            Distance += ((Speed.value() / 3600000.0) *
-                         ((double)lastRefreshCadenceChanged.msecsTo(now)));
+            Distance += (Speed.value() / 3600000.0) * movedMs;
             emit debug(QStringLiteral("Current Distance: ") + QString::number(Distance.value()));
             emit debug(QStringLiteral("Current Speed: ") + QString::number(speed));
             if (powerReceived == false) {
