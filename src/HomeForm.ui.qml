@@ -88,8 +88,10 @@ Page {
             readonly property int labelInset: paired ? 12 : 24
             // A new set of buttons fades in and ignores a tap that begins in its first 300 ms (the double
             // tap time of Android): the second tap of a double tap on Pause would otherwise land on Stop
-            // (or Resume) under the finger. By the clock, not by the end of the fade: Qt 5.15 moves an
-            // animation 1/60 s a frame on Android, so on a 120 Hz screen it ends in half its duration
+            // (or Resume) under the finger. Both the clock and the fade: Qt 5.15 moves an animation 1/60 s
+            // a frame on Android, so at 120 frames a second it ends in half its duration; and a tap queued
+            // while the thread was busy (Stop writes the FIT file) comes late by the clock, but the fade
+            // stood still meanwhile
             readonly property int workoutState: rootItem.workoutStopped ? 2 : (rootItem.workoutPaused ? 1 : 0)
             property real shown: 1
             property double changedAt: 0
@@ -98,7 +100,7 @@ Page {
             property bool taken: false
             function settled() {
                 var passed = Date.now() - changedAt
-                return passed < 0 || passed >= 300 // below 0: the clock was set back
+                return !appear.running && (passed < 0 || passed >= 300) // below 0: the clock was set back
             }
             onWorkoutStateChanged: if (byState) { taken = false; changedAt = Date.now(); appear.restart() }
             NumberAnimation {
