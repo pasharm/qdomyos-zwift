@@ -84,7 +84,7 @@ Page {
             readonly property bool byState: window.ui.stateButtons
             readonly property bool paired: byState && rootItem.workoutPaused
             // Room left at the ends of a pill beside its label: smaller in the pair (180 and 116 dp),
-            // so "Продолжить" (ru) and "Arrêter" (fr) fit there
+            // so "Hentikan" (id) fits on Stop, and more of the words at a larger text
             readonly property int labelInset: paired ? 12 : 24
             // A new set of buttons fades in and ignores a tap that begins in its first 300 ms (the double
             // tap time of Android): the second tap of a double tap on Pause would otherwise land on Stop
