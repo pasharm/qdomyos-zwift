@@ -3976,12 +3976,28 @@ A következő kérdésekkel a QZ-t az edzőgépéhez és a céljaihoz szabhatja.
         <translation>Idő</translation>
     </message>
     <message>
+        <source>Calories</source>
+        <translation>Kalória</translation>
+    </message>
+    <message>
+        <source>Elevation</source>
+        <translation>Szintemelkedés</translation>
+    </message>
+    <message>
         <source>Decrease</source>
         <translation>Csökkentés</translation>
     </message>
     <message>
         <source>Increase</source>
         <translation>Növelés</translation>
+    </message>
+    <message>
+        <source>Done so far: %1</source>
+        <translation>Eddig teljesítve: %1</translation>
+    </message>
+    <message>
+        <source>Elevation is counted only while there is an incline.</source>
+        <translation>A szintemelkedés csak emelkedő mellett számolódik.</translation>
     </message>
     <message>
         <source>The Goal tile shows how much is left. The goal does not stop the workout.</source>
@@ -5781,6 +5797,10 @@ majd indítsa újra a QZ-t</translation>
         <translation>még kb. %1 perc</translation>
     </message>
     <message>
+        <source>kcal</source>
+        <translation>kcal</translation>
+    </message>
+    <message>
         <source>%1 min</source>
         <translation>%1 perc</translation>
     </message>
@@ -5788,6 +5808,11 @@ majd indítsa újra a QZ-t</translation>
         <source>Goal: %1</source>
         <extracomment>Tile title: the goal of the workout, &quot;Goal: 20 km&quot;, &quot;Goal: 30 min&quot;</extracomment>
         <translation>Cél: %1</translation>
+    </message>
+    <message>
+        <source>Climb: %1</source>
+        <extracomment>Tile title: the goal of the workout is elevation gain, &quot;Climb: 300 m&quot;</extracomment>
+        <translation>Szintem.: %1</translation>
     </message>
     <message>
         <source>%1% done</source>
@@ -11832,6 +11857,10 @@ Alapértelmezett: A = -0.96, B = 1.33</translation>
     <message>
         <source>Workout Goal</source>
         <translation>Edzéscél</translation>
+    </message>
+    <message>
+        <source>What is left of the goal of the workout: a distance, a time, calories or elevation gain. Choose the goal with Workout Goal in the menu or with a tap on the tile.</source>
+        <translation>Mennyi van hátra az edzés céljából: távolság, idő, kalória vagy szintemelkedés. A cél a menü „Edzéscél” pontjával vagy a csempére koppintva választható ki.</translation>
     </message>
     <message>
         <source>What is left of the goal of the workout, a distance or a time. Choose the goal with Workout Goal in the menu or with a tap on the tile.</source>
