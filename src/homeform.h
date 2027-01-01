@@ -94,6 +94,9 @@ class DataObject : public QObject {
     // teeth, and what a tile of two cells across draws of them (tile_gears_drawing): "cassette" or "chain"
     Q_PROPERTY(QVariantMap drive READ drive NOTIFY driveChanged)
     Q_PROPERTY(QString drawing READ drawing NOTIFY drawingChanged)
+    // The tile Resistance of the modern look: {now, limit, target}, the target only when the workout asks for another level; empty when the limit
+    // of the machine is not known (homeform::resistanceLevel). Its drawing (tile_resistance_drawing): "steps", "arc" or "bar"
+    Q_PROPERTY(QVariantMap level READ level NOTIFY levelChanged)
 
   public:
     DataObject(const QString &name, const QString &icon, const QString &value, bool writable, const QString &id,
@@ -118,6 +121,7 @@ class DataObject : public QObject {
     void setAveragesShown(bool shown);
     void setDrive(const QVariantMap &drive);
     void setDrawing(const QString &drawing);
+    void setLevel(const QVariantMap &level);
     // The second line "AVG: ... MAX: ...", after the zone if there is one
     void setAverages(const QString &average, const QString &maximum, const QString &zone = QString());
     QString name() { return m_name; }
@@ -145,6 +149,7 @@ class DataObject : public QObject {
     bool averagesShown() { return m_averagesShown; }
     QVariantMap drive() { return m_drive; }
     QString drawing() { return m_drawing; }
+    QVariantMap level() { return m_level; }
 
     QString m_id;
     QString m_name;
@@ -168,6 +173,7 @@ class DataObject : public QObject {
     bool m_averagesShown = true;
     QVariantMap m_drive;
     QString m_drawing;
+    QVariantMap m_level;
 
   signals:
     void valueChanged(QString value);
@@ -191,6 +197,7 @@ class DataObject : public QObject {
     void averagesShownChanged();
     void driveChanged();
     void drawingChanged();
+    void levelChanged();
 };
 
 class homeform : public QObject {
@@ -1190,6 +1197,13 @@ public:
     static QString gearsDrawing(const QString &setting);
     // Edit mode of the home page (ChartTilePanel.qml): the drawing of the Gears tile, stored and shown at once
     Q_INVOKABLE void setGearsDrawing(const QString &drawing);
+    // The setting tile_resistance_drawing: "arc" or "bar", anything else is "steps"
+    static QString resistanceDrawing(const QString &setting);
+    // Edit mode of the home page (ChartTilePanel.qml): the drawing of the Resistance tile, stored and shown at once
+    Q_INVOKABLE void setResistanceDrawing(const QString &drawing);
+    // The level of the Resistance tile, empty when the limit of the machine is not known. asked: the row of the workout has a
+    // resistance, the last request is its target
+    static QVariantMap resistanceLevel(bluetoothdevice *device, bool asked);
     // The target of the T.Incline tile for the session record. A bike without a requested incline shows "N/A":
     // -100, as bike::lastRequestedInclination(), because 0 is a target like any other
     static double recordedTargetIncline(const QString &tileValue);
@@ -1616,6 +1630,8 @@ public:
     void updateTileSizes();
     void updateTileAverages();
     void updateGearsDrawing();
+    void updateResistanceDrawing();
+    void updateResistanceLevel();
     void setHrZoneTileNames(bool individualMode);
     bool fillTiles(QList<QObject *> &list, bool all);
     void addTile(QList<QObject *> &list, DataObject *tile, const QString &enabledKey, const QString &orderKey);

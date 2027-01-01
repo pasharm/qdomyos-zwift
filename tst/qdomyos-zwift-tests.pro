@@ -64,6 +64,7 @@ SOURCES += \
         ToolTests/charttiletests.cpp \
         ToolTests/tilesizetests.cpp \
         ToolTests/gearsdrivetests.cpp \
+        ToolTests/resistanceleveltests.cpp \
         ToolTests/currentsetuptests.cpp \
         ToolTests/pelotonstarttests.cpp \
         ToolTests/workoutgoaltests.cpp \
