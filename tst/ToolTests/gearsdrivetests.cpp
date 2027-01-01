@@ -128,7 +128,6 @@ TEST(GearsDrawingTest, TheTileTellsOnlyOfAChange) {
 class GearsTileTestAccess {
   public:
     static void setSnap(wahookickrsnapbike &bike) { bike.KICKR_SNAP = true; }
-    static void setToputure(ftmsbike &bike) { bike.toputureFitShowMode = true; }
     static QByteArray slopeFrame(ftmsbike &bike, const QByteArray &frame) {
         bike.lastGearValue = bike.gears();
         return bike.simulationFrameWithGears(frame);
@@ -245,10 +244,6 @@ TEST_F(GearsTileTest, FtmsShowsTheTeethOnlyWithTheRatioCommand) {
     set(QZSettings::gears_zwift_ratio, true);
     expectTeeth(withService, 38, 21);
     expectOnlyTheNumber(withoutService, "6");
-
-    // this transport sends no gear command
-    GearsTileTestAccess::setToputure(withService);
-    expectOnlyTheNumber(withService, "6");
 }
 
 TEST_F(GearsTileTest, OffsetBikesShowTheNumber) {

@@ -3630,7 +3630,7 @@ void ftmsbike::controllerStateChanged(QLowEnergyController::ControllerState stat
 // offset of the slope or the resistance
 bool ftmsbike::usesGearTable() const {
     QSettings settings;
-    return !toputureFitShowMode && zwiftPlayServiceAvailable() &&
+    return zwiftPlayServiceAvailable() &&
            settings.value(QZSettings::gears_zwift_ratio, QZSettings::default_gears_zwift_ratio).toBool();
 }
 
