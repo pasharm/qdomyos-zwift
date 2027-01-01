@@ -8,7 +8,7 @@ A switch that no branch reads by its key (it belongs to another tile) is shown f
 
 In src/settings.qml a setting names its kinds itself (machines: "bike rower"). A misspelt kind would hide the setting for
 everyone, one in a section without MachineRows would never be hidden, and MachineRows writes over a "visible" of the
-setting ("property bool wanted" is for that), so these are checked too. The sections SharedMachineOptions takes its
+setting ("property bool wanted" is for that), so these are checked too. The sections SharedSettings takes its
 settings from (homes: [...]) hide as a whole: there the kinds say who else the setting is for, all four may be named.
 
 Usage: python3 tools/check_machine_tiles.py   (from the repository root)
