@@ -3209,7 +3209,7 @@ Do you want to update QZ settings?</source>
     </message>
     <message>
         <source>Max Cadence</source>
-        <translation type="unfinished"></translation>
+        <translation>الحد الأقصى للإيقاع</translation>
     </message>
     <message>
         <source>AVG Resistance</source>
