@@ -9489,14 +9489,6 @@ Vnesite jo spodaj:</translation>
         <translation>Ko se ploščice na glavnem zaslonu nehajo pomikati, se ustavijo pri celi vrstici ali na koncu seznama, tako da nobena ploščica ni prerezana na pol.</translation>
     </message>
     <message>
-        <source>Buttons follow the workout state</source>
-        <translation>Gumbi glede na stanje vadbe</translation>
-    </message>
-    <message>
-        <source>Modern interface: one wide Start button, while paused Resume and Stop. Off: Start/Pause and Stop side by side.</source>
-        <translation>Novi vmesnik: en širok gumb »Začni«, med premorom pa »Nadaljuj« in »Ustavi«. Izklopljeno: »Začni/premor« in »Ustavi« drug ob drugem.</translation>
-    </message>
-    <message>
         <source>Appearance</source>
         <translation>Videz</translation>
     </message>

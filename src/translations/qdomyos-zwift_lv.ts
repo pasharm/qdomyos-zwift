@@ -9489,14 +9489,6 @@ Ievadiet to zemāk:</translation>
         <translation>Kad flīzes galvenajā ekrānā beidz ritināties, tās apstājas pie veselas rindas vai saraksta beigās, tāpēc neviena flīze nav pārgriezta uz pusēm.</translation>
     </message>
     <message>
-        <source>Buttons follow the workout state</source>
-        <translation>Pogas atbilstoši treniņa stāvoklim</translation>
-    </message>
-    <message>
-        <source>Modern interface: one wide Start button, while paused Resume and Stop. Off: Start/Pause and Stop side by side.</source>
-        <translation>Mūsdienīga saskarne: viena plata poga „Sākt”, pauzes laikā – „Atsākt” un „Apturēt”. Izslēgts: „Sākt/pauze” un „Apturēt” blakus.</translation>
-    </message>
-    <message>
         <source>Appearance</source>
         <translation>Izskats</translation>
     </message>

@@ -9489,14 +9489,6 @@ Please enter it below:</source>
         <translation>Kai plytelės pagrindiniame ekrane nustoja slinkti, jos sustoja ties visa eilute arba sąrašo pabaiga, todėl nė viena plytelė nebūna perpjauta per pusę.</translation>
     </message>
     <message>
-        <source>Buttons follow the workout state</source>
-        <translation>Mygtukai pagal treniruotės būseną</translation>
-    </message>
-    <message>
-        <source>Modern interface: one wide Start button, while paused Resume and Stop. Off: Start/Pause and Stop side by side.</source>
-        <translation>Moderni sąsaja: vienas platus mygtukas „Pradėti“, per pauzę – „Tęsti“ ir „Stop“. Išjungta: „Pradėti/pauzė“ ir „Stop“ greta.</translation>
-    </message>
-    <message>
         <source>Appearance</source>
         <translation>Išvaizda</translation>
     </message>

@@ -11161,14 +11161,6 @@ Per defecte: A = -0.96, B = 1.33</translation>
         <translation>Quan les rajoles de la pantalla principal deixen de desplaçar-se, s’aturen en una fila sencera o al final de la llista, de manera que cap rajola no queda tallada per la meitat.</translation>
     </message>
     <message>
-        <source>Buttons follow the workout state</source>
-        <translation>Botons segons l’estat de l’entrenament</translation>
-    </message>
-    <message>
-        <source>Modern interface: one wide Start button, while paused Resume and Stop. Off: Start/Pause and Stop side by side.</source>
-        <translation>Interfície moderna: un sol botó ample Inicia; en pausa, Reprèn i Atura. Desactivat: Inicia/Pausa i Atura un al costat de l’altre.</translation>
-    </message>
-    <message>
         <source>Appearance</source>
         <translation>Aspecte</translation>
     </message>

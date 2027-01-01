@@ -11161,14 +11161,6 @@ Default: A = -0.96, B = 1.33</source>
         <translation>เมื่อไทล์บนหน้าจอ​หลักหยุดเลื่อน ไทล์จะหยุดตรงแถว​พอดีหรือที่ท้าย​รายการ จึงไม่มีไทล์ที่ถูกตัด​ครึ่ง</translation>
     </message>
     <message>
-        <source>Buttons follow the workout state</source>
-        <translation>ปุ่มตามสถานะ​การออกกำลังกาย</translation>
-    </message>
-    <message>
-        <source>Modern interface: one wide Start button, while paused Resume and Stop. Off: Start/Pause and Stop side by side.</source>
-        <translation>อินเทอร์เฟซ​สมัยใหม่: ปุ่ม “เริ่ม” กว้างปุ่มเดียว ขณะพักมีปุ่ม “ทำต่อ” และ “หยุด” ปิด: ปุ่ม “เริ่ม/พัก” และ “หยุด” อยู่ข้างกัน</translation>
-    </message>
-    <message>
         <source>Appearance</source>
         <translation>รูปลักษณ์</translation>
     </message>

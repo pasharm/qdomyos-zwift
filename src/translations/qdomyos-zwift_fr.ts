@@ -9628,14 +9628,6 @@ Veuillez le saisir ci-dessous :</translation>
         <translation>Quand les tuiles de l’écran principal cessent de défiler, elles s’arrêtent sur une rangée entière ou sur la fin de la liste, afin qu’aucune tuile ne soit coupée en deux.</translation>
     </message>
     <message>
-        <source>Buttons follow the workout state</source>
-        <translation>Boutons selon l&apos;état de l&apos;entraînement</translation>
-    </message>
-    <message>
-        <source>Modern interface: one wide Start button, while paused Resume and Stop. Off: Start/Pause and Stop side by side.</source>
-        <translation>Interface moderne : un seul grand bouton Démarrer ; en pause, Reprendre et Arrêter. Désactivé : Démarrer/Pause et Arrêter côte à côte.</translation>
-    </message>
-    <message>
         <source>Appearance</source>
         <translation>Apparence</translation>
     </message>

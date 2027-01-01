@@ -11008,14 +11008,6 @@ Alapértelmezett: A = -0.96, B = 1.33</translation>
         <translation>Amikor a főképernyő csempéi görgetés után megállnak, egy teljes sorra vagy a lista végére igazodnak, így egyik csempe sem vágódik ketté.</translation>
     </message>
     <message>
-        <source>Buttons follow the workout state</source>
-        <translation>A gombok követik az edzés állapotát</translation>
-    </message>
-    <message>
-        <source>Modern interface: one wide Start button, while paused Resume and Stop. Off: Start/Pause and Stop side by side.</source>
-        <translation>Modern felület: egy széles Indítás gomb, szünetben Folytatás és Stop. Ki: az Indítás/Szünet és a Stop egymás mellett van.</translation>
-    </message>
-    <message>
         <source>Appearance</source>
         <translation>Megjelenés</translation>
     </message>

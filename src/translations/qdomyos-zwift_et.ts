@@ -9489,14 +9489,6 @@ Sisestage see allpool:</translation>
         <translation>Kui põhikuval paanide kerimine lõpeb, peatuvad need terve rea kohal või loendi lõpus, nii et ükski paan ei jää pooleks lõigatuks.</translation>
     </message>
     <message>
-        <source>Buttons follow the workout state</source>
-        <translation>Nupud järgivad treeningu olekut</translation>
-    </message>
-    <message>
-        <source>Modern interface: one wide Start button, while paused Resume and Stop. Off: Start/Pause and Stop side by side.</source>
-        <translation>Modernne liides: üks lai nupp „Alusta“, pausi ajal „Jätka“ ja „Peata“. Väljas: „Alusta/paus“ ja „Peata“ kõrvuti.</translation>
-    </message>
-    <message>
         <source>Appearance</source>
         <translation>Välimus</translation>
     </message>

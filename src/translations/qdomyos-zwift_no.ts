@@ -11008,14 +11008,6 @@ Standard: A = -0.96, B = 1.33</translation>
         <translation>Når flisene på hovedskjermen slutter å rulle, stopper de på en hel rad eller ved slutten av listen, slik at ingen flis kuttes i to.</translation>
     </message>
     <message>
-        <source>Buttons follow the workout state</source>
-        <translation>Knappene følger treningsøkten</translation>
-    </message>
-    <message>
-        <source>Modern interface: one wide Start button, while paused Resume and Stop. Off: Start/Pause and Stop side by side.</source>
-        <translation>Moderne grensesnitt: én bred knapp for Start, og under pause Fortsett og Stopp. Av: Start/pause og Stopp side om side.</translation>
-    </message>
-    <message>
         <source>Appearance</source>
         <translation>Utseende</translation>
     </message>

@@ -9504,14 +9504,6 @@ IMPORTANT NOTES:
         <translation>Когато плочките на основния екран спрат да се превъртат, те застават на цял ред или в края на списъка, така че никоя плочка не остава срязана наполовина.</translation>
     </message>
     <message>
-        <source>Buttons follow the workout state</source>
-        <translation>Бутони според състоянието на тренировката</translation>
-    </message>
-    <message>
-        <source>Modern interface: one wide Start button, while paused Resume and Stop. Off: Start/Pause and Stop side by side.</source>
-        <translation>Модерен интерфейс: един широк бутон „Старт“, а по време на пауза – „Продължи“ и „Стоп“. Изключено: „Старт/пауза“ и „Стоп“ един до друг.</translation>
-    </message>
-    <message>
         <source>Appearance</source>
         <translation>Външен вид</translation>
     </message>

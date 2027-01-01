@@ -9560,14 +9560,6 @@ Please enter it below:</source>
         <translation>Когда плитки на главном экране перестают прокручиваться, они встают ровно по ряду или по концу списка, и ни одна плитка не обрезана.</translation>
     </message>
     <message>
-        <source>Buttons follow the workout state</source>
-        <translation>Кнопки по состоянию тренировки</translation>
-    </message>
-    <message>
-        <source>Modern interface: one wide Start button, while paused Resume and Stop. Off: Start/Pause and Stop side by side.</source>
-        <translation>Новый интерфейс: одна широкая кнопка «Старт», на паузе – «Продолжить» и «Стоп». Выключено: «Старт/Пауза» и «Стоп» рядом.</translation>
-    </message>
-    <message>
         <source>Appearance</source>
         <translation>Оформление</translation>
     </message>

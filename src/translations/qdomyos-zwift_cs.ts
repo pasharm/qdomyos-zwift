@@ -11056,14 +11056,6 @@ Výchozí: A = -0.96, B = 1.33</translation>
         <translation>Když se dlaždice na hlavní obrazovce přestanou posouvat, zastaví se na celém řádku nebo na konci seznamu, takže žádná dlaždice není useknutá napůl.</translation>
     </message>
     <message>
-        <source>Buttons follow the workout state</source>
-        <translation>Tlačítka podle stavu tréninku</translation>
-    </message>
-    <message>
-        <source>Modern interface: one wide Start button, while paused Resume and Stop. Off: Start/Pause and Stop side by side.</source>
-        <translation>Moderní rozhraní: jedno široké tlačítko Start, při pauze Pokračovat a Stop. Vypnuto: Start/Pauza a Stop vedle sebe.</translation>
-    </message>
-    <message>
         <source>Appearance</source>
         <translation>Vzhled</translation>
     </message>

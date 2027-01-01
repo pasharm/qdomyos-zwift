@@ -11053,14 +11053,6 @@ A와 B가 모두 0이면 QZ는 기본 공식 9.8 × 체중 × (경사도/100)을
         <translation>메인 화면의 타일 스크롤이 멈추면 한 행 단위 또는 목록 끝에 맞춰 정렬되어 타일이 반만 잘려 보이지 않습니다.</translation>
     </message>
     <message>
-        <source>Buttons follow the workout state</source>
-        <translation>운동 상태에 따른 버튼</translation>
-    </message>
-    <message>
-        <source>Modern interface: one wide Start button, while paused Resume and Stop. Off: Start/Pause and Stop side by side.</source>
-        <translation>새 인터페이스: 넓은 시작 버튼 하나를 표시하고, 일시 중지 중에는 재개와 중지를 표시합니다. 끄기: 시작/일시 중지와 중지를 나란히 표시합니다.</translation>
-    </message>
-    <message>
         <source>Appearance</source>
         <translation>화면 모드</translation>
     </message>

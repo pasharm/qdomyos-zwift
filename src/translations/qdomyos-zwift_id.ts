@@ -11164,14 +11164,6 @@ Bawaan: A = -0.96, B = 1.33</translation>
         <translation>Saat ubin di layar utama berhenti bergulir, ubin berhenti tepat pada satu baris penuh atau di akhir daftar, sehingga tidak ada ubin yang terpotong setengah.</translation>
     </message>
     <message>
-        <source>Buttons follow the workout state</source>
-        <translation>Tombol mengikuti status latihan</translation>
-    </message>
-    <message>
-        <source>Modern interface: one wide Start button, while paused Resume and Stop. Off: Start/Pause and Stop side by side.</source>
-        <translation>Antarmuka modern: satu tombol lebar Mulai; saat dijeda, Lanjutkan dan Hentikan. Nonaktif: Mulai/Jeda dan Hentikan berdampingan.</translation>
-    </message>
-    <message>
         <source>Appearance</source>
         <translation>Tampilan</translation>
     </message>

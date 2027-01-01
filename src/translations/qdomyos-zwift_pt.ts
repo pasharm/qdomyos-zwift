@@ -8525,14 +8525,6 @@ Abrir o ecrã da autorização?</translation>
         <translation>Quando os tiles da tela principal param de rolar, eles se alinham a uma linha inteira ou ao fim da lista, para que nenhum tile fique cortado ao meio.</translation>
     </message>
     <message>
-        <source>Buttons follow the workout state</source>
-        <translation>Botões conforme o estado do treino</translation>
-    </message>
-    <message>
-        <source>Modern interface: one wide Start button, while paused Resume and Stop. Off: Start/Pause and Stop side by side.</source>
-        <translation>Interface moderna: um botão largo Iniciar; em pausa, Retomar e Parar. Desligado: Iniciar/Pausar e Parar lado a lado.</translation>
-    </message>
-    <message>
         <source>Appearance</source>
         <translation>Aparência</translation>
     </message>

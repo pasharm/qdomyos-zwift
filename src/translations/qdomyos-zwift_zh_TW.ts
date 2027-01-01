@@ -11161,14 +11161,6 @@ Stryd 感測器請使用：A = -0.96, B = 1.33
         <translation>主畫面上的資訊磚停止捲動時，會停在整列或清單末端，不會有資訊磚被切成一半。</translation>
     </message>
     <message>
-        <source>Buttons follow the workout state</source>
-        <translation>按鈕隨訓練狀態變化</translation>
-    </message>
-    <message>
-        <source>Modern interface: one wide Start button, while paused Resume and Stop. Off: Start/Pause and Stop side by side.</source>
-        <translation>現代介面：一個寬的「開始」按鈕，暫停時顯示「繼續」和「停止」。關閉：「開始/暫停」和「停止」並排。</translation>
-    </message>
-    <message>
         <source>Appearance</source>
         <translation>外觀</translation>
     </message>

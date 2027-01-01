@@ -11053,14 +11053,6 @@ Domyślnie: A = -0.96, B = 1.33</translation>
         <translation>Gdy kafelki na ekranie głównym przestają się przewijać, zatrzymują się na pełnym rzędzie lub na końcu listy, więc żaden kafelek nie jest ucięty w połowie.</translation>
     </message>
     <message>
-        <source>Buttons follow the workout state</source>
-        <translation>Przyciski według stanu treningu</translation>
-    </message>
-    <message>
-        <source>Modern interface: one wide Start button, while paused Resume and Stop. Off: Start/Pause and Stop side by side.</source>
-        <translation>Nowoczesny interfejs: jeden szeroki przycisk Start, podczas pauzy Wznów i Stop. Wyłączone: Start/Pauza i Stop obok siebie.</translation>
-    </message>
-    <message>
         <source>Appearance</source>
         <translation>Wygląd</translation>
     </message>
