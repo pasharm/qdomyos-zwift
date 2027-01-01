@@ -1496,6 +1496,8 @@ const QString QZSettings::tile_sizes = QStringLiteral("tile_sizes");
 const QString QZSettings::default_tile_sizes = QLatin1String("");
 const QString QZSettings::tile_averages_hidden = QStringLiteral("tile_averages_hidden");
 const QString QZSettings::default_tile_averages_hidden = QLatin1String("");
+const QString QZSettings::tile_gears_drawing = QStringLiteral("tile_gears_drawing");
+const QString QZSettings::default_tile_gears_drawing = QStringLiteral("cassette");
 
 QVariant allSettings[][2] = {
     {QZSettings::cryptoKeySettingsProfiles, QZSettings::default_cryptoKeySettingsProfiles},
@@ -2684,6 +2686,7 @@ QVariant allSettings[][2] = {
     {QZSettings::tile_rower_pace_level_enabled, QZSettings::default_tile_rower_pace_level_enabled},
     {QZSettings::tile_rower_pace_level_order, QZSettings::default_tile_rower_pace_level_order},
     {QZSettings::ftms_hint_device, QZSettings::default_ftms_hint_device},
+    {QZSettings::tile_gears_drawing, QZSettings::default_tile_gears_drawing},
 };
 
 // Keep the count in sync with the actual array entries when new settings are added.

@@ -3277,6 +3277,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
             property int tile_rower_pace_level_order: 86
             property bool treadmill_ftms_stop_saves_workout: false
             property string ftms_hint_device: ""
+            property string tile_gears_drawing: "cassette"
 
         }
 
