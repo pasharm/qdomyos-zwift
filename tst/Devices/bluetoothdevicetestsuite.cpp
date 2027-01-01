@@ -294,7 +294,8 @@ void BluetoothDeviceTestSuite::test_oneDriverPerMachine() {
     QObject::connect(&bt, &bluetooth::bluetoothDeviceConnected, &bt,
                      [&](bluetoothdevice *b) { drivers << QString::fromStdString(this->getTypeName(b)); });
 
-    const QBluetoothUuid otherUuid{QStringLiteral("b8f79bac-32e5-11ed-a261-0242ac120003")};
+    // with an address of its own: devices without one are the same entry of the list, see SAME_BLUETOOTH_DEVICE
+    const QBluetoothDeviceInfo other(QBluetoothAddress(quint64(2)), QStringLiteral("Somebody's TV"), 0);
     for(const QString &deviceName : this->names)
     {
         auto configurations = this->getConfigurations(testData, deviceName, true);
@@ -308,7 +309,7 @@ void BluetoothDeviceTestSuite::test_oneDriverPerMachine() {
             drivers.clear();
             this->tryDetectDevice(bt, *discoveryInfo.DeviceInfo());
             // the search has not stopped yet: the next advertisement goes through the whole list again
-            this->tryDetectDevice(bt, QBluetoothDeviceInfo(otherUuid, QStringLiteral("Somebody's TV"), 0));
+            this->tryDetectDevice(bt, other);
 
             EXPECT_LE(drivers.size(), 1) << "\"" << deviceName.toStdString() << "\", configuration " << i
                                          << ": " << drivers.join(QStringLiteral(" + ")).toStdString();

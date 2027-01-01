@@ -120,16 +120,16 @@ TEST(IConsoleTypeHint, ClassicBluetoothConsoleGetsOneDriver) {
         QStringList drivers;
         QObject::connect(&bluetoothDevice, &bluetooth::bluetoothDeviceConnected, &bluetoothDevice,
                          [&](bluetoothdevice *b) { drivers << QString(typeid(*b).name()); });
-        const auto advertise = [&](const char *uuid, const char *name) {
+        const auto advertise = [&](quint64 address, const char *name) {
             bluetoothDevice.deviceDiscovered(
-                QBluetoothDeviceInfo(QBluetoothUuid(QString::fromLatin1(uuid)), QString::fromLatin1(name), 0));
+                QBluetoothDeviceInfo(QBluetoothAddress(address), QString::fromLatin1(name), 0));
         };
-        advertise("b8f79bac-32e5-11ed-a261-0242ac120002", "iConsole+0001");
+        advertise(1, "iConsole+0001");
         if (setting.isEmpty()) {
             EXPECT_NE(dynamic_cast<iconsolebike *>(bluetoothDevice.device()), nullptr);
         }
         // the search has not stopped yet: another device nearby is found
-        advertise("b8f79bac-32e5-11ed-a261-0242ac120003", "Somebody's TV");
+        advertise(2, "Somebody's TV");
         EXPECT_EQ(drivers.size(), 1) << qPrintable(setting) << ": " << qPrintable(drivers.join(QStringLiteral(" + ")));
         bluetoothDevice.restart();
     }
