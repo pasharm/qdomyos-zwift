@@ -66,6 +66,7 @@ SOURCES += \
         ToolTests/gearsdrivetests.cpp \
         ToolTests/currentsetuptests.cpp \
         ToolTests/pelotonstarttests.cpp \
+        ToolTests/workoutgoaltests.cpp \
         ToolTests/testsettingstestsuite.cpp \
         ToolTests/testsettingssecuritytestsuite.cpp \
         ToolTests/profilesettingsdecrypttests.cpp \

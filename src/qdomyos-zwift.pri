@@ -438,6 +438,7 @@ else: unix:!android: target.path = /opt/$${TARGET}/bin
 INCLUDEPATH += fit-sdk/ devices/
 
 HEADERS += \
+    $$PWD/workoutgoal.h \
     $$PWD/EventHandler.h \
     $$PWD/characteristics/characteristicnotifier0002.h \
     $$PWD/characteristics/characteristicnotifier0004.h \

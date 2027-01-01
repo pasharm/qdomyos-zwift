@@ -3281,6 +3281,12 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
             property bool treadmill_ftms_stop_saves_workout: false
             property string ftms_hint_device: ""
             property string tile_gears_drawing: "cassette"
+            property bool tile_workout_goal_enabled: false
+            property int tile_workout_goal_order: 0
+            property string tile_workout_goal_look: "left"
+            property string workout_goal_type: "distance"
+            property real workout_goal_distance: 5.0
+            property int workout_goal_minutes: 30
 
         }
 
