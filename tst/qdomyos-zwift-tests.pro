@@ -71,6 +71,7 @@ SOURCES += \
         ToolTests/heartzonestiletests.cpp \
         ToolTests/workoutprofiletests.cpp \
         ToolTests/workoutprofiletiletests.cpp \
+        ToolTests/resistanceleveltests.cpp \
         ToolTests/currentsetuptests.cpp \
         ToolTests/workoutgoaltests.cpp \
         ToolTests/pelotonstarttests.cpp \

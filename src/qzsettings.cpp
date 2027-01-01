@@ -1529,6 +1529,8 @@ const QString QZSettings::tile_route_order = QStringLiteral("tile_route_order");
 const QString QZSettings::tile_route_turned = QStringLiteral("tile_route_turned");
 const QString QZSettings::tile_route_height_enabled = QStringLiteral("tile_route_height_enabled");
 const QString QZSettings::tile_route_height_order = QStringLiteral("tile_route_height_order");
+const QString QZSettings::tile_resistance_drawing = QStringLiteral("tile_resistance_drawing");
+const QString QZSettings::default_tile_resistance_drawing = QStringLiteral("steps");
 const QString QZSettings::tile_workout_goal_enabled = QStringLiteral("tile_workout_goal_enabled");
 const QString QZSettings::tile_workout_goal_order = QStringLiteral("tile_workout_goal_order");
 const QString QZSettings::tile_workout_goal_look = QStringLiteral("tile_workout_goal_look");
@@ -2763,6 +2765,7 @@ QVariant allSettings[][2] = {
     {QZSettings::workout_goal_minutes, QZSettings::default_workout_goal_minutes},
     {QZSettings::workout_goal_calories, QZSettings::default_workout_goal_calories},
     {QZSettings::workout_goal_elevation, QZSettings::default_workout_goal_elevation},
+    {QZSettings::tile_resistance_drawing, QZSettings::default_tile_resistance_drawing},
 };
 
 // Keep the count in sync with the actual array entries when new settings are added.

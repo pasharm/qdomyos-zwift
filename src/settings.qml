@@ -3449,6 +3449,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
             property int workout_goal_minutes: 30
             property int workout_goal_calories: 300
             property real workout_goal_elevation: 300.0
+            property string tile_resistance_drawing: "steps"
 
         }
 

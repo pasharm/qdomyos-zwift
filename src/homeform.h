@@ -103,6 +103,9 @@ class DataObject : public QObject {
     // It in the place of AVG and MAX: state ("on", "low", "high"), far, line, spoken, and the same in the names of averages.
     // Empty without a target now
     Q_PROPERTY(QVariantMap targetHint READ targetHint NOTIFY targetHintChanged)
+    // The tile Resistance of the modern look: {now, limit, target}, the target only when the workout asks for another level; empty when the limit
+    // of the machine is not known (homeform::resistanceLevel). Its drawing (tile_resistance_drawing): "steps", "arc" or "bar"
+    Q_PROPERTY(QVariantMap level READ level NOTIFY levelChanged)
 
   public:
     DataObject(const QString &name, const QString &icon, const QString &value, bool writable, const QString &id,
@@ -128,6 +131,7 @@ class DataObject : public QObject {
     void setDrive(const QVariantMap &drive);
     void setDrawing(const QString &drawing);
     void setTargetHint(bool shown, const QVariantMap &hint);
+    void setLevel(const QVariantMap &level);
     // The second line "AVG: ... MAX: ...", after the zone if there is one
     void setAverages(const QString &average, const QString &maximum, const QString &zone = QString());
     QString name() { return m_name; }
@@ -157,6 +161,7 @@ class DataObject : public QObject {
     QString drawing() { return m_drawing; }
     bool targetShown() { return m_targetShown; }
     QVariantMap targetHint() { return m_targetHint; }
+    QVariantMap level() { return m_level; }
 
     QString m_id;
     QString m_name;
@@ -182,6 +187,7 @@ class DataObject : public QObject {
     QString m_drawing;
     bool m_targetShown = false;
     QVariantMap m_targetHint;
+    QVariantMap m_level;
 
   signals:
     void valueChanged(QString value);
@@ -206,6 +212,7 @@ class DataObject : public QObject {
     void driveChanged();
     void drawingChanged();
     void targetHintChanged();
+    void levelChanged();
 };
 
 class homeform : public QObject {
@@ -1287,6 +1294,13 @@ public:
     // DataObject::targetHint: missing with its unit ("%1 W"), target - its text ("265 W")
     static QVariantMap targetHintMap(targethint::State state, bool farOff, double missing, const QString &unit, const QString &target);
     void updateTargetHints();
+    // The setting tile_resistance_drawing: "arc" or "bar", anything else is "steps"
+    static QString resistanceDrawing(const QString &setting);
+    // Edit mode of the home page (ChartTilePanel.qml): the drawing of the Resistance tile, stored and shown at once
+    Q_INVOKABLE void setResistanceDrawing(const QString &drawing);
+    // The level of the Resistance tile, empty when the limit of the machine is not known. asked: the row of the workout has a
+    // resistance, the last request is its target
+    static QVariantMap resistanceLevel(bluetoothdevice *device, bool asked);
     // The target of the T.Incline tile for the session record. A bike without a requested incline shows "N/A":
     // -100, as bike::lastRequestedInclination(), because 0 is a target like any other
     static double recordedTargetIncline(const QString &tileValue);
@@ -1739,6 +1753,8 @@ public:
     void forceCurveReceived();
     void updateTileAverages();
     void updateGearsDrawing();
+    void updateResistanceDrawing();
+    void updateResistanceLevel();
     void setHrZoneTileNames(bool individualMode);
     bool fillTiles(QList<QObject *> &list, bool all);
     void addTile(QList<QObject *> &list, DataObject *tile, const QString &enabledKey, const QString &orderKey);
