@@ -2289,10 +2289,10 @@ Vai vēlaties atjaunināt QZ iestatījumus?</translation>
     </message>
 </context>
 <context>
-    <name>SharedMachineOptions</name>
+    <name>SharedSettings</name>
     <message>
-        <source>Shared Machine Options</source>
-        <translation>Kopīgās trenažieru opcijas</translation>
+        <source>%1 Options</source>
+        <translation>%1 opcijas</translation>
     </message>
 </context>
 <context>

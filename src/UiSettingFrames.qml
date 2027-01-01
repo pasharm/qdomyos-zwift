@@ -121,6 +121,9 @@ Item {
             c.Layout[key] = v
     }
     function regroup() {
+        // Called later: the page may be gone by then, and its names with it
+        if (!window)
+            return
         // Classic look with the margins as they came: no frames, nothing to give back
         if (!content || (!window.ui.modern && !touched)) {
             if (itemFrames.length)
@@ -248,7 +251,7 @@ Item {
             applyLeading(item.children[i])
     }
     function applyLeadingAll() {
-        if (window.ui.modern && content)
+        if (window && window.ui.modern && content)
             applyLeading(content)
     }
 

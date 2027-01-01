@@ -2289,10 +2289,10 @@ Do you want to update QZ settings?</source>
     </message>
 </context>
 <context>
-    <name>SharedMachineOptions</name>
+    <name>SharedSettings</name>
     <message>
-        <source>Shared Machine Options</source>
-        <translation>Zajedničke mogućnosti sprava</translation>
+        <source>%1 Options</source>
+        <translation>Mogućnosti za %1</translation>
     </message>
 </context>
 <context>
