@@ -17361,6 +17361,15 @@ void homeform::loadSettings(const QUrl &filename) {
 
     QSettings settings;
     QSettings settings2Load(settingsFile, QSettings::IniFormat);
+    // The access tokens of the Peloton users of this device and the time they came stay too: those of the file are older,
+    // and QZ would ask Peloton for new ones
+    QStringList pelotonKept;
+    const QStringList settingsAllKeys = settings.allKeys();
+    for (const QString &s : settingsAllKeys) {
+        if (s.startsWith(QZSettings::peloton_accesstoken + "_") && !settings.value(s).toString().isEmpty()) {
+            pelotonKept << s << QZSettings::peloton_expires + s.mid(QZSettings::peloton_accesstoken.length());
+        }
+    }
     auto settings2LoadAllKeys = settings2Load.allKeys();
     // The id tells this phone from another QZ in the network (DirconManager::chooseIdForNewInstall): a profile of
     // another phone, or one saved before this phone had an id, must not replace it. A saved 0 stays as well
@@ -17370,7 +17379,7 @@ void homeform::loadSettings(const QUrl &filename) {
             continue;
         if (!s.contains(QZSettings::cryptoKeySettingsProfiles)) {
             // peloton refresh token must not be changed because it has one refresh token for peloton user saved locally on the device
-            if(!s.contains(QStringLiteral("peloton_refreshtoken"))) {
+            if (!s.contains(QStringLiteral("peloton_refreshtoken")) && !pelotonKept.contains(s)) {
                 if (!s.contains(QStringLiteral("password")) && !s.contains(QStringLiteral("token"))) {
                     settings.setValue(s, settings2Load.value(s));
                 } else {
