@@ -165,6 +165,7 @@ ColumnLayout {
                     UiChips {
                         width: parent.width
                         base: window.ui.surfaceHigh
+                        inWindow: true
                         caption: field.caption
                         values: picker.sets.map(function (set) { return GearTableRules.setName(set, field.cassette) })
                         // a cassette of one's own can have the ends of a usual one: the whole set is compared
