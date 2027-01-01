@@ -54,7 +54,8 @@ Item {
         // A section inside: its header is dashed
         if (item.machineFilter !== undefined)
             item.machineFilter = filter
-        item.visible = Qt.binding(function () {
+        // A section is made only while it is shown, and is visible with that (AccordionElement.qml)
+        item[item.shown !== undefined ? "shown" : "visible"] = Qt.binding(function () {
             return item.wanted !== false && (rows.others || !rows.isOther(entry))
         })
         return entry

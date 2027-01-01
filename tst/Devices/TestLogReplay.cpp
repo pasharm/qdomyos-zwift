@@ -9,6 +9,7 @@
 #include "devices/domyoselliptical/domyoselliptical.h"
 #include "devices/domyostreadmill/domyostreadmill.h"
 #include "devices/fitshowtreadmill/fitshowtreadmill.h"
+#include "devices/ftmsbike/ftmsbike.h"
 #include "devices/kingsmithr1protreadmill/kingsmithr1protreadmill.h"
 #include "devices/strydrunpowersensor/strydrunpowersensor.h"
 #include "devices/trxappgateusbtreadmill/trxappgateusbtreadmill.h"
@@ -16,7 +17,8 @@
 
 // The packets of real machines, taken from the debug logs of the issues with tools/log_to_replay.py, go through the
 // real drivers. The expected numbers are the ones QZ printed for the same packets when the log was recorded (for FitShow
-// see fitshow_numbers() in the script): a change of a driver that gives a console other numbers fails here.
+// see fitshow_numbers() in the script, for the FTMS bikes ftms_bike_numbers()): a change of a driver that gives a
+// console other numbers fails here.
 //
 // The CSV has the milliseconds from the first packet, the characteristic, the packet and the numbers, no names,
 // addresses, dates or user ids. The characteristic is kept for later tests and not used yet.
@@ -25,6 +27,13 @@
 // - IMMEDIATE: the packets one after the other, with the real clock. Checks the numbers of each packet.
 // - RECORDED: also with the intervals of the log. The clock is simulated, so nothing waits. Checks what the driver adds
 //   up with the time too: distance, calories, elapsed time.
+
+class FtmsBikeLogReplayAccess {
+  public:
+    static void indoorBikeData(ftmsbike &device, const QByteArray &packet) {
+        device.processCharacteristic(QBluetoothUuid(quint16(0x2AD2)), packet);
+    }
+};
 
 class RunPodTestAccess {
   public:
@@ -120,7 +129,7 @@ template <class Driver> class Replayed : public Driver {
         this->bluetoothDevice = info;
         this->m_control = QLowEnergyController::createCentral(info, this);
     }
-    bool receive(const QByteArray &packet) {
+    virtual bool receive(const QByteArray &packet) {
         return QMetaObject::invokeMethod(this, "characteristicChanged", Qt::DirectConnection,
                                          Q_ARG(QLowEnergyCharacteristic, QLowEnergyCharacteristic()),
                                          Q_ARG(QByteArray, packet));
@@ -133,6 +142,16 @@ template <class Driver> class Replayed : public Driver {
         result.calories = this->KCal.value();
         result.elapsed = this->elapsed.value();
         return result;
+    }
+};
+
+// This driver looks at the characteristic: the files have only the packets of the Indoor Bike Data
+class ReplayedFtmsBike : public Replayed<ftmsbike> {
+  public:
+    using Replayed<ftmsbike>::Replayed;
+    bool receive(const QByteArray &packet) override {
+        FtmsBikeLogReplayAccess::indoorBikeData(*this, packet);
+        return true;
     }
 };
 
@@ -225,6 +244,24 @@ class LogReplayTest : public ::testing::Test {
             []() { return 0.0; });
     }
 
+    // The speed only for a log without "Speed calculates on Power": that one depends on the time
+    void replayFtmsBike(const QString &name, int packets, const QString &deviceName) {
+        settings.qsettings.setValue(QZSettings::speed_power_based, false);
+        SimulatedClock clock(false);
+        ReplayedFtmsBike device(false, false, 4, 1.0);
+        device.connectAs(deviceName);
+        bike &values = device;
+        replay(
+            device, 0, name, packets, IMMEDIATE, clock,
+            [&values]() {
+                return QMap<QString, double>{{QStringLiteral("speed"), values.currentSpeed().value()},
+                                             {QStringLiteral("cadence"), values.currentCadence().value()},
+                                             {QStringLiteral("resistance"), values.currentResistance().value()},
+                                             {QStringLiteral("watts"), double(values.watts())}};
+            },
+            []() { return 0.0; });
+    }
+
     void replayDomyosElliptical(const QString &name, int packets) {
         SimulatedClock clock(false);
         Replayed<domyoselliptical> device;
@@ -274,6 +311,22 @@ TEST_F(LogReplayTest, DomyosTreadmillTC1316) {
 
 // #2011
 TEST_F(LogReplayTest, DomyosEllipticalEL0557) { replayDomyosElliptical(QStringLiteral("domyos-el.csv"), 552); }
+
+// #5452: after each packet comes a second one, only with the elapsed time
+TEST_F(LogReplayTest, FtmsBikeTwoPackets) {
+    replayFtmsBike(QStringLiteral("ftms-bike-b94.csv"), 1442, QStringLiteral("B94"));
+}
+
+// #5898: all the fields in one packet of 30 bytes. This log and the next one had "Speed calculates on Power" on: the
+// speed is not checked
+TEST_F(LogReplayTest, FtmsBikeAllTheFields) {
+    replayFtmsBike(QStringLiteral("ftms-bike-rave.csv"), 965, QStringLiteral("Rave"));
+}
+
+// #6407: a packet of 8 bytes, with the speed, the cadence and the power
+TEST_F(LogReplayTest, FtmsBikeShortPacket) {
+    replayFtmsBike(QStringLiteral("ftms-bike-kickr.csv"), 727, QStringLiteral("Wahoo KICKR"));
+}
 
 // #2304: the first packet, which QZ ignored in the log, is not in the file
 TEST_F(LogReplayTest, KingSmithWalkingPad) {
@@ -521,4 +574,37 @@ TEST(QZClockTest, IsTheRealTimeUnlessATestSimulatesIt) {
     timer.start();
     EXPECT_GE(timer.elapsed(), 0);
     EXPECT_LT(timer.elapsed(), 60000);
+}
+
+TEST(DomyosControlTest, ReplaysMotorRepliesWithoutReleasingOnTelemetry) {
+    // EL900 capture: 20 + 3 byte resistance command, then a 23 byte reply;
+    // the 26 byte status can arrive while either motor is still busy.
+    const auto status = QByteArray::fromHex("f0bc000000000000000000000000010001006400000100000114");
+    const auto resistance = QByteArray::fromHex("f0bdffffffffffffffff02ffffffffffff0001ffffff9f");
+    const auto incline = QByteArray::fromHex("f0f305e8");
+    auto accepts = [](DomyosControl::Reply reply, const QByteArray &frame) {
+        return reply.matches(frame.constData(), frame.size());
+    };
+    const DomyosControl::Reply level(0xbd, 2), slope(0xf3, 5);
+    EXPECT_FALSE(accepts(level, status));
+    EXPECT_FALSE(accepts(level, incline));
+    EXPECT_FALSE(accepts(level, resistance.left(20)));
+    EXPECT_TRUE(accepts(level, resistance));
+    EXPECT_FALSE(accepts(DomyosControl::Reply(0xbd, 3), resistance));
+    EXPECT_FALSE(accepts(slope, status));
+    EXPECT_FALSE(accepts(slope, resistance));
+    EXPECT_FALSE(accepts(slope, QByteArray::fromHex("f0f304e7")));
+    EXPECT_FALSE(accepts(slope, QByteArray::fromHex("f0f305e9")));
+    EXPECT_TRUE(accepts(slope, incline));
+    EXPECT_TRUE(accepts(DomyosControl::Reply(), status));
+}
+
+TEST(DomyosControlTest, DirectLevelsAndIdleQueue) {
+    EXPECT_EQ(1, DomyosControl::directLevel(0));
+    EXPECT_EQ(2, DomyosControl::directLevel(1.5));
+    EXPECT_EQ(5, DomyosControl::directLevel(5));
+    EXPECT_EQ(15, DomyosControl::directLevel(16));
+    EXPECT_TRUE(DomyosControl::allowPeriodicWrite(false, true));
+    EXPECT_FALSE(DomyosControl::allowPeriodicWrite(true, true));
+    EXPECT_FALSE(DomyosControl::allowPeriodicWrite(false, false));
 }

@@ -52,6 +52,7 @@ SOURCES += \
         ToolTests/fitshowadvertisementtests.cpp \
         ToolTests/targetzonetiletests.cpp \
         ToolTests/datelocaletests.cpp \
+        ToolTests/nextsteptiletests.cpp \
         ToolTests/resistancepresettilelabeltests.cpp \
         ToolTests/sessionhistorytests.cpp \
         ToolTests/windowonscreentests.cpp \
@@ -59,8 +60,11 @@ SOURCES += \
         ToolTests/workoutsnapshottests.cpp \
         ToolTests/charttiletests.cpp \
         ToolTests/tilesizetests.cpp \
+        ToolTests/gearsdrivetests.cpp \
         ToolTests/currentsetuptests.cpp \
+        ToolTests/pelotonstarttests.cpp \
         ToolTests/requiredspeedgoaltests.cpp \
+        ToolTests/workoutgoaltests.cpp \
         ToolTests/testsettingstestsuite.cpp \
         ToolTests/testsettingssecuritytestsuite.cpp \
         ToolTests/profilesettingsdecrypttests.cpp \
@@ -78,6 +82,7 @@ SOURCES += \
         Devices/TestShimanoDi2Controller.cpp \
         Devices/TestApexBikeParser.cpp \
         Devices/TestEchelonUnlock.cpp \
+        Devices/TestEchelonStrideTelemetry.cpp \
         Devices/TestFitProProtocol.cpp \
         Devices/TestNautilusTreadmillParser.cpp \
         Devices/TestBowflexT216TreadmillParser.cpp \

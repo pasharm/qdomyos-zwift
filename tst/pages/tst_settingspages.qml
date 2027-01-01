@@ -19,24 +19,62 @@ Item {
 
         readonly property var host: hostLoader.item
 
-        // The sections of the settings page that are not for every machine
+        SignalSpy { id: madeSpy; signalName: "madeChanged" }
+
+        // The sections of the settings page that are for one kind of machine
         readonly property var sections: ({
-            "Bike Options": "bike rower elliptical",
-            "Treadmill Options": "treadmill rower elliptical",
+            "Bike Options": "bike",
+            "Treadmill Options": "treadmill",
             "Rower Options": "rower",
             "Elliptical Options": "elliptical"
         })
-        // The settings a driver reads for a machine whose section they do not stand in, and where they are shown for it
-        readonly property var shared: [
-            { key: "domyos_treadmill_distance_display", label: "Distance on Console", machine: "bike",
-              path: ["Bike Options", "Domyos Bike Options"],
-              home: ["Treadmill Options", "Domyos Treadmill Options"] },
-            { key: "proform_hybrid_trainer_PFEL03815", label: "Proform Hybrid Trainer PFEL03815", machine: "bike",
-              path: ["Bike Options", "Proform/Norditrack Options"],
-              home: ["Elliptical Options", "Proform/Nordictrack Elliptical Options"] },
-            { key: "domyos_elliptical_speed_ratio", label: "Domyos - Speed Ratio:", machine: "rower",
-              path: ["Rower Options"], home: ["Elliptical Options", "Domyos Elliptical Options"], homeLabel: "Speed Ratio:" }
-        ]
+        // The settings QZ reads for machines whose section they do not stand in: SharedSettings.qml shows them in
+        // the section of these. home: the sections they stand in; to: a value of a field, a switch is turned
+        readonly property var shared: {
+            var bike = ["Bike Options"], treadmill = ["Treadmill Options"], both = "rower elliptical"
+            var echelon = bike.concat("Echelon Bike Options"), proform = bike.concat("Proform/Norditrack Options")
+            return [
+                { key: "speed_power_based", label: "Speed calculates on Power", home: bike, machines: both },
+                // Turned back: while it is on, the next one is disabled
+                { key: "gears_restore_value", label: "Restore Gears on Startup", home: bike, machines: both, back: true },
+                { key: "restore_specific_gear", label: "Restore Specific Gear Value", home: bike, machines: both },
+                { key: "gears_current_value_f", label: "Gear Value:", home: bike, machines: both, to: 4 },
+                { key: "rolling_resistance", label: "Rolling Resistance Factor", home: bike, machines: both, to: 0.012 },
+                { key: "bike_weight", label: "Bike Weight (kg)", home: bike, machines: both, to: 9 },
+                { key: "crrGain", label: "Rolling Res. Gain", home: bike, machines: "elliptical", to: 2 },
+                { key: "cwGain", label: "Wind Res. Gain", home: bike, machines: "elliptical", to: 3 },
+                { key: "bike_resistance_offset", label: "Zwift Resistance Offset:", home: bike, machines: "elliptical", to: 5 },
+                { key: "bike_resistance_gain_f", label: "Zwift Resistance Gain:", home: bike, machines: "elliptical", to: 2 },
+                { key: "zwift_erg_filter", label: "Zwift ERG Watt Up Filter:", home: bike, machines: "elliptical", to: 11 },
+                { key: "zwift_erg_filter_down", label: "Zwift ERG Watt Down Filter:", home: bike, machines: "elliptical", to: 12 },
+                { key: "bike_resistance_start", label: "Resistance at Startup:", home: bike, machines: "elliptical", to: 6 },
+                { key: "gears_gain", label: "Gears Gain:", home: bike, machines: both, to: 2 },
+                { key: "echelon_resistance_gain", label: "Resistance Gain:", home: echelon, machines: both, to: 2 },
+                { key: "echelon_resistance_offset", label: "Resistance Offset:", home: echelon, machines: both, to: 3 },
+                { key: "gears_from_bike", label: "Change gears using knob (Experimental)", home: echelon, machines: "rower" },
+                { key: "domyos_bike_500_profile_v1", label: "Bike 500 wattage profile",
+                  home: bike.concat("Domyos Bike Options"), machines: "elliptical" },
+                // The third model of a list
+                { key: "proform_studio_NTEX71021", label: "Specific Model:", home: proform, machines: "elliptical", pick: 3 },
+                { key: "nordictrack_ifit_adb_remote", label: "ADB Remote", home: proform, machines: "rower" },
+                { key: "nordictrackadbbike_resistance", label: "Use Resistance instead of Inc.", home: proform, machines: "elliptical" },
+                { key: "sole_treadmill_miles", label: "Miles unit from the device",
+                  home: bike.concat("Sole Bike Options"), machines: "elliptical" },
+                { key: "virtual_device_force_bike", label: "Treadmill as a Bike", home: treadmill, machines: both },
+                { key: "treadmill_force_speed", label: "Treadmill Speed Forcing", home: treadmill, machines: "rower" },
+                { key: "treadmill_direct_distance", label: "Direct Distance from Treadmill", home: treadmill,
+                  machines: "bike rower elliptical" },
+                { key: "domyos_treadmill_distance_display", label: "Distance on Console",
+                  home: treadmill.concat("Domyos Treadmill Options"), machines: "bike" },
+                { key: "domyos_elliptical_speed_ratio", label: "Speed Ratio:",
+                  home: ["Elliptical Options", "Domyos Elliptical Options"], machines: "rower", to: 2.5 },
+                { key: "proform_hybrid_trainer_PFEL03815", label: "Proform Hybrid Trainer PFEL03815",
+                  home: ["Elliptical Options", "Proform/Nordictrack Elliptical Options"], machines: "bike" }
+            ]
+        }
+        function sharedFor(machine) {
+            return shared.filter(function (setting) { return setting.machines.split(" ").indexOf(machine) >= 0 })
+        }
         // Values of the user in every group of settings a chip hides, none of them the default
         readonly property var stored: ({
             profile_name: "Test profile",
@@ -146,8 +184,15 @@ Item {
         }
         function section(page, title) {
             return find(page, function (item) {
-                return item.isOpen !== undefined && item.accordionContent !== undefined && item.title === title
+                return item.isOpen !== undefined && item.accordionContent !== undefined && item.title === title && !lent(item)
             })
+        }
+        // Left in the contents SharedSettings.qml makes out of sight
+        function lent(item) {
+            for (var up = item.parent; up; up = up.parent)
+                if (up.made !== undefined)
+                    return true
+            return false
         }
         function openPath(page, path) {
             var item = page
@@ -158,6 +203,102 @@ Item {
                 wait(50)
             }
             return item
+        }
+        function ownSection(page, machine) {
+            for (var title in sections)
+                if (sections[title] === machine)
+                    return section(page, title)
+            return null
+        }
+        // The section a shared setting is in for the machine on the page, opened: the one of the machine, or the one of the
+        // brand in it
+        function sharedPlace(page, machine, setting) {
+            var place = ownSection(page, machine)
+            if (!place.isOpen) {
+                place.isOpen = true
+                wait(50)
+            }
+            if (setting.home.length === 1)
+                return place
+            var title = setting.home[1]
+            place = find(place, function (item) {
+                return item.lenders !== undefined && (item.standsFor === title ||
+                       item.lenders.some(function (lent) { return lent.title === title }))
+            })
+            verify(place, setting.key + ": a section for " + title)
+            if (!place.isOpen) {
+                place.isOpen = true
+                wait(50)
+            }
+            return place
+        }
+        // Every control of a section, with all the sections inside it open
+        function allControls(section) {
+            section.isOpen = true
+            wait(50)
+            collect(section, function (item) { return item.lenders !== undefined }, []).forEach(function (item) { item.isOpen = true })
+            wait(100)
+            return shownControls(section, [])
+        }
+        // What can be set in a section: switches, fields and lists
+        function shownControls(section, list) {
+            for (var i = 0; i < section.children.length; i++) {
+                var item = section.children[i]
+                if (!item.visible)
+                    continue
+                if (item.applyOnSelect !== undefined) // the OK of a field
+                    continue
+                if (item.checked !== undefined && item.text !== undefined || item.savedText !== undefined ||
+                        item.popup !== undefined && item.activated !== undefined)
+                    list.push(item)
+                else
+                    shownControls(item, list)
+            }
+            return list
+        }
+        // The control of a setting in a section: the switch itself, the field of the row, the list under its label
+        function controlOf(section, setting) {
+            var rows = shownRows(section, setting.label)
+            compare(rows.length, 1, setting.label)
+            if (setting.to !== undefined)
+                return find(rows[0].parent, function (item) { return item.savedText !== undefined })
+            if (setting.pick !== undefined)
+                return find(section, function (item) { return item.popup !== undefined && item.activated !== undefined && item.visible })
+            return rows[0]
+        }
+        // The value of the setting as its control shows it
+        function shownValue(control, setting) {
+            return setting.to !== undefined ? control.value : setting.pick !== undefined ? control.currentIndex === setting.pick
+                                                                                        : control.checked
+        }
+        // The descriptions under the setting
+        function textsUnder(page, control) {
+            var row = control
+            while (row.machines === undefined)
+                row = row.parent
+            var kids = row.parent.children
+            var list = []
+            var under = false
+            for (var i = 0; i < kids.length; i++) {
+                if (under && !page.machineFilter.isDescription(kids[i]))
+                    break
+                if (under && kids[i].visible)
+                    list.push(kids[i].text)
+                under = under || kids[i] === row
+            }
+            return list
+        }
+        // By the control, as the user does
+        function change(page, control, setting) {
+            if (setting.to !== undefined) {
+                control.text = String(setting.to)
+                control.accepted()
+            } else if (setting.pick !== undefined) {
+                control.currentIndex = setting.pick
+                control.activated(setting.pick)
+            } else {
+                tap(page, control, 25)
+            }
         }
         function shownRows(page, label) {
             // A control with this text, not the label it is drawn with
@@ -249,17 +390,19 @@ Item {
             openSettings()
             var page = openTiles()
             compare(page.machineFilter.current, "bike")
-            // The tiles in a section of their own (Required Speed) are made when it opens
+            // The tiles in a section of their own (Required Speed) are made when it opens, and only while it is on the page
             collect(page, function (item) {
                 return item.isOpen !== undefined && item.accordionContent !== undefined && item.linkedBoolSetting === undefined &&
                        typeof item.accordionContent !== "string"
             }, []).forEach(function (item) { item.isOpen = true })
             wait(100)
-            var cards = collect(page, function (item) { return item.linkedBoolSetting !== undefined && item.card === true }, [])
-            verify(cards.length > 50)
+            var cards = []
             var kinds = MachineTypes.kinds.concat(["all"])
             for (var k = 0; k < kinds.length; k++) {
                 tapChip(page, kinds[k])
+                wait(50)
+                cards = collect(page, function (item) { return item.linkedBoolSetting !== undefined && item.card === true }, [])
+                verify(cards.length > 50)
                 for (var i = 0; i < cards.length; i++) {
                     var machines = MachineTypes.tiles[cards[i].linkedBoolSetting]
                     compare(cards[i].visible, machines === undefined || kinds[k] === "all" ||
@@ -290,6 +433,31 @@ Item {
                 if (pass === 0)
                     page = openTiles()
             }
+        }
+
+        // A section of another machine inside a section of any machine has its settings: brought up by the row of the
+        // section, and when its accessory is turned off in it
+        function test_section_inside_data() { return looks() }
+        function test_section_inside(data) {
+            start(data, "treadmill")
+            var page = openSettings()
+            var title = "Shimano Di2 Options"
+            var around = openPath(page, ["Accessories"])
+            verify(!section(page, title).visible)
+            var row = find(around, function (item) { return item.hiddenCount !== undefined })
+            verify(row.visible)
+            tap(page, row.children[0])
+            verify(section(page, title).visible)
+            var inside = openPath(page, ["Accessories", title])
+            verify(shownControls(inside, []).length > 0, "brought up")
+
+            var store = page.machineFilter.settings
+            around.isOpen = false
+            store.shimano_di2_controller = true
+            inside = openPath(page, ["Accessories", title])
+            verify(inside.visible, "on: for any machine")
+            store.shimano_di2_controller = false
+            verify(inside.visible && shownControls(inside, []).length > 0, "turned off")
         }
 
         // ---- a chip changes nothing else
@@ -336,66 +504,319 @@ Item {
 
         // ---- settings used by more machines than their section is for
 
-        function test_shared_data() {
+        function sharedCases() {
             var rows = []
             looks().forEach(function (look) {
-                shared.forEach(function (setting) {
-                    rows.push({ tag: look.tag + ", " + setting.key, modern: look.modern, setting: setting })
+                ["bike", "rower", "elliptical"].forEach(function (machine) {
+                    rows.push({ tag: look.tag + ", " + machine, modern: look.modern, machine: machine })
                 })
             })
             return rows
         }
+
+        // Every one is on the page once, nothing else is with them; each changes its own value alone, the same value is in
+        // its own section and after a restart
+        function test_shared_data() { return sharedCases() }
         function test_shared(data) {
-            var setting = data.setting
-            start(data, setting.machine)
+            var list = sharedFor(data.machine)
+            start(data, data.machine)
             var page = openSettings()
             var before = values(page)
-            openPath(page, setting.path)
-            compare(shownRows(page, setting.label).length, 1, "shown in the section of the machine")
+            var section = ownSection(page, data.machine)
+            var withShared = allControls(section).length
+            if (data.machine !== "bike")
+                compare(collect(section, function (item) {
+                    return item.accordionContent === "custominclinationresistance.qml" && item.visible
+                }, []).length, data.machine === "elliptical" ? 1 : 0)
+            compareValues(values(page), before, "the section was opened")
 
-            // Its value is the one stored, and it changes this setting alone
-            var row = shownRows(page, setting.label)[0]
-            if (typeof stored[setting.key] === "boolean") {
-                compare(row.checked, stored[setting.key])
-                tap(page, row, 25)
-                before[setting.key] = !stored[setting.key]
-            } else {
-                var field = find(row.parent, function (item) { return item.savedText !== undefined })
-                compare(field.value, stored[setting.key])
-                field.text = "2.5"
-                field.accepted()
-                before[setting.key] = 2.5
-            }
-            compareValues(values(page), before, "after a change of " + setting.key)
-
-            // Its own section is on the page: once, there, with the same value
-            var homeLabel = setting.homeLabel || setting.label
-            tap(page, othersButton(page))
-            openPath(page, setting.home)
-            compare(shownRows(page, homeLabel).length, 1, "in its own section")
-            if (homeLabel !== setting.label)
-                compare(shownRows(page, setting.label).length, 0)
-            var homeRow = shownRows(page, homeLabel)[0]
-            if (typeof stored[setting.key] === "boolean") {
-                compare(homeRow.checked, before[setting.key])
-                // Changed here and there by turns: each row follows the other
-                for (var turn = 0; turn < 2; turn++) {
-                    tap(page, homeRow, 25)
-                    before[setting.key] = !before[setting.key]
-                    compareValues(values(page), before, "after a change in its own section")
-                    tap(page, othersButton(page))
-                    row = shownRows(page, setting.label)[0]
-                    compare(row.checked, before[setting.key])
-                    tap(page, row, 25)
-                    before[setting.key] = !before[setting.key]
-                    tap(page, othersButton(page))
-                    compare(homeRow.checked, before[setting.key])
+            var texts = {}
+            list.forEach(function (setting) {
+                var control = controlOf(sharedPlace(page, data.machine, setting), setting)
+                verify(!testCase.section(page, setting.home[0]).visible, setting.key + " is not in its own section too")
+                texts[setting.key] = textsUnder(page, control)
+                compare(shownValue(control, setting), before[setting.key], setting.key + " as stored")
+                for (var turn = 0; turn < (setting.back ? 2 : 1); turn++) {
+                    change(page, control, setting)
+                    before[setting.key] = setting.to !== undefined ? setting.to : !before[setting.key]
+                    compareValues(values(page), before, "after a change of " + setting.key)
                 }
-            } else {
-                compare(find(homeRow.parent, function (item) { return item.savedText !== undefined }).value, before[setting.key])
-            }
+            })
+
+            // With All each section has its own settings alone
             tapChip(page, "all")
-            compare(shownRows(page, homeLabel).length, 1, "with All")
+            compare(allControls(section).length, withShared - list.length, "the settings of the others are not here too")
+            section.isOpen = false
+            list.forEach(function (setting) {
+                var control = controlOf(openPath(page, setting.home), setting)
+                compare(shownValue(control, setting), before[setting.key], setting.key + " in its own section")
+                compare(texts[setting.key], textsUnder(page, control), "the descriptions of " + setting.key)
+            })
+            compareValues(values(page), before, "with All")
+
+            // Changed there, it is so in the shared section
+            var first = list[0]
+            change(page, controlOf(openPath(page, first.home), first), first)
+            if (first.to === undefined)
+                before[first.key] = !before[first.key]
+            tapChip(page, data.machine)
+            compare(shownValue(controlOf(sharedPlace(page, data.machine, first), first), first),
+                    before[first.key])
+            // And the other way
+            change(page, controlOf(sharedPlace(page, data.machine, first), first), first)
+            if (first.to === undefined)
+                before[first.key] = !before[first.key]
+            tap(page, othersButton(page))
+            compare(allControls(section).length, withShared - list.length, "nor with the other machines shown")
+            section.isOpen = false
+            compare(shownValue(controlOf(openPath(page, first.home), first), first), before[first.key])
+
+            app.disconnect()
+            restart(data.modern)
+            page = openSettings()
+            compare(page.machineFilter.current, data.machine)
+            compareValues(values(page), before, "after a restart")
+        }
+
+        // The chips with the sections open: each time the settings of that machine, once
+        function test_shared_other_chip_data() { return looks() }
+        function test_shared_other_chip(data) {
+            start(data, "rower")
+            var page = openSettings()
+            for (var title in sections)
+                section(page, title).isOpen = true
+            var kinds = ["elliptical", "bike", "treadmill", "rower", "all", "elliptical"]
+            for (var k = 0; k < kinds.length; k++) {
+                tapChip(page, kinds[k])
+                wait(50)
+                shared.filter(function (setting) { return setting.home.length === 1 }).forEach(function (setting) {
+                    var there = kinds[k] === "all" || sections[setting.home[0]] === kinds[k] ||
+                                setting.machines.split(" ").indexOf(kinds[k]) >= 0
+                    compare(shownRows(page, setting.label).length, there ? 1 : 0, setting.key + " for " + kinds[k])
+                })
+            }
+        }
+
+        // The section of a brand, and the one around it, closed and opened again: the shared settings are there, once, and work
+        function test_shared_reopened_data() { return looks() }
+        function test_shared_reopened(data) {
+            start(data, "elliptical")
+            var page = openSettings()
+            var model = shared.filter(function (setting) { return setting.pick !== undefined })[0]
+            var index = 0
+            for (var turn = 0; turn < 4; turn++) {
+                var place = sharedPlace(page, "elliptical", model)
+                var list = controlOf(place, model)
+                compare(list.currentIndex, index, "turn " + turn)
+                index = turn + 1
+                list.currentIndex = index
+                list.activated(index)
+                if (turn % 2)
+                    ownSection(page, "elliptical").isOpen = false
+                else
+                    place.isOpen = false
+                wait(50)
+            }
+            verify(page.machineFilter.settings.freemotion_coachbike_b22_7, "the fourth model")
+            verify(!page.machineFilter.settings.proform_studio_NTEX71021)
+        }
+
+        // The other machines shown and hidden again, with the section of the machine open: its own settings are not made again
+        function test_own_settings_stay_data() { return looks() }
+        function test_own_settings_stay(data) {
+            start(data, "elliptical")
+            var page = openSettings()
+            var proform = openPath(page, ["Elliptical Options", "Proform/Nordictrack Elliptical Options"])
+            var domyos = openPath(page, ["Elliptical Options", "Domyos Elliptical Options"])
+            var ratio = shared.filter(function (setting) { return setting.key === "domyos_elliptical_speed_ratio" })[0]
+            var field = controlOf(domyos, ratio)
+            field.text = "3.3"
+            var model = shared.filter(function (setting) { return setting.pick !== undefined })[0]
+            for (var turn = 0; turn < 3; turn++) {
+                compare(shownRows(proform, model.label).length, 1)
+                compare(shownRows(domyos, "Bike 500 wattage profile").length, 1)
+                compare(shownRows(page, "Gears Gain:").length, 1)
+                tap(page, othersButton(page))
+                compare(shownRows(proform, model.label).length, 0)
+                compare(shownRows(domyos, "Bike 500 wattage profile").length, 0)
+                compare(shownRows(page, "Gears Gain:").length, 0)
+                verify(proform.isOpen && domyos.isOpen, "the sections are open as they were")
+                compare(controlOf(domyos, ratio), field, "the same field")
+                compare(field.text, "3.3", "a number typed and not saved yet")
+                tap(page, othersButton(page))
+            }
+            // The section of a brand closed while the others are away and back
+            proform.isOpen = false
+            tap(page, othersButton(page))
+            tap(page, othersButton(page))
+            proform.isOpen = true
+            wait(50)
+            // What came back works
+            var list = controlOf(proform, model)
+            list.currentIndex = model.pick
+            list.activated(model.pick)
+            verify(page.machineFilter.settings.proform_studio_NTEX71021)
+        }
+
+        // lendsTo of a section: the machines its settings are marked for, besides its own. Without one of them those
+        // settings would be nowhere
+        function test_lends_to() {
+            start({ modern: true }, "")
+            var page = openSettings()
+            for (var title in sections) {
+                var home = section(page, title)
+                home.isOpen = true
+                wait(50)
+                var kinds = {}
+                collect(home, function (item) { return item.machines !== undefined && item.machines !== "" }, [])
+                    .forEach(function (item) { item.machines.split(" ").forEach(function (kind) { kinds[kind] = true }) })
+                delete kinds[sections[title]]
+                compare(home.lendsTo.split(" ").filter(function (kind) { return kind !== "" }).sort().join(" "),
+                        Object.keys(kinds).sort().join(" "), title)
+                home.isOpen = false
+            }
+        }
+
+        // Another chip with the other machines shown: the hidden contents are made for the new one only, not for the one of
+        // before once more
+        function test_made_once_data() { return looks() }
+        function test_made_once(data) {
+            start(data, "rower")
+            var page = openSettings()
+            for (var title in sections)
+                section(page, title).isOpen = true
+            function places(item) {
+                return collect(item, function (it) { return it.made !== undefined && it.section && it.section.machineFilter }, [])
+            }
+            var from = "rower"
+            ;["elliptical", "bike", "rower", "treadmill"].forEach(function (kind) {
+                tap(page, othersButton(page))
+                madeSpy.target = places(ownSection(page, from))[0]
+                madeSpy.clear()
+                tapChip(page, kind)
+                compare(madeSpy.count, 0, "made for " + from + " once more, on the way to " + kind)
+                madeSpy.target = null
+                wait(50)
+                var holding = places(page).filter(function (place) { return place.made.length > 0 })
+                compare(holding.length, kind === "treadmill" ? 0 : 1, kind)
+                if (holding.length)
+                    compare(holding[0].made.length, page.machineFilter.lendersOf(ownSection(page, kind)).length, kind)
+                from = kind
+            })
+        }
+
+        // Two hidden sections with a section of one name (the translations of two languages have it): each setting is looked
+        // for in its own one
+        function test_same_names_data() { return looks() }
+        function test_same_names(data) {
+            start(data, "elliptical")
+            var page = openSettings()
+            page.loadSettingsCatalog()
+            page.loadSettingsIndex()
+            tryVerify(function () { return page.settingsCatalogLoaded && page.settingsIndex !== null }, 20000)
+            var own = openPath(page, ["Elliptical Options", "Proform/Nordictrack Elliptical Options"])
+            compare(own.lenders.length, 1)
+            own.lenders[0].title = "Proform/Nordictrack Options"
+            page.jumpToSetting({ key: "nordictrack_treadmill_model", name: "Specific Model", fromOutside: true })
+            compare(page.machineFilter.current, "all")
+            var home = page.pendingReveal.target
+            while (home && home.title !== "Treadmill Options")
+                home = home.parent
+            verify(home, "the list of the treadmills")
+        }
+
+        // A model of a list is found in the search as the list
+        function open(page, setting) {
+            if (setting.pick === undefined)
+                page.openSetting(setting.key)
+            else
+                page.jumpToSetting({ key: "nordictrack_bike_model", name: "Specific Model", fromOutside: true })
+        }
+
+        // The search opens it in the section of the machine with the chip as it is; with All - in its own
+        function test_shared_search_data() { return sharedCases() }
+        function test_shared_search(data) {
+            start(data, data.machine)
+            var page = openSettings()
+            var section = ownSection(page, data.machine)
+            page.loadSettingsCatalog()
+            page.loadSettingsIndex()
+            tryVerify(function () { return page.settingsCatalogLoaded && page.settingsIndex !== null }, 20000)
+            var lit = null
+            sharedFor(data.machine).forEach(function (setting) {
+                open(page, setting)
+                compare(page.machineFilter.current, data.machine, setting.key)
+                verify(section.isOpen)
+                lit = page.pendingReveal.target
+                verify(lit.visible)
+                compare(lit.text, setting.label)
+                var up = lit
+                while (up && up !== section)
+                    up = up.parent
+                compare(up, section, setting.key + " in the section of the machine")
+            })
+            tapChip(page, "all")
+            sharedFor(data.machine).forEach(function (setting) {
+                open(page, setting)
+                lit = page.pendingReveal.target
+                compare(lit.text, setting.label)
+                var home = lit
+                while (home && home.title !== setting.home[0])
+                    home = home.parent
+                verify(home, setting.key + " in its own section")
+            })
+            // One that is not for this machine: everything is shown, and the section of the machine is closed as it was
+            tapChip(page, data.machine)
+            section.isOpen = false
+            page.openSetting("treadmill_incline_max")
+            compare(page.machineFilter.current, "all")
+            verify(!section.isOpen)
+        }
+
+        // A setting with a second place on the page is opened there, when the first one is hidden
+        function test_second_place_data() { return looks() }
+        function test_second_place(data) {
+            start(data, "elliptical")
+            var page = openSettings()
+            page.loadSettingsCatalog()
+            page.loadSettingsIndex()
+            tryVerify(function () { return page.settingsCatalogLoaded && page.settingsIndex !== null }, 20000)
+            var places = { nordictrack_ifit_adb_remote: ["Elliptical Options", "ADB Remote"],
+                           inclination_delay_seconds: ["Advanced Settings", "Inclination Delay:"] }
+            for (var key in places) {
+                page.openSetting(key)
+                compare(page.machineFilter.current, "elliptical", key)
+                compare(page.pendingReveal.target.text, places[key][1])
+                verify(section(page, places[key][0]).isOpen)
+            }
+        }
+
+        // The page is made again for another language and after a reset: the same sections are open, also when the ones of
+        // other machines were on the page
+        function test_page_made_again_data() { return looks() }
+        function test_page_made_again(data) {
+            start(data, "rower")
+            for (var others = 0; others < 2; others++) {
+                var page = openSettings()
+                openPath(page, ["Advanced Settings"])
+                ownSection(page, "rower").isOpen = true
+                if (others) {
+                    tap(page, othersButton(page))
+                    openPath(page, ["Bike Options", "Echelon Bike Options"])
+                } else {
+                    openPath(ownSection(page, "rower"), ["Echelon Options"])
+                }
+                page.applyAppLanguage("en")
+                page = settled()
+                compare(page.machineFilter.current, "rower")
+                var open = collect(page, function (item) {
+                    return page.isPlainSection(item) && item.visible && item.isOpen
+                }, []).map(function (item) { return item.title })
+                compare(open.join(", "), others ? "Rower Options, Advanced Settings"
+                                                : "Rower Options, Echelon Options, Advanced Settings")
+                host.navigateBack()
+                settled()
+            }
         }
 
         // ---- the settings of other machines inside the sections (MachineRows.qml)
@@ -515,7 +936,7 @@ Item {
                 search(page, keys[i][0])
                 openResult(page, keys[i][1])
                 verify(!page.settingsSearchActive)
-                compare(filter.current, i === 0 ? "rower" : "all")
+                compare(filter.current, "all")
                 compare(filter.settings.settings_machine, saved)
                 host.navigateBack()
                 verify(page.settingsSearchActive, "back brings the results")
@@ -539,8 +960,8 @@ Item {
         function test_search_closed(data) {
             start(data, "bike")
             var page = openSettings()
-            search(page, "PFEL03815")
-            openResult(page, "proform_hybrid_trainer_PFEL03815")
+            search(page, "FTMS Rower")
+            openResult(page, "ftms_rower")
             compare(page.machineFilter.current, "all")
             finishSearch(page)
             compare(page.machineFilter.current, "bike")
@@ -576,12 +997,12 @@ Item {
             start(data, "bike")
             var page = openSettings()
             var filter = page.machineFilter
-            page.openSetting("proform_hybrid_trainer_PFEL03815")
+            page.openSetting("ftms_rower")
             tryCompare(filter, "current", "all", 20000)
             // The next one is of this machine
             page.openSetting("bike_resistance_offset")
             tryCompare(filter, "current", "bike")
-            page.openSetting("proform_hybrid_trainer_PFEL03815")
+            page.openSetting("ftms_rower")
             compare(filter.current, "all")
             compare(filter.settings.settings_machine, "")
             // Back leaves the page, there is no search to return to
