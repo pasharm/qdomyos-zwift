@@ -519,6 +519,9 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
         function findShared(page, chain, context, named) {
             var section = page.machineFilter.homes.filter(function (home) { return home.borrows })[0]
             var home = sectionNamed(page.contentItem, chain[0], context)
+            // In a section of any machine (MachineRows.qml): nothing of it is lent
+            if (page.machineFilter.homes.indexOf(home) < 0)
+                return null
             var opened = []
             var found = null
             for (var i = 1; section; i++) {
