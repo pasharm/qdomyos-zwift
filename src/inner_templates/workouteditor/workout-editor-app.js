@@ -644,7 +644,7 @@
         const fileUrl = fileObj.url;
 
         if (/\.fit$/i.test(name)) {
-            sendMessage('gettrainingprogram', { url: fileUrl, editor: true }, 'R_gettrainingprogram')
+            sendMessage('gettrainingprogram', { url: fileUrl, editor: true }, 'R_gettrainingprogram_editor')
                 .then(content => {
                     const rows = Array.isArray(content && content.list) ? content.list : [];
                     if (!rows.length) {
@@ -666,7 +666,7 @@
 
         // Wait a bit for the file to load, then get the program rows
         setTimeout(() => {
-            sendMessage('gettrainingprogram', { editor: true }, 'R_gettrainingprogram')
+            sendMessage('gettrainingprogram', { editor: true }, 'R_gettrainingprogram_editor')
                 .then(content => {
                     const rows = Array.isArray(content && content.list) ? content.list : [];
                     if (!rows.length) {
