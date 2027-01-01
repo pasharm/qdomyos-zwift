@@ -2948,6 +2948,15 @@ Chcete aktualizovať nastavenia QZ?</translation>
         <translation>Max. rýchlosť</translation>
     </message>
     <message>
+        <source>Min Cadence</source>
+        <translation>Min. kadencia</translation>
+    </message>
+    <message>
+        <source>Wait for Lap</source>
+        <extracomment>Workout editor, a checkbox of an interval: it lasts until the Lap button is pressed.</extracomment>
+        <translation>Čakať na okruh</translation>
+    </message>
+    <message>
         <source>Max Incline</source>
         <translation>Max. sklon</translation>
     </message>

@@ -2930,6 +2930,15 @@ Vols actualitzar la configuració de QZ?</translation>
         <translation>Velocitat màxima</translation>
     </message>
     <message>
+        <source>Min Cadence</source>
+        <translation>Cadència mínima</translation>
+    </message>
+    <message>
+        <source>Wait for Lap</source>
+        <extracomment>Workout editor, a checkbox of an interval: it lasts until the Lap button is pressed.</extracomment>
+        <translation>Espera la volta</translation>
+    </message>
+    <message>
         <source>Max Resistance</source>
         <translation>Resistència màxima</translation>
     </message>

@@ -2968,6 +2968,15 @@ Deseja atualizar as configurações do QZ?</translation>
         <translation>Velocidade máxima</translation>
     </message>
     <message>
+        <source>Min Cadence</source>
+        <translation>Cadência mínima</translation>
+    </message>
+    <message>
+        <source>Wait for Lap</source>
+        <extracomment>Workout editor, a checkbox of an interval: it lasts until the Lap button is pressed.</extracomment>
+        <translation>Aguardar volta</translation>
+    </message>
+    <message>
         <source>Max Incline</source>
         <translation>Inclinação máxima</translation>
     </message>

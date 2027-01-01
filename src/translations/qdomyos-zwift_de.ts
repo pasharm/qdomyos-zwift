@@ -2968,6 +2968,15 @@ Möchten Sie die QZ-Einstellungen aktualisieren?</translation>
         <translation>Max Geschwindigkeit</translation>
     </message>
     <message>
+        <source>Min Cadence</source>
+        <translation>Min. Trittfrequenz</translation>
+    </message>
+    <message>
+        <source>Wait for Lap</source>
+        <extracomment>Workout editor, a checkbox of an interval: it lasts until the Lap button is pressed.</extracomment>
+        <translation>Auf Runde warten</translation>
+    </message>
+    <message>
         <source>Max Incline</source>
         <translation>Max Steigung</translation>
     </message>

@@ -2968,6 +2968,15 @@ Voulez-vous mettre à jour les paramètres de QZ ?</translation>
         <translation>Vitesse max</translation>
     </message>
     <message>
+        <source>Min Cadence</source>
+        <translation>Cadence min</translation>
+    </message>
+    <message>
+        <source>Wait for Lap</source>
+        <extracomment>Workout editor, a checkbox of an interval: it lasts until the Lap button is pressed.</extracomment>
+        <translation>Attendre le tour</translation>
+    </message>
+    <message>
         <source>Max Incline</source>
         <translation>Pente max</translation>
     </message>

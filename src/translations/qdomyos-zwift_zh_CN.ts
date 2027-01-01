@@ -2968,6 +2968,15 @@ Do you want to update QZ settings?</source>
         <translation>最高速度</translation>
     </message>
     <message>
+        <source>Min Cadence</source>
+        <translation>最低踏频</translation>
+    </message>
+    <message>
+        <source>Wait for Lap</source>
+        <extracomment>Workout editor, a checkbox of an interval: it lasts until the Lap button is pressed.</extracomment>
+        <translation>等待计圈</translation>
+    </message>
+    <message>
         <source>Max Incline</source>
         <translation>最大坡度</translation>
     </message>

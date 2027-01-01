@@ -92,6 +92,10 @@ const WebTranslationEntry entries[] = {
     {"workoutEditor.hrMax", QT_TRANSLATE_NOOP("WebTranslations", "HR Max")},
     {"workoutEditor.minSpeed", QT_TRANSLATE_NOOP("WebTranslations", "Min Speed")},
     {"workoutEditor.maxSpeed", QT_TRANSLATE_NOOP("WebTranslations", "Max Speed")},
+    {"workoutEditor.minCadence", QT_TRANSLATE_NOOP("WebTranslations", "Min Cadence")},
+    {"workoutEditor.maxCadence", QT_TRANSLATE_NOOP("WebTranslations", "Max Cadence")},
+    //: Workout editor, a checkbox of an interval: it lasts until the Lap button is pressed.
+    {"workoutEditor.waitForLap", QT_TRANSLATE_NOOP("WebTranslations", "Wait for Lap")},
     {"workoutEditor.maxInclination", QT_TRANSLATE_NOOP("WebTranslations", "Max Incline")},
     {"workoutEditor.maxResistance", QT_TRANSLATE_NOOP("WebTranslations", "Max Resistance")},
     {"workoutEditor.ramp", QT_TRANSLATE_NOOP("WebTranslations", "Ramp")},
