@@ -2561,6 +2561,15 @@ Aktualizovat nastavení QZ?</translation>
         <translation>Max. rychlost</translation>
     </message>
     <message>
+        <source>Min Cadence</source>
+        <translation>Min. kadence</translation>
+    </message>
+    <message>
+        <source>Wait for Lap</source>
+        <extracomment>Workout editor, a checkbox of an interval: it lasts until the Lap button is pressed.</extracomment>
+        <translation>Čekat na okruh</translation>
+    </message>
+    <message>
         <source>Max Resistance</source>
         <translation>Max. odpor</translation>
     </message>

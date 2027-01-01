@@ -2545,6 +2545,15 @@ Vil du oppdatere QZ-innstillingene?</translation>
         <translation>Maksfart</translation>
     </message>
     <message>
+        <source>Min Cadence</source>
+        <translation>Min. kadens</translation>
+    </message>
+    <message>
+        <source>Wait for Lap</source>
+        <extracomment>Workout editor, a checkbox of an interval: it lasts until the Lap button is pressed.</extracomment>
+        <translation>Vent på runde</translation>
+    </message>
+    <message>
         <source>Max Resistance</source>
         <translation>Maks. motstand</translation>
     </message>

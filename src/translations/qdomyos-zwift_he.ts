@@ -2515,6 +2515,15 @@ Do you want to update QZ settings?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Min Cadence</source>
+        <translation>קדנס מינימלי</translation>
+    </message>
+    <message>
+        <source>Wait for Lap</source>
+        <extracomment>Workout editor, a checkbox of an interval: it lasts until the Lap button is pressed.</extracomment>
+        <translation>המתנה להקפה</translation>
+    </message>
+    <message>
         <source>Max Resistance</source>
         <translation type="unfinished"></translation>
     </message>

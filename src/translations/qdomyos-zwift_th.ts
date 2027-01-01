@@ -2523,6 +2523,15 @@ Do you want to update QZ settings?</source>
         <translation>ความเร็วสูงสุด</translation>
     </message>
     <message>
+        <source>Min Cadence</source>
+        <translation>แคเดนซ์ต่ำสุด</translation>
+    </message>
+    <message>
+        <source>Wait for Lap</source>
+        <extracomment>Workout editor, a checkbox of an interval: it lasts until the Lap button is pressed.</extracomment>
+        <translation>รอรอบ</translation>
+    </message>
+    <message>
         <source>Max Resistance</source>
         <translation>แรงต้านสูงสุด</translation>
     </message>

@@ -2545,6 +2545,15 @@ Vill du uppdatera QZ-inställningarna?</translation>
         <translation>Maxhastighet</translation>
     </message>
     <message>
+        <source>Min Cadence</source>
+        <translation>Minkadens</translation>
+    </message>
+    <message>
+        <source>Wait for Lap</source>
+        <extracomment>Workout editor, a checkbox of an interval: it lasts until the Lap button is pressed.</extracomment>
+        <translation>Vänta på varv</translation>
+    </message>
+    <message>
         <source>Max Resistance</source>
         <translation>Högsta motstånd</translation>
     </message>
