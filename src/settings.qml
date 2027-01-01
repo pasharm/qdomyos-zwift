@@ -3418,6 +3418,8 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
             property string workout_goal_type: "distance"
             property real workout_goal_distance: 5.0
             property int workout_goal_minutes: 30
+            property int workout_goal_calories: 300
+            property real workout_goal_elevation: 300.0
 
         }
 
