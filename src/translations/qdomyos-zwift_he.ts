@@ -2805,7 +2805,7 @@ Do you want to update QZ settings?</source>
     </message>
     <message>
         <source>Max Cadence</source>
-        <translation type="unfinished"></translation>
+        <translation>קדנס מרבי</translation>
     </message>
     <message>
         <source>AVG Resistance</source>
