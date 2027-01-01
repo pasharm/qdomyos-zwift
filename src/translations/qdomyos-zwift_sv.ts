@@ -10174,14 +10174,6 @@ Standard: A = -0.96, B = 1.33</translation>
         <translation>När panelerna på huvudskärmen slutar rulla stannar de på en hel rad eller vid slutet av listan, så att ingen panel skärs av på mitten.</translation>
     </message>
     <message>
-        <source>Buttons follow the workout state</source>
-        <translation>Knapparna följer träningspasset</translation>
-    </message>
-    <message>
-        <source>Modern interface: one wide Start button, while paused Resume and Stop. Off: Start/Pause and Stop side by side.</source>
-        <translation>Modernt gränssnitt: en bred knapp Starta, under paus Fortsätt och Stoppa. Av: Starta/Pausa och Stoppa sida vid sida.</translation>
-    </message>
-    <message>
         <source>Appearance</source>
         <translation>Utseende</translation>
     </message>

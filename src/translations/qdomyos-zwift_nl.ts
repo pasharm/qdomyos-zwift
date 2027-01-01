@@ -10222,14 +10222,6 @@ Standaard: A = -0.96, B = 1.33</translation>
         <translation>Wanneer de tegels op het hoofdscherm stoppen met scrollen, komen ze precies op een hele rij of op het einde van de lijst uit, zodat geen tegel half wordt afgesneden.</translation>
     </message>
     <message>
-        <source>Buttons follow the workout state</source>
-        <translation>Knoppen volgens de trainingsstatus</translation>
-    </message>
-    <message>
-        <source>Modern interface: one wide Start button, while paused Resume and Stop. Off: Start/Pause and Stop side by side.</source>
-        <translation>Moderne interface: één brede knop Start, tijdens de pauze Hervatten en Stop. Uit: Start/Pauze en Stop naast elkaar.</translation>
-    </message>
-    <message>
         <source>Appearance</source>
         <translation>Weergave</translation>
     </message>

@@ -8655,14 +8655,6 @@ Unesite ga u nastavku:</translation>
         <translation>Kad se pločice na glavnom zaslonu prestanu pomicati, zaustavljaju se na cijelom retku ili na kraju popisa, tako da nijedna pločica nije prerezana napola.</translation>
     </message>
     <message>
-        <source>Buttons follow the workout state</source>
-        <translation>Gumbi prate stanje treninga</translation>
-    </message>
-    <message>
-        <source>Modern interface: one wide Start button, while paused Resume and Stop. Off: Start/Pause and Stop side by side.</source>
-        <translation>Moderno sučelje: jedan široki gumb „Pokreni”, a tijekom pauze „Nastavi” i „Stop”. Isključeno: „Pokreni/pauziraj” i „Stop” jedan uz drugi.</translation>
-    </message>
-    <message>
         <source>Appearance</source>
         <translation>Izgled</translation>
     </message>

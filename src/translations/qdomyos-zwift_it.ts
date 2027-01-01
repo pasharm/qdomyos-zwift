@@ -8770,14 +8770,6 @@ NOTE IMPORTANTI:
         <translation>Quando i riquadri della schermata principale smettono di scorrere, si fermano su una riga intera o sulla fine dell&apos;elenco, così nessun riquadro resta tagliato a metà.</translation>
     </message>
     <message>
-        <source>Buttons follow the workout state</source>
-        <translation>Pulsanti in base allo stato dell&apos;allenamento</translation>
-    </message>
-    <message>
-        <source>Modern interface: one wide Start button, while paused Resume and Stop. Off: Start/Pause and Stop side by side.</source>
-        <translation>Interfaccia moderna: un solo pulsante largo Inizia; in pausa, Riprendi e Fermare. Disattivato: Inizia/Pausa e Fermare affiancati.</translation>
-    </message>
-    <message>
         <source>Appearance</source>
         <translation>Aspetto</translation>
     </message>

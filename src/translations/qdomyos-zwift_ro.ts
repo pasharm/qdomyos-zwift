@@ -10327,14 +10327,6 @@ Implicit: A = -0.96, B = 1.33</translation>
         <translation>Când panourile de pe ecranul principal se opresc din derulare, se așază pe un rând întreg sau la capătul listei, astfel încât niciun panou nu rămâne tăiat pe jumătate.</translation>
     </message>
     <message>
-        <source>Buttons follow the workout state</source>
-        <translation>Butoane după starea antrenamentului</translation>
-    </message>
-    <message>
-        <source>Modern interface: one wide Start button, while paused Resume and Stop. Off: Start/Pause and Stop side by side.</source>
-        <translation>Interfața modernă: un singur buton lat „Pornește”, iar în pauză „Reia” și „Oprește”. Dezactivat: „Pornește/Pauză” și „Oprește” alăturate.</translation>
-    </message>
-    <message>
         <source>Appearance</source>
         <translation>Aspect</translation>
     </message>

@@ -8815,14 +8815,6 @@ Please enter it below:</source>
         <translation>メイン画面のタイルのスクロールが止まると、行単位またはリストの末尾に揃い、タイルが途中で切れなくなります。</translation>
     </message>
     <message>
-        <source>Buttons follow the workout state</source>
-        <translation>ワークアウトの状態に応じたボタン</translation>
-    </message>
-    <message>
-        <source>Modern interface: one wide Start button, while paused Resume and Stop. Off: Start/Pause and Stop side by side.</source>
-        <translation>モダンインターフェース: 幅の広いスタートボタンを1つ表示し、一時停止中は再開とストップを表示します。オフ: スタート/一時停止とストップを並べて表示します。</translation>
-    </message>
-    <message>
         <source>Appearance</source>
         <translation>外観</translation>
     </message>

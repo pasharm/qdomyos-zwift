@@ -8638,14 +8638,6 @@ Bitte geben Sie ihn unten ein:</translation>
         <translation>Wenn die Kacheln auf dem Startbildschirm aufhören zu scrollen, rasten sie an einer ganzen Reihe oder am Listenende ein, sodass keine Kachel halb abgeschnitten ist.</translation>
     </message>
     <message>
-        <source>Buttons follow the workout state</source>
-        <translation>Schaltflächen nach Trainingsstatus</translation>
-    </message>
-    <message>
-        <source>Modern interface: one wide Start button, while paused Resume and Stop. Off: Start/Pause and Stop side by side.</source>
-        <translation>Moderne Oberfläche: eine breite Schaltfläche Start, in der Pause Fortsetzen und Stopp. Aus: Start/Pause und Stopp nebeneinander.</translation>
-    </message>
-    <message>
         <source>Appearance</source>
         <translation>Darstellung</translation>
     </message>

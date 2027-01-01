@@ -1439,7 +1439,6 @@ const QString QZSettings::ui_tile_snap = QStringLiteral("ui_tile_snap");
 const QString QZSettings::ui_text_scale = QStringLiteral("ui_text_scale");
 const QString QZSettings::ui_text_scale_system = QStringLiteral("ui_text_scale_system");
 const QString QZSettings::treadmill_direct_distance_increment = QStringLiteral("treadmill_direct_distance_increment");
-const QString QZSettings::ui_state_buttons = QStringLiteral("ui_state_buttons");
 const QString QZSettings::treadmill_auto_resume = QStringLiteral("treadmill_auto_resume");
 
 const QString QZSettings::history_chart_power_order = QStringLiteral("history_chart_power_order");
@@ -2633,7 +2632,6 @@ QVariant allSettings[][2] = {
     {QZSettings::moovio_lynx_konect_2_0, QZSettings::default_moovio_lynx_konect_2_0},
     {QZSettings::virtual_device_rower_cadence_gain, QZSettings::default_virtual_device_rower_cadence_gain},
     {QZSettings::virtual_device_rower_cadence_offset, QZSettings::default_virtual_device_rower_cadence_offset},
-    {QZSettings::ui_state_buttons, QZSettings::default_ui_state_buttons},
     {QZSettings::heart_rate_belt_suggest, QZSettings::default_heart_rate_belt_suggest},
     {QZSettings::log_debug_first_setup, QZSettings::default_log_debug_first_setup},
     {QZSettings::log_debug_first_setup_since, QZSettings::default_log_debug_first_setup_since},

@@ -363,7 +363,7 @@ ApplicationWindow {
         id: uiLookSettings
         Component.onCompleted: retakeSettingsSnapshot(uiLookSettings)
         // written by ui.setOption(): the settings page (Appearance, Theme, Accent, the switch of
-        // the modern look, tile snap, state buttons) and Yes in the question about the modern look.
+        // the modern look, tile snap) and Yes in the question about the modern look.
         // New keys only at the end: on the first start Qt.labs.settings resets the stored keys
         // declared after a missing one
         property bool ui_modern: true
@@ -371,7 +371,6 @@ ApplicationWindow {
         property string ui_accent: "violet"
         property string ui_theme_mode: "auto"
         property bool ui_tile_snap: true
-        property bool ui_state_buttons: false
     }
 
     // Modern look, switched in Settings > General UI Options. Pages read the palette
@@ -381,9 +380,6 @@ ApplicationWindow {
         // The tiles of the main page settle on a whole row (and on the end of the list) when
         // a scroll stops; off, they stay where the scroll left them
         readonly property bool tileSnap: uiLookSettings.ui_tile_snap
-        // The buttons of the main page follow the workout state (HomeForm modernRow); off, they
-        // are the same all the time
-        readonly property bool stateButtons: uiLookSettings.ui_state_buttons
 
         // Appearance: "auto" follows the night mode of the phone (dark on Android before 10 and
         // iOS before 13, which have no dark theme) and the app mode of Windows, "dark" and "light"

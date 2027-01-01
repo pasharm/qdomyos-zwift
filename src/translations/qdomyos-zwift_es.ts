@@ -8794,14 +8794,6 @@ Por favor, ingrésalo a continuación:</translation>
         <translation>Cuando los mosaicos de la pantalla principal dejan de desplazarse, se colocan en una fila completa o al final de la lista, para que ningún mosaico quede cortado.</translation>
     </message>
     <message>
-        <source>Buttons follow the workout state</source>
-        <translation>Botones según el estado del entrenamiento</translation>
-    </message>
-    <message>
-        <source>Modern interface: one wide Start button, while paused Resume and Stop. Off: Start/Pause and Stop side by side.</source>
-        <translation>Interfaz moderna: un botón ancho Empezar; en pausa, Reanudar y Detener. Desactivado: Empezar/Pausa y Detener uno al lado del otro.</translation>
-    </message>
-    <message>
         <source>Appearance</source>
         <translation>Apariencia</translation>
     </message>

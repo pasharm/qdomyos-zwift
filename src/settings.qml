@@ -219,7 +219,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
 
         // The look of the modern interface (see the declarations of the ui_ keys in the Settings
         // below): kept by main.qml, which applies it at once
-        readonly property var uiOptionKeys: ["ui_modern", "ui_theme", "ui_accent", "ui_theme_mode", "ui_tile_snap", "ui_state_buttons"]
+        readonly property var uiOptionKeys: ["ui_modern", "ui_theme", "ui_accent", "ui_theme_mode", "ui_tile_snap"]
         // Of them, the rows shown in the modern look only (General UI Options)
         readonly property var modernOnlyUiOptions: ["ui_theme", "ui_accent", "ui_theme_mode"]
         function isUiOption(key) {
@@ -1198,7 +1198,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
             var results = []
             for (var i = 0; i < searchableSettings.length; i++) {
                 // Appearance, Theme and Accent color are rows of the modern look only: the classic
-                // page has no row to show for them (ui_state_buttons has one in both looks)
+                // page has no row to show for them
                 if (!window.ui.modern && modernOnlyUiOptions.indexOf(searchableSettings[i].key) >= 0)
                     continue
                 // and the modern page has none for these
@@ -3176,8 +3176,6 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
             property string ui_accent: "violet"
             property string ui_theme_mode: "auto"
             property bool ui_tile_snap: true
-            // Also kept by main.qml, like the ui_ keys above (uiOptionKeys)
-            property bool ui_state_buttons: false
             property bool heart_rate_belt_suggest: false
 
             property bool proform_treadmill_sport_6_0: false
@@ -20823,34 +20821,6 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
 
                     Label {
                         text: qsTr("Useful in gyms with multiple similar machines. When enabled, QZ scans nearby equipment at startup and asks you which trainer to use before opening any Bluetooth connection.")
-                        font.bold: !window.ui.modern
-                        font.italic: !window.ui.modern
-                        font.pixelSize: window.fontHint
-                        bottomPadding: window.hintGap
-                        textFormat: Text.PlainText
-                        wrapMode: Text.WordWrap
-                        verticalAlignment: Text.AlignVCenter
-                        Layout.alignment: Qt.AlignLeft | Qt.AlignTop
-                        Layout.fillWidth: true
-                        color: window.ui.modern ? window.ui.textMuted : Material.color(Material.Lime)
-                    }
-
-                    IndicatorOnlySwitch {
-                        text: qsTr("Buttons follow the workout state")
-                        spacing: 0
-                        bottomPadding: 0
-                        topPadding: 0
-                        rightPadding: 0
-                        leftPadding: 0
-                        clip: false
-                        checked: window.ui.stateButtons
-                        Layout.alignment: Qt.AlignLeft | Qt.AlignTop
-                        Layout.fillWidth: true
-                        onClicked: settingsPane.setUiOption("ui_state_buttons", checked)
-                    }
-
-                    Label {
-                        text: qsTr("Modern interface: one wide Start button, while paused Resume and Stop. Off: Start/Pause and Stop side by side.")
                         font.bold: !window.ui.modern
                         font.italic: !window.ui.modern
                         font.pixelSize: window.fontHint

@@ -3657,10 +3657,6 @@ class QZSettings {
     static const QString treadmill_direct_distance_increment;
     static constexpr bool default_treadmill_direct_distance_increment = false;
 
-    // The buttons of the main page follow the workout state and the paused one says Resume
-    static const QString ui_state_buttons;
-    static constexpr bool default_ui_state_buttons = false;
-
     // A pause the treadmill set by itself ends when the belt moves again
     static const QString treadmill_auto_resume;
     static constexpr bool default_treadmill_auto_resume = false;

@@ -7776,14 +7776,6 @@ No: QZ turns on Without Wheel Diameter Protocol (Settings &gt; Bike Options &gt;
         <translation>主屏幕上的瓦片停止滚动时，会对齐到整行或列表末尾，不会有瓦片被截断一半。</translation>
     </message>
     <message>
-        <source>Buttons follow the workout state</source>
-        <translation>按训练状态显示按钮</translation>
-    </message>
-    <message>
-        <source>Modern interface: one wide Start button, while paused Resume and Stop. Off: Start/Pause and Stop side by side.</source>
-        <translation>现代界面：一个宽按钮显示开始，暂停时显示继续和停止。关闭：开始/暂停和停止并排显示。</translation>
-    </message>
-    <message>
         <source>Appearance</source>
         <translation>外观</translation>
     </message>

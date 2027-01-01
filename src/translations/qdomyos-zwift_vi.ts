@@ -10327,14 +10327,6 @@ Mặc định: A = -0.96, B = 1.33</translation>
         <translation>Khi các ô trên màn hình chính ngừng cuộn, chúng dừng đúng ở một hàng trọn vẹn hoặc ở cuối danh sách, nên không ô nào bị cắt đôi.</translation>
     </message>
     <message>
-        <source>Buttons follow the workout state</source>
-        <translation>Nút theo trạng thái buổi tập</translation>
-    </message>
-    <message>
-        <source>Modern interface: one wide Start button, while paused Resume and Stop. Off: Start/Pause and Stop side by side.</source>
-        <translation>Giao diện hiện đại: một nút Bắt đầu rộng, khi tạm dừng là Tiếp tục và Dừng. Tắt: Bắt đầu/Tạm dừng và Dừng cạnh nhau.</translation>
-    </message>
-    <message>
         <source>Appearance</source>
         <translation>Giao diện</translation>
     </message>

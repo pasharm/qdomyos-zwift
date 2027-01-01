@@ -8658,14 +8658,6 @@ Zadajte ho nižšie:</translation>
         <translation>Keď sa dlaždice na hlavnej obrazovke prestanú posúvať, zastavia sa na celom riadku alebo na konci zoznamu, takže žiadna dlaždica nezostane orezaná napoly.</translation>
     </message>
     <message>
-        <source>Buttons follow the workout state</source>
-        <translation>Tlačidlá podľa stavu tréningu</translation>
-    </message>
-    <message>
-        <source>Modern interface: one wide Start button, while paused Resume and Stop. Off: Start/Pause and Stop side by side.</source>
-        <translation>Moderné rozhranie: jedno široké tlačidlo „Štart“, počas pauzy „Pokračovať“ a „Stop“. Vypnuté: „Štart/Pauza“ a „Stop“ vedľa seba.</translation>
-    </message>
-    <message>
         <source>Appearance</source>
         <translation>Vzhľad</translation>
     </message>
