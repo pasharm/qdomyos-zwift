@@ -261,6 +261,9 @@ class peloton : public QObject {
 
   signals:
     void loginState(bool ok);
+    // The settings page has a copy of the saved user and of the tokens without a user: one of them changed. Not at each
+    // login: most are of the user already saved
+    void savedLoginChanged();
     void pzpLoginState(bool ok);
     void workoutStarted(QString name, QString instructor);
     void workoutChanged(QString name, QString instructor);

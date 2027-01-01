@@ -1009,8 +1009,9 @@ void peloton::login_onfinish(QNetworkReply *reply) {
     total_workout = document[QStringLiteral("total_workouts")].toInt();
 
     QSettings settings;
+    const QString savedUserId = settings.value(QZSettings::peloton_current_user_id, QZSettings::default_peloton_current_user_id).toString();
     // if it's a new user
-    if(user_id.compare(settings.value(QZSettings::peloton_current_user_id, QZSettings::default_peloton_current_user_id).toString()) || !tempAccessToken.isEmpty()) {
+    if(user_id.compare(savedUserId) || !tempAccessToken.isEmpty()) {
         qDebug() << "new peloton user id, saving information..." << user_id;
         settings.setValue(QZSettings::peloton_current_user_id, user_id);
         if (!tempAccessToken.isEmpty()) {
@@ -1026,6 +1027,9 @@ void peloton::login_onfinish(QNetworkReply *reply) {
         } else {
             settings.setValue(getPelotonSettingKey(QZSettings::peloton_refreshtoken, user_id), settings.value(QZSettings::peloton_refreshtoken, QZSettings::default_peloton_refreshtoken).toString());
             settings.setValue(getPelotonSettingKey(QZSettings::peloton_accesstoken, user_id), settings.value(QZSettings::peloton_accesstoken, QZSettings::default_peloton_accesstoken).toString());
+        }
+        if (user_id != savedUserId) {
+            emit savedLoginChanged();
         }
     }
     
@@ -2885,6 +2889,7 @@ void peloton::peloton_logout() {
     stopDesktopRelayServer();
 #endif
     qDebug() << "Peloton: tokens cleared";
+    emit savedLoginChanged();
 }
 
 void peloton::peloton_connect_clicked() {
@@ -3257,6 +3262,9 @@ void peloton::refreshtoken_onfinish(QNetworkReply *reply, const QString &userId,
         savePelotonTokenForUser(QZSettings::peloton_accesstoken, access_token, userId);
         savePelotonTokenForUser(QZSettings::peloton_refreshtoken, refresh_token, userId);
         savePelotonTokenForUser(QZSettings::peloton_expires, QDateTime::currentDateTime(), userId);
+        if (userId.isEmpty()) {
+            emit savedLoginChanged();
+        }
     }
     if (!forTheLogin) {
         return;

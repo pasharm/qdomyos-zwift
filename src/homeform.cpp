@@ -1396,6 +1396,7 @@ homeform::homeform(QQmlApplicationEngine *engine, bluetooth *bl) {
     connect(pelotonHandler, &peloton::workoutStarted, this, &homeform::pelotonWorkoutStarted);
     connect(pelotonHandler, &peloton::workoutChanged, this, &homeform::pelotonWorkoutChanged);
     connect(pelotonHandler, &peloton::loginState, this, &homeform::pelotonLoginState);
+    connect(pelotonHandler, &peloton::savedLoginChanged, this, &homeform::loginSettingsSaved);
     connect(pelotonHandler, &peloton::pzpLoginState, this, &homeform::pzpLoginState);
     connect(pelotonHandler, &peloton::pelotonAuthUrlChanged, this, &homeform::pelotonAuthUrlChanged);
     connect(pelotonHandler, &peloton::pelotonWebVisibleChanged, this, &homeform::pelotonWebVisibleChanged);
@@ -14883,6 +14884,7 @@ void homeform::garmin_connect_login() {
         garminConnect = new GarminConnect(this);
 
         // Connect signals
+        connect(garminConnect, &GarminConnect::savedTokensChanged, this, &homeform::loginSettingsSaved);
         connect(garminConnect, &GarminConnect::authenticated, this, [this]() {
             setToastRequested(QObject::tr("Garmin Connect: Authentication successful!"));
             garminConnect->checkFtpUpdates();
@@ -15717,6 +15719,7 @@ void homeform::intervalsicu_logout() {
     if (intervalsicuManager) {
         intervalsicuManager->setCookieJar(new QNetworkCookieJar(intervalsicuManager));
     }
+    emit loginSettingsSaved();
     clearWebViewCache();
     qDebug() << "Intervals.icu: tokens cleared";
 }
@@ -16856,6 +16859,7 @@ void homeform::onIntervalsICUGranted() {
             qDebug() << "Intervals.icu athlete ID:" << athleteId;
         }
     }
+    emit loginSettingsSaved();
 
     setGeneralPopupVisible(true);
 }
@@ -16972,6 +16976,7 @@ void homeform::callbackReceivedIntervalsICU(const QVariantMap &values) {
                         intervalsicuAthleteId = athleteId;
                         qDebug() << "Intervals.icu: Athlete ID saved";
                     }
+                    emit loginSettingsSaved();
 
                     // Close WebView and show success popup
                     intervalsicuAuthWebVisible = false;
@@ -17024,6 +17029,7 @@ void homeform::replyDataReceivedIntervalsICU(const QByteArray &v) {
             settings.setValue(QZSettings::intervalsicu_athlete_id, athleteId);
             qDebug() << "Intervals.icu: Athlete ID saved:" << athleteId;
         }
+        emit loginSettingsSaved();
     }
 }
 
@@ -17067,6 +17073,7 @@ void homeform::intervalsicu_refreshtoken() {
         if (obj.contains("refresh_token")) {
             settings.setValue(QZSettings::intervalsicu_refreshtoken, obj["refresh_token"].toString());
         }
+        emit loginSettingsSaved();
         qDebug() << "Intervals.icu token refreshed successfully";
     } else {
         qDebug() << "Intervals.icu refresh HTTP status:"

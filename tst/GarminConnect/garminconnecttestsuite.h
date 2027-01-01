@@ -202,11 +202,20 @@ public:
      * serialized as lower_cadence/upper_cadence/cadence attributes.
      */
     void test_workoutDetailsJson_issue4805_cadenceOnlyStepInRepeat();
+
+    /**
+     * @brief Test that a logout removes every saved token and tells it once they are gone
+     */
+    void test_logout_removesTheSavedTokens();
 };
 
 // Register individual tests with Google Test
 TEST_F(GarminConnectTestSuite, ToPercentEncodingEncodesColonAndSlash) {
     this->test_toPercentEncoding_encodesColonAndSlash();
+}
+
+TEST_F(GarminConnectTestSuite, LogoutRemovesTheSavedTokens) {
+    this->test_logout_removesTheSavedTokens();
 }
 
 TEST_F(GarminConnectTestSuite, FromEncodedStrictModePreservesEncoding) {

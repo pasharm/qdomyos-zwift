@@ -132,6 +132,11 @@ signals:
     void authenticationFailed(const QString &error);
 
     /**
+     * @brief Emitted when the saved tokens change: after a login, a refresh and a logout
+     */
+    void savedTokensChanged();
+
+    /**
      * @brief Emitted when upload is successful
      */
     void uploadSucceeded();

@@ -289,6 +289,10 @@ class PelotonLogin : public ::testing::Test {
         handler.reset(new peloton(bl, nullptr, [this](QObject *parent) { return new FakeNetwork(parent, requests); }));
         QObject::connect(handler.data(), &peloton::loginState, [this](bool ok) { logins.append(ok); });
         QObject::connect(handler.data(), &peloton::workoutStarted, [this]() { ++started; });
+        QObject::connect(handler.data(), &peloton::savedLoginChanged, [this]() {
+            savedUsers.append(current());
+            savedTokens.append(current().empty() ? text(QZSettings::peloton_accesstoken) : access(current().c_str()));
+        });
     }
     void saveTokens(const char *user, const char *access, const char *refresh) {
         QSettings s;
@@ -372,6 +376,9 @@ class PelotonLogin : public ::testing::Test {
     TestSettings settings;
     QList<Request> requests;
     QList<bool> logins;
+    // the user and the access token in the settings at each savedLoginChanged()
+    QList<std::string> savedUsers;
+    QList<std::string> savedTokens;
     int started = 0;
     QScopedPointer<peloton> handler;
 };
@@ -788,6 +795,38 @@ TEST_F(PelotonLogin, AFailedCodeKeepsTheSavedTokensAndTheNextOneWorks) {
     manualLogin("access-new", "refresh-new");
     ASSERT_EQ(1, count(ME));
     EXPECT_EQ("access-new", last(ME).token);
+}
+
+// The settings page takes the login from the settings at this signal: after they are written, and only when they changed
+TEST_F(PelotonLogin, OnlyAnotherSavedUserIsTold) {
+    saveAge("a", 0);
+    start();
+    answer(last(ME), me("a"));
+    EXPECT_EQ(1, logins.size());
+    EXPECT_TRUE(savedUsers.isEmpty());
+
+    manualLogin("access-c", "refresh-c");
+    answer(last(ME), me("c"));
+    ASSERT_EQ(1, savedUsers.size());
+    EXPECT_EQ("c", savedUsers.at(0));
+    EXPECT_EQ("access-c", savedTokens.at(0));
+
+    handler->peloton_logout();
+    ASSERT_EQ(2, savedUsers.size());
+    EXPECT_EQ("", savedUsers.at(1));
+    EXPECT_EQ("", savedTokens.at(1));
+}
+
+// A login saved before the tokens had a user: the refresh changes the tokens the settings page has
+TEST_F(PelotonLogin, ARefreshWithoutASavedUserIsTold) {
+    choose("");
+    QSettings().setValue(QZSettings::peloton_accesstoken, QStringLiteral("access-base"));
+    QSettings().setValue(QZSettings::peloton_refreshtoken, QStringLiteral("refresh-base"));
+    start();
+    answer(last(TOKEN), tokens("access-new", "refresh-new"));
+    ASSERT_EQ(1, savedUsers.size());
+    EXPECT_EQ("", savedUsers.at(0));
+    EXPECT_EQ("access-new", savedTokens.at(0));
 }
 
 TEST_F(PelotonLogin, ALogoutWhileTheCodeIsOnItsWay) {

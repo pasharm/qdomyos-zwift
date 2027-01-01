@@ -103,6 +103,7 @@ Item {
         property int pelotonLogin: -1
         property int pzpLogin: -1
         property int zwiftLogin: -1
+        signal loginSettingsSaved()
         property bool garminMfaRequested: false
         property bool folderRestoreDone: false
         property int folderRestoreTotal: 0
@@ -131,6 +132,7 @@ Item {
 
     readonly property alias stack: stackView
     readonly property alias toasts: toast
+    readonly property alias home: rootItem
 
     // As the drawer and the hint of an iConsole console do
     function openSettings() { return stackView.push("settings.qml") }

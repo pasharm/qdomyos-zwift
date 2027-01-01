@@ -43,6 +43,17 @@ class App : public QObject {
         store.sync();
     }
 
+    // C++ saves settings while a page is open; a null removes the key
+    Q_INVOKABLE void save(const QVariantMap &values) {
+        QSettings store;
+        for (auto it = values.constBegin(); it != values.constEnd(); ++it) {
+            if (it.value().isNull())
+                store.remove(it.key());
+            else
+                store.setValue(it.key(), it.value());
+        }
+    }
+
     // The files are read anew: in a copy of the folder, because QSettings keeps what it has read of a file
     Q_INVOKABLE bool restart() {
         QSettings().sync();

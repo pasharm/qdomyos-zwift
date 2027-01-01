@@ -912,7 +912,8 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                 // The look applies at once: a change of it alone does not bring up the reminder
                 // to save the profile
                 // Neither does the machine the pages show the settings for: it changes nothing else
-                if (isUiOption(key) || key === "settings_machine")
+                // Nor a login: C++ saves it, also when it refreshes a token
+                if (isUiOption(key) || key === "settings_machine" || loginKeys.indexOf(key) >= 0)
                     continue
                 var value = settings[key]
                 if (typeof value === "boolean" || typeof value === "number" || typeof value === "string")
@@ -3381,6 +3382,28 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
             function onFloatingSizeSaved(widthDp, heightDp) {
                 settings.floating_width_v2 = widthDp
                 settings.floating_height_v2 = heightDp
+            }
+        }
+
+        // The same for the logins: C++ saves them when the user logs in or out, also while this page is open. With the
+        // old values in this copy the next change of any setting here would write them back, and the login would be lost
+        readonly property var loginKeys: ["peloton_current_user_id", "peloton_accesstoken", "peloton_refreshtoken",
+                                          "intervalsicu_accesstoken", "intervalsicu_refreshtoken", "intervalsicu_athlete_id",
+                                          "garmin_access_token", "garmin_refresh_token", "garmin_token_type",
+                                          "garmin_oauth1_token", "garmin_oauth1_token_secret",
+                                          "garmin_expires_at", "garmin_refresh_token_expires_at"]
+        Connections {
+            target: rootItem
+            function onLoginSettingsSaved() {
+                for (var i = 0; i < loginKeys.length; i++) {
+                    var key = loginKeys[i]
+                    // no such key after a logout of Garmin Connect
+                    var saved = settings.value(key, key.indexOf("expires_at") >= 0 ? 0 : "")
+                    // only a new value: an assignment to a var property (expires_at) is always a change, and
+                    // Qt.labs.settings writes the whole copy after a change
+                    if (String(settings[key]) !== String(saved))
+                        settings[key] = saved
+                }
             }
         }
 

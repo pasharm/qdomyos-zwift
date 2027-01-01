@@ -130,6 +130,65 @@ Item {
             return openSettings()
         }
 
+        // A login or a logout while the page is open, then the change of another setting: the page writes all its
+        // settings then, and the logins must stay as C++ saved them
+        function test_loginsStayAfterAChange_data() { return looks() }
+        function test_loginsStayAfterAChange(data) {
+            start(data)
+            app.save({ garmin_access_token: "old", garmin_refresh_token: "old", garmin_expires_at: 5,
+                       peloton_accesstoken: "base", peloton_refreshtoken: "base" })
+            var page = openSettings()
+            var settings = find(page, function (item) { return !!item.pageSettings }).pageSettings
+            var logins = { peloton_current_user_id: "user", intervalsicu_accesstoken: "a", intervalsicu_refreshtoken: "b",
+                           intervalsicu_athlete_id: "i1", garmin_access_token: "c", garmin_refresh_token: "d",
+                           garmin_token_type: "Bearer", garmin_oauth1_token: "e", garmin_oauth1_token_secret: "f",
+                           garmin_expires_at: 1798800000, garmin_refresh_token_expires_at: 1801400000 }
+            app.save(logins)
+            host.home.loginSettingsSaved()
+            settings.peloton_difficulty = "upper"
+            wait(700) // Qt.labs.settings writes 500 ms after a change
+            var stored = app.stored()
+            compare(stored.peloton_difficulty, "upper")
+            for (var key in logins)
+                compare(stored[key], String(logins[key]), key)
+
+            // Garmin Connect removes its keys
+            app.save({ peloton_current_user_id: "", peloton_accesstoken: "", peloton_refreshtoken: "",
+                       garmin_access_token: null, garmin_refresh_token: null, garmin_expires_at: null })
+            host.home.loginSettingsSaved()
+            settings.peloton_difficulty = "lower"
+            wait(700)
+            stored = app.stored()
+            compare(stored.peloton_difficulty, "lower")
+            compare(stored.peloton_current_user_id, "")
+            compare(stored.peloton_accesstoken, "")
+            compare(stored.peloton_refreshtoken, "")
+            compare(stored.garmin_access_token, "")
+            compare(stored.garmin_refresh_token, "")
+            compare(stored.garmin_expires_at, "0")
+            compare(stored.intervalsicu_accesstoken, "a")
+        }
+
+        // The same login again: the page writes nothing, so a setting C++ has saved meanwhile stays. And a login is not
+        // a change of the profile by the user
+        function test_theSameLoginWritesNothing_data() { return looks() }
+        function test_theSameLoginWritesNothing(data) {
+            start(data)
+            app.save({ peloton_current_user_id: "user", garmin_expires_at: 1798800000 })
+            var page = openSettings()
+            wait(700)
+            app.save({ ftp: 321 })
+            host.home.loginSettingsSaved()
+            wait(700)
+            compare(app.stored().ftp, "321")
+
+            app.save({ peloton_current_user_id: "other", garmin_expires_at: 1798900000 })
+            host.home.loginSettingsSaved()
+            wait(700)
+            compare(app.stored().peloton_current_user_id, "other")
+            verify(!page.profileSaveReminderNeeded())
+        }
+
         function find(item, wanted) {
             var kids = item.children
             for (var i = 0; i < kids.length; i++) {

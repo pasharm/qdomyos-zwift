@@ -1585,6 +1585,7 @@ void GarminConnect::saveTokensToSettings()
     settings.setValue(QZSettings::garmin_last_refresh, QDateTime::currentDateTime());
 
     qDebug() << "GarminConnect: Tokens saved to settings (OAuth1 + OAuth2)";
+    emit savedTokensChanged();
 }
 
 void GarminConnect::clearTokens()
@@ -1596,6 +1597,9 @@ void GarminConnect::clearTokens()
     settings.remove(QZSettings::garmin_expires_at);
     settings.remove(QZSettings::garmin_refresh_token_expires_at);
     settings.remove(QZSettings::garmin_last_refresh);
+    // with these the next start would log in to the same account again (tryRefreshToken)
+    settings.remove(QZSettings::garmin_oauth1_token);
+    settings.remove(QZSettings::garmin_oauth1_token_secret);
 
     m_oauth1Token = OAuth1Token();
     m_oauth2Token = OAuth2Token();
@@ -1603,6 +1607,7 @@ void GarminConnect::clearTokens()
     m_csrfToken.clear();
 
     qDebug() << "GarminConnect: Tokens cleared";
+    emit savedTokensChanged();
 }
 
 QJsonObject GarminConnect::extractJsonFromResponse(QNetworkReply *reply)

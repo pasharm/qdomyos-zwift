@@ -1,6 +1,7 @@
 #include "garminconnecttestsuite.h"
 #include "garminconnect.h"
 #include "qzsettings.h"
+#include "Tools/testsettings.h"
 #include <QDate>
 #include <QJsonArray>
 #include <QJsonDocument>
@@ -814,4 +815,32 @@ void GarminConnectTestSuite::test_workoutDetailsJson_issue4805_cadenceOnlyStepIn
         "<row duration=\"00:00:30\" lower_cadence=\"100\" upper_cadence=\"115\" cadence=\"108\"/>"))
         << "Expected plain cadence-only target inside the repeat block. XML was:\n"
         << xml.toStdString();
+}
+
+void GarminConnectTestSuite::test_logout_removesTheSavedTokens()
+{
+    TestSettings settings(QStringLiteral("Roberto Viola"), QStringLiteral("GarminLogoutTest"));
+    settings.activate();
+    settings.qsettings.clear();
+    const QStringList keys = {QZSettings::garmin_access_token, QZSettings::garmin_refresh_token,
+                              QZSettings::garmin_oauth1_token, QZSettings::garmin_oauth1_token_secret};
+    for (const QString &key : keys) {
+        QSettings().setValue(key, QStringLiteral("saved"));
+    }
+
+    GarminConnect garmin;
+    int told = 0;
+    int left = 0;
+    QObject::connect(&garmin, &GarminConnect::savedTokensChanged, [&]() {
+        ++told;
+        for (const QString &key : keys) {
+            left += QSettings().contains(key) ? 1 : 0;
+        }
+    });
+    garmin.logout();
+    EXPECT_EQ(1, told);
+    EXPECT_EQ(0, left);
+
+    settings.qsettings.clear();
+    settings.deactivate();
 }
