@@ -197,6 +197,7 @@ protected:
         const QByteArray command = queued(treadmill);
         return command.size() == 5 ? int8_t(command.at(4)) : -100;
     }
+    double inclineToSend(TestTreadmill &treadmill, double requested) { return treadmill.inclineToSend(requested); }
     bool inclineIgnored(const TestTreadmill &treadmill) { return treadmill.inclineIgnored; }
     void setNoblePro(TestTreadmill &treadmill) { treadmill.noblepro_connected = true; }
 };
@@ -221,6 +222,30 @@ TEST_F(FitShowTreadmillFeedbackTest, ConsoleWithoutDeclineStopsAtZero) {
     EXPECT_EQ(3, inclineSent(treadmill, 3));
     EXPECT_EQ(0, inclineSent(treadmill, -4));
     EXPECT_EQ(15, inclineSent(treadmill, 20));
+}
+
+// "+" at 20 % on the console asked for 21 and sent 15: the belt went down
+TEST_F(FitShowTreadmillFeedbackTest, InclineAbove15GoesUpToTheMaximumOfTheConsole) {
+    TestTreadmill treadmill;
+    treadmill.makeController();
+    // the console has not told its range
+    EXPECT_DOUBLE_EQ(15.0, inclineToSend(treadmill, 18));
+    // Trinfit, 40 % to -5 %
+    feedPacket(treadmill, QByteArray::fromHex("02500328fb028203"));
+    for (int incline = -5; incline <= 40; ++incline)
+        EXPECT_DOUBLE_EQ(incline, inclineToSend(treadmill, incline));
+    EXPECT_DOUBLE_EQ(40.0, inclineToSend(treadmill, 45));
+    // NoblePro, 20 %
+    feedPacket(treadmill, QByteArray::fromHex("0250031400024503"));
+    EXPECT_DOUBLE_EQ(18.0, inclineToSend(treadmill, 18));
+    EXPECT_DOUBLE_EQ(20.0, inclineToSend(treadmill, 21));
+    // 15 %: as before
+    feedPacket(treadmill, QByteArray::fromHex("0250030f00025e03"));
+    EXPECT_DOUBLE_EQ(14.0, inclineToSend(treadmill, 14));
+    EXPECT_DOUBLE_EQ(15.0, inclineToSend(treadmill, 18));
+    // a broken maximum, 255 %
+    feedPacket(treadmill, QByteArray::fromHex("025003ff0002ae03"));
+    EXPECT_DOUBLE_EQ(40.0, inclineToSend(treadmill, 90));
 }
 
 TEST_F(FitShowTreadmillFeedbackTest, InclineOutsideTheRangeOfTheConsoleIsIgnored) {
