@@ -1528,8 +1528,9 @@
             // Re-render to update speed field
             renderIntervals();
         } else if (type === 'number') {
-            // Increment/decrement number by step or 1
-            const step = field.step !== undefined ? field.step : 1;
+            // Increment/decrement number by step or 1, the power in watts by 5 as its tile on the home page
+            const watts = field.unitSuffix === 'W' && state.intervals[index].powerrampunit !== '% FTP';
+            const step = watts ? 5 : field.step !== undefined ? field.step : 1;
             const currentValue = input.value !== '' ? Number(input.value) : 0;
             let newValue = currentValue + (direction * step);
 
