@@ -13,7 +13,7 @@ Item {
     id: rows
     property var filter
     // The settings with machines of their own: { item, by: the item that names the machines, machines: the ones at the
-    // opening, setting: false for a text }
+    // opening, "" - it was for any since then, setting: false for a text }
     property var marked: []
     // "Show" of this section
     property bool shown: false
@@ -57,6 +57,11 @@ Item {
         // A section is made only while it is shown, and is visible with that (AccordionElement.qml)
         item[item.shown !== undefined ? "shown" : "visible"] = Qt.binding(function () {
             return item.wanted !== false && (rows.others || !rows.isOther(entry))
+        })
+        // An accessory turned on here stays too when it is turned off again
+        by.machinesChanged.connect(function () {
+            if (by.machines === "")
+                entry.machines = ""
         })
         return entry
     }

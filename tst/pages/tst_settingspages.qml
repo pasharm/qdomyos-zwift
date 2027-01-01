@@ -895,6 +895,15 @@ Item {
             verify(rows.shown)
             compare(shownRows(page, label).length, 1)
             compare(page.machineFilter.current, "bike", "the chip stays")
+            if (data.modern) {
+                // The dashed frames say whose the settings are; the other ones have none
+                var frames = find(openPath(page, ["Training Program Options"]), function (item) { return item.itemFrames !== undefined })
+                tryVerify(function () {
+                    return frames.itemFrames.filter(function (frame) { return frame.machines !== "" }).length === rows.hiddenCount
+                }, 5000, "a dashed frame for each")
+                verify(frames.itemFrames.some(function (frame) { return frame.machines === "" }))
+                verify(shownRows(page, "Treadmill").length > 0, "the machine in the frame")
+            }
             tap(page, rows.children[0])
             compare(shownRows(page, label).length, 0)
             // The button at the end of the page is for the sections and for the settings in them
@@ -918,6 +927,35 @@ Item {
             host.navigateBack()
             compare(page.machineFilter.current, "bike")
             compare(page.machineFilter.settings.settings_machine, "")
+        }
+
+        // The same for a setting in a section of another machine inside a section of any machine
+        function test_search_in_a_section_inside_data() { return looks() }
+        function test_search_in_a_section_inside(data) {
+            start(data, "treadmill")
+            var page = openSettings()
+            search(page, "shimano_di2_swap")
+            openResult(page, "shimano_di2_swap")
+            compare(shownRows(page, "Swap Ch1 / Ch2").length, 1)
+            verify(section(page, "Shimano Di2 Options").isOpen)
+            verify(!ownSection(page, "treadmill").isOpen, "nothing of it is lent")
+            compare(page.machineFilter.current, "all")
+            host.navigateBack()
+            compare(page.machineFilter.current, "treadmill")
+        }
+
+        // Of another machine and off the page for a reason of its own: a message, the chip stays
+        function test_search_with_a_condition_data() { return looks() }
+        function test_search_with_a_condition(data) {
+            start(data, "treadmill")
+            var page = openSettings()
+            verify(!page.machineFilter.settings.force_resistance_instead_inclination)
+            search(page, "resistance_compatibility")
+            var before = host.toasts.shown.length
+            openResult(page, "resistance_compatibility")
+            compare(host.toasts.shown.length, before + 1)
+            compare(page.machineFilter.current, "treadmill")
+            verify(page.settingsSearchActive, "the results again")
         }
 
         // ---- the search

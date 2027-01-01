@@ -153,6 +153,20 @@ Item {
             verify(s.remote.visible)
             verify(!s.run.visible)
             compare(s.rows.hiddenCount, 5)
+            s.settings.remote = false
+            verify(s.remote.visible, "turned off in the same section")
+            compare(s.rows.hiddenCount, 5)
+            compare(s.rows.othersOf(s.remote), "")
+        }
+
+        // Turned on with its own machine, off with another one
+        function test_accessory_turned_off_with_another_chip() {
+            var s = make("treadmill")
+            s.settings.remote = true
+            s.filter.choose("bike")
+            s.settings.remote = false
+            verify(s.remote.visible)
+            verify(!s.run.visible)
         }
 
         function test_condition_of_its_own() {

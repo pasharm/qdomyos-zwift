@@ -109,12 +109,17 @@ def settings_errors(lines):
             count += 1
             if columns:
                 columns[-1][2] += 1
-            for other, below in enumerate(lines[number:], number + 1):
-                deep = len(below) - len(below.lstrip())
-                if below.strip() and deep < indent:
-                    break
-                if deep == indent and below.strip().startswith("visible:"):
-                    errors.append("%d: visible of a setting with machines, use property bool wanted" % other)
+            # the other properties of this setting, above the line and below it
+            for step in (-1, 1):
+                other = number + step
+                while 0 < other <= len(lines):
+                    beside = lines[other - 1]
+                    deep = len(beside) - len(beside.lstrip())
+                    if beside.strip() and deep < indent:
+                        break
+                    if deep == indent and beside.strip().startswith("visible:"):
+                        errors.append("%d: visible of a setting with machines, use property bool wanted" % other)
+                    other += step
         elif text.startswith("machines:") and not lines[number].strip().startswith("machineFilter:"):
             # a section inside a section: MachineRows gives it the filter
             count += 1
