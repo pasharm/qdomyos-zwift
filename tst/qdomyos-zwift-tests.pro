@@ -117,6 +117,7 @@ SOURCES += \
         Devices/TestBkoolStandaloneResistance.cpp \
         Devices/TestPafersRowerRouting.cpp \
         Devices/TestHeartRateSensorOffer.cpp \
+        Devices/TestChosenSensorSearch.cpp \
         Devices/TestCompanionHeartRate.cpp \
         Devices/TestDirconSerialNumber.cpp \
         Devices/TestIConsoleTypeHint.cpp \

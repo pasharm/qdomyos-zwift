@@ -406,6 +406,20 @@ class homeform : public QObject {
             bluetoothManager->reconnectHeartRateBelt(name);
         startWearHeart(name);
     }
+    // A tap on the cadence or step count tile: looks for the chosen cadence and power sensors (a footpod too)
+    Q_INVOKABLE void searchChosenSensors() {
+        if (bluetoothManager)
+            bluetoothManager->searchChosenSensors();
+    }
+    // These two tiles are buttons only with such a sensor chosen
+    Q_INVOKABLE bool cadenceOrPowerSensorChosen() const {
+        return bluetoothManager && bluetoothManager->searchesChosenSensors();
+    }
+    // The first data of a cadence or power sensor: a toast and a sound, the user may be walking already
+    void sensorConnected(const QString &text) {
+        setToastRequested(text);
+        emit sensorConnectedSoundRequested();
+    }
     QVariantList heartRateSensorSuggestions() const { return m_heartRateSensorSuggestions; }
     // The bar shows a sensor found by the search a tap started: the user asked, so no "Don't ask again"
     bool heartRateSensorOfferOnTap() const { return m_heartRateSensorOfferOnTap; }
@@ -2160,6 +2174,7 @@ public:
     // QZ is closed on a PC: the pages are still there, and so is the machine
     void quitting();
     void trainingProgramIntervalSoundRequested();
+    void sensorConnectedSoundRequested();
 
     void previewWorkoutPointsChanged(int value);
     void previewWorkoutDescriptionChanged(QString value);
