@@ -718,6 +718,7 @@ static qreal coveredTop(QQuickItem *flickable) {
 // header copy) does not scroll with the content and moves nothing. One that is not interactive is left
 // alone, unless the page scrolls it with a MouseArea of its own and says so with scrolledByPage: true
 // (the grid of the home page while its tiles are moved).
+// A row that scrolls sideways (MachineChips.qml) is scrolled so too: it has a sidewaysMargin, the room its arrows take.
 static bool scrollItemIntoView(QQuickItem *item) {
     bool scrolled = false;
     for (QQuickItem *flickable = item->parentItem(); flickable; flickable = flickable->parentItem()) {
@@ -729,6 +730,20 @@ static bool scrollItemIntoView(QQuickItem *item) {
             up = up->parentItem();
         if (!up)
             continue;
+        const QVariant sidewaysMargin = flickable->property("sidewaysMargin");
+        if (sidewaysMargin.isValid()) {
+            const QRectF rect = item->mapRectToItem(flickable, QRectF(0, 0, item->width(), item->height()));
+            const qreal left = rect.left() - sidewaysMargin.toReal();
+            const qreal right = rect.right() + sidewaysMargin.toReal() - flickable->width();
+            const qreal contentX = flickable->property("contentX").toReal();
+            const qreal end = flickable->property("contentWidth").toReal() - flickable->width();
+            const qreal target = qBound(qreal(0), contentX + (left < 0 ? left : right > 0 ? qMin(left, right) : 0), qMax(qreal(0), end));
+            if (target != contentX) {
+                flickable->setProperty("contentX", target);
+                scrolled = true;
+            }
+            continue;
+        }
         const qreal height = flickable->height();
         qreal top, bottom;
         contentYRange(flickable, &top, &bottom);
