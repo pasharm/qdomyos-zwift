@@ -264,6 +264,7 @@ void eliteariafan::deviceDiscovered(const QBluetoothDeviceInfo &device) {
     QSettings settings;
     emit debug(QStringLiteral("Found new device: ") + device.name() + QStringLiteral(" (") +
                device.address().toString() + ')');
+    bluetoothDevice = device; // on iOS too: bluetooth tells by it that this one is connected
 
 #ifdef Q_OS_IOS
 #ifndef IO_UNDER_QT
@@ -273,7 +274,6 @@ void eliteariafan::deviceDiscovered(const QBluetoothDeviceInfo &device) {
 #endif
 #endif
     {
-        bluetoothDevice = device;
         m_control = QLowEnergyController::createCentral(bluetoothDevice, this);
         connect(m_control, &QLowEnergyController::serviceDiscovered, this, &eliteariafan::serviceDiscovered);
         connect(m_control, &QLowEnergyController::discoveryFinished, this, &eliteariafan::serviceScanDone);
