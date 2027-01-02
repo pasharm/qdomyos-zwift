@@ -438,6 +438,17 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                     return false
                 return names.indexOf(normalizedLabel(text.substring(0, bracket))) >= 0
             }
+            // A setting of another machine in a section of any machine: the page shows them all, as for a section above.
+            // Looked at before the visible ones: another setting there may differ from it only by the bracket
+            var place = switchedOff || target ? null : findItem(container, named)
+            if (place && !place.visible && page.machineFilter && !page.machineFilter.everything) {
+                page.machineFilter.everything = true
+                // Hidden for a reason of its own: the chip stays
+                if (place.visible)
+                    allMachines = true
+                else
+                    page.machineFilter.everything = false
+            }
             if (!target)
                 target = switchedOff ? switchedOff : findItem(container, function (item) {
                     return item.visible && named(item)
@@ -506,6 +517,9 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
         function findShared(page, chain, context, named) {
             var section = page.machineFilter.homes.filter(function (home) { return home.borrows })[0]
             var home = sectionNamed(page.contentItem, chain[0], context)
+            // In a section of any machine (MachineRows.qml): nothing of it is lent
+            if (page.machineFilter.homes.indexOf(home) < 0)
+                return null
             var opened = []
             var found = null
             for (var i = 1; section; i++) {
@@ -4504,6 +4518,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                     }
 
                     RowLayout {
+                        property string machines: "treadmill"
                         spacing: 10
                         Label {
                             text: qsTr("Critical Power Run value:")
@@ -4759,6 +4774,8 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                         Layout.fillWidth: true
                         color: window.ui.modern ? window.ui.textMuted : Material.color(Material.Lime)
                     }                    
+
+                    MachineRows { filter: settingsPane.machineFilter }
                 }
             }
 
@@ -4841,6 +4858,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                     }
 
                     IndicatorOnlySwitch {
+                        property string machines: "bike rower"
                         id: switchBultinKcalDelegate
                         text: qsTr("Disable KCal from Machinery")
                         spacing: 0
@@ -4928,6 +4946,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                     }
 
                     IndicatorOnlySwitch {
+                        property string machines: "treadmill"
                         id: switchTreadmillCaloriesModelDelegate
                         text: qsTr("Treadmill Calories from Walking/Running Model")
                         spacing: 0
@@ -4986,6 +5005,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                     }
 
                     IndicatorOnlySwitch {
+                        property string machines: "bike"
                         id: switchBikeCaloriesModelDelegate
                         text: qsTr("Bike Calories from Cycling Model")
                         spacing: 0
@@ -5403,6 +5423,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                             }
 
                             AccordionElement {
+                                machines: "bike"
                                 id: powerFromHeartRateAccordion
                                 title: qsTr("Power from Heart Rate Options")
                                 indicatRectColor: Material.color(Material.Grey)
@@ -5556,8 +5577,12 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                                 Layout.fillWidth: true
                                 color: window.ui.modern ? window.ui.textMuted : Material.color(Material.Lime)
                             }
+
+                            MachineRows { filter: settingsPane.machineFilter }
                         }
                     }               
+
+                    MachineRows { filter: settingsPane.machineFilter }
                 }
             }
 
@@ -10457,6 +10482,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                     }
 
                     UiSettingsRow {
+                        property string machines: "bike rower elliptical"
                         spacing: 10
                         Label {
                             Layout.columnSpan: parent.stackedRow ? parent.columns : 1
@@ -10497,6 +10523,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                     }
 
                     UiSettingsRow {
+                        property string machines: "treadmill"
                         spacing: 10
                         Label {
                             Layout.columnSpan: parent.stackedRow ? parent.columns : 1
@@ -10715,6 +10742,8 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                             }
                         }
                     }
+
+                    MachineRows { filter: settingsPane.machineFilter }
                 }
             }
 
@@ -10906,6 +10935,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                     }
 
                     UiSettingsRow {
+                        property string machines: "treadmill"
                         spacing: 10
                         Label {
                             Layout.columnSpan: parent.stackedRow ? parent.columns : 1
@@ -10952,6 +10982,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                     }
 
                     UiSettingsRow {
+                        property string machines: "treadmill"
                         spacing: 10
                         Label {
                             Layout.columnSpan: parent.stackedRow ? parent.columns : 1
@@ -10998,6 +11029,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                     }
 
                     RowLayout {
+                        property string machines: "treadmill"
                         spacing: 10
                         Label {
                             text: qsTr("Walking Min Speed:") + " (" + (settings.miles_unit ? qsTr("mph") : qsTr("km/h")) + ")"
@@ -11039,6 +11071,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                     }
 
                     RowLayout {
+                        property string machines: "treadmill"
                         spacing: 10
                         Label {
                             text: qsTr("Running Min Speed:") + " (" + (settings.miles_unit ? qsTr("mph") : qsTr("km/h")) + ")"
@@ -11080,6 +11113,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                     }
 
                     UiSettingsRow {
+                        property string machines: "rower"
                         spacing: 10
                         Label {
                             Layout.columnSpan: parent.stackedRow ? parent.columns : 1
@@ -11228,6 +11262,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                     }
 
                     RowLayout {
+                        property string machines: "bike rower elliptical"
                         spacing: 10
                         Label {
                             id: labelPelotonGain
@@ -11273,6 +11308,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                     }
 
                     RowLayout {
+                        property string machines: "bike rower elliptical"
                         spacing: 10
                         Label {
                             id: labelPelotonOffset
@@ -11595,6 +11631,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                     }
 
                     IndicatorOnlySwitch {
+                        property string machines: "bike elliptical"
                         text: qsTr("Spinups Autoresistance")
                         spacing: 0
                         bottomPadding: 0
@@ -11707,6 +11744,8 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                         Layout.fillWidth: true
                         color: window.ui.modern ? window.ui.textMuted : Material.color(Material.Lime)
                     }*/
+
+                    MachineRows { filter: settingsPane.machineFilter }
                 }
             }
 
@@ -11903,6 +11942,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
 */
 
                     IndicatorOnlySwitch {
+                        property string machines: "bike"
                         text: qsTr("Align Gear Value on Both Zwift and QZ")
                         spacing: 0
                         bottomPadding: 0
@@ -11931,6 +11971,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                     }
 
                     RowLayout {
+                        property string machines: "treadmill elliptical"
                         spacing: 10
                         Label {
                             text: qsTr("Poll Time:")
@@ -11976,6 +12017,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                     }               
 
                     IndicatorOnlySwitch {
+                        property string machines: "treadmill elliptical"
                         text: qsTr("Zwift Treadmill Auto Inclination")
                         spacing: 0
                         bottomPadding: 0
@@ -12004,6 +12046,8 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                     }
 
                     IndicatorOnlySwitch {
+                        // On, QZ asks to record the screen with any machine (bluetooth.cpp)
+                        property string machines: settings.zwift_ocr ? "" : "treadmill elliptical"
                         text: qsTr("Zwift Treadmill Auto Inclination (AI screen reading)")
                         spacing: 0
                         bottomPadding: 0
@@ -12032,6 +12076,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                     }
 
                     IndicatorOnlySwitch {
+                        property string machines: "treadmill elliptical"
                         text: qsTr("Zwift Treadmill Climb Portal")
                         spacing: 0
                         bottomPadding: 0
@@ -12046,6 +12091,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                     }
 
                     IndicatorOnlySwitch {
+                        property string machines: "treadmill elliptical"
                         text: qsTr("Zwift Treadmill Auto Workout")
                         spacing: 0
                         bottomPadding: 0
@@ -12072,6 +12118,8 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                         Layout.fillWidth: true
                         color: window.ui.modern ? window.ui.textMuted : Material.color(Material.Lime)
                     }
+
+                    MachineRows { filter: settingsPane.machineFilter }
                 }
             }
 
@@ -12112,10 +12160,12 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                         color: window.ui.modern ? window.ui.textMuted : Material.color(Material.Lime)
                     }
                     Label {
+                        property string machines: "bike"
                         text: qsTr("Virtual Gearing Profile")
                         Layout.fillWidth: true
                     }
                     ComboBox {
+                        property string machines: "bike"
                         Accessible.name: qsTr("Virtual Gearing Profile") + ": " + displayText
                         Layout.fillWidth: true
                         model: [qsTr("Mixed Terrain (1×24)"), qsTr("Flat"),
@@ -12124,12 +12174,14 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                         onActivated: settings.rouvy_virtual_gearing_profile = currentIndex
                     }
                     Label {
+                        property string machines: "bike"
                         text: qsTr("Select the same sequential gearing profile as in Rouvy.")
                         wrapMode: Text.WordWrap
                         Layout.fillWidth: true
                         color: Material.color(Material.Lime)
                     }
 
+                    MachineRows { filter: settingsPane.machineFilter }
                 }
             }
 
@@ -13617,6 +13669,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                     }
 
                     IndicatorOnlySwitch {
+                        property string machines: "treadmill"
                         text: qsTr("Treadmill Auto-adjust speed by power")
                         spacing: 0
                         bottomPadding: 0
@@ -13678,6 +13731,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                     }
 
                     RowLayout {
+                        property string machines: "treadmill"
                         spacing: 10
                         Label {
                             id: labelTreadmillPidHRControl
@@ -13709,6 +13763,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                     }
 
                     Label {
+                        property string machines: ""
                         text: qsTr("QZ controls your treadmill or bike to keep you within a chosen Heart Rate Zone. The global PID HR actuator setting selects speed or inclination for treadmills; a workout interval can override it in the Workout Editor. The PID HR tile changes only the target HR zone.")
                         font.bold: !window.ui.modern
                         font.italic: !window.ui.modern
@@ -13723,6 +13778,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                     }
 
                     RowLayout {
+                        property string machines: "bike treadmill rower"
                         spacing: 10
                         Label {
                             text: qsTr("PID on HR min:")
@@ -13754,6 +13810,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                     }
 
                     RowLayout {
+                        property string machines: "bike treadmill rower"
                         spacing: 10
                         Label {
                             text: qsTr("PID on HR max:")
@@ -13799,6 +13856,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                     }
 
                     IndicatorOnlySwitch {
+                        property string machines: "bike treadmill"
                         text: qsTr("PID 'Pushy'")
                         spacing: 0
                         bottomPadding: 0
@@ -13827,6 +13885,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                     }
 
                     RowLayout {
+                        property string machines: "treadmill"
                         spacing: 10
                         Label {
                             text: qsTr("PID Recovery Zone Lower Limit (%):")
@@ -13866,6 +13925,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                     }
 
                     RowLayout {
+                        property string machines: "treadmill"
                         spacing: 10
                         Label {
                             text: qsTr("PID Pushy Zone Limit:")
@@ -13904,6 +13964,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                     }
 
                     IndicatorOnlySwitch {
+                        property string machines: "treadmill"
                         text: qsTr("PID Ignore Inclination")
                         spacing: 0
                         bottomPadding: 0
@@ -13932,6 +13993,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                     }
 
                     RowLayout {
+                        property string machines: "treadmill rower"
                         spacing: 10
                         Label {
                             id: labelTrainProgramPace1mile
@@ -13977,6 +14039,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                     }
 
                     RowLayout {
+                        property string machines: "treadmill rower"
                         spacing: 10
                         Label {
                             id: labelTrainProgramPace5km
@@ -14022,6 +14085,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                     }
 
                     RowLayout {
+                        property string machines: "treadmill rower"
                         spacing: 10
                         Label {
                             id: labelTrainProgramPace10km
@@ -14067,6 +14131,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                     }
 
                     RowLayout {
+                        property string machines: "treadmill rower"
                         spacing: 10
                         Label {
                             id: labelTrainProgramPaceHalfMarathon
@@ -14112,6 +14177,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                     }
 
                     RowLayout {
+                        property string machines: "treadmill rower"
                         spacing: 10
                         Label {
                             id: labelTrainProgramPaceMarathon
@@ -14157,6 +14223,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                     }
 
                     RowLayout {
+                        property string machines: "treadmill rower"
                         spacing: 10
                         Label {
                             id: labelTrainProgramWarmupSpeed
@@ -14184,6 +14251,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                     }
 
                     RowLayout {
+                        property string machines: "treadmill rower"
                         spacing: 10
                         Label {
                             id: labelTrainProgramCooldownSpeed
@@ -14211,6 +14279,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                     }
 
                     RowLayout {
+                        property string machines: "treadmill rower"
                         spacing: 10
                         Label {
                             id: labelTrainProgramRestSpeed
@@ -14238,6 +14307,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                     }
 
                     RowLayout {
+                        property string machines: "treadmill rower"
                         spacing: 10
                         Label {
                             id: labelTreadmillPaceDefault
@@ -14285,6 +14355,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                     }
 
                     RowLayout {
+                        property string machines: "bike"
                         spacing: 10
                         Label {
                             id: labelPidHeartZoneErgModeWattStep
@@ -14330,6 +14401,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                     }
 
                     IndicatorOnlySwitch {
+                        property string machines: "bike treadmill rower"
                         id: trainprogramRandomDelegate
                         text: qsTr("Training Program Random")
                         leftPadding: 0
@@ -14343,6 +14415,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                     }
 
                     RowLayout {
+                        property string machines: "bike treadmill rower"
                         spacing: 10
                         Label {
                             id: labelTrainProgramRandomDuration
@@ -14376,6 +14449,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                     }
 
                     RowLayout {
+                        property string machines: "bike treadmill rower"
                         spacing: 10
                         Label {
                             id: labelTrainProgramRandomPeriod
@@ -14408,6 +14482,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                     }
 
                     RowLayout {
+                        property string machines: "treadmill"
                         spacing: 10
                         Label {
                             id: labelTrainProgramRandomSpeedMin
@@ -14439,6 +14514,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                     }
 
                     RowLayout {
+                        property string machines: "treadmill"
                         spacing: 10
                         Label {
                             id: labelTrainProgramRandomSpeedMax
@@ -14470,6 +14546,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                     }
 
                     RowLayout {
+                        property string machines: "treadmill"
                         spacing: 10
                         Label {
                             id: labelTrainProgramRandomInclineMin
@@ -14502,6 +14579,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                     }
 
                     RowLayout {
+                        property string machines: "treadmill"
                         spacing: 10
                         Label {
                             id: labelTrainProgramRandomInclineMax
@@ -14573,6 +14651,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                     }
 
                     RowLayout {
+                        property string machines: "bike rower"
                         spacing: 10
                         Label {
                             id: labelTrainProgramRandomResistanceMin
@@ -14604,6 +14683,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                     }
 
                     RowLayout {
+                        property string machines: "bike rower"
                         spacing: 10
                         Label {
                             id: labelTrainProgramRandomResistanceMax
@@ -14635,6 +14715,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                     }
 
                     Label {
+                        property string machines: "bike treadmill rower"
                         text: qsTr("Turn on and enter your choices for workout time (in minutes and seconds) and the maximum and minimum speed, incline (treadmill), and resistance (bike) and QZ will randomly change your speed and resistance or incline accordingly for the period of time you have selected.")
                         font.bold: !window.ui.modern
                         font.italic: !window.ui.modern
@@ -14647,6 +14728,8 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                         Layout.fillWidth: true
                         color: window.ui.modern ? window.ui.textMuted : Material.color(Material.Lime)
                     }
+
+                    MachineRows { filter: settingsPane.machineFilter }
                 }
             }
 
@@ -18540,6 +18623,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                     }                    
 
                     IndicatorOnlySwitch {
+                        property string machines: "bike treadmill elliptical"
                         id: stravaVirtualActivityDelegate
                         text: qsTr("Strava Virtual Activity Tag")
                         spacing: 0
@@ -18569,6 +18653,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                     }
 
                     IndicatorOnlySwitch {
+                        property string machines: "bike treadmill elliptical"
                         id: stravaSyntheticGpsTrackDelegate
                         text: qsTr("Strava Synthetic GPS Track")
                         spacing: 0
@@ -18599,6 +18684,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                     }
 
                     IndicatorOnlySwitch {
+                        property string machines: "treadmill"
                         text: qsTr("Strava Treadmill Tag")
                         spacing: 0
                         bottomPadding: 0
@@ -18684,6 +18770,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                     }
 
                     IndicatorOnlySwitch {
+                        property string machines: "bike rower elliptical"
                         text: qsTr("Volume buttons debouncing")
                         spacing: 0
                         bottomPadding: 0
@@ -18791,6 +18878,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                     }
 
                     IndicatorOnlySwitch {
+                        property string machines: "bike treadmill elliptical"
                         id: zwiftNegativeIncliantionX2Delegate
                         text: qsTr("Double Negative Inclination")
                         spacing: 0
@@ -18820,6 +18908,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                     }
 
                     RowLayout {
+                        property string machines: "bike treadmill elliptical"
                         spacing: 10
                         Label {
                             id: labelTreadmillInclinationOffset
@@ -18866,6 +18955,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                     }
 
                     RowLayout {
+                        property string machines: "bike treadmill elliptical"
                         spacing: 10
                         Label {
                             id: labelTreadmillInclinationGain
@@ -18911,6 +19001,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                     }
 
                     RowLayout {
+                        property string machines: "bike treadmill elliptical"
                         spacing: 10
                         Label {
                             text: qsTr("Minimum Inclination:")
@@ -18955,6 +19046,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                     }
 
                     RowLayout {
+                        property string machines: "bike treadmill elliptical"
                         spacing: 10
                         Label {
                             id: labelInclinationStep
@@ -19000,6 +19092,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                     }           
 
                     IndicatorOnlySwitch {
+                        property string machines: "treadmill elliptical"
                         text: qsTr("Send real inclination to virtual bridge")
                         spacing: 0
                         bottomPadding: 0
@@ -19029,6 +19122,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
 
 
                     IndicatorOnlySwitch {
+                        property string machines: "bike elliptical"
                         text: qsTr("Disable wattage from machinery")
                         spacing: 0
                         bottomPadding: 0
@@ -19057,6 +19151,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                     }
 
                     IndicatorOnlySwitch {
+                        property string machines: "bike"
                         text: qsTr("Use Resistance instead of Inclination")
                         spacing: 0
                         bottomPadding: 0
@@ -19085,8 +19180,9 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                     }                    
 
                     IndicatorOnlySwitch {
+                        property string machines: "bike"
                         text: qsTr("Resistance Compatibility")
-                        visible: settings.force_resistance_instead_inclination
+                        property bool wanted: settings.force_resistance_instead_inclination
                         spacing: 0
                         bottomPadding: 0
                         topPadding: 0
@@ -19101,7 +19197,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
 
                     Label {
                         text: qsTr("Enable this if changing resistance in QZ only sets the bike to level 1 or maximum. Sends FTMS resistance multiplied by 10. Default: disabled.")
-                        visible: settings.force_resistance_instead_inclination
+                        property bool wanted: settings.force_resistance_instead_inclination
                         font.bold: !window.ui.modern
                         font.italic: !window.ui.modern
                         font.pixelSize: window.fontHint
@@ -19199,6 +19295,8 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                         Layout.fillWidth: true
                         color: window.ui.modern ? window.ui.textMuted : Material.color(Material.Lime)
                     }                    
+
+                    MachineRows { filter: settingsPane.machineFilter }
                 }
             }
 
@@ -19409,6 +19507,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                             }
 
                             IndicatorOnlySwitch {
+                                property string machines: "bike"
                                 text: "Rogue Echo Bike"
                                 spacing: 0
                                 bottomPadding: 0
@@ -19437,6 +19536,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                             }
 
                             IndicatorOnlySwitch {
+                                property string machines: "bike"
                                 text: qsTr("Custom CSC Resistance/Watt Table")
                                 spacing: 0
                                 bottomPadding: 0
@@ -19465,6 +19565,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                             }
 
                             RowLayout {
+                                property string machines: "bike"
                                 spacing: 10
                                 Label {
                                     text: qsTr("Resistance Level 1:")
@@ -19494,6 +19595,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                             }
 
                             RowLayout {
+                                property string machines: "bike"
                                 spacing: 10
                                 Label {
                                     text: qsTr("Watt 1:")
@@ -19523,6 +19625,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                             }
 
                             RowLayout {
+                                property string machines: "bike"
                                 spacing: 10
                                 Label {
                                     text: qsTr("Resistance Level 2:")
@@ -19552,6 +19655,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                             }
 
                             RowLayout {
+                                property string machines: "bike"
                                 spacing: 10
                                 Label {
                                     text: qsTr("Watt 2:")
@@ -19593,6 +19697,8 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                                 Layout.fillWidth: true
                                 color: window.ui.modern ? window.ui.textMuted : Material.color(Material.Lime)
                             }
+
+                            MachineRows { filter: settingsPane.machineFilter }
                         }
                     }
 
@@ -19818,6 +19924,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                             }
 
                             IndicatorOnlySwitch {
+                                property string machines: "treadmill"
                                 text: qsTr("Use speed from the power sensor")
                                 spacing: 0
                                 bottomPadding: 0
@@ -19846,6 +19953,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                             }
 
                             IndicatorOnlySwitch {
+                                property string machines: "treadmill"
                                 text: qsTr("Runn/Stryd closed-loop treadmill speed correction")
                                 spacing: 0
                                 bottomPadding: 0
@@ -19874,11 +19982,13 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                             }
 
                             Label {
+                                property string machines: "treadmill"
                                 text: qsTr("Power sensor speed correction threshold (%):")
                                 Layout.fillWidth: true
                                 wrapMode: window.labelWrap
                             }
                             RowLayout {
+                                property string machines: "treadmill"
                                 spacing: 10
                                 SettingsNumberField {
                                     id: powerSensorSpeedCorrectionThresholdTextField
@@ -19914,6 +20024,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                             }
 
                             IndicatorOnlySwitch {
+                                property string machines: "treadmill"
                                 text: qsTr("Use inclination from the power sensor")
                                 spacing: 0
                                 bottomPadding: 0
@@ -19942,6 +20053,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                             }
 
                             IndicatorOnlySwitch {
+                                property string machines: "treadmill"
                                 text: qsTr("Use cadence from the power sensor")
                                 spacing: 0
                                 bottomPadding: 0
@@ -19970,6 +20082,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                             }
 
                             IndicatorOnlySwitch {
+                                property string machines: "treadmill"
                                 text: qsTr("Add inclination gain factor to the power")
                                 spacing: 0
                                 bottomPadding: 0
@@ -19998,11 +20111,13 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                             }
 
                             Label {
+                                property string machines: "treadmill"
                                 text: qsTr("Power Sensor Speed/Incline Coefficient A:")
                                 Layout.fillWidth: true
                                 wrapMode: window.labelWrap
                             }
                             RowLayout {
+                                property string machines: "treadmill"
                                 spacing: 10
                                 SettingsNumberField {
                                     id: powerSensorSpeedInclinationCoeffATextField
@@ -20023,11 +20138,13 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                             }
 
                             Label {
+                                property string machines: "treadmill"
                                 text: qsTr("Power Sensor Speed/Incline Coefficient B:")
                                 Layout.fillWidth: true
                                 wrapMode: window.labelWrap
                             }
                             RowLayout {
+                                property string machines: "treadmill"
                                 spacing: 10
                                 SettingsNumberField {
                                     id: powerSensorSpeedInclinationCoeffBTextField
@@ -20130,6 +20247,8 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                                 Layout.fillWidth: true
                                 color: window.ui.modern ? window.ui.textMuted : Material.color(Material.Lime)
                             }
+
+                            MachineRows { filter: settingsPane.machineFilter }
                         }
                     }
 
@@ -20221,6 +20340,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                                 }                                
                             }
                             AccordionElement {
+                                machines: settings.elite_sterzo_smart_name === "Disabled" ? "bike" : ""
                                 id: eliteSterzoSmartOptionsAccordion
                                 title: qsTr("Elite Sterzo Smart Options")
                                 indicatRectColor: Material.color(Material.Grey)
@@ -20269,6 +20389,8 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                                     }
                                 }
                             }
+
+                            MachineRows { filter: settingsPane.machineFilter }
                         }
                     }
 
@@ -20281,6 +20403,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                         accordionContent: ColumnLayout {
                             spacing: 0
                             Label {
+                                property string machines: settings.ftms_accessory_name === "Disabled" ? "bike rower" : ""
                                 Layout.topMargin: window.ui.modern ? 8 : 0
                                 id: labelFTMSAccessoryName
                                 text: qsTr("SmartSpin2k device:")
@@ -20288,6 +20411,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                                 wrapMode: window.labelWrap
                             }
                             RowLayout {
+                                property string machines: settings.ftms_accessory_name === "Disabled" ? "bike rower" : ""
                                 spacing: 10
                                 DeviceComboBox {
                                     id: ftmsAccessoryNameTextField
@@ -20313,6 +20437,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                             }
 
                             UiButton {
+                                property string machines: settings.ftms_accessory_name === "Disabled" ? "bike rower" : ""
                                 id: refreshFTMSAccessoryNameButton
                                 wrapsText: true
                                 text: qsTr("Refresh Devices List")
@@ -20337,6 +20462,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                             }
 
                             RowLayout {
+                                property string machines: "bike rower"
                                 spacing: 10
                                 Label {
                                     id: labelSS2KShiftStep
@@ -20367,6 +20493,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                                 }
                             }
                             RowLayout {
+                                property string machines: "bike rower"
                                 spacing: 10
                                 Label {
                                     id: labelSS2KMaxResistance
@@ -20397,6 +20524,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                                 }
                             }
                             RowLayout {
+                                property string machines: "bike rower"
                                 spacing: 10
                                 Label {
                                     id: labelSS2KMinResistance
@@ -20428,6 +20556,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                             }
 
                             AccordionElement {
+                                machines: "bike rower"
                                 id: ftmsAccessoryAdvancedOptionsAccordion
                                 title: qsTr("Advanced SmartSpin2k Calibration")
                                 indicatRectColor: Material.color(Material.Grey)
@@ -20673,6 +20802,8 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                                     }
                                 }
                             }
+
+                            MachineRows { filter: settingsPane.machineFilter }
                         }
                     }
 
@@ -21069,6 +21200,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                     }*/
 
                 AccordionElement {
+                    machines: settings.shimano_di2_controller ? "" : "bike"
                         title: qsTr("Shimano Di2 Options")
                         indicatRectColor: Material.color(Material.Grey)
                         textColor: Material.color(Material.Yellow)
@@ -21135,6 +21267,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                     }
 
                 AccordionElement {
+                    machines: settings.thinkrider_controller ? "" : "bike"
                         title: qsTr("Thinkrider Options")
                         indicatRectColor: Material.color(Material.Grey)
                         textColor: Material.color(Material.Yellow)
@@ -21173,6 +21306,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                     }
 
                 AccordionElement {
+                    machines: settings.cycplus_bc2_controller ? "" : "bike"
                         title: qsTr("CYCPLUS Options")
                         indicatRectColor: Material.color(Material.Grey)
                         textColor: Material.color(Material.Yellow)
@@ -21219,6 +21353,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                         accordionContent: ColumnLayout {
                             spacing: 0
                             IndicatorOnlySwitch {
+                                property string machines: settings.zwift_click ? "" : "bike"
                                 text: qsTr("Zwift Click")
                                 spacing: 0
                                 bottomPadding: 0
@@ -21247,6 +21382,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                             }
 
                             IndicatorOnlySwitch {
+                                property string machines: "bike"
                                 text: qsTr("Use Zwift Right Controller Only")
                                 spacing: 0
                                 bottomPadding: 0
@@ -21276,6 +21412,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                             }
 
                             IndicatorOnlySwitch {
+                                property string machines: settings.zwift_play ? "" : "bike"
                                 text: qsTr("Zwift Play")
                                 spacing: 0
                                 bottomPadding: 0
@@ -21304,6 +21441,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                             }
 
                             IndicatorOnlySwitch {
+                                property string machines: "bike"
                                 text: qsTr("Zwift Play Vibration")
                                 spacing: 0
                                 bottomPadding: 0
@@ -21332,6 +21470,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                             }                            
 
                             IndicatorOnlySwitch {
+                                property string machines: "bike rower elliptical"
                                 text: qsTr("Buttons debouncing")
                                 spacing: 0
                                 bottomPadding: 0
@@ -21360,6 +21499,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                             }
 
                             IndicatorOnlySwitch {
+                                property string machines: "bike"
                                 text: qsTr("Swap sides")
                                 spacing: 0
                                 bottomPadding: 0
@@ -21388,6 +21528,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                             }
 
                             IndicatorOnlySwitch {
+                                property string machines: "bike"
                                 text: qsTr("Use Zwift app ratio for gears (Experimental)")
                                 spacing: 0
                                 bottomPadding: 0
@@ -21416,6 +21557,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                             }
 
                             Label {
+                                property string machines: "bike"
                                 text: qsTr("Gear Controls")
                                 // Modern look: a subheader of the section, Title Small 14 Medium in the accent
                                 font.weight: window.ui.modern ? Font.Medium : Font.Bold
@@ -21441,6 +21583,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                             }
 
                             UiSettingsRow {
+                                property string machines: "bike"
                                 Label {
                                     Layout.columnSpan: parent.stackedRow ? parent.columns : 1
                                     text: qsTr("Left Shifter Up (LS1):")
@@ -21456,6 +21599,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                             }
 
                             UiSettingsRow {
+                                property string machines: "bike"
                                 Label {
                                     Layout.columnSpan: parent.stackedRow ? parent.columns : 1
                                     text: qsTr("Left Shifter Down (LS2):")
@@ -21471,6 +21615,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                             }
 
                             UiSettingsRow {
+                                property string machines: "bike"
                                 Label {
                                     Layout.columnSpan: parent.stackedRow ? parent.columns : 1
                                     text: qsTr("Right Shifter Up (RS1):")
@@ -21486,6 +21631,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                             }
 
                             UiSettingsRow {
+                                property string machines: "bike"
                                 Label {
                                     Layout.columnSpan: parent.stackedRow ? parent.columns : 1
                                     text: qsTr("Right Shifter Down (RS2):")
@@ -21501,6 +21647,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                             }
 
                             UiSettingsRow {
+                                property string machines: "bike"
                                 Label {
                                     Layout.columnSpan: parent.stackedRow ? parent.columns : 1
                                     text: qsTr("Left Paddle (ZL):")
@@ -21516,6 +21663,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                             }
 
                             UiSettingsRow {
+                                property string machines: "bike"
                                 Label {
                                     Layout.columnSpan: parent.stackedRow ? parent.columns : 1
                                     text: qsTr("Right Paddle (ZR):")
@@ -21531,6 +21679,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                             }
 
                             UiSettingsRow {
+                                property string machines: "bike"
                                 Label {
                                     Layout.columnSpan: parent.stackedRow ? parent.columns : 1
                                     text: qsTr("Power Up (LB):")
@@ -21546,6 +21695,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                             }
 
                             UiSettingsRow {
+                                property string machines: "bike"
                                 Label {
                                     Layout.columnSpan: parent.stackedRow ? parent.columns : 1
                                     text: qsTr("Ride On (RB):")
@@ -21603,8 +21753,12 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                                 Layout.fillWidth: true
                                 color: window.ui.modern ? window.ui.textMuted : Material.color(Material.Lime)
                             }
+
+                            MachineRows { filter: settingsPane.machineFilter }
                         }
                     }                    
+
+                    MachineRows { filter: settingsPane.machineFilter }
                 }
             }
 
@@ -22137,6 +22291,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                                     }
 
                                     IndicatorOnlySwitch {
+                                        property string machines: "bike rower elliptical"
                                         id: virtualBikeForceResistanceDelegate
                                         text: qsTr("Zwift Force Resistance")
                                         spacing: 0
@@ -22270,6 +22425,8 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                                         Layout.fillWidth: true
                                         color: window.ui.modern ? window.ui.textMuted : Material.color(Material.Lime)
                                     }
+
+                                    MachineRows { filter: settingsPane.machineFilter }
                                 }
                             }
                             AccordionCheckElement {
@@ -23028,6 +23185,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                     }
 
                     IndicatorOnlySwitch {
+                        property string machines: "treadmill"
                         id: appleWatchAsTreadmillSpeedDelegate
                         text: qsTr("Use Apple Watch Cadence for Fake Treadmill Speed")
                         spacing: 0
@@ -23315,6 +23473,8 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                         Layout.fillWidth: true
                         color: window.ui.modern ? window.ui.textMuted : Material.color(Material.Lime)
                     }
+
+                    MachineRows { filter: settingsPane.machineFilter }
                 }
             }
 

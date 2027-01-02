@@ -1106,6 +1106,14 @@ Roberto Viola</translation>
     </message>
 </context>
 <context>
+    <name>MachineRows</name>
+    <message>
+        <source>Hidden for other machines: %1 · Show</source>
+        <extracomment>The end of a settings section, a button: how many settings for other kinds of machine it hides</extracomment>
+        <translation>Skryto pro jiné stroje: %1 · Zobrazit</translation>
+    </message>
+</context>
+<context>
     <name>MainWindow</name>
     <message>
         <source>qDoymos-Zwift</source>
