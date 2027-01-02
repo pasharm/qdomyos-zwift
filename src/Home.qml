@@ -2371,11 +2371,12 @@ HomeForm {
             readonly property bool hinted: window.ui.modern && tileRowsOf(modelData) >= 1 && modelData.targetHint.state !== undefined
             // The line around the card: green on target, orange next to it, red far from it. The text below the value
             // says how much is missing without the colour
-            readonly property color targetInk: !hinted ? "transparent" : modelData.targetHint.state === "on" ? window.ui.ok
+            readonly property color targetInk: !hinted ? "transparent" : modelData.targetHint.state === "on" ? window.ui.targetOn
                                                : modelData.targetHint.far ? window.ui.targetFar : window.ui.targetNear
             readonly property var shownAverages: !hinted ? modelData.averages : {
                 averageLabel: modelData.targetHint.averageLabel, average: modelData.targetHint.average,
                 maximumLabel: modelData.targetHint.maximumLabel, maximum: modelData.targetHint.maximum,
+                averageInk: window.ui.targetTextInk(modelData.targetHint),
                 zone: modelData.averages.zone || ""
             }
             readonly property bool averagesOff: !hinted && tileAveragesOff(modelData)
@@ -2972,7 +2973,7 @@ HomeForm {
                           // a wide bar has room for its limit, or the target
                           : modernTile.levelBar && modernTile.wide && !modernTile.tall ? [modernTile.levelLine, modernTile.line].filter(Boolean).join(" · ")
                           : modernTile.line
-                    color: window.ui.textMuted
+                    color: id1.hinted && window.ui.targetTextInk(modelData.targetHint) || window.ui.textMuted
                     horizontalAlignment: Text.AlignHCenter
                     verticalAlignment: Text.AlignVCenter
                     font.pointSize: settings.theme_tile_secondline_textsize * modernTile.secondScale * modernTile.zoom

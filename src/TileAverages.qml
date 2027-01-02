@@ -17,7 +17,8 @@ Item {
             return out
         if (a.zone && zoneShown)
             out.push([" ", a.zone])
-        out.push([a.averageLabel, a.average], [a.maximumLabel, a.maximum])
+        // averageInk: the colour of the number in the place of AVG, how much is missing to the target
+        out.push([a.averageLabel, a.average, a.averageInk], [a.maximumLabel, a.maximum])
         return out
     }
 
@@ -51,7 +52,7 @@ Item {
                     anchors.horizontalCenter: parent.horizontalCenter
                     y: parent.height - baselineOffset
                     text: entry[1]
-                    color: window.ui.textMain
+                    color: entry[2] || window.ui.textMain
                     font.pixelSize: panel.numberSize * panel.zoom
                     font.bold: true
                     Accessible.ignored: true

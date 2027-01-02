@@ -481,10 +481,14 @@ ApplicationWindow {
         readonly property color dangerInk: dark ? "#000000" : "#FFFFFF"
         // Notes that ask for attention but are not errors: the orange pair of the accents above
         readonly property color warning: dark ? "#FFB36B" : "#984200"
-        // The lines around a tile next to its target and far from it (ok: on it). As thin lines warning and danger are too
-        // close to each other: brown and red on a light card, two pale tones on a dark one
+        // The lines around a tile on its target, next to it and far from it. ok, warning and danger are inks of texts: as thin
+        // lines on a light card ok looks almost black, warning and danger are too close to each other
+        readonly property color targetOn: dark ? ok : "#429E46"
         readonly property color targetNear: dark ? "#FFB300" : "#D27300"
         readonly property color targetFar: dark ? "#FF5252" : "#C62828"
+        // The text that says how much is missing, in the colour of the line around it. On a light card targetNear is too light for
+        // small letters (3.4:1): a darker tone of it. undefined: on target, or no target: the text has its usual colour
+        function targetTextInk(hint) { return hint.state === undefined || hint.state === "on" ? undefined : hint.far ? targetFar : dark ? targetNear : "#A65A00" }
         // Mark drawn on a warning-coloured badge ("!")
         readonly property color warningInk: dark ? "#000000" : "#FFFFFF"
         // Dimming behind a modal popup
