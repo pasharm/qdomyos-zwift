@@ -6,6 +6,8 @@
 #include "devices/bluetooth.h"
 #include "qzsettings.h"
 #include "trainprogram.h"
+#include "workoutimport.h"
+#include "zwiftworkout.h"
 
 // A training program goes on after a restart of QZ: trainprogram::state() before it, trainprogram::resume() after it
 class TrainProgramResumeTest : public testing::Test {
@@ -430,8 +432,8 @@ TEST(TrainProgramRampTest, TheEditorGetsTheIntervalBack) {
     EXPECT_TRUE(rows.at(4).rampIsFtpFraction);
 }
 
-TEST(TrainProgramRampTest, AnImportedPowerRampStaysAsItIs) {
-    // a ZWO or ERG file: the watts of each second, without the ends
+TEST(TrainProgramRampTest, APowerRampWithoutItsEndsStaysAsItIs) {
+    // the watts of each second, without the ends
     QList<trainrow> rows;
     for (int i = 0; i < 5; i++) {
         trainrow row;
@@ -441,6 +443,109 @@ TEST(TrainProgramRampTest, AnImportedPowerRampStaysAsItIs) {
         rows.append(row);
     }
     EXPECT_EQ(5, trainprogram::compactRamps(rows).size());
+}
+
+namespace {
+// The watts of every second of the workout
+QList<int> wattsOfEachSecond(const QList<trainrow> &rows) {
+    QList<int> watts;
+    for (const trainrow &row : rows) {
+        for (int s = QTime(0, 0, 0).secsTo(row.duration); s > 0; s--)
+            watts.append(row.power);
+    }
+    return watts;
+}
+
+// What the Workout Editor gets, saves and QZ loads again asks for the watts of the imported file
+void expectSameWattsAfterTheEditor(const QList<trainrow> &imported, int tolerance) {
+    QTemporaryDir dir;
+    const QString file = dir.filePath(QStringLiteral("imported.xml"));
+    ASSERT_TRUE(trainprogram::saveXML(file, trainprogram::compactRamps(imported), BIKE));
+    const QList<int> before = wattsOfEachSecond(imported);
+    const QList<int> after = wattsOfEachSecond(trainprogram::loadXML(file, BIKE));
+    ASSERT_EQ(before.size(), after.size());
+    for (int s = 0; s < before.size(); s++)
+        EXPECT_NEAR(before.at(s), after.at(s), tolerance) << "second " << s;
+}
+} // namespace
+
+TEST(TrainProgramRampTest, AZwoPowerRampIsOneInterval) {
+    TestSettings settings{QStringLiteral("Roberto Viola"), QStringLiteral("QDomyos-Zwift Training Program Ramp")};
+    settings.activate();
+    settings.qsettings.clear();
+    settings.qsettings.setValue(QZSettings::ftp, 250);
+    QByteArray zwo = R"xml(<workout_file><sportType>bike</sportType><workout>
+        <Warmup Duration="600" PowerLow="0.4" PowerHigh="0.8"><textevent timeoffset="70" message="Spin"/></Warmup>
+        <SteadyState Duration="60" Power="0.8"/>
+        <Ramp Duration="120" PowerLow="0.6" PowerHigh="0.6"/>
+        <Cooldown Duration="300" PowerLow="0.7" PowerHigh="0.3"/>
+    </workout></workout_file>)xml";
+
+    QList<trainrow> rows = zwiftworkout::load(zwo);
+    EXPECT_EQ(600 + 1 + 120 + 300, rows.size()); // the program still runs by the second
+    QList<trainrow> intervals = trainprogram::compactRamps(rows);
+    ASSERT_EQ(4, intervals.size());
+    EXPECT_EQ(QTime(0, 10, 0), intervals.at(0).duration);
+    EXPECT_DOUBLE_EQ(100, intervals.at(0).rampPowerFromOriginal);
+    EXPECT_DOUBLE_EQ(200, intervals.at(0).rampPowerToOriginal);
+    EXPECT_FALSE(intervals.at(0).rampIsFtpFraction);
+    ASSERT_EQ(1, intervals.at(0).textEvents.size());
+    EXPECT_EQ(70u, intervals.at(0).textEvents.first().timeoffset);
+    // no change of the watts: a plain interval
+    EXPECT_EQ(150, intervals.at(2).power);
+    EXPECT_LT(intervals.at(2).rampPowerFromOriginal, 0);
+    EXPECT_NEAR(175, intervals.at(3).rampPowerFromOriginal, 1);
+    EXPECT_NEAR(75, intervals.at(3).rampPowerToOriginal, 1);
+    expectSameWattsAfterTheEditor(rows, 1);
+
+    // the ends follow the FTP of the file, as the watts do
+    zwo.replace("<workout>", "<ftpOverride>200</ftpOverride><workout>");
+    rows = zwiftworkout::load(zwo);
+    EXPECT_EQ(80, rows.first().power);
+    intervals = trainprogram::compactRamps(rows);
+    ASSERT_EQ(4, intervals.size());
+    EXPECT_DOUBLE_EQ(80, intervals.at(0).rampPowerFromOriginal);
+    EXPECT_DOUBLE_EQ(160, intervals.at(0).rampPowerToOriginal);
+    expectSameWattsAfterTheEditor(rows, 2); // rounded twice
+    settings.qsettings.clear();
+}
+
+TEST(TrainProgramRampTest, AnErgPowerRampIsOneInterval) {
+    const QByteArray erg = "[COURSE HEADER]\nMINUTES WATTS\n[END COURSE HEADER]\n[COURSE DATA]\n"
+                           "0.00 100\n5.00 180\n5.00 180\n6.00 180\n6.00 200\n6.50 120\n[END COURSE DATA]\n";
+    const QList<trainrow> rows = workoutimport::loadErgMrc(erg, false, 250);
+    EXPECT_EQ(300 + 1 + 30, rows.size());
+    const QList<trainrow> intervals = trainprogram::compactRamps(rows);
+    ASSERT_EQ(3, intervals.size());
+    EXPECT_EQ(QTime(0, 5, 0), intervals.at(0).duration);
+    EXPECT_DOUBLE_EQ(100, intervals.at(0).rampPowerFromOriginal);
+    EXPECT_DOUBLE_EQ(180, intervals.at(0).rampPowerToOriginal);
+    EXPECT_DOUBLE_EQ(200, intervals.at(2).rampPowerFromOriginal);
+    EXPECT_DOUBLE_EQ(120, intervals.at(2).rampPowerToOriginal);
+    // 80 W in 30 s: a ramp of an XML file ends at its end, the imported one a second (2.7 W) before it
+    expectSameWattsAfterTheEditor(rows, 3);
+
+    // .mrc: percents of FTP
+    const QByteArray mrc = "[COURSE DATA]\n0.00 40\n2.00 80\n[END COURSE DATA]\n";
+    const QList<trainrow> percents = trainprogram::compactRamps(workoutimport::loadErgMrc(mrc, true, 250));
+    ASSERT_EQ(1, percents.size());
+    EXPECT_DOUBLE_EQ(100, percents.first().rampPowerFromOriginal);
+    EXPECT_DOUBLE_EQ(200, percents.first().rampPowerToOriginal);
+}
+
+TEST(TrainProgramRampTest, ASavedProgramKeepsItsPowerRamp) {
+    // homeform saves the program of a Peloton class: its rows are the seconds of the ramp
+    trainrow ramp;
+    ramp.duration = QTime(0, 2, 0);
+    ramp.rampPowerFromOriginal = 100;
+    ramp.rampPowerToOriginal = 160;
+    const QList<trainrow> rows = trainprogram::expandRamp(ramp, 200);
+    trainprogram program(rows, nullptr);
+    QTemporaryDir dir;
+    const QString file = dir.filePath(QStringLiteral("saved.xml"));
+    program.save(file);
+    EXPECT_EQ(wattsOfEachSecond(rows), wattsOfEachSecond(trainprogram::loadXML(file, BIKE)));
+    EXPECT_TRUE(trainprogram::hasTargetPower(file)); // ERG in the list of workouts
 }
 
 TEST_F(TrainProgramResumeTest, ARampSendsOnlyWhatChanges) {

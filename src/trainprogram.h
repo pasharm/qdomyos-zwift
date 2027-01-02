@@ -97,6 +97,14 @@ class trainrow {
     };
     QList<TextEvent> textEvents;
 
+    // The watts at the ends of an imported power ramp, for each of its rows: the rounded watts of the rows do not tell
+    // them. A ramp that ends with the watts it starts with is a plain interval
+    void setPowerRampEnds(int from, int to) {
+        rampIsFtpFraction = false;
+        rampPowerFromOriginal = from == to ? -1 : from;
+        rampPowerToOriginal = from == to ? -1 : to;
+    }
+
     QString toString() const;
 };
 
@@ -112,7 +120,7 @@ class trainprogram : public QObject {
     static bool saveXML(const QString &filename, const QList<trainrow> &rows, BLUETOOTH_TYPE device_type = UNKNOWN);
     // The rows a ramp is run with, a new one whenever a target changes; a row without a ramp comes back as it is
     static QList<trainrow> expandRamp(const trainrow &row, double ftp);
-    // The reverse, for the Workout Editor. A power ramp of a ZWO or ERG file stays split
+    // The reverse, for the Workout Editor and the saved file. A power ramp without its ends stays split
     static QList<trainrow> compactRamps(const QList<trainrow> &rows);
     static bool hasTargetPower(const QString &filename);
     static QString deviceTypeToXmlKey(BLUETOOTH_TYPE type);

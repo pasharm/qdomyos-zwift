@@ -1346,6 +1346,9 @@ void peloton::ride_onfinish(QNetworkReply *reply) {
                                     row.power = (PowerLow - (((PowerLow - PowerHigh) / Duration) * i)) *
                                                 settings.value(QZSettings::ftp, QZSettings::default_ftp).toDouble();
                                 }
+                                const double ftp =
+                                    settings.value(QZSettings::ftp, QZSettings::default_ftp).toDouble();
+                                row.setPowerRampEnds(PowerLow * ftp, PowerHigh * ftp);
                                 qDebug() << row.duration << "power" << row.power << row.rampDuration << row.rampElapsed;
                                 trainrows.append(row);
                             }
@@ -1371,6 +1374,8 @@ void peloton::ride_onfinish(QNetworkReply *reply) {
                                 row.power = (PowerLow - (((PowerLow - PowerHigh) / Duration) * i)) *
                                             settings.value(QZSettings::ftp, QZSettings::default_ftp).toDouble();
                             }
+                            const double ftp = settings.value(QZSettings::ftp, QZSettings::default_ftp).toDouble();
+                            row.setPowerRampEnds(PowerLow * ftp, PowerHigh * ftp);
                             qDebug() << row.duration << "power" << row.power << row.rampDuration << row.rampElapsed;
                             trainrows.append(row);
                         }

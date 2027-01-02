@@ -298,6 +298,10 @@ void zwiftworkout::convertTag(double thresholdSecPerKm, const QString &sportType
                         row.forcespeed = 1;
                     }
                 }
+                if (!sportType.toLower().contains(QStringLiteral("run"))) {
+                    const double ftp = settings.value(QZSettings::ftp, QZSettings::default_ftp).toDouble();
+                    row.setPowerRampEnds(PowerLow * ftp, PowerHigh * ftp);
+                }
                 if(Incline != -100)
                     row.inclination = normalizeIncline(Incline);
                 qDebug() << "TrainRow" << row.toString();
@@ -722,6 +726,8 @@ QList<trainrow> zwiftworkout::load(const QByteArray &input, QString *description
             for (trainrow &row : list) {
                 if (row.power > 0)
                     row.power *= scale;
+                if (row.rampPowerFromOriginal >= 0)
+                    row.setPowerRampEnds(row.rampPowerFromOriginal * scale, row.rampPowerToOriginal * scale);
             }
         }
     }

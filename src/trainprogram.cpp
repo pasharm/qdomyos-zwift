@@ -2099,10 +2099,10 @@ bool trainprogram::hasTargetPower(const QString &filename) {
         reader.readNext();
         if (reader.isStartElement() && reader.name() == "row") {
             QXmlStreamAttributes attributes = reader.attributes();
-            if (attributes.hasAttribute("power")) {
-                QString powerStr = attributes.value("power").toString();
+            // a ramp has its two ends instead
+            for (const char *name : {"power", "powerfrom", "powerto"}) {
                 bool ok;
-                int power = powerStr.toInt(&ok);
+                int power = attributes.value(name).toInt(&ok);
                 if (ok && power > 0) {
                     qDebug() << "Found target power > 0 in training program:" << power;
                     file.close();
@@ -2120,7 +2120,9 @@ bool trainprogram::hasTargetPower(const QString &filename) {
     return false;
 }
 
-void trainprogram::save(const QString &filename) { saveXML(filename, rows, loadedDeviceType); }
+// A ramp is saved as one interval: with the ends of the whole ramp in each of its rows, every second would load as the
+// start of the ramp
+void trainprogram::save(const QString &filename) { saveXML(filename, compactRamps(rows), loadedDeviceType); }
 
 trainprogram *trainprogram::load(const QString &filename, bluetooth *b, QString Extension) {
     if (workoutimport::isSupportedFile(filename, Extension)) {
@@ -2271,7 +2273,7 @@ QList<trainrow> trainprogram::compactRamps(const QList<trainrow> &rows) {
             end++;
         const trainrow &first = rows.at(i);
         const trainrow &last = rows.at(end - 1);
-        // the watts of an imported ramp (ZWO, ERG) do not tell its ends: they are rounded, one row for each second
+        // without the ends of a power ramp its watts do not tell them: they are rounded, one row for each second
         if (end == i + 1 || (first.power != last.power && first.rampPowerFromOriginal < 0)) {
             list.append(rows.mid(i, end - i));
             i = end;

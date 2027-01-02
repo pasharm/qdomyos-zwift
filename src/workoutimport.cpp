@@ -189,6 +189,7 @@ QList<trainrow> workoutimport::loadErgMrc(const QByteArray &input, bool percentB
                 row.rampDuration = secondsToTime(duration - s);
                 row.rampElapsed = secondsToTime(s);
                 row.power = qRound(from + ((to - from) / duration) * s);
+                row.setPowerRampEnds(qRound(from), qRound(to));
                 list.append(row);
                 rowStart.append(start + s);
             }
