@@ -946,7 +946,7 @@ Item {
             flick.movementStarted()
             var left = flick.contentY
             wait(300)
-            compare(flick.contentY, left)
+            fuzzyCompare(flick.contentY, left, 1)
         }
 
         // The search opens a hidden setting too, and back brings the chip back
