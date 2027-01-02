@@ -614,6 +614,33 @@ TEST(TrainProgramRampTest, AZwoRampOverADistanceIsOneInterval) {
     EXPECT_DOUBLE_EQ(rows.at(399).speed, intervals.first().rampSpeedTo);
 }
 
+TEST_F(TrainProgramResumeTest, TheNextIntervalIsAWholeRamp) {
+    trainrow ramp = step(300, 8);
+    ramp.rampSpeedTo = 10;
+    QList<trainrow> rows = {step(60, 6)};
+    rows.append(trainprogram::expandRamp(ramp, 200));
+    rows.append(step(120, 7));
+    trainprogram program(rows, manager);
+    EXPECT_EQ(QTime(0, 0, 0), program.getIntervalFromCurrent(1).duration); // not started
+    program.restart();
+    program.scheduler();
+
+    trainrow next = program.getIntervalFromCurrent(1);
+    EXPECT_EQ(QTime(0, 5, 0), next.duration);
+    EXPECT_DOUBLE_EQ(8, next.speed);
+    EXPECT_DOUBLE_EQ(10, next.rampSpeedTo);
+    EXPECT_DOUBLE_EQ(7, program.getIntervalFromCurrent(2).speed);
+    EXPECT_DOUBLE_EQ(-1, program.getIntervalFromCurrent(3).speed);
+
+    // inside the ramp: the interval after it, not its next row
+    program.increaseElapsedTime(150);
+    program.scheduler();
+    ASSERT_TRUE(program.currentRow().continuesRamp());
+    EXPECT_DOUBLE_EQ(7, program.getIntervalFromCurrent(1).speed);
+    EXPECT_EQ(QTime(0, 2, 0), program.getIntervalFromCurrent(1).duration);
+    EXPECT_DOUBLE_EQ(-1, program.getIntervalFromCurrent(2).speed);
+}
+
 TEST_F(TrainProgramResumeTest, ARampSendsOnlyWhatChanges) {
     trainrow ramp = step(60, 8);
     ramp.rampSpeedTo = 9;

@@ -166,6 +166,11 @@ QString joinStepParts(const QString &first, const QString &second) {
     return first + QLatin1Char(' ') + QChar(0x00B7) + QLatin1Char(' ') + second;
 }
 
+// The target of a ramp: where it goes from and to
+QString rampText(const QString &from, const QString &to) {
+    return from == to ? from : from + QLatin1Char(' ') + QChar(0x2192) + QLatin1Char(' ') + to;
+}
+
 bool hasStepEnd(const trainrow &row) {
     return row.duration > QTime(0, 0, 0) || row.distance != -1 || trainprogram::isBlockingTransitionRow(row);
 }
@@ -216,6 +221,8 @@ StepTarget stepTarget(const trainrow &row, double ftp, bool miles) {
         target.text = target.label + QLatin1Char(' ') + target.number;
     } else if (row.resistance != -1) {
         target.number = QString::number(row.resistance);
+        if (row.rampResistanceTo != -1)
+            target.number = rampText(target.number, QString::number(row.rampResistanceTo));
         target.label = QCoreApplication::translate("settings-tiles", "Resistance");
         target.text = homeform::tr("Res. %1").arg(target.number);
     } else if (row.zoneHR != -1) {
@@ -227,11 +234,17 @@ StepTarget stepTarget(const trainrow &row, double ftp, bool miles) {
         target.label = QCoreApplication::translate("WebTranslations", "bpm");
         target.text = homeform::tr("%1 bpm").arg(target.number);
     } else if (row.speed != -1 || row.inclination != -200) {
-        const QString incline =
-            row.inclination != -200 ? QString::number(row.inclination, 'f', 1) + QLatin1Char('%') : QString();
+        QString incline;
+        if (row.inclination != -200) {
+            const double to = row.rampInclinationTo != -200 ? row.rampInclinationTo : row.inclination;
+            incline = rampText(QString::number(row.inclination, 'f', 1), QString::number(to, 'f', 1)) + QLatin1Char('%');
+        }
         if (row.speed != -1) {
             // the speed of a training program is always in km/h
-            const QString speed = QString::number(miles ? row.speed * 0.621371 : row.speed, 'f', 1);
+            const double perKm = miles ? 0.621371 : 1;
+            const double to = row.rampSpeedTo != -1 ? row.rampSpeedTo : row.speed;
+            const QString speed =
+                rampText(QString::number(row.speed * perKm, 'f', 1), QString::number(to * perKm, 'f', 1));
             const QString unit = miles ? QCoreApplication::translate("settings-tiles", "mph")
                                        : QCoreApplication::translate("settings-tiles", "km/h");
             target.number = joinStepParts(speed, incline);
@@ -245,8 +258,14 @@ StepTarget stepTarget(const trainrow &row, double ftp, bool miles) {
         }
     } else if (row.power != -1) {
         const int zone = powerZoneOf(row.power, ftp);
-        target.number = QLatin1Char('Z') + QString::number(zone);
-        target.text = homeform::tr("Zone %1").arg(zone);
+        int zoneTo = zone;
+        if (row.rampPowerToOriginal >= 0) {
+            // the ends may be fractions of FTP, and the power is the start in watts
+            const double watts = !row.rampIsFtpFraction ? 1 : row.rampPowerFromOriginal > 0 ? row.power / row.rampPowerFromOriginal : ftp;
+            zoneTo = powerZoneOf(qRound(row.rampPowerToOriginal * watts), ftp);
+        }
+        target.number = rampText(QLatin1Char('Z') + QString::number(zone), QLatin1Char('Z') + QString::number(zoneTo));
+        target.text = homeform::tr("Zone %1").arg(rampText(QString::number(zone), QString::number(zoneTo)));
     }
     return target;
 }
@@ -10887,8 +10906,8 @@ void homeform::update() {
             } else {
                 targetMets->setValue(noValue);
             }
-            const NextStepTile nextStep = nextStepTile(trainProgram->getRowFromCurrent(1),
-                                                       trainProgram->getRowFromCurrent(2), ftpSetting, miles);
+            const NextStepTile nextStep = nextStepTile(trainProgram->getIntervalFromCurrent(1),
+                                                       trainProgram->getIntervalFromCurrent(2), ftpSetting, miles);
             nextRows->setValue(nextStep.value);
             nextRows->setSecondLine(nextStep.secondLine);
             nextStepText = nextStep.text;

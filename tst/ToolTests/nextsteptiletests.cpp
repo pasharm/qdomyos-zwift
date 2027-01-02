@@ -52,6 +52,47 @@ TEST(NextStepTile, SpeedAndInclineFollowTheUnitOfTheApp) {
                line(QStringLiteral("Inclination"), QStringLiteral("00:40")), QStringLiteral("Inclination 0.0%"));
 }
 
+TEST(NextStepTile, ARampShowsBothItsEnds) {
+    const QString arrow = QStringLiteral(" ") + QChar(0x2192) + QStringLiteral(" ");
+    trainrow row = timed(5, 0);
+    row.speed = 8;
+    row.rampSpeedTo = 10;
+    const QString speeds = QStringLiteral("8.0") + arrow + QStringLiteral("10.0");
+    expectTile(homeform::nextStepTile(row, trainrow(), ftp, false), speeds,
+               line(QStringLiteral("km/h"), QStringLiteral("05:00")), speeds + QStringLiteral(" km/h"));
+    EXPECT_EQ(QStringLiteral("5.0") + arrow + QStringLiteral("6.2"),
+              homeform::nextStepTile(row, trainrow(), ftp, true).value);
+
+    row.inclination = 1;
+    row.rampInclinationTo = -2;
+    EXPECT_EQ(line(speeds, QStringLiteral("1.0") + arrow + QStringLiteral("-2.0%")),
+              homeform::nextStepTile(row, trainrow(), ftp, false).value);
+
+    trainrow resistance = timed(5, 0);
+    resistance.resistance = 5;
+    resistance.rampResistanceTo = 12;
+    expectTile(homeform::nextStepTile(resistance, trainrow(), ftp, false),
+               QStringLiteral("5") + arrow + QStringLiteral("12"),
+               line(QStringLiteral("Resistance"), QStringLiteral("05:00")),
+               QStringLiteral("Res. 5") + arrow + QStringLiteral("12"));
+
+    trainrow power = timed(10, 0);
+    power.power = 100;
+    power.rampPowerFromOriginal = 100;
+    power.rampPowerToOriginal = 200;
+    const QString zones = QStringLiteral("1") + arrow + QStringLiteral("4");
+    homeform::NextStepTile tile = homeform::nextStepTile(power, trainrow(), ftp, false);
+    EXPECT_EQ(QStringLiteral("Z1") + arrow + QStringLiteral("Z4 10:00"), tile.value);
+    EXPECT_EQ(line(QStringLiteral("Zone ") + zones, QStringLiteral("10:00")), tile.text);
+    power.rampIsFtpFraction = true;
+    power.rampPowerFromOriginal = 0.5;
+    power.rampPowerToOriginal = 1.0;
+    EXPECT_EQ(QStringLiteral("Z1") + arrow + QStringLiteral("Z4 10:00"),
+              homeform::nextStepTile(power, trainrow(), ftp, false).value);
+    power.rampPowerToOriginal = 0.52; // the same zone
+    EXPECT_EQ(QStringLiteral("Z1 10:00"), homeform::nextStepTile(power, trainrow(), ftp, false).value);
+}
+
 TEST(NextStepTile, EndOfTheStep) {
     trainrow row = timed(0, 0);
     row.resistance = 12;

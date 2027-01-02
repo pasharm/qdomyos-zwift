@@ -2579,6 +2579,23 @@ trainrow trainprogram::getRowFromCurrent(uint32_t offset) {
     return trainrow();
 }
 
+trainrow trainprogram::getIntervalFromCurrent(int count) {
+    if (!started || !fitWorkoutMatchesDevice())
+        return trainrow();
+    const auto next = [this](int row) {
+        do
+            row++;
+        while (row < rows.length() && rows.at(row).continuesRamp());
+        return row;
+    };
+    int start = currentStep;
+    for (int i = 0; i < count && start < rows.length(); i++)
+        start = next(start);
+    if (start >= rows.length())
+        return trainrow();
+    return compactRamps(rows.mid(start, next(start) - start)).first();
+}
+
 double trainprogram::currentTargetMets() {
     if (currentRow().mets)
         return currentRow().mets;

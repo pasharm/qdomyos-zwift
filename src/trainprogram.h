@@ -142,6 +142,9 @@ class trainprogram : public QObject {
     double totalDistance();
     trainrow currentRow();
     trainrow getRowFromCurrent(uint32_t offset);
+    // The interval that comes count intervals after the current one: a ramp is one interval with both its ends, not
+    // the rows it is split in. An empty row after the last one
+    trainrow getIntervalFromCurrent(int count);
     void increaseElapsedTime(int32_t i);
     void decreaseElapsedTime(int32_t i);
     void goToPreviousRow();
