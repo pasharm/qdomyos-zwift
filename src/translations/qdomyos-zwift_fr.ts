@@ -39,6 +39,10 @@
         <translation>Afficher MOY et MAX</translation>
     </message>
     <message>
+        <source>Show if the workout target is met</source>
+        <translation>Afficher si l&apos;objectif de l&apos;entraînement est atteint</translation>
+    </message>
+    <message>
         <source>Look</source>
         <translation>Apparence</translation>
     </message>
@@ -4781,6 +4785,33 @@ Cela peut prendre quelques instants au premier démarrage.</translation>
     <message>
         <source>N/A</source>
         <translation>N/D</translation>
+    </message>
+    <message>
+        <source>Target</source>
+        <translation>Objectif</translation>
+    </message>
+    <message>
+        <source>On target</source>
+        <extracomment>On a tile: the value is as the training program asks</extracomment>
+        <translation>Dans l&apos;objectif</translation>
+    </message>
+    <message>
+        <source>%1 more</source>
+        <extracomment>On a tile: how much is missing to the target of the training program, &quot;29 W more&quot;, and how much is too much, &quot;29 W less&quot;</extracomment>
+        <translation>%1 de plus</translation>
+    </message>
+    <message>
+        <source>%1 less</source>
+        <translation>%1 de moins</translation>
+    </message>
+    <message>
+        <source>More</source>
+        <extracomment>On a tile: the label over how much is missing to the target of the training program (&quot;29 W&quot;) or too much</extracomment>
+        <translation>Plus</translation>
+    </message>
+    <message>
+        <source>Less</source>
+        <translation>Moins</translation>
     </message>
     <message>
         <source>3s avg</source>

@@ -39,6 +39,10 @@
         <translation>Mostra MEDIA e MAX</translation>
     </message>
     <message>
+        <source>Show if the workout target is met</source>
+        <translation>Mostra se l&apos;obiettivo dell&apos;allenamento è raggiunto</translation>
+    </message>
+    <message>
         <source>Look</source>
         <translation>Aspetto</translation>
     </message>
@@ -4781,6 +4785,33 @@ Al primo avvio potrebbe richiedere qualche istante.</translation>
     <message>
         <source>N/A</source>
         <translation>N/D</translation>
+    </message>
+    <message>
+        <source>Target</source>
+        <translation>Obiettivo</translation>
+    </message>
+    <message>
+        <source>On target</source>
+        <extracomment>On a tile: the value is as the training program asks</extracomment>
+        <translation>In obiettivo</translation>
+    </message>
+    <message>
+        <source>%1 more</source>
+        <extracomment>On a tile: how much is missing to the target of the training program, &quot;29 W more&quot;, and how much is too much, &quot;29 W less&quot;</extracomment>
+        <translation>ancora %1</translation>
+    </message>
+    <message>
+        <source>%1 less</source>
+        <translation>%1 in meno</translation>
+    </message>
+    <message>
+        <source>More</source>
+        <extracomment>On a tile: the label over how much is missing to the target of the training program (&quot;29 W&quot;) or too much</extracomment>
+        <translation>Ancora</translation>
+    </message>
+    <message>
+        <source>Less</source>
+        <translation>In meno</translation>
     </message>
     <message>
         <source>3s avg</source>

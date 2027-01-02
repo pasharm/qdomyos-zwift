@@ -16,6 +16,7 @@
 #include "screencapture.h"
 #include "sessionline.h"
 #include "smtpclient/src/SmtpMime"
+#include "targethint.h"
 #include "trainprogram.h"
 #include "workoutgoal.h"
 #include "workoutmodel.h"
@@ -96,6 +97,11 @@ class DataObject : public QObject {
     // The tile Resistance of the modern look: {now, limit, target}, the target only when the workout asks for another level; empty when the limit
     // of the machine is not known (homeform::resistanceLevel). Its drawing (tile_resistance_drawing): "steps", "arc" or "bar"
     Q_PROPERTY(QVariantMap level READ level NOTIFY levelChanged)
+    // The modern look shows on the tile whether the target of the training program is met (tile_targets)
+    Q_PROPERTY(bool targetShown READ targetShown NOTIFY targetHintChanged)
+    // It in the place of AVG and MAX: state ("on", "low", "high"), far, line, spoken, and the same in the names of averages.
+    // Empty without a target now
+    Q_PROPERTY(QVariantMap targetHint READ targetHint NOTIFY targetHintChanged)
 
   public:
     DataObject(const QString &name, const QString &icon, const QString &value, bool writable, const QString &id,
@@ -121,6 +127,7 @@ class DataObject : public QObject {
     void setDrive(const QVariantMap &drive);
     void setDrawing(const QString &drawing);
     void setLevel(const QVariantMap &level);
+    void setTargetHint(bool shown, const QVariantMap &hint);
     // The second line "AVG: ... MAX: ...", after the zone if there is one
     void setAverages(const QString &average, const QString &maximum, const QString &zone = QString());
     QString name() { return m_name; }
@@ -149,6 +156,8 @@ class DataObject : public QObject {
     QVariantMap drive() { return m_drive; }
     QString drawing() { return m_drawing; }
     QVariantMap level() { return m_level; }
+    bool targetShown() { return m_targetShown; }
+    QVariantMap targetHint() { return m_targetHint; }
 
     QString m_id;
     QString m_name;
@@ -173,6 +182,8 @@ class DataObject : public QObject {
     QVariantMap m_drive;
     QString m_drawing;
     QVariantMap m_level;
+    bool m_targetShown = false;
+    QVariantMap m_targetHint;
 
   signals:
     void valueChanged(QString value);
@@ -197,6 +208,7 @@ class DataObject : public QObject {
     void driveChanged();
     void drawingChanged();
     void levelChanged();
+    void targetHintChanged();
 };
 
 class homeform : public QObject {
@@ -1207,6 +1219,13 @@ public:
     // The level of the Resistance tile, empty when the limit of the machine is not known. asked: the row of the workout has a
     // resistance, the last request is its target
     static QVariantMap resistanceLevel(bluetoothdevice *device, bool asked);
+    // The tiles that can show whether the target of the training program is met, and that option of one of them
+    // (tile_targets, "watt,heart", the names as in tile_averages_hidden)
+    Q_INVOKABLE bool tileHasTarget(QObject *tile) const;
+    Q_INVOKABLE void setTileTargetShown(QObject *tile, bool shown);
+    // DataObject::targetHint: missing with its unit ("%1 W"), target - its text ("265 W")
+    static QVariantMap targetHintMap(targethint::State state, bool farOff, double missing, const QString &unit, const QString &target);
+    void updateTargetHints();
     // The target of the T.Incline tile for the session record. A bike without a requested incline shows "N/A":
     // -100, as bike::lastRequestedInclination(), because 0 is a target like any other
     static double recordedTargetIncline(const QString &tileValue);
@@ -1567,6 +1586,7 @@ public:
     double m_goalDistance = 0; // km
     double m_goalCalories = 0;
     double m_goalElevation = 0; // m
+    targethint::Tracker m_powerTarget, m_heartTarget, m_cadenceTarget;
     DataObject *mets;
     DataObject *targetMets;
     DataObject *steeringAngle;

@@ -39,6 +39,10 @@
         <translation>Gem. en max. tonen</translation>
     </message>
     <message>
+        <source>Show if the workout target is met</source>
+        <translation>Tonen of het trainingsdoel wordt gehaald</translation>
+    </message>
+    <message>
         <source>Look</source>
         <translation>Weergave</translation>
     </message>
@@ -4729,6 +4733,33 @@ Bij de eerste start kan dit even duren.</translation>
     <message>
         <source>N/A</source>
         <translation>n.v.t.</translation>
+    </message>
+    <message>
+        <source>Target</source>
+        <translation>Doel</translation>
+    </message>
+    <message>
+        <source>On target</source>
+        <extracomment>On a tile: the value is as the training program asks</extracomment>
+        <translation>Op doel</translation>
+    </message>
+    <message>
+        <source>%1 more</source>
+        <extracomment>On a tile: how much is missing to the target of the training program, &quot;29 W more&quot;, and how much is too much, &quot;29 W less&quot;</extracomment>
+        <translation>%1 meer</translation>
+    </message>
+    <message>
+        <source>%1 less</source>
+        <translation>%1 minder</translation>
+    </message>
+    <message>
+        <source>More</source>
+        <extracomment>On a tile: the label over how much is missing to the target of the training program (&quot;29 W&quot;) or too much</extracomment>
+        <translation>Meer</translation>
+    </message>
+    <message>
+        <source>Less</source>
+        <translation>Minder</translation>
     </message>
     <message>
         <source>, speed </source>

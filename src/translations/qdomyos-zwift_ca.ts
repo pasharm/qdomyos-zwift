@@ -39,6 +39,10 @@
         <translation>Mostra MITJ. i MÀX.</translation>
     </message>
     <message>
+        <source>Show if the workout target is met</source>
+        <translation>Mostra si es compleix l&apos;objectiu de l&apos;entrenament</translation>
+    </message>
+    <message>
         <source>Look</source>
         <translation>Aspecte</translation>
     </message>
@@ -5157,6 +5161,33 @@ Les preguntes següents adaptaran QZ al teu aparell i als teus objectius.</trans
     <message>
         <source>N/A</source>
         <translation>N/A</translation>
+    </message>
+    <message>
+        <source>Target</source>
+        <translation>Objectiu</translation>
+    </message>
+    <message>
+        <source>On target</source>
+        <extracomment>On a tile: the value is as the training program asks</extracomment>
+        <translation>En l&apos;objectiu</translation>
+    </message>
+    <message>
+        <source>%1 more</source>
+        <extracomment>On a tile: how much is missing to the target of the training program, &quot;29 W more&quot;, and how much is too much, &quot;29 W less&quot;</extracomment>
+        <translation>%1 més</translation>
+    </message>
+    <message>
+        <source>%1 less</source>
+        <translation>%1 menys</translation>
+    </message>
+    <message>
+        <source>More</source>
+        <extracomment>On a tile: the label over how much is missing to the target of the training program (&quot;29 W&quot;) or too much</extracomment>
+        <translation>Més</translation>
+    </message>
+    <message>
+        <source>Less</source>
+        <translation>Menys</translation>
     </message>
     <message>
         <source> /min</source>

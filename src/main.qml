@@ -445,6 +445,10 @@ ApplicationWindow {
         readonly property color dangerInk: dark ? "#000000" : "#FFFFFF"
         // Notes that ask for attention but are not errors: the orange pair of the accents above
         readonly property color warning: dark ? "#FFB36B" : "#984200"
+        // The lines around a tile next to its target and far from it (ok: on it). As thin lines warning and danger are too
+        // close to each other: brown and red on a light card, two pale tones on a dark one
+        readonly property color targetNear: dark ? "#FFB300" : "#D27300"
+        readonly property color targetFar: dark ? "#FF5252" : "#C62828"
         // Mark drawn on a warning-coloured badge ("!")
         readonly property color warningInk: dark ? "#000000" : "#FFFFFF"
         // Dimming behind a modal popup

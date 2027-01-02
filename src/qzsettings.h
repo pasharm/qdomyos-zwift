@@ -3912,6 +3912,13 @@ class QZSettings {
     static const QString default_tile_resistance_drawing;
 
     /**
+     * @brief The tiles of the home page that show in the modern look whether the target of the training program is met:
+     * "watt,heart,cadence". Chosen in the edit mode of the home page, homeform::setTileTargetShown()
+     */
+    static const QString tile_targets;
+    static const QString default_tile_targets;
+
+    /**
      * @brief Write the QSettings values using the constants from this namespace.
      * @param showDefaults Optionally indicates if the default should be shown with the key.
      */

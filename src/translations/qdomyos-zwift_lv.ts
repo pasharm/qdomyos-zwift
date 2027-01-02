@@ -39,6 +39,10 @@
         <translation>Rādīt VID. un MAKS.</translation>
     </message>
     <message>
+        <source>Show if the workout target is met</source>
+        <translation>Rādīt, vai treniņa mērķis ir sasniegts</translation>
+    </message>
+    <message>
         <source>Look</source>
         <translation>Izskats</translation>
     </message>
@@ -5183,6 +5187,33 @@ Tālākie jautājumi palīdzēs pielāgot QZ jūsu aprīkojumam un mērķiem.</t
     <message>
         <source>N/A</source>
         <translation>N/P</translation>
+    </message>
+    <message>
+        <source>Target</source>
+        <translation>Mērķis</translation>
+    </message>
+    <message>
+        <source>On target</source>
+        <extracomment>On a tile: the value is as the training program asks</extracomment>
+        <translation>Mērķī</translation>
+    </message>
+    <message>
+        <source>%1 more</source>
+        <extracomment>On a tile: how much is missing to the target of the training program, &quot;29 W more&quot;, and how much is too much, &quot;29 W less&quot;</extracomment>
+        <translation>vēl %1</translation>
+    </message>
+    <message>
+        <source>%1 less</source>
+        <translation>par %1 mazāk</translation>
+    </message>
+    <message>
+        <source>More</source>
+        <extracomment>On a tile: the label over how much is missing to the target of the training program (&quot;29 W&quot;) or too much</extracomment>
+        <translation>Vēl</translation>
+    </message>
+    <message>
+        <source>Less</source>
+        <translation>Mazāk</translation>
     </message>
     <message>
         <source>%1 bpm</source>

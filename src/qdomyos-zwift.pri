@@ -988,6 +988,7 @@ devices/treadmill.h \
 devices/treadmillcalories.h \
 mainwindow.h \
 trainprogram.h \
+targethint.h \
 devices/truetreadmill/truetreadmill.h \
 devices/trxappgateusbbike/trxappgateusbbike.h \
 devices/trxappgateusbtreadmill/trxappgateusbtreadmill.h \

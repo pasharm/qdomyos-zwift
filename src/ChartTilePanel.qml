@@ -37,6 +37,8 @@ Item {
     // The Resistance tile has three, also two cells high. Not when the limit of the machine is not known, and not under a chart
     readonly property bool hasLevels: tile !== null && tile.identificator === "resistance" && twoCells && tileColumns === 2
                                       && style === "off" && tile.level.limit !== undefined
+    // The tile can show whether the target of the training program is met
+    readonly property bool hasTarget: tile !== null && rootItem.tileHasTarget(tile)
     signal closeRequested()
     signal sizeChosen(int columns, real rows)
 
@@ -228,6 +230,26 @@ Item {
                             rootItem.setTileAveragesShown(panel.tile, checked)
                         // the tap has taken the place of the binding: the next tile has its own
                         checked = Qt.binding(function() { return panel.tile !== null && panel.tile.averagesShown })
+                    }
+                    Accessible.name: text
+                    Accessible.checkable: true
+                    Accessible.checked: checked
+                    Accessible.onPressAction: { toggle(); clicked() }
+                }
+                UiSwitchDelegate {
+                    visible: panel.hasTarget
+                    enabled: !panel.half
+                    width: parent.width
+                    text: qsTr("Show if the workout target is met")
+                    font.pixelSize: window.ui.fontBody
+                    pageWrap: true
+                    leftPadding: 0
+                    rightPadding: 0
+                    checked: panel.tile !== null && panel.tile.targetShown
+                    onClicked: {
+                        if (enabled)
+                            rootItem.setTileTargetShown(panel.tile, checked)
+                        checked = Qt.binding(function() { return panel.tile !== null && panel.tile.targetShown })
                     }
                     Accessible.name: text
                     Accessible.checkable: true

@@ -2323,10 +2323,22 @@ HomeForm {
             // VoiceOver accessibility support. The search on the heart rate tile is its own button (heartTap): a press
             // action here would make every tile clickable for Android, also the ones that do nothing on a tap
             Accessible.role: largeButton ? Accessible.Button : (writable ? Accessible.Pane : Accessible.StaticText)
-            Accessible.name: name + (largeButton ? "" : (": " + value))
-            readonly property bool averagesOff: tileAveragesOff(modelData)
-            readonly property string shownLine: tileSecondLine(modelData)
-            Accessible.description: largeButton ? largeButtonLabel : (shownLine !== "" ? shownLine : (writable ? qsTr("Adjustable. Current value: ") + value : qsTr("Current value: ") + value))
+            // TalkBack does not read the description of an element with a name: the target is in the name
+            Accessible.name: name + (largeButton ? "" : (": " + value)) + (hinted ? ", " + modelData.targetHint.spoken : "")
+            // Whether the target of the training program is met, in the place of AVG and MAX (the modern look)
+            readonly property bool hinted: window.ui.modern && tileRowsOf(modelData) >= 1 && modelData.targetHint.state !== undefined
+            // The line around the card: green on target, orange next to it, red far from it. The text below the value
+            // says how much is missing without the colour
+            readonly property color targetInk: !hinted ? "transparent" : modelData.targetHint.state === "on" ? window.ui.ok
+                                               : modelData.targetHint.far ? window.ui.targetFar : window.ui.targetNear
+            readonly property var shownAverages: !hinted ? modelData.averages : {
+                averageLabel: modelData.targetHint.averageLabel, average: modelData.targetHint.average,
+                maximumLabel: modelData.targetHint.maximumLabel, maximum: modelData.targetHint.maximum,
+                zone: modelData.averages.zone || ""
+            }
+            readonly property bool averagesOff: !hinted && tileAveragesOff(modelData)
+            readonly property string shownLine: hinted ? modelData.targetHint.line : tileSecondLine(modelData)
+            Accessible.description: largeButton ? largeButtonLabel : (shownLine !== "" && !hinted ? shownLine : (writable ? qsTr("Adjustable. Current value: ") + value : qsTr("Current value: ") + value))
             Accessible.focusable: true
 
 
@@ -2419,7 +2431,7 @@ HomeForm {
                 function search() { rootItem.bluetoothSearchNow(); rootItem.searchChosenSensors(); }
                 onClicked: search()
                 Accessible.role: Accessible.Button
-                Accessible.name: name + ": " + value
+                Accessible.name: name + ": " + value + (id1.hinted ? ", " + modelData.targetHint.spoken : "")
                 Accessible.focusable: true
                 Accessible.ignored: !enabled
                 Accessible.onPressAction: { if (enabled) search() }
@@ -2513,13 +2525,13 @@ HomeForm {
                 readonly property bool beside: gearsBeside || levelBeside
                 readonly property real besideX: beside ? 0.45 * modernCard.width : 0
                 // AVG and MAX as numbers of their own; the others have a line of text
-                readonly property bool blocks: tall && !largeButton && !id1.averagesOff && averages !== undefined && averages.maximum !== undefined
+                readonly property bool blocks: tall && !largeButton && !id1.averagesOff && id1.shownAverages !== undefined && id1.shownAverages.maximum !== undefined
                 // Hidden AVG and MAX, no chart: the value takes their place and the zone goes to the corner (modernZone). Also
                 // before a machine gives the first ones, so that the value does not jump. In the edit mode the circles stop
                 // shrinking at 75 %: a smaller 1x1 tile keeps its line and its value
-                readonly property bool cornerZone: !modernTile.charted && (id1.averagesOff || !modelData.averagesShown && secondLine === "")
+                readonly property bool cornerZone: !modernTile.charted && !modelData.targetShown && (id1.averagesOff || !modelData.averagesShown && secondLine === "")
                                                    && (wide || tall || !editMode || zoom >= 0.75)
-                readonly property string line: cornerZone || narrow && id1.averagesOff ? "" : tileLineText(modelData)
+                readonly property string line: cornerZone || narrow && id1.averagesOff ? "" : id1.hinted ? id1.shownLine : tileLineText(modelData)
                 // the larger value; a 1x2 tile has the room anyway (narrowEnd), - and + stay where they are
                 readonly property bool bare: cornerZone && !narrow && !writable && !leveled
                 // on a 1x2 tile the value is in the middle between its name and AVG with MAX, wherever these go in the edit mode
@@ -2561,8 +2573,8 @@ HomeForm {
                     fill: window.ui.surface
                     // the tile whose options are open
                     readonly property bool chosen: chartPanelTile !== null && modelData === chartPanelTile
-                    stroke: chosen ? window.ui.accent : window.ui.alpha(window.ui.textMain, 0.06)
-                    strokeWidth: chosen ? 2 : 1
+                    stroke: chosen ? window.ui.accent : id1.hinted ? id1.targetInk : window.ui.alpha(window.ui.textMain, 0.06)
+                    strokeWidth: chosen || id1.hinted ? 2 : 1
                     visible: !largeButton
                     Accessible.ignored: true
                 }
@@ -2675,7 +2687,7 @@ HomeForm {
                     width: modernCard.width
                     height: modernCard.height
                     sourceComponent: TileColumns {
-                        averages: modelData.averages
+                        averages: id1.shownAverages
                         zoom: modernTile.zoom
                         buttons: modernTile.buttonsBelow
                         badges: editMode
@@ -2723,7 +2735,7 @@ HomeForm {
                     width: modernTile.buttonsBelow ? modernTile.betweenWidth
                                                    : modernCard.width - (editMode ? 2 * 40 * modernTile.badgeScale : 20 * modernTile.zoom)
                     sourceComponent: TileAverages {
-                        averages: modelData.averages
+                        averages: id1.shownAverages
                         zoom: modernTile.zoom
                     }
                 }
