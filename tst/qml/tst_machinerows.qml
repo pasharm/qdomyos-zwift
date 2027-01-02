@@ -27,7 +27,7 @@ Item {
         id: section
         // with the page around it: the settings and the filter go away with the section, not before it
         ColumnLayout {
-            property alias filter: filter
+            property alias filter: machineFilter
             property alias settings: store
             property alias remoteOn: store.remote
             property alias detailsOn: store.details
@@ -37,7 +37,7 @@ Item {
                 property bool remote: false
                 property bool details: true
             }
-            MachineFilter { id: filter; settings: store }
+            MachineFilter { id: machineFilter; settings: store }
             property alias rows: rows
             property alias shared: shared
             property alias sharedHint: sharedHint
@@ -72,7 +72,7 @@ Item {
                 property string machines: "treadmill"
                 property var machineFilter: null
             }
-            MachineRows { id: rows; filter: parent.filter }
+            MachineRows { id: rows; filter: machineFilter }
         }
     }
 
@@ -135,6 +135,49 @@ Item {
             verify(!s.rows.visible)
         }
 
+        // The names of what is on the page, from the top
+        function onPage(s) {
+            var names = { run: s.run, both: s.both, remote: s.remote, details: s.details, rows: s.rows, shared: s.shared,
+                          nextTitle: s.nextTitle, bothHint: s.bothHint, runHint: s.runHint, list: s.list, inner: s.inner }
+            return Object.keys(names).filter(function (name) { return names[name].visible })
+                .sort(function (a, b) { return names[a].y - names[b].y }).join(" ")
+        }
+        function test_shown_under_the_button() {
+            var s = make("bike", { width: 400 })
+            var before = Array.prototype.slice.call(s.children)
+            s.rows.shown = true
+            waitForRendering(s)
+            compare(onPage(s), "shared nextTitle bothHint rows run runHint both remote details list inner")
+            // Put away: nothing moves, or a screen reader loses the button
+            var shown = Array.prototype.slice.call(s.children)
+            s.rows.shown = false
+            waitForRendering(s)
+            verify(shown.every(function (item, i) { return s.children[i] === item }))
+            compare(onPage(s), "shared nextTitle bothHint rows")
+            s.rows.shown = true
+            waitForRendering(s)
+            verify(shown.every(function (item, i) { return s.children[i] === item }))
+            compare(onPage(s), "shared nextTitle bothHint rows run runHint both remote details list inner")
+            // In their own places with another chip and with the button of the page
+            s.filter.choose("treadmill")
+            waitForRendering(s)
+            verify(before.every(function (item, i) { return s.children[i] === item }))
+            compare(onPage(s), "shared run runHint nextTitle both bothHint remote details inner rows")
+            s.filter.choose("bike")
+            s.rows.shown = true
+            s.filter.othersShown = true
+            waitForRendering(s)
+            compare(onPage(s), "shared run runHint nextTitle both bothHint remote details list inner")
+            s.filter.othersShown = false
+            waitForRendering(s)
+            compare(onPage(s), "shared nextTitle bothHint rows run runHint both remote details list inner")
+            // Turned on from elsewhere while it is put away
+            s.rows.shown = false
+            s.settings.remote = true
+            waitForRendering(s)
+            compare(onPage(s), "shared nextTitle bothHint remote rows")
+        }
+
         // An accessory that is on stays; switched off it stays until the section is opened again
         function test_accessory_in_use() {
             verify(!make("bike").remote.visible)
@@ -149,10 +192,26 @@ Item {
             var s = make("bike")
             s.rows.shown = true
             s.settings.remote = true
+            tryVerify(function () { return s.remote.y > s.rows.y }, 1000, "not taken from under the finger")
             s.rows.shown = false
+            tryVerify(function () { return s.remote.y < s.rows.y }, 1000, "in its own place")
             verify(s.remote.visible)
             verify(!s.run.visible)
             compare(s.rows.hiddenCount, 5)
+            s.settings.remote = false
+            verify(s.remote.visible, "turned off in the same section")
+            compare(s.rows.hiddenCount, 5)
+            compare(s.rows.othersOf(s.remote), "")
+        }
+
+        // Turned on with its own machine, off with another one
+        function test_accessory_turned_off_with_another_chip() {
+            var s = make("treadmill")
+            s.settings.remote = true
+            s.filter.choose("bike")
+            s.settings.remote = false
+            verify(s.remote.visible)
+            verify(!s.run.visible)
         }
 
         function test_condition_of_its_own() {

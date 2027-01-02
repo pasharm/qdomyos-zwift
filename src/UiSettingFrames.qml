@@ -154,6 +154,9 @@ Item {
             var b = baseOf(c)
             var want = { item: c, top: b.top, bottom: b.bottom, left: b.left, right: b.right }
             entries.push(want)
+            // The settings under the button are not of the one above it
+            if (c === others)
+                cur = null
             // A list (the profiles, the settings files) is not a setting: it fills its section
             // by its anchors, and layout margins of a frame moved it off its place
             if (!window.ui.modern || !c.visible || (c.height <= 0 && c.implicitHeight <= 0)

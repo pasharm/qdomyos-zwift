@@ -819,6 +819,192 @@ Item {
             }
         }
 
+        // ---- the settings of other machines inside the sections (MachineRows.qml)
+
+        // Some of them by hand, one or two of a section: a mark that is lost or wrong shows here, not only in the page
+        readonly property var rowsOf: ({
+            "Rower Level:": "rower",
+            "Treadmill Level:": "treadmill",
+            "Zwift Treadmill Climb Portal": "treadmill elliptical",
+            "Virtual Gearing Profile": "bike",
+            "Treadmill Auto-adjust speed by power": "treadmill",
+            "Default Pace:": "treadmill rower",
+            "Bike Calories from Cycling Model": "bike",
+            "Strava Treadmill Tag": "treadmill",
+            "Zwift Inclination Offset:": "bike treadmill elliptical"
+        })
+
+        function machineRows(item) { return find(item, function (it) { return it.hiddenCount !== undefined && it.marked !== undefined }) }
+
+        // Every section with such settings, with every chip: a setting is on the page only when it is for the machine
+        function test_rows_data() { return looks() }
+        function test_rows(data) {
+            start(data, "bike")
+            var page = openSettings()
+            var before = values(page)
+            // The sections and the ones inside them: made when they open
+            for (var level = 0; level < 3; level++) {
+                collect(page, function (item) {
+                    return item.isOpen === false && item.accordionContent !== undefined && item.linkedBoolSetting === undefined &&
+                           typeof item.accordionContent !== "string"
+                }, []).forEach(function (item) { item.isOpen = true })
+                wait(200)
+            }
+            var all = collect(page, function (it) { return it.hiddenCount !== undefined && it.marked !== undefined }, [])
+            // A section more or less: a new one, or one that lost its MachineRows
+            compare(all.length, 17, "the sections with such settings")
+            function check(kind) {
+                for (var label in rowsOf)
+                    compare(shownRows(page, label).length,
+                            kind === "all" || rowsOf[label].split(" ").indexOf(kind) >= 0 ? 1 : 0, label + " for " + kind)
+            }
+            var kinds = MachineTypes.kinds.concat(["all"])
+            for (var k = 0; k < kinds.length; k++) {
+                page.machineFilter.choose(kinds[k])
+                check(kinds[k])
+                for (var i = 0; i < all.length; i++) {
+                    var rows = all[i]
+                    if (!rows.parent.visible)
+                        continue
+                    for (var m = 0; m < rows.marked.length; m++) {
+                        var entry = rows.marked[m]
+                        var fits = kinds[k] === "all" || entry.machines === "" || entry.machines.split(" ").indexOf(kinds[k]) >= 0
+                        compare(entry.item.visible, fits && entry.item.wanted !== false,
+                                (entry.item.text || entry.item.title || entry.item) + " for " + kinds[k])
+                    }
+                    compare(rows.visible, rows.hiddenCount > 0)
+                }
+            }
+            compareValues(values(page), before, "the settings")
+            verify(!page.profileSaveReminderNeeded())
+        }
+
+        // One section by hand: the row with the number of the hidden settings brings them up and puts them away
+        function test_show_in_a_section_data() { return looks() }
+        function test_show_in_a_section(data) {
+            start(data, "bike")
+            var page = openSettings()
+            var before = values(page)
+            var content = openPath(page, ["Training Program Options"])
+            var rows = machineRows(content)
+            var label = "Treadmill Auto-adjust speed by power"
+            compare(shownRows(page, label).length, 0)
+            verify(rows.visible)
+            verify(rows.hiddenCount > 0)
+            // The button at the lower edge of the page, as a user meets it at the end of a section
+            var flick = page.contentItem
+            function top(item) { return item.mapToItem(flick, 0, 0).y }
+            flick.contentY += top(rows) + rows.height - flick.height
+            wait(50)
+            var was = flick.contentY
+            tap(page, rows.children[0])
+            verify(rows.shown)
+            compare(shownRows(page, label).length, 1)
+            // Under the button, and the page goes up for them; the button is still on it
+            var first = rows.moved[0].item
+            tryVerify(function () { return flick.contentY > was && top(first) + first.height < flick.height / 2 }, 2000, "in sight")
+            wait(300)
+            verify(top(rows) > 0 && top(first) > top(rows), "the button over them")
+            rows.moved.forEach(function (entry) {
+                verify(!entry.item.visible || top(entry.item) > top(rows), "under the button: " + (entry.item.text || entry.item))
+            })
+            compare(page.machineFilter.current, "bike", "the chip stays")
+            if (data.modern) {
+                // The dashed frames say whose the settings are; the other ones have none
+                var frames = find(openPath(page, ["Training Program Options"]), function (item) { return item.itemFrames !== undefined })
+                tryVerify(function () {
+                    return frames.itemFrames.filter(function (frame) { return frame.machines !== "" }).length === rows.hiddenCount
+                }, 5000, "a dashed frame for each")
+                verify(frames.itemFrames.some(function (frame) { return frame.machines === "" }))
+                verify(shownRows(page, "Treadmill").length > 0, "the machine in the frame")
+            }
+            tap(page, rows.children[0])
+            compare(shownRows(page, label).length, 0)
+            tryVerify(function () { return top(rows) >= 0 && top(rows) + rows.height <= flick.height }, 2000, "put away: the button is on the page")
+            // The button at the end of the page is for the sections and for the settings in them
+            tap(page, othersButton(page))
+            compare(shownRows(page, label).length, 1)
+            verify(!rows.visible, "one button at a time")
+            tryVerify(function () { return top(first) < top(shownRows(page, "Resistance max.:")[0]) }, 2000, "in its own place")
+            tapChip(page, "treadmill")
+            compare(shownRows(page, label).length, 1)
+            compareValues(values(page), before, "the settings")
+        }
+
+        // A finger on the page while it goes up for the settings: the page is the finger's
+        function test_finger_stops_the_scroll_data() { return looks() }
+        function test_finger_stops_the_scroll(data) {
+            start(data, "bike")
+            var page = openSettings()
+            var rows = machineRows(openPath(page, ["Training Program Options"]))
+            var flick = page.contentItem
+            flick.contentY += rows.mapToItem(flick, 0, 0).y + rows.height - flick.height
+            wait(50)
+            var was = flick.contentY
+            rows.children[0].clicked()
+            tryVerify(function () { return flick.contentY > was })
+            flick.movementStarted()
+            var left = flick.contentY
+            wait(300)
+            fuzzyCompare(flick.contentY, left, 1)
+        }
+
+        // The search opens a hidden setting too, and back brings the chip back
+        function test_search_in_a_section_data() { return looks() }
+        function test_search_in_a_section(data) {
+            start(data, "bike")
+            var page = openSettings()
+            search(page, "treadmill_follow_wattage")
+            openResult(page, "treadmill_follow_wattage")
+            compare(shownRows(page, "Treadmill Auto-adjust speed by power").length, 1)
+            compare(page.machineFilter.current, "all")
+            host.navigateBack()
+            compare(page.machineFilter.current, "bike")
+            compare(page.machineFilter.settings.settings_machine, "")
+        }
+
+        // Its neighbour has the same name with a bracket, and comes after it once the section was shown
+        function test_search_after_show_data() { return looks() }
+        function test_search_after_show(data) {
+            start(data, "treadmill")
+            var page = openSettings()
+            var button = machineRows(openPath(page, ["General UI Options"])).children[0]
+            tap(page, button)
+            tap(page, button)
+            search(page, "android_live_update_chip_metric")
+            openResult(page, "android_live_update_chip_metric")
+            compare(page.machineFilter.current, "all", "the one for a bike, not the one of the treadmill")
+        }
+
+        // The same for a setting in a section of another machine inside a section of any machine
+        function test_search_in_a_section_inside_data() { return looks() }
+        function test_search_in_a_section_inside(data) {
+            start(data, "treadmill")
+            var page = openSettings()
+            search(page, "shimano_di2_swap")
+            openResult(page, "shimano_di2_swap")
+            compare(shownRows(page, "Swap Ch1 / Ch2").length, 1)
+            verify(section(page, "Shimano Di2 Options").isOpen)
+            verify(!ownSection(page, "treadmill").isOpen, "nothing of it is lent")
+            compare(page.machineFilter.current, "all")
+            host.navigateBack()
+            compare(page.machineFilter.current, "treadmill")
+        }
+
+        // Of another machine and off the page for a reason of its own: a message, the chip stays
+        function test_search_with_a_condition_data() { return looks() }
+        function test_search_with_a_condition(data) {
+            start(data, "treadmill")
+            var page = openSettings()
+            verify(!page.machineFilter.settings.force_resistance_instead_inclination)
+            search(page, "resistance_compatibility")
+            var before = host.toasts.shown.length
+            openResult(page, "resistance_compatibility")
+            compare(host.toasts.shown.length, before + 1)
+            compare(page.machineFilter.current, "treadmill")
+            verify(page.settingsSearchActive, "the results again")
+        }
+
         // ---- the search
 
         function test_search_back_data() { return looks() }

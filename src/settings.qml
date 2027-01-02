@@ -422,6 +422,11 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
             var turns = target ? null : findItem(container, function (item) { return typeof item.showSetting === "function" })
             if (turns)
                 turns.showSetting(entry.key)
+            // The whole name before one that differs by a bracket: "Android Live Update Metric" has a neighbour with
+            // "(treadmill)", and the one that is first on the page can be the other one (MachineRows.qml)
+            function called(item) {
+                return typeof item.text === "string" && item.text.length > 0 && names.indexOf(normalizedLabel(item.text)) >= 0
+            }
             function named(item) {
                 // The unit a label carries on the page ("Bike Weight (kg)") is not in the name
                 return typeof item.text === "string" && item.text.length > 0 &&
@@ -441,7 +446,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
             }
             // A setting of another machine in a section of any machine: the page shows them all, as for a section above.
             // Looked at before the visible ones: another setting there may differ from it only by the bracket
-            var place = switchedOff || target ? null : findItem(container, named)
+            var place = switchedOff || target ? null : findItem(container, called) || findItem(container, named)
             if (place && !place.visible && page.machineFilter && !page.machineFilter.everything) {
                 page.machineFilter.everything = true
                 // Hidden for a reason of its own: the chip stays
@@ -451,9 +456,9 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
                     page.machineFilter.everything = false
             }
             if (!target)
-                target = switchedOff ? switchedOff : findItem(container, function (item) {
-                    return item.visible && named(item)
-                })
+                target = switchedOff ? switchedOff
+                                     : findItem(container, function (item) { return item.visible && called(item) }) ||
+                                       findItem(container, function (item) { return item.visible && named(item) })
             // A setting its page hides with the current values ("Use kg for weight" shows only
             // with miles on) - the whole section was lit instead. Back to the results, the
             // sections opened on the way closed again

@@ -9,7 +9,8 @@ A switch that no branch reads by its key (it belongs to another tile) is shown f
 In src/settings.qml a setting names its kinds itself (machines: "bike rower"). A misspelt kind would hide the setting for
 everyone, one in a section without MachineRows would never be hidden, and MachineRows writes over a "visible" of the
 setting ("property bool wanted" is for that), so these are checked too. The sections SharedSettings takes its
-settings from (homes: [...]) hide as a whole: there the kinds say who else the setting is for, all four may be named.
+settings from (homes: [...]) hide as a whole: there the kinds say who else the setting is for, all four may be named. A
+section inside them has to name its kinds too, or SharedSettings does not look into it.
 
 Usage: python3 tools/check_machine_tiles.py   (from the repository root)
 """
@@ -66,6 +67,17 @@ def quoted(text):
     return text.split('"')[1::2]
 
 
+def names_kinds(lines, start, indent):
+    """The section whose content starts at this line has machines among its properties above"""
+    for line in reversed(lines[:start - 1]):
+        deep = len(line) - len(line.lstrip())
+        if line.strip() and deep < indent:
+            break
+        if deep == indent and line.strip().startswith("machines:"):
+            return True
+    return False
+
+
 def settings_errors(lines):
     """The kinds the settings name, and the sections that name some without MachineRows"""
     errors, count = [], 0
@@ -84,7 +96,9 @@ def settings_errors(lines):
         elif home is not None and text.startswith("}") and len(line.expandtabs(4)) - len(line.expandtabs(4).lstrip()) < home:
             home = None
         while columns and text.startswith("}") and indent <= columns[-1][0]:
-            _, start, marked, rows = columns.pop()
+            deep, start, marked, rows = columns.pop()
+            if marked and home is not None and deep > home and not names_kinds(lines, start, deep):
+                errors.append("%d: %d settings with machines in a section without machines of its own" % (start, marked))
             if marked and not rows and home is None:
                 errors.append("%d: %d settings with machines, no MachineRows at the end of the section" % (start, marked))
         if text.startswith("accordionContent: ColumnLayout {"):
@@ -95,12 +109,17 @@ def settings_errors(lines):
             count += 1
             if columns:
                 columns[-1][2] += 1
-            for other, below in enumerate(lines[number:], number + 1):
-                deep = len(below) - len(below.lstrip())
-                if below.strip() and deep < indent:
-                    break
-                if deep == indent and below.strip().startswith("visible:"):
-                    errors.append("%d: visible of a setting with machines, use property bool wanted" % other)
+            # the other properties of this setting, above the line and below it
+            for step in (-1, 1):
+                other = number + step
+                while 0 < other <= len(lines):
+                    beside = lines[other - 1]
+                    deep = len(beside) - len(beside.lstrip())
+                    if beside.strip() and deep < indent:
+                        break
+                    if deep == indent and beside.strip().startswith("visible:"):
+                        errors.append("%d: visible of a setting with machines, use property bool wanted" % other)
+                    other += step
         elif text.startswith("machines:") and not lines[number].strip().startswith("machineFilter:"):
             # a section inside a section: MachineRows gives it the filter
             count += 1
