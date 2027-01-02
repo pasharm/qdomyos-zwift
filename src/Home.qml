@@ -2293,11 +2293,14 @@ HomeForm {
             // VoiceOver accessibility support. The search on the heart rate tile is its own button (heartTap): a press
             // action here would make every tile clickable for Android, also the ones that do nothing on a tap
             Accessible.role: largeButton ? Accessible.Button : (writable ? Accessible.Pane : Accessible.StaticText)
-            Accessible.name: name + (largeButton ? "" : (": " + value))
+            // The Resistance tile draws the level against its limit: "Resistance: 8 of 32, target 19"
+            Accessible.name: name + (largeButton ? "" : (": " + [value, window.ui.modern ? levelText(level, true) : ""].filter(Boolean).join(" ")))
             readonly property bool averagesOff: tileAveragesOff(modelData)
             readonly property string shownLine: tileSecondLine(modelData)
             Accessible.description: largeButton ? largeButtonLabel : (shownLine !== "" ? shownLine : (writable ? qsTr("Adjustable. Current value: ") + value : qsTr("Current value: ") + value))
-            Accessible.focusable: true
+            // the Goal tile is read by its button (workoutGoalTap)
+            Accessible.focusable: !workoutGoalTap.enabled
+            Accessible.ignored: workoutGoalTap.enabled
 
 
             SequentialAnimation on rotation {
@@ -2390,13 +2393,14 @@ HomeForm {
                 onClicked: search()
                 Accessible.role: Accessible.Button
                 Accessible.name: name + ": " + value
-                Accessible.focusable: true
-                Accessible.ignored: !enabled
+                Accessible.focusable: !window.modalOpen
+                Accessible.ignored: !enabled || window.modalOpen
                 Accessible.onPressAction: { if (enabled) search() }
             }
 
             // The Goal tile: a tap opens the goal
             MouseArea {
+                id: workoutGoalTap
                 objectName: "workoutGoalTap"
                 width: id1.width - 2 * settings.ui_zoom / 100
                 height: id1.height - 2 * settings.ui_zoom / 100
@@ -2404,8 +2408,8 @@ HomeForm {
                 onClicked: window.openWorkoutGoal()
                 Accessible.role: Accessible.Button
                 Accessible.name: name + ", " + value + " " + secondLine + ". " + qsTr("Edit goal")
-                Accessible.focusable: true
-                Accessible.ignored: !enabled
+                Accessible.focusable: !window.modalOpen
+                Accessible.ignored: !enabled || window.modalOpen
                 Accessible.onPressAction: { if (enabled) window.openWorkoutGoal() }
             }
 
