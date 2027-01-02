@@ -2673,7 +2673,8 @@ HomeForm {
                 readonly property string levelLine: levelText(level, false)
                 readonly property bool gearsBeside: toothed && wide && !tall && drawing !== "chain"
                 readonly property bool beside: gearsBeside || levelBeside
-                readonly property real besideX: beside ? 0.45 * modernCard.width : 0
+                // the drawing ends here: "-" is 12 from it, as "+" from the edge of the card
+                readonly property real besideX: beside ? 0.48 * modernCard.width : 0
                 // AVG and MAX as numbers of their own; the others have a line of text
                 readonly property bool blocks: tall && !largeButton && !id1.averagesOff && id1.shownAverages !== undefined && id1.shownAverages.maximum !== undefined
                 // Hidden AVG and MAX, no chart: the value takes their place and the zone goes to the corner (modernZone). Also
@@ -2694,15 +2695,15 @@ HomeForm {
                                                     - (!modernRelease.visible ? 0 : buttonsBelow ? 36 : wide && !tall ? 8 : 0)
                                                     // two cells high: the bar, "of 32" (or the target) or both under the value
                                                     - (!leveled || !tall ? 0 : levelBar && wide ? 54 : 30)
-                readonly property real valueScale: half ? 1 : wide && tall ? (bare ? 3 : 2.25) : tall ? 2 : wide ? (bare ? 1.75 : 1.28) : bare ? 1.5 : 1
+                readonly property real valueScale: half ? 1 : wide && tall ? (bare ? 3 : 2.25) : tall ? 2 : beside ? 1.09 : wide ? (bare ? 1.75 : 1.28) : bare ? 1.5 : 1
                 // one cell high: the bar or "of 32" (or the target) is over the line with AVG and MAX, which goes down for it
                 readonly property bool lowLine: leveled && !tall && (levelBar || line !== "")
                 readonly property real secondY: lowLine ? 102 : narrow && buttonsBelow ? units - 102 : buttonsBelow ? units - 59 : tall ? units - 56 : wide ? 93 : 84
                 readonly property real secondHeight: lowLine ? 16 : narrow && buttonsBelow ? 30 : tall ? 46 : wide ? 24 : 26
                 readonly property real secondScale: tall ? 1.5 : wide && !lowLine ? 1.33 : 1
-                // the circles of - and +, and their centre
+                // the circles of - and +, and their centre. Beside a drawing they and the value have half of the card: smaller
                 readonly property real circle: modernTile.charted ? (modernChart.item ? modernChart.item.circle : 32)
-                                                                  : tall ? 48 : wide ? 44 : 32
+                                                                  : tall ? 48 : beside ? 38 : wide ? 44 : 32
                 readonly property real circleY: buttonsBelow ? units - 36
                     : modernTile.charted && modernChart.item ? modernChart.item.circleY : wide && !tall ? 59 : valueY + valueHeight / 2
                 // A preset button: its type, name and icon, its fill and ink (tilePresetType() and the
@@ -2895,7 +2896,7 @@ HomeForm {
                     x: modernTile.beside ? 16 * modernTile.zoom : (modernCard.width - width) / 2
                     y: (modernTile.beside ? 33 : modernTile.secondY) * modernTile.zoom
                     // as the second line, which it replaces: in the edit mode between the button of the options and the handle
-                    width: modernTile.beside ? modernTile.besideX - 20 * modernTile.zoom
+                    width: modernTile.beside ? modernTile.besideX - 16 * modernTile.zoom
                            : modernTile.buttonsBelow && modernTile.wide ? modernTile.betweenWidth
                            : modernCard.width - (editMode ? 2 * 38 * modernTile.badgeScale : 16 * modernTile.zoom)
                     height: (modernTile.beside ? 84 : modernTile.secondHeight) * modernTile.zoom
@@ -2918,7 +2919,7 @@ HomeForm {
                                                : modernTile.tall ? modernTile.valueY + modernTile.valueHeight + 4 : 85) * modernTile.zoom
                     // in the edit mode between the button of the options and the handle, as the second line
                     width: modernTile.levelLarge ? modernCard.width - 32 * modernTile.zoom
-                           : modernTile.levelBeside ? modernTile.besideX - 24 * modernTile.zoom
+                           : modernTile.levelBeside ? modernTile.besideX - 16 * modernTile.zoom
                            : modernCard.width - (editMode && !modernTile.tall ? 2 * 38 * modernTile.badgeScale
                                                  : (modernTile.wide ? 2 * 62 : 24) * modernTile.zoom)
                     // 2x2: down to the circles of - and +, and AVG with MAX

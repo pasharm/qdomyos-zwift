@@ -32,8 +32,9 @@ Item {
         // none at 0, at least one over it
         readonly property int filled: resistanceLevel.share > 0 ? Math.max(1, Math.round(resistanceLevel.share * count)) : 0
         readonly property int aimed: Math.max(1, Math.round(resistanceLevel.aim * count))
-        readonly property real step: width / Math.max(1, count)
-        readonly property real gap: Math.min(3 * resistanceLevel.zoom, step * 0.3)
+        readonly property real gap: Math.min(3 * resistanceLevel.zoom, width / Math.max(1, count) * 0.3)
+        // no gap after the last one: it ends where the drawing does
+        readonly property real step: (width + gap) / Math.max(1, count)
         // the mark of the target has room over the last step
         readonly property real highest: height - 9 * resistanceLevel.zoom
         Repeater {
