@@ -101,6 +101,8 @@ TEST(TargetHintTile, TheTextFitsTheValueOfEverySecond) {
         const QVariantMap hint = homeform::targetHintMap(state, line, tracker.farOff(), missing, w, QStringLiteral("150 W"));
         const QString spoken = hint.value(QStringLiteral("spoken")).toString();
         EXPECT_EQ(line == State::On, hint.value(QStringLiteral("state")).toString() == QStringLiteral("on")) << value;
+        // the colour of the text goes by it, not by the line (targetTextInk)
+        EXPECT_EQ(state != State::On, hint.contains(QStringLiteral("far"))) << value;
         held += line == State::On && state != State::On;
         if (state == State::Low) {
             more++;
