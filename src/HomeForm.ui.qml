@@ -168,10 +168,10 @@ Page {
                         // No device yet: a tap searches right away instead of waiting for the next search
                         // (with a device connected bluetoothSearchNow() does nothing). With a device connected the tap
                         // looks for the chosen heart rate sensor again (reconnectHeartRateBelt() waits for the device),
-                        // with none chosen for one to offer
+                        // with none chosen for one to offer. In Gym mode with no device it opens the choice of the trainer
                         MouseArea {
                             anchors.fill: parent
-                            onClicked: { rootItem.bluetoothSearchNow(); rootItem.reconnectHeartRateBelt(); }
+                            onClicked: window.bluetoothIconTapped()
 
                             // VoiceOver/TalkBack: a button that searches. The state is in the name: TalkBack (Qt 5.15)
                             // reads no description when the name is set
@@ -184,7 +184,7 @@ Page {
                             Accessible.description: window.equipmentConnected ? qsTranslate("HomeForm.ui", "Device connected")
                                                                               : qsTranslate("HomeForm.ui", "Device not connected")
                             Accessible.focusable: true
-                            Accessible.onPressAction: { rootItem.bluetoothSearchNow(); rootItem.reconnectHeartRateBelt(); }
+                            Accessible.onPressAction: window.bluetoothIconTapped()
                         }
                     }
                 }
@@ -376,10 +376,10 @@ Page {
                         // No device yet: a tap searches right away instead of waiting for the next search
                         // (with a device connected bluetoothSearchNow() does nothing). With a device connected the tap
                         // looks for the chosen heart rate sensor again (reconnectHeartRateBelt() waits for the device),
-                        // with none chosen for one to offer
+                        // with none chosen for one to offer. In Gym mode with no device it opens the choice of the trainer
                         MouseArea {
                             anchors.fill: parent
-                            onClicked: { rootItem.bluetoothSearchNow(); rootItem.reconnectHeartRateBelt(); }
+                            onClicked: window.bluetoothIconTapped()
 
                             // VoiceOver/TalkBack: a button that searches. The state is in the name: TalkBack (Qt 5.15)
                             // reads no description when the name is set
@@ -395,7 +395,7 @@ Page {
                             Accessible.description: window.equipmentConnected ? qsTranslate("HomeForm.ui", "Device connected")
                                                                               : qsTranslate("HomeForm.ui", "Device not connected")
                             Accessible.focusable: true
-                            Accessible.onPressAction: { rootItem.bluetoothSearchNow(); rootItem.reconnectHeartRateBelt(); }
+                            Accessible.onPressAction: window.bluetoothIconTapped()
                         }
                     }
                     Image {
