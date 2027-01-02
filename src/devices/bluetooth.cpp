@@ -349,8 +349,7 @@ void bluetooth::makeFakeDeviceAtStart() {
     if (device() || !fakeDeviceOn() || fakeDeviceWaitsForDircon())
         return;
 
-    // The usual chain: with a sensor or controller on in the settings and not found yet it makes nothing, and
-    // the fake device comes with a later device found or at the end of the search, as before
+    // The usual chain. The sensors and controllers on in the settings are connected when the search finds them
     searchBesideDevice = true;
     deviceDiscovered(QBluetoothDeviceInfo());
     searchBesideDevice =
@@ -1558,7 +1557,22 @@ void bluetooth::deviceDiscovered(const QBluetoothDeviceInfo &device) {
     const bool accessoriesFound = heartRateBeltFound && ftmsAccessoryFound && cscFound && speedSensorFound && powerSensorFound &&
                                   eliteRizerFound && eliteSterzoSmartFound && fitmetriaFanfitFound && zwiftDeviceFound &&
                                   sramDeviceFound && shimanoDi2DeviceFound && cycplusBC2DeviceFound && thinkriderDeviceFound;
-    const bool searchDevices = accessoriesFound || forceHeartBeltOffForTimeout;
+    const bool fakeDeviceMade = fakeBike || fakeElliptical || fakeRower || fakeTreadmill;
+    const bool searchDevices = accessoriesFound || forceHeartBeltOffForTimeout || fakeDeviceMade;
+    // The fake device needs nothing from the search: makeFakeDeviceAtStart() does not wait for the accessories
+    const bool onlyFakeDevice = !searchDevices && !this->device() && searchBesideDevice &&
+                                (fake_bike || fakedevice_elliptical || fakedevice_rower || fakedevice_treadmill);
+
+    // An accessory found after the fake device was ready. Each time it is found: its name or its services may come later
+    if (fakeDeviceReady && !isConnectedZwiftController(device)) {
+        for (const QBluetoothDeviceInfo &b : qAsConst(devices)) {
+            if (SAME_BLUETOOTH_DEVICE(b, device) && !b.name().isEmpty()) {
+                const QList<QBluetoothDeviceInfo> accessory = {b};
+                connectAccessories(accessory);
+                break;
+            }
+        }
+    }
 
     // The DirCon machine chosen in the settings does not need the rest of the search. The accessories are connected with the
     // machine, from the list of the devices found so far. So while one of them is missing the machine waits for finished(),
@@ -1583,10 +1597,13 @@ void bluetooth::deviceDiscovered(const QBluetoothDeviceInfo &device) {
         }
     }
 
-    if (searchDevices) {
+    if (searchDevices || onlyFakeDevice) {
         const QString effectiveFilterDevice =
             !gymModeSessionDevice.isEmpty() ? gymModeSessionDevice : filterDevice;
-        for (const QBluetoothDeviceInfo &b : qAsConst(devices)) {
+        // a machine found already still waits for its accessories
+        const QList<QBluetoothDeviceInfo> candidates =
+            onlyFakeDevice ? QList<QBluetoothDeviceInfo>{QBluetoothDeviceInfo()} : devices;
+        for (const QBluetoothDeviceInfo &b : candidates) {
 
             bool filter = true;
             if (!effectiveFilterDevice.isEmpty() && !effectiveFilterDevice.startsWith(QStringLiteral("Disabled"))) {
@@ -4396,14 +4413,6 @@ void bluetooth::connectedAndDiscovered() {
     QSettings settings;
     QString heartRateBeltName =
         settings.value(QZSettings::heart_rate_belt_name, QZSettings::default_heart_rate_belt_name).toString();
-    QString ftmsAccessoryName =
-        settings.value(QZSettings::ftms_accessory_name, QZSettings::default_ftms_accessory_name).toString();
-    QString eliteRizerName =
-        settings.value(QZSettings::elite_rizer_name, QZSettings::default_elite_rizer_name).toString();
-    QString eliteSterzoSmartName =
-        settings.value(QZSettings::elite_sterzo_smart_name, QZSettings::default_elite_sterzo_smart_name).toString();
-    bool fitmetriaFanfitEnabled =
-        settings.value(QZSettings::fitmetria_fanfit_enable, QZSettings::default_fitmetria_fanfit_enable).toBool();
 
     // only at the first very connection, setting the user default resistance
     if (device() && firstConnected && device()->deviceType() == BIKE &&
@@ -4458,14 +4467,6 @@ void bluetooth::connectedAndDiscovered() {
             }
         }
 #endif
-        for (const QBluetoothDeviceInfo &b : qAsConst(devices)) {
-            if (((b.name().startsWith(heartRateBeltName))) && !heartRateBelt &&
-                !heartRateBeltName.startsWith(QStringLiteral("Disabled"))) {
-                connectHeartRateBelt(b);
-                break;
-            }
-        }
-
         // the first scan after 15 s: the heart rate of the machine, a watch app or the sensor just connected has
         // come by then
         if (!heartRateSensorScanStartedMs) {
@@ -4473,7 +4474,111 @@ void bluetooth::connectedAndDiscovered() {
             heartRateSensorScanTimer.start(15000);
         }
 
-        for (const QBluetoothDeviceInfo &b : qAsConst(devices)) {
+        connectAccessories(devices);
+        fakeDeviceReady = fakeBike || fakeElliptical || fakeRower || fakeTreadmill;
+    }
+
+#ifdef Q_OS_ANDROID
+    bool android_antbike =
+        settings.value(QZSettings::android_antbike, QZSettings::default_android_antbike).toBool();
+    if (settings.value(QZSettings::ant_cadence, QZSettings::default_ant_cadence).toBool() || android_antbike ||
+        settings.value(QZSettings::ant_heart, QZSettings::default_ant_heart).toBool()) {
+        QAndroidJniObject activity = QAndroidJniObject::callStaticObjectMethod("org/qtproject/qt5/android/QtNative",
+                                                                               "activity", "()Landroid/app/Activity;");
+        KeepAwakeHelper::antObject(true)->callMethod<void>(
+            "antStart", "(Landroid/app/Activity;ZZZZZZII)V", activity.object<jobject>(),
+            settings.value(QZSettings::ant_cadence, QZSettings::default_ant_cadence).toBool(),
+            settings.value(QZSettings::ant_heart, QZSettings::default_ant_heart).toBool(),
+            settings.value(QZSettings::ant_garmin, QZSettings::default_ant_garmin).toBool(),
+            device()->deviceType() == TREADMILL ||
+            device()->deviceType() == ELLIPTICAL,
+            settings.value(QZSettings::android_antbike, QZSettings::default_android_antbike).toBool(),
+            settings.value(QZSettings::technogym_group_cycle, QZSettings::default_technogym_group_cycle).toBool(),
+            settings.value(QZSettings::ant_bike_device_number, QZSettings::default_ant_bike_device_number).toInt(),
+            settings.value(QZSettings::ant_heart_device_number, QZSettings::default_ant_heart_device_number).toInt());
+    }
+
+    if (settings.value(QZSettings::android_notification_v2, QZSettings::default_android_notification_v2).toBool()) {
+        // the context of homeform: the same text as android_notification_apply, translated once
+        //: Android notification: title shown while QZ works in the background.
+        QAndroidJniObject javaNotification =
+            QAndroidJniObject::fromString(QCoreApplication::translate("homeform", "QZ is running"));
+        QAndroidJniObject::callStaticMethod<void>(
+            "org/cagnulen/qdomyoszwift/NotificationClient", "notify", "(Landroid/content/Context;Ljava/lang/String;)V",
+            QtAndroid::androidContext().object(), javaNotification.object<jstring>());
+    }
+#endif
+
+#ifdef Q_OS_ANDROID
+    if (settings.value(QZSettings::peloton_workout_ocr, QZSettings::default_peloton_workout_ocr).toBool() ||
+        settings.value(QZSettings::peloton_bike_ocr, QZSettings::default_peloton_bike_ocr).toBool() ||
+        settings.value(QZSettings::zwift_ocr, QZSettings::default_zwift_ocr).toBool()) {
+        AndroidActivityResultReceiver *a = new AndroidActivityResultReceiver();
+        QAndroidJniObject MediaProjectionManager = QtAndroid::androidActivity().callObjectMethod(
+            "getSystemService", "(Ljava/lang/String;)Ljava/lang/Object;",
+            QAndroidJniObject::fromString("media_projection").object<jstring>());
+        QAndroidJniObject intent =
+            MediaProjectionManager.callObjectMethod("createScreenCaptureIntent", "()Landroid/content/Intent;");
+        QtAndroid::startActivity(intent, 100, a);
+    }
+#endif
+
+#if defined(Q_OS_ANDROID) || defined(Q_OS_IOS)
+    if (settings.value(QZSettings::garmin_companion, QZSettings::default_garmin_companion).toBool()) {
+#ifdef Q_OS_ANDROID
+        QAndroidJniObject::callStaticMethod<void>("org/cagnulen/qdomyoszwift/Garmin", "init",
+                                                  "(Landroid/content/Context;)V", QtAndroid::androidContext().object());
+#else
+#ifndef IO_UNDER_QT
+        if (!h) {
+            h = new lockscreen();
+            h->garminconnect_init();
+        }
+#endif
+#endif
+    }
+#endif
+
+#ifdef Q_OS_IOS
+    // in order to allow to populate the tiles with the IC BIKE auto connect feature
+    if (firstConnected) {
+        QBluetoothDeviceInfo bt;
+        QString b = settings.value(QZSettings::bluetooth_lastdevice_name, QZSettings::default_bluetooth_lastdevice_name)
+                        .toString();
+        bt.setDeviceUuid(QBluetoothUuid(
+            settings.value(QZSettings::bluetooth_lastdevice_address, QZSettings::default_bluetooth_lastdevice_address)
+                .toString()));
+        // set name method doesn't exist
+        emit(deviceConnected(bt));
+    }
+#endif
+
+    firstConnected = false;
+}
+
+void bluetooth::connectAccessories(const QList<QBluetoothDeviceInfo> &found) {
+    QSettings settings;
+    QString heartRateBeltName =
+        settings.value(QZSettings::heart_rate_belt_name, QZSettings::default_heart_rate_belt_name).toString();
+    QString ftmsAccessoryName =
+        settings.value(QZSettings::ftms_accessory_name, QZSettings::default_ftms_accessory_name).toString();
+    QString eliteRizerName =
+        settings.value(QZSettings::elite_rizer_name, QZSettings::default_elite_rizer_name).toString();
+    QString eliteSterzoSmartName =
+        settings.value(QZSettings::elite_sterzo_smart_name, QZSettings::default_elite_sterzo_smart_name).toString();
+    bool fitmetriaFanfitEnabled =
+        settings.value(QZSettings::fitmetria_fanfit_enable, QZSettings::default_fitmetria_fanfit_enable).toBool();
+
+    if (this->device() != nullptr) {
+        for (const QBluetoothDeviceInfo &b : found) {
+            if (((b.name().startsWith(heartRateBeltName))) && !heartRateBelt &&
+                !heartRateBeltName.startsWith(QStringLiteral("Disabled"))) {
+                connectHeartRateBelt(b);
+                break;
+            }
+        }
+
+        for (const QBluetoothDeviceInfo &b : found) {
             if (((b.name().startsWith(ftmsAccessoryName))) && !ftmsAccessory &&
                 !ftmsAccessoryName.startsWith(QStringLiteral("Disabled")) &&
                 !settings.value(QZSettings::ss2k_peloton, QZSettings::default_ss2k_peloton).toBool()) {
@@ -4502,7 +4607,7 @@ void bluetooth::connectedAndDiscovered() {
         }
 
         if (fitmetriaFanfitEnabled) {
-            for (const QBluetoothDeviceInfo &b : qAsConst(devices)) {
+            for (const QBluetoothDeviceInfo &b : found) {
                 if (((b.name().startsWith("FITFAN-"))) && !fitmetria_fanfit_isconnected(b)) {
                     fitmetria_fanfit *f = new fitmetria_fanfit(this->device());
 
@@ -4537,13 +4642,13 @@ void bluetooth::connectedAndDiscovered() {
             }
         }
 
-        for (const QBluetoothDeviceInfo &b : qAsConst(devices)) {
+        for (const QBluetoothDeviceInfo &b : found) {
             if (cadenceSensorMissing() && isChosenCadenceSensor(b)) {
                 connectCadenceSensor(b);
                 break;
             }
         }
-        for (const QBluetoothDeviceInfo &b : qAsConst(devices)) {
+        for (const QBluetoothDeviceInfo &b : found) {
             if (powerSensorMissing() && isChosenPowerSensor(b)) {
                 connectPowerSensor(b);
                 break;
@@ -4551,7 +4656,7 @@ void bluetooth::connectedAndDiscovered() {
         }
     }
 
-    for (const QBluetoothDeviceInfo &b : qAsConst(devices)) {
+    for (const QBluetoothDeviceInfo &b : found) {
         if (((b.name().startsWith(eliteRizerName))) && !eliteRizer &&
             !eliteRizerName.startsWith(QStringLiteral("Disabled"))) {
             settings.setValue(QZSettings::elite_rizer_lastdevice_name, b.name());
@@ -4573,7 +4678,7 @@ void bluetooth::connectedAndDiscovered() {
         }
     }
 
-    for (const QBluetoothDeviceInfo &b : qAsConst(devices)) {
+    for (const QBluetoothDeviceInfo &b : found) {
         if (((b.name().startsWith(eliteSterzoSmartName))) && !eliteSterzoSmart &&
             !eliteSterzoSmartName.startsWith(QStringLiteral("Disabled")) && this->device() &&
             this->device()->deviceType() == BIKE) {
@@ -4596,7 +4701,7 @@ void bluetooth::connectedAndDiscovered() {
     }
 
     if(settings.value(QZSettings::sram_axs_controller, QZSettings::default_sram_axs_controller).toBool()) {
-        for (const QBluetoothDeviceInfo &b : qAsConst(devices)) {
+        for (const QBluetoothDeviceInfo &b : found) {
             if (((b.name().toUpper().startsWith("SRAM "))) && !sramAXSController && this->device() &&
                     this->device()->deviceType() == BIKE) {
 
@@ -4615,7 +4720,7 @@ void bluetooth::connectedAndDiscovered() {
     }
 
     if(settings.value(QZSettings::shimano_di2_controller, QZSettings::default_shimano_di2_controller).toBool()) {
-        for (const QBluetoothDeviceInfo &b : qAsConst(devices)) {
+        for (const QBluetoothDeviceInfo &b : found) {
             if (shimanodi2controller::isDi2(b) && !shimanoDi2Controller && this->device() &&
                     this->device()->deviceType() == BIKE) {
 
@@ -4638,7 +4743,7 @@ void bluetooth::connectedAndDiscovered() {
         bool zwiftplay_swap = settings.value(QZSettings::zwiftplay_swap, QZSettings::default_zwiftplay_swap).toBool();
         const bool zwiftRightOnly = settings.value(QZSettings::zwift_right_controller_only, QZSettings::default_zwift_right_controller_only).toBool();
 
-        for (const QBluetoothDeviceInfo &b : qAsConst(devices)) {
+        for (const QBluetoothDeviceInfo &b : found) {
             if (!b.name().toUpper().startsWith("ZWIFT CLICK"))
                 continue;
 
@@ -4746,7 +4851,7 @@ void bluetooth::connectedAndDiscovered() {
     }
 
     if(settings.value(QZSettings::thinkrider_controller, QZSettings::default_thinkrider_controller).toBool()) {
-        for (const QBluetoothDeviceInfo &b : qAsConst(devices)) {
+        for (const QBluetoothDeviceInfo &b : found) {
             if (((b.name().toUpper().startsWith("THINK VS")) || (b.name().toUpper().startsWith("THINKRIDER"))) && !thinkriderController && this->device() &&
                     this->device()->deviceType() == BIKE) {
 
@@ -4764,7 +4869,7 @@ void bluetooth::connectedAndDiscovered() {
     }
 
     if(settings.value(QZSettings::cycplus_bc2_controller, QZSettings::default_cycplus_bc2_controller).toBool()) {
-        for (const QBluetoothDeviceInfo &b : qAsConst(devices)) {
+        for (const QBluetoothDeviceInfo &b : found) {
             if ((b.name().toUpper().contains("BC2") ||
                     deviceHasService(b, QBluetoothUuid(QStringLiteral("6e400001-b5a3-f393-e0a9-e50e24dcca9e")))) &&
                     !cycplusBC2Controller && this->device() &&
@@ -4784,7 +4889,7 @@ void bluetooth::connectedAndDiscovered() {
     }
 
     if(settings.value(QZSettings::zwift_play, QZSettings::default_zwift_play).toBool()) {
-        for (const QBluetoothDeviceInfo &b : qAsConst(devices)) {
+        for (const QBluetoothDeviceInfo &b : found) {
             if (((b.name().toUpper().startsWith("SQUARE"))) && !eliteSquareController && this->device() &&
                 this->device()->deviceType() == BIKE) {
 
@@ -4804,7 +4909,7 @@ void bluetooth::connectedAndDiscovered() {
 
     if(settings.value(QZSettings::zwift_play, QZSettings::default_zwift_play).toBool()) {
         bool zwiftplay_swap = settings.value(QZSettings::zwiftplay_swap, QZSettings::default_zwiftplay_swap).toBool();
-        for (const QBluetoothDeviceInfo &b : qAsConst(devices)) {
+        for (const QBluetoothDeviceInfo &b : found) {
             if ((((b.name().toUpper().startsWith("ZWIFT PLAY"))) || b.name().toUpper().startsWith("ZWIFT RIDE") || b.name().toUpper().startsWith("ZWIFT SF2")) && zwiftPlayDevice.size() < 2 && this->device() &&
                     this->device()->deviceType() == BIKE) {
 
@@ -4898,82 +5003,6 @@ void bluetooth::connectedAndDiscovered() {
             }
         }
     }
-#ifdef Q_OS_ANDROID
-    bool android_antbike =
-        settings.value(QZSettings::android_antbike, QZSettings::default_android_antbike).toBool();
-    if (settings.value(QZSettings::ant_cadence, QZSettings::default_ant_cadence).toBool() || android_antbike ||
-        settings.value(QZSettings::ant_heart, QZSettings::default_ant_heart).toBool()) {
-        QAndroidJniObject activity = QAndroidJniObject::callStaticObjectMethod("org/qtproject/qt5/android/QtNative",
-                                                                               "activity", "()Landroid/app/Activity;");
-        KeepAwakeHelper::antObject(true)->callMethod<void>(
-            "antStart", "(Landroid/app/Activity;ZZZZZZII)V", activity.object<jobject>(),
-            settings.value(QZSettings::ant_cadence, QZSettings::default_ant_cadence).toBool(),
-            settings.value(QZSettings::ant_heart, QZSettings::default_ant_heart).toBool(),
-            settings.value(QZSettings::ant_garmin, QZSettings::default_ant_garmin).toBool(),
-            device()->deviceType() == TREADMILL ||
-            device()->deviceType() == ELLIPTICAL,
-            settings.value(QZSettings::android_antbike, QZSettings::default_android_antbike).toBool(),
-            settings.value(QZSettings::technogym_group_cycle, QZSettings::default_technogym_group_cycle).toBool(),
-            settings.value(QZSettings::ant_bike_device_number, QZSettings::default_ant_bike_device_number).toInt(),
-            settings.value(QZSettings::ant_heart_device_number, QZSettings::default_ant_heart_device_number).toInt());
-    }
-
-    if (settings.value(QZSettings::android_notification_v2, QZSettings::default_android_notification_v2).toBool()) {
-        // the context of homeform: the same text as android_notification_apply, translated once
-        //: Android notification: title shown while QZ works in the background.
-        QAndroidJniObject javaNotification =
-            QAndroidJniObject::fromString(QCoreApplication::translate("homeform", "QZ is running"));
-        QAndroidJniObject::callStaticMethod<void>(
-            "org/cagnulen/qdomyoszwift/NotificationClient", "notify", "(Landroid/content/Context;Ljava/lang/String;)V",
-            QtAndroid::androidContext().object(), javaNotification.object<jstring>());
-    }
-#endif
-
-#ifdef Q_OS_ANDROID
-    if (settings.value(QZSettings::peloton_workout_ocr, QZSettings::default_peloton_workout_ocr).toBool() ||
-        settings.value(QZSettings::peloton_bike_ocr, QZSettings::default_peloton_bike_ocr).toBool() ||
-        settings.value(QZSettings::zwift_ocr, QZSettings::default_zwift_ocr).toBool()) {
-        AndroidActivityResultReceiver *a = new AndroidActivityResultReceiver();
-        QAndroidJniObject MediaProjectionManager = QtAndroid::androidActivity().callObjectMethod(
-            "getSystemService", "(Ljava/lang/String;)Ljava/lang/Object;",
-            QAndroidJniObject::fromString("media_projection").object<jstring>());
-        QAndroidJniObject intent =
-            MediaProjectionManager.callObjectMethod("createScreenCaptureIntent", "()Landroid/content/Intent;");
-        QtAndroid::startActivity(intent, 100, a);
-    }
-#endif
-
-#if defined(Q_OS_ANDROID) || defined(Q_OS_IOS)
-    if (settings.value(QZSettings::garmin_companion, QZSettings::default_garmin_companion).toBool()) {
-#ifdef Q_OS_ANDROID
-        QAndroidJniObject::callStaticMethod<void>("org/cagnulen/qdomyoszwift/Garmin", "init",
-                                                  "(Landroid/content/Context;)V", QtAndroid::androidContext().object());
-#else
-#ifndef IO_UNDER_QT
-        if (!h) {
-            h = new lockscreen();
-            h->garminconnect_init();
-        }
-#endif
-#endif
-    }
-#endif
-
-#ifdef Q_OS_IOS
-    // in order to allow to populate the tiles with the IC BIKE auto connect feature
-    if (firstConnected) {
-        QBluetoothDeviceInfo bt;
-        QString b = settings.value(QZSettings::bluetooth_lastdevice_name, QZSettings::default_bluetooth_lastdevice_name)
-                        .toString();
-        bt.setDeviceUuid(QBluetoothUuid(
-            settings.value(QZSettings::bluetooth_lastdevice_address, QZSettings::default_bluetooth_lastdevice_address)
-                .toString()));
-        // set name method doesn't exist
-        emit(deviceConnected(bt));
-    }
-#endif
-
-    firstConnected = false;
 }
 
 void bluetooth::handleControllerGearChange(bool increase, bool allowMyWhooshOverride) {
@@ -5676,6 +5705,7 @@ void bluetooth::restart() {
     // the trainer is gone: the search still running may connect the next one
     deviceListScan = false;
     searchBesideDevice = false;
+    fakeDeviceReady = false;
 
     if (settings.value(QZSettings::bluetooth_no_reconnection, QZSettings::default_bluetooth_no_reconnection).toBool()) {
         exit(EXIT_SUCCESS);
@@ -6829,6 +6859,16 @@ void bluetooth::inclinationChanged(double grade, double inclination) {
     Q_UNUSED(grade);
     Q_UNUSED(inclination);
     stateFileUpdate();
+}
+
+bool bluetooth::isConnectedZwiftController(const QBluetoothDeviceInfo &device) const {
+    if (zwiftClickRemote && SAME_BLUETOOTH_DEVICE(device, zwiftClickRemote->bluetoothDevice))
+        return true;
+    for (const zwiftclickremote *remote : zwiftPlayDevice) {
+        if (SAME_BLUETOOTH_DEVICE(device, remote->bluetoothDevice))
+            return true;
+    }
+    return false;
 }
 
 bool bluetooth::fitmetria_fanfit_isconnected(const QBluetoothDeviceInfo &device) {
