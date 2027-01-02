@@ -2603,6 +2603,15 @@ QZ ayarları güncellensin mi?</translation>
         <translation>Maks. hız</translation>
     </message>
     <message>
+        <source>Min Cadence</source>
+        <translation>Min. kadans</translation>
+    </message>
+    <message>
+        <source>Wait for Lap</source>
+        <extracomment>Workout editor, a checkbox of an interval: it lasts until the Lap button is pressed.</extracomment>
+        <translation>Turu bekle</translation>
+    </message>
+    <message>
         <source>Max Resistance</source>
         <translation>Maks. direnç</translation>
     </message>

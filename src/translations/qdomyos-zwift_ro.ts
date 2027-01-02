@@ -2573,6 +2573,15 @@ Actualizezi setările QZ?</translation>
         <translation>Viteză maximă</translation>
     </message>
     <message>
+        <source>Min Cadence</source>
+        <translation>Cadență minimă</translation>
+    </message>
+    <message>
+        <source>Wait for Lap</source>
+        <extracomment>Workout editor, a checkbox of an interval: it lasts until the Lap button is pressed.</extracomment>
+        <translation>Așteaptă turul</translation>
+    </message>
+    <message>
         <source>Max Resistance</source>
         <translation>Rezistență maximă</translation>
     </message>

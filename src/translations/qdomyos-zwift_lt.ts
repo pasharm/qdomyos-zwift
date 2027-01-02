@@ -2591,6 +2591,15 @@ Ar norite atnaujinti QZ nustatymus?</translation>
         <translation>Maks. greitis</translation>
     </message>
     <message>
+        <source>Min Cadence</source>
+        <translation>Min. kadencija</translation>
+    </message>
+    <message>
+        <source>Wait for Lap</source>
+        <extracomment>Workout editor, a checkbox of an interval: it lasts until the Lap button is pressed.</extracomment>
+        <translation>Laukti rato</translation>
+    </message>
+    <message>
         <source>Max Incline</source>
         <translation>Maks. nuolydis</translation>
     </message>

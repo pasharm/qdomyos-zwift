@@ -2591,6 +2591,15 @@ Ali želite posodobiti nastavitve QZ?</translation>
         <translation>Najv. hitrost</translation>
     </message>
     <message>
+        <source>Min Cadence</source>
+        <translation>Najm. kadenca</translation>
+    </message>
+    <message>
+        <source>Wait for Lap</source>
+        <extracomment>Workout editor, a checkbox of an interval: it lasts until the Lap button is pressed.</extracomment>
+        <translation>Čakaj na krog</translation>
+    </message>
+    <message>
         <source>Max Incline</source>
         <translation>Najv. naklon</translation>
     </message>

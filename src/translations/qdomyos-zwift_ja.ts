@@ -2611,6 +2611,15 @@ QZの設定を更新しますか?</translation>
         <translation>最高速度</translation>
     </message>
     <message>
+        <source>Min Cadence</source>
+        <translation>最低ケイデンス</translation>
+    </message>
+    <message>
+        <source>Wait for Lap</source>
+        <extracomment>Workout editor, a checkbox of an interval: it lasts until the Lap button is pressed.</extracomment>
+        <translation>ラップを待つ</translation>
+    </message>
+    <message>
         <source>Max Incline</source>
         <translation>最大傾斜</translation>
     </message>

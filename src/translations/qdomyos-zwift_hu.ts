@@ -2587,6 +2587,15 @@ Szeretné frissíteni a QZ beállításait?</translation>
         <translation>Max. sebesség</translation>
     </message>
     <message>
+        <source>Min Cadence</source>
+        <translation>Min. kadencia</translation>
+    </message>
+    <message>
+        <source>Wait for Lap</source>
+        <extracomment>Workout editor, a checkbox of an interval: it lasts until the Lap button is pressed.</extracomment>
+        <translation>Várakozás körre</translation>
+    </message>
+    <message>
         <source>Max Resistance</source>
         <translation>Max. ellenállás</translation>
     </message>
