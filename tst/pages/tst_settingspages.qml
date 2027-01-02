@@ -891,9 +891,23 @@ Item {
             compare(shownRows(page, label).length, 0)
             verify(rows.visible)
             verify(rows.hiddenCount > 0)
+            // The button at the lower edge of the page, as a user meets it at the end of a section
+            var flick = page.contentItem
+            function top(item) { return item.mapToItem(flick, 0, 0).y }
+            flick.contentY += top(rows) + rows.height - flick.height
+            wait(50)
+            var was = flick.contentY
             tap(page, rows.children[0])
             verify(rows.shown)
             compare(shownRows(page, label).length, 1)
+            // Under the button, and the page goes up for them; the button is still on it
+            var first = rows.moved[0].item
+            tryVerify(function () { return flick.contentY > was && top(first) + first.height < flick.height / 2 }, 2000, "in sight")
+            wait(300)
+            verify(top(rows) > 0 && top(first) > top(rows), "the button over them")
+            rows.moved.forEach(function (entry) {
+                verify(!entry.item.visible || top(entry.item) > top(rows), "under the button: " + (entry.item.text || entry.item))
+            })
             compare(page.machineFilter.current, "bike", "the chip stays")
             if (data.modern) {
                 // The dashed frames say whose the settings are; the other ones have none
@@ -906,10 +920,12 @@ Item {
             }
             tap(page, rows.children[0])
             compare(shownRows(page, label).length, 0)
+            tryVerify(function () { return top(rows) >= 0 && top(rows) + rows.height <= flick.height }, 2000, "put away: the button is on the page")
             // The button at the end of the page is for the sections and for the settings in them
             tap(page, othersButton(page))
             compare(shownRows(page, label).length, 1)
             verify(!rows.visible, "one button at a time")
+            tryVerify(function () { return top(first) < top(shownRows(page, "Resistance max.:")[0]) }, 2000, "in its own place")
             tapChip(page, "treadmill")
             compare(shownRows(page, label).length, 1)
             compareValues(values(page), before, "the settings")
