@@ -62,7 +62,7 @@ Item {
                 width: parent.width
                 y: (panel.labelBase + panel.numberSize) * panel.zoom - baselineOffset
                 text: column.highest ? panel.averages.maximum : panel.averages.average
-                color: window.ui.textMain
+                color: !column.highest && panel.averages.averageInk || window.ui.textMain
                 font.pixelSize: panel.numberSize * panel.zoom
                 font.bold: true
                 fontSizeMode: Text.HorizontalFit

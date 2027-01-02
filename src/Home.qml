@@ -2334,6 +2334,7 @@ HomeForm {
             readonly property var shownAverages: !hinted ? modelData.averages : {
                 averageLabel: modelData.targetHint.averageLabel, average: modelData.targetHint.average,
                 maximumLabel: modelData.targetHint.maximumLabel, maximum: modelData.targetHint.maximum,
+                averageInk: window.ui.targetTextInk(modelData.targetHint),
                 zone: modelData.averages.zone || ""
             }
             readonly property bool averagesOff: !hinted && tileAveragesOff(modelData)
@@ -2823,7 +2824,7 @@ HomeForm {
                           // a wide bar has room for its limit, or the target
                           : modernTile.levelBar && modernTile.wide && !modernTile.tall ? [modernTile.levelLine, modernTile.line].filter(Boolean).join(" · ")
                           : modernTile.line
-                    color: window.ui.textMuted
+                    color: id1.hinted && window.ui.targetTextInk(modelData.targetHint) || window.ui.textMuted
                     horizontalAlignment: Text.AlignHCenter
                     verticalAlignment: Text.AlignVCenter
                     font.pointSize: settings.theme_tile_secondline_textsize * modernTile.secondScale * modernTile.zoom
