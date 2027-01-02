@@ -149,6 +149,8 @@ TEST(TileAveragesTest, ChangesOneTile) {
     // the last one shown again: the setting is as if it was never set
     EXPECT_EQ(QString(), hiddenWith("watt", "watt", true));
     EXPECT_EQ(QString(), hiddenWith("", "watt", true));
+    // not null: Settings of QML takes the default instead of a null one (tile_targets)
+    EXPECT_FALSE(hiddenWith("watt", "watt", true).isNull());
     // a tile this version does not know stays, the empty and the double entries go
     EXPECT_EQ(QStringLiteral("tomorrow,heart"), hiddenWith("tomorrow,,Watt, heart,watt", "watt", true));
 }
