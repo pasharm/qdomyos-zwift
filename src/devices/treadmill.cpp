@@ -1201,6 +1201,8 @@ void treadmill::changePower(int32_t power) {
     const double tolerance = 3; // acceptable error in watts to stop the search
     const int maxIterations = 300; // maximum number of iterations to prevent infinite loops
     int i = 0;
+    double nearestSpeed = 0.1;
+    double nearestError = -1;
 
     for (i = 1; i < maxIterations; i++) {
         double midSpeed = ((double)i / 10.0);
@@ -1215,6 +1217,23 @@ void treadmill::changePower(int32_t power) {
             changeSpeed(midSpeed);
             return;
         }
+        if (nearestError < 0 || std::abs(calculatedWatts - power) < nearestError) {
+            nearestError = std::abs(calculatedWatts - power);
+            nearestSpeed = midSpeed;
+        }
+    }
+
+    // A steep incline alone may take more watts than the target: the slowest speed is the nearest one then, not the
+    // middle of the range (15 km/h)
+    if (power < wattsCalc(weightKg, 0.1, currentInclination().value())) {
+        changeSpeed(0.1);
+        return;
+    }
+
+    // For a heavy runner 0.1 km/h is more watts than the tolerance, and the target may be between two speeds
+    if (!ergTable && power < wattsCalc(weightKg, (maxIterations - 1) / 10.0, currentInclination().value())) {
+        changeSpeed(nearestSpeed);
+        return;
     }
 
     if(ergTable && i == maxIterations) {

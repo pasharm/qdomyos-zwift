@@ -52,6 +52,8 @@ TEST_F(TreadmillTargetPowerTest, TheSpeedGrowsWithTheTarget) {
                 // the search takes the first speed within 3 W
                 EXPECT_GE(speed, before - 0.1) << kg << " kg, " << inclination << "%, " << watts << " W";
                 EXPECT_LE(speed, before + 1.6) << kg << " kg, " << inclination << "%, " << watts << " W";
+                // whole steps of the belt: a speed it cannot show would be sent again and again
+                EXPECT_NEAR(qRound(speed * 10), speed * 10, 1e-6) << kg << " kg, " << inclination << "%, " << watts << " W";
                 before = speed;
             }
         }
