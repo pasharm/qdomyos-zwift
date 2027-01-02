@@ -2962,12 +2962,24 @@ Do you want to update QZ settings?</source>
         <translation>漸變單位</translation>
     </message>
     <message>
-        <source>Ramp From</source>
-        <translation>漸變起點</translation>
+        <source>{name}, from</source>
+        <extracomment>Workout editor, caption of the first of two fields: the target (&quot;Speed&quot;, &quot;Incline&quot;...) changes from this value to another one during the interval. The second field is &quot;to&quot;.</extracomment>
+        <translation>{name}（起點）</translation>
     </message>
     <message>
-        <source>Ramp To</source>
-        <translation>漸變終點</translation>
+        <source>to</source>
+        <extracomment>Workout editor, caption of the second of two fields, after &quot;Speed, from&quot;: the value at the end of the interval. A unit follows: &quot;to (km/h)&quot;.</extracomment>
+        <translation>終點</translation>
+    </message>
+    <message>
+        <source>change gradually</source>
+        <extracomment>Workout editor, tooltip of a button next to a target, after its name: &quot;Speed: change gradually&quot; (from one value to another during the interval).</extracomment>
+        <translation>逐漸變化</translation>
+    </message>
+    <message>
+        <source>Needs a duration: the value changes over time</source>
+        <extracomment>Workout editor, shown under a target after a tap on its button &quot;change gradually&quot; in an interval without a duration (it has a distance or waits for the Lap button). &quot;Duration&quot; is a field of the interval.</extracomment>
+        <translation>需要設定時長：數值隨時間變化</translation>
     </message>
     <message>
         <source>Block repeated {times} times</source>
@@ -6900,6 +6912,14 @@ No: QZ turns on Without Wheel Diameter Protocol (Settings &gt; Bike Options &gt;
     <message>
         <source>Power from Heart Rate Options</source>
         <translation>由心率推算功率選項</translation>
+    </message>
+    <message>
+        <source>Estimate FTMS rower power from heart rate</source>
+        <translation>根據心率估算 FTMS 划船機功率</translation>
+    </message>
+    <message>
+        <source>Optional: replace reported FTMS rowing watts with an estimate from the two heart-rate calibration points below. This is not measured power. Requires a valid heart rate and rowing motion; otherwise estimated power is zero. Native PM5 and selected external power sensors are not overridden. Default is off.</source>
+        <translation>選用：根據下方兩個心率校準點估算功率，取代 FTMS 划船機回報的瓦數。這不是實測功率。需要有效的心率和划船動作，否則估算功率為零。原生 PM5 和已選取的外部功率感測器的功率不會被覆寫。預設關閉。</translation>
     </message>
     <message>
         <source>Session 1 Watt:</source>

@@ -2984,12 +2984,24 @@ Vill du uppdatera QZ-inställningarna?</translation>
         <translation>Rampenhet</translation>
     </message>
     <message>
-        <source>Ramp From</source>
-        <translation>Ramp från</translation>
+        <source>{name}, from</source>
+        <extracomment>Workout editor, caption of the first of two fields: the target (&quot;Speed&quot;, &quot;Incline&quot;...) changes from this value to another one during the interval. The second field is &quot;to&quot;.</extracomment>
+        <translation>{name}, från</translation>
     </message>
     <message>
-        <source>Ramp To</source>
-        <translation>Ramp till</translation>
+        <source>to</source>
+        <extracomment>Workout editor, caption of the second of two fields, after &quot;Speed, from&quot;: the value at the end of the interval. A unit follows: &quot;to (km/h)&quot;.</extracomment>
+        <translation>till</translation>
+    </message>
+    <message>
+        <source>change gradually</source>
+        <extracomment>Workout editor, tooltip of a button next to a target, after its name: &quot;Speed: change gradually&quot; (from one value to another during the interval).</extracomment>
+        <translation>gradvis ändring</translation>
+    </message>
+    <message>
+        <source>Needs a duration: the value changes over time</source>
+        <extracomment>Workout editor, shown under a target after a tap on its button &quot;change gradually&quot; in an interval without a duration (it has a distance or waits for the Lap button). &quot;Duration&quot; is a field of the interval.</extracomment>
+        <translation>Kräver en varaktighet: värdet ändras över tid</translation>
     </message>
     <message>
         <source>Block repeated {times} times</source>
@@ -7047,6 +7059,14 @@ Vill du tillåta att QZ ändrar värdet?
     <message>
         <source>Power from Heart Rate Options</source>
         <translation>Alternativ för effekt från puls</translation>
+    </message>
+    <message>
+        <source>Estimate FTMS rower power from heart rate</source>
+        <translation>Uppskatta FTMS-roddmaskinens effekt utifrån puls</translation>
+    </message>
+    <message>
+        <source>Optional: replace reported FTMS rowing watts with an estimate from the two heart-rate calibration points below. This is not measured power. Requires a valid heart rate and rowing motion; otherwise estimated power is zero. Native PM5 and selected external power sensors are not overridden. Default is off.</source>
+        <translation>Valfritt: ersätter den effekt i watt som FTMS-roddmaskinen rapporterar med en uppskattning utifrån de två pulskalibreringspunkterna nedan. Detta är inte uppmätt effekt. Kräver giltig puls och roddrörelse; annars är den uppskattade effekten noll. Effekt från inbyggda PM5-enheter och valda externa effektgivare skrivs inte över. Av som standard.</translation>
     </message>
     <message>
         <source>Session 1 Watt:</source>

@@ -2561,12 +2561,24 @@ Do you want to update QZ settings?</source>
         <translation>Jedinica rampe</translation>
     </message>
     <message>
-        <source>Ramp From</source>
-        <translation>Rampa od</translation>
+        <source>{name}, from</source>
+        <extracomment>Workout editor, caption of the first of two fields: the target (&quot;Speed&quot;, &quot;Incline&quot;...) changes from this value to another one during the interval. The second field is &quot;to&quot;.</extracomment>
+        <translation>{name}, od</translation>
     </message>
     <message>
-        <source>Ramp To</source>
-        <translation>Rampa do</translation>
+        <source>to</source>
+        <extracomment>Workout editor, caption of the second of two fields, after &quot;Speed, from&quot;: the value at the end of the interval. A unit follows: &quot;to (km/h)&quot;.</extracomment>
+        <translation>do</translation>
+    </message>
+    <message>
+        <source>change gradually</source>
+        <extracomment>Workout editor, tooltip of a button next to a target, after its name: &quot;Speed: change gradually&quot; (from one value to another during the interval).</extracomment>
+        <translation>postupna promjena</translation>
+    </message>
+    <message>
+        <source>Needs a duration: the value changes over time</source>
+        <extracomment>Workout editor, shown under a target after a tap on its button &quot;change gradually&quot; in an interval without a duration (it has a distance or waits for the Lap button). &quot;Duration&quot; is a field of the interval.</extracomment>
+        <translation>Potrebno je trajanje: vrijednost se mijenja s vremenom</translation>
     </message>
     <message>
         <source>Stroke Rate</source>
@@ -6920,6 +6932,14 @@ Ne: QZ uključuje „Bez protokola promjera kotača” (Postavke &gt; Mogućnost
     <message>
         <source>Power from Heart Rate Options</source>
         <translation>Mogućnosti snage iz pulsa</translation>
+    </message>
+    <message>
+        <source>Estimate FTMS rower power from heart rate</source>
+        <translation>Procijeni snagu FTMS veslačkog ergometra iz srčanog ritma</translation>
+    </message>
+    <message>
+        <source>Optional: replace reported FTMS rowing watts with an estimate from the two heart-rate calibration points below. This is not measured power. Requires a valid heart rate and rowing motion; otherwise estimated power is zero. Native PM5 and selected external power sensors are not overridden. Default is off.</source>
+        <translation>Neobavezno: zamjenjuje prijavljenu snagu FTMS veslačkog ergometra procjenom na temelju dviju točaka kalibracije srčanog ritma u nastavku. To nije izmjerena snaga. Potrebni su valjan srčani ritam i pokret veslanja; inače je procijenjena snaga nula. Izvorni PM5 i odabrani vanjski senzori snage ne nadjačavaju se. Zadano je isključeno.</translation>
     </message>
     <message>
         <source>Session 1 Watt:</source>

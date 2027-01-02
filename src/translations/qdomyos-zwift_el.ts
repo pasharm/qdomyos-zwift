@@ -2962,12 +2962,24 @@ Do you want to update QZ settings?</source>
         <translation>Μονάδα κλιμάκωσης</translation>
     </message>
     <message>
-        <source>Ramp From</source>
-        <translation>Κλιμάκωση από</translation>
+        <source>{name}, from</source>
+        <extracomment>Workout editor, caption of the first of two fields: the target (&quot;Speed&quot;, &quot;Incline&quot;...) changes from this value to another one during the interval. The second field is &quot;to&quot;.</extracomment>
+        <translation>{name}, από</translation>
     </message>
     <message>
-        <source>Ramp To</source>
-        <translation>Κλιμάκωση έως</translation>
+        <source>to</source>
+        <extracomment>Workout editor, caption of the second of two fields, after &quot;Speed, from&quot;: the value at the end of the interval. A unit follows: &quot;to (km/h)&quot;.</extracomment>
+        <translation>έως</translation>
+    </message>
+    <message>
+        <source>change gradually</source>
+        <extracomment>Workout editor, tooltip of a button next to a target, after its name: &quot;Speed: change gradually&quot; (from one value to another during the interval).</extracomment>
+        <translation>σταδιακή αλλαγή</translation>
+    </message>
+    <message>
+        <source>Needs a duration: the value changes over time</source>
+        <extracomment>Workout editor, shown under a target after a tap on its button &quot;change gradually&quot; in an interval without a duration (it has a distance or waits for the Lap button). &quot;Duration&quot; is a field of the interval.</extracomment>
+        <translation>Χρειάζεται διάρκεια: η τιμή αλλάζει με τον χρόνο</translation>
     </message>
     <message>
         <source>Block repeated {times} times</source>
@@ -6903,6 +6915,14 @@ No: QZ turns on Without Wheel Diameter Protocol (Settings &gt; Bike Options &gt;
     <message>
         <source>Power from Heart Rate Options</source>
         <translation>Επιλογές ισχύος από καρδιακούς παλμούς</translation>
+    </message>
+    <message>
+        <source>Estimate FTMS rower power from heart rate</source>
+        <translation>Εκτίμηση ισχύος κωπηλατικού FTMS από τον καρδιακό ρυθμό</translation>
+    </message>
+    <message>
+        <source>Optional: replace reported FTMS rowing watts with an estimate from the two heart-rate calibration points below. This is not measured power. Requires a valid heart rate and rowing motion; otherwise estimated power is zero. Native PM5 and selected external power sensors are not overridden. Default is off.</source>
+        <translation>Προαιρετικό: αντικαθιστά τα watt που αναφέρει το κωπηλατικό FTMS με εκτίμηση βάσει των δύο παρακάτω σημείων βαθμονόμησης καρδιακού ρυθμού. Δεν πρόκειται για μετρημένη ισχύ. Απαιτεί έγκυρο καρδιακό ρυθμό και κίνηση κωπηλασίας· διαφορετικά η εκτιμώμενη ισχύς είναι μηδέν. Η ισχύς των εγγενών συσκευών PM5 και των επιλεγμένων εξωτερικών αισθητήρων ισχύος δεν αντικαθίσταται. Απενεργοποιημένο από προεπιλογή.</translation>
     </message>
     <message>
         <source>Session 1 Watt:</source>

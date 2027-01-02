@@ -3000,12 +3000,24 @@ QZ ayarları güncellensin mi?</translation>
         <translation>Rampa birimi</translation>
     </message>
     <message>
-        <source>Ramp From</source>
-        <translation>Rampa başlangıcı</translation>
+        <source>{name}, from</source>
+        <extracomment>Workout editor, caption of the first of two fields: the target (&quot;Speed&quot;, &quot;Incline&quot;...) changes from this value to another one during the interval. The second field is &quot;to&quot;.</extracomment>
+        <translation>{name}, başlangıç</translation>
     </message>
     <message>
-        <source>Ramp To</source>
-        <translation>Rampa bitişi</translation>
+        <source>to</source>
+        <extracomment>Workout editor, caption of the second of two fields, after &quot;Speed, from&quot;: the value at the end of the interval. A unit follows: &quot;to (km/h)&quot;.</extracomment>
+        <translation>bitiş</translation>
+    </message>
+    <message>
+        <source>change gradually</source>
+        <extracomment>Workout editor, tooltip of a button next to a target, after its name: &quot;Speed: change gradually&quot; (from one value to another during the interval).</extracomment>
+        <translation>kademeli değişim</translation>
+    </message>
+    <message>
+        <source>Needs a duration: the value changes over time</source>
+        <extracomment>Workout editor, shown under a target after a tap on its button &quot;change gradually&quot; in an interval without a duration (it has a distance or waits for the Lap button). &quot;Duration&quot; is a field of the interval.</extracomment>
+        <translation>Süre gerekli: değer zamanla değişir</translation>
     </message>
     <message>
         <source>Block repeated {times} times</source>
@@ -7071,6 +7083,14 @@ QZ&apos;nin bu değeri değiştirmesine izin verilsin mi?
     <message>
         <source>Power from Heart Rate Options</source>
         <translation>Nabıza göre güç seçenekleri</translation>
+    </message>
+    <message>
+        <source>Estimate FTMS rower power from heart rate</source>
+        <translation>FTMS kürek cihazının gücünü kalp hızından tahmin et</translation>
+    </message>
+    <message>
+        <source>Optional: replace reported FTMS rowing watts with an estimate from the two heart-rate calibration points below. This is not measured power. Requires a valid heart rate and rowing motion; otherwise estimated power is zero. Native PM5 and selected external power sensors are not overridden. Default is off.</source>
+        <translation>İsteğe bağlı: FTMS kürek cihazının bildirdiği watt değerini aşağıdaki iki kalp hızı kalibrasyon noktasına dayalı bir tahminle değiştirir. Bu, ölçülen güç değildir. Geçerli bir kalp hızı ve kürek çekme hareketi gerekir; aksi halde tahmini güç sıfırdır. Yerel PM5 cihazlarının ve seçili harici güç sensörlerinin değerleri değiştirilmez. Varsayılan olarak kapalıdır.</translation>
     </message>
     <message>
         <source>Session 1 Watt:</source>
