@@ -931,6 +931,24 @@ Item {
             compareValues(values(page), before, "the settings")
         }
 
+        // A finger on the page while it goes up for the settings: the page is the finger's
+        function test_finger_stops_the_scroll_data() { return looks() }
+        function test_finger_stops_the_scroll(data) {
+            start(data, "bike")
+            var page = openSettings()
+            var rows = machineRows(openPath(page, ["Training Program Options"]))
+            var flick = page.contentItem
+            flick.contentY += rows.mapToItem(flick, 0, 0).y + rows.height - flick.height
+            wait(50)
+            var was = flick.contentY
+            rows.children[0].clicked()
+            tryVerify(function () { return flick.contentY > was })
+            flick.movementStarted()
+            var left = flick.contentY
+            wait(300)
+            compare(flick.contentY, left)
+        }
+
         // The search opens a hidden setting too, and back brings the chip back
         function test_search_in_a_section_data() { return looks() }
         function test_search_in_a_section(data) {

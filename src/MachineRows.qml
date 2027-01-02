@@ -124,7 +124,10 @@ Item {
         ignoreUnknownSignals: true
         function onContentHeightChanged() { rows.follow() }
         // A finger on the page takes it over
-        function onMovementStarted() { rows.page = null }
+        function onMovementStarted() {
+            scroll.stop()
+            rows.page = null
+        }
     }
     NumberAnimation {
         id: scroll
