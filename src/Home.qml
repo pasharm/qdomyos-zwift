@@ -2364,7 +2364,9 @@ HomeForm {
             property Item workoutItem: null
             readonly property string workoutSpoken: workoutItem && workoutItem.visible ? workoutItem.spoken : ""
             // TalkBack does not read the description of an element with a name: the target is in the name
-            Accessible.name: name + (largeButton ? "" : (": " + (workoutSpoken !== "" ? workoutSpoken : value))) + (hinted ? ", " + modelData.targetHint.spoken : "")
+            Accessible.name: name + (largeButton ? "" : (": " + (workoutSpoken !== "" ? workoutSpoken
+                                                                   // the level against its limit: "8 of 32, target 19"
+                                                                   : [value, window.ui.modern ? levelText(level, true) : ""].filter(Boolean).join(" ")))) + (hinted ? ", " + modelData.targetHint.spoken : "")
             // Whether the target of the training program is met, in the place of AVG and MAX (the modern look)
             readonly property bool hinted: window.ui.modern && tileRowsOf(modelData) >= 1 && modelData.targetHint.state !== undefined
             // The line around the card: green on target, orange next to it, red far from it. The text below the value
@@ -2379,7 +2381,9 @@ HomeForm {
             readonly property bool averagesOff: !hinted && tileAveragesOff(modelData)
             readonly property string shownLine: hinted ? modelData.targetHint.line : tileSecondLine(modelData)
             Accessible.description: largeButton ? largeButtonLabel : (shownLine !== "" && !hinted ? shownLine : (writable ? qsTr("Adjustable. Current value: ") + value : qsTr("Current value: ") + value))
-            Accessible.focusable: true
+            // the Goal tile is read by its button (workoutGoalTap)
+            Accessible.focusable: !workoutGoalTap.enabled
+            Accessible.ignored: workoutGoalTap.enabled
 
 
             SequentialAnimation on rotation {
@@ -2590,13 +2594,14 @@ HomeForm {
                 onClicked: search()
                 Accessible.role: Accessible.Button
                 Accessible.name: name + ": " + value + (id1.hinted ? ", " + modelData.targetHint.spoken : "")
-                Accessible.focusable: true
-                Accessible.ignored: !enabled
+                Accessible.focusable: !window.modalOpen
+                Accessible.ignored: !enabled || window.modalOpen
                 Accessible.onPressAction: { if (enabled) search() }
             }
 
             // The Goal tile: a tap opens the goal
             MouseArea {
+                id: workoutGoalTap
                 objectName: "workoutGoalTap"
                 width: id1.width - 2 * settings.ui_zoom / 100
                 height: id1.height - 2 * settings.ui_zoom / 100
@@ -2604,8 +2609,8 @@ HomeForm {
                 onClicked: window.openWorkoutGoal()
                 Accessible.role: Accessible.Button
                 Accessible.name: name + ", " + value + " " + secondLine + ". " + qsTr("Edit goal")
-                Accessible.focusable: true
-                Accessible.ignored: !enabled
+                Accessible.focusable: !window.modalOpen
+                Accessible.ignored: !enabled || window.modalOpen
                 Accessible.onPressAction: { if (enabled) window.openWorkoutGoal() }
             }
 

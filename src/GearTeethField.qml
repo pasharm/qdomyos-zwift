@@ -125,7 +125,15 @@ ColumnLayout {
                          parent.height - roomTop - roomBottom)
         x: Math.round(roomLeft + (parent.width - roomLeft - roomRight - width) / 2)
         y: Math.round(roomTop + (parent.height - roomTop - roomBottom - height) / 2)
-        onOpened: body.contentY = 0
+        // iOS: VoiceOver sees only the open card, not the page under it, as the list of UiComboBox
+        onAboutToShow: if (Qt.platform.os === "ios") rootItem.setAccessibilityModalPopup(picker, true)
+        onClosed: if (Qt.platform.os === "ios") rootItem.setAccessibilityModalPopup(picker, false)
+        onOpened: {
+            body.contentY = 0
+            // VoiceOver took the element at the place of the pressed field, in the middle of the grid
+            if (Qt.platform.os === "ios")
+                rootItem.accessibilityFocus(title)
+        }
 
         contentItem: Item {
             Label {
