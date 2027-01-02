@@ -5129,7 +5129,8 @@ QString homeform::tileAveragesHiddenWith(const QString &hidden, const QString &n
     }
     if (!shown)
         entries.append(name);
-    return entries.join(QLatin1Char(','));
+    // not a null string: Settings of QML skips it and would bring the default of tile_targets back
+    return entries.isEmpty() ? QStringLiteral("") : entries.join(QLatin1Char(','));
 }
 
 void homeform::setTileAveragesShown(QObject *tile, bool shown) {
