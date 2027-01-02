@@ -27,7 +27,13 @@ Item {
     Row {
         id: blocks
         anchors.centerIn: parent
-        spacing: 32 * panel.zoom
+        // averages.even, whether the target is met: a tick and "29 W" take turns there. The blocks stay where they are, so
+        // their width is fixed and a longer text gets smaller. The zone needs less room than the two others
+        readonly property bool even: panel.averages !== undefined && panel.averages.even === true
+        readonly property real zoneWidth: panel.entries.length > 2 ? 44 * panel.zoom : 0
+        readonly property real evenWidth: Math.max(1, Math.min(130 * panel.zoom,
+                                                   (panel.width - 1 - zoneWidth - (panel.entries.length - 1) * spacing) / 2))
+        spacing: (even ? 12 : 32) * panel.zoom
         // long numbers with a zone, a narrow tile: all of it gets smaller. A pixel for the rounding of the middle
         scale: Math.min(1, (panel.width - 1) / Math.max(1, width))
         Repeater {
@@ -35,11 +41,16 @@ Item {
             model: panel.entries.length
             Item {
                 readonly property var entry: panel.entries[index] || ["", ""]
-                width: Math.max(labelText.implicitWidth, numberText.implicitWidth)
+                width: !blocks.even ? Math.max(labelText.implicitWidth, numberText.implicitWidth)
+                                    : index === 0 && blocks.zoneWidth > 0 ? blocks.zoneWidth : blocks.evenWidth
                 height: panel.height
                 Text {
                     id: labelText
                     anchors.horizontalCenter: parent.horizontalCenter
+                    width: blocks.even ? parent.width : implicitWidth
+                    horizontalAlignment: Text.AlignHCenter
+                    fontSizeMode: blocks.even ? Text.HorizontalFit : Text.FixedSize
+                    minimumPixelSize: 8
                     y: 0.72 * panel.labelSize * panel.zoom - baselineOffset
                     text: entry[0]
                     color: window.ui.textMuted
@@ -50,6 +61,10 @@ Item {
                 Text {
                     id: numberText
                     anchors.horizontalCenter: parent.horizontalCenter
+                    width: blocks.even ? parent.width : implicitWidth
+                    horizontalAlignment: Text.AlignHCenter
+                    fontSizeMode: blocks.even ? Text.HorizontalFit : Text.FixedSize
+                    minimumPixelSize: 8
                     y: parent.height - baselineOffset
                     text: entry[1]
                     color: entry[2] || window.ui.textMain

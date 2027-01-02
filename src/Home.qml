@@ -2376,7 +2376,7 @@ HomeForm {
             readonly property var shownAverages: !hinted ? modelData.averages : {
                 averageLabel: modelData.targetHint.averageLabel, average: modelData.targetHint.average,
                 maximumLabel: modelData.targetHint.maximumLabel, maximum: modelData.targetHint.maximum,
-                averageInk: window.ui.targetTextInk(modelData.targetHint),
+                averageInk: window.ui.targetTextInk(modelData.targetHint), even: true,
                 zone: modelData.averages.zone || ""
             }
             readonly property bool averagesOff: !hinted && tileAveragesOff(modelData)

@@ -5483,7 +5483,9 @@ void homeform::setTileTargetShown(QObject *tile, bool shown) {
     updateTargetHints();
 }
 
-QVariantMap homeform::targetHintMap(targethint::State state, bool farOff, double missing, const QString &unit, const QString &target) {
+// state: what the texts say; line: the colour around the tile, it stays on target for a few seconds more (targethint::Tracker)
+QVariantMap homeform::targetHintMap(targethint::State state, targethint::State line, bool farOff, double missing, const QString &unit,
+                                    const QString &target) {
     using targethint::State;
     if (state == State::None)
         return QVariantMap();
@@ -5501,7 +5503,7 @@ QVariantMap homeform::targetHintMap(targethint::State state, bool farOff, double
         return hint;
     }
     const bool low = state == State::Low;
-    hint.insert(QStringLiteral("state"), low ? QStringLiteral("low") : QStringLiteral("high"));
+    hint.insert(QStringLiteral("state"), line == State::On ? QStringLiteral("on") : low ? QStringLiteral("low") : QStringLiteral("high"));
     hint.insert(QStringLiteral("far"), farOff);
     //: On a tile: how much is missing to the target of the training program, "29 W more", and how much is too much, "29 W less"
     const QString text = (low ? tr("%1 more") : tr("%1 less")).arg(amount);
@@ -5529,9 +5531,8 @@ void homeform::updateTargetHints() {
         const bool shown = tileAveragesHidden(targets, tileSizeName(tile));
         const Target asked = shown ? target : Target();
         const State now = stateOf(asked, value);
-        // while another state waits the texts stay as they are
-        if (tracker.next(asked, value) == now)
-            tile->setTargetHint(shown, targetHintMap(now, tracker.farOff(), missing(asked, value), unit, text));
+        const State line = tracker.next(asked, value);
+        tile->setTargetHint(shown, targetHintMap(now, line, tracker.farOff(), missing(asked, value), unit, text));
     };
 
     // The unit of the cadence is in the name of its tile: rpm, spm or jpm, as the machine has it. Its tile drops the fraction
@@ -5544,20 +5545,17 @@ void homeform::updateTargetHints() {
     Target heartTarget;
     QString heartText;
     if (row.HRmin > 0 && row.HRmax > 0) {
-        heartTarget = range(row.HRmin, row.HRmax, 3);
+        heartTarget = targethint::pulse(row.HRmin, row.HRmax);
         heartText = bpm.arg(row.HRmin == row.HRmax ? QString::number(row.HRmin)
                                                    : QString::number(row.HRmin) + QLatin1Char('-') + QString::number(row.HRmax));
     } else if (row.zoneHR > 0) {
-        // the limits and the colours of the heart rate tile; the last zone has no upper end
+        // the limits and the colours of the heart rate tile
         const QVariantList zones = chartZones(QStringLiteral("heart"));
         const int zone = qMin<int>(row.zoneHR, zones.size());
         const auto from = [&](int i) { return zones.value(i).toMap().value(QStringLiteral("from")).toDouble(); };
-        heartTarget.low = std::ceil(from(zone - 1));
-        heartTarget.high = zone < zones.size() ? std::ceil(from(zone)) - 1 : 1000;
-        heartTarget.beside = 6;
+        heartTarget = pulseZone(from(zone - 1), zone < zones.size() ? from(zone) : NAN);
         heartText = QStringLiteral("Z%1").arg(zone);
     }
-    heartTarget.farBelow = false;
     show(heart, m_heartTarget, heartTarget, pulse, bpm, heartText);
 
     const bool cadenceRange = row.lower_cadence > 0 && row.upper_cadence > row.lower_cadence;

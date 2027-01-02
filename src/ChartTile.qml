@@ -46,7 +46,7 @@ Item {
     readonly property var averages: !tile ? ({}) : hinted ? ({
                                         averageLabel: tile.targetHint.averageLabel, average: tile.targetHint.average,
                                         maximumLabel: tile.targetHint.maximumLabel, maximum: tile.targetHint.maximum,
-                                        averageInk: window.ui.targetTextInk(tile.targetHint),
+                                        averageInk: window.ui.targetTextInk(tile.targetHint), even: true,
                                         zone: tile.averages.zone })
                                     : averagesShown ? tile.averages : ({ zone: tile.averages.zone })
     readonly property string zone: averages.zone || ""
@@ -99,6 +99,8 @@ Item {
         if (tall || (a.maximum === undefined && !(zone && full && !buttons)))
             return { texts: texts, left: tall ? 12 : left }
         var start = Math.max(edge, under ? 8 : 12)
+        // whether the target is met: all of the room, or the curve would move with every text
+        function keep(room) { if (a.even) left = Math.max(left, start + room + 8) }
         if (full && !buttons) {
             // a label and its number under it, the zone of the heart rate above them
             var top = modern ? 38 : 8, first = top + (zone ? 19 : 10), step = zone ? 24.5 : 32
@@ -110,6 +112,7 @@ Item {
             put(a.average, start, first + (zone ? 12.5 : 16), zone ? 13 : 15, true, 50, a.averageInk)
             put(a.maximumLabel, start, first + step, zone ? 9 : 10, false, 50)
             put(a.maximum, start, first + step + (zone ? 12.5 : 16), zone ? 13 : 15, true, 50)
+            keep(50)
         } else {
             var lines = [a.averageLabel + " " + a.average, a.maximumLabel + " " + a.maximum]
             var room = under ? 56 : wide ? 110 : 84, base = under ? 10 : wide ? 13 : 11
@@ -117,6 +120,7 @@ Item {
             var y = under ? (modern ? 91 : 57) : (modern ? 93 : 57)
             put(lines[0], start, y, size, false, room, a.averageInk)
             put(lines[1], start, y + (under ? 13 : modern ? 16 : 14), size, false, room)
+            keep(room)
         }
         return { texts: texts, left: left }
     }

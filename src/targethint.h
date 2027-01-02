@@ -28,6 +28,8 @@ struct Target {
     double beside = NAN;
     // a value under the target may be far from it. Not the pulse: it follows the effort only after a minute or two
     bool farBelow = true;
+    // after a new step a value is not called far for so many seconds: good trainers need 2 - 4 to a new power, slow ones 10 - 15
+    int settle = 10;
     bool isValid() const { return !std::isnan(low) && !std::isnan(high); }
 };
 
@@ -55,6 +57,29 @@ inline Target range(double low, double high, const Room &room) {
     return Target{qMin(low, middle - room.on), qMax(high, middle + room.on), NAN, room.beside};
 }
 
+// An easier step brings the pulse down by about two thirds in the first minute
+constexpr int pulseSettle = 60;
+
+// A pulse or a range of it
+inline Target pulse(double low, double high) {
+    Target target = range(low, high, 3);
+    target.farBelow = false;
+    target.settle = pulseSettle;
+    return target;
+}
+
+// A heart rate zone from its first pulse to the first one of the next zone, both may have a fraction; NAN: the last zone, it
+// has no upper end
+inline Target pulseZone(double from, double next) {
+    Target target;
+    target.low = std::ceil(from);
+    target.high = std::isnan(next) ? 1000 : std::ceil(next) - 1;
+    target.beside = 6;
+    target.farBelow = false;
+    target.settle = pulseSettle;
+    return target;
+}
+
 inline State stateOf(const Target &target, double value) {
     if (!target.isValid() || std::isnan(value))
         return State::None;
@@ -79,17 +104,19 @@ inline bool isFar(const Target &target, double value) {
     return (target.farBelow && value < target.low - target.beside) || value > target.high + target.beside;
 }
 
-// The state a tile shows, asked once a second. The target is left only after three seconds out of it, so that the tile does
-// not blink at its edge. All the rest shows at once: "17 W more" under a value above the target would be wrong
+// The state of the line around a tile, asked once a second. The target is left only after three seconds out of it, so that the
+// line does not blink at its edge: on recordings of bikes and rowers that halves the changes, five seconds add little. All the
+// rest shows at once. The text does not wait, it says what the value of this second is (stateOf)
 class Tracker {
   public:
     static constexpr int secondsToChange = 3;
-    // far from the target shows after so many seconds: a new step takes a while to reach
+    // far from the target shows after so many seconds, and not before the new step has settled
     static constexpr int secondsToFar = 5;
     State next(const Target &target, double value) {
         const State now = stateOf(target, value);
         // a ramp moves its target a little every second: only a step to another one begins anew
         const bool jumped = target.isValid() && m_target.isValid() && stateOf(target, (m_target.low + m_target.high) / 2) != State::On;
+        m_stepSeconds = jumped || !m_target.isValid() ? 1 : m_stepSeconds + 1;
         m_target = target;
         m_farSeconds = isFar(target, value) && !jumped ? m_farSeconds + 1 : 0;
         if (m_shown != State::On || now == State::None || now == State::On || jumped || ++m_seconds > secondsToChange) {
@@ -99,7 +126,7 @@ class Tracker {
         return m_shown;
     }
     // Far from the target, not only next to it: for the state next() has just returned
-    bool farOff() const { return m_shown != State::On && m_farSeconds > secondsToFar; }
+    bool farOff() const { return m_shown != State::On && m_farSeconds > secondsToFar && m_stepSeconds > m_target.settle; }
 
   private:
     Target m_target;
@@ -107,6 +134,8 @@ class Tracker {
     // out of the target while it is still shown as met
     int m_seconds = 0;
     int m_farSeconds = 0;
+    // since the last new step
+    int m_stepSeconds = 0;
 };
 
 } // namespace targethint
