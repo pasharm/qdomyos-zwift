@@ -2593,7 +2593,23 @@ trainrow trainprogram::getIntervalFromCurrent(int count) {
         start = next(start);
     if (start >= rows.length())
         return trainrow();
-    return compactRamps(rows.mid(start, next(start) - start)).first();
+    const int end = next(start);
+    trainrow interval = compactRamps(rows.mid(start, end - start)).first();
+    if (interval.rampPowerToOriginal >= 0) {
+        // in watts, with the FTP of loadXML(), and with the change made on the Target Power tile, as in the rows. Not the
+        // watts of the last row: they are one step before the end
+        double watts = 1;
+        if (interval.rampIsFtpFraction) {
+            QSettings settings;
+            watts = loadedDeviceType == TREADMILL
+                        ? settings.value(QZSettings::ftp_run, QZSettings::default_ftp_run).toDouble()
+                        : settings.value(QZSettings::ftp, QZSettings::default_ftp).toDouble();
+        }
+        interval.rampIsFtpFraction = false;
+        interval.rampPowerFromOriginal = interval.power;
+        interval.rampPowerToOriginal = interval.rampPowerToOriginal * watts + trainingProgramPowerOffset;
+    }
+    return interval;
 }
 
 double trainprogram::currentTargetMets() {

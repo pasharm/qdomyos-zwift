@@ -641,6 +641,27 @@ TEST_F(TrainProgramResumeTest, TheNextIntervalIsAWholeRamp) {
     EXPECT_DOUBLE_EQ(-1, program.getIntervalFromCurrent(2).speed);
 }
 
+TEST_F(TrainProgramResumeTest, TheNextPowerRampIsInWattsWithTheOffset) {
+    trainrow easy;
+    easy.duration = QTime(0, 1, 0);
+    easy.power = 90;
+    trainrow ramp;
+    ramp.duration = QTime(0, 5, 0);
+    ramp.rampIsFtpFraction = true;
+    ramp.rampPowerFromOriginal = 0.5;
+    ramp.rampPowerToOriginal = 1;
+    trainprogram program(QList<trainrow>{easy} + trainprogram::expandRamp(ramp, 200), manager);
+    program.restart();
+    program.scheduler();
+    EXPECT_EQ(100, program.getIntervalFromCurrent(1).power);
+    EXPECT_FALSE(program.getIntervalFromCurrent(1).rampIsFtpFraction);
+    EXPECT_DOUBLE_EQ(200, program.getIntervalFromCurrent(1).rampPowerToOriginal);
+
+    ASSERT_TRUE(program.adjustPowerOffsetForTrainingProgram(40));
+    EXPECT_EQ(140, program.getIntervalFromCurrent(1).power);
+    EXPECT_DOUBLE_EQ(240, program.getIntervalFromCurrent(1).rampPowerToOriginal);
+}
+
 TEST_F(TrainProgramResumeTest, ARampSendsOnlyWhatChanges) {
     trainrow ramp = step(60, 8);
     ramp.rampSpeedTo = 9;

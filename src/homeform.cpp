@@ -167,8 +167,18 @@ QString joinStepParts(const QString &first, const QString &second) {
 }
 
 // The target of a ramp: where it goes from and to
-QString rampText(const QString &from, const QString &to) {
-    return from == to ? from : from + QLatin1Char(' ') + QChar(0x2192) + QLatin1Char(' ') + to;
+QString rampText(const QString &from, const QString &to) { return from == to ? from : from + QChar(0x2192) + to; }
+
+// The same for numbers with a decimal. Two of them have to fit where a plain step has one: no ".0"
+QString rampText(double from, double to) {
+    QString first = QString::number(from, 'f', 1), last = QString::number(to, 'f', 1);
+    if (first == last)
+        return first;
+    for (QString *number : {&first, &last}) {
+        if (number->endsWith(QLatin1String(".0")))
+            number->chop(2);
+    }
+    return rampText(first, last);
 }
 
 bool hasStepEnd(const trainrow &row) {
@@ -237,14 +247,13 @@ StepTarget stepTarget(const trainrow &row, double ftp, bool miles) {
         QString incline;
         if (row.inclination != -200) {
             const double to = row.rampInclinationTo != -200 ? row.rampInclinationTo : row.inclination;
-            incline = rampText(QString::number(row.inclination, 'f', 1), QString::number(to, 'f', 1)) + QLatin1Char('%');
+            incline = rampText(row.inclination, to) + QLatin1Char('%');
         }
         if (row.speed != -1) {
             // the speed of a training program is always in km/h
             const double perKm = miles ? 0.621371 : 1;
             const double to = row.rampSpeedTo != -1 ? row.rampSpeedTo : row.speed;
-            const QString speed =
-                rampText(QString::number(row.speed * perKm, 'f', 1), QString::number(to * perKm, 'f', 1));
+            const QString speed = rampText(row.speed * perKm, to * perKm);
             const QString unit = miles ? QCoreApplication::translate("settings-tiles", "mph")
                                        : QCoreApplication::translate("settings-tiles", "km/h");
             target.number = joinStepParts(speed, incline);
@@ -258,12 +267,8 @@ StepTarget stepTarget(const trainrow &row, double ftp, bool miles) {
         }
     } else if (row.power != -1) {
         const int zone = powerZoneOf(row.power, ftp);
-        int zoneTo = zone;
-        if (row.rampPowerToOriginal >= 0) {
-            // the ends may be fractions of FTP, and the power is the start in watts
-            const double watts = !row.rampIsFtpFraction ? 1 : row.rampPowerFromOriginal > 0 ? row.power / row.rampPowerFromOriginal : ftp;
-            zoneTo = powerZoneOf(qRound(row.rampPowerToOriginal * watts), ftp);
-        }
+        // in watts: trainprogram::getIntervalFromCurrent()
+        const int zoneTo = row.rampPowerToOriginal >= 0 ? powerZoneOf(qRound(row.rampPowerToOriginal), ftp) : zone;
         target.number = rampText(QLatin1Char('Z') + QString::number(zone), QLatin1Char('Z') + QString::number(zoneTo));
         target.text = homeform::tr("Zone %1").arg(rampText(QString::number(zone), QString::number(zoneTo)));
     }
