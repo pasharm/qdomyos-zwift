@@ -153,8 +153,8 @@ TEST_F(FakeDeviceTests, NothingIsMadeAtStartWithoutAFakeDevice) {
     EXPECT_EQ(nullptr, bt.device());
 }
 
-// With a sensor on in the settings the fake device still waits for it, but not longer than the search
-TEST_F(FakeDeviceTests, WaitsForASensorUntilTheEndOfTheSearch) {
+// A sensor on in the settings that is not nearby does not hold it
+TEST_F(FakeDeviceTests, DoesNotWaitForASensor) {
     testSettings.qsettings.setValue(QZSettings::fakedevice_rower, true);
     testSettings.qsettings.setValue(QZSettings::heart_rate_belt_name, QStringLiteral("HRM not nearby"));
 
@@ -164,15 +164,36 @@ TEST_F(FakeDeviceTests, WaitsForASensorUntilTheEndOfTheSearch) {
     bluetooth bt(options);
     bt.onHomeformReady();
     QCoreApplication::processEvents();
-    EXPECT_EQ(nullptr, bt.device()) << "made while the sensor is still searched for";
-
-    ASSERT_TRUE(QMetaObject::invokeMethod(&bt, "finished", Qt::DirectConnection));
-    ASSERT_NE(nullptr, bt.device()) << "not made at the end of the search";
+    ASSERT_NE(nullptr, bt.device()) << "waits for the sensor";
     EXPECT_STREQ("fakerower", bt.device()->metaObject()->className());
+
+    // the end of the search, without the sensor
+    bluetoothdevice *made = bt.device();
+    ASSERT_TRUE(QMetaObject::invokeMethod(&bt, "finished", Qt::DirectConnection));
+    EXPECT_EQ(made, bt.device());
     bt.restart();
 }
 
-// The treadmill nearby comes after the empty device of the start in the list: it is not connected too
+// This rower goes before the fake device in the chain: found while the main page was loading, it waits for the sensor
+TEST_F(FakeDeviceTests, AMachineFoundBeforeTheMainPageIsNotConnectedInstead) {
+    testSettings.qsettings.setValue(QZSettings::dkn_h2o_ar_tc174, true);
+    testSettings.qsettings.setValue(QZSettings::applewatch_fakedevice, true);
+    testSettings.qsettings.setValue(QZSettings::heart_rate_belt_name, QStringLiteral("HRM not nearby"));
+
+    discoveryoptions options;
+    options.startDiscovery = false;
+    options.logs = false;
+    bluetooth bt(options);
+    bt.deviceDiscovered(QBluetoothDeviceInfo(QBluetoothAddress(quint64(1)), QStringLiteral("TC174"), 0));
+    bt.deviceDiscovered(QBluetoothDeviceInfo(QBluetoothAddress(quint64(2)), QStringLiteral("Domyos nearby"), 0));
+    bt.onHomeformReady();
+    QCoreApplication::processEvents();
+    ASSERT_NE(nullptr, bt.device());
+    EXPECT_STREQ("fakebike", bt.device()->metaObject()->className());
+    bt.restart();
+}
+
+// The treadmill nearby comes after the fake device: it is not connected too
 TEST_F(FakeDeviceTests, AMachineNearbyIsNotConnectedNextToIt) {
     testSettings.qsettings.setValue(QZSettings::applewatch_fakedevice, true);
     testSettings.qsettings.setValue(QZSettings::heart_rate_belt_name, QStringLiteral("HRM not nearby"));
@@ -188,8 +209,6 @@ TEST_F(FakeDeviceTests, AMachineNearbyIsNotConnectedNextToIt) {
     bt.onHomeformReady();
     QCoreApplication::processEvents();
     bt.deviceDiscovered(QBluetoothDeviceInfo(QBluetoothAddress(quint64(1)), QStringLiteral("Domyos nearby"), 0));
-    EXPECT_TRUE(names.isEmpty()) << "made while the sensor is still searched for";
-
     ASSERT_TRUE(QMetaObject::invokeMethod(&bt, "finished", Qt::DirectConnection));
     EXPECT_EQ("fakebike", std::string(names.join(',').toUtf8().constData()));
     bt.restart();
@@ -301,6 +320,142 @@ class ChosenDirconTests : public FakeDeviceTests {
             delete accessory.second;
     }
 };
+
+// The fake device is made without waiting for them: each one is connected once, found before or after it is ready
+class FakeDeviceAccessoriesTests : public ChosenDirconTests {
+  protected:
+    void SetUp() override {
+        ChosenDirconTests::SetUp();
+        testSettings.qsettings.setValue(QZSettings::applewatch_fakedevice, true);
+    }
+
+    static discoveryoptions noneChosen() {
+        discoveryoptions options;
+        options.startDiscovery = false;
+        options.logs = false;
+        return options;
+    }
+
+    void start(bluetooth &bt) {
+        bt.onHomeformReady();
+        QCoreApplication::processEvents();
+        ASSERT_EQ("fakebike", connected(bt));
+        // it says that it is ready by itself 200 ms later: here only ready() does
+        QObject::disconnect(bt.device(), nullptr, &bt, nullptr);
+    }
+};
+
+TEST_F(FakeDeviceAccessoriesTests, ConnectsEachOneWhenItIsFound) {
+    struct Accessory {
+        QString key;
+        QVariant value;
+        QString name;
+        CurrentSetup::SensorKind kind;
+    };
+    const QList<Accessory> all = {
+        {QZSettings::heart_rate_belt_name, belt, belt, CurrentSetup::HeartRate},
+        {QZSettings::ftms_accessory_name, "SmartSpin2k", "SmartSpin2k", CurrentSetup::SmartSpin2k},
+        {QZSettings::cadence_sensor_name, "CADENCE 0001", "CADENCE 0001", CurrentSetup::Cadence},
+        {QZSettings::power_sensor_name, "POWER 0001", "POWER 0001", CurrentSetup::Power},
+        {QZSettings::elite_rizer_name, "RIZER 0001", "RIZER 0001", CurrentSetup::EliteRizer},
+        {QZSettings::elite_sterzo_smart_name, "STERZO 0001", "STERZO 0001", CurrentSetup::EliteSterzo},
+        {QZSettings::sram_axs_controller, true, "SRAM 0001", CurrentSetup::SramAxs},
+        {QZSettings::shimano_di2_controller, true, "RDR8150 0001", CurrentSetup::ShimanoDi2},
+        {QZSettings::cycplus_bc2_controller, true, "BC2 0001", CurrentSetup::CycplusBc2},
+        {QZSettings::thinkrider_controller, true, "THINK VS 0001", CurrentSetup::Thinkrider},
+        {QZSettings::zwift_click, true, "Zwift Click", CurrentSetup::ZwiftClick},
+    };
+    for (const Accessory &accessory : all) {
+        for (bool beforeReady : {true, false}) {
+            SCOPED_TRACE(std::string(accessory.key.toUtf8().constData()) + (beforeReady ? ", before" : ", after"));
+            testSettings.qsettings.setValue(accessory.key, accessory.value);
+            bluetooth bt(noneChosen());
+            start(bt);
+            if (beforeReady)
+                found(bt, accessory.name);
+            EXPECT_TRUE(kinds(bt).isEmpty()) << "before the fake device is ready";
+            ready(bt);
+            if (!beforeReady) {
+                found(bt, QStringLiteral("QZ nearby"));
+                EXPECT_TRUE(kinds(bt).isEmpty());
+                found(bt, accessory.name);
+            }
+            EXPECT_EQ(QList<CurrentSetup::SensorKind>{accessory.kind}, kinds(bt));
+            // Android tells of the same device again and again, and the search ends
+            found(bt, accessory.name);
+            found(bt, QStringLiteral("Domyos nearby"));
+            ASSERT_TRUE(QMetaObject::invokeMethod(&bt, "finished", Qt::DirectConnection));
+            EXPECT_EQ(QList<CurrentSetup::SensorKind>{accessory.kind}, kinds(bt));
+            EXPECT_EQ("fakebike", connected(bt));
+            end(bt);
+            testSettings.qsettings.remove(accessory.key);
+        }
+    }
+}
+
+// One Zwift Play found twice is not its other half
+TEST_F(FakeDeviceAccessoriesTests, AZwiftControllerIsConnectedOnce) {
+    testSettings.qsettings.setValue(QZSettings::zwift_play, true);
+    bluetooth bt(noneChosen());
+    start(bt);
+    ready(bt);
+    found(bt, QStringLiteral("Zwift Play"));
+    const int one = kinds(bt).size();
+    EXPECT_EQ(1, one);
+    found(bt, QStringLiteral("Zwift Play"));
+    found(bt, QStringLiteral("QZ nearby"));
+    EXPECT_EQ(one, kinds(bt).size());
+    found(bt, QStringLiteral("Zwift Play 2"));
+    EXPECT_EQ(2, kinds(bt).size());
+    end(bt);
+}
+
+// On Android the name may come later than the device
+TEST_F(FakeDeviceAccessoriesTests, ASensorWhoseNameComesLater) {
+    testSettings.qsettings.setValue(QZSettings::heart_rate_belt_name, belt);
+    bluetooth bt(noneChosen());
+    start(bt);
+    ready(bt);
+    const QBluetoothAddress address(quint64(7));
+    bt.deviceDiscovered(QBluetoothDeviceInfo(address, QString(), 0));
+    EXPECT_TRUE(kinds(bt).isEmpty());
+    bt.deviceDiscovered(QBluetoothDeviceInfo(address, belt, 0));
+    EXPECT_EQ(QList<CurrentSetup::SensorKind>{CurrentSetup::HeartRate}, kinds(bt));
+    end(bt);
+}
+
+// The data that tells the right Zwift Click may come after its name
+TEST_F(FakeDeviceAccessoriesTests, AZwiftClickWhoseDataComesLater) {
+    testSettings.qsettings.setValue(QZSettings::zwift_click, true);
+    testSettings.qsettings.setValue(QZSettings::zwift_right_controller_only, true);
+    bluetooth bt(noneChosen());
+    start(bt);
+    ready(bt);
+    QBluetoothDeviceInfo click(QBluetoothAddress(quint64(7)), QStringLiteral("Zwift Click"), 0);
+    bt.deviceDiscovered(click);
+    EXPECT_TRUE(kinds(bt).isEmpty());
+    click.setManufacturerData(2378, QByteArray(1, char(10)));
+    bt.deviceDiscovered(click);
+    EXPECT_EQ(QList<CurrentSetup::SensorKind>{CurrentSetup::ZwiftClick}, kinds(bt));
+    bt.deviceDiscovered(click);
+    EXPECT_EQ(1, kinds(bt).size());
+    end(bt);
+}
+
+// A real machine connects its accessories with itself only, as before
+TEST_F(FakeDeviceAccessoriesTests, ARealMachineStillWaitsForItsSensor) {
+    testSettings.qsettings.setValue(QZSettings::applewatch_fakedevice, false);
+    testSettings.qsettings.setValue(QZSettings::heart_rate_belt_name, belt);
+    bluetooth bt(noneChosen());
+    bt.onHomeformReady();
+    QCoreApplication::processEvents();
+    found(bt, QStringLiteral("Domyos-TC-0001"));
+    EXPECT_EQ("", connected(bt)) << "the belt would be lost";
+    found(bt, belt);
+    found(bt, QStringLiteral("QZ nearby"));
+    EXPECT_EQ("domyostreadmill", connected(bt));
+    end(bt);
+}
 
 TEST_F(ChosenDirconTests, IsConnectedBeforeTheEndOfTheSearch) {
     bluetooth bt(chosen());
