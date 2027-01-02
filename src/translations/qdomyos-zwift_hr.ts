@@ -2541,6 +2541,15 @@ Do you want to update QZ settings?</source>
         <translation>Maks. brzina</translation>
     </message>
     <message>
+        <source>Min Cadence</source>
+        <translation>Min. kadenca</translation>
+    </message>
+    <message>
+        <source>Wait for Lap</source>
+        <extracomment>Workout editor, a checkbox of an interval: it lasts until the Lap button is pressed.</extracomment>
+        <translation>Čekaj krug</translation>
+    </message>
+    <message>
         <source>Max Incline</source>
         <translation>Maks. nagib</translation>
     </message>

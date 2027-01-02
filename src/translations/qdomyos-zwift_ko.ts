@@ -2561,6 +2561,15 @@ QZ 설정을 업데이트하시겠습니까?</translation>
         <translation>최대 속도</translation>
     </message>
     <message>
+        <source>Min Cadence</source>
+        <translation>최소 케이던스</translation>
+    </message>
+    <message>
+        <source>Wait for Lap</source>
+        <extracomment>Workout editor, a checkbox of an interval: it lasts until the Lap button is pressed.</extracomment>
+        <translation>랩 대기</translation>
+    </message>
+    <message>
         <source>Max Resistance</source>
         <translation>최대 저항</translation>
     </message>

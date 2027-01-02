@@ -2523,6 +2523,15 @@ Bạn có muốn cập nhật cài đặt QZ không?</translation>
         <translation>Tốc độ tối đa</translation>
     </message>
     <message>
+        <source>Min Cadence</source>
+        <translation>Guồng chân tối thiểu</translation>
+    </message>
+    <message>
+        <source>Wait for Lap</source>
+        <extracomment>Workout editor, a checkbox of an interval: it lasts until the Lap button is pressed.</extracomment>
+        <translation>Chờ vòng</translation>
+    </message>
+    <message>
         <source>Max Resistance</source>
         <translation>Lực cản tối đa</translation>
     </message>

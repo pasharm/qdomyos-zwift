@@ -2569,6 +2569,15 @@ Do you want to update QZ settings?</source>
         <translation>Макс. швидкість</translation>
     </message>
     <message>
+        <source>Min Cadence</source>
+        <translation>Мін. каденс</translation>
+    </message>
+    <message>
+        <source>Wait for Lap</source>
+        <extracomment>Workout editor, a checkbox of an interval: it lasts until the Lap button is pressed.</extracomment>
+        <translation>Чекати коло</translation>
+    </message>
+    <message>
         <source>Max Incline</source>
         <translation>Макс. нахил</translation>
     </message>

@@ -2541,6 +2541,15 @@ Vai vēlaties atjaunināt QZ iestatījumus?</translation>
         <translation>Maks. ātrums</translation>
     </message>
     <message>
+        <source>Min Cadence</source>
+        <translation>Min. kadence</translation>
+    </message>
+    <message>
+        <source>Wait for Lap</source>
+        <extracomment>Workout editor, a checkbox of an interval: it lasts until the Lap button is pressed.</extracomment>
+        <translation>Gaidīt apli</translation>
+    </message>
+    <message>
         <source>Max Incline</source>
         <translation>Maks. slīpums</translation>
     </message>

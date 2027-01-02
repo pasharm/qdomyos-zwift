@@ -2561,6 +2561,15 @@ Wil je de QZ-instellingen bijwerken?</translation>
         <translation>Max. snelheid</translation>
     </message>
     <message>
+        <source>Min Cadence</source>
+        <translation>Min. cadans</translation>
+    </message>
+    <message>
+        <source>Wait for Lap</source>
+        <extracomment>Workout editor, a checkbox of an interval: it lasts until the Lap button is pressed.</extracomment>
+        <translation>Wachten op ronde</translation>
+    </message>
+    <message>
         <source>Max Resistance</source>
         <translation>Max. weerstand</translation>
     </message>
