@@ -81,6 +81,32 @@ jobs:
           /usr/lib/qt5/bin/qmake ../tst/pages/pages.pro
           make -j"$(nproc)"
 
+      - name: Test the settings pages under valgrind
+        timeout-minutes: 100
+        env:
+          QT_QPA_PLATFORM: offscreen
+          QT_QUICK_BACKEND: software
+          QV4_FORCE_INTERPRETER: 1
+          QTEST_FUNCTION_TIMEOUT: 5400000
+        run: |
+          sudo apt-get install -y --no-install-recommends valgrind libc6-dbg
+          mkdir vg
+          for t in "test_show_in_a_section" "test_search_after_show" "test_finger_stops_the_scroll"; do n=${t//[^a-z_]/-}
+            valgrind --undef-value-errors=no --error-limit=no --num-callers=40 --log-file=vg/$n.vg \
+              build-pages/pages -maxwarnings 0 "SettingsPages::$t" > vg/$n.txt 2>&1 &
+          done
+          wait
+          grep -h "^PASS\|^FAIL\|^Totals" vg/*.txt || true
+          grep -h "ERROR SUMMARY" vg/*.vg
+          grep -h "Invalid read\|Invalid write\|Invalid free\|Mismatched" vg/*.vg | sort | uniq -c || true
+
+      - name: Keep the logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: valgrind-pages
+          path: vg
+
       - name: Test the settings pages
         env:
           QT_QPA_PLATFORM: offscreen
