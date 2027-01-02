@@ -1,4 +1,4 @@
-import QtQuick 2.7
+import QtQuick 2.12
 import QtQuick.Layouts 1.3
 
 // The last row of a settings section: leaves out the settings of other machines and brings them up again, under its
@@ -64,8 +64,11 @@ Item {
         })
         // An accessory turned on here stays too when it is turned off again
         by.machinesChanged.connect(function () {
-            if (by.machines === "")
+            if (by.machines === "") {
                 entry.machines = ""
+                if (!rows.shown)
+                    rows.arrange()
+            }
         })
         return entry
     }
@@ -100,39 +103,36 @@ Item {
     onShownChanged: arrange()
 
     // The page goes up when the button is low on it, or the settings would come up below the edge of the screen. The
-    // button stays on the page, a third from the top
+    // button stays on the page, a third from the top.
+    // The page to scroll, while it does: the layout has the settings in at once (Qt 5.15.0) or with the next frame, and
+    // the frames of the modern look add to it after that
     property Item page: null
-    function reveal() {
+    function pageAround() {
         for (var up = parent; up && up.contentY === undefined; up = up.parent) { }
-        page = up
+        return up
+    }
+    function follow() {
+        if (!page)
+            return
+        var y = rows.mapToItem(page.contentItem, 0, 0).y - page.height / 3
+        scroll.stop()
+        scroll.to = Math.max(page.contentY, Math.min(y, page.contentHeight - page.height))
+        scroll.start()
     }
     Connections {
         target: rows.page
         ignoreUnknownSignals: true
-        // The layout has the settings in now
-        function onContentHeightChanged() {
-            var page = rows.page
-            rows.page = null
-            var y = rows.mapToItem(page.contentItem, 0, 0).y - page.height / 3
-            var to = Math.min(y, page.contentHeight - page.height)
-            if (to > page.contentY) {
-                scroll.target = page
-                scroll.to = to
-                scroll.start()
-            }
-        }
+        function onContentHeightChanged() { rows.follow() }
+        // A finger on the page takes it over
+        function onMovementStarted() { rows.page = null }
     }
     NumberAnimation {
         id: scroll
+        target: rows.page
         property: "contentY"
         duration: 200
         easing.type: Easing.OutCubic
-    }
-    // A finger on the page takes it over
-    Connections {
-        target: scroll.target
-        ignoreUnknownSignals: true
-        function onMovementStarted() { scroll.stop() }
+        onFinished: rows.page = null
     }
 
     Component.onCompleted: {
@@ -171,11 +171,10 @@ Item {
         text: rows.shown ? qsTranslate("MachineOthersRow", "Hide settings for other machines")
                          : qsTr("Hidden for other machines: %1 · Show").arg(rows.hiddenCount)
         onClicked: {
-            rows.shown = !rows.shown
-            rows.page = null
             scroll.stop()
-            if (rows.shown)
-                rows.reveal()
+            rows.page = rows.shown ? null : rows.pageAround()
+            rows.shown = !rows.shown
+            rows.follow()
         }
     }
 }

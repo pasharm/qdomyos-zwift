@@ -945,6 +945,19 @@ Item {
             compare(page.machineFilter.settings.settings_machine, "")
         }
 
+        // Its neighbour has the same name with a bracket, and comes after it once the section was shown
+        function test_search_after_show_data() { return looks() }
+        function test_search_after_show(data) {
+            start(data, "treadmill")
+            var page = openSettings()
+            var button = machineRows(openPath(page, ["General UI Options"])).children[0]
+            tap(page, button)
+            tap(page, button)
+            search(page, "android_live_update_chip_metric")
+            openResult(page, "android_live_update_chip_metric")
+            compare(page.machineFilter.current, "all", "the one for a bike, not the one of the treadmill")
+        }
+
         // The same for a setting in a section of another machine inside a section of any machine
         function test_search_in_a_section_inside_data() { return looks() }
         function test_search_in_a_section_inside(data) {

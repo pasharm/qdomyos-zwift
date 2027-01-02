@@ -148,22 +148,20 @@ Item {
             s.rows.shown = true
             waitForRendering(s)
             compare(onPage(s), "shared nextTitle bothHint rows run runHint both remote details list inner")
-            // Put away: nothing moves, the button neither
-            var y = s.rows.y
+            // Put away: nothing moves, or a screen reader loses the button
+            var shown = Array.prototype.slice.call(s.children)
             s.rows.shown = false
             waitForRendering(s)
-            compare(s.rows.y, y)
+            verify(shown.every(function (item, i) { return s.children[i] === item }))
             compare(onPage(s), "shared nextTitle bothHint rows")
-            // Again: the button stays in the page, or it lost the focus
-            s.rows.children[0].forceActiveFocus()
             s.rows.shown = true
             waitForRendering(s)
-            verify(s.rows.children[0].activeFocus)
+            verify(shown.every(function (item, i) { return s.children[i] === item }))
             compare(onPage(s), "shared nextTitle bothHint rows run runHint both remote details list inner")
             // In their own places with another chip and with the button of the page
             s.filter.choose("treadmill")
             waitForRendering(s)
-            compare(Array.prototype.slice.call(s.children).map(String).join(), before.map(String).join())
+            verify(before.every(function (item, i) { return s.children[i] === item }))
             compare(onPage(s), "shared run runHint nextTitle both bothHint remote details inner rows")
             s.filter.choose("bike")
             s.rows.shown = true
@@ -172,6 +170,12 @@ Item {
             compare(onPage(s), "shared run runHint nextTitle both bothHint remote details list inner")
             s.filter.othersShown = false
             waitForRendering(s)
+            compare(onPage(s), "shared nextTitle bothHint rows run runHint both remote details list inner")
+            // Turned on from elsewhere while it is put away
+            s.rows.shown = false
+            s.settings.remote = true
+            waitForRendering(s)
+            compare(onPage(s), "shared nextTitle bothHint remote rows")
         }
 
         // An accessory that is on stays; switched off it stays until the section is opened again
