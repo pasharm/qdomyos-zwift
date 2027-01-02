@@ -114,11 +114,12 @@ Item {
         visible: arc.visible && resistanceLevel.numbers
         anchors.horizontalCenter: arc.horizontalCenter
         y: arc.y + arc.stroke / 2 + arc.radius - height / 2
-        width: 1.5 * (arc.radius - arc.stroke)
+        // "100%" gets a little smaller, not to touch the arc
+        width: 1.4 * arc.radius
         height: 1.4 * font.pixelSize
         text: Math.round(resistanceLevel.share * 100) + "%"
         color: window.ui.textMain
-        font.pixelSize: Math.max(8, 0.42 * arc.radius)
+        font.pixelSize: Math.max(8, 0.61 * arc.radius)
         font.bold: true
         fontSizeMode: Text.HorizontalFit
         minimumPixelSize: 8
