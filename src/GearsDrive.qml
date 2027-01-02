@@ -132,6 +132,8 @@ Item {
                     width: parent.width * 0.7
                     height: bar.teeth * bars.unit
                     anchors.verticalCenter: parent.verticalCenter
+                    // Qt would add half a unit for an odd height, more than a pixel of a phone: the bars would stand unevenly
+                    anchors.alignWhenCentered: false
                     radius: Math.min(width / 2, 2 * bars.zoom)
                     color: bar.used ? window.ui.accent
                                     : Qt.tint(gearsDrive.surface, window.ui.alpha(window.ui.textMuted, 0.4))
