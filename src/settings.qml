@@ -3440,7 +3440,7 @@ import "VirtualDeviceRules.js" as VirtualDeviceRules
             property int tile_track_lap_length: 400
             property bool tile_hr_zones_enabled: false
             property int tile_hr_zones_order: 95
-            property string tile_targets: ""
+            property string tile_targets: "watt,heart,cadence"
             property bool tile_route_enabled: false
             property int tile_route_order: 94
             property bool tile_route_turned: false

@@ -2680,7 +2680,7 @@ HomeForm {
                 // Hidden AVG and MAX, no chart: the value takes their place and the zone goes to the corner (modernZone). Also
                 // before a machine gives the first ones, so that the value does not jump. In the edit mode the circles stop
                 // shrinking at 75 %: a smaller 1x1 tile keeps its line and its value
-                readonly property bool cornerZone: !modernTile.charted && !modelData.targetShown && (id1.averagesOff || !modelData.averagesShown && secondLine === "")
+                readonly property bool cornerZone: !modernTile.charted && !id1.hinted && (id1.averagesOff || !modelData.averagesShown && secondLine === "")
                                                    && (wide || tall || !editMode || zoom >= 0.75)
                 readonly property string line: cornerZone || narrow && id1.averagesOff ? "" : id1.hinted ? id1.shownLine : tileLineText(modelData)
                 // the larger value; a 1x2 tile has the room anyway (narrowEnd), - and + stay where they are
