@@ -285,8 +285,10 @@ uint32_t trainprogram::calculateTimeForRow(int32_t row) {
         return (rows.at(row).duration.second() + (rows.at(row).duration.minute() * 60) +
                 (rows.at(row).duration.hour() * 3600));
     else {
+        // whole seconds of the clock, not of the row: a ramp has up to 100 rows for each km, and with the rest of a second
+        // dropped in each of them the intervals after it would end too early
         if(rows.at(row).started.isValid() && rows.at(row).ended.isValid())
-            return rows.at(row).started.secsTo(rows.at(row).ended);
+            return rows.at(row).ended.toSecsSinceEpoch() - rows.at(row).started.toSecsSinceEpoch();
     }
     return 0;
 }
@@ -1234,13 +1236,15 @@ void trainprogram::scheduler() {
                 if(rows.at(currentStep).distance != -1)
                     lastOdometer -= (currentStepDistance - rows.at(currentStep).distance);
 
-                rows[currentStep].ended = QDateTime::currentDateTime();
+                const QDateTime now = QDateTime::currentDateTime();
+                rows[currentStep].ended = now;
 
                 // Emit lap for each completed row, but skip intermediate ramp steps
                 // Only emit lap when rampDuration is 0 (standalone row or end of ramp)
                 if (settings.value(QZSettings::trainprogram_auto_lap_on_segment,
                                    QZSettings::default_trainprogram_auto_lap_on_segment).toBool() &&
-                    QTime(0, 0, 0).secsTo(rows.at(currentStep).rampDuration) == 0) {
+                    QTime(0, 0, 0).secsTo(rows.at(currentStep).rampDuration) == 0 &&
+                    rows.at(currentStep).rampRemainingDistance <= 0) {
                     qDebug() << "Emitting lap for completed row" << currentStep;
                     emit lap();
                 }
@@ -1260,13 +1264,13 @@ void trainprogram::scheduler() {
 
                 calculatedLine = currentStep;
 
-                rows[currentStep].started = QDateTime::currentDateTime();
+                rows[currentStep].started = now;
 
                 currentStepDistance = 0;
-                // an interval starts with a row that has no elapsed time of a ramp
+                // an interval starts with a row that does not continue a ramp
                 bool sameRamp = currentStep > leftStep;
                 for (int i = leftStep + 1; i <= currentStep && sameRamp; i++)
-                    sameRamp = rows.at(i).rampElapsed != QTime(0, 0, 0);
+                    sameRamp = rows.at(i).continuesRamp();
                 applyCurrentStepSettings(sameRamp ? &leftRow : nullptr);
             } else {
                 end();
@@ -1778,7 +1782,7 @@ void trainprogram::goToPreviousRow() {
 int trainprogram::logicalSteps(const QList<trainrow> &rows, int count) {
     int steps = 0;
     for (int i = 0; i < count && i < rows.count(); i++) {
-        if (rows.at(i).rampElapsed == QTime(0, 0, 0))
+        if (!rows.at(i).continuesRamp())
             steps++;
     }
     return steps;
@@ -2202,7 +2206,10 @@ double rampPowerTarget(double from, double to, double step, int second, int seco
 } // namespace
 
 QList<trainrow> trainprogram::expandRamp(const trainrow &row, double ftp) {
-    const int seconds = QTime(0, 0, 0).secsTo(row.duration);
+    // A ramp is split by the second, one over a distance every 10 m: about the shortest part that a treadmill can
+    // follow
+    const bool byDistance = row.distance > 0;
+    const int seconds = byDistance ? qMax(1, qCeil(row.distance * 100 - 0.0001)) : QTime(0, 0, 0).secsTo(row.duration);
     const bool speedRamp = row.speed >= 0 && row.rampSpeedTo >= 0;
     const bool inclinationRamp = row.inclination >= -50 && row.rampInclinationTo >= -50;
     const bool resistanceRamp = row.resistance >= 0 && row.rampResistanceTo >= 0;
@@ -2222,6 +2229,7 @@ QList<trainrow> trainprogram::expandRamp(const trainrow &row, double ftp) {
         plain.forcespeed = true;
 
     QList<trainrow> list;
+    QList<int> starts;
     for (int s = 0; s < seconds; s++) {
         trainrow r(plain);
         if (speedRamp)
@@ -2240,12 +2248,30 @@ QList<trainrow> trainprogram::expandRamp(const trainrow &row, double ftp) {
         if (!list.isEmpty() && list.last().speed == r.speed && list.last().inclination == r.inclination &&
             list.last().resistance == r.resistance && list.last().cadence == r.cadence &&
             list.last().power == r.power) {
-            list.last().duration = list.last().duration.addSecs(1);
+            if (!byDistance)
+                list.last().duration = list.last().duration.addSecs(1);
         } else {
-            r.duration = QTime(0, 0, 1);
-            r.rampElapsed = QTime(0, 0, 0).addSecs(s);
+            if (!byDistance) {
+                r.duration = QTime(0, 0, 1);
+                r.rampElapsed = QTime(0, 0, 0).addSecs(s);
+            }
             list.append(r);
+            starts.append(s);
         }
+    }
+
+    if (byDistance) {
+        for (int i = 0; i < list.size(); i++) {
+            trainrow &r = list[i];
+            const bool last = i == list.size() - 1;
+            const double end = last ? row.distance : row.distance * starts.at(i + 1) / seconds;
+            r.rampElapsedDistance = row.distance * starts.at(i) / seconds;
+            r.distance = end - r.rampElapsedDistance;
+            r.rampRemainingDistance = last ? 0 : row.distance - end;
+        }
+        // nobody knows the second in which a later row starts
+        list.first().textEvents = row.textEvents;
+        return list;
     }
 
     for (trainrow &r : list) {
@@ -2269,7 +2295,7 @@ QList<trainrow> trainprogram::compactRamps(const QList<trainrow> &rows) {
     int i = 0;
     while (i < rows.length()) {
         int end = i + 1;
-        while (end < rows.length() && rows.at(end).rampElapsed != QTime(0, 0, 0))
+        while (end < rows.length() && rows.at(end).continuesRamp())
             end++;
         const trainrow &first = rows.at(i);
         const trainrow &last = rows.at(end - 1);
@@ -2282,6 +2308,7 @@ QList<trainrow> trainprogram::compactRamps(const QList<trainrow> &rows) {
 
         trainrow row(first);
         row.rampDuration = QTime(0, 0, 0);
+        row.rampRemainingDistance = 0;
         if (first.speed != last.speed)
             row.rampSpeedTo = last.speed;
         if (first.inclination != last.inclination)
@@ -2298,7 +2325,10 @@ QList<trainrow> trainprogram::compactRamps(const QList<trainrow> &rows) {
             }
             seconds += QTime(0, 0, 0).secsTo(rows.at(r).duration);
         }
-        row.duration = QTime(0, 0, 0).addSecs(seconds);
+        if (first.distance > 0) // the sum of the rows, without its rounding error
+            row.distance = qRound64((last.rampElapsedDistance + last.distance) * 1000000) / 1000000.0;
+        else
+            row.duration = QTime(0, 0, 0).addSecs(seconds);
         list.append(row);
         i = end;
     }
@@ -2457,7 +2487,7 @@ QList<trainrow> trainprogram::loadXML(const QString &filename, BLUETOOTH_TYPE de
                                 settings.value(QZSettings::ftp, QZSettings::default_ftp).toDouble();
                 }
             }
-            if (atts.hasAttribute(QStringLiteral("duration"))) {
+            if (atts.hasAttribute(QStringLiteral("duration")) || atts.hasAttribute(QStringLiteral("distance"))) {
                 if (atts.hasAttribute(QStringLiteral("speedfrom")) && atts.hasAttribute(QStringLiteral("speedto"))) {
                     row.speed = atts.value(QStringLiteral("speedfrom")).toDouble();
                     row.rampSpeedTo = atts.value(QStringLiteral("speedto")).toDouble();
@@ -2563,6 +2593,11 @@ QTime trainprogram::currentRowElapsedTime() {
     if (rows.length() == 0)
         return QTime(0, 0, 0);
 
+    // a ramp over a distance: the time of its rows before this one
+    uint32_t distanceRampElapsed = 0;
+    for (int row = qMin<int>(currentStep, rows.length() - 1); row > 0 && rows.at(row).rampElapsedDistance > 0; row--)
+        distanceRampElapsed += calculateTimeForRow(row - 1);
+
     for (calculatedLine = 0; calculatedLine < static_cast<uint32_t>(rows.length()); calculatedLine++) {
 
         uint32_t currentLine = calculateTimeForRow(calculatedLine);
@@ -2575,7 +2610,8 @@ QTime trainprogram::currentRowElapsedTime() {
                                (rows.at(calculatedLine).rampElapsed.minute() * 60) +
                                (rows.at(calculatedLine).rampElapsed.hour() * 3600));
             }
-            return QTime(0, 0, 0).addSecs(rampElapsed + ticks - (calculatedElapsedTime - currentLine));
+            return QTime(0, 0, 0)
+                .addSecs(distanceRampElapsed + rampElapsed + ticks - (calculatedElapsedTime - currentLine));
         }
     }
     return QTime(0, 0, 0);
@@ -2593,7 +2629,7 @@ QTime trainprogram::currentRowRemainingTime() {
         double speed = bluetoothManager->device()->currentSpeed().value();
         if (speed <= 0)
             return QTime(0, 0, 0);
-        double distance = rows.at(currentStep).distance;
+        double distance = rows.at(currentStep).distance + rows.at(currentStep).rampRemainingDistance;
         distance -= currentStepDistance;
         int seconds = (distance / speed) * 3600.0;
         int hours = seconds / 3600;

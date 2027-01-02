@@ -548,6 +548,72 @@ TEST(TrainProgramRampTest, ASavedProgramKeepsItsPowerRamp) {
     EXPECT_TRUE(trainprogram::hasTargetPower(file)); // ERG in the list of workouts
 }
 
+TEST(TrainProgramRampTest, ARampOverADistanceTakesTheWholeDistance) {
+    for (double km : {0.004, 0.01, 0.4, 1.0, 1.609, 12.345}) {
+        trainrow row;
+        row.distance = km;
+        row.speed = 8;
+        row.rampSpeedTo = 10;
+        row.inclination = 4;
+        row.rampInclinationTo = 1;
+        trainrow::TextEvent name;
+        name.message = QStringLiteral("Faster");
+        row.textEvents = {name};
+        const QList<trainrow> rows = savedAndLoaded(row, TREADMILL);
+        double elapsed = 0;
+        for (const trainrow &r : rows) {
+            EXPECT_GT(r.distance, 0);
+            EXPECT_NEAR(elapsed, r.rampElapsedDistance, 1e-9);
+            elapsed += r.distance;
+            EXPECT_NEAR(km - elapsed, r.rampRemainingDistance, 1e-9);
+            EXPECT_TRUE(r.forcespeed);
+        }
+        EXPECT_NEAR(km, elapsed, 1e-9);
+        EXPECT_DOUBLE_EQ(0, rows.last().rampRemainingDistance);
+        EXPECT_DOUBLE_EQ(8, rows.first().speed);
+        if (km > 0.011) {
+            EXPECT_DOUBLE_EQ(10, rows.last().speed);
+            EXPECT_DOUBLE_EQ(1, rows.last().inclination);
+        }
+        EXPECT_EQ(1, trainprogram::logicalSteps(rows, rows.size()));
+
+        if (rows.size() > 1) {
+            const QList<trainrow> back = trainprogram::compactRamps(rows);
+            ASSERT_EQ(1, back.size());
+            EXPECT_DOUBLE_EQ(km, back.first().distance);
+            EXPECT_DOUBLE_EQ(10, back.first().rampSpeedTo);
+            EXPECT_DOUBLE_EQ(1, back.first().rampInclinationTo);
+            EXPECT_EQ(1, back.first().textEvents.size());
+            EXPECT_FALSE(back.first().continuesRamp());
+        }
+    }
+}
+
+TEST(TrainProgramRampTest, APlainDistanceIsNotSplit) {
+    trainrow row;
+    row.distance = 5;
+    row.speed = 9;
+    const QList<trainrow> rows = savedAndLoaded(row, TREADMILL);
+    ASSERT_EQ(1, rows.size());
+    EXPECT_DOUBLE_EQ(5, rows.first().distance);
+    EXPECT_FALSE(rows.first().continuesRamp());
+    EXPECT_DOUBLE_EQ(0, rows.first().rampRemainingDistance);
+}
+
+TEST(TrainProgramRampTest, AZwoRampOverADistanceIsOneInterval) {
+    const QList<trainrow> rows = zwiftworkout::load(QByteArray(R"xml(<workout_file><sportType>run</sportType>
+        <durationType>distance</durationType><workout>
+        <Ramp Duration="400" PowerLow="0.6" PowerHigh="0.9"/><SteadyState Duration="200" Power="0.9"/>
+    </workout></workout_file>)xml"));
+    ASSERT_EQ(401, rows.size());
+    EXPECT_EQ(2, trainprogram::logicalSteps(rows, rows.size()));
+    const QList<trainrow> intervals = trainprogram::compactRamps(rows);
+    ASSERT_EQ(2, intervals.size());
+    EXPECT_DOUBLE_EQ(0.4, intervals.first().distance);
+    EXPECT_DOUBLE_EQ(rows.first().speed, intervals.first().speed);
+    EXPECT_DOUBLE_EQ(rows.at(399).speed, intervals.first().rampSpeedTo);
+}
+
 TEST_F(TrainProgramResumeTest, ARampSendsOnlyWhatChanges) {
     trainrow ramp = step(60, 8);
     ramp.rampSpeedTo = 9;
@@ -587,6 +653,83 @@ TEST_F(TrainProgramResumeTest, ARampSendsOnlyWhatChanges) {
     EXPECT_EQ((QList<double>{2, 2}), inclinations);
     EXPECT_EQ(3, transitions);
     EXPECT_EQ(2, intervals);
+}
+
+TEST_F(TrainProgramResumeTest, ARampOverADistanceFollowsTheOdometer) {
+    const auto odometer = [this](double km) {
+        metric::State distance;
+        distance.value = km;
+        manager->device()->resumeWorkout({{QStringLiteral("distance"), distance}},
+                                         manager->device()->workoutCounters());
+        ASSERT_NEAR(km, manager->device()->odometer(), 1e-6);
+    };
+    settings.qsettings.setValue(QZSettings::trainprogram_auto_lap_on_segment, true);
+    trainrow ramp = step(0, 8);
+    ramp.distance = 1;
+    ramp.rampSpeedTo = 10;
+    QList<trainrow> rows = trainprogram::expandRamp(ramp, 200);
+    const int rampRows = rows.size();
+    ASSERT_EQ(21, rampRows); // 8.0, 8.1 ... 10.0
+    rows.append(step(60, 7));
+
+    trainprogram program(rows, manager);
+    listen(program);
+    int intervals = 0, laps = 0;
+    QObject::connect(&program, &trainprogram::intervalStarted, [&intervals]() { ++intervals; });
+    QObject::connect(&program, &trainprogram::lap, [&laps]() { ++laps; });
+    program.restart();
+    program.scheduler();
+    EXPECT_EQ(QList<double>{8}, speeds);
+
+    odometer(0.5);
+    program.scheduler();
+    EXPECT_NEAR(9, speeds.last(), 0.11);
+    for (int i = 1; i < speeds.size(); i++)
+        EXPECT_GT(speeds.at(i), speeds.at(i - 1));
+    EXPECT_EQ(1, program.currentLogicalStep());
+    EXPECT_EQ(2, program.totalLogicalSteps());
+    EXPECT_EQ(1, intervals);
+    EXPECT_EQ(0, laps);
+
+    odometer(1.01);
+    program.scheduler();
+    EXPECT_EQ(rampRows, program.currentRowIndex());
+    EXPECT_DOUBLE_EQ(7, speeds.last());
+    EXPECT_EQ(2, intervals);
+    EXPECT_EQ(1, laps);
+}
+
+// 21 rows of 1.9 s: the rest of the second is not lost in each of them
+TEST_F(TrainProgramResumeTest, TheTimeOfARampOverADistanceIsNotLost) {
+    trainrow ramp = step(0, 8);
+    ramp.distance = 1;
+    ramp.rampSpeedTo = 10;
+    QList<trainrow> rows = trainprogram::expandRamp(ramp, 200);
+    const int rampRows = rows.size();
+    ASSERT_EQ(21, rampRows);
+    rows.append(step(60, 7));
+    const auto at = [&rows](int currentStep, int ticks) {
+        trainprogram::State s;
+        s.rows = s.loadedRows = rows;
+        QDateTime clock = QDateTime::currentDateTime().addSecs(-60);
+        for (int i = 0; i < currentStep; i++) {
+            s.rows[i].started = clock;
+            clock = clock.addMSecs(1900);
+            s.rows[i].ended = clock;
+        }
+        s.currentStep = currentStep;
+        s.ticks = ticks;
+        return s;
+    };
+    const auto seconds = [](const QTime &time) { return QTime(0, 0, 0).secsTo(time); };
+
+    trainprogram program(QList<trainrow>(), manager);
+    program.resume(at(rampRows, 40)); // the ramp is over after 39.9 s
+    EXPECT_NEAR(60, seconds(program.remainingTime()), 1);
+    EXPECT_NEAR(0, seconds(program.currentRowElapsedTime()), 1);
+
+    program.resume(at(10, 24)); // 19 s for 10 rows, and 5 s in this one
+    EXPECT_NEAR(24, seconds(program.currentRowElapsedTime()), 1);
 }
 
 TEST_F(TrainProgramResumeTest, AJumpIntoAnotherRampSendsAllItsTargets) {

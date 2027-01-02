@@ -90,13 +90,13 @@
         return !!RAMPS[key] && isFieldValidForDevice(findField(RAMPS[key].to), state.device);
     }
 
-    // A ramp needs the length of the interval in time
-    function timed(row) {
-        return row.__enabled_duration !== false && row.waitForLap !== true;
+    // A ramp needs the length of the interval, a duration or a distance
+    function hasLength(row) {
+        return row.waitForLap !== true;
     }
 
     function canRamp(row, key) {
-        return hasRamp(key) && row['__enabled_' + key] !== false && timed(row);
+        return hasRamp(key) && row['__enabled_' + key] !== false && hasLength(row);
     }
 
     function rampOn(row, key) {
@@ -118,7 +118,7 @@
     function toggleRamp(index, key) {
         const row = state.intervals[index];
         const ramp = RAMPS[key];
-        if (!timed(row)) {
+        if (!hasLength(row)) {
             document.getElementById(`field-error-${index}-${key}`).textContent =
                 [fieldError(findField(key), row), rampNeedsDuration()].filter(Boolean).join('. ');
             return;
@@ -1310,10 +1310,10 @@
         const row = state.intervals[index];
         const on = rampOn(row, field.key);
         const text = `${fieldName(field)}: ${t('workoutEditor.rampToggle', 'change gradually')}` +
-            (timed(row) ? '' : `. ${rampNeedsDuration()}`);
+            (hasLength(row) ? '' : `. ${rampNeedsDuration()}`);
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = timed(row) ? 'ramp-toggle' : 'ramp-toggle off';
+        btn.className = hasLength(row) ? 'ramp-toggle' : 'ramp-toggle off';
         btn.dataset.index = index;
         btn.dataset.ramp = field.key;
         btn.title = text;
@@ -2041,7 +2041,10 @@
 
             if (state.device === 'treadmill' && hasDistance && hasSpeed) {
                 // Calculate duration from distance and speed: duration (sec) = distance (km) / speed (km/h) * 3600
-                duration = (parseFloat(interval.distance) / parseFloat(interval.speed)) * 3600;
+                const speed = parseFloat(interval.speed);
+                const average = rampOn(interval, 'speed') && Number(interval.speedto) >= 0 ?
+                    (speed + Number(interval.speedto)) / 2 : speed;
+                duration = (parseFloat(interval.distance) / average) * 3600;
             } else {
                 // Use duration field
                 duration = parseDuration(interval.duration);

@@ -7,9 +7,9 @@
 namespace {
 const quint32 SNAPSHOT_MAGIC = 0x515a5753; // "QZWS"
 // Raise it when a field is added
-const quint32 SNAPSHOT_VERSION = 3;
+const quint32 SNAPSHOT_VERSION = 4;
 // The oldest one that is read: a workout cut off by the update of QZ itself can be continued too.
-// 3 added the training program
+// 3 added the training program, 4 the ramps over a distance
 const quint32 SNAPSHOT_OLDEST_VERSION = 2;
 
 QDataStream &operator<<(QDataStream &out, const metric::State &s) {
@@ -69,7 +69,8 @@ void writeRows(QDataStream &out, const QList<trainrow> &rows) {
             << r.zoneHR << r.HRmin << r.HRmax << qint8(r.pidHrMode) << r.HRabove << r.HRbelow << r.maxSpeed
             << r.minSpeed << r.maxInclination << r.maxResistance << r.power << r.rampIsFtpFraction
             << r.rampPowerFromOriginal << r.rampPowerToOriginal << r.mets << r.waitForLap << r.rampDuration
-            << r.rampElapsed << r.gpxElapsed << r.latitude << r.longitude << r.altitude << r.azimuth;
+            << r.rampElapsed << r.gpxElapsed << r.latitude << r.longitude << r.altitude << r.azimuth
+            << r.rampElapsedDistance << r.rampRemainingDistance;
         out << quint32(r.textEvents.size());
         for (const trainrow::TextEvent &event : r.textEvents) {
             out << event.timeoffset << event.message;
@@ -77,7 +78,7 @@ void writeRows(QDataStream &out, const QList<trainrow> &rows) {
     }
 }
 
-void readRows(QDataStream &in, QList<trainrow> &rows) {
+void readRows(QDataStream &in, QList<trainrow> &rows, quint32 version) {
     quint32 count = 0;
     in >> count;
     for (quint32 i = 0; i < count && in.status() == QDataStream::Ok; i++) {
@@ -94,6 +95,8 @@ void readRows(QDataStream &in, QList<trainrow> &rows) {
             r.maxInclination >> r.maxResistance >> r.power >> r.rampIsFtpFraction >> r.rampPowerFromOriginal >>
             r.rampPowerToOriginal >> r.mets >> r.waitForLap >> r.rampDuration >> r.rampElapsed >> r.gpxElapsed >>
             r.latitude >> r.longitude >> r.altitude >> r.azimuth;
+        if (version >= 4)
+            in >> r.rampElapsedDistance >> r.rampRemainingDistance;
         r.pidHrMode = static_cast<treadmill_pid_hr_mode>(pidHrMode);
         quint32 events = 0;
         in >> events;
@@ -123,7 +126,7 @@ QByteArray packProgram(const WorkoutSnapshot &s) {
     return qCompress(bytes, 1);
 }
 
-void unpackProgram(const QByteArray &packed, WorkoutSnapshot &s) {
+void unpackProgram(const QByteArray &packed, WorkoutSnapshot &s, quint32 version) {
     if (packed.isEmpty()) {
         return;
     }
@@ -132,8 +135,8 @@ void unpackProgram(const QByteArray &packed, WorkoutSnapshot &s) {
     trainprogram::State p;
     qint32 type = 0;
     QString routeFile;
-    readRows(in, p.rows);
-    readRows(in, p.loadedRows);
+    readRows(in, p.rows, version);
+    readRows(in, p.loadedRows, version);
     in >> type >> p.isFitWorkout >> p.description >> p.tags >> p.ticks >> p.offset >> p.currentStep >>
         p.currentStepDistance >> p.stepElapsed >> p.powerOffset >> p.resistanceOffset >>
         p.shownTextEvents >> routeFile;
@@ -210,7 +213,7 @@ bool WorkoutSnapshot::load(const QString &filename) {
     if (version >= 3) {
         QByteArray packed;
         in >> packed;
-        unpackProgram(packed, s);
+        unpackProgram(packed, s, version);
     }
     if (in.status() != QDataStream::Ok || !s.savedAt.isValid() || s.session.isEmpty()) {
         qDebug() << "workout snapshot: damaged" << filename;

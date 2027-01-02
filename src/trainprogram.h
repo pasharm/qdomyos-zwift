@@ -84,6 +84,9 @@ class trainrow {
     QTime rampDuration = QTime(0, 0, 0, 0); // QZ split the ramp in 1 second segments. This field will tell you how long
                                             // is the ramp from this very moment
     QTime rampElapsed = QTime(0, 0, 0, 0);
+    // The same for a ramp over a distance, in km: before this row and after it
+    double rampElapsedDistance = 0;
+    double rampRemainingDistance = 0;
     QTime gpxElapsed = QTime(0, 0, 0, 0);
     double latitude = NAN;
     double longitude = NAN;
@@ -104,6 +107,9 @@ class trainrow {
         rampPowerFromOriginal = from == to ? -1 : from;
         rampPowerToOriginal = from == to ? -1 : to;
     }
+
+    // Not the first row of a ramp
+    bool continuesRamp() const { return rampElapsed != QTime(0, 0, 0) || rampElapsedDistance > 0; }
 
     QString toString() const;
 };

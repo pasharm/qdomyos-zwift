@@ -116,6 +116,8 @@ trainrow fullRow() {
     r.rampDuration = QTime(0, 1, 45);
     r.rampElapsed = QTime(0, 1, 46);
     r.gpxElapsed = QTime(0, 1, 47);
+    r.rampElapsedDistance = 0.25;
+    r.rampRemainingDistance = 0.75;
     r.latitude = 48.5;
     r.longitude = 49.5;
     r.altitude = 50.5;
@@ -328,6 +330,8 @@ TEST(WorkoutSnapshotTest, TheTrainingProgramSurvivesTheFile) {
     EXPECT_EQ(x.rampDuration, y.rampDuration);
     EXPECT_EQ(x.rampElapsed, y.rampElapsed);
     EXPECT_EQ(x.gpxElapsed, y.gpxElapsed);
+    EXPECT_EQ(x.rampElapsedDistance, y.rampElapsedDistance);
+    EXPECT_EQ(x.rampRemainingDistance, y.rampRemainingDistance);
     EXPECT_EQ(x.latitude, y.latitude);
     EXPECT_EQ(x.longitude, y.longitude);
     EXPECT_EQ(x.altitude, y.altitude);
@@ -347,7 +351,7 @@ TEST(WorkoutSnapshotTest, TheFileOfTheVersionBeforeIsRead) {
     ASSERT_TRUE(f.open(QIODevice::ReadOnly));
     QByteArray bytes = f.readAll();
     f.close();
-    ASSERT_EQ(3, bytes.at(7));
+    ASSERT_EQ(4, bytes.at(7));
 
     const auto loadsAs = [&](char version, const QByteArray &data) {
         QByteArray other = data;
@@ -364,7 +368,8 @@ TEST(WorkoutSnapshotTest, TheFileOfTheVersionBeforeIsRead) {
     };
     EXPECT_TRUE(loadsAs(2, bytes.left(bytes.size() - 4)));
     EXPECT_FALSE(loadsAs(1, bytes.left(bytes.size() - 4)));
-    EXPECT_FALSE(loadsAs(4, bytes));
+    EXPECT_TRUE(loadsAs(3, bytes));
+    EXPECT_FALSE(loadsAs(5, bytes));
 }
 
 // The workout is worth more than its program

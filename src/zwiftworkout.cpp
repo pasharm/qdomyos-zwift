@@ -276,6 +276,8 @@ void zwiftworkout::convertTag(double thresholdSecPerKm, const QString &sportType
                     row.rampElapsed = QTime(i / 3600, (i % 3600) / 60, i % 60, 0);
                 } else {
                     row.distance = 0.001;
+                    row.rampElapsedDistance = i / 1000.0;
+                    row.rampRemainingDistance = (Duration - i - 1) / 1000.0;
                 }
                 if(Cadence != -1)
                     row.cadence = Cadence;
