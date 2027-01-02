@@ -100,8 +100,8 @@ class DataObject : public QObject {
     Q_PROPERTY(QString drawing READ drawing NOTIFY drawingChanged)
     // The modern look shows on the tile whether the target of the training program is met (tile_targets)
     Q_PROPERTY(bool targetShown READ targetShown NOTIFY targetHintChanged)
-    // It in the place of AVG and MAX: state ("on", "low", "high") and far of the line around the tile; line, the text, spoken
-    // and the same in the names of averages. Empty without a target now
+    // It in the place of AVG and MAX: state ("on", "low", "high") of the line around the tile; line, the text, spoken and
+    // the same in the names of averages; far only when the text says how much is missing. Empty without a target now
     Q_PROPERTY(QVariantMap targetHint READ targetHint NOTIFY targetHintChanged)
     // The tile Resistance of the modern look: {now, limit, target}, the target only when the workout asks for another level; empty when the limit
     // of the machine is not known (homeform::resistanceLevel). Its drawing (tile_resistance_drawing): "steps", "arc" or "bar"
