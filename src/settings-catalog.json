@@ -18443,8 +18443,8 @@
       "qmlType": "string",
       "control": "internal",
       "visible": false,
-      "defaultValue": "",
-      "defaultExpression": "\"\"",
+      "defaultValue": "watt,heart,cadence",
+      "defaultExpression": "\"watt,heart,cadence\"",
       "options": null,
       "restartRequired": false
     }

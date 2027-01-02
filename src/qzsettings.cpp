@@ -1528,7 +1528,7 @@ const QString QZSettings::workout_goal_minutes = QStringLiteral("workout_goal_mi
 const QString QZSettings::workout_goal_calories = QStringLiteral("workout_goal_calories");
 const QString QZSettings::workout_goal_elevation = QStringLiteral("workout_goal_elevation");
 const QString QZSettings::tile_targets = QStringLiteral("tile_targets");
-const QString QZSettings::default_tile_targets = QLatin1String("");
+const QString QZSettings::default_tile_targets = QLatin1String("watt,heart,cadence");
 
 QVariant allSettings[][2] = {
     {QZSettings::cryptoKeySettingsProfiles, QZSettings::default_cryptoKeySettingsProfiles},
