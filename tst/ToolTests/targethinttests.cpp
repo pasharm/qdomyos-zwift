@@ -87,16 +87,21 @@ TEST(TargetHint, ANewStepShowsAtOnceARampDoesNot) {
     EXPECT_EQ(State::Low, ramp.next(targethint::power(115), 95));
 }
 
-// "17 W more" under a value above the target: what is shown fits the value of the same second, the three seconds included
+// "17 W more" under a value above the target would be wrong: the text fits the value of every second, while the line may be
+// on target for three seconds more
 TEST(TargetHintTile, TheTextFitsTheValueOfEverySecond) {
     targethint::Tracker tracker;
     const targethint::Target target = targethint::power(150);
     const QString w = QStringLiteral("%1 W");
-    int more = 0, less = 0;
+    int more = 0, less = 0, held = 0;
     for (double value : {133., 161., 158., 133., 134., 133., 133., 150., 161., 162., 163., 164., 139., 140., 165.}) {
-        const State state = tracker.next(target, value);
+        const State line = tracker.next(target, value);
+        const State state = targethint::stateOf(target, value);
         const double missing = targethint::missing(target, value);
-        const QString spoken = homeform::targetHintMap(state, tracker.farOff(), missing, w, QStringLiteral("150 W")).value(QStringLiteral("spoken")).toString();
+        const QVariantMap hint = homeform::targetHintMap(state, line, tracker.farOff(), missing, w, QStringLiteral("150 W"));
+        const QString spoken = hint.value(QStringLiteral("spoken")).toString();
+        EXPECT_EQ(line == State::On, hint.value(QStringLiteral("state")).toString() == QStringLiteral("on")) << value;
+        held += line == State::On && state != State::On;
         if (state == State::Low) {
             more++;
             EXPECT_LT(value, target.low);
@@ -110,8 +115,9 @@ TEST(TargetHintTile, TheTextFitsTheValueOfEverySecond) {
             EXPECT_EQ(QStringLiteral("On target, 150 W"), spoken);
         }
     }
-    EXPECT_EQ(3, more);
-    EXPECT_EQ(2, less);
+    EXPECT_EQ(6, more);
+    EXPECT_EQ(6, less);
+    EXPECT_EQ(7, held);
 }
 
 TEST(TargetHint, TheStrokesOfARowerHaveLessRoom) {
@@ -169,6 +175,8 @@ TEST(TargetHint, AHeartRateZoneEndsBeforeTheNextOne) {
 TEST(TargetHint, FarShowsAfterFiveSeconds) {
     targethint::Tracker tracker;
     const targethint::Target target = targethint::power(200);
+    for (int i = 0; i < 10; i++)
+        tracker.next(target, 180);
     for (int i = 0; i < 5; i++) {
         EXPECT_EQ(State::Low, tracker.next(target, 100));
         EXPECT_FALSE(tracker.farOff()) << i;
@@ -184,6 +192,13 @@ TEST(TargetHint, FarShowsAfterFiveSeconds) {
     EXPECT_TRUE(tracker.farOff());
     EXPECT_EQ(State::Low, tracker.next(targethint::power(300), 100));
     EXPECT_FALSE(tracker.farOff());
+    // a new step has ten seconds to settle, although it is far all the time
+    for (int i = 1; i < 10; i++) {
+        tracker.next(targethint::power(300), 100);
+        EXPECT_FALSE(tracker.farOff()) << i;
+    }
+    tracker.next(targethint::power(300), 100);
+    EXPECT_TRUE(tracker.farOff());
     // never while the target is still shown as met
     targethint::Tracker met;
     met.next(target, 200);
@@ -193,16 +208,34 @@ TEST(TargetHint, FarShowsAfterFiveSeconds) {
     }
 }
 
+// The pulse goes down slowly: an easier step is not red for its first minute, also the first step of a program
+TEST(TargetHint, ThePulseHasAMinuteToSettle) {
+    targethint::Tracker tracker;
+    tracker.next(targethint::pulse(150, 160), 155);
+    for (int i = 0; i < 60; i++) {
+        EXPECT_EQ(State::High, tracker.next(targethint::pulse(110, 120), 150));
+        EXPECT_FALSE(tracker.farOff()) << i;
+    }
+    tracker.next(targethint::pulse(110, 120), 150);
+    EXPECT_TRUE(tracker.farOff());
+    targethint::Tracker first;
+    for (int i = 0; i < 60; i++)
+        first.next(targethint::pulseZone(110, 120), 150);
+    EXPECT_FALSE(first.farOff());
+    first.next(targethint::pulseZone(110, 120), 150);
+    EXPECT_TRUE(first.farOff());
+}
+
 TEST(TargetHintTile, Texts) {
-    const QVariantMap on = homeform::targetHintMap(State::On, false, 0, QStringLiteral("%1 W"), QStringLiteral("265 W"));
+    const QVariantMap on = homeform::targetHintMap(State::On, State::On, false, 0, QStringLiteral("%1 W"), QStringLiteral("265 W"));
     EXPECT_EQ(QStringLiteral("on"), on.value("state").toString());
     EXPECT_EQ(QStringLiteral("On target \u00b7 265 W"), on.value("line").toString());
     EXPECT_EQ(QStringLiteral("265 W"), on.value("maximum").toString());
-    const QVariantMap low = homeform::targetHintMap(State::Low, false, 28.6, QStringLiteral("%1 W"), QStringLiteral("265 W"));
+    const QVariantMap low = homeform::targetHintMap(State::Low, State::Low, false, 28.6, QStringLiteral("%1 W"), QStringLiteral("265 W"));
     EXPECT_EQ(QStringLiteral("low"), low.value("state").toString());
     EXPECT_EQ(QStringLiteral("\u25b2 29 W more"), low.value("line").toString());
     EXPECT_EQ(QStringLiteral("29 W more"), low.value("spoken").toString());
-    const QVariantMap high = homeform::targetHintMap(State::High, false, 5, QStringLiteral("%1 bpm"), QStringLiteral("Z3"));
+    const QVariantMap high = homeform::targetHintMap(State::High, State::High, false, 5, QStringLiteral("%1 bpm"), QStringLiteral("Z3"));
     EXPECT_EQ(QStringLiteral("\u25bc 5 bpm less"), high.value("line").toString());
-    EXPECT_TRUE(homeform::targetHintMap(State::None, false, 5, QString(), QString()).isEmpty());
+    EXPECT_TRUE(homeform::targetHintMap(State::None, State::None, false, 5, QString(), QString()).isEmpty());
 }

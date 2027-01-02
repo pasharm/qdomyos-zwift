@@ -451,7 +451,8 @@ ApplicationWindow {
         readonly property color targetNear: dark ? "#FFB300" : "#D27300"
         readonly property color targetFar: dark ? "#FF5252" : "#C62828"
         // The text that says how much is missing, in the colour of the line around it. On a light card targetNear is too light for
-        // small letters (3.4:1): a darker tone of it. undefined: on target, or no target: the text has its usual colour
+        // small letters (3.4:1): a darker tone of it. undefined, the usual colour: no target,
+        // or the line is green
         function targetTextInk(hint) { return hint.state === undefined || hint.state === "on" ? undefined : hint.far ? targetFar : dark ? targetNear : "#A65A00" }
         // Mark drawn on a warning-coloured badge ("!")
         readonly property color warningInk: dark ? "#000000" : "#FFFFFF"

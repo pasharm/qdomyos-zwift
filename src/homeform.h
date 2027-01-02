@@ -99,8 +99,8 @@ class DataObject : public QObject {
     Q_PROPERTY(QVariantMap level READ level NOTIFY levelChanged)
     // The modern look shows on the tile whether the target of the training program is met (tile_targets)
     Q_PROPERTY(bool targetShown READ targetShown NOTIFY targetHintChanged)
-    // It in the place of AVG and MAX: state ("on", "low", "high"), far, line, spoken, and the same in the names of averages.
-    // Empty without a target now
+    // It in the place of AVG and MAX: state ("on", "low", "high") and far of the line around the tile; line, the text, spoken
+    // and the same in the names of averages. Empty without a target now
     Q_PROPERTY(QVariantMap targetHint READ targetHint NOTIFY targetHintChanged)
 
   public:
@@ -1224,7 +1224,8 @@ public:
     Q_INVOKABLE bool tileHasTarget(QObject *tile) const;
     Q_INVOKABLE void setTileTargetShown(QObject *tile, bool shown);
     // DataObject::targetHint: missing with its unit ("%1 W"), target - its text ("265 W")
-    static QVariantMap targetHintMap(targethint::State state, bool farOff, double missing, const QString &unit, const QString &target);
+    static QVariantMap targetHintMap(targethint::State state, targethint::State line, bool farOff, double missing, const QString &unit,
+                                     const QString &target);
     void updateTargetHints();
     // The target of the T.Incline tile for the session record. A bike without a requested incline shows "N/A":
     // -100, as bike::lastRequestedInclination(), because 0 is a target like any other
