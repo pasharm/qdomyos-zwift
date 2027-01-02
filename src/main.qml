@@ -171,6 +171,22 @@ ApplicationWindow {
         }
     }
 
+    // A tap on the Bluetooth icon of the home page, both looks. In Gym mode a Bluetooth trainer is connected
+    // only after it is picked in the window, so after Skip a search alone led nowhere until QZ was restarted:
+    // the tap opens the window again (it starts the search itself). Also when the picked trainer isn't found:
+    // another one can be picked.
+    // Once a trainer is found, or without Gym mode, the tap searches: for the trainer, the heart rate sensor.
+    // gym_mode as stored, as bluetooth.cpp reads it: settings.gym_mode holds the value of the start
+    function bluetoothIconTapped() {
+        if (String(settings.value("gym_mode", false)) === "true" && !rootItem.hasConnectedDevice()) {
+            popupGymMode.reopened = true
+            popupGymMode.open()
+            return
+        }
+        rootItem.bluetoothSearchNow()
+        rootItem.reconnectHeartRateBelt()
+    }
+
     signal gpx_open_clicked(url name)
     signal gpxpreview_open_clicked(url name)
     signal profile_open_clicked(url name)
@@ -1183,11 +1199,13 @@ ApplicationWindow {
         closePolicy: Popup.NoAutoClose
         // Bluetooth off before the window comes in, not after (opened is already true in onOpened):
         // the window enters with "Bluetooth is off", not with the search shown for a moment
-        onAboutToShow: bluetoothOff = rootItem.bluetoothSearchOff()
-        onOpened: {
+        onAboutToShow: {
+            bluetoothOff = rootItem.bluetoothSearchOff()
+            // opened again: not entering with the last pick shown and Next enabled, no row of it marked
             pickedDevice = ""
-            // opened again after a disconnection: no row of the last pick marked in the list
             gymModeDeviceComboBox.value = ""
+        }
+        onOpened: {
             idleSeconds = 0
             // the search of the home page keeps its pauses at most 10 s while the window is open
             rootItem.setGymModeWindowOpen(true)
@@ -1195,7 +1213,13 @@ ApplicationWindow {
                 rootItem.bluetoothSearchNow()
             pollState()
         }
-        onClosed: rootItem.setGymModeWindowOpen(false)
+        onClosed: {
+            reopened = false
+            rootItem.setGymModeWindowOpen(false)
+        }
+        // Opened by a tap (bluetoothIconTapped), not at start: the trainer picked before may be found
+        // and connected meanwhile, and the window closes - nothing is left to choose
+        property bool reopened: false
 
         // The window shows the countdown of the search of the home page (one number on both). With
         // Bluetooth off there is no search, so the window says so instead
@@ -1221,6 +1245,10 @@ ApplicationWindow {
             return r
         }
         function pollState() {
+            if (reopened && rootItem.hasConnectedDevice()) {
+                close()
+                return
+            }
             // switched on: the search starts by itself right now
             bluetoothOff = rootItem.bluetoothSearchOff()
             var next = rootItem.bluetoothNextSearchSeconds()
