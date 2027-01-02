@@ -96,7 +96,6 @@ UiPopup {
                     Accessible.name: text
                 }
                 UiChips {
-                    inWindow: true
                     width: parent.width + 8
                     base: goalPopup.modern ? window.ui.surfaceHigh : goalPopup.Material.dialogColor
                     inWindow: true
@@ -146,7 +145,6 @@ UiPopup {
                     }
                 }
                 UiChips {
-                    inWindow: true
                     width: parent.width + 8
                     base: goalPopup.modern ? window.ui.surfaceHigh : goalPopup.Material.dialogColor
                     inWindow: true
