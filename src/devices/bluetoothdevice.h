@@ -613,7 +613,7 @@ class bluetoothdevice : public QObject {
      * when its limit is the one of the machine and currentResistance() is on the same scale; maxResistance() is 100 also
      * where nobody knows, and in some drivers it is watts. Used to draw the Resistance tile, not to limit the commands.
      */
-    virtual resistance_t resistanceLimit() { return 0; }
+    virtual resistance_t resistanceLimit() { return 32; } // TEMP-LOG: T-1433 trial, the fake machines have a limit
 
     // Metrics for core temperature data
     metric CoreBodyTemperature;  // Core body temperature in °C or °F

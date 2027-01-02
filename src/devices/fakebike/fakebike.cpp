@@ -183,8 +183,10 @@ void fakebike::update() {
     }
 
     if (requestResistance != -1 && requestResistance != currentResistance().value()) {
-        Resistance = requestResistance;
-        m_pelotonResistance = requestResistance;
+        // TEMP-LOG: T-1433 trial, a brake that takes its time
+        const double way = requestResistance - currentResistance().value();
+        Resistance = qAbs(way) <= 0.5 ? (double)requestResistance : currentResistance().value() + (way > 0 ? 0.5 : -0.5);
+        m_pelotonResistance = Resistance.value();
     }
 
     maybePromptForClassicBridge(virtualEchelonEnabled);
