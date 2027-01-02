@@ -114,7 +114,8 @@ Item {
         readonly property real ringStep: Math.min(12 * zoom, width * 0.3 / Math.max(1, gearsDrive.rings.length))
         // room for the number of the only chainring too, next to the one of the first cog
         readonly property real cogsX: Math.max(ringStep * gearsDrive.rings.length, 20 * zoom) + 14 * zoom
-        readonly property real cogStep: Math.min(12 * zoom, (width - cogsX) / Math.max(1, gearsDrive.cogs.length))
+        // the last bar, 0.7 of its step, ends where the drawing does
+        readonly property real cogStep: Math.min(12 * zoom, (width - cogsX) / Math.max(1, gearsDrive.cogs.length - 0.3))
         Repeater {
             model: gearsDrive.cassette ? gearsDrive.rings.length + gearsDrive.cogs.length : 0
             Item {
