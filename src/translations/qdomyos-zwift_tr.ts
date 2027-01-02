@@ -39,6 +39,10 @@
         <translation>Ort. ve maks. göster</translation>
     </message>
     <message>
+        <source>Show if the workout target is met</source>
+        <translation>Antrenman hedefinin tutup tutmadığını göster</translation>
+    </message>
+    <message>
         <source>Look</source>
         <translation>Görünüm</translation>
     </message>
@@ -4729,6 +4733,33 @@ This may take a few moments on first startup.</source>
     <message>
         <source>N/A</source>
         <translation>Yok</translation>
+    </message>
+    <message>
+        <source>Target</source>
+        <translation>Hedef</translation>
+    </message>
+    <message>
+        <source>On target</source>
+        <extracomment>On a tile: the value is as the training program asks</extracomment>
+        <translation>Hedefte</translation>
+    </message>
+    <message>
+        <source>%1 more</source>
+        <extracomment>On a tile: how much is missing to the target of the training program, &quot;29 W more&quot;, and how much is too much, &quot;29 W less&quot;</extracomment>
+        <translation>%1 daha</translation>
+    </message>
+    <message>
+        <source>%1 less</source>
+        <translation>%1 fazla</translation>
+    </message>
+    <message>
+        <source>More</source>
+        <extracomment>On a tile: the label over how much is missing to the target of the training program (&quot;29 W&quot;) or too much</extracomment>
+        <translation>Eksik</translation>
+    </message>
+    <message>
+        <source>Less</source>
+        <translation>Fazla</translation>
     </message>
     <message>
         <source>, speed </source>

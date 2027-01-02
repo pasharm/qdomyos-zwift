@@ -39,6 +39,10 @@
         <translation>显示平均和最大</translation>
     </message>
     <message>
+        <source>Show if the workout target is met</source>
+        <translation>显示是否达到训练目标</translation>
+    </message>
+    <message>
         <source>Look</source>
         <translation>样式</translation>
     </message>
@@ -4778,6 +4782,33 @@ This may take a few moments on first startup.</source>
     <message>
         <source>N/A</source>
         <translation>无</translation>
+    </message>
+    <message>
+        <source>Target</source>
+        <translation>目标</translation>
+    </message>
+    <message>
+        <source>On target</source>
+        <extracomment>On a tile: the value is as the training program asks</extracomment>
+        <translation>达标</translation>
+    </message>
+    <message>
+        <source>%1 more</source>
+        <extracomment>On a tile: how much is missing to the target of the training program, &quot;29 W more&quot;, and how much is too much, &quot;29 W less&quot;</extracomment>
+        <translation>再加 %1</translation>
+    </message>
+    <message>
+        <source>%1 less</source>
+        <translation>超出 %1</translation>
+    </message>
+    <message>
+        <source>More</source>
+        <extracomment>On a tile: the label over how much is missing to the target of the training program (&quot;29 W&quot;) or too much</extracomment>
+        <translation>再加</translation>
+    </message>
+    <message>
+        <source>Less</source>
+        <translation>超出</translation>
     </message>
     <message>
         <source>3s avg</source>

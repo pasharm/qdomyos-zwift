@@ -62,6 +62,7 @@ SOURCES += \
         ToolTests/tilesizetests.cpp \
         ToolTests/gearsdrivetests.cpp \
         ToolTests/resistanceleveltests.cpp \
+        ToolTests/targethinttests.cpp \
         ToolTests/currentsetuptests.cpp \
         ToolTests/pelotonstarttests.cpp \
         ToolTests/requiredspeedgoaltests.cpp \

@@ -685,6 +685,13 @@ void DataObject::setLevel(const QVariantMap &level) {
     m_level = level;
     emit levelChanged();
 }
+void DataObject::setTargetHint(bool shown, const QVariantMap &hint) {
+    if (m_targetShown == shown && m_targetHint == hint)
+        return;
+    m_targetShown = shown;
+    m_targetHint = hint;
+    emit targetHintChanged();
+}
 // "AVG: " of the second line as the label of the chart: "AVG"
 static QString statisticLabel(const QString &text) {
     QString label = text.trimmed();
@@ -5214,6 +5221,103 @@ void homeform::updateResistanceLevel() {
         asked = row.resistance >= 0 && row.power == -1;
     }
     resistance->setLevel(resistanceLevel(bluetoothManager->device(), asked));
+}
+
+bool homeform::tileHasTarget(QObject *tile) const { return tile == watt || tile == heart || tile == cadence; }
+
+void homeform::setTileTargetShown(QObject *tile, bool shown) {
+    const QString name = tileSizeName(tile);
+    if (name.isEmpty() || !tileHasTarget(tile))
+        return;
+    qDebug() << "setTileTargetShown" << name << shown;
+    QSettings settings;
+    const QString targets = settings.value(QZSettings::tile_targets, QZSettings::default_tile_targets).toString();
+    // the same list of names as tile_averages_hidden: a tile in it is on here
+    settings.setValue(QZSettings::tile_targets, tileAveragesHiddenWith(targets, name, !shown));
+    updateTargetHints();
+}
+
+QVariantMap homeform::targetHintMap(targethint::State state, bool farOff, double missing, const QString &unit, const QString &target) {
+    using targethint::State;
+    if (state == State::None)
+        return QVariantMap();
+    const QString amount = unit.arg(qMax(1, qRound(missing)));
+    const QString up = QStringLiteral("\u25b2 "), down = QStringLiteral("\u25bc ");
+    QVariantMap hint{{QStringLiteral("maximumLabel"), tr("Target")}, {QStringLiteral("maximum"), target}};
+    if (state == State::On) {
+        hint.insert(QStringLiteral("state"), QStringLiteral("on"));
+        // "On target · 265 W"
+        hint.insert(QStringLiteral("line"), tr("On target") + QStringLiteral(" \u00b7 ") + target);
+        hint.insert(QStringLiteral("spoken"), tr("On target") + QStringLiteral(", ") + target);
+        //: On a tile: the value is as the training program asks
+        hint.insert(QStringLiteral("averageLabel"), tr("On target"));
+        hint.insert(QStringLiteral("average"), QStringLiteral("\u2713"));
+        return hint;
+    }
+    const bool low = state == State::Low;
+    hint.insert(QStringLiteral("state"), low ? QStringLiteral("low") : QStringLiteral("high"));
+    hint.insert(QStringLiteral("far"), farOff);
+    //: On a tile: how much is missing to the target of the training program, "29 W more", and how much is too much, "29 W less"
+    const QString text = (low ? tr("%1 more") : tr("%1 less")).arg(amount);
+    hint.insert(QStringLiteral("line"), (low ? up : down) + text);
+    // a screen reader reads the triangle by its name
+    hint.insert(QStringLiteral("spoken"), text);
+    //: On a tile: the label over how much is missing to the target of the training program ("29 W") or too much
+    hint.insert(QStringLiteral("averageLabel"), low ? tr("More") : tr("Less"));
+    hint.insert(QStringLiteral("average"), (low ? up : down) + amount);
+    return hint;
+}
+
+void homeform::updateTargetHints() {
+    using namespace targethint;
+    QSettings settings;
+    const QString targets = settings.value(QZSettings::tile_targets, QZSettings::default_tile_targets).toString();
+    bluetoothdevice *device = bluetoothManager ? bluetoothManager->device() : nullptr;
+    // the target of the training program while it runs
+    trainrow row;
+    if (!targets.isEmpty() && device && !device->isPaused() && trainProgram && trainProgram->isStarted() && !trainProgram->rows.isEmpty())
+        row = trainProgram->currentRow();
+
+    const auto show = [&](DataObject *tile, Tracker &tracker, const Target &target, double value, const QString &unit,
+                          const QString &text) {
+        const bool shown = tileAveragesHidden(targets, tileSizeName(tile));
+        const Target asked = shown ? target : Target();
+        const State now = stateOf(asked, value);
+        // while another state waits the texts stay as they are
+        if (tracker.next(asked, value) == now)
+            tile->setTargetHint(shown, targetHintMap(now, tracker.farOff(), missing(asked, value), unit, text));
+    };
+
+    // The unit of the cadence is in the name of its tile: rpm, spm or jpm, as the machine has it. Its tile drops the fraction
+    const QString bpm = tr("%1 bpm"), w = tr("%1 W"), plain = QStringLiteral("%1");
+    // With the connection lost the last values stay: they say nothing about the target
+    show(watt, m_powerTarget, targethint::power(row.power), device && device->recordsPower() ? device->wattsMetricforUI() : NAN, w,
+         w.arg(row.power));
+
+    const double pulse = device && device->currentHeart().value() > 0 ? device->currentHeart().value() : NAN;
+    Target heartTarget;
+    QString heartText;
+    if (row.HRmin > 0 && row.HRmax > 0) {
+        heartTarget = targethint::pulse(row.HRmin, row.HRmax);
+        heartText = bpm.arg(row.HRmin == row.HRmax ? QString::number(row.HRmin)
+                                                   : QString::number(row.HRmin) + QLatin1Char('-') + QString::number(row.HRmax));
+    } else if (row.zoneHR > 0) {
+        // the limits and the colours of the heart rate tile
+        const QVariantList zones = chartZones(QStringLiteral("heart"));
+        const int zone = qMin<int>(row.zoneHR, zones.size());
+        const auto from = [&](int i) { return zones.value(i).toMap().value(QStringLiteral("from")).toDouble(); };
+        heartTarget = pulseZone(from(zone - 1), zone < zones.size() ? from(zone) : NAN);
+        heartText = QStringLiteral("Z%1").arg(zone);
+    }
+    show(heart, m_heartTarget, heartTarget, pulse, bpm, heartText);
+
+    const bool cadenceRange = row.lower_cadence > 0 && row.upper_cadence > row.lower_cadence;
+    const Room cadenceRoom = targethint::cadenceRoom(device && device->deviceType() == ROWING);
+    show(cadence, m_cadenceTarget,
+         cadenceRange ? range(row.lower_cadence, row.upper_cadence, cadenceRoom) : targethint::cadence(row.cadence, cadenceRoom),
+         device && device->recordsCadence() ? std::floor(device->currentCadence().value()) : NAN, plain,
+         cadenceRange ? QString::number(row.lower_cadence) + QLatin1Char('-') + QString::number(row.upper_cadence)
+                      : QString::number(row.cadence));
 }
 
 double homeform::recordedTargetIncline(const QString &tileValue) {
@@ -10599,6 +10703,7 @@ void homeform::update() {
     QSettings settings;
     watchHeartTick();
     updateWorkoutGoal();
+    updateTargetHints();
     double currentHRZone = 1;
     double ftpZone = 1;
 

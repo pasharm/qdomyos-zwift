@@ -39,6 +39,10 @@
         <translation>Zobrazit prům. a max.</translation>
     </message>
     <message>
+        <source>Show if the workout target is met</source>
+        <translation>Zobrazit, zda je cíl tréninku splněn</translation>
+    </message>
+    <message>
         <source>Look</source>
         <translation>Vzhled</translation>
     </message>
@@ -4729,6 +4733,33 @@ Při prvním spuštění to může chvíli trvat.</translation>
     <message>
         <source>N/A</source>
         <translation>N/A</translation>
+    </message>
+    <message>
+        <source>Target</source>
+        <translation>Cíl</translation>
+    </message>
+    <message>
+        <source>On target</source>
+        <extracomment>On a tile: the value is as the training program asks</extracomment>
+        <translation>V cíli</translation>
+    </message>
+    <message>
+        <source>%1 more</source>
+        <extracomment>On a tile: how much is missing to the target of the training program, &quot;29 W more&quot;, and how much is too much, &quot;29 W less&quot;</extracomment>
+        <translation>o %1 více</translation>
+    </message>
+    <message>
+        <source>%1 less</source>
+        <translation>o %1 méně</translation>
+    </message>
+    <message>
+        <source>More</source>
+        <extracomment>On a tile: the label over how much is missing to the target of the training program (&quot;29 W&quot;) or too much</extracomment>
+        <translation>Více</translation>
+    </message>
+    <message>
+        <source>Less</source>
+        <translation>Méně</translation>
     </message>
     <message>
         <source>, speed </source>

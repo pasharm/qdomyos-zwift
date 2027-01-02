@@ -39,6 +39,10 @@
         <translation>Näytä KESKIM. ja MAKS.</translation>
     </message>
     <message>
+        <source>Show if the workout target is met</source>
+        <translation>Näytä, täyttyykö harjoituksen tavoite</translation>
+    </message>
+    <message>
         <source>Look</source>
         <translation>Ulkoasu</translation>
     </message>
@@ -5157,6 +5161,33 @@ Seuraavien kysymysten avulla QZ mukautetaan laitteeseesi ja tavoitteisiisi.</tra
     <message>
         <source>N/A</source>
         <translation>–</translation>
+    </message>
+    <message>
+        <source>Target</source>
+        <translation>Tavoite</translation>
+    </message>
+    <message>
+        <source>On target</source>
+        <extracomment>On a tile: the value is as the training program asks</extracomment>
+        <translation>Tavoitteessa</translation>
+    </message>
+    <message>
+        <source>%1 more</source>
+        <extracomment>On a tile: how much is missing to the target of the training program, &quot;29 W more&quot;, and how much is too much, &quot;29 W less&quot;</extracomment>
+        <translation>%1 lisää</translation>
+    </message>
+    <message>
+        <source>%1 less</source>
+        <translation>%1 vähemmän</translation>
+    </message>
+    <message>
+        <source>More</source>
+        <extracomment>On a tile: the label over how much is missing to the target of the training program (&quot;29 W&quot;) or too much</extracomment>
+        <translation>Lisää</translation>
+    </message>
+    <message>
+        <source>Less</source>
+        <translation>Vähemmän</translation>
     </message>
     <message>
         <source> /min</source>

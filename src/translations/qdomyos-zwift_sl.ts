@@ -39,6 +39,10 @@
         <translation>Prikaži povp. in najv.</translation>
     </message>
     <message>
+        <source>Show if the workout target is met</source>
+        <translation>Pokaži, ali je cilj vadbe dosežen</translation>
+    </message>
+    <message>
         <source>Look</source>
         <translation>Videz</translation>
     </message>
@@ -5183,6 +5187,33 @@ Naslednja vprašanja bodo QZ prilagodila vaši opremi in ciljem.</translation>
     <message>
         <source>N/A</source>
         <translation>Ni podatka</translation>
+    </message>
+    <message>
+        <source>Target</source>
+        <translation>Cilj</translation>
+    </message>
+    <message>
+        <source>On target</source>
+        <extracomment>On a tile: the value is as the training program asks</extracomment>
+        <translation>V cilju</translation>
+    </message>
+    <message>
+        <source>%1 more</source>
+        <extracomment>On a tile: how much is missing to the target of the training program, &quot;29 W more&quot;, and how much is too much, &quot;29 W less&quot;</extracomment>
+        <translation>še %1</translation>
+    </message>
+    <message>
+        <source>%1 less</source>
+        <translation>%1 manj</translation>
+    </message>
+    <message>
+        <source>More</source>
+        <extracomment>On a tile: the label over how much is missing to the target of the training program (&quot;29 W&quot;) or too much</extracomment>
+        <translation>Še</translation>
+    </message>
+    <message>
+        <source>Less</source>
+        <translation>Manj</translation>
     </message>
     <message>
         <source>%1 bpm</source>

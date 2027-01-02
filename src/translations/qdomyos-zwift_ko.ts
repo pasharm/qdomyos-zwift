@@ -39,6 +39,10 @@
         <translation>평균 및 최대 표시</translation>
     </message>
     <message>
+        <source>Show if the workout target is met</source>
+        <translation>운동 목표 달성 여부 표시</translation>
+    </message>
+    <message>
         <source>Look</source>
         <translation>모양</translation>
     </message>
@@ -4726,6 +4730,33 @@ This may take a few moments on first startup.</source>
     <message>
         <source>N/A</source>
         <translation>없음</translation>
+    </message>
+    <message>
+        <source>Target</source>
+        <translation>목표</translation>
+    </message>
+    <message>
+        <source>On target</source>
+        <extracomment>On a tile: the value is as the training program asks</extracomment>
+        <translation>목표 달성</translation>
+    </message>
+    <message>
+        <source>%1 more</source>
+        <extracomment>On a tile: how much is missing to the target of the training program, &quot;29 W more&quot;, and how much is too much, &quot;29 W less&quot;</extracomment>
+        <translation>%1 더</translation>
+    </message>
+    <message>
+        <source>%1 less</source>
+        <translation>%1 초과</translation>
+    </message>
+    <message>
+        <source>More</source>
+        <extracomment>On a tile: the label over how much is missing to the target of the training program (&quot;29 W&quot;) or too much</extracomment>
+        <translation>더</translation>
+    </message>
+    <message>
+        <source>Less</source>
+        <translation>초과</translation>
     </message>
     <message>
         <source>, speed </source>

@@ -39,6 +39,10 @@
         <translation>ÁTL és MAX megjelenítése</translation>
     </message>
     <message>
+        <source>Show if the workout target is met</source>
+        <translation>Mutassa, hogy teljesül-e az edzés célja</translation>
+    </message>
+    <message>
         <source>Look</source>
         <translation>Megjelenés</translation>
     </message>
@@ -4713,6 +4717,33 @@ Az első indításkor ez eltarthat néhány pillanatig.</translation>
     <message>
         <source>N/A</source>
         <translation>N/A</translation>
+    </message>
+    <message>
+        <source>Target</source>
+        <translation>Cél</translation>
+    </message>
+    <message>
+        <source>On target</source>
+        <extracomment>On a tile: the value is as the training program asks</extracomment>
+        <translation>Célban</translation>
+    </message>
+    <message>
+        <source>%1 more</source>
+        <extracomment>On a tile: how much is missing to the target of the training program, &quot;29 W more&quot;, and how much is too much, &quot;29 W less&quot;</extracomment>
+        <translation>még %1</translation>
+    </message>
+    <message>
+        <source>%1 less</source>
+        <translation>%1 a többlet</translation>
+    </message>
+    <message>
+        <source>More</source>
+        <extracomment>On a tile: the label over how much is missing to the target of the training program (&quot;29 W&quot;) or too much</extracomment>
+        <translation>Még</translation>
+    </message>
+    <message>
+        <source>Less</source>
+        <translation>Többlet</translation>
     </message>
     <message>
         <source>, speed </source>

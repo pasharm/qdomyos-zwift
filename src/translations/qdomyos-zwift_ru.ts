@@ -39,6 +39,10 @@
         <translation>Показывать ср. и макс.</translation>
     </message>
     <message>
+        <source>Show if the workout target is met</source>
+        <translation>Показывать, выдержана ли цель тренировки</translation>
+    </message>
+    <message>
         <source>Look</source>
         <translation>Вид</translation>
     </message>
@@ -4815,6 +4819,33 @@ This may take a few moments on first startup.</source>
     <message>
         <source>N/A</source>
         <translation>Н/Д</translation>
+    </message>
+    <message>
+        <source>Target</source>
+        <translation>Цель</translation>
+    </message>
+    <message>
+        <source>On target</source>
+        <extracomment>On a tile: the value is as the training program asks</extracomment>
+        <translation>В цели</translation>
+    </message>
+    <message>
+        <source>%1 more</source>
+        <extracomment>On a tile: how much is missing to the target of the training program, &quot;29 W more&quot;, and how much is too much, &quot;29 W less&quot;</extracomment>
+        <translation>ещё %1</translation>
+    </message>
+    <message>
+        <source>%1 less</source>
+        <translation>лишние %1</translation>
+    </message>
+    <message>
+        <source>More</source>
+        <extracomment>On a tile: the label over how much is missing to the target of the training program (&quot;29 W&quot;) or too much</extracomment>
+        <translation>Ещё</translation>
+    </message>
+    <message>
+        <source>Less</source>
+        <translation>Лишние</translation>
     </message>
     <message>
         <source>3s avg</source>

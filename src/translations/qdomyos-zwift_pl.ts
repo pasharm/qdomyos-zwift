@@ -39,6 +39,10 @@
         <translation>Pokaż śr. i maks.</translation>
     </message>
     <message>
+        <source>Show if the workout target is met</source>
+        <translation>Pokazuj, czy cel treningu jest spełniony</translation>
+    </message>
+    <message>
         <source>Look</source>
         <translation>Wygląd</translation>
     </message>
@@ -4726,6 +4730,33 @@ Przy pierwszym uruchomieniu może to chwilę potrwać.</translation>
     <message>
         <source>N/A</source>
         <translation>b.d.</translation>
+    </message>
+    <message>
+        <source>Target</source>
+        <translation>Cel</translation>
+    </message>
+    <message>
+        <source>On target</source>
+        <extracomment>On a tile: the value is as the training program asks</extracomment>
+        <translation>W celu</translation>
+    </message>
+    <message>
+        <source>%1 more</source>
+        <extracomment>On a tile: how much is missing to the target of the training program, &quot;29 W more&quot;, and how much is too much, &quot;29 W less&quot;</extracomment>
+        <translation>%1 więcej</translation>
+    </message>
+    <message>
+        <source>%1 less</source>
+        <translation>%1 mniej</translation>
+    </message>
+    <message>
+        <source>More</source>
+        <extracomment>On a tile: the label over how much is missing to the target of the training program (&quot;29 W&quot;) or too much</extracomment>
+        <translation>Więcej</translation>
+    </message>
+    <message>
+        <source>Less</source>
+        <translation>Mniej</translation>
     </message>
     <message>
         <source>, speed </source>

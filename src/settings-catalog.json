@@ -2,7 +2,7 @@
   "$schema": "https://qdomyos-zwift.local/settings-catalog.schema.json",
   "schemaVersion": 1,
   "format": "qdomyos-zwift-settings-catalog",
-  "settingCount": 1170,
+  "settingCount": 1171,
   "pages": [
     {
       "key": "page_custom_gear_table",
@@ -18433,6 +18433,20 @@
       "defaultExpression": "300.0",
       "options": null,
       "restartRequired": false
+    },
+    {
+      "key": "tile_targets",
+      "name": "Tiles with the target",
+      "description": "Internal: the tiles of the home page that show in the modern look whether the target of the training program is met (watt,heart,cadence). Chosen in the edit mode of the home page.",
+      "parent": "Tiles Options",
+      "type": "string",
+      "qmlType": "string",
+      "control": "internal",
+      "visible": false,
+      "defaultValue": "",
+      "defaultExpression": "\"\"",
+      "options": null,
+      "restartRequired": false
     }
   ],
   "legacyHierarchy": {
@@ -20699,6 +20713,7 @@
       "workout_goal_minutes": "settings.qml",
       "workout_goal_calories": "settings.qml",
       "workout_goal_elevation": "settings.qml",
+      "tile_targets": "settings.qml",
       "waterrower_usb": "settings.qml",
       "watt_bike_emulator": "settings.qml",
       "watt_gain": "settings.qml",

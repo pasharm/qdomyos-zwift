@@ -41,21 +41,29 @@ Item {
     readonly property bool buttons: tile ? tile.writable && !sample : false
     // Hidden AVG and MAX (the modern look only) leave the zone of the heart rate
     readonly property bool averagesShown: !modern || !tile || tile.averagesShown
-    readonly property var averages: !tile ? ({}) : averagesShown ? tile.averages : ({ zone: tile.averages.zone })
+    // In their place: whether the target of the training program is met (the modern look only)
+    readonly property bool hinted: modern && !sample && tile !== null && tile.targetHint.state !== undefined
+    readonly property var averages: !tile ? ({}) : hinted ? ({
+                                        averageLabel: tile.targetHint.averageLabel, average: tile.targetHint.average,
+                                        maximumLabel: tile.targetHint.maximumLabel, maximum: tile.targetHint.maximum,
+                                        averageInk: window.ui.targetTextInk(tile.targetHint),
+                                        zone: tile.averages.zone })
+                                    : averagesShown ? tile.averages : ({ zone: tile.averages.zone })
     readonly property string zone: averages.zone || ""
 
     // The colour of a zone as the tiles show it: on the light cards of the modern look the zone inks
     function ink(zoneColor) { return modern ? window.ui.zoneInk(zoneColor) : zoneColor }
 
-    // Widths are measured at one size and scaled: the layout needs them before any Text has its size
+    // Widths are measured at one size and scaled: the layout needs them before any Text has its size. The two fonts have it as
+    // a number: bound to measuredSize they were measured at the default size once, before the binding had its value
     readonly property int measuredSize: 100
     FontMetrics {
         id: normalFont
-        font.pixelSize: chart.measuredSize
+        font.pixelSize: 100 // style-check: ok the size of the measure, not of a text
     }
     FontMetrics {
         id: boldFont
-        font.pixelSize: chart.measuredSize
+        font.pixelSize: 100 // style-check: ok the size of the measure, not of a text
         font.bold: true
     }
     function widthOf(text, size, bold) { return (bold ? boldFont : normalFont).advanceWidth(text) * size / measuredSize }
@@ -75,16 +83,16 @@ Item {
     // edge of the card, the value 10)
     readonly property real nameRoom: cornerShown ? (cornerWidth + (modern ? 8 : 14)) * zoom : 0
 
-    // Under the value, left of the curve: the texts {text, x, y (of the baseline), size, bold} and the left edge of the
+    // Under the value, left of the curve: the texts {text, x, y (of the baseline), size, bold, ink} and the left edge of the
     // curve after the widest of them. No AVG and MAX (the resistance of an elliptical): the curve takes the whole width
     readonly property var column: {
         var texts = [], a = averages
         var under = full && buttons     // under the - button
         var edge = infoRoom / zoom
         var left = Math.max(edge, under ? 50 : 10)
-        function put(text, x, y, size, bold, room) {
+        function put(text, x, y, size, bold, room, ink) {
             size = fitted(text, size, bold, room)
-            texts.push({ text: text, x: x, y: y, size: size, bold: bold })
+            texts.push({ text: text, x: x, y: y, size: size, bold: bold, ink: ink })
             left = Math.max(left, x + widthOf(text, size, bold) + 8)
         }
         // the zone alone has a place here only in the full chart
@@ -99,7 +107,7 @@ Item {
             if (a.maximum === undefined)
                 return { texts: texts, left: left }
             put(a.averageLabel, start, first, zone ? 9 : 10, false, 50)
-            put(a.average, start, first + (zone ? 12.5 : 16), zone ? 13 : 15, true, 50)
+            put(a.average, start, first + (zone ? 12.5 : 16), zone ? 13 : 15, true, 50, a.averageInk)
             put(a.maximumLabel, start, first + step, zone ? 9 : 10, false, 50)
             put(a.maximum, start, first + step + (zone ? 12.5 : 16), zone ? 13 : 15, true, 50)
         } else {
@@ -107,7 +115,7 @@ Item {
             var room = under ? 56 : wide ? 110 : 84, base = under ? 10 : wide ? 13 : 11
             var size = Math.min(fitted(lines[0], base, false, room), fitted(lines[1], base, false, room))
             var y = under ? (modern ? 91 : 57) : (modern ? 93 : 57)
-            put(lines[0], start, y, size, false, room)
+            put(lines[0], start, y, size, false, room, a.averageInk)
             put(lines[1], start, y + (under ? 13 : modern ? 16 : 14), size, false, room)
         }
         return { texts: texts, left: left }
@@ -181,7 +189,7 @@ Item {
             x: entry ? entry.x * chart.zoom : 0
             y: entry ? entry.y * chart.zoom - baselineOffset : 0
             text: entry ? entry.text : ""
-            color: !chart.modern ? "white" : entry && entry.bold && !chart.sample ? window.ui.textMain : window.ui.textMuted
+            color: !chart.modern ? "white" : entry && entry.ink ? entry.ink : entry && entry.bold && !chart.sample ? window.ui.textMain : window.ui.textMuted
             font.pixelSize: Math.max(1, Math.floor((entry ? entry.size : 10) * chart.zoom))
             font.bold: entry ? entry.bold : false
             Accessible.ignored: true

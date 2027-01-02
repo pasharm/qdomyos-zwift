@@ -39,6 +39,10 @@
         <translation>إظهار AVG وMAX</translation>
     </message>
     <message>
+        <source>Show if the workout target is met</source>
+        <translation>إظهار ما إذا تحقق هدف التمرين</translation>
+    </message>
+    <message>
         <source>Look</source>
         <translation>الشكل</translation>
     </message>
@@ -5137,6 +5141,33 @@ The following questions will customize QZ for your equipment and goals.</source>
     <message>
         <source>N/A</source>
         <translation>غير متاح</translation>
+    </message>
+    <message>
+        <source>Target</source>
+        <translation>الهدف</translation>
+    </message>
+    <message>
+        <source>On target</source>
+        <extracomment>On a tile: the value is as the training program asks</extracomment>
+        <translation>ضمن الهدف</translation>
+    </message>
+    <message>
+        <source>%1 more</source>
+        <extracomment>On a tile: how much is missing to the target of the training program, &quot;29 W more&quot;, and how much is too much, &quot;29 W less&quot;</extracomment>
+        <translation>زد %1</translation>
+    </message>
+    <message>
+        <source>%1 less</source>
+        <translation>أنقص %1</translation>
+    </message>
+    <message>
+        <source>More</source>
+        <extracomment>On a tile: the label over how much is missing to the target of the training program (&quot;29 W&quot;) or too much</extracomment>
+        <translation>زد</translation>
+    </message>
+    <message>
+        <source>Less</source>
+        <translation>أنقص</translation>
     </message>
     <message>
         <source> /min</source>

@@ -39,6 +39,10 @@
         <translation>Zobraziť priem. a max.</translation>
     </message>
     <message>
+        <source>Show if the workout target is met</source>
+        <translation>Zobraziť, či je cieľ tréningu splnený</translation>
+    </message>
+    <message>
         <source>Look</source>
         <translation>Vzhľad</translation>
     </message>
@@ -5186,6 +5190,33 @@ Nasledujúce otázky prispôsobia QZ vášmu zariadeniu a cieľom.</translation>
     <message>
         <source>N/A</source>
         <translation>N/A</translation>
+    </message>
+    <message>
+        <source>Target</source>
+        <translation>Cieľ</translation>
+    </message>
+    <message>
+        <source>On target</source>
+        <extracomment>On a tile: the value is as the training program asks</extracomment>
+        <translation>V cieli</translation>
+    </message>
+    <message>
+        <source>%1 more</source>
+        <extracomment>On a tile: how much is missing to the target of the training program, &quot;29 W more&quot;, and how much is too much, &quot;29 W less&quot;</extracomment>
+        <translation>o %1 viac</translation>
+    </message>
+    <message>
+        <source>%1 less</source>
+        <translation>o %1 menej</translation>
+    </message>
+    <message>
+        <source>More</source>
+        <extracomment>On a tile: the label over how much is missing to the target of the training program (&quot;29 W&quot;) or too much</extracomment>
+        <translation>Viac</translation>
+    </message>
+    <message>
+        <source>Less</source>
+        <translation>Menej</translation>
     </message>
     <message>
         <source>%1 bpm</source>
