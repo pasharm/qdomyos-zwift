@@ -2570,7 +2570,7 @@ Do you want to update QZ settings?</source>
     </message>
     <message>
         <source>Min Cadence</source>
-        <translation>最低踏频</translation>
+        <translation>最小踏频</translation>
     </message>
     <message>
         <source>Wait for Lap</source>

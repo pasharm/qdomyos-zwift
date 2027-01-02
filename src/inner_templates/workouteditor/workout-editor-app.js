@@ -41,7 +41,7 @@
         { key: 'name', labelKey: 'workoutEditor.label', label: 'Label', type: 'text', group: 'basic', devices: 'all' },
         { key: 'duration', labelKey: 'workoutEditor.duration', label: 'Duration', type: 'duration', group: 'basic', devices: 'all' },
         { key: 'waitForLap', labelKey: 'workoutEditor.waitForLap', label: 'Wait for Lap', type: 'bool', group: 'advanced', devices: 'all', noToggle: true },
-        { key: 'distance', labelKey: 'workoutEditor.distance', label: 'Distance', type: 'number', unitKey: 'distance', step: 0.1, min: 0, group: 'basic', devices: 'all', defaultValue: -1 },
+        { key: 'distance', labelKey: 'workoutEditor.distance', label: 'Distance', type: 'number', unitKey: 'distance', step: 0.1, min: 0, group: 'basic', devices: 'all', defaultValue: 1 },
         { key: 'speed', labelKey: 'workoutEditor.speed', label: 'Speed', type: 'number', unitKey: 'speed', step: 0.1, min: 0, group: 'basic', devices: ['treadmill'], defaultValue: () => state.miles ? 6.0 : 9.5 },
         { key: 'speedto', labelKey: 'workoutEditor.speed', label: 'Speed', type: 'number', unitKey: 'speed', step: 0.1, min: 0, group: 'basic', devices: ['treadmill'], rampOf: 'speed' },
         { key: 'pace', labelKey: 'workoutEditor.pace', label: 'Pace', type: 'pace', unitKey: 'pace', group: 'basic', devices: ['treadmill'], syncWith: 'speed' },
@@ -1121,10 +1121,6 @@
                             }
                             // Duration and distance are mutually exclusive.
                             if (field.key === 'distance') {
-                                // -1 stands for "no distance" in a program
-                                if (!(Number(row.distance) > 0)) {
-                                    row.distance = 1;
-                                }
                                 row['__enabled_duration'] = false;
                                 row.waitForLap = false;
                             } else if (field.key === 'duration') {

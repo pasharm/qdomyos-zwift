@@ -2524,7 +2524,7 @@ Do you want to update QZ settings?</source>
     </message>
     <message>
         <source>Min Cadence</source>
-        <translation>最低踏頻</translation>
+        <translation>最小踏頻</translation>
     </message>
     <message>
         <source>Wait for Lap</source>
