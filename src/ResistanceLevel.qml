@@ -113,7 +113,8 @@ Item {
     Text {
         visible: arc.visible && resistanceLevel.numbers
         anchors.horizontalCenter: arc.horizontalCenter
-        y: arc.y + arc.stroke / 2 + arc.radius - height / 2
+        // a little over the centre of the circle: the dial is open at the bottom, and the number looks low there
+        y: arc.y + arc.stroke / 2 + 0.9 * arc.radius - height / 2
         // "100%" gets a little smaller, not to touch the arc
         width: 1.4 * arc.radius
         height: 1.4 * font.pixelSize
