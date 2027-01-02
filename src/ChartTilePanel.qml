@@ -271,6 +271,8 @@ Item {
                     Accessible.name: text
                     Accessible.checkable: true
                     Accessible.checked: checked
+                    Accessible.focusable: !window.modalOpen
+                    Accessible.ignored: window.modalOpen
                     Accessible.onPressAction: { toggle(); clicked() }
                 }
                 UiSwitchDelegate {
