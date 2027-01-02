@@ -53,8 +53,8 @@
         { key: 'cadence', labelKey: 'workoutEditor.cadence', label: 'Cadence', type: 'number', unitSuffix: 'rpm', min: 0, max: 300, group: 'basic', devices: ['bike', 'elliptical', 'rower', 'treadmill'], defaultValue: 80 },
         { key: 'cadenceto', labelKey: 'workoutEditor.cadence', label: 'Cadence', type: 'number', unitSuffix: 'rpm', min: 0, max: 300, group: 'basic', devices: ['bike', 'elliptical', 'rower'], rampOf: 'cadence' },
         { key: 'power', labelKey: 'workoutEditor.power', label: 'Power', type: 'number', unitSuffix: 'W', min: 0, max: 3000, group: 'basic', devices: ['bike', 'rower', 'treadmill'], defaultValue: 150 },
-        { key: 'powerto', labelKey: 'workoutEditor.power', label: 'Power', type: 'number', unitSuffix: 'W', min: 0, max: 3000, group: 'basic', devices: ['bike', 'rower'], rampOf: 'power' },
-        { key: 'powerrampunit', labelKey: 'workoutEditor.powerRampUnit', label: 'Ramp Unit', type: 'select', options: ['W', '% FTP'], group: 'basic', devices: ['bike', 'rower'], defaultValue: 'W', rampOf: 'power' },
+        { key: 'powerto', labelKey: 'workoutEditor.power', label: 'Power', type: 'number', unitSuffix: 'W', min: 0, max: 3000, group: 'basic', devices: ['bike', 'rower', 'treadmill'], rampOf: 'power' },
+        { key: 'powerrampunit', labelKey: 'workoutEditor.powerRampUnit', label: 'Ramp Unit', type: 'select', options: ['W', '% FTP'], group: 'basic', devices: ['bike', 'rower', 'treadmill'], defaultValue: 'W', rampOf: 'power' },
         { key: 'lower_cadence', labelKey: 'workoutEditor.minCadence', label: 'Min Cadence', type: 'number', unitSuffix: 'rpm', min: 0, max: 300, group: 'advanced', devices: 'all' },
         { key: 'upper_cadence', labelKey: 'workoutEditor.maxCadence', label: 'Max Cadence', type: 'number', unitSuffix: 'rpm', min: 0, max: 300, group: 'advanced', devices: 'all' },
         { key: 'forcespeed', labelKey: 'workoutEditor.forceSpeed', label: 'Force Speed', type: 'bool', group: 'basic', devices: ['treadmill'], linkedTo: 'speed' },
@@ -152,32 +152,37 @@
 
     // An interval without a power ramp (switched off, or the machine or the interval cannot have one now) has its power
     // in watts, and the ramp goes on in watts when it is back. watts: the start as the app counted it, for a workout
-    // just loaded
-    function leaveFtpUnit(row, watts) {
+    // just loaded. ftp: that of the machine the percents were made for, when it is another one now
+    function leaveFtpUnit(row, watts, ftp) {
         if (row.powerrampunit !== '% FTP' || rampOn(row, 'power')) {
             return;
         }
-        setPowerUnit(row, 'W');
+        setPowerUnit(row, 'W', ftp);
         if (watts !== undefined) {
             row.power = watts;
         }
     }
 
     // Both ends of a power ramp in the other unit
-    function setPowerUnit(row, unit) {
+    function setPowerUnit(row, unit, ftp = deviceFtp()) {
         if ((row.powerrampunit || 'W') === unit) {
             return;
         }
         ['power', 'powerto'].forEach(key => {
             if (row[key] !== undefined) {
-                row[key] = Math.round(unit === 'W' ? ftpToWatts(row[key]) : Number(row[key]) * 100 / (state.ftp || 200));
+                row[key] = Math.round(unit === 'W' ? ftpToWatts(row[key], ftp) : Number(row[key]) * 100 / ftp);
             }
         });
         row.powerrampunit = unit;
     }
 
-    function ftpToWatts(percent) {
-        return Number(percent) / 100 * (state.ftp || 200);
+    // The app loads the % FTP of a treadmill program with the running FTP
+    function deviceFtp() {
+        return (state.device === 'treadmill' && state.ftpRun) || state.ftp || 200;
+    }
+
+    function ftpToWatts(percent, ftp = deviceFtp()) {
+        return Number(percent) / 100 * ftp;
     }
 
     // The points of a ramp on the chart
@@ -565,6 +570,9 @@
             if (content.ftp !== undefined) {
                 state.ftp = Number(content.ftp);
             }
+            if (content.ftpRun !== undefined) {
+                state.ftpRun = Number(content.ftpRun);
+            }
             state.translations = content.translations || {};
             if (window.qzSetTranslations) {
                 window.qzSetTranslations(state.translations);
@@ -941,8 +949,10 @@
         if (!normalizeDevice(key)) {
             return;
         }
+        const ftp = deviceFtp();
         state.device = key;
         selectors.device.value = key;
+        state.intervals.forEach(row => leaveFtpUnit(row, undefined, ftp));
         renderIntervals();
         updateChart();
     }

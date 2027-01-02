@@ -536,3 +536,21 @@ TEST_F(TrainProgramResumeTest, ARampWithoutInclineKeepsTheSpeedOfTheRunner) {
     EXPECT_GT(program.currentRowIndex(), 0);
     EXPECT_EQ(QList<double>{8}, speeds);
 }
+
+// A power ramp in fractions of FTP has no speed: -1 was sent to the belt
+TEST_F(TrainProgramResumeTest, APowerRampSendsNoSpeed) {
+    trainrow ramp;
+    ramp.duration = QTime(0, 1, 0);
+    ramp.rampIsFtpFraction = true;
+    ramp.rampPowerFromOriginal = 0.5;
+    ramp.rampPowerToOriginal = 0.8;
+    const QList<trainrow> rows = trainprogram::expandRamp(ramp, 300);
+    trainprogram program(rows + rows, manager);
+    listen(program);
+    program.restart();
+    program.scheduler();
+    program.increaseElapsedTime(60); // into the second one
+    program.scheduler();
+    EXPECT_TRUE(speeds.isEmpty());
+    EXPECT_TRUE(powers.contains(150));
+}
